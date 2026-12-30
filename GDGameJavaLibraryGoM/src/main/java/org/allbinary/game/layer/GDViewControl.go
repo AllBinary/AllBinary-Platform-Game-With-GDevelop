@@ -55,7 +55,7 @@ type GDViewControl struct {
     FilledWidth int
 }
 
-var GDViewControl_EMPTY *GDViewControl = NewGDViewControl()
+var GDViewControl_EMPTY *GDViewControl 
 
 func (this *GDViewControl) initFields() {
     
@@ -84,7 +84,12 @@ func (this *GDViewControl) initFields() {
 }
 
 func NewGDViewControl() *GDViewControl {
-    this := &GDViewControl{}
+javaObject := new(GDViewControl)
+ return JavaInit_NewGDViewControl(javaObject, javaObject) }
+func JavaInit_NewGDViewControl(this *GDViewControl, javaSelf any) *GDViewControl {
+GDViewControl_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -92,7 +97,7 @@ func NewGDViewControl() *GDViewControl {
 
 func (this *GDViewControl) Meter(width int, height int, maximum float64, value float64) {
         if width < 1 || height < 1 || width > 4096 || height > 4096 || width * height > 4194304 {
-            panic(errors.New(fmt.Sprint("Invalid continuous bar dimensions")))
+            panic(errors.New(JavaDesktopString("Invalid continuous bar dimensions")))
         }
         this.Slider(width, height, 1, 0x1877d3, 0.0, maximum, 0.0, value)
         this.ReadOnly = true
@@ -215,6 +220,8 @@ func (this *GDViewControl) BeginFrame() {
 
 
 func (this *GDViewControl) PaintMeter(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var filled int = func() int { if this.High > this.Low { return int(int64(math.Floor(float64(float64(this.Width) * (this.ValueField - this.Low) / (this.High - this.Low)) + 0.5))) }; return 0 }(); _ = filled
         var length int = this.Width * this.TrackHeight; _ = length
         if length != len(this.Pixels) || filled != this.FilledWidth || this.LineColor != this.Color {
@@ -236,6 +243,8 @@ func (this *GDViewControl) PaintMeter(graphics IGraphics, x int, y int) {
 
 
 func (this *GDViewControl) Edge(graphics IGraphics, x int, y int, width int, height int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var left int = max(x, graphics.GetClipX()); _ = left
         var top int = max(y, graphics.GetClipY()); _ = top
         var right int = min(x + width, graphics.GetClipX() + graphics.GetClipWidth()); _ = right
@@ -254,6 +263,8 @@ func (this *GDViewControl) Edge(graphics IGraphics, x int, y int, width int, hei
 
 
 func (this *GDViewControl) Paint(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if this.Border {
             if this.DrawBorder {
                 var width int = this.Right - this.Left; _ = width
@@ -301,3 +312,11 @@ func (this *GDViewControl) Paint(graphics IGraphics, x int, y int) {
         graphics.DrawRGB(this.Pixels, 0, width, func() int { if this.CheckboxField { return x }; return x - radius }(), func() int { if this.CheckboxField { return y }; return y - radius }(), width, this.Size, true)
 }
 
+
+var GDViewControl_classInit JavaClassInit
+func GDViewControl_EnsureInitialized() {
+GDViewControl_classInit.Ensure(func() {
+GDViewControl_EMPTY = NewGDViewControl()
+})
+}
+func GDViewControl_EMPTY_Access() **GDViewControl { GDViewControl_EnsureInitialized(); return &GDViewControl_EMPTY }

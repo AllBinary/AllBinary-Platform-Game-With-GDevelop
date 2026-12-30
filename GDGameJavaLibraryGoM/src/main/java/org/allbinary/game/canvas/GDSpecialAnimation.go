@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDSpecialAnimation struct {
+javaDesktopSelf any
+
     SpecialAnimation
 }
 
@@ -60,8 +62,13 @@ func (this *GDSpecialAnimation) GDSpecialAnimation_() *GDSpecialAnimation {
 
 
 func NewGDSpecialAnimation() *GDSpecialAnimation {
-    this := &GDSpecialAnimation{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GDSpecialAnimation)
+ return JavaInit_NewGDSpecialAnimation(javaObject, javaObject) }
+func JavaInit_NewGDSpecialAnimation(this *GDSpecialAnimation, javaSelf any) *GDSpecialAnimation {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewSpecialAnimation(&this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
     return this
 }
 
@@ -70,3 +77,6 @@ func (this *GDSpecialAnimation) GetGlobals() IGDSceneGlobals {
         panic(errors.New(fmt.Sprint()))
 }
 
+
+func (this *GDSpecialAnimation) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDSpecialAnimation) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -55,10 +55,13 @@ func (this *GDDungeonGenerator) initFields() {
 
 
 func NewGDDungeonGenerator(width int, height int, random *Random) *GDDungeonGenerator {
-    this := &GDDungeonGenerator{}
+javaObject := new(GDDungeonGenerator)
+ return JavaInit_NewGDDungeonGenerator(javaObject, javaObject, width, height, random) }
+func JavaInit_NewGDDungeonGenerator(this *GDDungeonGenerator, javaSelf any, width int, height int, random *Random) *GDDungeonGenerator {
+    
     this.initFields()
         if width < 3 || height < 3 || width > GDDungeonGenerator_MAX_CELLS / height {
-            panic(errors.New(fmt.Sprint("Invalid dungeon grid")))
+            panic(errors.New(JavaDesktopString("Invalid dungeon grid")))
         }
         this.Width = width
         this.Height = height
@@ -154,7 +157,7 @@ func (this *GDDungeonGenerator) Cave(fraction float64, brush int, border int) {
         if margin > (min(this.Width, this.Height) - 1) / 2 {
             return
         }
-        var target int = min((this.Width - 2 * margin) * (this.Height - 2 * margin), int(int64(math.Floor(float64(min(1.0, fraction) * len(this.Tiles)) + 0.5)))); _ = target
+        var target int = min((this.Width - 2 * margin) * (this.Height - 2 * margin), int(int64(math.Floor(float64(min(1.0, fraction) * float64(len(this.Tiles))) + 0.5)))); _ = target
         var frontier []int = make([]int, len(this.Tiles)); _ = frontier
         var queued []bool = make([]bool, len(this.Tiles)); _ = queued
         var center int = this.Height / 2 * this.Width + this.Width / 2; _ = center
@@ -187,7 +190,15 @@ func (this *GDDungeonGenerator) Cave(fraction float64, brush int, border int) {
                     }
                     this.Tiles[cell] = GDDungeonGenerator_FLOOR
                     carved++
-                    /* Otherwise - statement - ForEachStmt */
+                    for delta := range Java_DesktopRange[int](directions) { _ = delta;
+                        var next int = cell + delta; _ = next
+                        var nx int = next % this.Width; _ = nx
+                        var ny int = next / this.Width; _ = ny
+                        if !queued[next] && this.Tiles[next] == 0 && nx >= margin && nx < this.Width - margin && ny >= margin && ny < this.Height - margin {
+                            frontier[Java_PostIncrement(&active)] = next
+                            queued[next] = true
+                        }
+                    }
                 }
             }
             this.Steps++
@@ -301,7 +312,7 @@ func GDDungeonGenerator_Generate(call *GDInstruction, cave bool, objects *JavaTy
 
 // throws Exception
 func GDDungeonGenerator_Place(state *GDInstructionState, factory *GDExtensionObjectList, image string, layer string, x int, y int, width int, height int) IGDGameLayer {
-        var item IGDGameLayer = factory.CreateSized(state, x, y, layer, width, height, func() any { if (len(image) == 0) { return GDObject_NO_SHARED_FRAME }; return state.WorldImage(image) }()); _ = item
+        var item IGDGameLayer = factory.CreateSized(state, x, y, layer, width, height, func() []*GDWorldImage { if (len(image) == 0) { return (*GDObject_NO_SHARED_FRAME_Access()) }; return state.WorldImage(image) }()); _ = item
         item.SetTextGeometry(width, height)
         item.GDGameLayer_().ViewZoom = state.CameraZoom(layer)
         item.GDGameLayer_().ViewOriginX = state.CameraLeft(layer)

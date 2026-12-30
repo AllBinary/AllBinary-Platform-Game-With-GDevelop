@@ -41,7 +41,10 @@ func (this *GDCurvePath) initFields() {
 }
 
 func NewGDCurvePath() *GDCurvePath {
-    this := &GDCurvePath{}
+javaObject := new(GDCurvePath)
+ return JavaInit_NewGDCurvePath(javaObject, javaObject) }
+func JavaInit_NewGDCurvePath(this *GDCurvePath, javaSelf any) *GDCurvePath {
+    
     this.initFields()
     return this
 }
@@ -65,17 +68,23 @@ func (this *GDCurvePath) Endpoint(name string, horizontal bool) float64 {
 
 func (this *GDCurvePath) Scale(name string, x float64, y float64) {
         var result *GDCurvePath_Track = NewGDCurvePath_Track(); _ = result
-        /* Otherwise - statement - ForEachStmt */
+        for point := range Java_DesktopRange[[]float64](this.Paths.Get(name).Points) { _ = point;
+            result.Add(x * point[0], y * point[1])
+        }
         this.Paths.Put(name, result)
 }
 
 
 func (this *GDCurvePath) Assign(owner IGDGameLayer, name string, repeat bool) {
+owner = JavaDesktopDynamic(owner)
+
         this.Motions.Put(owner, NewGDCurvePath_Motion(this.Paths.Get(name), owner, repeat))
 }
 
 
 func (this *GDCurvePath) Position(owner IGDGameLayer, offset float64) {
+owner = JavaDesktopDynamic(owner)
+
         if this.Motions.ContainsKey(owner) {
             this.Motions.Get(owner).Offset = offset
         }
@@ -83,6 +92,8 @@ func (this *GDCurvePath) Position(owner IGDGameLayer, offset float64) {
 
 
 func (this *GDCurvePath) Accelerate(owner IGDGameLayer, target float64, amount float64) {
+owner = JavaDesktopDynamic(owner)
+
         if !this.Motions.ContainsKey(owner) {
             return
         }
@@ -93,17 +104,23 @@ func (this *GDCurvePath) Accelerate(owner IGDGameLayer, target float64, amount f
 
 
 func (this *GDCurvePath) Speed(owner IGDGameLayer) float64 {
-        return func() float64 { if this.Motions.ContainsKey(owner) { return this.Motions.Get(owner).Speed }; return 0 }()
+owner = JavaDesktopDynamic(owner)
+
+        return func() float64 { if this.Motions.ContainsKey(owner) { return this.Motions.Get(owner).Speed }; return 0.0 }()
 }
 
 
 func (this *GDCurvePath) Angle(owner IGDGameLayer) float64 {
-        return func() float64 { if this.Motions.ContainsKey(owner) { return this.Motions.Get(owner).Angle }; return 0 }()
+owner = JavaDesktopDynamic(owner)
+
+        return func() float64 { if this.Motions.ContainsKey(owner) { return this.Motions.Get(owner).Angle }; return 0.0 }()
 }
 
 
 // throws Exception
 func (this *GDCurvePath) Step(layer IGDGameLayer, delta int64) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Motions.ContainsKey(layer) {
             return
         }
@@ -113,15 +130,15 @@ func (this *GDCurvePath) Step(layer IGDGameLayer, delta int64) {
         var track *GDCurvePath_Track = motion.Track; _ = track
         motion.Offset += motion.Speed * float64(delta) / 1000.0
         if motion.Repeat {
-            motion.Offset -= math.Floor(float64(motion.Offset / float64(track.Length))) * float64(track.Length)
+            motion.Offset -= math.Floor(float64(motion.Offset / track.Length)) * track.Length
         } else {
-            motion.Offset = max(0, min(float64(track.Length), motion.Offset))
+            motion.Offset = max(0.0, min(track.Length, motion.Offset))
         }
         var high int = track.Points.Size() - 1; _ = high
         var low int = 0; _ = low
         for high - low > 1 {
             var middle int = (high + low) / 2; _ = middle
-            if track.Points.Get(middle)[2] < motion.Offset {
+            if Java_CollectionValue[[]float64](track.Points.Get(middle))[2] < motion.Offset {
                 low = middle
             } else {
                 high = middle
@@ -129,7 +146,7 @@ func (this *GDCurvePath) Step(layer IGDGameLayer, delta int64) {
         }
         var a []float64 = Java_CollectionValue[[]float64](track.Points.Get(low)); _ = a
         var b []float64 = Java_CollectionValue[[]float64](track.Points.Get(high)); _ = b
-        var t float64 = (motion.Offset - a[2]) / float64(max(0.000001, b[2] - a[2])); _ = t
+        var t float64 = (motion.Offset - a[2]) / max(0.000001, b[2] - a[2]); _ = t
         motion.Angle = (float64(math.Atan2(float64(b[1] - a[1]), float64(b[0] - a[0]))) * 180 / math.Pi) + float64((func() int { if motion.Speed < 0.0 { return 180 }; return 0 }()))
         if motion.Angle < 0.0 {
             motion.Angle += 360.0
@@ -159,7 +176,10 @@ func (this *GDCurvePath_Track) initFields() {
 }
 
 func NewGDCurvePath_Track() *GDCurvePath_Track {
-    this := &GDCurvePath_Track{}
+javaObject := new(GDCurvePath_Track)
+ return JavaInit_NewGDCurvePath_Track(javaObject, javaObject) }
+func JavaInit_NewGDCurvePath_Track(this *GDCurvePath_Track, javaSelf any) *GDCurvePath_Track {
+    
     this.initFields()
     return this
 }
@@ -167,11 +187,11 @@ func NewGDCurvePath_Track() *GDCurvePath_Track {
 
     func (this *GDCurvePath_Track) Add(x float64, y float64) {
             if !this.Points.IsEmpty() {
-                this.Length = int(float64(this.Length) + math.Hypot(float64(x - this.X), float64(y - this.Y)))
+                this.Length += math.Hypot(float64(x - this.X), float64(y - this.Y))
             }
             this.X = x
             this.Y = y
-            this.Points.Add([]float64{x, y, float64(this.Length)})
+            this.Points.Add([]float64{x, y, this.Length})
     }
     
 
@@ -203,7 +223,7 @@ func NewGDCurvePath_Track() *GDCurvePath_Track {
                     mode = first
                     index++
                     if mode == 'z' || mode == 'Z' {
-                        this.Add(this.Points.Get(0)[0], this.Points.Get(0)[1])
+                        this.Add(Java_CollectionValue[[]float64](this.Points.Get(0))[0], Java_CollectionValue[[]float64](this.Points.Get(0))[1])
                     }
                     continue
                 }
@@ -242,11 +262,11 @@ func NewGDCurvePath_Track() *GDCurvePath_Track {
                         }
                         break
                     default:
-                        panic(errors.New(fmt.Sprint("Unsupported SVG command " + string(rune(mode)))))
+                        panic(errors.New(JavaDesktopString("Unsupported SVG command " + string(rune(mode)))))
                 }
             }
-            if count != 0 || this.Length == 0 {
-                panic(errors.New(fmt.Sprint("Incomplete SVG path")))
+            if count != 0 || this.Length == 0.0 {
+                panic(errors.New(JavaDesktopString("Incomplete SVG path")))
             }
     }
 
@@ -277,11 +297,18 @@ func (this *GDCurvePath_Motion) initFields() {
     
 
     func NewGDCurvePath_Motion(track *GDCurvePath_Track, layer IGDGameLayer, repeat bool) *GDCurvePath_Motion {
-        this := &GDCurvePath_Motion{}
+layer = JavaDesktopDynamic(layer)
+
+javaObject := new(GDCurvePath_Motion)
+ return JavaInit_NewGDCurvePath_Motion(javaObject, javaObject, track, layer, repeat) }
+func JavaInit_NewGDCurvePath_Motion(this *GDCurvePath_Motion, javaSelf any, track *GDCurvePath_Track, layer IGDGameLayer, repeat bool) *GDCurvePath_Motion {
+layer = JavaDesktopDynamic(layer)
+
+        
         this.initFields()
             this.Track = track
-            this.X = layer.GetXP() - track.Points.Get(0)[0]
-            this.Y = layer.GetYP() - track.Points.Get(0)[1]
+            this.X = float64(layer.GetXP()) - Java_CollectionValue[[]float64](track.Points.Get(0))[0]
+            this.Y = float64(layer.GetYP()) - Java_CollectionValue[[]float64](track.Points.Get(0))[1]
             this.Repeat = repeat
         return this
     }

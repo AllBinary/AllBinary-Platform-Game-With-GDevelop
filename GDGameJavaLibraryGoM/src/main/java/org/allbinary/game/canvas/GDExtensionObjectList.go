@@ -56,7 +56,22 @@ func (this *GDExtensionObjectList) initFields() {
 
 
 func NewGDExtensionObjectList(layout int, name string, objects IGDObjectFactory, layers IGDGameLayerFactory, instances IBasicArrayList, width int, height int, scale float32) *GDExtensionObjectList {
-    this := &GDExtensionObjectList{}
+instances = JavaDesktopDynamic(instances)
+
+objects = JavaDesktopDynamic(objects)
+
+layers = JavaDesktopDynamic(layers)
+
+javaObject := new(GDExtensionObjectList)
+ return JavaInit_NewGDExtensionObjectList(javaObject, javaObject, layout, name, objects, layers, instances, width, height, scale) }
+func JavaInit_NewGDExtensionObjectList(this *GDExtensionObjectList, javaSelf any, layout int, name string, objects IGDObjectFactory, layers IGDGameLayerFactory, instances IBasicArrayList, width int, height int, scale float32) *GDExtensionObjectList {
+instances = JavaDesktopDynamic(instances)
+
+objects = JavaDesktopDynamic(objects)
+
+layers = JavaDesktopDynamic(layers)
+
+    
     this.initFields()
         this.Layout = layout
         this.Name = name
@@ -95,6 +110,8 @@ func (this *GDExtensionObjectList) CreateGrid(state *GDInstructionState, rows in
 
 // throws Exception
 func (this *GDExtensionObjectList) Fill(state *GDInstructionState, target IGDObject, rowSpacing float64, columnSpacing float64, layer string, depth int) {
+target = JavaDesktopDynamic(target)
+
         var stepX float64 = float64(this.Width) + columnSpacing; _ = stepX
         var stepY float64 = float64(this.Height) + rowSpacing; _ = stepY
         if stepX <= 0.0 || stepY <= 0.0 {
@@ -115,7 +132,7 @@ func (this *GDExtensionObjectList) Fill(state *GDInstructionState, target IGDObj
 
 // throws Exception
 func (this *GDExtensionObjectList) Create(state *GDInstructionState, x int, y int, layer string) IGDGameLayer {
-        return this.CreateSized(state, x, y, layer, this.Width, this.Height, GDObject_NO_SHARED_FRAME)
+        return this.CreateSized(state, x, y, layer, this.Width, this.Height, (*GDObject_NO_SHARED_FRAME_Access()))
 }
 
 
@@ -126,7 +143,7 @@ func (this *GDExtensionObjectList) CreateSized(state *GDInstructionState, x int,
         anyType.Set("", x, y, state.CreationDepth(layer))
         anyType.GDObject_().GdLayerName = layer
         anyType.GDObject_().PlacementDepthBase = state.LayerDepthOffset(layer)
-        var instance IGDGameLayer = this.Layers.Create(this.Layout, this.Name + "_extension_" + fmt.Sprint(Java_PostIncrement(&this.Sequence)), anyType, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = instance
+        var instance IGDGameLayer = this.Layers.Create(this.Layout, this.Name + "_extension_" + JavaDesktopString(Java_PostIncrement(&this.Sequence)), anyType, this.Scale, this.Scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = instance
         instance.SetAllBinaryGameLayerManager(state.LayerManager)
         instance.UpdateGDObject(0)
         this.Instances.Add(instance)

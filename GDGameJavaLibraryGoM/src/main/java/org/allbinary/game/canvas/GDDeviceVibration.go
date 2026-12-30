@@ -37,12 +37,12 @@ type GDDeviceVibration struct {
     LastPulseField int
 }
 
-var GDDeviceVibration_Output *Output = NewOutput()
+var GDDeviceVibration_Output *Output 
 var GDDeviceVibration_PlatformInstalled bool
-var GDDeviceVibration_EMPTY []int = make([]int, 0)
+var GDDeviceVibration_EMPTY []int 
 
 func (this *GDDeviceVibration) initFields() {
-    this.Pattern = GDDeviceVibration_EMPTY
+    this.Pattern = (*GDDeviceVibration_EMPTY_Access())
     
     
     
@@ -50,21 +50,30 @@ func (this *GDDeviceVibration) initFields() {
 }
 
 func NewGDDeviceVibration() *GDDeviceVibration {
-    this := &GDDeviceVibration{}
+javaObject := new(GDDeviceVibration)
+ return JavaInit_NewGDDeviceVibration(javaObject, javaObject) }
+func JavaInit_NewGDDeviceVibration(this *GDDeviceVibration, javaSelf any) *GDDeviceVibration {
+GDDeviceVibration_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDDeviceVibration_InstallPlatform(output *Output) {
-        GDDeviceVibration_Output = output
+GDDeviceVibration_EnsureInitialized()
+
+        (*GDDeviceVibration_Output_Access()) = output
         GDDeviceVibration_PlatformInstalled = true
 }
 
 
 func GDDeviceVibration_InstallDisplay(output *Output) {
+GDDeviceVibration_EnsureInitialized()
+
         if !GDDeviceVibration_PlatformInstalled {
-            GDDeviceVibration_Output = output
+            (*GDDeviceVibration_Output_Access()) = output
         }
 }
 
@@ -86,9 +95,9 @@ func (this *GDDeviceVibration) Active() bool {
 
 func (this *GDDeviceVibration) Stop() {
         if this.Active() {
-            GDDeviceVibration_Output.Vibrate(0)
+            (*GDDeviceVibration_Output_Access()).Vibrate(0)
         }
-        this.Pattern = GDDeviceVibration_EMPTY
+        this.Pattern = (*GDDeviceVibration_EMPTY_Access())
         this.Index = 0
         this.Remaining = 0
 }
@@ -103,7 +112,7 @@ func (this *GDDeviceVibration) Start(duration int) {
 
 
 func (this *GDDeviceVibration) StartPattern(text string) {
-        var parts []string = strings.Split(text, ); _ = parts
+        var parts []string = strings.SplitN(text, ",", -1); _ = parts
         var values []int = make([]int, len(parts)); _ = values
         for i := int(0); i < len(parts); i++ {
             if tryControl1 := func() (tryControl1 int) {
@@ -174,7 +183,7 @@ func (this *GDDeviceVibration) Advance_2(elapsed int64, starting bool) {
         if (this.Index & 1) == 0 && (previous != this.Index || starting) {
             this.PulseCountField++
             this.LastPulseField = this.Pattern[this.Index]
-            GDDeviceVibration_Output.Vibrate(this.Remaining)
+            (*GDDeviceVibration_Output_Access()).Vibrate(this.Remaining)
         }
 }
 
@@ -183,7 +192,10 @@ type Output struct {
 
 
 func NewOutput() *Output {
-    this := &Output{}
+javaObject := new(Output)
+ return JavaInit_NewOutput(javaObject, javaObject) }
+func JavaInit_NewOutput(this *Output, javaSelf any) *Output {
+    
     return this
 }
     
@@ -191,3 +203,13 @@ func NewOutput() *Output {
     func (this *Output) Vibrate(milliseconds int) {
     }
 
+
+var GDDeviceVibration_classInit JavaClassInit
+func GDDeviceVibration_EnsureInitialized() {
+GDDeviceVibration_classInit.Ensure(func() {
+GDDeviceVibration_Output = NewOutput()
+GDDeviceVibration_EMPTY = make([]int, 0)
+})
+}
+func GDDeviceVibration_Output_Access() **Output { GDDeviceVibration_EnsureInitialized(); return &GDDeviceVibration_Output }
+func GDDeviceVibration_EMPTY_Access() *[]int { GDDeviceVibration_EnsureInitialized(); return &GDDeviceVibration_EMPTY }

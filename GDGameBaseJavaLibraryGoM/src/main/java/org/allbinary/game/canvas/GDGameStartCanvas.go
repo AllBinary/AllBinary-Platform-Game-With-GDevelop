@@ -54,8 +54,19 @@ func (this *GDGameStartCanvas) initFields() {
 
 
 func NewGDGameStartCanvas(abeClientInformation AbeClientInformationInterface, commandListener CommandListener) *GDGameStartCanvas {
-    this := &GDGameStartCanvas{}
-        this.DemoCanvas = *NewDemoCanvas(abeClientInformation, commandListener, NewBasicHighScoresFactory(abeClientInformation, GDGameSoftwareInfo_GetInstance()), NullPaintable_GetInstance(), NullInitUpdatePaintable_GetInstance(), NewGDGameStaticInitializerFactory(), false)
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+commandListener = JavaDesktopDynamic(commandListener)
+
+javaObject := new(GDGameStartCanvas)
+ return JavaInit_NewGDGameStartCanvas(javaObject, javaObject, abeClientInformation, commandListener) }
+func JavaInit_NewGDGameStartCanvas(this *GDGameStartCanvas, javaSelf any, abeClientInformation AbeClientInformationInterface, commandListener CommandListener) *GDGameStartCanvas {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+commandListener = JavaDesktopDynamic(commandListener)
+
+    
+        JavaInit_NewDemoCanvas(&this.DemoCanvas, javaSelf, abeClientInformation, commandListener, NewBasicHighScoresFactory(abeClientInformation, GDGameSoftwareInfo_GetInstance()), NullPaintable_GetInstance(), NullInitUpdatePaintable_GetInstance(), NewGDGameStaticInitializerFactory(), false)
         this.initFields()
         this.SetWait(this.WAIT)
         GD0SpecialAnimation_GetInstance(this, AllBinaryGameLayerManager_GetNullInstance())

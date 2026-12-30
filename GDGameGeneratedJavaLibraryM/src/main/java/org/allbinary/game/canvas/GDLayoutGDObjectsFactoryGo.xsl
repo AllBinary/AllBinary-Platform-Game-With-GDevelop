@@ -16,8 +16,8 @@
 <xsl:param name="GD_DURATION"/>
 <xsl:param name="GD_FILE_NAME"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/></xsl:when>
-<xsl:when test="$index=1"><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/></xsl:when>
+<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/></xsl:when>
+<xsl:when test="$index=1"><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDLayoutGDObjectsFactory</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -85,7 +85,7 @@ type GD0GDObjectsFactory struct {
     EnemyGDObjectFactoryList IBasicArrayList
 }
 
-var GD0GDObjectsFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0GDObjectsFactory_Instance any 
 
 func (this *GD0GDObjectsFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -119,20 +119,29 @@ func (this *GD0GDObjectsFactory) initFields() {
 
 
 func GD0GDObjectsFactory_GetInstanceOrCreate() *GD0GDObjectsFactory {
-        if GD0GDObjectsFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0GDObjectsFactory_Instance = NewGD0GDObjectsFactory()
+GD0GDObjectsFactory_EnsureInitialized()
+
+        if (*GD0GDObjectsFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0GDObjectsFactory_Instance_Access()) = NewGD0GDObjectsFactory()
         }
-        return func() *GD0GDObjectsFactory { value := any(GD0GDObjectsFactory_Instance); if value == nil { var zero *GD0GDObjectsFactory; return zero }; return value.(*GD0GDObjectsFactory) }()
+        return func() *GD0GDObjectsFactory { value := any((*GD0GDObjectsFactory_Instance_Access())); if value == nil { var zero *GD0GDObjectsFactory; return zero }; return value.(*GD0GDObjectsFactory) }()
 }
 
 
 func GD0GDObjectsFactory_GetInstance() *GD0GDObjectsFactory {
-        return func() *GD0GDObjectsFactory { value := any(GD0GDObjectsFactory_Instance); if value == nil { var zero *GD0GDObjectsFactory; return zero }; return value.(*GD0GDObjectsFactory) }()
+GD0GDObjectsFactory_EnsureInitialized()
+
+        return func() *GD0GDObjectsFactory { value := any((*GD0GDObjectsFactory_Instance_Access())); if value == nil { var zero *GD0GDObjectsFactory; return zero }; return value.(*GD0GDObjectsFactory) }()
 }
 
 
 func NewGD0GDObjectsFactory() *GD0GDObjectsFactory {
-    this := &amp;GD0GDObjectsFactory{}
+javaObject := new(GD0GDObjectsFactory)
+ return JavaInit_NewGD0GDObjectsFactory(javaObject, javaObject) }
+func JavaInit_NewGD0GDObjectsFactory(this *GD0GDObjectsFactory, javaSelf any) *GD0GDObjectsFactory {
+GD0GDObjectsFactory_EnsureInitialized()
+
+    
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         this.EnemyGDObjectFactoryList.Add(this.Invader1GDObjectFactory)
@@ -151,7 +160,7 @@ func (this *GD0GDObjectsFactory) GetEnemyIndex(name string) int {
         } else if name == this.Globals.INVADER3_OBJECT_NAME {
             return 2
         }
-        panic(errors.New(fmt.Sprint("Missing index for Name: " + name)))
+        panic(errors.New(JavaDesktopString("Missing index for Name: " + name)))
 }
 
 
@@ -169,11 +178,13 @@ func (this *GD0GDObjectsFactory) GetEnemyName(name string) string {
         } else if (name == this.Globals.INVADER3_OBJECT_NAME) {
             return this.Globals.INVADER3_OBJECT_NAME
         }
-        panic(errors.New(fmt.Sprint("Missing Name: " + name)))
+        panic(errors.New(JavaDesktopString("Missing Name: " + name)))
 }
 
 //ObjectsGroups - GDObject
 type GD0GDObjectsFactory_Enemy struct {
+javaDesktopSelf any
+
     Outer *GD0GDObjectsFactory
     GDObject
     StringUtil *StringUtil
@@ -199,9 +210,16 @@ func (this *GD0GDObjectsFactory_Enemy) initFields() {
     
 
     func NewGD0GDObjectsFactory_Enemy(outer *GD0GDObjectsFactory, width int, height int, name string, type_ string) *GD0GDObjectsFactory_Enemy {
-        this := &amp;GD0GDObjectsFactory_Enemy{}
+javaObject := new(GD0GDObjectsFactory_Enemy)
+ return JavaInit_NewGD0GDObjectsFactory_Enemy(javaObject, javaObject, outer, width, height, name, type_) }
+func JavaInit_NewGD0GDObjectsFactory_Enemy(this *GD0GDObjectsFactory_Enemy, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string, type_ string) *GD0GDObjectsFactory_Enemy {
+this.javaDesktopSelf = javaSelf
+
+GD0GDObjectsFactory_EnsureInitialized()
+
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, type_)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, type_)
             this.initFields()
         return this
     }
@@ -231,9 +249,12 @@ func (this *Invader1) initFields() {
     
 
     func NewInvader1(outer *GD0GDObjectsFactory, width int, height int, name string) *Invader1 {
-        this := &amp;Invader1{}
+javaObject := new(Invader1)
+ return JavaInit_NewInvader1(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewInvader1(this *Invader1, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *Invader1 {
+        
         this.Outer = outer
-            this.GD0GDObjectsFactory_Enemy = *NewGD0GDObjectsFactory_Enemy(outer, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            JavaInit_NewGD0GDObjectsFactory_Enemy(&amp;this.GD0GDObjectsFactory_Enemy, javaSelf, outer, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -256,7 +277,7 @@ func (this *Invader1) initFields() {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -284,10 +305,17 @@ type Invader1GDObjectClassGDObjectFactory struct {
 
 
 func NewInvader1GDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *Invader1GDObjectClassGDObjectFactory {
-    this := &amp;Invader1GDObjectClassGDObjectFactory{}
+javaObject := new(Invader1GDObjectClassGDObjectFactory)
+ return JavaInit_NewInvader1GDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewInvader1GDObjectClassGDObjectFactory(this *Invader1GDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *Invader1GDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
-    return this
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>    return this
 }
     
 
@@ -315,9 +343,12 @@ func (this *Invader2) initFields() {
     
 
     func NewInvader2(outer *GD0GDObjectsFactory, width int, height int, name string) *Invader2 {
-        this := &amp;Invader2{}
+javaObject := new(Invader2)
+ return JavaInit_NewInvader2(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewInvader2(this *Invader2, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *Invader2 {
+        
         this.Outer = outer
-            this.GD0GDObjectsFactory_Enemy = *NewGD0GDObjectsFactory_Enemy(outer, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            JavaInit_NewGD0GDObjectsFactory_Enemy(&amp;this.GD0GDObjectsFactory_Enemy, javaSelf, outer, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -330,11 +361,7 @@ func (this *Invader2) initFields() {
 
     func (this *Invader2) GetAnimation(animationName string) string {
             var size int = len(this.ANIMATION_NAMES); _ = size
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>            for index := int(0); index &lt; size; index++ {
+            for index := int(0); index &lt; size; index++ {
                 if this.ANIMATION_NAMES[index] == animationName {
                     return this.ANIMATION_NAMES[index]
                 }
@@ -344,7 +371,7 @@ func (this *Invader2) initFields() {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -372,9 +399,12 @@ type Invader2GDObjectClassGDObjectFactory struct {
 
 
 func NewInvader2GDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *Invader2GDObjectClassGDObjectFactory {
-    this := &amp;Invader2GDObjectClassGDObjectFactory{}
+javaObject := new(Invader2GDObjectClassGDObjectFactory)
+ return JavaInit_NewInvader2GDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewInvader2GDObjectClassGDObjectFactory(this *Invader2GDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *Invader2GDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -403,9 +433,12 @@ func (this *Invader3) initFields() {
     
 
     func NewInvader3(outer *GD0GDObjectsFactory, width int, height int, name string) *Invader3 {
-        this := &amp;Invader3{}
+javaObject := new(Invader3)
+ return JavaInit_NewInvader3(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewInvader3(this *Invader3, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *Invader3 {
+        
         this.Outer = outer
-            this.GD0GDObjectsFactory_Enemy = *NewGD0GDObjectsFactory_Enemy(outer, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            JavaInit_NewGD0GDObjectsFactory_Enemy(&amp;this.GD0GDObjectsFactory_Enemy, javaSelf, outer, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -428,7 +461,7 @@ func (this *Invader3) initFields() {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -456,9 +489,12 @@ type Invader3GDObjectClassGDObjectFactory struct {
 
 
 func NewInvader3GDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *Invader3GDObjectClassGDObjectFactory {
-    this := &amp;Invader3GDObjectClassGDObjectFactory{}
+javaObject := new(Invader3GDObjectClassGDObjectFactory)
+ return JavaInit_NewInvader3GDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewInvader3GDObjectClassGDObjectFactory(this *Invader3GDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *Invader3GDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -492,9 +528,12 @@ func (this *Ship) initFields() {
     
 
     func NewShip(outer *GD0GDObjectsFactory, width int, height int, name string) *Ship {
-        this := &amp;Ship{}
+javaObject := new(Ship)
+ return JavaInit_NewShip(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewShip(this *Ship, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *Ship {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -517,7 +556,7 @@ func (this *Ship) initFields() {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -545,9 +584,12 @@ type ShipGDObjectClassGDObjectFactory struct {
 
 
 func NewShipGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *ShipGDObjectClassGDObjectFactory {
-    this := &amp;ShipGDObjectClassGDObjectFactory{}
+javaObject := new(ShipGDObjectClassGDObjectFactory)
+ return JavaInit_NewShipGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewShipGDObjectClassGDObjectFactory(this *ShipGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *ShipGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -581,9 +623,18 @@ func (this *GD0GDObjectsFactory_Background) initFields() {
     
 
     func NewGD0GDObjectsFactory_Background(outer *GD0GDObjectsFactory, width int, height int, name string) *GD0GDObjectsFactory_Background {
-        this := &amp;GD0GDObjectsFactory_Background{}
+javaObject := new(GD0GDObjectsFactory_Background)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text> return JavaInit_NewGD0GDObjectsFactory_Background(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewGD0GDObjectsFactory_Background(this *GD0GDObjectsFactory_Background, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *GD0GDObjectsFactory_Background {
+GD0GDObjectsFactory_EnsureInitialized()
+
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -606,7 +657,7 @@ func (this *GD0GDObjectsFactory_Background) initFields() {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -634,9 +685,14 @@ type GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory struct {
 
 
 func NewGD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory {
-    this := &amp;GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory{}
+javaObject := new(GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory)
+ return JavaInit_NewGD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewGD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory(this *GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *GD0GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory {
+GD0GDObjectsFactory_EnsureInitialized()
+
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -665,18 +721,19 @@ func (this *GD0GDObjectsFactory_Bullet) initFields() {
     
 
     func (this *GD0GDObjectsFactory_Bullet) Reset() {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>            this.InitialVariables.Reset()
+            this.InitialVariables.Reset()
     }
     
 
     func NewGD0GDObjectsFactory_Bullet(outer *GD0GDObjectsFactory, width int, height int, name string) *GD0GDObjectsFactory_Bullet {
-        this := &amp;GD0GDObjectsFactory_Bullet{}
+javaObject := new(GD0GDObjectsFactory_Bullet)
+ return JavaInit_NewGD0GDObjectsFactory_Bullet(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewGD0GDObjectsFactory_Bullet(this *GD0GDObjectsFactory_Bullet, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *GD0GDObjectsFactory_Bullet {
+GD0GDObjectsFactory_EnsureInitialized()
+
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -699,7 +756,7 @@ func (this *GD0GDObjectsFactory_Bullet) initFields() {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -727,9 +784,12 @@ type BulletGDObjectClassGDObjectFactory struct {
 
 
 func NewBulletGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *BulletGDObjectClassGDObjectFactory {
-    this := &amp;BulletGDObjectClassGDObjectFactory{}
+javaObject := new(BulletGDObjectClassGDObjectFactory)
+ return JavaInit_NewBulletGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewBulletGDObjectClassGDObjectFactory(this *BulletGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *BulletGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -763,9 +823,12 @@ func (this *Left) initFields() {
     
 
     func NewLeft(outer *GD0GDObjectsFactory, width int, height int, name string) *Left {
-        this := &amp;Left{}
+javaObject := new(Left)
+ return JavaInit_NewLeft(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewLeft(this *Left, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *Left {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -788,7 +851,7 @@ func (this *Left) initFields() {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -816,9 +879,12 @@ type LeftGDObjectClassGDObjectFactory struct {
 
 
 func NewLeftGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *LeftGDObjectClassGDObjectFactory {
-    this := &amp;LeftGDObjectClassGDObjectFactory{}
+javaObject := new(LeftGDObjectClassGDObjectFactory)
+ return JavaInit_NewLeftGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewLeftGDObjectClassGDObjectFactory(this *LeftGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *LeftGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -852,9 +918,16 @@ func (this *Right) initFields() {
     
 
     func NewRight(outer *GD0GDObjectsFactory, width int, height int, name string) *Right {
-        this := &amp;Right{}
+javaObject := new(Right)
+ return JavaInit_NewRight(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewRight(this *Right, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *Right {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -877,7 +950,7 @@ func (this *Right) initFields() {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -905,9 +978,12 @@ type RightGDObjectClassGDObjectFactory struct {
 
 
 func NewRightGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *RightGDObjectClassGDObjectFactory {
-    this := &amp;RightGDObjectClassGDObjectFactory{}
+javaObject := new(RightGDObjectClassGDObjectFactory)
+ return JavaInit_NewRightGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewRightGDObjectClassGDObjectFactory(this *RightGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *RightGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -941,9 +1017,12 @@ func (this *Fire) initFields() {
     
 
     func NewFire(outer *GD0GDObjectsFactory, width int, height int, name string) *Fire {
-        this := &amp;Fire{}
+javaObject := new(Fire)
+ return JavaInit_NewFire(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewFire(this *Fire, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *Fire {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -966,7 +1045,7 @@ func (this *Fire) initFields() {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -994,9 +1073,12 @@ type FireGDObjectClassGDObjectFactory struct {
 
 
 func NewFireGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *FireGDObjectClassGDObjectFactory {
-    this := &amp;FireGDObjectClassGDObjectFactory{}
+javaObject := new(FireGDObjectClassGDObjectFactory)
+ return JavaInit_NewFireGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewFireGDObjectClassGDObjectFactory(this *FireGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *FireGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -1016,11 +1098,7 @@ type ScoreTEXT struct {
 
 
 func (this *ScoreTEXT) initFields() {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
 }
@@ -1032,9 +1110,12 @@ func (this *ScoreTEXT) initFields() {
     
 
     func NewScoreTEXT(outer *GD0GDObjectsFactory, width int, height int, name string) *ScoreTEXT {
-        this := &amp;ScoreTEXT{}
+javaObject := new(ScoreTEXT)
+ return JavaInit_NewScoreTEXT(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewScoreTEXT(this *ScoreTEXT, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *ScoreTEXT {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, StringUtil_GetInstance().EMPTY_STRING)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, StringUtil_GetInstance().EMPTY_STRING)
             this.initFields()
         return this
     }
@@ -1046,9 +1127,12 @@ type ScoreTEXTGDObjectClassGDObjectFactory struct {
 
 
 func NewScoreTEXTGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *ScoreTEXTGDObjectClassGDObjectFactory {
-    this := &amp;ScoreTEXTGDObjectClassGDObjectFactory{}
+javaObject := new(ScoreTEXTGDObjectClassGDObjectFactory)
+ return JavaInit_NewScoreTEXTGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewScoreTEXTGDObjectClassGDObjectFactory(this *ScoreTEXTGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *ScoreTEXTGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -1080,9 +1164,12 @@ func (this *ScoreNUM) initFields() {
     
 
     func NewScoreNUM(outer *GD0GDObjectsFactory, width int, height int, name string) *ScoreNUM {
-        this := &amp;ScoreNUM{}
+javaObject := new(ScoreNUM)
+ return JavaInit_NewScoreNUM(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewScoreNUM(this *ScoreNUM, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *ScoreNUM {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, StringUtil_GetInstance().EMPTY_STRING)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, StringUtil_GetInstance().EMPTY_STRING)
             this.initFields()
         return this
     }
@@ -1094,9 +1181,12 @@ type ScoreNUMGDObjectClassGDObjectFactory struct {
 
 
 func NewScoreNUMGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *ScoreNUMGDObjectClassGDObjectFactory {
-    this := &amp;ScoreNUMGDObjectClassGDObjectFactory{}
+javaObject := new(ScoreNUMGDObjectClassGDObjectFactory)
+ return JavaInit_NewScoreNUMGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewScoreNUMGDObjectClassGDObjectFactory(this *ScoreNUMGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *ScoreNUMGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -1130,9 +1220,12 @@ func (this *UFO) initFields() {
     
 
     func NewUFO(outer *GD0GDObjectsFactory, width int, height int, name string) *UFO {
-        this := &amp;UFO{}
+javaObject := new(UFO)
+ return JavaInit_NewUFO(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewUFO(this *UFO, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *UFO {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -1151,11 +1244,15 @@ func (this *UFO) initFields() {
                 }
             }
             for index := int(0); index &lt; size; index++ {
-                if this.TsUtil.CompareTo(this.ANIMATION_NAMES[index], animationName) == 0 {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>                if this.TsUtil.CompareTo(this.ANIMATION_NAMES[index], animationName) == 0 {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -1183,9 +1280,12 @@ type UFOGDObjectClassGDObjectFactory struct {
 
 
 func NewUFOGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *UFOGDObjectClassGDObjectFactory {
-    this := &amp;UFOGDObjectClassGDObjectFactory{}
+javaObject := new(UFOGDObjectClassGDObjectFactory)
+ return JavaInit_NewUFOGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewUFOGDObjectClassGDObjectFactory(this *UFOGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *UFOGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -1219,9 +1319,12 @@ func (this *Bomb) initFields() {
     
 
     func NewBomb(outer *GD0GDObjectsFactory, width int, height int, name string) *Bomb {
-        this := &amp;Bomb{}
+javaObject := new(Bomb)
+ return JavaInit_NewBomb(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewBomb(this *Bomb, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *Bomb {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -1244,7 +1347,7 @@ func (this *Bomb) initFields() {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -1272,9 +1375,12 @@ type BombGDObjectClassGDObjectFactory struct {
 
 
 func NewBombGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *BombGDObjectClassGDObjectFactory {
-    this := &amp;BombGDObjectClassGDObjectFactory{}
+javaObject := new(BombGDObjectClassGDObjectFactory)
+ return JavaInit_NewBombGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewBombGDObjectClassGDObjectFactory(this *BombGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *BombGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -1306,9 +1412,12 @@ func (this *Count) initFields() {
     
 
     func NewCount(outer *GD0GDObjectsFactory, width int, height int, name string) *Count {
-        this := &amp;Count{}
+javaObject := new(Count)
+ return JavaInit_NewCount(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewCount(this *Count, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *Count {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, StringUtil_GetInstance().EMPTY_STRING)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, StringUtil_GetInstance().EMPTY_STRING)
             this.initFields()
         return this
     }
@@ -1320,9 +1429,12 @@ type CountGDObjectClassGDObjectFactory struct {
 
 
 func NewCountGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *CountGDObjectClassGDObjectFactory {
-    this := &amp;CountGDObjectClassGDObjectFactory{}
+javaObject := new(CountGDObjectClassGDObjectFactory)
+ return JavaInit_NewCountGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewCountGDObjectClassGDObjectFactory(this *CountGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *CountGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -1354,9 +1466,12 @@ func (this *BombTextNUM) initFields() {
     
 
     func NewBombTextNUM(outer *GD0GDObjectsFactory, width int, height int, name string) *BombTextNUM {
-        this := &amp;BombTextNUM{}
+javaObject := new(BombTextNUM)
+ return JavaInit_NewBombTextNUM(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewBombTextNUM(this *BombTextNUM, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *BombTextNUM {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, StringUtil_GetInstance().EMPTY_STRING)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, StringUtil_GetInstance().EMPTY_STRING)
             this.initFields()
         return this
     }
@@ -1368,9 +1483,12 @@ type BombTextNUMGDObjectClassGDObjectFactory struct {
 
 
 func NewBombTextNUMGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *BombTextNUMGDObjectClassGDObjectFactory {
-    this := &amp;BombTextNUMGDObjectClassGDObjectFactory{}
+javaObject := new(BombTextNUMGDObjectClassGDObjectFactory)
+ return JavaInit_NewBombTextNUMGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewBombTextNUMGDObjectClassGDObjectFactory(this *BombTextNUMGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *BombTextNUMGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -1393,11 +1511,7 @@ type Base struct {
 func (this *Base) initFields() {
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.StringUtil = StringUtil_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>        this.TsUtil = TsUtil_GetInstance()
+        this.TsUtil = TsUtil_GetInstance()
         this.ANIMATION_NAMES = []string{}
 }
     
@@ -1408,9 +1522,12 @@ func (this *Base) initFields() {
     
 
     func NewBase(outer *GD0GDObjectsFactory, width int, height int, name string) *Base {
-        this := &amp;Base{}
+javaObject := new(Base)
+ return JavaInit_NewBase(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewBase(this *Base, javaSelf any, outer *GD0GDObjectsFactory, width int, height int, name string) *Base {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, GD0SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -1433,7 +1550,7 @@ func (this *Base) initFields() {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -1445,7 +1562,11 @@ func (this *Base) initFields() {
                         this.Animation = index
                         return true
                     } else if len(this.ANIMATION_NAMES) == 1 {
-                        return true
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>                        return true
                     } else {
                         return false
                     }
@@ -1461,9 +1582,12 @@ type BaseGDObjectClassGDObjectFactory struct {
 
 
 func NewBaseGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *BaseGDObjectClassGDObjectFactory {
-    this := &amp;BaseGDObjectClassGDObjectFactory{}
+javaObject := new(BaseGDObjectClassGDObjectFactory)
+ return JavaInit_NewBaseGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewBaseGDObjectClassGDObjectFactory(this *BaseGDObjectClassGDObjectFactory, javaSelf any, outer *GD0GDObjectsFactory) *BaseGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -1472,10 +1596,21 @@ func NewBaseGDObjectClassGDObjectFactory(outer *GD0GDObjectsFactory) *BaseGDObje
             return NewBase(this.Outer, width, height, name)
     }
 
+
+var GD0GDObjectsFactory_classInit JavaClassInit
+func GD0GDObjectsFactory_EnsureInitialized() {
+GD0GDObjectsFactory_classInit.Ensure(func() {
+GD0GDObjectsFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0GDObjectsFactory_Instance_Access() *any { GD0GDObjectsFactory_EnsureInitialized(); return &amp;GD0GDObjectsFactory_Instance }
+
+func (this *GD0GDObjectsFactory_Enemy) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GD0GDObjectsFactory_Enemy) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment5">
+<xsl:template name="fragment6">
 <xsl:text>/*
  *objectsGroupsAsString=,
  */
@@ -1528,7 +1663,7 @@ type GD1GDObjectsFactory struct {
     Instruction1bGDObjectFactory IGDObjectFactory
 }
 
-var GD1GDObjectsFactory_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1GDObjectsFactory_Instance any 
 
 func (this *GD1GDObjectsFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -1550,20 +1685,29 @@ func (this *GD1GDObjectsFactory) initFields() {
 
 
 func GD1GDObjectsFactory_GetInstanceOrCreate() *GD1GDObjectsFactory {
-        if GD1GDObjectsFactory_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1GDObjectsFactory_Instance = NewGD1GDObjectsFactory()
+GD1GDObjectsFactory_EnsureInitialized()
+
+        if (*GD1GDObjectsFactory_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1GDObjectsFactory_Instance_Access()) = NewGD1GDObjectsFactory()
         }
-        return func() *GD1GDObjectsFactory { value := any(GD1GDObjectsFactory_Instance); if value == nil { var zero *GD1GDObjectsFactory; return zero }; return value.(*GD1GDObjectsFactory) }()
+        return func() *GD1GDObjectsFactory { value := any((*GD1GDObjectsFactory_Instance_Access())); if value == nil { var zero *GD1GDObjectsFactory; return zero }; return value.(*GD1GDObjectsFactory) }()
 }
 
 
 func GD1GDObjectsFactory_GetInstance() *GD1GDObjectsFactory {
-        return func() *GD1GDObjectsFactory { value := any(GD1GDObjectsFactory_Instance); if value == nil { var zero *GD1GDObjectsFactory; return zero }; return value.(*GD1GDObjectsFactory) }()
+GD1GDObjectsFactory_EnsureInitialized()
+
+        return func() *GD1GDObjectsFactory { value := any((*GD1GDObjectsFactory_Instance_Access())); if value == nil { var zero *GD1GDObjectsFactory; return zero }; return value.(*GD1GDObjectsFactory) }()
 }
 
 
 func NewGD1GDObjectsFactory() *GD1GDObjectsFactory {
-    this := &amp;GD1GDObjectsFactory{}
+javaObject := new(GD1GDObjectsFactory)
+ return JavaInit_NewGD1GDObjectsFactory(javaObject, javaObject) }
+func JavaInit_NewGD1GDObjectsFactory(this *GD1GDObjectsFactory, javaSelf any) *GD1GDObjectsFactory {
+GD1GDObjectsFactory_EnsureInitialized()
+
+    
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.CONSTRUCTOR)
@@ -1586,9 +1730,14 @@ func (this *GD1GDObjectsFactory_Enemy) initFields() {
     
 
     func NewGD1GDObjectsFactory_Enemy(outer *GD1GDObjectsFactory, width int, height int, name string, type_ string) *GD1GDObjectsFactory_Enemy {
-        this := &amp;GD1GDObjectsFactory_Enemy{}
+javaObject := new(GD1GDObjectsFactory_Enemy)
+ return JavaInit_NewGD1GDObjectsFactory_Enemy(javaObject, javaObject, outer, width, height, name, type_) }
+func JavaInit_NewGD1GDObjectsFactory_Enemy(this *GD1GDObjectsFactory_Enemy, javaSelf any, outer *GD1GDObjectsFactory, width int, height int, name string, type_ string) *GD1GDObjectsFactory_Enemy {
+GD1GDObjectsFactory_EnsureInitialized()
+
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, type_)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, type_)
             this.initFields()
         return this
     }
@@ -1623,9 +1772,14 @@ func (this *GD1GDObjectsFactory_Background) initFields() {
     
 
     func NewGD1GDObjectsFactory_Background(outer *GD1GDObjectsFactory, width int, height int, name string) *GD1GDObjectsFactory_Background {
-        this := &amp;GD1GDObjectsFactory_Background{}
+javaObject := new(GD1GDObjectsFactory_Background)
+ return JavaInit_NewGD1GDObjectsFactory_Background(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewGD1GDObjectsFactory_Background(this *GD1GDObjectsFactory_Background, javaSelf any, outer *GD1GDObjectsFactory, width int, height int, name string) *GD1GDObjectsFactory_Background {
+GD1GDObjectsFactory_EnsureInitialized()
+
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, GD1SpecialAnimationGlobals_GetInstance().SPRITE)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, GD1SpecialAnimationGlobals_GetInstance().SPRITE)
             this.initFields()
         return this
     }
@@ -1648,7 +1802,7 @@ func (this *GD1GDObjectsFactory_Background) initFields() {
                     return this.ANIMATION_NAMES[index]
                 }
             }
-            panic(errors.New(fmt.Sprint(animationName)))
+            panic(errors.New(JavaDesktopString(animationName)))
     }
     
 
@@ -1676,9 +1830,14 @@ type GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory struct {
 
 
 func NewGD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory(outer *GD1GDObjectsFactory) *GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory {
-    this := &amp;GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory{}
+javaObject := new(GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory)
+ return JavaInit_NewGD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewGD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory(this *GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory, javaSelf any, outer *GD1GDObjectsFactory) *GD1GDObjectsFactory_BackgroundGDObjectClassGDObjectFactory {
+GD1GDObjectsFactory_EnsureInitialized()
+
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -1710,9 +1869,12 @@ func (this *Title) initFields() {
     
 
     func NewTitle(outer *GD1GDObjectsFactory, width int, height int, name string) *Title {
-        this := &amp;Title{}
+javaObject := new(Title)
+ return JavaInit_NewTitle(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewTitle(this *Title, javaSelf any, outer *GD1GDObjectsFactory, width int, height int, name string) *Title {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, StringUtil_GetInstance().EMPTY_STRING)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, StringUtil_GetInstance().EMPTY_STRING)
             this.initFields()
         return this
     }
@@ -1724,9 +1886,12 @@ type TitleGDObjectClassGDObjectFactory struct {
 
 
 func NewTitleGDObjectClassGDObjectFactory(outer *GD1GDObjectsFactory) *TitleGDObjectClassGDObjectFactory {
-    this := &amp;TitleGDObjectClassGDObjectFactory{}
+javaObject := new(TitleGDObjectClassGDObjectFactory)
+ return JavaInit_NewTitleGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewTitleGDObjectClassGDObjectFactory(this *TitleGDObjectClassGDObjectFactory, javaSelf any, outer *GD1GDObjectsFactory) *TitleGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -1758,9 +1923,16 @@ func (this *Instruction1) initFields() {
     
 
     func NewInstruction1(outer *GD1GDObjectsFactory, width int, height int, name string) *Instruction1 {
-        this := &amp;Instruction1{}
+javaObject := new(Instruction1)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text> return JavaInit_NewInstruction1(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewInstruction1(this *Instruction1, javaSelf any, outer *GD1GDObjectsFactory, width int, height int, name string) *Instruction1 {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, StringUtil_GetInstance().EMPTY_STRING)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, StringUtil_GetInstance().EMPTY_STRING)
             this.initFields()
         return this
     }
@@ -1772,9 +1944,12 @@ type Instruction1GDObjectClassGDObjectFactory struct {
 
 
 func NewInstruction1GDObjectClassGDObjectFactory(outer *GD1GDObjectsFactory) *Instruction1GDObjectClassGDObjectFactory {
-    this := &amp;Instruction1GDObjectClassGDObjectFactory{}
+javaObject := new(Instruction1GDObjectClassGDObjectFactory)
+ return JavaInit_NewInstruction1GDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewInstruction1GDObjectClassGDObjectFactory(this *Instruction1GDObjectClassGDObjectFactory, javaSelf any, outer *GD1GDObjectsFactory) *Instruction1GDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -1806,9 +1981,12 @@ func (this *Instruction2) initFields() {
     
 
     func NewInstruction2(outer *GD1GDObjectsFactory, width int, height int, name string) *Instruction2 {
-        this := &amp;Instruction2{}
+javaObject := new(Instruction2)
+ return JavaInit_NewInstruction2(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewInstruction2(this *Instruction2, javaSelf any, outer *GD1GDObjectsFactory, width int, height int, name string) *Instruction2 {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, StringUtil_GetInstance().EMPTY_STRING)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, StringUtil_GetInstance().EMPTY_STRING)
             this.initFields()
         return this
     }
@@ -1820,19 +1998,18 @@ type Instruction2GDObjectClassGDObjectFactory struct {
 
 
 func NewInstruction2GDObjectClassGDObjectFactory(outer *GD1GDObjectsFactory) *Instruction2GDObjectClassGDObjectFactory {
-    this := &amp;Instruction2GDObjectClassGDObjectFactory{}
+javaObject := new(Instruction2GDObjectClassGDObjectFactory)
+ return JavaInit_NewInstruction2GDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewInstruction2GDObjectClassGDObjectFactory(this *Instruction2GDObjectClassGDObjectFactory, javaSelf any, outer *GD1GDObjectsFactory) *Instruction2GDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
 
     func (this *Instruction2GDObjectClassGDObjectFactory) Get(width int, height int, name string) IGDObject {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>            return NewInstruction2(this.Outer, width, height, name)
+            return NewInstruction2(this.Outer, width, height, name)
     }
 
 //Generic GDObject
@@ -1858,9 +2035,12 @@ func (this *Instruction1b) initFields() {
     
 
     func NewInstruction1b(outer *GD1GDObjectsFactory, width int, height int, name string) *Instruction1b {
-        this := &amp;Instruction1b{}
+javaObject := new(Instruction1b)
+ return JavaInit_NewInstruction1b(javaObject, javaObject, outer, width, height, name) }
+func JavaInit_NewInstruction1b(this *Instruction1b, javaSelf any, outer *GD1GDObjectsFactory, width int, height int, name string) *Instruction1b {
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, StringUtil_GetInstance().EMPTY_STRING)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, StringUtil_GetInstance().EMPTY_STRING)
             this.initFields()
         return this
     }
@@ -1872,9 +2052,12 @@ type Instruction1bGDObjectClassGDObjectFactory struct {
 
 
 func NewInstruction1bGDObjectClassGDObjectFactory(outer *GD1GDObjectsFactory) *Instruction1bGDObjectClassGDObjectFactory {
-    this := &amp;Instruction1bGDObjectClassGDObjectFactory{}
+javaObject := new(Instruction1bGDObjectClassGDObjectFactory)
+ return JavaInit_NewInstruction1bGDObjectClassGDObjectFactory(javaObject, javaObject, outer) }
+func JavaInit_NewInstruction1bGDObjectClassGDObjectFactory(this *Instruction1bGDObjectClassGDObjectFactory, javaSelf any, outer *GD1GDObjectsFactory) *Instruction1bGDObjectClassGDObjectFactory {
+    
     this.Outer = outer
-    this.GDObjectFactory = *NewGDObjectFactory()
+    JavaInit_NewGDObjectFactory(&amp;this.GDObjectFactory, javaSelf)
     return this
 }
     
@@ -1883,6 +2066,14 @@ func NewInstruction1bGDObjectClassGDObjectFactory(outer *GD1GDObjectsFactory) *I
             return NewInstruction1b(this.Outer, width, height, name)
     }
 
+
+var GD1GDObjectsFactory_classInit JavaClassInit
+func GD1GDObjectsFactory_EnsureInitialized() {
+GD1GDObjectsFactory_classInit.Ensure(func() {
+GD1GDObjectsFactory_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1GDObjectsFactory_Instance_Access() *any { GD1GDObjectsFactory_EnsureInitialized(); return &amp;GD1GDObjectsFactory_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

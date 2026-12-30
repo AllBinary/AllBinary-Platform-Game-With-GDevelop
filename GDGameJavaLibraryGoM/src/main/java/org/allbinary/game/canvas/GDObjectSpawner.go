@@ -57,7 +57,10 @@ func (this *GDObjectSpawner) initFields() {
 }
 
 func NewGDObjectSpawner() *GDObjectSpawner {
-    this := &GDObjectSpawner{}
+javaObject := new(GDObjectSpawner)
+ return JavaInit_NewGDObjectSpawner(javaObject, javaObject) }
+func JavaInit_NewGDObjectSpawner(this *GDObjectSpawner, javaSelf any) *GDObjectSpawner {
+    
     this.initFields()
     return this
 }
@@ -90,6 +93,8 @@ func (this *GDObjectSpawner) Active() int {
 
 // throws Exception
 func (this *GDObjectSpawner) Spawn(state *GDInstructionState, owner IGDGameLayer, target *GDExtensionObjectList) {
+owner = JavaDesktopDynamic(owner)
+
         this.Spawned = false
         var now int64 = state.SceneTime(); _ = now
         for i := int(this.Children.Size() - 1); i >= 0; i-- {

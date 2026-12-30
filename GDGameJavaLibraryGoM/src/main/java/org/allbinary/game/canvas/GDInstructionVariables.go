@@ -42,7 +42,10 @@ func (this *GDInstructionVariables) initFields() {
 }
 
 func NewGDInstructionVariables() *GDInstructionVariables {
-    this := &GDInstructionVariables{}
+javaObject := new(GDInstructionVariables)
+ return JavaInit_NewGDInstructionVariables(javaObject, javaObject) }
+func JavaInit_NewGDInstructionVariables(this *GDInstructionVariables, javaSelf any) *GDInstructionVariables {
+    
     this.initFields()
     return this
 }
@@ -57,7 +60,14 @@ func (this *GDInstructionVariables) Field(owner any, key string) *Field {
         var type_ reflect.Type = reflect.TypeOf(owner); _ = type_
         if !this.Fields.ContainsKey(type_) {
             var names *JavaTypedMap[string, *Field] = NewJavaTypedMap[string, *Field](); _ = names
-            /* Otherwise - statement - ForEachStmt */
+            for field := range Java_DesktopRange[*Field](Java_DesktopFields(type_, true)) { _ = field;
+                if !Modifier_IsStatic(field.GetModifiers()) {
+                    var previous *Field = Java_CollectionValue[*Field](names.Get(field.GetName())); _ = previous
+                    if previous == nil || Java_ClassIsAssignableFrom(previous.GetDeclaringClass(), field.GetDeclaringClass()) {
+                        names.Put(field.GetName(), field)
+                    }
+                }
+            }
             this.Fields.Put(type_, names)
         }
         if !(len(key) == 0) && unicode.IsDigit(rune(key[0])) {
@@ -76,7 +86,7 @@ func (this *GDInstructionVariables) Get(owner any, path string) any {
         if dot > 0 {
             return this.Get(this.Get(owner, path[0:dot]), path[dot + 1:])
         }
-        if (reflect.TypeOf(owner).Kind() == reflect.Slice) && !(len(path) == 0) && unicode.IsDigit(rune(path[0])) {
+        if Java_ClassIsArray(reflect.TypeOf(owner)) && !(len(path) == 0) && unicode.IsDigit(rune(path[0])) {
             var index int = Java_ParseInt(path); _ = index
             if index >= 0 && index < Array_GetLength(owner) {
                 return Array_Get(owner, index)
@@ -107,7 +117,7 @@ func (this *GDInstructionVariables) Get(owner any, path string) any {
             }
             return this.Removed
         }
-        return field.Get(owner)
+        return Java_ReadField(field, owner)
 }
 
 
@@ -124,7 +134,7 @@ func (this *GDInstructionVariables) Has(owner any, path string) bool {
 
 func GDInstructionVariables_Convert(type_ reflect.Type, value any) any {
         if type_ == reflect.TypeOf((*String)(nil)).Elem() {
-            return fmt.Sprint(value)
+            return JavaDesktopString(value)
         }
         if Java_IsNumber(value) {
             var number any = func() any { value := any(value); if value == nil { var zero any; return zero }; return value.(any) }(); _ = number
@@ -162,10 +172,10 @@ func (this *GDInstructionVariables) Set(owner any, path string, value any) {
             this.Set(this.Get(owner, name), path[dot + 1:], value)
             return
         }
-        if (reflect.TypeOf(owner).Kind() == reflect.Slice) && unicode.IsDigit(rune(path[0])) && value != this.Removed {
+        if Java_ClassIsArray(reflect.TypeOf(owner)) && unicode.IsDigit(rune(path[0])) && value != this.Removed {
             var index int = Java_ParseInt(path); _ = index
             if index >= 0 && index < Array_GetLength(owner) {
-                Array_Set(owner, index, GDInstructionVariables_Convert(reflect.TypeOf(owner).Elem(), value))
+                Array_Set(owner, index, GDInstructionVariables_Convert(Java_ClassGetComponentType(reflect.TypeOf(owner)), value))
                 return
             }
         }
@@ -182,7 +192,7 @@ func (this *GDInstructionVariables) Set(owner any, path string, value any) {
         if field == nil && value != this.Removed && func() bool { _, ok := any(owner).(GDVariableNames); return ok }() && (func() GDVariableNames { value := any(owner); if value == nil { var zero GDVariableNames; return zero }; return value.(GDVariableNames) }()).SetVariableByName(path, value) {
             return
         }
-        if field != nil && value != this.Removed && !Modifier_IsFinal(field.GetModifiers()) && (!Java_IsPrimitiveType(field.GetType()) || !(func() bool { _, ok := any(value).(string); return ok }())) && (!(reflect.TypeOf(value).Kind() == reflect.Slice) || field.GetType().IsAssignableFrom(reflect.TypeOf(value))) {
+        if field != nil && value != this.Removed && !Modifier_IsFinal(field.GetModifiers()) && (!Java_IsPrimitiveType(field.GetType()) || !(func() bool { _, ok := any(value).(string); return ok }())) && (!Java_ClassIsArray(reflect.TypeOf(value)) || Java_ClassIsAssignableFrom(field.GetType(), reflect.TypeOf(value))) {
             field.Set(owner, GDInstructionVariables_Convert(field.GetType(), value))
             if this.Dynamic.ContainsKey(owner) {
                 this.Dynamic.Get(owner).Remove(path)
@@ -218,7 +228,7 @@ func (this *GDInstructionVariables) AppendAll(owner any, source string, name str
         }
         var start int = Array_GetLength(target); _ = start
         var size int = Array_GetLength(array); _ = size
-        var result any = Array_NewInstance(reflect.TypeOf(target).Elem(), start + size); _ = result
+        var result any = Array_NewInstance(Java_ClassGetComponentType(reflect.TypeOf(target)), start + size); _ = result
         reflect.Copy(reflect.ValueOf(result).Slice(0, 0 + start), reflect.ValueOf(target).Slice(0, 0 + start))
         for i := int(0); i < size; i++ {
             var value any = Array_Get(array, i); _ = value
@@ -244,7 +254,7 @@ func (this *GDInstructionVariables) Reorder(owner any, name string, shuffle bool
             } else {
                 var minimum int = i; _ = minimum
                 for j := int(0); j < i; j++ {
-                    if Java_ParseDouble(fmt.Sprint(Array_Get(array, j))) < Java_ParseDouble(fmt.Sprint(Array_Get(array, minimum))) {
+                    if Java_ParseDouble(JavaDesktopString(Array_Get(array, j))) < Java_ParseDouble(JavaDesktopString(Array_Get(array, minimum))) {
                         minimum = j
                     }
                 }
@@ -259,10 +269,10 @@ func (this *GDInstructionVariables) Reorder(owner any, name string, shuffle bool
 // throws Exception
 func (this *GDInstructionVariables) PushString(owner any, path string, value string) {
         var current any = this.Get(owner, path); _ = current
-        var size int = func() int { if current != nil && (reflect.TypeOf(current).Kind() == reflect.Slice) { return Array_GetLength(current) }; return 0 }(); _ = size
+        var size int = func() int { if current != nil && Java_ClassIsArray(reflect.TypeOf(current)) { return Array_GetLength(current) }; return 0 }(); _ = size
         var result []string = make([]string, size + 1); _ = result
         for index := int(0); index < size; index++ {
-            result[index] = fmt.Sprint(Array_Get(current, index))
+            result[index] = JavaDesktopString(Array_Get(current, index))
         }
         result[size] = value
         this.Set(owner, path, result)
@@ -285,13 +295,15 @@ func (this *GDInstructionVariables) ChildKeys(owner any, path string) []string {
         var value any = this.Get(owner, path); _ = value
         if func() bool { _, ok := any(value).(interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }); return ok }() {
             var names *ArrayList = NewArrayList(); _ = names
-            /* Otherwise - statement - ForEachStmt */
-            return names.ToArray(make([]string, 0))
+            for key := range Java_DesktopRange[any]((func() interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] } { value := any(value); if value == nil { var zero interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }; return zero }; return value.(interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }) }()).KeySet()) { _ = key;
+                names.Add(JavaDesktopString(key))
+            }
+            return Java_ToTypedArray(names, make([]string, 0))
         }
-        if (reflect.TypeOf(value).Kind() == reflect.Slice) || func() bool { _, ok := any(value).(*ArrayList); return ok }() || func() bool { _, ok := any(value).(IBasicArrayList); return ok }() {
+        if Java_ClassIsArray(reflect.TypeOf(value)) || func() bool { _, ok := any(value).(*ArrayList); return ok }() || func() bool { _, ok := any(value).(IBasicArrayList); return ok }() {
             var indices []string = make([]string, this.Count(owner, path)); _ = indices
             for index := int(0); index < len(indices); index++ {
-                indices[index] = fmt.Sprint(index)
+                indices[index] = JavaDesktopString(index)
             }
             return indices
         }
@@ -299,19 +311,31 @@ func (this *GDInstructionVariables) ChildKeys(owner any, path string) []string {
             return make([]string, 0)
         }
         var names *ArrayList = NewArrayList(); _ = names
-        /* Otherwise - statement - ForEachStmt */
-        return this.StructureKeys(value, names.ToArray(make([]string, 0)))
+        for field := range Java_DesktopRange[*Field](Java_DesktopFields(reflect.TypeOf(value), true)) { _ = field;
+            if !Modifier_IsStatic(field.GetModifiers()) {
+                names.Add(field.GetName())
+            }
+        }
+        return this.StructureKeys(value, Java_ToTypedArray(names, make([]string, 0)))
 }
 
 
 // throws Exception
 func (this *GDInstructionVariables) StructureKeys(structure any, declared []string) []string {
         var names *ArrayList = NewArrayList(); _ = names
-        /* Otherwise - statement - ForEachStmt */
-        if this.Dynamic.ContainsKey(structure) {
-            /* Otherwise - statement - ForEachStmt */
+        for name := range Java_DesktopRange[string](declared) { _ = name;
+            if this.Has(structure, name) {
+                names.Add(name)
+            }
         }
-        return names.ToArray(make([]string, 0))
+        if this.Dynamic.ContainsKey(structure) {
+            for name := range Java_DesktopRange[string](this.Dynamic.Get(structure).KeySet()) { _ = name;
+                if !names.Contains(name) && this.Has(structure, name) {
+                    names.Add(name)
+                }
+            }
+        }
+        return Java_ToTypedArray(names, make([]string, 0))
 }
 
 
@@ -321,7 +345,7 @@ func (this *GDInstructionVariables) Count(owner any, name string) int {
             return 0
         }
         var value any = this.Get(owner, name); _ = value
-        if (reflect.TypeOf(value).Kind() == reflect.Slice) {
+        if Java_ClassIsArray(reflect.TypeOf(value)) {
             return Array_GetLength(value)
         }
         if func() bool { _, ok := any(value).(interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }); return ok }() {
@@ -337,7 +361,11 @@ func (this *GDInstructionVariables) Count(owner any, name string) int {
             return 0
         }
         var count int = 0; _ = count
-        /* Otherwise - statement - ForEachStmt */
+        for field := range Java_DesktopRange[*Field](Java_DesktopFields(reflect.TypeOf(value), false)) { _ = field;
+            if Modifier_IsPublic(field.GetModifiers()) && !Modifier_IsStatic(field.GetModifiers()) && this.Has(value, field.GetName()) {
+                count++
+            }
+        }
         return count
 }
 
@@ -348,7 +376,7 @@ func (this *GDInstructionVariables) RemoveAt(owner any, path string, index int) 
             return
         }
         var current any = this.Get(owner, path); _ = current
-        if !(reflect.TypeOf(current).Kind() == reflect.Slice) && !(func() bool { _, ok := any(current).(IBasicArrayList); return ok }()) && !(func() bool { _, ok := any(current).(*ArrayList); return ok }()) {
+        if !Java_ClassIsArray(reflect.TypeOf(current)) && !(func() bool { _, ok := any(current).(IBasicArrayList); return ok }()) && !(func() bool { _, ok := any(current).(*ArrayList); return ok }()) {
             return
         }
         var size int = this.Count(owner, path); _ = size
@@ -380,15 +408,15 @@ func (this *GDInstructionVariables) Resize(owner any, name string, index int, nu
         if func() bool { _, ok := any(array).(IBasicArrayList); return ok }() {
             var list IBasicArrayList = func() IBasicArrayList { value := any(array); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = list
             if push {
-                list.Add(fmt.Sprint(number))
+                list.Add(JavaDesktopString(number))
             } else {
                 list.Remove(index)
             }
             return
         }
-        var type_ reflect.Type = reflect.TypeOf(array).Elem(); _ = type_
+        var type_ reflect.Type = Java_ClassGetComponentType(reflect.TypeOf(array)); _ = type_
         if type_ == nil {
-            panic(errors.New(fmt.Sprint("Expected array " + name)))
+            panic(errors.New(JavaDesktopString("Expected array " + name)))
         }
         var result any = Array_NewInstance(type_, func() int { if push { return size + 1 }; return size - 1 }()); _ = result
         if push {
@@ -419,6 +447,8 @@ func (this *GDInstructionVariables) Collect(owner any, anyType string, layers *A
 
 
 func (this *GDInstructionVariables) CollectList(list IBasicArrayList, layers *ArrayList) {
+list = JavaDesktopDynamic(list)
+
         for index := int(0); index < list.Size(); index++ {
             var element any = list.Get(index); _ = element
             if func() bool { _, ok := any(element).(IGDGameLayer); return ok }() {

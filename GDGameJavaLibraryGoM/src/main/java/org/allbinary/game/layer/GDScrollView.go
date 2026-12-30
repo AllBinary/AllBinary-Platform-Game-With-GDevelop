@@ -46,7 +46,7 @@ type GDScrollView struct {
     Offset int
 }
 
-var GDScrollView_EMPTY *GDScrollView = NewGDScrollView()
+var GDScrollView_EMPTY *GDScrollView 
 
 func (this *GDScrollView) initFields() {
     
@@ -70,25 +70,40 @@ func (this *GDScrollView) initFields() {
 
 // Java overloads of new GDScrollView
 func NewGDScrollView(args ...any) *GDScrollView {
+javaObject := new(GDScrollView)
+ return JavaInit_NewGDScrollView(javaObject, javaObject, args...) }
+func JavaInit_NewGDScrollView(this *GDScrollView, javaSelf any, args ...any) *GDScrollView {
+GDScrollView_EnsureInitialized()
+
     for pass := 0; pass < 2; pass++ {
         if len(args) == 0 {
-            return NewGDScrollView_1()
+            return JavaInit_NewGDScrollView_1(this, javaSelf)
         }
         if len(args) == 5 && Java_IsArg[string](args[0], pass) && Java_IsArg[int](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[int](args[3], pass) && Java_IsArg[int](args[4], pass) {
-            return NewGDScrollView_2(Java_Arg[string](args[0]), Java_Arg[int](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]))
+            return JavaInit_NewGDScrollView_2(this, javaSelf, Java_Arg[string](args[0]), Java_Arg[int](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]))
         }
     }
     panic("No Java overload of new GDScrollView for the arguments")
 }
 func NewGDScrollView_1() *GDScrollView {
-    this := &GDScrollView{}
+javaObject := new(GDScrollView)
+ return JavaInit_NewGDScrollView_1(javaObject, javaObject) }
+func JavaInit_NewGDScrollView_1(this *GDScrollView, javaSelf any) *GDScrollView {
+GDScrollView_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func NewGDScrollView_2(asset string, width int, height int, track int, thumb int) *GDScrollView {
-    this := &GDScrollView{}
+javaObject := new(GDScrollView)
+ return JavaInit_NewGDScrollView_2(javaObject, javaObject, asset, width, height, track, thumb) }
+func JavaInit_NewGDScrollView_2(this *GDScrollView, javaSelf any, asset string, width int, height int, track int, thumb int) *GDScrollView {
+GDScrollView_EnsureInitialized()
+
+    
     this.initFields()
         var atlas IImage = GDWorldImage_Load(asset); _ = atlas
         this.Width = width
@@ -98,7 +113,7 @@ func NewGDScrollView_2(asset string, width int, height int, track int, thumb int
         this.Stride = atlas.GetWidth()
         this.Limit = atlas.GetHeight() - height
         if this.Limit < 0 || this.Stride < width + track || thumb > height {
-            panic(errors.New(fmt.Sprint(asset)))
+            panic(errors.New(JavaDesktopString(asset)))
         }
         this.Pixels = make([]int, this.Stride * atlas.GetHeight())
         this.View = make([]int, width * height)
@@ -158,6 +173,8 @@ func (this *GDScrollView) End() {
 
 
 func (this *GDScrollView) Paint(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var position int = this.Offset; _ = position
         var top int = this.ThumbY(position); _ = top
         var textWidth int = this.Width - this.Track; _ = textWidth
@@ -181,3 +198,11 @@ func (this *GDScrollView) Paint(graphics IGraphics, x int, y int) {
         graphics.DrawRGB(this.View, 0, this.Width, x, y, this.Width, this.Height, true)
 }
 
+
+var GDScrollView_classInit JavaClassInit
+func GDScrollView_EnsureInitialized() {
+GDScrollView_classInit.Ensure(func() {
+GDScrollView_EMPTY = NewGDScrollView()
+})
+}
+func GDScrollView_EMPTY_Access() **GDScrollView { GDScrollView_EnsureInitialized(); return &GDScrollView_EMPTY }

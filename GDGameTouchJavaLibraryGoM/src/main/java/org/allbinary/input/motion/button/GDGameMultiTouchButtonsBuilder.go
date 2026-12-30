@@ -53,8 +53,11 @@ func (this *GDGameMultiTouchButtonsBuilder) initFields() {
 }
 
 func NewGDGameMultiTouchButtonsBuilder() *GDGameMultiTouchButtonsBuilder {
-    this := &GDGameMultiTouchButtonsBuilder{}
-    this.BaseTouchInput = *NewBaseTouchInput()
+javaObject := new(GDGameMultiTouchButtonsBuilder)
+ return JavaInit_NewGDGameMultiTouchButtonsBuilder(javaObject, javaObject) }
+func JavaInit_NewGDGameMultiTouchButtonsBuilder(this *GDGameMultiTouchButtonsBuilder, javaSelf any) *GDGameMultiTouchButtonsBuilder {
+    
+    JavaInit_NewBaseTouchInput(&this.BaseTouchInput, javaSelf)
     this.initFields()
     return this
 }

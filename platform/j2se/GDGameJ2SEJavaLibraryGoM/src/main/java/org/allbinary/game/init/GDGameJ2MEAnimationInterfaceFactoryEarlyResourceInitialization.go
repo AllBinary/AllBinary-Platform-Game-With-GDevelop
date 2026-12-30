@@ -49,8 +49,11 @@ type GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization struct {
 
 
 func NewGDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization() *GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization {
-    this := &GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization{}
-    this.ResourceInitialization = *NewResourceInitialization()
+javaObject := new(GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization)
+ return JavaInit_NewGDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization(javaObject, javaObject) }
+func JavaInit_NewGDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization(this *GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization, javaSelf any) *GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization {
+    
+    JavaInit_NewResourceInitialization(&this.ResourceInitialization, javaSelf)
     return this
 }
 

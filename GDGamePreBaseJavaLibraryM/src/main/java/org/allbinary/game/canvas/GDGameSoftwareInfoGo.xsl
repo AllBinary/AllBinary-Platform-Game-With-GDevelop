@@ -54,24 +54,45 @@ type GDGameSoftwareInfo struct {
 }
 
 var GDGameSoftwareInfo_USES_RIGHT_MOUSE_BUTTON bool = false
-var GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION any = NullUtil_GetInstance().NULL_OBJECT
-var GDGameSoftwareInfo_SINGLETON *SoftwareInformation = NewSoftwareInformation("</xsl:text><xsl:value-of select="/game/properties/packageName"/><xsl:text>.GDGame", "1.2.0", "invaders")
+var GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION any 
+var GDGameSoftwareInfo_SINGLETON *SoftwareInformation 
 
 func NewGDGameSoftwareInfo() *GDGameSoftwareInfo {
-    this := &amp;GDGameSoftwareInfo{}
+javaObject := new(GDGameSoftwareInfo)
+ return JavaInit_NewGDGameSoftwareInfo(javaObject, javaObject) }
+func JavaInit_NewGDGameSoftwareInfo(this *GDGameSoftwareInfo, javaSelf any) *GDGameSoftwareInfo {
+GDGameSoftwareInfo_EnsureInitialized()
+
+    
     return this
 }
 
 
 func GDGameSoftwareInfo_SetTempClientInformation(clientInformation IClientInformation) {
-        GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION = clientInformation
+clientInformation = JavaDesktopDynamic(clientInformation)
+
+GDGameSoftwareInfo_EnsureInitialized()
+
+        (*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access()) = clientInformation
 }
 
 
 func GDGameSoftwareInfo_GetInstance() *SoftwareInformation {
-        return GDGameSoftwareInfo_SINGLETON
+GDGameSoftwareInfo_EnsureInitialized()
+
+        return (*GDGameSoftwareInfo_SINGLETON_Access())
 }
 
+
+var GDGameSoftwareInfo_classInit JavaClassInit
+func GDGameSoftwareInfo_EnsureInitialized() {
+GDGameSoftwareInfo_classInit.Ensure(func() {
+GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION = NullUtil_GetInstance().NULL_OBJECT
+GDGameSoftwareInfo_SINGLETON = NewSoftwareInformation("</xsl:text><xsl:value-of select="/game/properties/packageName"/><xsl:text>.GDGame", "1.2.0", "invaders")
+})
+}
+func GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access() *any { GDGameSoftwareInfo_EnsureInitialized(); return &amp;GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION }
+func GDGameSoftwareInfo_SINGLETON_Access() **SoftwareInformation { GDGameSoftwareInfo_EnsureInitialized(); return &amp;GDGameSoftwareInfo_SINGLETON }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

@@ -64,7 +64,7 @@ type GDGlobalSpecialAnimationImageResources struct {
     PlatformAssetManager *PlatformAssetManager
 }
 
-var GDGlobalSpecialAnimationImageResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GDGlobalSpecialAnimationImageResources_Instance any 
 
 func (this *GDGlobalSpecialAnimationImageResources) initFields() {
     this.ImageCopyUtil = ImageCopyUtil_GetInstance()
@@ -78,21 +78,30 @@ func (this *GDGlobalSpecialAnimationImageResources) initFields() {
 
 // throws Exception
 func GDGlobalSpecialAnimationImageResources_GetInstanceOrCreate() *GDGlobalSpecialAnimationImageResources {
-        if GDGlobalSpecialAnimationImageResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GDGlobalSpecialAnimationImageResources_Instance = NewGDGlobalSpecialAnimationImageResources()
+GDGlobalSpecialAnimationImageResources_EnsureInitialized()
+
+        if (*GDGlobalSpecialAnimationImageResources_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GDGlobalSpecialAnimationImageResources_Instance_Access()) = NewGDGlobalSpecialAnimationImageResources()
         }
-        return func() *GDGlobalSpecialAnimationImageResources { value := any(GDGlobalSpecialAnimationImageResources_Instance); if value == nil { var zero *GDGlobalSpecialAnimationImageResources; return zero }; return value.(*GDGlobalSpecialAnimationImageResources) }()
+        return func() *GDGlobalSpecialAnimationImageResources { value := any((*GDGlobalSpecialAnimationImageResources_Instance_Access())); if value == nil { var zero *GDGlobalSpecialAnimationImageResources; return zero }; return value.(*GDGlobalSpecialAnimationImageResources) }()
 }
 
 
 func GDGlobalSpecialAnimationImageResources_GetInstance() *GDGlobalSpecialAnimationImageResources {
-        return func() *GDGlobalSpecialAnimationImageResources { value := any(GDGlobalSpecialAnimationImageResources_Instance); if value == nil { var zero *GDGlobalSpecialAnimationImageResources; return zero }; return value.(*GDGlobalSpecialAnimationImageResources) }()
+GDGlobalSpecialAnimationImageResources_EnsureInitialized()
+
+        return func() *GDGlobalSpecialAnimationImageResources { value := any((*GDGlobalSpecialAnimationImageResources_Instance_Access())); if value == nil { var zero *GDGlobalSpecialAnimationImageResources; return zero }; return value.(*GDGlobalSpecialAnimationImageResources) }()
 }
 
 
 func NewGDGlobalSpecialAnimationImageResources() *GDGlobalSpecialAnimationImageResources {
-    this := &amp;GDGlobalSpecialAnimationImageResources{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GDGlobalSpecialAnimationImageResources)
+ return JavaInit_NewGDGlobalSpecialAnimationImageResources(javaObject, javaObject) }
+func JavaInit_NewGDGlobalSpecialAnimationImageResources(this *GDGlobalSpecialAnimationImageResources, javaSelf any) *GDGlobalSpecialAnimationImageResources {
+GDGlobalSpecialAnimationImageResources_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         var pointFactory *PointFactory = PointFactory_GetInstance(); _ = pointFactory
@@ -110,11 +119,19 @@ func (this *GDGlobalSpecialAnimationImageResources) ValidateSprites(name string,
         for index := int(0); index &lt; size; index++ {
             image = imageArray[index]
             if image.GetWidth() &gt; image.GetHeight() &amp;&amp; image.GetWidth() % image.GetHeight() != 0 {
-                this.LogUtil.Put(fmt.Sprint(NewStringMaker().Appendint(index).Append(name).Appendint(image.GetWidth()).Append(commonSeps.COLON).Appendint(image.GetHeight())), this, this.CommonStrings.PROCESS, errors.New(fmt.Sprint()))
+                this.LogUtil.Put(JavaDesktopString(NewStringMaker().Appendint(index).Append(name).Appendint(image.GetWidth()).Append(commonSeps.COLON).Appendint(image.GetHeight())), this, this.CommonStrings.PROCESS, errors.New(fmt.Sprint()))
             }
         }
 }
 
+
+var GDGlobalSpecialAnimationImageResources_classInit JavaClassInit
+func GDGlobalSpecialAnimationImageResources_EnsureInitialized() {
+GDGlobalSpecialAnimationImageResources_classInit.Ensure(func() {
+GDGlobalSpecialAnimationImageResources_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GDGlobalSpecialAnimationImageResources_Instance_Access() *any { GDGlobalSpecialAnimationImageResources_EnsureInitialized(); return &amp;GDGlobalSpecialAnimationImageResources_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

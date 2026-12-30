@@ -45,19 +45,34 @@ var _ = unicode.IsDigit
 type PlatformAppShaderResources struct {
 }
 
-var PlatformAppShaderResources_Instance *PlatformAppShaderResources = NewPlatformAppShaderResources()
+var PlatformAppShaderResources_Instance *PlatformAppShaderResources 
 
 func NewPlatformAppShaderResources() *PlatformAppShaderResources {
-    this := &PlatformAppShaderResources{}
+javaObject := new(PlatformAppShaderResources)
+ return JavaInit_NewPlatformAppShaderResources(javaObject, javaObject) }
+func JavaInit_NewPlatformAppShaderResources(this *PlatformAppShaderResources, javaSelf any) *PlatformAppShaderResources {
+PlatformAppShaderResources_EnsureInitialized()
+
+    
     return this
 }
 
 
 func PlatformAppShaderResources_GetInstance() *PlatformAppShaderResources {
-        return PlatformAppShaderResources_Instance
+PlatformAppShaderResources_EnsureInitialized()
+
+        return (*PlatformAppShaderResources_Instance_Access())
 }
 
 
 func (this *PlatformAppShaderResources) Add() {
 }
 
+
+var PlatformAppShaderResources_classInit JavaClassInit
+func PlatformAppShaderResources_EnsureInitialized() {
+PlatformAppShaderResources_classInit.Ensure(func() {
+PlatformAppShaderResources_Instance = NewPlatformAppShaderResources()
+})
+}
+func PlatformAppShaderResources_Instance_Access() **PlatformAppShaderResources { PlatformAppShaderResources_EnsureInitialized(); return &PlatformAppShaderResources_Instance }

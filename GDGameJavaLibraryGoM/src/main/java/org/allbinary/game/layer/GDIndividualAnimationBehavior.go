@@ -46,21 +46,32 @@ type GDIndividualAnimationBehavior struct {
     GDAnimationBehaviorBase
 }
 
-var GDIndividualAnimationBehavior_Instance *GDIndividualAnimationBehavior = NewGDIndividualAnimationBehavior()
+var GDIndividualAnimationBehavior_Instance *GDIndividualAnimationBehavior 
 
 func NewGDIndividualAnimationBehavior() *GDIndividualAnimationBehavior {
-    this := &GDIndividualAnimationBehavior{}
-    this.GDAnimationBehaviorBase = *NewGDAnimationBehaviorBase()
+javaObject := new(GDIndividualAnimationBehavior)
+ return JavaInit_NewGDIndividualAnimationBehavior(javaObject, javaObject) }
+func JavaInit_NewGDIndividualAnimationBehavior(this *GDIndividualAnimationBehavior, javaSelf any) *GDIndividualAnimationBehavior {
+GDIndividualAnimationBehavior_EnsureInitialized()
+
+    
+    JavaInit_NewGDAnimationBehaviorBase(&this.GDAnimationBehaviorBase, javaSelf)
     return this
 }
 
 
 func GDIndividualAnimationBehavior_GetInstance() *GDIndividualAnimationBehavior {
-        return GDIndividualAnimationBehavior_Instance
+GDIndividualAnimationBehavior_EnsureInitialized()
+
+        return (*GDIndividualAnimationBehavior_Instance_Access())
 }
 
 
 func GDIndividualAnimationBehavior_HasAnimationEnded(current IIndexedAnimation) bool {
+current = JavaDesktopDynamic(current)
+
+GDIndividualAnimationBehavior_EnsureInitialized()
+
         if !current.IsLastFrame() || !(func() bool { _, ok := any(current.GetAnimationBehavior()).(*IndexedAnimationBehavior); return ok }()) {
             return false
         }
@@ -70,6 +81,8 @@ func GDIndividualAnimationBehavior_HasAnimationEnded(current IIndexedAnimation) 
 
 
 func (this *GDIndividualAnimationBehavior) Animate(gdObject IGDObject, initIndexedAnimationInterfaceArray []IIndexedAnimation, timeDelta int64) {
+gdObject = JavaDesktopDynamic(gdObject)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -99,7 +112,7 @@ func (this *GDIndividualAnimationBehavior) Animate(gdObject IGDObject, initIndex
             if looping && size > 0 {
                 steps %= int64(size)
             } else {
-                steps = min(steps, max(1, size))
+                steps = min(steps, int64(max(1, size)))
             }
             for steps > 0 {
                 if !looping && forward && indexedAnimation.IsLastFrame() {
@@ -119,3 +132,11 @@ func (this *GDIndividualAnimationBehavior) Animate(gdObject IGDObject, initIndex
         }
 }
 
+
+var GDIndividualAnimationBehavior_classInit JavaClassInit
+func GDIndividualAnimationBehavior_EnsureInitialized() {
+GDIndividualAnimationBehavior_classInit.Ensure(func() {
+GDIndividualAnimationBehavior_Instance = NewGDIndividualAnimationBehavior()
+})
+}
+func GDIndividualAnimationBehavior_Instance_Access() **GDIndividualAnimationBehavior { GDIndividualAnimationBehavior_EnsureInitialized(); return &GDIndividualAnimationBehavior_Instance }

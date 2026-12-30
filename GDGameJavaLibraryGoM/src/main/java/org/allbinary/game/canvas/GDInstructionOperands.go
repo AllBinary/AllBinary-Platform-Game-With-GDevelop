@@ -30,6 +30,8 @@ var _ = unicode.IsDigit
 
 // Resolve operands against the selected instance and the generated scene and game globals. 
 type GDInstructionOperands struct {
+javaDesktopSelf any
+
     Scene IGDSceneGlobals
     Game IGDGlobals
     State *GDInstructionState
@@ -90,7 +92,7 @@ func (this *GDInstructionOperands) GDInstructionOperands_() *GDInstructionOperan
 var GDInstructionOperands_RANKS_PER_SUIT int = 13
 var GDInstructionOperands_SUITS int = 4
 var GDInstructionOperands_GRID_NEIGHBORS string = "__Minesweeper.Neighbors"
-var GDInstructionOperands_NO_FILTERS []int = make([]int, 0)
+var GDInstructionOperands_NO_FILTERS []int 
 
 func (this *GDInstructionOperands) initFields() {
     
@@ -104,7 +106,7 @@ func (this *GDInstructionOperands) initFields() {
     this.Context = make([]IGDGameLayer, 0)
     
     this.NearestNode = -1
-    this.InstanceFilters = GDInstructionOperands_NO_FILTERS
+    this.InstanceFilters = (*GDInstructionOperands_NO_FILTERS_Access())
     
     this.PointerSelection = ""
     this.CountLayers = NewArrayList()
@@ -115,12 +117,16 @@ func (this *GDInstructionOperands) initFields() {
 
 
 func GDInstructionOperands_CardColor(id float64) string {
+GDInstructionOperands_EnsureInitialized()
+
         return func() string { if id <= float64(2 * GDInstructionOperands_RANKS_PER_SUIT - 1) { return "Red" }; return "Black" }()
 }
 
 
 // throws Exception
 func (this *GDInstructionOperands) CardId(layer IGDGameLayer, behavior string) float64 {
+layer = JavaDesktopDynamic(layer)
+
         var path string = "__behavior." + behavior + ".CardId"; _ = path
         if !this.Variables.Has(layer.GDGameLayer_().GdObject, path) {
             return 0.0
@@ -131,11 +137,15 @@ func (this *GDInstructionOperands) CardId(layer IGDGameLayer, behavior string) f
 
 // throws Exception
 func (this *GDInstructionOperands) SetCardId(layer IGDGameLayer, behavior string, id float64) {
+layer = JavaDesktopDynamic(layer)
+
         this.Variables.Set(layer.GDGameLayer_().GdObject, "__behavior." + behavior + ".CardId", id)
 }
 
 
 func GDInstructionOperands_CardNumber(id float64, member string) float64 {
+GDInstructionOperands_EnsureInitialized()
+
         if ("Value" == member) {
             return float64(math.Mod(float64(id), float64(GDInstructionOperands_RANKS_PER_SUIT)))
         }
@@ -145,23 +155,29 @@ func GDInstructionOperands_CardNumber(id float64, member string) float64 {
         if ("Id" == member) {
             return id
         }
-        panic(errors.New(fmt.Sprint("Unknown card property " + member)))
+        panic(errors.New(JavaDesktopString("Unknown card property " + member)))
 }
 
 
 // throws Exception
 func (this *GDInstructionOperands) CheckCard(layer IGDGameLayer, type_ string, behavior string, expression string) bool {
+layer = JavaDesktopDynamic(layer)
+
         var id float64 = this.CardId(layer, behavior); _ = id
         if strings.HasSuffix(type_, "::CheckColor") {
-            return (GDInstructionOperands_CardColor(id) == this.Text(expression))
+            return (GDInstructionOperands_CardColor(id) == JavaDesktopDynamic[IGDInstructionOperands](this).Text(expression))
         }
-        return GDInstructionOperands_CardNumber(id, type_[strings.LastIndex(type_, string("::Check")) + 7:]) == this.Number(expression)
+        return GDInstructionOperands_CardNumber(id, type_[strings.LastIndex(type_, string("::Check")) + 7:]) == JavaDesktopDynamic[IGDInstructionOperands](this).Number(expression)
 }
 
 
 func (this *GDInstructionOperands) SourceLayer(candidates *ArrayList) IGDGameLayer {
         if this.PointerSource {
-            /* Otherwise - statement - ForEachStmt */
+            for candidate := range Java_DesktopRange[IGDGameLayer](candidates) { _ = candidate;
+                if this.State.OverPointer(candidate, this.Util.MouseX(), this.Util.MouseY()) {
+                    return candidate
+                }
+            }
         }
         if this.NearestNode >= 0 && this.State.NearestByNode.ContainsKey(this.NearestNode) {
             var nearest IGDGameLayer = Java_CollectionValue[IGDGameLayer](this.State.NearestByNode.Get(this.NearestNode)); _ = nearest
@@ -169,11 +185,15 @@ func (this *GDInstructionOperands) SourceLayer(candidates *ArrayList) IGDGameLay
                 return nearest
             }
         }
-        if this.Selected < this.Selection.Size() && candidates.Contains(func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()) {
-            return func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+        if this.Selected < this.Selection.Size() && candidates.Contains(Java_CollectionValue[IGDGameLayer](this.Selection.Get(this.Selected))) {
+            return Java_CollectionValue[IGDGameLayer](this.Selection.Get(this.Selected))
         }
-        /* Otherwise - statement - ForEachStmt */
-        return candidates.Get(0)
+        for candidate := range Java_DesktopRange[IGDGameLayer](this.Context) { _ = candidate;
+            if candidate != nil && candidates.Contains(candidate) {
+                return candidate
+            }
+        }
+        return Java_CollectionValue[IGDGameLayer](candidates.Get(0))
 }
 
 
@@ -188,7 +208,21 @@ func (this *GDInstructionOperands) PickedCount(target string, candidates *ArrayL
             return candidates.Size()
         }
         var count int = 0; _ = count
-        /* Otherwise - statement - ForEachStmt */
+        for candidate := range Java_DesktopRange[IGDGameLayer](candidates) { _ = candidate;
+            var picked bool = true; _ = picked
+            for filter := range Java_DesktopRange[*PositionFilter](this.PositionFilters) { _ = filter;
+                if (filter.Target == target) {
+                    var position float64 = float64(func() int { if filter.Horizontal { return candidate.GDGameLayer_().GdObject.X() }; return candidate.GDGameLayer_().GdObject.Y() }()); _ = position
+                    if filter.Inverted == GDInstructionOperands_Compare(position, filter.Op, JavaDesktopDynamic[IGDInstructionOperands](this).Number(filter.Threshold)) {
+                        picked = false
+                        break
+                    }
+                }
+            }
+            if picked {
+                count++
+            }
+        }
         return count
 }
 
@@ -196,7 +230,7 @@ func (this *GDInstructionOperands) PickedCount(target string, candidates *ArrayL
 // throws Exception
 func (this *GDInstructionOperands) CountInstances(target string, picked bool) int {
         if picked {
-            this.Collect(target, this.CountLayers)
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(target, this.CountLayers)
         } else {
             this.CollectScene(target, this.CountLayers)
         }
@@ -205,7 +239,22 @@ func (this *GDInstructionOperands) CountInstances(target string, picked bool) in
 
 
 func NewGDInstructionOperands(scene IGDSceneGlobals, game IGDGlobals) *GDInstructionOperands {
-    this := &GDInstructionOperands{}
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
+javaObject := new(GDInstructionOperands)
+ return JavaInit_NewGDInstructionOperands(javaObject, javaObject, scene, game) }
+func JavaInit_NewGDInstructionOperands(this *GDInstructionOperands, javaSelf any, scene IGDSceneGlobals, game IGDGlobals) *GDInstructionOperands {
+this.javaDesktopSelf = javaSelf
+
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
+GDInstructionOperands_EnsureInitialized()
+
+    
     this.initFields()
         this.Scene = scene
         this.Game = game
@@ -220,21 +269,34 @@ func (this *GDInstructionOperands) Collect(name string, list *ArrayList) {
         this.CollectScene(name, list)
         if !(len(this.PointerSelection) == 0) && (this.PointerSelection == name) {
             for n := int(list.Size() - 1); n >= 0; n-- {
-                if !this.State.OverPointer(list.Get(n), this.Util.MouseX(), this.Util.MouseY()) {
+                if !this.State.OverPointer(Java_CollectionValue[IGDGameLayer](list.Get(n)), this.Util.MouseX(), this.Util.MouseY()) {
                     list.Remove(n)
                 }
             }
         }
-        /* Otherwise - statement - ForEachStmt */
+        for node := range Java_DesktopRange[int](this.InstanceFilters) { _ = node;
+            this.State.Picks(node).Restrict(list)
+        }
 }
 
 
 // throws Exception
 func (this *GDInstructionOperands) CopyGridFields(source IGDGameLayer, target IGDGameLayer, fields [][]string) bool {
+source = JavaDesktopDynamic(source)
+
+target = JavaDesktopDynamic(target)
+
         if source == nil || target == nil || source.IsDestroyed() || target.IsDestroyed() {
             return false
         }
-        /* Otherwise - statement - ForEachStmt */
+        for field := range Java_DesktopRange[[]string](fields) { _ = field;
+            if !(source.GDGameLayer_().GdObject.GDObject_().Name == field[0]) {
+                continue
+            }
+            var path string = field[1]; _ = path
+            var value any = func() any { if this.Variables.Has(source.GDGameLayer_().GdObject, path) { return this.Variables.Get(source.GDGameLayer_().GdObject, path) }; return field[2] }(); _ = value
+            this.Variables.Set(target.GDGameLayer_().GdObject, path, value)
+        }
         return true
 }
 
@@ -270,6 +332,8 @@ func (this *GDInstructionOperands) Owner(path string) any {
 
 
 func GDInstructionOperands_Unquote(value string) string {
+GDInstructionOperands_EnsureInitialized()
+
         if len(value) >= 2 && strings.HasPrefix(value, "\"") && strings.HasSuffix(value, "\"") {
             var literal string = value[1:len(value) - 1]; _ = literal
             if strings.Index(literal, string('\\')) < 0 {
@@ -295,6 +359,8 @@ func GDInstructionOperands_Unquote(value string) string {
 
 
 func GDInstructionOperands_Compare(left float64, op string, right float64) bool {
+GDInstructionOperands_EnsureInitialized()
+
         switch op {
             case "=", "==":
                 return left == right
@@ -309,18 +375,24 @@ func GDInstructionOperands_Compare(left float64, op string, right float64) bool 
             case ">=":
                 return left >= right
             default:
-                panic(errors.New(fmt.Sprint("Comparison " + op)))
+                panic(errors.New(JavaDesktopString("Comparison " + op)))
         }
     panic("unreachable")
 }
 
 
 func (this *GDInstructionOperands) ExpressionProperty(anyType IGDObject, name string) float64 {
+anyType = JavaDesktopDynamic(anyType)
+
         return GDInstructionOperands_Property(anyType, name)
 }
 
 
 func GDInstructionOperands_HalfExtent(anyType IGDObject, horizontal bool) float64 {
+anyType = JavaDesktopDynamic(anyType)
+
+GDInstructionOperands_EnsureInitialized()
+
         var width float64 = float64(func() int { if horizontal { return anyType.GDObject_().Width }; return anyType.GDObject_().Height }()); _ = width
         var height float64 = float64(func() int { if horizontal { return anyType.GDObject_().Height }; return anyType.GDObject_().Width }()); _ = height
         var angle int = int(anyType.Angle()) % 180; _ = angle
@@ -336,12 +408,20 @@ func GDInstructionOperands_HalfExtent(anyType IGDObject, horizontal bool) float6
 
 
 func GDInstructionOperands_EdgeCoordinate(layer IGDGameLayer, side string) float64 {
+layer = JavaDesktopDynamic(layer)
+
+GDInstructionOperands_EnsureInitialized()
+
         var horizontal bool = ("BoundingBoxLeft" == side) || ("BoundingBoxRight" == side); _ = horizontal
         return GDInstructionOperands_Property(layer.GDGameLayer_().GdObject, side) - float64((func() int { if horizontal { return layer.SpriteOriginX() }; return layer.SpriteOriginY() }()))
 }
 
 
 func GDInstructionOperands_MovingCenter(layer IGDGameLayer, horizontal bool) float64 {
+layer = JavaDesktopDynamic(layer)
+
+GDInstructionOperands_EnsureInitialized()
+
         var origin int = func() int { if horizontal { return layer.SpriteOriginX() }; return layer.SpriteOriginY() }(); _ = origin
         if origin == 0 {
             return GDInstructionOperands_Property(layer.GDGameLayer_().GdObject, func() string { if horizontal { return "BoundingBoxCenterX" }; return "BoundingBoxCenterY" }())
@@ -351,6 +431,12 @@ func GDInstructionOperands_MovingCenter(layer IGDGameLayer, horizontal bool) flo
 
 
 func GDInstructionOperands_DistanceToClosestEdge(center IGDGameLayer, moving IGDGameLayer) float64 {
+center = JavaDesktopDynamic(center)
+
+moving = JavaDesktopDynamic(moving)
+
+GDInstructionOperands_EnsureInitialized()
+
         var x float64 = GDInstructionOperands_MovingCenter(moving, true); _ = x
         var y float64 = GDInstructionOperands_MovingCenter(moving, false); _ = y
         var left float64 = GDInstructionOperands_EdgeCoordinate(center, "BoundingBoxLeft"); _ = left
@@ -360,7 +446,7 @@ func GDInstructionOperands_DistanceToClosestEdge(center IGDGameLayer, moving IGD
         if x >= left && x <= right && y >= top && y <= bottom {
             return min(min(x - left, right - x), min(y - top, bottom - y))
         }
-        return math.Hypot(float64(x - float64(max(left, min(right, x)))), float64(y - float64(max(top, min(bottom, y)))))
+        return math.Hypot(float64(x - max(left, min(right, x))), float64(y - max(top, min(bottom, y))))
 }
 
 
@@ -370,12 +456,16 @@ func (this *GDInstructionOperands) RectangleObjects(name string) {
             this.Other.Clear()
             this.Other.Add(func() IGDGameLayer { value := any(this.Arguments.Get(name)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
         } else {
-            this.Collect(name, this.Other)
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(name, this.Other)
         }
 }
 
 
 func GDInstructionOperands_Property(anyType IGDObject, name string) float64 {
+anyType = JavaDesktopDynamic(anyType)
+
+GDInstructionOperands_EnsureInitialized()
+
         switch name {
             case "Opacity":
                 return float64(anyType.GDObject_().Opacity)
@@ -424,13 +514,15 @@ func GDInstructionOperands_Property(anyType IGDObject, name string) float64 {
             case "Angle":
                 return float64(anyType.Angle())
             default:
-                panic(errors.New(fmt.Sprint("Object property " + name)))
+                panic(errors.New(JavaDesktopString("Object property " + name)))
         }
     panic("unreachable")
 }
 
 
 func GDInstructionOperands_Operator(expression string, operators string) int {
+GDInstructionOperands_EnsureInitialized()
+
         var depth int = 0; _ = depth
         var last int = -1; _ = last
         var quoted bool = false; _ = quoted
@@ -453,7 +545,7 @@ func GDInstructionOperands_Operator(expression string, operators string) int {
                 depth--
             }
             if depth < 0 {
-                panic(errors.New(fmt.Sprint("Unbalanced expression " + expression)))
+                panic(errors.New(JavaDesktopString("Unbalanced expression " + expression)))
             }
             if depth == 0 && strings.Index(operators, string(ch)) >= 0 {
                 var previous int = i - 1; _ = previous
@@ -470,13 +562,15 @@ func GDInstructionOperands_Operator(expression string, operators string) int {
             }
         }
         if depth != 0 || quoted {
-            panic(errors.New(fmt.Sprint("Unbalanced expression " + expression)))
+            panic(errors.New(JavaDesktopString("Unbalanced expression " + expression)))
         }
         return last
 }
 
 
 func GDInstructionOperands_Term(value string) string {
+GDInstructionOperands_EnsureInitialized()
+
         var term string = strings.TrimSpace(value); _ = term
         if strings.HasPrefix(term, "this.gdUtil.") {
             return term[len("this.gdUtil."):]
@@ -489,6 +583,8 @@ func GDInstructionOperands_Term(value string) string {
 
 
 func GDInstructionOperands_Path(value string) string {
+GDInstructionOperands_EnsureInitialized()
+
         var name string = strings.TrimSpace(value); _ = name
         if strings.HasPrefix(name, "this.globals.") {
             return name[len("this.globals."):]
@@ -522,13 +618,15 @@ func (this *GDInstructionOperands) Scope(expression string) any {
 
 
 func GDInstructionOperands_StringValue(value any) string {
+GDInstructionOperands_EnsureInitialized()
+
         if Java_IsNumber(value) {
             var number any = func() any { value := any(value); if value == nil { var zero any; return zero }; return value.(any) }(); _ = number
             if Java_NumberDoubleValue(number) == float64(Java_NumberLongValue(number)) {
-                return fmt.Sprint(Java_NumberLongValue(number))
+                return JavaDesktopString(Java_NumberLongValue(number))
             }
         }
-        return fmt.Sprint(value)
+        return JavaDesktopString(value)
 }
 
 
@@ -539,8 +637,8 @@ func (this *GDInstructionOperands) VariableText(owner any, path string) string {
             var base string = path[0:open]; _ = base
             if this.Variables.Has(owner, base) {
                 var array any = this.Variables.Get(owner, base); _ = array
-                if (reflect.TypeOf(array).Kind() == reflect.Slice) {
-                    var index int = int(this.Number(path[open + 1:len(path) - 1])); _ = index
+                if Java_ClassIsArray(reflect.TypeOf(array)) {
+                    var index int = int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(path[open + 1:len(path) - 1])); _ = index
                     if index < 0 || index >= Array_GetLength(array) {
                         return ""
                     }
@@ -556,9 +654,11 @@ func (this *GDInstructionOperands) VariableText(owner any, path string) string {
 
 
 func GDInstructionOperands_Channel(hue float64, saturation float64, lightness float64, offset int) int {
+GDInstructionOperands_EnsureInitialized()
+
         var k float64 = float64(math.Mod(float64((float64(offset) + hue / 30.0)), float64(12))); _ = k
-        var amplitude float64 = saturation * float64(min(lightness, 1.0 - lightness)); _ = amplitude
-        var factor float64 = max(-1, min(1, min(k - 3.0, 9.0 - k))); _ = factor
+        var amplitude float64 = saturation * min(lightness, 1.0 - lightness); _ = amplitude
+        var factor float64 = max(float64(-1), min(1.0, min(k - 3.0, 9.0 - k))); _ = factor
         return int(int64(math.Floor(float64(255.0 * (lightness - amplitude * factor)) + 0.5)))
 }
 
@@ -567,9 +667,9 @@ func GDInstructionOperands_Channel(hue float64, saturation float64, lightness fl
 func (this *GDInstructionOperands) RgbMean(arguments string) string {
         var last int = GDInstructionOperands_Operator(arguments, ","); _ = last
         var first int = GDInstructionOperands_Operator(arguments[0:last], ","); _ = first
-        var low int = GDRichText_Rgb(this.Text(arguments[0:first])); _ = low
-        var high int = GDRichText_Rgb(this.Text(arguments[first + 1:last])); _ = high
-        var ratio float64 = this.Number(arguments[last + 1:]); _ = ratio
+        var low int = GDRichText_Rgb(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arguments[0:first])); _ = low
+        var high int = GDRichText_Rgb(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arguments[first + 1:last])); _ = high
+        var ratio float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(arguments[last + 1:]); _ = ratio
         var color *strings.Builder = &strings.Builder{}; _ = color
         for shift := int(16); shift >= 0; shift -= 8 {
             if shift < 16 {
@@ -587,23 +687,23 @@ func (this *GDInstructionOperands) RgbMean(arguments string) string {
 func (this *GDInstructionOperands) HslToRgb(arguments string) string {
         var last int = GDInstructionOperands_Operator(arguments, ","); _ = last
         if last <= 0 {
-            panic(errors.New(fmt.Sprint("Expected HSL components")))
+            panic(errors.New(JavaDesktopString("Expected HSL components")))
         }
         var first int = GDInstructionOperands_Operator(arguments[0:last], ","); _ = first
         if first <= 0 || GDInstructionOperands_Operator(arguments[0:first], ",") >= 0 {
-            panic(errors.New(fmt.Sprint("Expected three HSL components")))
+            panic(errors.New(JavaDesktopString("Expected three HSL components")))
         }
-        var hue float64 = float64(math.Mod(float64((float64(math.Mod(float64(this.Number(arguments[0:first])), float64(360))) + 360.0)), float64(360))); _ = hue
-        var saturation float64 = max(0, min(100.0, this.Number(arguments[first + 1:last]))) / 100; _ = saturation
-        var lightness float64 = max(0, min(100.0, this.Number(arguments[last + 1:]))) / 100; _ = lightness
-        return fmt.Sprint(GDInstructionOperands_Channel(hue, saturation, lightness, 0)) + ";" + fmt.Sprint(GDInstructionOperands_Channel(hue, saturation, lightness, 8)) + ";" + fmt.Sprint(GDInstructionOperands_Channel(hue, saturation, lightness, 4))
+        var hue float64 = float64(math.Mod(float64((float64(math.Mod(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arguments[0:first])), float64(360))) + 360.0)), float64(360))); _ = hue
+        var saturation float64 = max(0.0, min(100.0, JavaDesktopDynamic[IGDInstructionOperands](this).Number(arguments[first + 1:last]))) / 100.0; _ = saturation
+        var lightness float64 = max(0.0, min(100.0, JavaDesktopDynamic[IGDInstructionOperands](this).Number(arguments[last + 1:]))) / 100.0; _ = lightness
+        return JavaDesktopString(GDInstructionOperands_Channel(hue, saturation, lightness, 0)) + ";" + JavaDesktopString(GDInstructionOperands_Channel(hue, saturation, lightness, 8)) + ";" + JavaDesktopString(GDInstructionOperands_Channel(hue, saturation, lightness, 4))
 }
 
 
 // throws Exception
 func (this *GDInstructionOperands) CameraLayer(arguments string) string {
         var comma int = GDInstructionOperands_Operator(arguments, ","); _ = comma
-        return this.Text(func() string { if comma < 0 { return arguments }; return arguments[0:comma] }())
+        return JavaDesktopDynamic[IGDInstructionOperands](this).Text(func() string { if comma < 0 { return arguments }; return arguments[0:comma] }())
 }
 
 
@@ -621,27 +721,27 @@ func (this *GDInstructionOperands) StructurePath(raw string) string {
             var identifier string = path[open + 1:end]; _ = identifier
             var base string = path[0:open]; _ = base
             var arrayOwner any = this.Owner(base); _ = arrayOwner
-            if start == 0 && this.Variables.Has(arrayOwner, base) && (reflect.TypeOf(this.Variables.Get(arrayOwner, base)).Kind() == reflect.Slice) {
-                Java_StringBuilderAppend(Java_StringBuilderAppend(Java_StringBuilderAppend(result, base), '.'), int(this.Number(identifier)))
+            if start == 0 && this.Variables.Has(arrayOwner, base) && Java_ClassIsArray(reflect.TypeOf(this.Variables.Get(arrayOwner, base))) {
+                Java_StringBuilderAppend(Java_StringBuilderAppend(Java_StringBuilderAppend(result, base), '.'), int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(identifier)))
             } else if strings.Index(identifier, string('.')) > 0 && !strings.HasPrefix(identifier, "\"") {
-                Java_StringBuilderAppend(Java_StringBuilderAppend(Java_StringBuilderAppend(result, path, start, open), '.'), this.Text(identifier))
+                Java_StringBuilderAppend(Java_StringBuilderAppend(Java_StringBuilderAppend(result, path, start, open), '.'), JavaDesktopDynamic[IGDInstructionOperands](this).Text(identifier))
             } else if this.Arguments.ContainsKey(identifier) {
                 Java_StringBuilderAppend(Java_StringBuilderAppend(Java_StringBuilderAppend(result, path, start, open), '.'), this.Arguments.Get(identifier))
             } else if strings.HasPrefix(identifier, "\"") || strings.HasSuffix(identifier, ")") {
-                Java_StringBuilderAppend(Java_StringBuilderAppend(Java_StringBuilderAppend(result, path, start, open), '.'), this.Text(identifier))
+                Java_StringBuilderAppend(Java_StringBuilderAppend(Java_StringBuilderAppend(result, path, start, open), '.'), JavaDesktopDynamic[IGDInstructionOperands](this).Text(identifier))
             } else {
                 Java_StringBuilderAppend(Java_StringBuilderAppend(Java_StringBuilderAppend(result, path, start, open), '.'), identifier)
             }
             start = end + 1
             open = Java_StringIndexOf(path, string('['), start)
         }
-        return fmt.Sprint(Java_StringBuilderAppend(result, path[start:]))
+        return JavaDesktopString(Java_StringBuilderAppend(result, path[start:]))
 }
 
 
 // throws Exception
 func (this *GDInstructionOperands) ObjectText(name string, field string) string {
-        this.Collect(name, this.Other)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(name, this.Other)
         if this.Other.IsEmpty() {
             return ""
         }
@@ -652,12 +752,14 @@ func (this *GDInstructionOperands) ObjectText(name string, field string) string 
 
 // throws Exception
 func (this *GDInstructionOperands) Choose(argument string) string {
-        var choices []string = strings.Split(this.Text(argument), ); _ = choices
+        var choices []string = strings.SplitN(JavaDesktopDynamic[IGDInstructionOperands](this).Text(argument), ",", -1); _ = choices
         return choices[this.Util.Random(len(choices) - 1).(int)]
 }
 
 
 func GDInstructionOperands_ParseChoice(raw string) float64 {
+GDInstructionOperands_EnsureInitialized()
+
         var value string = strings.TrimSpace(raw); _ = value
         var index int = func() int { if strings.HasPrefix(value, "+") || strings.HasPrefix(value, "-") { return 1 }; return 0 }(); _ = index
         var start int = index; _ = start
@@ -693,7 +795,7 @@ func GDInstructionOperands_ParseChoice(raw string) float64 {
 
 
 func (this *GDInstructionOperands) Digits(value int64, size int) string {
-        var text string = fmt.Sprint(value); _ = text
+        var text string = JavaDesktopString(value); _ = text
         return func() string { if len(text) < size { return "000"[0:size - len(text)] + text }; return text }()
 }
 
@@ -706,7 +808,7 @@ func (this *GDInstructionOperands) Text(value string) string {
         }
         var plus int = GDInstructionOperands_Operator(expression, "+"); _ = plus
         if plus > 0 {
-            return this.Text(expression[0:plus]) + this.Text(expression[plus + 1:])
+            return JavaDesktopDynamic[IGDInstructionOperands](this).Text(expression[0:plus]) + JavaDesktopDynamic[IGDInstructionOperands](this).Text(expression[plus + 1:])
         }
         if strings.HasPrefix(expression, "\"") {
             return GDInstructionOperands_Unquote(expression)
@@ -722,18 +824,18 @@ func (this *GDInstructionOperands) Text(value string) string {
             if strings.HasPrefix(function, "DialogueTree::") {
                 var operation string = GDInstructionOperands_Term(function[len("DialogueTree::"):]); _ = operation
                 if ("Option" == operation) {
-                    return this.State.Dialogue.Option(int(this.Number(arg)))
+                    return this.State.Dialogue.Option(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                 }
                 if ("OptionsCount" == operation) {
-                    return fmt.Sprint(this.State.Dialogue.OptionCount())
+                    return JavaDesktopString(this.State.Dialogue.OptionCount())
                 }
                 return this.State.Dialogue.Expression(operation, GDInstructionOperands_Unquote(arg))
             }
             if strings.HasSuffix(function, ".PickedChoice") || strings.HasSuffix(function, ".FocusedChoice") || strings.HasSuffix(function, ".Speaker") || strings.HasSuffix(function, ".Portrait") {
-                this.Collect(function[0:strings.Index(function, string('.'))], this.Other)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(function[0:strings.Index(function, string('.'))], this.Other)
                 if !this.Other.IsEmpty() {
                     var box *GDDialogueBox = this.SourceLayer(this.Other).GDGameLayer_().DialogueBox; _ = box
-                    if box != GDDialogueBox_EMPTY {
+                    if box != (*GDDialogueBox_EMPTY_Access()) {
                         if strings.HasSuffix(function, ".PickedChoice") {
                             return box.Picked(this.State.FrameIndex())
                         }
@@ -748,12 +850,12 @@ func (this *GDInstructionOperands) Text(value string) string {
                 }
             }
             if strings.HasSuffix(function, ".SelectedItem") || strings.HasSuffix(function, ".LockedItemChoice") || strings.HasSuffix(function, ".FocusedItem") {
-                this.Collect(function[0:strings.Index(function, string('.'))], this.Other)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(function[0:strings.Index(function, string('.'))], this.Other)
                 if this.Other.IsEmpty() {
                     return ""
                 }
                 var owner IGDGameLayer = this.SourceLayer(this.Other); _ = owner
-                if owner.GDGameLayer_().CharacterSelector != GDCharacterSelector_EMPTY {
+                if owner.GDGameLayer_().CharacterSelector != (*GDCharacterSelector_EMPTY_Access()) {
                     if strings.HasSuffix(function, ".LockedItemChoice") {
                         return owner.GDGameLayer_().CharacterSelector.LockedChoice()
                     }
@@ -765,18 +867,18 @@ func (this *GDInstructionOperands) Text(value string) string {
                 return this.VariableText(owner.GDGameLayer_().GdObject, "SelectedItemId")
             }
             if strings.HasSuffix(function, ".ItemIcon") || strings.HasSuffix(function, ".EquippedItem") || strings.HasSuffix(function, ".FailureReason") {
-                this.Collect(function[0:strings.Index(function, string('.'))], this.Other)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(function[0:strings.Index(function, string('.'))], this.Other)
                 if this.Other.IsEmpty() {
                     return ""
                 }
-                var shop *GDShopDialog = func() IGDGameLayer { value := any(this.Other.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().Shop; _ = shop
+                var shop *GDShopDialog = Java_CollectionValue[IGDGameLayer](this.Other.Get(0)).GDGameLayer_().Shop; _ = shop
                 if strings.HasSuffix(function, ".FailureReason") {
                     return shop.Failure()
                 }
-                return func() string { if strings.HasSuffix(function, ".ItemIcon") { return shop.Image(this.Text(arg)) }; return shop.Equipped(this.Text(arg)) }()
+                return func() string { if strings.HasSuffix(function, ".ItemIcon") { return shop.Image(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg)) }; return shop.Equipped(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg)) }()
             }
             if (function == "SettingsDialog::ChoiceValue") || (function == "SettingsDialog::this.gdUtil.ChoiceValue") {
-                return this.State.Dialogs.Label(this.Text(arg))
+                return this.State.Dialogs.Label(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg))
             }
             if strings.Contains(function, ".Swipe::") && strings.HasSuffix(function, "Average4Direction") {
                 return this.State.ObjectSwipe.Average(false)
@@ -786,13 +888,13 @@ func (this *GDInstructionOperands) Text(value string) string {
             }
             switch function {
                 case "":
-                    return this.Text(arg)
+                    return JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg)
                 case "FileSystem.DesktopPath", "FileSystem::DesktopPath", "FileSystem::this.gdUtil.DesktopPath":
                     return GDDirectories_GetInstance().DesktopPath()
                 case "FileSystem.DocumentsPath", "FileSystem::DocumentsPath", "FileSystem::this.gdUtil.DocumentsPath":
                     return GDDirectories_GetInstance().DocumentsPath()
                 case "FileSystem.PathDelimiter", "FileSystem::PathDelimiter", "FileSystem::this.gdUtil.PathDelimiter":
-                    return fmt.Sprint(FileSystem_PathDelimiter())
+                    return JavaDesktopString(FileSystem_PathDelimiter())
                 case "LastPressedKey":
                     return this.State.LastPressedKey()
                 case "Toolbar::SelectedTool", "Toolbar::this.gdUtil.SelectedTool":
@@ -818,13 +920,13 @@ func (this *GDInstructionOperands) Text(value string) string {
                     if !(func() bool { _, ok := any(values).([]string); return ok }()) {
                         return ""
                     }
-                    return String_Join(this.Text(arg[comma + 1:]), func() []string { value := any(values); if value == nil { var zero []string; return zero }; return value.([]string) }())
+                    return String_Join(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[comma + 1:]), func() []string { value := any(values); if value == nil { var zero []string; return zero }; return value.([]string) }())
                 case "SubStr":
                     var end int = GDInstructionOperands_Operator(arg, ","); _ = end
                     var split int = GDInstructionOperands_Operator(arg[0:end], ","); _ = split
-                    var original string = this.Text(arg[0:split]); _ = original
-                    var begin int = min(len(original), max(0, int(this.Number(arg[split + 1:end])))); _ = begin
-                    var length int = max(0, int(this.Number(arg[end + 1:]))); _ = length
+                    var original string = JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[0:split]); _ = original
+                    var begin int = min(len(original), max(0, int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[split + 1:end])))); _ = begin
+                    var length int = max(0, int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[end + 1:]))); _ = length
                     return original[begin:begin + min(length, len(original) - begin)]
                 case "VoiceRecognition::RetrieveStatus", "VoiceRecognition::this.gdUtil.RetrieveStatus":
                     return this.State.VoiceRecognition.Status()
@@ -833,21 +935,21 @@ func (this *GDInstructionOperands) Text(value string) string {
                 case "VoiceRecognition::RetrievetResultText", "VoiceRecognition::this.gdUtil.RetrievetResultText":
                     return this.State.VoiceRecognition.Result()
                 case "Gamepads::this.gdUtil.GamepadType":
-                    return this.State.GamepadType(int(this.Number(arg)))
+                    return this.State.GamepadType(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                 case "Gamepads::this.gdUtil.LastButtonString":
                     var layoutComma int = GDInstructionOperands_Operator(arg, ","); _ = layoutComma
-                    return this.State.LastGamepadButton(int(this.Number(arg[0:layoutComma])), this.Text(arg[layoutComma + 1:]))
+                    return this.State.LastGamepadButton(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:layoutComma])), JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[layoutComma + 1:]))
                 case "CommonUtils::this.gdUtil.ToLocaleString":
-                    return NumberFormat_GetNumberInstance().Format(this.Number(arg))
+                    return NumberFormat_GetNumberInstance().Format(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg))
                 case "TimeFormatter::ClipTime", "TimeFormatter::this.gdUtil.ClipTime":
                     {
-                        var seconds int64 = max(0, int64(math.Floor(float64(this.Number(arg)) + 0.5))); _ = seconds
+                        var seconds int64 = max(0, int64(math.Floor(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)) + 0.5))); _ = seconds
                         var partial string = this.Digits(seconds / 60 % 60, 2) + ":" + this.Digits(seconds % 60, 2); _ = partial
                         return func() string { if seconds < 3600 { return partial }; return this.Digits(seconds / 3600, 2) + ":" + partial }()
                     }
                 fallthrough
                 case "TimeFormatter::this.gdUtil.SecondsToHHMMSS000":
-                    var millis int64 = Java_FloorMod(int64((this.Number(arg) * 1000.0)), 86400000); _ = millis
+                    var millis int64 = Java_FloorMod(int64((JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg) * 1000.0)), 86400000); _ = millis
                     var clock string = this.Digits(millis / 3600000, 2) + ":" + this.Digits(millis / 60000 % 60, 2) + ":" + this.Digits(millis / 1000 % 60, 2) + "." + this.Digits(millis % 1000, 3); _ = clock
                     return func() string { if millis < 3600000 { return clock[3:] }; return clock }()
                 case "PlayerAuthentication::this.gdUtil.Username":
@@ -855,22 +957,22 @@ func (this *GDInstructionOperands) Text(value string) string {
                 case "SwipeGesture::Layer", "SwipeGesture::this.gdUtil.Layer":
                     return this.State.Swipe.Layer
                 case "LargeNumberToString", "ToString":
-                    return GDInstructionOperands_StringValue(this.Number(arg))
+                    return GDInstructionOperands_StringValue(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg))
                 case "PlayingCard::Color", "PlayingCard::this.gdUtil.Color":
-                    return GDInstructionOperands_CardColor(this.Number(arg))
+                    return GDInstructionOperands_CardColor(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg))
                 case "ColorConversion::HslToRgb", "ColorConversion::this.gdUtil.HslToRgb":
                     return this.HslToRgb(arg)
                 case "ColorConversion::RgbMean", "ColorConversion::this.gdUtil.RgbMean":
                     return this.RgbMean(arg)
                 default:
                     if strings.HasSuffix(function, ".VariableString") && this.Selected < this.Selection.Size() {
-                        var anyType IGDObject = func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject; _ = anyType
+                        var anyType IGDObject = Java_CollectionValue[IGDGameLayer](this.Selection.Get(this.Selected)).GDGameLayer_().GdObject; _ = anyType
                         if (function == anyType.GDObject_().Name + ".VariableString") {
                             return this.VariableText(anyType, GDInstructionOperands_Path(arg))
                         }
                     }
                     if strings.HasSuffix(function, ".AnimationName") {
-                        this.Collect(function[0:len(function) - len(".AnimationName")], this.Other)
+                        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(function[0:len(function) - len(".AnimationName")], this.Other)
                         if this.Other.IsEmpty() {
                             return ""
                         }
@@ -878,22 +980,22 @@ func (this *GDInstructionOperands) Text(value string) string {
                         return anyType.GetAnimationFromIndex(anyType.GDObject_().Animation)
                     }
                     if strings.HasSuffix(function, ".ObjectName") {
-                        this.Collect(function[0:len(function) - len(".ObjectName")], this.Other)
-                        return func() string { if this.Other.IsEmpty() { return "" }; return func() IGDGameLayer { value := any(this.Other.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().Name }()
+                        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(function[0:len(function) - len(".ObjectName")], this.Other)
+                        return func() string { if this.Other.IsEmpty() { return "" }; return Java_CollectionValue[IGDGameLayer](this.Other.Get(0)).GDGameLayer_().GdObject.GDObject_().Name }()
                     }
                     if strings.HasSuffix(function, ".String") {
-                        this.Collect(function[0:len(function) - len(".String")], this.Other)
-                        return func() string { if this.Other.IsEmpty() { return "" }; return func() IGDGameLayer { value := any(this.Other.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().Text() }()
+                        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(function[0:len(function) - len(".String")], this.Other)
+                        return func() string { if this.Other.IsEmpty() { return "" }; return Java_CollectionValue[IGDGameLayer](this.Other.Get(0)).Text() }()
                     }
                     if strings.HasSuffix(function, "GDGameLayer.Text") {
-                        this.Collect(function[0:len(function) - len("GDGameLayer.Text")], this.Other)
+                        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(function[0:len(function) - len("GDGameLayer.Text")], this.Other)
                         return func() string { if this.Other.IsEmpty() { return "" }; return this.SourceLayer(this.Other).Text() }()
                     }
                     if strings.HasSuffix(function, ".VariableString") {
                         return this.ObjectText(function[0:strings.Index(function, string('.'))], arg)
                     }
                     if strings.HasSuffix(function, ".Animation::Name") || strings.HasSuffix(function, ".Animation::this.gdUtil.Name") {
-                        this.Collect(function[0:strings.Index(function, string('.'))], this.Other)
+                        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(function[0:strings.Index(function, string('.'))], this.Other)
                         if this.Other.IsEmpty() {
                             return ""
                         }
@@ -901,7 +1003,7 @@ func (this *GDInstructionOperands) Text(value string) string {
                         return animated.GetAnimationFromIndex(animated.GDObject_().Animation)
                     }
                     if strings.HasSuffix(function, ".AnimationName") {
-                        this.Collect(function[0:len(function) - len(".AnimationName")], this.Other)
+                        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(function[0:len(function) - len(".AnimationName")], this.Other)
                         if this.Other.IsEmpty() {
                             return ""
                         }
@@ -912,21 +1014,21 @@ func (this *GDInstructionOperands) Text(value string) string {
                         if !(len(this.State.ClickedObject) == 0) {
                             return this.State.ClickedObject
                         }
-                        this.Collect(function[0:len(function) - 11], this.Other)
-                        return func() string { if this.Other.IsEmpty() { return "" }; return func() IGDGameLayer { value := any(this.Other.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().Name }()
+                        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(function[0:len(function) - 11], this.Other)
+                        return func() string { if this.Other.IsEmpty() { return "" }; return Java_CollectionValue[IGDGameLayer](this.Other.Get(0)).GDGameLayer_().GdObject.GDObject_().Name }()
                     }
                     if strings.HasSuffix(function, ".Layer") {
                         var name string = function[0:len(function) - 6]; _ = name
                         if func() bool { _, ok := any(this.Arguments.Get(name)).(IGDGameLayer); return ok }() {
                             return (func() IGDGameLayer { value := any(this.Arguments.Get(name)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()).GDGameLayer_().GdObject.GDObject_().GdLayerName
                         }
-                        if this.Selected < this.Selection.Size() && (name == func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().Name) {
-                            return func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().GdLayerName
+                        if this.Selected < this.Selection.Size() && (name == Java_CollectionValue[IGDGameLayer](this.Selection.Get(this.Selected)).GDGameLayer_().GdObject.GDObject_().Name) {
+                            return Java_CollectionValue[IGDGameLayer](this.Selection.Get(this.Selected)).GDGameLayer_().GdObject.GDObject_().GdLayerName
                         }
-                        this.Collect(name, this.Other)
-                        return func() string { if this.Other.IsEmpty() { return "" }; return func() IGDGameLayer { value := any(this.Other.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().GdLayerName }()
+                        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(name, this.Other)
+                        return func() string { if this.Other.IsEmpty() { return "" }; return Java_CollectionValue[IGDGameLayer](this.Other.Get(0)).GDGameLayer_().GdObject.GDObject_().GdLayerName }()
                     }
-                    return GDInstructionOperands_StringValue(this.Number(expression))
+                    return GDInstructionOperands_StringValue(JavaDesktopDynamic[IGDInstructionOperands](this).Number(expression))
             }
         }
         if this.State.EventNumbers.ContainsKey(expression) {
@@ -938,7 +1040,7 @@ func (this *GDInstructionOperands) Text(value string) string {
         var name string = GDInstructionOperands_Path(expression); _ = name
         var separator int = strings.Index(expression, string('.')); _ = separator
         if separator > 0 && !strings.HasPrefix(expression, "this.") && !strings.HasPrefix(expression, "globals.") && !strings.HasPrefix(expression, "gameGlobals.") {
-            this.Collect(expression[0:separator], this.Other)
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(expression[0:separator], this.Other)
             if !this.Other.IsEmpty() {
                 var data IGDObject = this.SourceLayer(this.Other).GDGameLayer_().GdObject; _ = data
                 var property string = expression[separator + 1:]; _ = property
@@ -957,8 +1059,8 @@ func (this *GDInstructionOperands) Text(value string) string {
         }
         var close_ int = Java_StringIndexOf(name, string("]."), bracket + 1); _ = close_
         if bracket > 0 && close_ > bracket {
-            var index int = int(this.Number(name[bracket + 1:close_])); _ = index
-            var field string = name[0:bracket + 1] + fmt.Sprint(index) + name[close_:]; _ = field
+            var index int = int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(name[bracket + 1:close_])); _ = index
+            var field string = name[0:bracket + 1] + JavaDesktopString(index) + name[close_:]; _ = field
             if this.State.StructureStrings.ContainsKey(field) {
                 return this.State.StructureStrings.Get(field)
             }
@@ -974,7 +1076,7 @@ func (this *GDInstructionOperands) Text(value string) string {
         }
         var field int = strings.Index(expression, string('.')); _ = field
         if field > 0 && Character_IsJavaIdentifierStart(rune(expression[0])) {
-            return this.ObjectText(expression[0:field], expression[field + fmt.Sprint(1):])
+            return this.ObjectText(expression[0:field], expression[field + 1:])
         }
         return expression
 }
@@ -995,7 +1097,7 @@ func (this *GDInstructionOperands) NumericVariable(scope any, path string) float
         if func() bool { _, ok := any(value).(bool); return ok }() {
             return float64(func() int { if Java_Equals(true, value) { return 1 }; return 0 }())
         }
-        var literal string = strings.TrimSpace(fmt.Sprint(value)); _ = literal
+        var literal string = strings.TrimSpace(JavaDesktopString(value)); _ = literal
         if (len(literal) == 0) {
             return 0.0
         }
@@ -1005,7 +1107,9 @@ func (this *GDInstructionOperands) NumericVariable(scope any, path string) float
 
 // throws Exception
 func (this *GDInstructionOperands) BehaviorValue(layer IGDGameLayer, function string, argument string) float64 {
-        var method string = strings.ReplaceAll(function, string("::this.gdUtil."), string("::")); _ = method
+layer = JavaDesktopDynamic(layer)
+
+        var method string = strings.ReplaceAll(function, "::this.gdUtil.", "::"); _ = method
         if strings.Contains(method, ".PlayingCard::") {
             return GDInstructionOperands_CardNumber(this.CardId(layer, "PlayingCard"), method[strings.LastIndex(method, string("::")) + 2:])
         }
@@ -1022,17 +1126,23 @@ func (this *GDInstructionOperands) BehaviorValue(layer IGDGameLayer, function st
                 return this.NumericVariable(layer.GDGameLayer_().GdObject, field)
             }
         }
-        panic(errors.New(fmt.Sprint("Unknown behavior expression " + function)))
+        panic(errors.New(JavaDesktopString("Unknown behavior expression " + function)))
 }
 
 
 // throws Exception
 func (this *GDInstructionOperands) GroupCenter(group string, horizontal bool) float64 {
         var layers *ArrayList = NewArrayList(); _ = layers
-        this.Collect(strings.TrimSpace(group), layers)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(strings.TrimSpace(group), layers)
         var min_ float64 = float64(Double_POSITIVE_INFINITY); _ = min_
         var max_ float64 = float64(Double_NEGATIVE_INFINITY); _ = max_
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](layers) { _ = layer;
+            if layer.IsDestroyed() {
+                continue
+            }
+            min_ = min(min_, GDInstructionOperands_Property(layer.GDGameLayer_().GdObject, func() string { if horizontal { return "BoundingBoxLeft" }; return "BoundingBoxTop" }()))
+            max_ = max(max_, GDInstructionOperands_Property(layer.GDGameLayer_().GdObject, func() string { if horizontal { return "BoundingBoxRight" }; return "BoundingBoxBottom" }()))
+        }
         return func() float64 { if min_ <= max_ { return (min_ + max_) * 0.5 }; return 0.0 }()
 }
 
@@ -1042,10 +1152,10 @@ func (this *GDInstructionOperands) BetweenPositions(coordinates string, distance
         var third int = GDInstructionOperands_Operator(coordinates, ","); _ = third
         var second int = GDInstructionOperands_Operator(coordinates[0:third], ","); _ = second
         var first int = GDInstructionOperands_Operator(coordinates[0:second], ","); _ = first
-        var x1 float64 = this.Number(coordinates[0:first]); _ = x1
-        var y1 float64 = this.Number(coordinates[first + 1:second]); _ = y1
-        var x2 float64 = this.Number(coordinates[second + 1:third]); _ = x2
-        var y2 float64 = this.Number(coordinates[third + 1:]); _ = y2
+        var x1 float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(coordinates[0:first]); _ = x1
+        var y1 float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(coordinates[first + 1:second]); _ = y1
+        var x2 float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(coordinates[second + 1:third]); _ = x2
+        var y2 float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(coordinates[third + 1:]); _ = y2
         if distance {
             return math.Hypot(float64(x2 - x1), float64(y2 - y1))
         }
@@ -1079,8 +1189,8 @@ func (this *GDInstructionOperands) Number(value string) float64 {
             split = GDInstructionOperands_Operator(expression, "*/")
         }
         if split > 0 {
-            var left float64 = this.Number(expression[0:split]); _ = left
-            var right float64 = this.Number(expression[split + 1:]); _ = right
+            var left float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(expression[0:split]); _ = left
+            var right float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(expression[split + 1:]); _ = right
             switch rune(expression[split]) {
                 case '+':
                     return left + right
@@ -1093,7 +1203,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
             }
         }
         if strings.HasPrefix(expression, "-") {
-            return -this.Number(expression[1:])
+            return -JavaDesktopDynamic[IGDInstructionOperands](this).Number(expression[1:])
         }
         var open int = strings.Index(expression, string('(')); _ = open
         if open >= 0 && strings.HasSuffix(expression, ")") {
@@ -1114,38 +1224,38 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         if separator < 0 {
                             return 0.0
                         }
-                        return this.State.TouchStick(int(this.Number(arg[0:separator])), this.Text(arg[separator + 1:]), strings.HasSuffix(function, "StickAngle"))
+                        return this.State.TouchStick(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:separator])), JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[separator + 1:]), strings.HasSuffix(function, "StickAngle"))
                     }
                 fallthrough
                 case "Gamepads::StickAngle", "Gamepads::this.gdUtil.StickAngle", "Gamepads::StickForce", "Gamepads::this.gdUtil.StickForce":
                     {
                         var stickComma int = GDInstructionOperands_Operator(arg, ","); _ = stickComma
-                        return this.State.Stick(int(this.Number(arg[0:stickComma])), this.Text(arg[stickComma + 1:]), strings.HasSuffix(function, "StickAngle")).(float64)
+                        return this.State.Stick(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:stickComma])), JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[stickComma + 1:]), strings.HasSuffix(function, "StickAngle")).(float64)
                     }
                 fallthrough
                 case "Gamepads::LastButtonID", "Gamepads::this.gdUtil.LastButtonID":
-                    return float64(this.State.LastButtonId(int(this.Number(arg))))
+                    return float64(this.State.LastButtonId(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg))))
                 case "Gamepads::AxisValue", "Gamepads::this.gdUtil.AxisValue":
                     {
                         var lastComma int = GDInstructionOperands_Operator(arg, ","); _ = lastComma
                         var firstComma int = GDInstructionOperands_Operator(arg[0:lastComma], ","); _ = firstComma
-                        return float64(this.State.AxisValue(int(this.Number(arg[0:firstComma])), this.Text(arg[firstComma + 1:lastComma]), this.Text(arg[lastComma + 1:])))
+                        return float64(this.State.AxisValue(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:firstComma])), JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[firstComma + 1:lastComma]), JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[lastComma + 1:])))
                     }
                 fallthrough
                 case "SettingsDialog::NumberValue", "SettingsDialog::this.gdUtil.NumberValue":
-                    return this.State.Dialogs.Number(this.Text(arg))
+                    return this.State.Dialogs.Number(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg))
                 case "StrFind":
                     {
                         var separator int = GDInstructionOperands_Operator(arg, ","); _ = separator
                         if separator < 0 {
                             return float64(-1)
                         }
-                        var searched string = this.Text(arg[0:separator]); _ = searched
-                        return strings.Index(searched, string(this.Text(arg[separator + 1:])))
+                        var searched string = JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[0:separator]); _ = searched
+                        return float64(strings.Index(searched, string(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[separator + 1:]))))
                     }
                 fallthrough
                 case "StrLength":
-                    return float64(len(this.Text(arg)))
+                    return float64(len(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg)))
                 case "DistanceBetweenPositions":
                     return this.BetweenPositions(arg, true)
                 case "DeviceSensors::OrientationAlpha", "DeviceSensors::this.gdUtil.OrientationAlpha":
@@ -1159,27 +1269,32 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                 case "SaveState::TimeSinceLastLoad", "SaveState::this.gdUtil.TimeSinceLastLoad":
                     return this.State.Saves.Elapsed(false, this.State.SceneTime())
                 case "ToRad":
-                    return (float64(this.Number(arg)) * math.Pi / 180)
+                    return (float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)) * math.Pi / 180)
                 case "ToDeg":
-                    return (float64(this.Number(arg)) * 180 / math.Pi)
+                    return (float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)) * 180 / math.Pi)
                 case "cos":
-                    return math.Cos(float64(this.Number(arg)))
+                    return math.Cos(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                 case "sign":
-                    return Java_Signum(this.Number(arg))
+                    return Java_Signum(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                 case "sin":
-                    return math.Sin(float64(this.Number(arg)))
+                    return math.Sin(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                 case "atan2":
                     var axes int = GDInstructionOperands_Operator(arg, ","); _ = axes
-                    return math.Atan2(float64(this.Number(arg[0:axes])), float64(this.Number(arg[axes + 1:])))
+                    return math.Atan2(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:axes])), float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[axes + 1:])))
                 case "AngleBetweenPositions":
                     return this.BetweenPositions(arg, false)
                 case "FindCenterOfObjects::CenterOfObjectsX", "FindCenterOfObjects::this.gdUtil.CenterOfObjectsX", "FindCenterOfObjects::CenterOfObjectsY", "FindCenterOfObjects::this.gdUtil.CenterOfObjectsY":
                     {
-                        this.Collect(GDInstructionOperands_Path(arg), this.Other)
+                        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(GDInstructionOperands_Path(arg), this.Other)
                         var horizontal bool = strings.HasSuffix(function, "X"); _ = horizontal
                         var min_ int = Integer_MAX_VALUE; _ = min_
                         var max_ int = Integer_MIN_VALUE; _ = max_
-                        /* Otherwise - statement - ForEachStmt */
+                        for item := range Java_DesktopRange[IGDGameLayer](this.Other) { _ = item;
+                            if !item.IsDestroyed() {
+                                min_ = min(min_, func() int { if horizontal { return item.GetXP() }; return item.GetYP() }())
+                                max_ = max(max_, func() int { if horizontal { return item.GetX2() }; return item.GetY2() }())
+                            }
+                        }
                         if max_ < min_ {
                             return float64((func() int { if horizontal { return this.State.CameraLeft("") + this.Util.SceneWindowWidth() / 2 }; return this.State.CameraTop("") + this.Util.SceneWindowHeight() / 2 }()))
                         }
@@ -1187,23 +1302,23 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                     }
                 fallthrough
                 case "DungeonGenerator::RoomID", "DungeonGenerator::this.gdUtil.RoomID", "DungeonGenerator::NeighborCount", "DungeonGenerator::this.gdUtil.NeighborCount":
-                    this.Collect(GDInstructionOperands_Path(arg), this.Other)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(GDInstructionOperands_Path(arg), this.Other)
                     return func() float64 { if this.Other.IsEmpty() { return 0.0 }; return this.NumericVariable(this.SourceLayer(this.Other).GDGameLayer_().GdObject, func() string { if strings.HasSuffix(function, "RoomID") { return "__DungeonGenerator.RoomID" }; return "__DungeonGenerator.Neighbors" }()) }()
                 case "MinesweeperFunctions::NeighborCount", "MinesweeperFunctions::this.gdUtil.NeighborCount":
-                    this.Collect(GDInstructionOperands_Path(arg), this.Other)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(GDInstructionOperands_Path(arg), this.Other)
                     return func() float64 { if this.Other.IsEmpty() { return 0.0 }; return this.NumericVariable(this.SourceLayer(this.Other).GDGameLayer_().GdObject, GDInstructionOperands_GRID_NEIGHBORS) }()
                 case "Count":
-                    return float64(this.CountInstances(GDInstructionOperands_Path(arg), true))
+                    return float64(JavaDesktopDynamic[IGDInstructionOperands](this).CountInstances(GDInstructionOperands_Path(arg), true))
                 case "", "Variable", "VariableNumber":
                     if strings.Contains(arg, "][") || strings.Contains(arg, "].") || strings.Contains(arg, ".VariableString(") || strings.Contains(arg, "[\"") {
                         return this.NumericVariable(this.Scope(arg), this.StructurePath(arg))
                     }
-                    return this.Number(arg)
+                    return JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)
                 case "GlobalVariable":
                     return this.NumericVariable(this.Game, GDInstructionOperands_Path(arg))
                 case "GetArgumentAsNumber":
                     {
-                        var argument string = strings.TrimSpace(fmt.Sprint(this.Arguments.GetOrDefault(GDInstructionOperands_Unquote(arg), 0))); _ = argument
+                        var argument string = strings.TrimSpace(JavaDesktopString(this.Arguments.GetOrDefault(GDInstructionOperands_Unquote(arg), 0))); _ = argument
                         return func() float64 { if (len(argument) == 0) { return 0.0 }; return Java_ParseDouble(argument) }()
                     }
                 fallthrough
@@ -1221,26 +1336,26 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                     return float64(this.State.ProjectedOrigin(mouseLayerY, false)) + centerY + (float64(this.Util.MouseY()) - centerY) / this.State.CameraZoom(mouseLayerY)
                 case "min", "max":
                     var divider int = GDInstructionOperands_Operator(arg, ","); _ = divider
-                    var lhs float64 = this.Number(arg[0:divider]); _ = lhs
-                    var rhs float64 = this.Number(arg[divider + 1:]); _ = rhs
+                    var lhs float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:divider]); _ = lhs
+                    var rhs float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[divider + 1:]); _ = rhs
                     return func() float64 { if ("min" == function) { return min(lhs, rhs) }; return max(lhs, rhs) }()
                 case "lerp":
                     var weight int = GDInstructionOperands_Operator(arg, ","); _ = weight
                     var boundary int = GDInstructionOperands_Operator(arg[0:weight], ","); _ = boundary
-                    var from float64 = this.Number(arg[0:boundary]); _ = from
-                    return from + (this.Number(arg[boundary + 1:weight]) - from) * this.Number(arg[weight + 1:])
+                    var from float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:boundary]); _ = from
+                    return from + (JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[boundary + 1:weight]) - from) * JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[weight + 1:])
                 case "clamp":
                     var last int = GDInstructionOperands_Operator(arg, ","); _ = last
                     var first int = GDInstructionOperands_Operator(arg[0:last], ","); _ = first
-                    return max(this.Number(arg[first + 1:last]), min(this.Number(arg[last + 1:]), this.Number(arg[0:first])))
+                    return max(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[first + 1:last]), min(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[last + 1:]), JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:first])))
                 case "PinchGesture::CurrentCenterX", "PinchGesture::this.gdUtil.CurrentCenterX":
-                    return this.State.PinchCenter(true, this.Text(arg))
+                    return this.State.PinchCenter(true, JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg))
                 case "PinchGesture::CurrentCenterY", "PinchGesture::this.gdUtil.CurrentCenterY":
-                    return this.State.PinchCenter(false, this.Text(arg))
+                    return this.State.PinchCenter(false, JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg))
                 case "StartedTouchOrMouseCount", "StartedTouchCount":
                     return float64(this.State.StartedTouches())
                 case "StartedTouchOrMouseId", "StartedTouchId":
-                    return float64(this.State.StartedId(int(this.Number(arg))))
+                    return float64(this.State.StartedId(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg))))
                 case "TouchX", "TouchY":
                     var idExpression string = arg; _ = idExpression
                     var touchSeparator int = GDInstructionOperands_Operator(idExpression, ","); _ = touchSeparator
@@ -1248,7 +1363,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         idExpression = idExpression[0:touchSeparator]
                         touchSeparator = GDInstructionOperands_Operator(idExpression, ",")
                     }
-                    var touchId int = int(this.Number(idExpression)); _ = touchId
+                    var touchId int = int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(idExpression)); _ = touchId
                     return float64(this.State.TouchCoordinate(touchId, ("TouchX" == function)))
                 case "ToNumber":
                     if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 float64) {
@@ -1259,40 +1374,40 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         tryControl1, tryResult1 = 1, 0.0; return
                             }
                         }()
-                        tryControl1, tryResult1 = 1, Java_ParseDouble(this.Text(arg)); return
+                        tryControl1, tryResult1 = 1, Java_ParseDouble(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg)); return
                         return
                     }(); tryControl1 == 1 {
                         return tryResult1
                     }
                 fallthrough
                 case "sqrt":
-                    return math.Sqrt(float64(this.Number(arg)))
+                    return math.Sqrt(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                 case "mod":
                     var moduloComma int = GDInstructionOperands_Operator(arg, ","); _ = moduloComma
-                    var divisor float64 = this.Number(arg[moduloComma + 1:]); _ = divisor
-                    return func() float64 { if divisor == 0.0 { return 0.0 }; return float64(math.Mod(float64(this.Number(arg[0:moduloComma])), float64(divisor))) }()
+                    var divisor float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[moduloComma + 1:]); _ = divisor
+                    return func() float64 { if divisor == 0.0 { return 0.0 }; return float64(math.Mod(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:moduloComma])), float64(divisor))) }()
                 case "pow":
                     var powerComma int = GDInstructionOperands_Operator(arg, ","); _ = powerComma
-                    return math.Pow(float64(this.Number(arg[0:powerComma])), float64(this.Number(arg[powerComma + 1:])))
+                    return math.Pow(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:powerComma])), float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[powerComma + 1:])))
                 case "floor":
-                    return math.Floor(float64(this.Number(arg)))
+                    return math.Floor(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                 case "ReadPixels::this.gdUtil.ReadPixelRed", "ReadPixels::this.gdUtil.ReadPixelGreen", "ReadPixels::this.gdUtil.ReadPixelBlue", "ReadPixels::this.gdUtil.ReadPixelAlpha", "ReadPixels::ReadPixelRed", "ReadPixels::ReadPixelGreen", "ReadPixels::ReadPixelBlue", "ReadPixels::ReadPixelAlpha":
                     var pixelComma int = GDInstructionOperands_Operator(arg, ","); _ = pixelComma
-                    var px int = int(this.Number(arg[0:pixelComma])); _ = px
-                    var py int = int(this.Number(arg[pixelComma + 1:])); _ = py
+                    var px int = int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:pixelComma])); _ = px
+                    var py int = int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[pixelComma + 1:])); _ = py
                     return float64(this.State.Channel(function, px, py).(int))
                 case "roundTo":
                     var roundSeparator int = GDInstructionOperands_Operator(arg, ","); _ = roundSeparator
-                    var precision float64 = math.Pow(float64(10), float64(this.Number(arg[roundSeparator + 1:]))); _ = precision
-                    return math.Floor(float64(this.Number(arg[0:roundSeparator]) * precision + 0.5)) / precision
+                    var precision float64 = math.Pow(float64(10), float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[roundSeparator + 1:]))); _ = precision
+                    return math.Floor(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:roundSeparator]) * precision + 0.5)) / precision
                 case "round":
-                    return math.Floor(float64(this.Number(arg) + 0.5))
+                    return math.Floor(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg) + 0.5))
                 case "ceil":
-                    return math.Ceil(float64(this.Number(arg)))
+                    return math.Ceil(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                 case "ValuesOfMultipleObjects::AbsoluteCenterOfObjectsX", "ValuesOfMultipleObjects::AbsoluteCenterOfObjectsY", "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsX", "ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsY":
                     return this.GroupCenter(arg, strings.HasSuffix(function, "X"))
                 case "PlayingCard::Value", "PlayingCard::this.gdUtil.Value", "PlayingCard::SuiteId", "PlayingCard::this.gdUtil.SuiteId":
-                    return GDInstructionOperands_CardNumber(this.Number(arg), strings.ReplaceAll(function[strings.LastIndex(function, string("::")) + 2:], string("this.gdUtil."), string("")))
+                    return GDInstructionOperands_CardNumber(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg), strings.ReplaceAll(function[strings.LastIndex(function, string("::")) + 2:], "this.gdUtil.", ""))
                 case "PlayingCard::Count", "PlayingCard::this.gdUtil.Count":
                     return float64(GDInstructionOperands_RANKS_PER_SUIT * GDInstructionOperands_SUITS)
                 case "RectangleMovement::DistanceToClosestEdge", "RectangleMovement::this.gdUtil.DistanceToClosestEdge":
@@ -1316,15 +1431,15 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                 case "PlayingCard::MaxValue", "PlayingCard::this.gdUtil.MaxValue":
                     return float64(GDInstructionOperands_RANKS_PER_SUIT - 1)
                 case "CurvedMovement::PathEndX", "CurvedMovement::PathEndY", "CurvedMovement::this.gdUtil.PathEndX", "CurvedMovement::this.gdUtil.PathEndY":
-                    return this.State.Curves.Endpoint(this.Text(arg), strings.HasSuffix(function, "X"))
+                    return this.State.Curves.Endpoint(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg), strings.HasSuffix(function, "X"))
                 case "XFromAngleAndDistance", "YFromAngleAndDistance":
                     {
                         var splitAt int = GDInstructionOperands_Operator(arg, ","); _ = splitAt
                         if splitAt < 0 {
-                            panic(errors.New(fmt.Sprint("Expected angle and distance")))
+                            panic(errors.New(JavaDesktopString("Expected angle and distance")))
                         }
-                        var radians float64 = (float64(this.Number(arg[0:splitAt])) * math.Pi / 180); _ = radians
-                        var distance float64 = this.Number(arg[splitAt + 1:]); _ = distance
+                        var radians float64 = (float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:splitAt])) * math.Pi / 180); _ = radians
+                        var distance float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[splitAt + 1:]); _ = distance
                         return distance * (func() float64 { if strings.HasPrefix(function, "X") { return math.Cos(float64(radians)) }; return math.Sin(float64(radians)) }())
                     }
                 fallthrough
@@ -1333,21 +1448,21 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                 case "RandomWithStep":
                     var stepSeparator int = GDInstructionOperands_Operator(arg, ","); _ = stepSeparator
                     var limitSeparator int = GDInstructionOperands_Operator(arg[0:stepSeparator], ","); _ = limitSeparator
-                    return float64(this.Util.RandomWithStep(int(this.Number(arg[0:limitSeparator])), int(this.Number(arg[limitSeparator + 1:stepSeparator])), int(this.Number(arg[stepSeparator + 1:]))).(int))
+                    return float64(this.Util.RandomWithStep(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:limitSeparator])), int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[limitSeparator + 1:stepSeparator])), int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[stepSeparator + 1:]))).(int))
                 case "Noise::Seed", "Noise::this.gdUtil.Seed":
                     return float64(this.State.Noise.Seed())
                 case "Noise::Simplex2", "Noise::this.gdUtil.Simplex2":
                     {
                         var noiseSeparator int = GDInstructionOperands_Operator(arg, ","); _ = noiseSeparator
-                        return this.State.Noise2d("", this.Number(arg[0:noiseSeparator]), this.Number(arg[noiseSeparator + 1:]))
+                        return this.State.Noise2d("", JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:noiseSeparator]), JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[noiseSeparator + 1:]))
                     }
                 fallthrough
                 case "Noise::Noise2d", "Noise::this.gdUtil.Noise2d":
                     {
                         var noiseSecondComma int = GDInstructionOperands_Operator(arg, ","); _ = noiseSecondComma
                         var noiseFirstComma int = GDInstructionOperands_Operator(arg[0:noiseSecondComma], ","); _ = noiseFirstComma
-                        var generator string = this.Text(arg[0:noiseFirstComma]); _ = generator
-                        return this.State.Noise2d(generator, this.Number(arg[noiseFirstComma + 1:noiseSecondComma]), this.Number(arg[noiseSecondComma + 1:]))
+                        var generator string = JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[0:noiseFirstComma]); _ = generator
+                        return this.State.Noise2d(generator, JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[noiseFirstComma + 1:noiseSecondComma]), JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[noiseSecondComma + 1:]))
                     }
                 fallthrough
                 case "ExtendedMath::Map", "ExtendedMath::this.gdUtil.Map":
@@ -1356,7 +1471,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         var end int = len(arg); _ = end
                         for index := int(4); index >= 0; index-- {
                             var start int = GDInstructionOperands_Operator(arg[0:end], ","); _ = start
-                            numbers[index] = this.Number(arg[start + 1:end])
+                            numbers[index] = JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[start + 1:end])
                             end = start
                         }
                         if numbers[2] == numbers[1] {
@@ -1366,54 +1481,54 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                     }
                 fallthrough
                 case "RandomFloat":
-                    return float64(this.Util.RandomFloat(this.Number(arg)))
+                    return float64(this.Util.RandomFloat(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                 case "RandomFloatInRange":
                     var floatComma int = GDInstructionOperands_Operator(arg, ","); _ = floatComma
-                    return float64(this.Util.RandomFloatInRange(this.Number(arg[0:floatComma]), this.Number(arg[floatComma + 1:])))
+                    return float64(this.Util.RandomFloatInRange(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:floatComma]), JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[floatComma + 1:])))
                 case "RandomInRange":
                     var comma int = GDInstructionOperands_Operator(arg, ","); _ = comma
-                    return float64(this.Util.RandomInRange(int(this.Number(arg[0:comma])), int(this.Number(arg[comma + 1:]))))
+                    return float64(this.Util.RandomInRange(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:comma])), int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[comma + 1:]))))
                 case "Random":
-                    return float64(this.Util.Random(int(this.Number(arg))).(int))
+                    return float64(this.Util.Random(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg))).(int))
                 case "DialogueTree::OptionsCount", "DialogueTree::this.gdUtil.OptionsCount":
                     return float64(this.State.Dialogue.OptionCount())
                 case "AngleDifference":
                     var angleSeparator int = GDInstructionOperands_Operator(arg, ","); _ = angleSeparator
-                    return math.Remainder(float64(this.Number(arg[0:angleSeparator]) - this.Number(arg[angleSeparator + 1:])), float64(360.0))
+                    return math.Remainder(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:angleSeparator]) - JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[angleSeparator + 1:])), float64(360.0))
                 case "exp":
-                    return math.Exp(float64(this.Number(arg)))
+                    return math.Exp(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                 case "abs":
-                    return max(this.Number(arg), -(this.Number(arg)))
+                    return max(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg), -(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                 case "MousePointerLock::MovementX", "MousePointerLock::this.gdUtil.MovementX", "MousePointerLock::MovementY", "MousePointerLock::this.gdUtil.MovementY":
                     this.State.RelativePointer.Hover(this.Util.MouseX(), this.Util.MouseY())
                     return func() float64 { if strings.HasSuffix(function, "MovementX") { return this.State.RelativePointer.Dx }; return this.State.RelativePointer.Dy }()
                 case "MousePointerLock::TouchSpeedFactor", "MousePointerLock::this.gdUtil.TouchSpeedFactor":
                     return this.State.RelativePointer.TouchSpeed
                 case "MousePointerLock::TouchX", "MousePointerLock::this.gdUtil.TouchX", "MousePointerLock::TouchY", "MousePointerLock::this.gdUtil.TouchY":
-                    return float64(this.State.TouchCoordinate(int(this.Number(arg)), strings.HasSuffix(function, "TouchX")))
+                    return float64(this.State.TouchCoordinate(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)), strings.HasSuffix(function, "TouchX")))
                 case "WithThreeJS::this.gdUtil.CameraAngle":
-                    var axis string = this.Text(arg); _ = axis
+                    var axis string = JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg); _ = axis
                     if ("X" == axis) {
                         return -math.Remainder(float64(this.State.CameraPitch), float64(360))
                     }
                     if ("Y" == axis) {
                         return math.Remainder(float64(this.State.CameraYaw), float64(360))
                     }
-                    panic(errors.New(fmt.Sprint("Camera axis " + axis)))
+                    panic(errors.New(JavaDesktopString("Camera axis " + axis)))
                 case "TimerElapsedTime":
-                    return this.State.TimerSeconds(this.Text(arg))
+                    return this.State.TimerSeconds(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg))
                 case "Raycaster3D::IntersectionX", "Raycaster3D::this.gdUtil.IntersectionX":
                     return this.State.IntersectionX
                 case "Raycaster3D::IntersectionY", "Raycaster3D::this.gdUtil.IntersectionY":
                     return this.State.IntersectionY
                 case "ColorConversion::Hue", "ColorConversion::this.gdUtil.Hue":
-                    return NewHsl(GDInstruction_TintColor(this.Text(arg))).Hue * 360.0
+                    return NewHsl(GDInstruction_TintColor(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg))).Hue * 360.0
                 case "ColorConversion::Saturation", "ColorConversion::this.gdUtil.Saturation":
-                    return NewHsl(GDInstruction_TintColor(this.Text(arg))).Saturation * 100.0
+                    return NewHsl(GDInstruction_TintColor(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg))).Saturation * 100.0
                 case "ColorConversion::Lightness", "ColorConversion::this.gdUtil.Lightness":
-                    return NewHsl(GDInstruction_TintColor(this.Text(arg))).Lightness * 100.0
+                    return NewHsl(GDInstruction_TintColor(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg))).Lightness * 100.0
                 case "LinkTools::CostSum", "LinkTools::this.gdUtil.CostSum":
-                    this.Collect(strings.TrimSpace(arg), this.Other)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(strings.TrimSpace(arg), this.Other)
                     if this.Other.IsEmpty() {
                         return 0.0
                     }
@@ -1424,21 +1539,21 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                     return this.Util.TimeDelta()
                 case "SoundChannelVolume", "MusicChannelVolume":
                     {
-                        var volumeChannel *Channel = Java_CollectionValue[*Channel]((func() any { if ("SoundChannelVolume" == function) { return this.Game.GDGlobals_().SoundChannels }; return this.Game.GDGlobals_().MusicChannels }()).Get(int(this.Number(arg)))); _ = volumeChannel
+                        var volumeChannel *Channel = Java_CollectionValue[*Channel]((func() *JavaTypedMap[int, *Channel] { if ("SoundChannelVolume" == function) { return this.Game.GDGlobals_().SoundChannels }; return this.Game.GDGlobals_().MusicChannels }()).Get(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))); _ = volumeChannel
                         return func() float64 { if volumeChannel == nil { return 0.0 }; return float64(volumeChannel.Volume) + volumeChannel.VolumeFraction }()
                     }
                 fallthrough
                 case "MusicChannelPlayingOffset":
-                    var music *Channel = Java_CollectionValue[*Channel](this.Game.GDGlobals_().MusicChannels.Get(int(this.Number(arg)))); _ = music
+                    var music *Channel = Java_CollectionValue[*Channel](this.Game.GDGlobals_().MusicChannels.Get(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))); _ = music
                     return func() float64 { if music == nil { return 0.0 }; return float64(music.Player.GetMediaTime()) / 1000000.0 }()
                 case "TimeFromStart":
                     return float64(this.State.SceneTime()) * 0.001
                 case "TimeScale":
                     return this.State.TimeScale
                 case "LayerTimeScale":
-                    return this.State.LayerTimeScale.GetOrDefault(this.Text(arg), 1.0)
+                    return this.State.LayerTimeScale.GetOrDefault(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg), 1.0)
                 case "Time":
-                    return float64(this.Util.Time(this.Text(arg)))
+                    return float64(this.Util.Time(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg)))
                 case "CameraZoom":
                     return this.State.CameraZoom(this.CameraLayer(arg))
                 case "CameraX", "CameraCenterX":
@@ -1462,10 +1577,10 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                     }
                     var sourceName string = GDInstructionOperands_Path(strings.TrimSpace(arg[0:splitAt])); _ = sourceName
                     var items any = this.Variables.Get(this.Scope(sourceName), sourceName); _ = items
-                    if !(reflect.TypeOf(items).Kind() == reflect.Slice) {
+                    if !Java_ClassIsArray(reflect.TypeOf(items)) {
                         return float64(-1)
                     }
-                    var sought float64 = this.Number(arg[splitAt + 1:]); _ = sought
+                    var sought float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[splitAt + 1:]); _ = sought
                     for at := int(0); at < Array_GetLength(items); at++ {
                         var item any = Array_Get(items, at); _ = item
                         if Java_IsNumber(item) && Java_NumberDoubleValue((func() any { value := any(item); if value == nil { var zero any; return zero }; return value.(any) }())) == sought {
@@ -1478,16 +1593,16 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                     if separator < 0 {
                         return 0.0
                     }
-                    var inventoryName string = this.Text(arg[0:separator]); _ = inventoryName
-                    var itemName string = this.Text(arg[separator + 1:]); _ = itemName
+                    var inventoryName string = JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[0:separator]); _ = inventoryName
+                    var itemName string = JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg[separator + 1:]); _ = itemName
                     if (len(itemName) == 0) {
                         return 0.0
                     }
-                    return this.NumericVariable(this.Scene, "Inventories." + inventoryName + "." + itemName + fmt.Sprint((func() string { if strings.HasSuffix(function, "ItemCapacity") { return ".Capacity" }; return ".Count" }())))
+                    return this.NumericVariable(this.Scene, "Inventories." + inventoryName + "." + itemName + JavaDesktopString((func() string { if strings.HasSuffix(function, "ItemCapacity") { return ".Capacity" }; return ".Count" }())))
                 case "SceneInstancesCount":
-                    return float64(this.CountInstances(GDInstructionOperands_Path(arg), false))
+                    return float64(JavaDesktopDynamic[IGDInstructionOperands](this).CountInstances(GDInstructionOperands_Path(arg), false))
                 case "PickedInstancesCount":
-                    return float64(this.CountInstances(GDInstructionOperands_Path(arg), true))
+                    return float64(JavaDesktopDynamic[IGDInstructionOperands](this).CountInstances(GDInstructionOperands_Path(arg), true))
                 case "VariableChildCount":
                     return float64(this.Variables.Count(this.Scope(arg), func() string { if strings.Contains(arg, "][") { return this.StructurePath(arg) }; return GDInstructionOperands_Path(arg) }()))
                 case "GlobalVariableChildCount":
@@ -1498,17 +1613,17 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         var name string = function[0:dot]; _ = name
                         var method string = function[dot + 1:]; _ = method
                         var layer IGDGameLayer; _ = layer
-                        if this.Selected < this.Selection.Size() && (name == func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().Name) {
-                            layer = func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+                        if this.Selected < this.Selection.Size() && (name == Java_CollectionValue[IGDGameLayer](this.Selection.Get(this.Selected)).GDGameLayer_().GdObject.GDObject_().Name) {
+                            layer = Java_CollectionValue[IGDGameLayer](this.Selection.Get(this.Selected))
                         } else {
-                            this.Collect(name, this.Other)
+                            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(name, this.Other)
                             if this.Other.IsEmpty() {
                                 return 0.0
                             }
                             layer = this.SourceLayer(this.Other)
                         }
                         var behaviorSeparator int = strings.Index(method, string("::")); _ = behaviorSeparator
-                        if layer.GDGameLayer_().DialogueBox != GDDialogueBox_EMPTY {
+                        if layer.GDGameLayer_().DialogueBox != (*GDDialogueBox_EMPTY_Access()) {
                             if (method == "LineCount") {
                                 return float64(layer.GDGameLayer_().DialogueBox.LineCount())
                             }
@@ -1516,7 +1631,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                                 return float64(layer.GDGameLayer_().DialogueBox.LineIndex())
                             }
                         }
-                        if layer.GDGameLayer_().WeaponHud != GDWeaponHud_EMPTY && (method == "ActiveSlot") {
+                        if layer.GDGameLayer_().WeaponHud != (*GDWeaponHud_EMPTY_Access()) && (method == "ActiveSlot") {
                             return float64(layer.GDGameLayer_().WeaponHud.Selected())
                         }
                         if strings.HasPrefix(method, "FireBullet::") {
@@ -1528,7 +1643,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                                 return this.NumericVariable(layer.GDGameLayer_().GdObject, "__behavior.FireBullet." + stat)
                             }
                         }
-                        if layer.GDGameLayer_().UpgradePicker != GDUpgradePicker_EMPTY {
+                        if layer.GDGameLayer_().UpgradePicker != (*GDUpgradePicker_EMPTY_Access()) {
                             if (method == "RerollCount") || (method == "this.gdUtil.RerollCount") {
                                 return float64(layer.GDGameLayer_().UpgradePicker.Rerolls)
                             }
@@ -1537,7 +1652,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             }
                         }
                         if strings.HasPrefix(method, "PlayingCard::") {
-                            return this.BehaviorValue(layer, function, arg)
+                            return JavaDesktopDynamic[IGDInstructionOperands](this).BehaviorValue(layer, function, arg)
                         }
                         if behaviorSeparator > 0 && strings.HasSuffix(method, "Id") && (len(arg) == 0) {
                             var behavior string = method[0:behaviorSeparator + 2]; _ = behavior
@@ -1545,7 +1660,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             return this.NumericVariable(layer.GDGameLayer_().GdObject, behavior + property)
                         }
                         if (method == "TweenBehavior::Progress") || (method == "TweenBehavior::this.gdUtil.Progress") {
-                            return this.State.Tweens.Progress(layer, this.Text(arg), this.State.SceneTime())
+                            return this.State.Tweens.Progress(layer, JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg), this.State.SceneTime())
                         }
                         if ("JoystickAngle" == method) || ("JoystickForce" == method) || ("StickAngle" == method) {
                             return this.State.Joystick(layer, !("JoystickForce" == method))
@@ -1557,7 +1672,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             return this.State.Platforms.MaximumSpeed(layer)
                         }
                         if strings.HasPrefix(method, "PlatformerObject::") {
-                            var setting string = strings.ReplaceAll(method[behaviorSeparator + 2:], string("this.gdUtil."), string("")); _ = setting
+                            var setting string = strings.ReplaceAll(method[behaviorSeparator + 2:], "this.gdUtil.", ""); _ = setting
                             switch setting {
                                 case "Gravity":
                                     return this.State.Platforms.Gravity(layer).(float64)
@@ -1570,25 +1685,25 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             }
                         }
                         if strings.HasPrefix(method, "PlatformerEvaluator::") {
-                            var measurement string = strings.ReplaceAll(method[behaviorSeparator + 2:], string("this.gdUtil."), string("")); _ = measurement
+                            var measurement string = strings.ReplaceAll(method[behaviorSeparator + 2:], "this.gdUtil.", ""); _ = measurement
                             var jumpSeparator int = GDInstructionOperands_Operator(arg, ","); _ = jumpSeparator
                             if (measurement == "JumpPeakY") || (measurement == "JumpPeakTime") {
-                                return this.State.Platforms.EvaluateJump(layer, measurement, 0, this.Number(arg))
+                                return this.State.Platforms.EvaluateJump(layer, measurement, 0.0, JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg))
                             }
                             if jumpSeparator >= 0 && ((measurement == "JumpY") || (measurement == "JumpUpTime") || (measurement == "JumpDownTime")) {
-                                return this.State.Platforms.EvaluateJump(layer, measurement, this.Number(arg[0:jumpSeparator]), this.Number(arg[jumpSeparator + 1:]))
+                                return this.State.Platforms.EvaluateJump(layer, measurement, JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:jumpSeparator]), JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[jumpSeparator + 1:]))
                             }
                         }
                         if strings.HasSuffix(method, "::CurrentSpeed") || strings.HasSuffix(method, "::this.gdUtil.CurrentSpeed") {
                             return this.State.Platforms.HorizontalSpeed(layer)
                         }
                         if strings.HasPrefix(method, "Physics2::") || strings.HasPrefix(method, "Physics2Behavior::") {
-                            var property string = strings.ReplaceAll(method[strings.Index(method, string("::")) + 2:], string("this.gdUtil."), string("")); _ = property
+                            var property string = strings.ReplaceAll(method[strings.Index(method, string("::")) + 2:], "this.gdUtil.", ""); _ = property
                             if (property == "TimeScale") {
                                 return this.State.Physics().TimeScale().(float64)
                             }
                             if strings.Contains(property, "Joint") && !(property == "JointReactionForce") {
-                                return this.State.Physics().JointValue(property, int(this.Number(arg)))
+                                return this.State.Physics().JointValue(property, int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                             }
                             if (property == "Mass") {
                                 return this.State.Physics().Mass(layer)
@@ -1618,10 +1733,10 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             }
                         }
                         if strings.HasSuffix(method, "::JointReactionForce") || strings.HasSuffix(method, "::this.gdUtil.JointReactionForce") {
-                            return this.State.Physics().ReactionForce(int(this.Number(arg)))
+                            return this.State.Physics().ReactionForce(int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg)))
                         }
                         if strings.HasPrefix(method, "RectangleMovement::") {
-                            return layer.GDGameLayer_().RectanglePath.Value(strings.ReplaceAll(method[strings.LastIndex(method, string(':')) + 1:], string("this.gdUtil."), string("")))
+                            return layer.GDGameLayer_().RectanglePath.Value(strings.ReplaceAll(method[strings.LastIndex(method, string(':')) + 1:], "this.gdUtil.", ""))
                         }
                         if strings.HasPrefix(method, "SpeedPathMovement::") && strings.HasSuffix(method, "MovementAngle") {
                             return this.State.Curves.Angle(layer)
@@ -1663,18 +1778,18 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             }
                             if ("NormalX" == fieldMethod) || ("NormalY" == fieldMethod) || ("NormalZ" == fieldMethod) {
                                 var normalSeparator int = GDInstructionOperands_Operator(arg, ","); _ = normalSeparator
-                                return layer.GDGameLayer_().Field.Normal(this.Number(arg[0:normalSeparator]), this.Number(arg[normalSeparator + 1:]), rune(fieldMethod[6]) - 'X')
+                                return layer.GDGameLayer_().Field.Normal(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:normalSeparator]), JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[normalSeparator + 1:]), int(fieldMethod[6]) - 'X')
                             }
                             if ("FieldValue" == fieldMethod) {
                                 var pointComma int = GDInstructionOperands_Operator(arg, ","); _ = pointComma
-                                return layer.GDGameLayer_().Field.ValueAt(this.Number(arg[0:pointComma]), this.Number(arg[pointComma + 1:]))
+                                return layer.GDGameLayer_().Field.ValueAt(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:pointComma]), JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[pointComma + 1:]))
                             }
                         }
                         if strings.Contains(method, "::") && !strings.HasPrefix(method, "DraggableSliderControl::") && !strings.HasPrefix(method, "Physics2::this.gdUtil.LinearVelocity") {
-                            return this.BehaviorValue(layer, function, arg)
+                            return JavaDesktopDynamic[IGDInstructionOperands](this).BehaviorValue(layer, function, arg)
                         }
                         if (method == "Charges") || (method == "this.gdUtil.Charges") {
-                            return float64(layer.GDGameLayer_().Abilities.Charges(this.Text(arg)))
+                            return float64(layer.GDGameLayer_().Abilities.Charges(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg)))
                         }
                         if (method == "ForceLength") {
                             return this.State.EventForces.Speed(layer)
@@ -1686,10 +1801,10 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             return this.State.EventForces.Angle(layer)
                         }
                         if (method == "ObjectTimerElapsedTime") {
-                            return this.State.ReadObjectTimer(layer, this.Text(arg))
+                            return this.State.ReadObjectTimer(layer, JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg))
                         }
                         if (method == "AngleToObject") {
-                            this.Collect(strings.TrimSpace(arg), this.Other)
+                            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(strings.TrimSpace(arg), this.Other)
                             if this.Other.IsEmpty() {
                                 return 0.0
                             }
@@ -1698,7 +1813,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         }
                         if (method == "AngleToPosition") {
                             var angleSeparatorForPoint int = GDInstructionOperands_Operator(arg, ","); _ = angleSeparatorForPoint
-                            return (float64(math.Atan2(float64(this.Number(arg[angleSeparatorForPoint + 1:]) - float64(layer.GDGameLayer_().GdObject.CenterY())), float64(this.Number(arg[0:angleSeparatorForPoint]) - float64(layer.GDGameLayer_().GdObject.CenterX())))) * 180 / math.Pi)
+                            return (float64(math.Atan2(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[angleSeparatorForPoint + 1:]) - float64(layer.GDGameLayer_().GdObject.CenterY())), float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:angleSeparatorForPoint]) - float64(layer.GDGameLayer_().GdObject.CenterX())))) * 180 / math.Pi)
                         }
                         if (method == "VariableChildCount") {
                             return float64(this.Variables.Count(layer.GDGameLayer_().GdObject, GDInstructionOperands_Path(arg)))
@@ -1729,24 +1844,24 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         }
                         if ("DistanceToPosition" == method) {
                             var distanceComma int = GDInstructionOperands_Operator(arg, ","); _ = distanceComma
-                            return math.Hypot(float64(this.Number(arg[0:distanceComma]) - float64(layer.GDGameLayer_().GdObject.CenterX())), float64(this.Number(arg[distanceComma + 1:]) - float64(layer.GDGameLayer_().GdObject.CenterY())))
+                            return math.Hypot(float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[0:distanceComma]) - float64(layer.GDGameLayer_().GdObject.CenterX())), float64(JavaDesktopDynamic[IGDInstructionOperands](this).Number(arg[distanceComma + 1:]) - float64(layer.GDGameLayer_().GdObject.CenterY())))
                         }
                         if ("Distance" == method) {
-                            this.Collect(arg, this.Other)
+                            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(arg, this.Other)
                             if this.Other.IsEmpty() {
                                 return 0.0
                             }
-                            var target IGDObject = func() IGDGameLayer { value := any(this.Other.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject; _ = target
+                            var target IGDObject = Java_CollectionValue[IGDGameLayer](this.Other.Get(0)).GDGameLayer_().GdObject; _ = target
                             return math.Hypot(float64(target.CenterX() - layer.GDGameLayer_().GdObject.CenterX()), float64(target.CenterY() - layer.GDGameLayer_().GdObject.CenterY()))
                         }
                         if ("ChosenLevel" == method) {
                             return float64(layer.GDGameLayer_().Selector.Chosen)
                         }
                         if ("ItemLevel" == method) {
-                            return float64(layer.GDGameLayer_().Shop.Level(this.Text(arg)))
+                            return float64(layer.GDGameLayer_().Shop.Level(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg)))
                         }
                         if ("Money" == method) {
-                            return float64(layer.GDGameLayer_().Shop.Money(this.Text(arg)).(int))
+                            return float64(layer.GDGameLayer_().Shop.Money(JavaDesktopDynamic[IGDInstructionOperands](this).Text(arg)).(int))
                         }
                         if ("Scale::Value" == method) || ("Scale::this.gdUtil.Value" == method) {
                             return float64(layer.GDGameLayer_().GdObject.GDObject_().ScaleX)
@@ -1772,13 +1887,13 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                             var dimension int = func() int { if horizontal { return layer.GDGameLayer_().GdObject.GDObject_().Width }; return layer.GDGameLayer_().GdObject.GDObject_().Height }(); _ = dimension
                             return float64((func() int { if horizontal { return layer.GetXP() }; return layer.GetYP() }()) + (func() int { if scale < 0.0 { return dimension - offset }; return offset }()))
                         }
-                        return this.ExpressionProperty(layer.GDGameLayer_().GdObject, method)
+                        return JavaDesktopDynamic[IGDInstructionOperands](this).ExpressionProperty(layer.GDGameLayer_().GdObject, method)
                     }
             }
-            panic(errors.New(fmt.Sprint("Unsupported numeric expression " + expression)))
+            panic(errors.New(JavaDesktopString("Unsupported numeric expression " + expression)))
         }
         if this.Arguments.ContainsKey(expression) {
-            return Java_ParseDouble(fmt.Sprint(this.Arguments.Get(expression)))
+            return Java_ParseDouble(JavaDesktopString(this.Arguments.Get(expression)))
         }
         if this.State.EventNumbers.ContainsKey(expression) {
             return this.State.EventNumbers.Get(expression)
@@ -1787,8 +1902,8 @@ func (this *GDInstructionOperands) Number(value string) float64 {
         var arrayEnd int = Java_StringIndexOf(expression, string("]."), arrayStart + 1); _ = arrayEnd
         if arrayStart > 0 && arrayEnd > arrayStart && !this.State.StructureStrings.IsEmpty() {
             var arrayName string = GDInstructionOperands_Path(expression[0:arrayStart]); _ = arrayName
-            var item int = int(this.Number(expression[arrayStart + 1:arrayEnd])); _ = item
-            var key string = arrayName + string(rune('[')) + fmt.Sprint(item) + expression[arrayEnd:]; _ = key
+            var item int = int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(expression[arrayStart + 1:arrayEnd])); _ = item
+            var key string = arrayName + string(rune('[')) + JavaDesktopString(item) + expression[arrayEnd:]; _ = key
             if this.State.StructureStrings.ContainsKey(key) {
                 var valueText string = Java_CollectionValue[string](this.State.StructureStrings.Get(key)); _ = valueText
                 return func() float64 { if (len(valueText) == 0) { return 0 }; return Java_ParseDouble(valueText) }()
@@ -1796,7 +1911,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
         }
         var dot int = strings.Index(expression, string('.')); _ = dot
         if dot > 0 && !strings.HasPrefix(expression, "this.") {
-            this.Collect(expression[0:dot], this.Other)
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(expression[0:dot], this.Other)
             if !this.Other.IsEmpty() {
                 var owner IGDObject = this.SourceLayer(this.Other).GDGameLayer_().GdObject; _ = owner
                 var path string = expression[dot + 1:]; _ = path
@@ -1807,11 +1922,11 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                         return 0.0
                     }
                     var array any = this.Variables.Get(owner, fieldName); _ = array
-                    var index int = int(this.Number(path[bracket + 1:len(path) - 1])); _ = index
-                    if !(reflect.TypeOf(array).Kind() == reflect.Slice) || index < 0 || index >= Array_GetLength(array) {
+                    var index int = int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(path[bracket + 1:len(path) - 1])); _ = index
+                    if !Java_ClassIsArray(reflect.TypeOf(array)) || index < 0 || index >= Array_GetLength(array) {
                         return 0.0
                     }
-                    return Java_ParseDouble(fmt.Sprint(Array_Get(array, index)))
+                    return Java_ParseDouble(JavaDesktopString(Array_Get(array, index)))
                 }
                 return this.NumericVariable(owner, path)
             }
@@ -1825,21 +1940,21 @@ func (this *GDInstructionOperands) Number(value string) float64 {
                 return 0.0
             }
             var values any = this.Variables.Get(parent, field); _ = values
-            if !(reflect.TypeOf(values).Kind() == reflect.Slice) && strings.Contains(expression[bracketStart:], ".") {
+            if !Java_ClassIsArray(reflect.TypeOf(values)) && strings.Contains(expression[bracketStart:], ".") {
                 return this.NumericVariable(parent, this.StructurePath(expression))
             }
             var nested int = Java_StringIndexOf(expression, string("]["), bracketStart + 1); _ = nested
             if nested > 0 && func() bool { _, ok := any(values).([][]string); return ok }() {
-                var row int = int(this.Number(expression[bracketStart + 1:nested])); _ = row
-                var col int = int(this.Number(expression[nested + 2:len(expression) - 1])); _ = col
+                var row int = int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(expression[bracketStart + 1:nested])); _ = row
+                var col int = int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(expression[nested + 2:len(expression) - 1])); _ = col
                 var rows [][]string = func() [][]string { value := any(values); if value == nil { var zero [][]string; return zero }; return value.([][]string) }(); _ = rows
                 if row < 0 || row >= len(rows) || col < 0 || col >= len(rows[row]) {
                     return 0.0
                 }
                 return Java_ParseDouble(rows[row][col])
             }
-            var index int = int(this.Number(expression[bracketStart + 1:len(expression) - 1])); _ = index
-            if !(reflect.TypeOf(values).Kind() == reflect.Slice) || index < 0 || index >= Array_GetLength(values) {
+            var index int = int(JavaDesktopDynamic[IGDInstructionOperands](this).Number(expression[bracketStart + 1:len(expression) - 1])); _ = index
+            if !Java_ClassIsArray(reflect.TypeOf(values)) || index < 0 || index >= Array_GetLength(values) {
                 return 0.0
             }
             var entry any = Array_Get(values, index); _ = entry
@@ -1849,7 +1964,7 @@ func (this *GDInstructionOperands) Number(value string) float64 {
             if Java_IsNumber(entry) {
                 return Java_NumberDoubleValue((func() any { value := any(entry); if value == nil { var zero any; return zero }; return value.(any) }()))
             }
-            return Java_ParseDouble(fmt.Sprint(entry))
+            return Java_ParseDouble(JavaDesktopString(entry))
         }
         return this.NumericVariable(this.Scope(expression), GDInstructionOperands_Path(expression))
 }
@@ -1873,7 +1988,10 @@ func (this *PositionFilter) initFields() {
     
 
     func NewPositionFilter(target string, horizontal bool, op string, threshold string, inverted bool) *PositionFilter {
-        this := &PositionFilter{}
+javaObject := new(PositionFilter)
+ return JavaInit_NewPositionFilter(javaObject, javaObject, target, horizontal, op, threshold, inverted) }
+func JavaInit_NewPositionFilter(this *PositionFilter, javaSelf any, target string, horizontal bool, op string, threshold string, inverted bool) *PositionFilter {
+        
         this.initFields()
             this.Target = target
             this.Horizontal = horizontal
@@ -1883,3 +2001,14 @@ func (this *PositionFilter) initFields() {
         return this
     }
 
+
+var GDInstructionOperands_classInit JavaClassInit
+func GDInstructionOperands_EnsureInitialized() {
+GDInstructionOperands_classInit.Ensure(func() {
+GDInstructionOperands_NO_FILTERS = make([]int, 0)
+})
+}
+func GDInstructionOperands_NO_FILTERS_Access() *[]int { GDInstructionOperands_EnsureInitialized(); return &GDInstructionOperands_NO_FILTERS }
+
+func (this *GDInstructionOperands) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDInstructionOperands) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

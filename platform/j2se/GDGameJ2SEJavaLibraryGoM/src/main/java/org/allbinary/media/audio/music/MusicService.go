@@ -34,8 +34,11 @@ type MusicService struct {
 
 
 func NewMusicService() *MusicService {
-    this := &MusicService{}
-    this.BaseMusicService = *NewBaseMusicService()
+javaObject := new(MusicService)
+ return JavaInit_NewMusicService(javaObject, javaObject) }
+func JavaInit_NewMusicService(this *MusicService, javaSelf any) *MusicService {
+    
+    JavaInit_NewBaseMusicService(&this.BaseMusicService, javaSelf)
     return this
 }
 

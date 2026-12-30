@@ -60,7 +60,10 @@ func (this *GDFlash) initFields() {
 
 
 func NewGDFlash(kind string, period float64) *GDFlash {
-    this := &GDFlash{}
+javaObject := new(GDFlash)
+ return JavaInit_NewGDFlash(javaObject, javaObject, kind, period) }
+func JavaInit_NewGDFlash(this *GDFlash, javaSelf any, kind string, period float64) *GDFlash {
+    
     this.initFields()
         this.Kind = kind
         this.HalfPeriod = period
@@ -99,19 +102,21 @@ func (this *GDFlash) Period_2(seconds float64) {
 
 // throws Exception
 func (this *GDFlash) Start(layer IGDGameLayer, state *GDInstructionState, seconds float64, tint *BasicColor, target float64, effect string) {
+layer = JavaDesktopDynamic(layer)
+
         if this.RunningField && !(this.Effect == effect) {
             this.Stop(layer, state)
         }
         if !this.RunningField {
             this.Color = layer.GDGameLayer_().GdObject.GDObject_().BasicColor
             this.Opacity = layer.GDGameLayer_().GdObject.GDObject_().Opacity
-            this.Original = func() any { if (this.Kind == "FlashEffect") { return strings.EqualFold(state.Effects(layer).GetOrDefault(effect, "false"), "true") }; return layer.IsVisible() }()
+            this.Original = func() bool { if (this.Kind == "FlashEffect") { return strings.EqualFold(state.Effects(layer).GetOrDefault(effect, "false"), "true") }; return layer.IsVisible() }()
             this.RunningField = true
             this.Elapsed = 0
         }
         this.Tint = tint
         this.Effect = effect
-        this.Target = max(0, min(255.0, target))
+        this.Target = max(0.0, min(255.0, target))
         this.Duration = func() int64 { if seconds > 0.0 { return this.Elapsed + max(1, int64(math.Floor(float64(seconds * 1000.0) + 0.5))) }; return 0 }()
         this.Step(layer, state, 0)
 }
@@ -119,6 +124,8 @@ func (this *GDFlash) Start(layer IGDGameLayer, state *GDInstructionState, second
 
 // throws Exception
 func (this *GDFlash) Stop(layer IGDGameLayer, state *GDInstructionState) {
+layer = JavaDesktopDynamic(layer)
+
         if this.RunningField {
             this.RunningField = false
             this.Apply(layer, state, false, 0.0)
@@ -128,6 +135,8 @@ func (this *GDFlash) Stop(layer IGDGameLayer, state *GDInstructionState) {
 
 // throws Exception
 func (this *GDFlash) Step(layer IGDGameLayer, state *GDInstructionState, delta int64) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.RunningField {
             return
         }
@@ -136,7 +145,7 @@ func (this *GDFlash) Step(layer IGDGameLayer, state *GDInstructionState, delta i
             this.Stop(layer, state)
             return
         }
-        var phase float64 = this.Elapsed / max(1.0, 1000.0 * this.HalfPeriod) % 2; _ = phase
+        var phase float64 = float64(math.Mod(float64(float64(this.Elapsed) / max(1.0, 1000.0 * this.HalfPeriod)), float64(2))); _ = phase
         var t float64 = func() float64 { if phase <= 1.0 { return phase }; return 2.0 - phase }(); _ = t
         var ease float64 = func() float64 { if t < 0.5 { return 4.0 * t * t * t }; return 1.0 - 4.0 * (1.0 - t) * (1.0 - t) * (1.0 - t) }(); _ = ease
         this.Apply(layer, state, phase < 1.0, ease)
@@ -145,6 +154,8 @@ func (this *GDFlash) Step(layer IGDGameLayer, state *GDInstructionState, delta i
 
 // throws Exception
 func (this *GDFlash) Apply(layer IGDGameLayer, state *GDInstructionState, on bool, ease float64) {
+layer = JavaDesktopDynamic(layer)
+
         switch this.Kind {
             case "Flash":
                 layer.SetVisible(on != this.Original)
@@ -158,7 +169,7 @@ func (this *GDFlash) Apply(layer IGDGameLayer, state *GDInstructionState, on boo
                 layer.UpdateGDObject(0)
                 break
             case "FlashEffect":
-                state.Effects(layer).Put(this.Effect, fmt.Sprint(on != this.Original))
+                state.Effects(layer).Put(this.Effect, JavaDesktopString(on != this.Original))
                 break
         }
 }

@@ -48,7 +48,10 @@ type TouchButtonAllStopResource struct {
 var TouchButtonAllStopResource_RESOURCE string = "/touch_button_all_stop_64_by_64.png"
 
 func NewTouchButtonAllStopResource() *TouchButtonAllStopResource {
-    this := &TouchButtonAllStopResource{}
+javaObject := new(TouchButtonAllStopResource)
+ return JavaInit_NewTouchButtonAllStopResource(javaObject, javaObject) }
+func JavaInit_NewTouchButtonAllStopResource(this *TouchButtonAllStopResource, javaSelf any) *TouchButtonAllStopResource {
+    
     return this
 }
 

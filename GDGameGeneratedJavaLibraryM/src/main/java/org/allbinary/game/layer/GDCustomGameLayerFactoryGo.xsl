@@ -51,6 +51,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDCustomGameLayerFactory struct {
+javaDesktopSelf any
+
     GDGameLayerFactory
     PrimitiveDrawingAnimationFactory AnimationInterfaceFactoryInterface
     Width int
@@ -66,8 +68,33 @@ func (this *GDCustomGameLayerFactory) initFields() {
 
 
 func NewGDCustomGameLayerFactory(primitiveDrawingAnimationFactory AnimationInterfaceFactoryInterface, gameLayerList IBasicArrayList, gameLayerDestroyedList IBasicArrayList, groupInterface []*Group, behaviorList IBasicArrayList, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface, layerInfo *Rectangle, rectangleArrayOfArrays [][]*Rectangle, animationBehaviorFactory IGDAnimationBehaviorBaseFactory) *GDCustomGameLayerFactory {
-    this := &amp;GDCustomGameLayerFactory{}
-        this.GDGameLayerFactory = *NewGDGameLayerFactory(gameLayerList, gameLayerDestroyedList, groupInterface, behaviorList, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, animationBehaviorFactory, true)
+primitiveDrawingAnimationFactory = JavaDesktopDynamic(primitiveDrawingAnimationFactory)
+
+gameLayerList = JavaDesktopDynamic(gameLayerList)
+
+gameLayerDestroyedList = JavaDesktopDynamic(gameLayerDestroyedList)
+
+behaviorList = JavaDesktopDynamic(behaviorList)
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(GDCustomGameLayerFactory)
+ return JavaInit_NewGDCustomGameLayerFactory(javaObject, javaObject, primitiveDrawingAnimationFactory, gameLayerList, gameLayerDestroyedList, groupInterface, behaviorList, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, animationBehaviorFactory) }
+func JavaInit_NewGDCustomGameLayerFactory(this *GDCustomGameLayerFactory, javaSelf any, primitiveDrawingAnimationFactory AnimationInterfaceFactoryInterface, gameLayerList IBasicArrayList, gameLayerDestroyedList IBasicArrayList, groupInterface []*Group, behaviorList IBasicArrayList, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface, layerInfo *Rectangle, rectangleArrayOfArrays [][]*Rectangle, animationBehaviorFactory IGDAnimationBehaviorBaseFactory) *GDCustomGameLayerFactory {
+primitiveDrawingAnimationFactory = JavaDesktopDynamic(primitiveDrawingAnimationFactory)
+
+gameLayerList = JavaDesktopDynamic(gameLayerList)
+
+gameLayerDestroyedList = JavaDesktopDynamic(gameLayerDestroyedList)
+
+behaviorList = JavaDesktopDynamic(behaviorList)
+
+this.javaDesktopSelf = javaSelf
+
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
+        JavaInit_NewGDGameLayerFactory(&amp;this.GDGameLayerFactory, javaSelf, gameLayerList, gameLayerDestroyedList, groupInterface, behaviorList, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, animationBehaviorFactory, true)
         this.initFields()
         this.PrimitiveDrawingAnimationFactory = primitiveDrawingAnimationFactory
         this.Width = layerInfo.GetWidth()
@@ -78,9 +105,11 @@ func NewGDCustomGameLayerFactory(primitiveDrawingAnimationFactory AnimationInter
 
 // throws Exception
 func (this *GDCustomGameLayerFactory) Create(layoutIndex int, name string, gdObject IGDObject, scaleX float32, scaleY float32, collidableBehavior *GDConditionWithGroupActions) IGDGameLayer {
+gdObject = JavaDesktopDynamic(gdObject)
+
         if !strings.HasPrefix(name, gdObject.GDObject_().Name) {
             var stringUtil *StringUtil = StringUtil_GetInstance(); _ = stringUtil
-            this.LogUtil.Put(fmt.Sprint(NewStringMaker().Append(name).Append(" 0GDObject name: ").Append(gdObject.GDObject_().Name).Append(" animationInterfaceFactoryInterfaceArray size: ").Appendint(len(this.AnimationInterfaceFactoryInterfaceArray)).Append(" animationInterfaceFactoryInterfaceArray[0]: ").Append(stringUtil.ToString(this.AnimationInterfaceFactoryInterfaceArray[0]))), this, "create", errors.New(fmt.Sprint()))
+            this.LogUtil.Put(JavaDesktopString(NewStringMaker().Append(name).Append(" 0GDObject name: ").Append(gdObject.GDObject_().Name).Append(" animationInterfaceFactoryInterfaceArray size: ").Appendint(len(this.AnimationInterfaceFactoryInterfaceArray)).Append(" animationInterfaceFactoryInterfaceArray[0]: ").Append(stringUtil.ToString(this.AnimationInterfaceFactoryInterfaceArray[0]))), this, "create", errors.New(fmt.Sprint()))
         }
         var gdObjectWidth int = gdObject.WidthValue(nil); _ = gdObjectWidth
         var gdObjectHeight int = gdObject.HeightValue(nil); _ = gdObjectHeight
@@ -103,11 +132,16 @@ func (this *GDCustomGameLayerFactory) Create(layoutIndex int, name string, gdObj
 
 
 func (this *GDCustomGameLayerFactory) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
+gdObject = JavaDesktopDynamic(gdObject)
+
         gdObject.UpdateScale(scaleX, scaleY)
         var rectangle *Rectangle = NewRectangle(PointFactory_GetInstance().ZERO_ZERO, int((float32(this.LayerInfo.GetWidth()) * scaleX)), int((float32(this.LayerInfo.GetHeight()) * scaleY))); _ = rectangle
         return rectangle
 }
 
+
+func (this *GDCustomGameLayerFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDCustomGameLayerFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

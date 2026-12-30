@@ -60,18 +60,25 @@ type GDBombLaserretro003Sound struct {
     CompositeSound
 }
 
-var GDBombLaserretro003Sound_SoundInterface ISound = NewGDBombLaserretro003Sound()
+var GDBombLaserretro003Sound_SoundInterface ISound 
 
 
 func NewGDBombLaserretro003Sound() *GDBombLaserretro003Sound {
-    this := &amp;GDBombLaserretro003Sound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
+javaObject := new(GDBombLaserretro003Sound)
+ return JavaInit_NewGDBombLaserretro003Sound(javaObject, javaObject) }
+func JavaInit_NewGDBombLaserretro003Sound(this *GDBombLaserretro003Sound, javaSelf any) *GDBombLaserretro003Sound {
+GDBombLaserretro003Sound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&amp;this.CompositeSound, javaSelf, "resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
     return this
 }
 
 
 func GDBombLaserretro003Sound_GetInstance() ISound {
-        return GDBombLaserretro003Sound_SoundInterface
+GDBombLaserretro003Sound_EnsureInitialized()
+
+        return (*GDBombLaserretro003Sound_SoundInterface_Access())
 }
 
 
@@ -79,6 +86,14 @@ func (this *GDBombLaserretro003Sound) GetDuration() int {
         return 0
 }
 
+
+var GDBombLaserretro003Sound_classInit JavaClassInit
+func GDBombLaserretro003Sound_EnsureInitialized() {
+GDBombLaserretro003Sound_classInit.Ensure(func() {
+GDBombLaserretro003Sound_SoundInterface = NewGDBombLaserretro003Sound()
+})
+}
+func GDBombLaserretro003Sound_SoundInterface_Access() *ISound { GDBombLaserretro003Sound_EnsureInitialized(); return &amp;GDBombLaserretro003Sound_SoundInterface }
 </xsl:text>
 </xsl:template>
 
@@ -117,18 +132,25 @@ type GDLaserretro004Sound struct {
     CompositeSound
 }
 
-var GDLaserretro004Sound_SoundInterface ISound = NewGDLaserretro004Sound()
+var GDLaserretro004Sound_SoundInterface ISound 
 
 
 func NewGDLaserretro004Sound() *GDLaserretro004Sound {
-    this := &amp;GDLaserretro004Sound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
+javaObject := new(GDLaserretro004Sound)
+ return JavaInit_NewGDLaserretro004Sound(javaObject, javaObject) }
+func JavaInit_NewGDLaserretro004Sound(this *GDLaserretro004Sound, javaSelf any) *GDLaserretro004Sound {
+GDLaserretro004Sound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&amp;this.CompositeSound, javaSelf, "resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
     return this
 }
 
 
 func GDLaserretro004Sound_GetInstance() ISound {
-        return GDLaserretro004Sound_SoundInterface
+GDLaserretro004Sound_EnsureInitialized()
+
+        return (*GDLaserretro004Sound_SoundInterface_Access())
 }
 
 
@@ -136,6 +158,14 @@ func (this *GDLaserretro004Sound) GetDuration() int {
         return 0
 }
 
+
+var GDLaserretro004Sound_classInit JavaClassInit
+func GDLaserretro004Sound_EnsureInitialized() {
+GDLaserretro004Sound_classInit.Ensure(func() {
+GDLaserretro004Sound_SoundInterface = NewGDLaserretro004Sound()
+})
+}
+func GDLaserretro004Sound_SoundInterface_Access() *ISound { GDLaserretro004Sound_EnsureInitialized(); return &amp;GDLaserretro004Sound_SoundInterface }
 </xsl:text>
 </xsl:template>
 
@@ -174,18 +204,25 @@ type GDLowrandomSound struct {
     CompositeSound
 }
 
-var GDLowrandomSound_SoundInterface ISound = NewGDLowrandomSound()
+var GDLowrandomSound_SoundInterface ISound 
 
 
 func NewGDLowrandomSound() *GDLowrandomSound {
-    this := &amp;GDLowrandomSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
+javaObject := new(GDLowrandomSound)
+ return JavaInit_NewGDLowrandomSound(javaObject, javaObject) }
+func JavaInit_NewGDLowrandomSound(this *GDLowrandomSound, javaSelf any) *GDLowrandomSound {
+GDLowrandomSound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&amp;this.CompositeSound, javaSelf, "resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
     return this
 }
 
 
 func GDLowrandomSound_GetInstance() ISound {
-        return GDLowrandomSound_SoundInterface
+GDLowrandomSound_EnsureInitialized()
+
+        return (*GDLowrandomSound_SoundInterface_Access())
 }
 
 
@@ -193,6 +230,14 @@ func (this *GDLowrandomSound) GetDuration() int {
         return 0
 }
 
+
+var GDLowrandomSound_classInit JavaClassInit
+func GDLowrandomSound_EnsureInitialized() {
+GDLowrandomSound_classInit.Ensure(func() {
+GDLowrandomSound_SoundInterface = NewGDLowrandomSound()
+})
+}
+func GDLowrandomSound_SoundInterface_Access() *ISound { GDLowrandomSound_EnsureInitialized(); return &amp;GDLowrandomSound_SoundInterface }
 </xsl:text>
 </xsl:template>
 
@@ -231,18 +276,25 @@ type GDRetroExplosionShort07Sound struct {
     CompositeSound
 }
 
-var GDRetroExplosionShort07Sound_SoundInterface ISound = NewGDRetroExplosionShort07Sound()
+var GDRetroExplosionShort07Sound_SoundInterface ISound 
 
 
 func NewGDRetroExplosionShort07Sound() *GDRetroExplosionShort07Sound {
-    this := &amp;GDRetroExplosionShort07Sound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
+javaObject := new(GDRetroExplosionShort07Sound)
+ return JavaInit_NewGDRetroExplosionShort07Sound(javaObject, javaObject) }
+func JavaInit_NewGDRetroExplosionShort07Sound(this *GDRetroExplosionShort07Sound, javaSelf any) *GDRetroExplosionShort07Sound {
+GDRetroExplosionShort07Sound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&amp;this.CompositeSound, javaSelf, "resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
     return this
 }
 
 
 func GDRetroExplosionShort07Sound_GetInstance() ISound {
-        return GDRetroExplosionShort07Sound_SoundInterface
+GDRetroExplosionShort07Sound_EnsureInitialized()
+
+        return (*GDRetroExplosionShort07Sound_SoundInterface_Access())
 }
 
 
@@ -250,6 +302,14 @@ func (this *GDRetroExplosionShort07Sound) GetDuration() int {
         return 0
 }
 
+
+var GDRetroExplosionShort07Sound_classInit JavaClassInit
+func GDRetroExplosionShort07Sound_EnsureInitialized() {
+GDRetroExplosionShort07Sound_classInit.Ensure(func() {
+GDRetroExplosionShort07Sound_SoundInterface = NewGDRetroExplosionShort07Sound()
+})
+}
+func GDRetroExplosionShort07Sound_SoundInterface_Access() *ISound { GDRetroExplosionShort07Sound_EnsureInitialized(); return &amp;GDRetroExplosionShort07Sound_SoundInterface }
 </xsl:text>
 </xsl:template>
 
@@ -288,18 +348,25 @@ type GDRetroExplosionShort08Sound struct {
     CompositeSound
 }
 
-var GDRetroExplosionShort08Sound_SoundInterface ISound = NewGDRetroExplosionShort08Sound()
+var GDRetroExplosionShort08Sound_SoundInterface ISound 
 
 
 func NewGDRetroExplosionShort08Sound() *GDRetroExplosionShort08Sound {
-    this := &amp;GDRetroExplosionShort08Sound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
+javaObject := new(GDRetroExplosionShort08Sound)
+ return JavaInit_NewGDRetroExplosionShort08Sound(javaObject, javaObject) }
+func JavaInit_NewGDRetroExplosionShort08Sound(this *GDRetroExplosionShort08Sound, javaSelf any) *GDRetroExplosionShort08Sound {
+GDRetroExplosionShort08Sound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&amp;this.CompositeSound, javaSelf, "resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
     return this
 }
 
 
 func GDRetroExplosionShort08Sound_GetInstance() ISound {
-        return GDRetroExplosionShort08Sound_SoundInterface
+GDRetroExplosionShort08Sound_EnsureInitialized()
+
+        return (*GDRetroExplosionShort08Sound_SoundInterface_Access())
 }
 
 
@@ -307,6 +374,14 @@ func (this *GDRetroExplosionShort08Sound) GetDuration() int {
         return 0
 }
 
+
+var GDRetroExplosionShort08Sound_classInit JavaClassInit
+func GDRetroExplosionShort08Sound_EnsureInitialized() {
+GDRetroExplosionShort08Sound_classInit.Ensure(func() {
+GDRetroExplosionShort08Sound_SoundInterface = NewGDRetroExplosionShort08Sound()
+})
+}
+func GDRetroExplosionShort08Sound_SoundInterface_Access() *ISound { GDRetroExplosionShort08Sound_EnsureInitialized(); return &amp;GDRetroExplosionShort08Sound_SoundInterface }
 </xsl:text>
 </xsl:template>
 
@@ -345,18 +420,25 @@ type GDRetroExplosionShort10Sound struct {
     CompositeSound
 }
 
-var GDRetroExplosionShort10Sound_SoundInterface ISound = NewGDRetroExplosionShort10Sound()
+var GDRetroExplosionShort10Sound_SoundInterface ISound 
 
 
 func NewGDRetroExplosionShort10Sound() *GDRetroExplosionShort10Sound {
-    this := &amp;GDRetroExplosionShort10Sound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
+javaObject := new(GDRetroExplosionShort10Sound)
+ return JavaInit_NewGDRetroExplosionShort10Sound(javaObject, javaObject) }
+func JavaInit_NewGDRetroExplosionShort10Sound(this *GDRetroExplosionShort10Sound, javaSelf any) *GDRetroExplosionShort10Sound {
+GDRetroExplosionShort10Sound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&amp;this.CompositeSound, javaSelf, "resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
     return this
 }
 
 
 func GDRetroExplosionShort10Sound_GetInstance() ISound {
-        return GDRetroExplosionShort10Sound_SoundInterface
+GDRetroExplosionShort10Sound_EnsureInitialized()
+
+        return (*GDRetroExplosionShort10Sound_SoundInterface_Access())
 }
 
 
@@ -364,6 +446,14 @@ func (this *GDRetroExplosionShort10Sound) GetDuration() int {
         return 0
 }
 
+
+var GDRetroExplosionShort10Sound_classInit JavaClassInit
+func GDRetroExplosionShort10Sound_EnsureInitialized() {
+GDRetroExplosionShort10Sound_classInit.Ensure(func() {
+GDRetroExplosionShort10Sound_SoundInterface = NewGDRetroExplosionShort10Sound()
+})
+}
+func GDRetroExplosionShort10Sound_SoundInterface_Access() *ISound { GDRetroExplosionShort10Sound_EnsureInitialized(); return &amp;GDRetroExplosionShort10Sound_SoundInterface }
 </xsl:text>
 </xsl:template>
 
@@ -402,18 +492,25 @@ type GDTwotone2Sound struct {
     CompositeSound
 }
 
-var GDTwotone2Sound_SoundInterface ISound = NewGDTwotone2Sound()
+var GDTwotone2Sound_SoundInterface ISound 
 
 
 func NewGDTwotone2Sound() *GDTwotone2Sound {
-    this := &amp;GDTwotone2Sound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
+javaObject := new(GDTwotone2Sound)
+ return JavaInit_NewGDTwotone2Sound(javaObject, javaObject) }
+func JavaInit_NewGDTwotone2Sound(this *GDTwotone2Sound, javaSelf any) *GDTwotone2Sound {
+GDTwotone2Sound_EnsureInitialized()
+
+    
+        JavaInit_NewCompositeSound(&amp;this.CompositeSound, javaSelf, "resource:/wav/</xsl:text><xsl:value-of select="$GD_FILE_NAME"/><xsl:text>.wav")
     return this
 }
 
 
 func GDTwotone2Sound_GetInstance() ISound {
-        return GDTwotone2Sound_SoundInterface
+GDTwotone2Sound_EnsureInitialized()
+
+        return (*GDTwotone2Sound_SoundInterface_Access())
 }
 
 
@@ -421,6 +518,14 @@ func (this *GDTwotone2Sound) GetDuration() int {
         return 0
 }
 
+
+var GDTwotone2Sound_classInit JavaClassInit
+func GDTwotone2Sound_EnsureInitialized() {
+GDTwotone2Sound_classInit.Ensure(func() {
+GDTwotone2Sound_SoundInterface = NewGDTwotone2Sound()
+})
+}
+func GDTwotone2Sound_SoundInterface_Access() *ISound { GDTwotone2Sound_EnsureInitialized(); return &amp;GDTwotone2Sound_SoundInterface }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

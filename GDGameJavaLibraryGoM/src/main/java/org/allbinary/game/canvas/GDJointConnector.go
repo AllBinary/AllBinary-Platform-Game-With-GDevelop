@@ -62,7 +62,10 @@ func (this *GDJointConnector) initFields() {
 }
 
 func NewGDJointConnector() *GDJointConnector {
-    this := &GDJointConnector{}
+javaObject := new(GDJointConnector)
+ return JavaInit_NewGDJointConnector(javaObject, javaObject) }
+func JavaInit_NewGDJointConnector(this *GDJointConnector, javaSelf any) *GDJointConnector {
+    
     this.initFields()
     return this
 }
@@ -83,6 +86,10 @@ func (this *GDJointConnector) Configure(distance float64, frequency float64, dam
 
 
 func GDJointConnector_Contains(area IGDObject, point IGDObject) bool {
+area = JavaDesktopDynamic(area)
+
+point = JavaDesktopDynamic(point)
+
         var angle float64 = (float64(area.Angle()) * math.Pi / 180); _ = angle
         var cos float64 = math.Cos(float64(angle)); _ = cos
         var sin float64 = math.Sin(float64(angle)); _ = sin
@@ -93,25 +100,31 @@ func GDJointConnector_Contains(area IGDObject, point IGDObject) bool {
 
 
 func GDJointConnector_Number(value float64) string {
-        return fmt.Sprint(value)
+        return JavaDesktopString(value)
 }
 
 
 // throws Exception
 func (this *GDJointConnector) Create(data *GDInstruction, operation string, marker IGDGameLayer, first IGDGameLayer, second IGDGameLayer, commonAnchor bool) int {
+marker = JavaDesktopDynamic(marker)
+
+first = JavaDesktopDynamic(first)
+
+second = JavaDesktopDynamic(second)
+
         var a IGDObject = func() IGDObject { if commonAnchor { return marker.GDGameLayer_().GdObject }; return first.GDGameLayer_().GdObject }(); _ = a
         var b IGDObject = func() IGDObject { if commonAnchor { return marker.GDGameLayer_().GdObject }; return second.GDGameLayer_().GdObject }(); _ = b
-        var x1 string = fmt.Sprint(a.CenterX()); _ = x1
-        var y1 string = fmt.Sprint(a.CenterY()); _ = y1
-        var x2 string = fmt.Sprint(b.CenterX()); _ = x2
-        var y2 string = fmt.Sprint(b.CenterY()); _ = y2
-        var angle string = fmt.Sprint(int(second.GDGameLayer_().GdObject.Angle()) - int(first.GDGameLayer_().GdObject.Angle())); _ = angle
+        var x1 string = JavaDesktopString(a.CenterX()); _ = x1
+        var y1 string = JavaDesktopString(a.CenterY()); _ = y1
+        var x2 string = JavaDesktopString(b.CenterX()); _ = x2
+        var y2 string = JavaDesktopString(b.CenterY()); _ = y2
+        var angle string = JavaDesktopString(int(second.GDGameLayer_().GdObject.Angle()) - int(first.GDGameLayer_().GdObject.Angle())); _ = angle
         var args []string; _ = args
         var type_ string; _ = type_
         switch operation {
             case "CreateRevoluteJoints":
                 type_ = "Physics2::AddRevoluteJointBetweenTwoBodies"
-                args = []string{"", "", x1, y1, "", x2, y2, fmt.Sprint(this.Limits), angle, GDJointConnector_Number(this.Lower), GDJointConnector_Number(this.Upper), fmt.Sprint(this.Motor), GDJointConnector_Number(this.Speed), GDJointConnector_Number(this.Torque), "no", ""}
+                args = []string{"", "", x1, y1, "", x2, y2, JavaDesktopString(this.Limits), angle, GDJointConnector_Number(this.Lower), GDJointConnector_Number(this.Upper), JavaDesktopString(this.Motor), GDJointConnector_Number(this.Speed), GDJointConnector_Number(this.Torque), "no", ""}
                 break
             case "CreateWeldJoints":
                 type_ = "Physics2::AddWeldJoint"
@@ -135,12 +148,32 @@ func (this *GDJointConnector) Create(data *GDInstruction, operation string, mark
 
 // throws Exception
 func (this *GDJointConnector) Connect(data *GDInstruction, operation string, marker IGDGameLayer, bodies *ArrayList) {
+marker = JavaDesktopDynamic(marker)
+
         if this.Joint != 0 || marker.IsDestroyed() {
             return
         }
         var common bool = (operation == "CreateWeldJoints") || (operation == "CreateRevoluteJoints"); _ = common
         var first IGDGameLayer = marker; _ = first
-        /* Otherwise - statement - ForEachStmt */
+        for candidate := range Java_DesktopRange[IGDGameLayer](bodies) { _ = candidate;
+            if candidate == first || candidate == marker || candidate.IsDestroyed() {
+                continue
+            }
+            if !(func() bool { if common { return GDJointConnector_Contains(candidate.GDGameLayer_().GdObject, marker.GDGameLayer_().GdObject) }; return GDJointConnector_Contains(marker.GDGameLayer_().GdObject, candidate.GDGameLayer_().GdObject) }()) {
+                continue
+            }
+            if first == marker {
+                first = candidate
+                GDInstruction_Link(first, marker)
+            } else {
+                this.Joint = this.Create(data, operation, marker, first, candidate, common)
+                if this.Joint != 0 {
+                    GDInstruction_Link(candidate, marker)
+                    data.Variables.Set(marker.GDGameLayer_().GdObject, GDJointConnector_ID, this.Joint)
+                }
+                break
+            }
+        }
 }
 
 
@@ -197,15 +230,25 @@ func GDJointConnector_Execute(data *GDInstruction, type_ string, picked []IGDGam
             var bodies *ArrayList = NewArrayList(); _ = bodies
             data.Collect(data.P(1), bodies)
             data.Collect(data.P(3), data.Selection)
-            /* Otherwise - statement - ForEachStmt */
+            for marker := range Java_DesktopRange[IGDGameLayer](data.Selection) { _ = marker;
+                data.State.JointConnector(marker).Connect(data, operation, marker, bodies)
+            }
             return true
         }
         data.Collect(data.P(0), data.Selection)
         if index >= 0 {
-            return index < data.Selection.Size() && data.State.JointConnector(data.Selection.Get(index)).Update(data, operation)
+            return index < data.Selection.Size() && data.State.JointConnector(Java_CollectionValue[IGDGameLayer](data.Selection.Get(index))).Update(data, operation)
         }
-        /* Otherwise - statement - ForEachStmt */
-        /* Otherwise - statement - ForEachStmt */
+        for marker := range Java_DesktopRange[IGDGameLayer](picked) { _ = marker;
+            if marker != nil && data.Selection.Contains(marker) {
+                return data.State.JointConnector(marker).Update(data, operation)
+            }
+        }
+        for marker := range Java_DesktopRange[IGDGameLayer](data.Selection) { _ = marker;
+            if !data.State.JointConnector(marker).Update(data, operation) {
+                return false
+            }
+        }
         return true
 }
 

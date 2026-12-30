@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDGameLayer struct {
+javaDesktopSelf any
+
     MultiPlayerGameLayer
     StringUtil *StringUtil
     FrameUtil *FrameUtil
@@ -137,7 +139,7 @@ type GDGameLayer struct {
     Processor IProcessor
     VelocityBehavior IVelocityBehaviorBase
     CenteredTextBox bool
-    TextChangeListener *TextChangeListener
+    TextChangeListener ITextChangeListener
     PlacementX int
     PlacementY int
     HasPlacement bool
@@ -260,10 +262,10 @@ func (this *GDGameLayer) GDGameLayer_() *GDGameLayer {
 }
 
 var GDGameLayer_HACK_ANIMATION_NAME string = "ttack"
-var GDGameLayer_NO_TILE_SURFACES []int = make([]int, 0)
-var GDGameLayer_NO_WORLD_IMAGE []*GDWorldImage = make([]*GDWorldImage, 0)
-var GDGameLayer_SHARED_FRAME_FACTORY []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NullRotationAnimationFactory_GetFactoryInstance()}
-var GDGameLayer_NO_EMITTERS []*GDParticleEmitter = make([]*GDParticleEmitter, 0)
+var GDGameLayer_NO_TILE_SURFACES []int 
+var GDGameLayer_NO_WORLD_IMAGE []*GDWorldImage 
+var GDGameLayer_SHARED_FRAME_FACTORY []AnimationInterfaceFactoryInterface 
+var GDGameLayer_NO_EMITTERS []*GDParticleEmitter 
 var GDGameLayer_MAX_ANDROID_SPRITE_EDGE int = 2048
 
 func (this *GDGameLayer) initFields() {
@@ -287,26 +289,26 @@ func (this *GDGameLayer) initFields() {
     
     
     this.LinkedGDGameLayerList = NewBasicArrayListD()
-    this.TileSurfaces = GDGameLayer_NO_TILE_SURFACES
-    this.SpriteMask = this
+    this.TileSurfaces = (*GDGameLayer_NO_TILE_SURFACES_Access())
+    this.SpriteMask = JavaDesktopAs(this.SpriteMask, this)
     
     
     
-    this.BitmapText = GDBitmapText_EMPTY
-    this.RectanglePath = GDRectanglePath_EMPTY
-    this.StrokeSurface = GDStrokeSurface_EMPTY
-    this.Abilities = GDAbilityBar_EMPTY
+    this.BitmapText = (*GDBitmapText_EMPTY_Access())
+    this.RectanglePath = (*GDRectanglePath_EMPTY_Access())
+    this.StrokeSurface = (*GDStrokeSurface_EMPTY_Access())
+    this.Abilities = (*GDAbilityBar_EMPTY_Access())
     
-    this.ViewControl = GDViewControl_EMPTY
-    this.Field = GDMarchingField_EMPTY
-    this.FieldMask = GDMarchingField_EMPTY
+    this.ViewControl = (*GDViewControl_EMPTY_Access())
+    this.Field = (*GDMarchingField_EMPTY_Access())
+    this.FieldMask = (*GDMarchingField_EMPTY_Access())
     
     
-    this.ScrollView = GDScrollView_EMPTY
-    this.ButtonEffect = GDButtonEffect_EMPTY
-    this.StyledText = GDRichText_NONE
-    this.PathOverlay = GDPathMotion_EMPTY
-    this.Emitters = GDGameLayer_NO_EMITTERS
+    this.ScrollView = (*GDScrollView_EMPTY_Access())
+    this.ButtonEffect = (*GDButtonEffect_EMPTY_Access())
+    this.StyledText = (*GDRichText_NONE_Access())
+    this.PathOverlay = (*GDPathMotion_EMPTY_Access())
+    this.Emitters = (*GDGameLayer_NO_EMITTERS_Access())
     
     
     
@@ -315,11 +317,11 @@ func (this *GDGameLayer) initFields() {
     
     
     
-    this.WorldImage = GDGameLayer_NO_WORLD_IMAGE
-    this.Recolorizer = GDRecolorizer_EMPTY
-    this.Skeleton = GDSkeletalSprite_EMPTY
-    this.TiledScene = GDTiledScene_EMPTY
-    this.Grid = GDMutableGrid_EMPTY
+    this.WorldImage = (*GDGameLayer_NO_WORLD_IMAGE_Access())
+    this.Recolorizer = (*GDRecolorizer_EMPTY_Access())
+    this.Skeleton = (*GDSkeletalSprite_EMPTY_Access())
+    this.TiledScene = (*GDTiledScene_EMPTY_Access())
+    this.Grid = (*GDMutableGrid_EMPTY_Access())
     
     
     
@@ -330,27 +332,27 @@ func (this *GDGameLayer) initFields() {
     
     
     
-    this.RenderView = GDRenderView_EMPTY
-    this.LightMap = GDLightMap_NONE
-    this.Selector = GDLevelSelector_NONE
-    this.Minimap = GDMinimap_NONE
-    this.ChatBubble = GDChatBubble_NONE
+    this.RenderView = (*GDRenderView_EMPTY_Access())
+    this.LightMap = (*GDLightMap_NONE_Access())
+    this.Selector = (*GDLevelSelector_NONE_Access())
+    this.Minimap = (*GDMinimap_NONE_Access())
+    this.ChatBubble = (*GDChatBubble_NONE_Access())
     
     this.ViewZoom = 1.0
     
     
     
-    this.TitleMenu = GDTitleMenu_EMPTY
-    this.UpgradePicker = GDUpgradePicker_EMPTY
-    this.GamepadTester = GDGamepadTester_NONE
-    this.WeaponHud = GDWeaponHud_EMPTY
-    this.CharacterSelector = GDCharacterSelector_EMPTY
-    this.QuestPanel = GDQuestUI_Panel_EMPTY
-    this.GameOverDialog = GDGameOverDialog_EMPTY
-    this.DialogueBox = GDDialogueBox_EMPTY
-    this.Transition = GDFlashTransition_NONE
-    this.Dialog = GDSettingsDialog_EMPTY
-    this.Shop = GDShopDialog_EMPTY
+    this.TitleMenu = (*GDTitleMenu_EMPTY_Access())
+    this.UpgradePicker = (*GDUpgradePicker_EMPTY_Access())
+    this.GamepadTester = (*GDGamepadTester_NONE_Access())
+    this.WeaponHud = (*GDWeaponHud_EMPTY_Access())
+    this.CharacterSelector = (*GDCharacterSelector_EMPTY_Access())
+    this.QuestPanel = (*GDQuestUI_Panel_EMPTY_Access())
+    this.GameOverDialog = (*GDGameOverDialog_EMPTY_Access())
+    this.DialogueBox = (*GDDialogueBox_EMPTY_Access())
+    this.Transition = (*GDFlashTransition_NONE_Access())
+    this.Dialog = (*GDSettingsDialog_EMPTY_Access())
+    this.Shop = (*GDShopDialog_EMPTY_Access())
     this.FloatingLabel = ""
     this.SceneLayerVisible = true
     
@@ -375,6 +377,8 @@ func (this *GDGameLayer) initFields() {
 
 
 func (this *GDGameLayer) ClipToSprite(source IGDGameLayer, anchorX float64, anchorY float64) {
+source = JavaDesktopDynamic(source)
+
         if Java_SameObject(source, this) {
             return
         }
@@ -424,6 +428,10 @@ func (this *GDGameLayer) InitRectanglePath(width float64, height float64, horizo
 
 // throws Exception
 func GDGameLayer_RectangleCoordinate(owners IBasicArrayList, property string) int {
+owners = JavaDesktopDynamic(owners)
+
+GDGameLayer_EnsureInitialized()
+
         if owners.Size() == 0 {
             return 0
         }
@@ -442,7 +450,7 @@ func (this *GDGameLayer) InitAbilityBar(atlas string, names string, width int, h
 
 
 func (this *GDGameLayer) Control() *GDViewControl {
-        if this.ViewControl == GDViewControl_EMPTY {
+        if this.ViewControl == (*GDViewControl_EMPTY_Access()) {
             this.ViewControl = NewGDViewControl()
         }
         return this.ViewControl
@@ -468,7 +476,7 @@ func (this *GDGameLayer) BarValue() float64 {
 
 // throws Exception
 func (this *GDGameLayer) SetBarValue(value float64) {
-        this.BarValueField = max(0, min(value, float64(this.BarMaximum)))
+        this.BarValueField = max(0.0, min(value, float64(this.BarMaximum)))
         var frame int = int(int64(math.Floor(float64(this.BarValueField) + 0.5))); _ = frame
         if this.GdObject.SetAnimationByIndex(frame) {
             this.ResetAnimation()
@@ -483,7 +491,7 @@ func (this *GDGameLayer) Score() float64 {
 
 func (this *GDGameLayer) SetScore(value float64) {
         this.ScoreField = value
-        this.BitmapText.SetText("@" + fmt.Sprint((func() string { if value == float64(int64(value)) { return fmt.Sprint(int64(value)) }; return fmt.Sprint(value) }())))
+        this.BitmapText.SetText("@" + JavaDesktopString((func() string { if value == float64(int64(value)) { return JavaDesktopString(int64(value)) }; return JavaDesktopString(value) }())))
 }
 
 
@@ -508,7 +516,7 @@ func (this *GDGameLayer) InitScrollView(asset string, width int, height int, tra
 
 
 func (this *GDGameLayer) TextStyle() *GDRichText {
-        if this.StyledText == GDRichText_NONE {
+        if this.StyledText == (*GDRichText_NONE_Access()) {
             this.StyledText = NewGDRichText()
         }
         return this.StyledText
@@ -524,7 +532,7 @@ func (this *GDGameLayer) SetTextGeometry(width int, height int) {
 
 // throws Exception
 func (this *GDGameLayer) InitBitmapText(image string, metrics string, scale float64, wrap int, tint int, initial string) {
-        if this.BitmapText == GDBitmapText_EMPTY {
+        if this.BitmapText == (*GDBitmapText_EMPTY_Access()) {
             this.BitmapText = NewGDBitmapText(image, metrics, scale, wrap, tint, initial)
         }
 }
@@ -532,11 +540,13 @@ func (this *GDGameLayer) InitBitmapText(image string, metrics string, scale floa
 
 // throws Exception
 func (this *GDGameLayer) Reflect(source IGDGameLayer, x int, y int, opacity int) {
+source = JavaDesktopDynamic(source)
+
         this.Mirrored = true
         var original IGDObject = source.GDGameLayer_().GdObject; _ = original
         this.GdObject.GDObject_().ZOrder = original.GDObject_().ZOrder - 1
         this.SetPosition(x, y, this.GdObject.GDObject_().ZOrder)
-        this.GdObject.GDObject_().Opacity = max(0, min(255, opacity))
+        this.GdObject.GDObject_().Opacity = float32(max(0, min(255, opacity)))
         this.GdObject.GDObject_().ScaleX = original.GDObject_().ScaleX
         if original.GDObject_().Animation < len(this.InitIndexedAnimationInterfaceArrayP) {
             this.GdObject.GDObject_().Animation = original.GDObject_().Animation
@@ -558,7 +568,7 @@ func (this *GDGameLayer) ConfigureUnits(unitWidth int, width int, height int) {
 
 func (this *GDGameLayer) SetUnits(value float64) {
         if this.UnitWidth > 0 {
-            this.GdObject.UpdateSize(int(max(0, min(float64(this.FullWidth), value * float64(this.UnitWidth)))), this.GdObject.GDObject_().Height)
+            this.GdObject.UpdateSize(int(max(0.0, min(float64(this.FullWidth), value * float64(this.UnitWidth)))), this.GdObject.GDObject_().Height)
         }
 }
 
@@ -588,10 +598,10 @@ func (this *GDGameLayer) InitTiledScene(image string, map_ string, mode string, 
 func (this *GDGameLayer) PathBox(x1 int, y1 int, x2 int, y2 int) {
         var sx float64 = float64(max(this.GdObject.GDObject_().ScaleX, -(this.GdObject.GDObject_().ScaleX))); _ = sx
         var sy float64 = float64(max(this.GdObject.GDObject_().ScaleY, -(this.GdObject.GDObject_().ScaleY))); _ = sy
-        this.PathLeft = (min(x1, x2) - this.PathOriginX) * sx
-        this.PathTop = (min(y1, y2) - this.PathOriginY) * sy
-        this.PathRight = (max(x1, x2) - this.PathOriginX) * sx
-        this.PathBottom = (max(y1, y2) - this.PathOriginY) * sy
+        this.PathLeft = (float64(min(x1, x2)) - this.PathOriginX) * sx
+        this.PathTop = (float64(min(y1, y2)) - this.PathOriginY) * sy
+        this.PathRight = (float64(max(x1, x2)) - this.PathOriginX) * sx
+        this.PathBottom = (float64(max(y1, y2)) - this.PathOriginY) * sy
         this.HasPathBoxField = true
 }
 
@@ -602,6 +612,8 @@ func (this *GDGameLayer) HasPathBox() bool {
 
 
 func (this *GDGameLayer) PathContact(other IGDGameLayer) bool {
+other = JavaDesktopDynamic(other)
+
         return float64(this.GetXP()) + this.PathRight >= float64(other.GetXP()) + other.GDGameLayer_().PathLeft && float64(other.GetXP()) + other.GDGameLayer_().PathRight >= float64(this.GetXP()) + this.PathLeft && float64(this.GetYP()) + this.PathBottom >= float64(other.GetYP()) + other.GDGameLayer_().PathTop && float64(other.GetYP()) + other.GDGameLayer_().PathBottom >= float64(this.GetYP()) + this.PathTop
 }
 
@@ -659,14 +671,14 @@ func (this *GDGameLayer) SliderCoordinate(x int, y int, horizontal bool) int {
 
 // throws Exception
 func (this *GDGameLayer) InitSelector(resource string, total int, unlocked int, showStars bool, positions []int) {
-        if this.Selector == GDLevelSelector_NONE {
+        if this.Selector == (*GDLevelSelector_NONE_Access()) {
             this.Selector = NewGDLevelSelector(resource, total, unlocked, showStars, positions)
         }
 }
 
 
 func (this *GDGameLayer) BeginMap(follow bool, round bool, rotate bool, padding float64, range_ float64, speed float64, left float64, top float64, areaWidth float64, areaHeight float64, shiftX int, shiftY int, elapsed int64) {
-        if this.Minimap == GDMinimap_NONE {
+        if this.Minimap == (*GDMinimap_NONE_Access()) {
             this.Minimap = NewGDMinimap()
         }
         this.Minimap.Begin(this, follow, round, rotate, padding, range_, speed, left, top, areaWidth, areaHeight, shiftX, shiftY, elapsed)
@@ -717,8 +729,43 @@ func (this *GDGameLayer) ConfigureTextBackdrop(resource string) {
 
 
 func NewGDGameLayer(primitiveDrawing IAnimation, gameLayerList IBasicArrayList, gameLayerDestroyedList IBasicArrayList, behaviorList IBasicArrayList, velocityInterface *VelocityProperties, remoteInfo *RemoteInfo, groupInterface []*Group, gdName string, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface, layerInfo *Rectangle, rectangleArrayOfArrays [][]*Rectangle, viewPosition IViewPosition, gdObject IGDObject, animationBehavior IGDAnimationBehaviorBase, rotationAdjustment bool) *GDGameLayer {
-    this := &GDGameLayer{}
-        this.MultiPlayerGameLayer = *NewMultiPlayerGameLayer(remoteInfo, groupInterface, gdName, layerInfo, viewPosition)
+primitiveDrawing = JavaDesktopDynamic(primitiveDrawing)
+
+gameLayerList = JavaDesktopDynamic(gameLayerList)
+
+gameLayerDestroyedList = JavaDesktopDynamic(gameLayerDestroyedList)
+
+behaviorList = JavaDesktopDynamic(behaviorList)
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+gdObject = JavaDesktopDynamic(gdObject)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(GDGameLayer)
+ return JavaInit_NewGDGameLayer(javaObject, javaObject, primitiveDrawing, gameLayerList, gameLayerDestroyedList, behaviorList, velocityInterface, remoteInfo, groupInterface, gdName, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, viewPosition, gdObject, animationBehavior, rotationAdjustment) }
+func JavaInit_NewGDGameLayer(this *GDGameLayer, javaSelf any, primitiveDrawing IAnimation, gameLayerList IBasicArrayList, gameLayerDestroyedList IBasicArrayList, behaviorList IBasicArrayList, velocityInterface *VelocityProperties, remoteInfo *RemoteInfo, groupInterface []*Group, gdName string, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface, layerInfo *Rectangle, rectangleArrayOfArrays [][]*Rectangle, viewPosition IViewPosition, gdObject IGDObject, animationBehavior IGDAnimationBehaviorBase, rotationAdjustment bool) *GDGameLayer {
+primitiveDrawing = JavaDesktopDynamic(primitiveDrawing)
+
+gameLayerList = JavaDesktopDynamic(gameLayerList)
+
+gameLayerDestroyedList = JavaDesktopDynamic(gameLayerDestroyedList)
+
+behaviorList = JavaDesktopDynamic(behaviorList)
+
+viewPosition = JavaDesktopDynamic(viewPosition)
+
+this.javaDesktopSelf = javaSelf
+
+gdObject = JavaDesktopDynamic(gdObject)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+GDGameLayer_EnsureInitialized()
+
+    
+        JavaInit_NewMultiPlayerGameLayer(&this.MultiPlayerGameLayer, javaSelf, remoteInfo, groupInterface, gdName, layerInfo, viewPosition)
         this.initFields()
         this.PrimitiveDrawing = primitiveDrawing
         this.GameLayerList = gameLayerList
@@ -731,7 +778,7 @@ func NewGDGameLayer(primitiveDrawing IAnimation, gameLayerList IBasicArrayList, 
         this.InitPositionXYZ(this.GdObject.GDObject_().XP, this.GdObject.GDObject_().YP, this.GdObject.GDObject_().ZOrder)
         this.InitPosition()
         this.WorldImage = gdObject.GDObject_().SharedFrame
-        var factories []AnimationInterfaceFactoryInterface = func() []AnimationInterfaceFactoryInterface { if len(this.WorldImage) == 0 { return animationInterfaceFactoryInterfaceArray }; return GDGameLayer_SHARED_FRAME_FACTORY }(); _ = factories
+        var factories []AnimationInterfaceFactoryInterface = func() []AnimationInterfaceFactoryInterface { if len(this.WorldImage) == 0 { return animationInterfaceFactoryInterfaceArray }; return (*GDGameLayer_SHARED_FRAME_FACTORY_Access()) }(); _ = factories
         var size int = len(factories); _ = size
         var spriteProjection IGDCameraProjection = GDCameraProjection_GetInstance(); _ = spriteProjection
         var rasterLimit int = func() int { if AndroidUtil_IsAndroid() { return GDGameLayer_MAX_ANDROID_SPRITE_EDGE }; return Integer_MAX_VALUE }(); _ = rasterLimit
@@ -760,7 +807,9 @@ func NewGDGameLayer(primitiveDrawing IAnimation, gameLayerList IBasicArrayList, 
             }
         }
         this.InitIndexedAnimationInterfaceArrayP = animationBehavior.Init(this.GdObject, factories)
-        /* Otherwise - statement - ForEachStmt */
+        for animation := range Java_DesktopRange[IIndexedAnimation](this.InitIndexedAnimationInterfaceArrayP) { _ = animation;
+            spriteProjection.PrepareSprite(animation)
+        }
         this.SetIndexedAnimationInterfaceArray(this.InitIndexedAnimationInterfaceArrayP)
         if this.InitIndexedAnimationInterfaceArrayP[0].GetSize() >= 90 && rotationAdjustment {
             this.ResetAnimationBehavior = ResetRotationAnimationBehavior_GetInstance()
@@ -794,14 +843,16 @@ func (this *GDGameLayer) HasCollisionMask() bool {
 
 // throws Exception
 func (this *GDGameLayer) SetGDObject(gdObject IGDObject) {
+gdObject = JavaDesktopDynamic(gdObject)
+
         this.Assignment++
-        this.GamepadTester = GDGamepadTester_NONE
-        this.StrokeSurface = GDStrokeSurface_EMPTY
-        if this.Skeleton != GDSkeletalSprite_EMPTY {
-            this.Skeleton = GDSkeletalSprite_EMPTY
-            this.WorldImage = GDGameLayer_NO_WORLD_IMAGE
+        this.GamepadTester = (*GDGamepadTester_NONE_Access())
+        this.StrokeSurface = (*GDStrokeSurface_EMPTY_Access())
+        if this.Skeleton != (*GDSkeletalSprite_EMPTY_Access()) {
+            this.Skeleton = (*GDSkeletalSprite_EMPTY_Access())
+            this.WorldImage = (*GDGameLayer_NO_WORLD_IMAGE_Access())
         }
-        this.SpriteMask = this
+        this.SpriteMask = JavaDesktopAs(this.SpriteMask, this)
         this.MaskSource = false
         var size int = len(this.InitIndexedAnimationInterfaceArrayP); _ = size
         for index := int(0); index < size; index++ {
@@ -815,9 +866,9 @@ func (this *GDGameLayer) SetGDObject(gdObject IGDObject) {
         this.GdObject = gdObject
         this.AnimationPaused = false
         this.ProjectWidth = false
-        this.Recolorizer = GDRecolorizer_EMPTY
+        this.Recolorizer = (*GDRecolorizer_EMPTY_Access())
         this.Mirrored = false
-        this.Emitters = GDGameLayer_NO_EMITTERS
+        this.Emitters = (*GDGameLayer_NO_EMITTERS_Access())
         this.InitPositionXYZ(this.GdObject.GDObject_().XP, this.GdObject.GDObject_().YP, this.GdObject.GDObject_().ZOrder)
         this.InitPosition()
         this.SetDestroyed(false)
@@ -826,6 +877,8 @@ func (this *GDGameLayer) SetGDObject(gdObject IGDObject) {
 
 // throws Exception
 func (this *GDGameLayer) Set(gl GL) {
+gl = JavaDesktopDynamic(gl)
+
         var size int = len(this.InitIndexedAnimationInterfaceArrayP); _ = size
         var openGLSurfaceChangedInterface OpenGLSurfaceChangedInterface; _ = openGLSurfaceChangedInterface
         for index := int(0); index < size; index++ {
@@ -1010,28 +1063,28 @@ func (this *GDGameLayer) RememberPlacement() {
 
 
 func (this *GDGameLayer) RestorePlacement() {
-        if this.TitleMenu != GDTitleMenu_EMPTY {
+        if this.TitleMenu != (*GDTitleMenu_EMPTY_Access()) {
             this.TitleMenu.Reset(this)
         }
-        if this.UpgradePicker != GDUpgradePicker_EMPTY {
+        if this.UpgradePicker != (*GDUpgradePicker_EMPTY_Access()) {
             this.UpgradePicker.Reset()
         }
-        if this.CharacterSelector != GDCharacterSelector_EMPTY {
+        if this.CharacterSelector != (*GDCharacterSelector_EMPTY_Access()) {
             this.CharacterSelector.Reset()
         }
-        if this.GameOverDialog != GDGameOverDialog_EMPTY {
+        if this.GameOverDialog != (*GDGameOverDialog_EMPTY_Access()) {
             this.GameOverDialog.Reset()
         }
-        if this.DialogueBox != GDDialogueBox_EMPTY {
+        if this.DialogueBox != (*GDDialogueBox_EMPTY_Access()) {
             this.DialogueBox.Reset()
         }
-        this.Transition = GDFlashTransition_NONE
+        this.Transition = (*GDFlashTransition_NONE_Access())
         this.TextEntryActive = false
         this.TextEntryValue = ""
-        if this.Dialog != GDSettingsDialog_EMPTY {
+        if this.Dialog != (*GDSettingsDialog_EMPTY_Access()) {
             this.Dialog.Reset(this)
         }
-        if this.Shop != GDShopDialog_EMPTY {
+        if this.Shop != (*GDShopDialog_EMPTY_Access()) {
             this.Shop.Reset(this)
         }
         this.FloatingLabel = ""
@@ -1087,6 +1140,8 @@ func (this *GDGameLayer) HasAnimationEnded() bool {
 
 
 func (this *GDGameLayer) ResetFrameTime(animation IIndexedAnimation) {
+animation = JavaDesktopDynamic(animation)
+
         if func() bool { _, ok := any(animation.GetAnimationBehavior()).(*IndexedAnimationBehavior); return ok }() {
             var behavior *IndexedAnimationBehavior = func() *IndexedAnimationBehavior { value := any(animation.GetAnimationBehavior()); if value == nil { var zero *IndexedAnimationBehavior; return zero }; return value.(*IndexedAnimationBehavior) }(); _ = behavior
             behavior.ElapsedTime = 0
@@ -1138,7 +1193,7 @@ func (this *GDGameLayer) ResetAnimation() {
 // throws Exception
 func (this *GDGameLayer) Animate(timeDelta int64) {
         this.VelocityBehavior.Reduce(this.VelocityInterface, 30, 100)
-        if this.GdObject.GDObject_().Video != GDVideoTimeline_EMPTY {
+        if this.GdObject.GDObject_().Video != (*GDVideoTimeline_EMPTY_Access()) {
             var clip *GDVideoTimeline = this.GdObject.GDObject_().Video; _ = clip
             clip.Advance(timeDelta)
             this.GdObject.GDObject_().Animation = clip.Strip()
@@ -1185,6 +1240,8 @@ func (this *GDGameLayer) SetScalable() {
 
 // throws Exception
 func (this *GDGameLayer) IsDestination(gdGameLayer IGDGameLayer) bool {
+gdGameLayer = JavaDesktopDynamic(gdGameLayer)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -1196,11 +1253,15 @@ func (this *GDGameLayer) AnimationFrameCount() int {
 
 
 func (this *GDGameLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.PaintView(graphics, this.ViewOriginX, this.ViewOriginY, false)
 }
 
 
 func (this *GDGameLayer) PaintView(graphics IGraphics, originX int, originY int, captured bool) {
+graphics = JavaDesktopDynamic(graphics)
+
         if this.MaskSource {
             return
         }
@@ -1236,6 +1297,8 @@ func (this *GDGameLayer) PaintView(graphics IGraphics, originX int, originY int,
 
 
 func (this *GDGameLayer) PaintContents(graphics IGraphics, originX int, originY int, captured bool) {
+graphics = JavaDesktopDynamic(graphics)
+
         if !this.SceneLayerVisible {
             return
         }
@@ -1243,11 +1306,11 @@ func (this *GDGameLayer) PaintContents(graphics IGraphics, originX int, originY 
             this.Transition[0].Paint(graphics)
             return
         }
-        if this.LightMap != GDLightMap_NONE {
+        if this.LightMap != (*GDLightMap_NONE_Access()) {
             this.LightMap.Paint(graphics)
             return
         }
-        if this.ChatBubble != GDChatBubble_NONE {
+        if this.ChatBubble != (*GDChatBubble_NONE_Access()) {
             this.ChatBubble.Paint(graphics, this)
             return
         }
@@ -1263,11 +1326,11 @@ func (this *GDGameLayer) PaintContents(graphics IGraphics, originX int, originY 
             var viewPosition IViewPositionBase = this.GetViewPosition(); _ = viewPosition
             var x int = viewPosition.GetX() - originX; _ = x
             var y int = viewPosition.GetY() - originY; _ = y
-            if this.StrokeSurface != GDStrokeSurface_EMPTY {
+            if this.StrokeSurface != (*GDStrokeSurface_EMPTY_Access()) {
                 this.StrokeSurface.Paint(graphics, x, y)
                 tryControl1 = 1; return
             }
-            if !captured && this.RenderView != GDRenderView_EMPTY && this.RenderView.Paint(graphics, x, y, this.GdObject.GDObject_().Width, this.GdObject.GDObject_().Height) {
+            if !captured && this.RenderView != (*GDRenderView_EMPTY_Access()) && this.RenderView.Paint(graphics, x, y, this.GdObject.GDObject_().Width, this.GdObject.GDObject_().Height) {
                 tryControl1 = 1; return
             }
             var zoom float64 = func() float64 { if captured { return 1.0 }; return this.ViewZoom }(); _ = zoom
@@ -1286,7 +1349,7 @@ func (this *GDGameLayer) PaintContents(graphics IGraphics, originX int, originY 
                 projection.RotateSlider(graphics, zoom, this.SliderAngle, x + (this.GetX2() - this.GetXP()) / 2, y + (this.GetY2() - this.GetYP()) / 2)
             }
             var palette *GDRecolorizer = this.Recolorizer; _ = palette
-            var fade bool = this.GdObject.GDObject_().Opacity < 255.0 && (func() bool { if palette == GDRecolorizer_EMPTY { return len(this.WorldImage) == 0 }; return this.TiledImage || len(this.PanelMargins) > 0 }()); _ = fade
+            var fade bool = this.GdObject.GDObject_().Opacity < 255.0 && (func() bool { if palette == (*GDRecolorizer_EMPTY_Access()) { return len(this.WorldImage) == 0 }; return this.TiledImage || len(this.PanelMargins) > 0 }()); _ = fade
             var previousAlpha float32 = func() float32 { if fade { return projection.BeginOpacity(graphics, max(0, this.GdObject.GDObject_().Opacity / 255)) }; return 1 }(); _ = previousAlpha
             if tryControl2 := func() (tryControl2 int) {
                 defer func() {
@@ -1297,10 +1360,10 @@ func (this *GDGameLayer) PaintContents(graphics IGraphics, originX int, originY 
                     projection.Transform(graphics, 1.0)
                 }
                 }()
-                if this.Field != GDMarchingField_EMPTY {
+                if this.Field != (*GDMarchingField_EMPTY_Access()) {
                     this.Field.PaintFill(graphics)
                 }
-                if this.FieldMask != GDMarchingField_EMPTY && len(this.WorldImage) > 0 {
+                if this.FieldMask != (*GDMarchingField_EMPTY_Access()) && len(this.WorldImage) > 0 {
                     this.FieldMask.Paint(spriteGraphics, this.WorldImage[0], x, y)
                     tryControl2 = 1; return
                 }
@@ -1308,30 +1371,30 @@ func (this *GDGameLayer) PaintContents(graphics IGraphics, originX int, originY 
                     this.Emitters[0].Paint(graphics, x, y)
                     tryControl2 = 1; return
                 }
-                if this.PathOverlay != GDPathMotion_EMPTY {
+                if this.PathOverlay != (*GDPathMotion_EMPTY_Access()) {
                     this.PathOverlay.Paint(this, graphics, x, y)
                 }
-                if this.ViewControl != GDViewControl_EMPTY {
+                if this.ViewControl != (*GDViewControl_EMPTY_Access()) {
                     this.ViewControl.Paint(graphics, x, y)
                     tryControl2 = 1; return
                 }
-                if this.DialogueBox != GDDialogueBox_EMPTY {
+                if this.DialogueBox != (*GDDialogueBox_EMPTY_Access()) {
                     this.DialogueBox.Paint(graphics, x, y, this.GdObject.GDObject_().Width, this.GdObject.GDObject_().Height)
                     tryControl2 = 1; return
                 }
-                if this.GameOverDialog != GDGameOverDialog_EMPTY {
+                if this.GameOverDialog != (*GDGameOverDialog_EMPTY_Access()) {
                     this.GameOverDialog.Paint(graphics, x, y, this.GdObject.GDObject_().Width, this.GdObject.GDObject_().Height)
                     tryControl2 = 1; return
                 }
-                if this.QuestPanel != GDQuestUI_Panel_EMPTY {
+                if this.QuestPanel != (*GDQuestUI_Panel_EMPTY_Access()) {
                     this.QuestPanel.Paint(graphics, x, y)
                     tryControl2 = 1; return
                 }
-                if this.CharacterSelector != GDCharacterSelector_EMPTY {
+                if this.CharacterSelector != (*GDCharacterSelector_EMPTY_Access()) {
                     this.CharacterSelector.Paint(graphics, x, y)
                     tryControl2 = 1; return
                 }
-                if this.WeaponHud != GDWeaponHud_EMPTY {
+                if this.WeaponHud != (*GDWeaponHud_EMPTY_Access()) {
                     this.WeaponHud.Paint(graphics, x, y, time.Now().UnixMilli())
                     tryControl2 = 1; return
                 }
@@ -1339,25 +1402,25 @@ func (this *GDGameLayer) PaintContents(graphics IGraphics, originX int, originY 
                     this.GamepadTester[0].Paint(graphics, this, x, y)
                     tryControl2 = 1; return
                 }
-                if this.UpgradePicker != GDUpgradePicker_EMPTY {
+                if this.UpgradePicker != (*GDUpgradePicker_EMPTY_Access()) {
                     this.UpgradePicker.Paint(graphics, x, y, this.GdObject.GDObject_().Width, this.GdObject.GDObject_().Height)
                     tryControl2 = 1; return
                 }
-                if this.Abilities != GDAbilityBar_EMPTY {
+                if this.Abilities != (*GDAbilityBar_EMPTY_Access()) {
                     this.Abilities.Paint(graphics, x, y)
                     tryControl2 = 1; return
                 }
-                if this.ButtonEffect != GDButtonEffect_EMPTY && this.ButtonEffect.Paint(graphics, x, y) {
+                if this.ButtonEffect != (*GDButtonEffect_EMPTY_Access()) && this.ButtonEffect.Paint(graphics, x, y) {
                     tryControl2 = 1; return
                 }
-                if this.ScrollView != GDScrollView_EMPTY {
+                if this.ScrollView != (*GDScrollView_EMPTY_Access()) {
                     this.ScrollView.Paint(graphics, x, y)
                     tryControl2 = 1; return
                 }
-                if this.StyledText != GDRichText_NONE && this.StyledText.Paint(graphics, this, x, y) {
+                if this.StyledText != (*GDRichText_NONE_Access()) && this.StyledText.Paint(graphics, this, x, y) {
                     this.PrimitiveDrawing.PaintXY(graphics, x, y)
-                } else if len(this.WorldImage) > 0 || palette != GDRecolorizer_EMPTY {
-                    var image *GDWorldImage = func() *GDWorldImage { if palette == GDRecolorizer_EMPTY { return this.WorldImage[0] }; return palette.Frame(this.GdObject.GDObject_().Animation, this.GetIndexedAnimationInterface().GetFrame()) }(); _ = image
+                } else if len(this.WorldImage) > 0 || palette != (*GDRecolorizer_EMPTY_Access()) {
+                    var image *GDWorldImage = func() *GDWorldImage { if palette == (*GDRecolorizer_EMPTY_Access()) { return this.WorldImage[0] }; return palette.Frame(this.GdObject.GDObject_().Animation, this.GetIndexedAnimationInterface().GetFrame()) }(); _ = image
                     if this.PathFrameField {
                         var sx float32 = max(this.GdObject.GDObject_().ScaleX, -(this.GdObject.GDObject_().ScaleX)); _ = sx
                         var sy float32 = max(this.GdObject.GDObject_().ScaleY, -(this.GdObject.GDObject_().ScaleY)); _ = sy
@@ -1369,13 +1432,13 @@ func (this *GDGameLayer) PaintContents(graphics IGraphics, originX int, originY 
                     } else {
                         var rgb int = func() int { if this.GdObject.GDObject_().BasicColor == BasicColorFactory_GetInstance().NULL_COLOR { return 0xffffff }; return this.GdObject.GDObject_().BasicColor.IntValue() & 0xffffff }(); _ = rgb
                         var opacity int = max(0, min(255, int(this.GdObject.GDObject_().Opacity))); _ = opacity
-                        if Java_SameArray(this.WorldImage, this.GdObject.GDObject_().SharedFrame) && len(this.WorldImage) > 0 && palette == GDRecolorizer_EMPTY && rgb == 0xffffff && opacity == 255 && int(this.GdObject.Angle()) == 0 && this.GdObject.GDObject_().Width == image.GetSource().GetWidth() && this.GdObject.GDObject_().Height == image.GetSource().GetHeight() {
+                        if Java_SameArray(this.WorldImage, this.GdObject.GDObject_().SharedFrame) && len(this.WorldImage) > 0 && palette == (*GDRecolorizer_EMPTY_Access()) && rgb == 0xffffff && opacity == 255 && int(this.GdObject.Angle()) == 0 && this.GdObject.GDObject_().Width == image.GetSource().GetWidth() && this.GdObject.GDObject_().Height == image.GetSource().GetHeight() {
                             graphics.DrawImage(image.GetSource(), x, y, Graphics_LEFT | Graphics_TOP)
                         } else {
                             image.Draw(graphics, x - this.Skeleton.OffsetX(this.GdObject.GDObject_().Width), y - this.Skeleton.OffsetY(this.GdObject.GDObject_().Height), int(this.GdObject.Angle()), this.GdObject.GDObject_().Width, this.GdObject.GDObject_().Height, opacity << 24 | rgb)
                         }
                     }
-                } else if this.BitmapText == GDBitmapText_EMPTY {
+                } else if this.BitmapText == (*GDBitmapText_EMPTY_Access()) {
                     if this.CenteredTextBox {
                         var text TextInterface = func() TextInterface { value := any(this.InitIndexedAnimationInterfaceArrayP[0]); if value == nil { var zero TextInterface; return zero }; return value.(TextInterface) }(); _ = text
                         var textX int = x + (this.GdObject.GDObject_().Width - text.GetWidth()) / 2; _ = textX
@@ -1410,25 +1473,25 @@ func (this *GDGameLayer) PaintContents(graphics IGraphics, originX int, originY 
             }(); tryControl2 == 1 {
                 tryControl1 = 1; return
             }
-            if this.TitleMenu != GDTitleMenu_EMPTY {
+            if this.TitleMenu != (*GDTitleMenu_EMPTY_Access()) {
                 this.TitleMenu.Paint(graphics, x, y)
             }
-            if this.Dialog != GDSettingsDialog_EMPTY {
+            if this.Dialog != (*GDSettingsDialog_EMPTY_Access()) {
                 this.Dialog.Paint(graphics, x, y)
             }
-            if this.Shop != GDShopDialog_EMPTY {
+            if this.Shop != (*GDShopDialog_EMPTY_Access()) {
                 this.Shop.Paint(graphics, x, y)
             }
             if !(len(this.FloatingLabel) == 0) {
                 GDShopDialog_PaintNotice(graphics, x, y, this.FloatingLabel)
             }
-            if this.Selector != GDLevelSelector_NONE {
+            if this.Selector != (*GDLevelSelector_NONE_Access()) {
                 this.Selector.Paint(graphics, x, y)
             }
-            if this.Minimap != GDMinimap_NONE {
+            if this.Minimap != (*GDMinimap_NONE_Access()) {
                 this.Minimap.Paint(graphics, x, y)
             }
-            if !captured && !AndroidUtil_IsAndroid() && this.BitmapText == GDBitmapText_EMPTY && len(this.WorldImage) == 0 {
+            if !captured && !AndroidUtil_IsAndroid() && this.BitmapText == (*GDBitmapText_EMPTY_Access()) && len(this.WorldImage) == 0 {
                 this.PaintDebug(graphics)
             }
             return
@@ -1439,6 +1502,8 @@ func (this *GDGameLayer) PaintContents(graphics IGraphics, originX int, originY 
 
 
 func (this *GDGameLayer) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         if !this.SceneLayerVisible {
             return
         }
@@ -1464,15 +1529,21 @@ func (this *GDGameLayer) PaintThreed(graphics IGraphics) {
 
 
 func (this *GDGameLayer) PaintPoints(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *GDGameLayer) PaintAngle(angle int16, graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var adjustedAngle int = int(angle); _ = adjustedAngle
 }
 
 
 func (this *GDGameLayer) PaintDebug(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         if !this.SceneLayerVisible {
             return
         }
@@ -1492,7 +1563,7 @@ func (this *GDGameLayer) SetBackgroundBasicColor(basicColor *BasicColor) {
 
 
 func (this *GDGameLayer) SetText_1(value int) {
-        this.SetText(fmt.Sprint(value))
+        this.SetText(JavaDesktopString(value))
 }
 
 // Java overloads of GDGameLayer.setText
@@ -1555,14 +1626,14 @@ func (this *GDGameLayer) ToStringAppend(stringBuffer *StringMaker) {
         if this.DimensionalBehavior != nil {
             this.DimensionalBehavior.GetAnimationBehavior().ToString(this.GdObject, stringBuffer)
         }
-        stringBuffer.Append(fmt.Sprint(this.GdObject))
+        stringBuffer.Append(JavaDesktopString(this.GdObject))
 }
 
 
 func (this *GDGameLayer) ToString() string {
         var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
         this.ToStringAppend(stringBuffer)
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 func (this *GDGameLayer) String() string {
@@ -1582,9 +1653,16 @@ func (this *MoveProcessor) initFields() {
     
 
     func NewMoveProcessor(outer *GDGameLayer, gameLayer IGDGameLayer) *MoveProcessor {
-        this := &MoveProcessor{}
+gameLayer = JavaDesktopDynamic(gameLayer)
+
+javaObject := new(MoveProcessor)
+ return JavaInit_NewMoveProcessor(javaObject, javaObject, outer, gameLayer) }
+func JavaInit_NewMoveProcessor(this *MoveProcessor, javaSelf any, outer *GDGameLayer, gameLayer IGDGameLayer) *MoveProcessor {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
+        
         this.Outer = outer
-        this.Processor = *NewProcessor()
+        JavaInit_NewProcessor(&this.Processor, javaSelf)
         this.initFields()
             this.GameLayer = gameLayer
         return this
@@ -1609,9 +1687,16 @@ func (this *MoveAndUpdateProcessor) initFields() {
     
 
     func NewMoveAndUpdateProcessor(outer *GDGameLayer, gameLayer IGDGameLayer) *MoveAndUpdateProcessor {
-        this := &MoveAndUpdateProcessor{}
+gameLayer = JavaDesktopDynamic(gameLayer)
+
+javaObject := new(MoveAndUpdateProcessor)
+ return JavaInit_NewMoveAndUpdateProcessor(javaObject, javaObject, outer, gameLayer) }
+func JavaInit_NewMoveAndUpdateProcessor(this *MoveAndUpdateProcessor, javaSelf any, outer *GDGameLayer, gameLayer IGDGameLayer) *MoveAndUpdateProcessor {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
+        
         this.Outer = outer
-        this.Processor = *NewProcessor()
+        JavaInit_NewProcessor(&this.Processor, javaSelf)
         this.initFields()
             this.GameLayer = gameLayer
         return this
@@ -1637,9 +1722,16 @@ func (this *GDTextChangeListener) initFields() {
     
 
     func NewGDTextChangeListener(outer *GDGameLayer, gameLayer IGDGameLayer) *GDTextChangeListener {
-        this := &GDTextChangeListener{}
+gameLayer = JavaDesktopDynamic(gameLayer)
+
+javaObject := new(GDTextChangeListener)
+ return JavaInit_NewGDTextChangeListener(javaObject, javaObject, outer, gameLayer) }
+func JavaInit_NewGDTextChangeListener(this *GDTextChangeListener, javaSelf any, outer *GDGameLayer, gameLayer IGDGameLayer) *GDTextChangeListener {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
+        
         this.Outer = outer
-        this.TextChangeListener = *NewTextChangeListener()
+        JavaInit_NewTextChangeListener(&this.TextChangeListener, javaSelf)
         this.initFields()
             this.GameLayer = gameLayer
         return this
@@ -1652,3 +1744,20 @@ func (this *GDTextChangeListener) initFields() {
             }
     }
 
+
+var GDGameLayer_classInit JavaClassInit
+func GDGameLayer_EnsureInitialized() {
+GDGameLayer_classInit.Ensure(func() {
+GDGameLayer_NO_TILE_SURFACES = make([]int, 0)
+GDGameLayer_NO_WORLD_IMAGE = make([]*GDWorldImage, 0)
+GDGameLayer_SHARED_FRAME_FACTORY = []AnimationInterfaceFactoryInterface{NullRotationAnimationFactory_GetFactoryInstance()}
+GDGameLayer_NO_EMITTERS = make([]*GDParticleEmitter, 0)
+})
+}
+func GDGameLayer_NO_TILE_SURFACES_Access() *[]int { GDGameLayer_EnsureInitialized(); return &GDGameLayer_NO_TILE_SURFACES }
+func GDGameLayer_NO_WORLD_IMAGE_Access() *[]*GDWorldImage { GDGameLayer_EnsureInitialized(); return &GDGameLayer_NO_WORLD_IMAGE }
+func GDGameLayer_SHARED_FRAME_FACTORY_Access() *[]AnimationInterfaceFactoryInterface { GDGameLayer_EnsureInitialized(); return &GDGameLayer_SHARED_FRAME_FACTORY }
+func GDGameLayer_NO_EMITTERS_Access() *[]*GDParticleEmitter { GDGameLayer_EnsureInitialized(); return &GDGameLayer_NO_EMITTERS }
+
+func (this *GDGameLayer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDGameLayer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -34,7 +34,10 @@ type GDPhysicsJointSettings struct {
 
 
 func NewGDPhysicsJointSettings() *GDPhysicsJointSettings {
-    this := &GDPhysicsJointSettings{}
+javaObject := new(GDPhysicsJointSettings)
+ return JavaInit_NewGDPhysicsJointSettings(javaObject, javaObject) }
+func JavaInit_NewGDPhysicsJointSettings(this *GDPhysicsJointSettings, javaSelf any) *GDPhysicsJointSettings {
+    
     return this
 }
 
@@ -45,12 +48,20 @@ func GDPhysicsJointSettings_AxisAngle(axis *Vec2) float64 {
 
 
 func GDPhysicsJointSettings_Id(joints *JavaTypedMap[int, IJoint], joint IJoint) int {
-        /* Otherwise - statement - ForEachStmt */
+joint = JavaDesktopDynamic(joint)
+
+        for key := range Java_DesktopRange[int](joints.KeySet()) { _ = key;
+            if joint == joints.Get(key) {
+                return key
+            }
+        }
         return 0
 }
 
 
 func GDPhysicsJointSettings_Read(joints *JavaTypedMap[int, IJoint], joint IJoint, property string, scale float32, inverseDt float32) float64 {
+joint = JavaDesktopDynamic(joint)
+
         if func() bool { _, ok := any(joint).(*DistanceJoint); return ok }() {
             var current *DistanceJoint = func() *DistanceJoint { value := any(joint); if value == nil { var zero *DistanceJoint; return zero }; return value.(*DistanceJoint) }(); _ = current
             if ("DistanceJointDampingRatio" == property) {
@@ -258,6 +269,8 @@ func GDPhysicsJointSettings_Read(joints *JavaTypedMap[int, IJoint], joint IJoint
 
 
 func GDPhysicsJointSettings_Update(joint IJoint, property string, value float64, scale float32) {
+joint = JavaDesktopDynamic(joint)
+
         if math.IsNaN(float64(value)) || math.IsInf(float64(value), 0) {
             return
         }

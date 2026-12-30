@@ -49,7 +49,7 @@ type GDBitmapText struct {
     ButtonPixels []int
 }
 
-var GDBitmapText_EMPTY *GDBitmapText = NewGDBitmapText()
+var GDBitmapText_EMPTY *GDBitmapText 
 
 func (this *GDBitmapText) initFields() {
     this.Glyphs = NewJavaTypedMap[int, []int]()
@@ -73,7 +73,7 @@ func (this *GDBitmapText) initFields() {
 
 
 func (this *GDBitmapText) ButtonOutline(thickness int, color string) {
-        if Java_SameObject(this, GDBitmapText_EMPTY) {
+        if Java_SameObject(this, (*GDBitmapText_EMPTY_Access())) {
             return
         }
         var edge int = func() int { if thickness > 0 && !(len(color) == 0) { return GDRichText_Rgb(color) }; return 0 }(); _ = edge
@@ -90,25 +90,40 @@ func (this *GDBitmapText) ButtonOutline(thickness int, color string) {
 
 // Java overloads of new GDBitmapText
 func NewGDBitmapText(args ...any) *GDBitmapText {
+javaObject := new(GDBitmapText)
+ return JavaInit_NewGDBitmapText(javaObject, javaObject, args...) }
+func JavaInit_NewGDBitmapText(this *GDBitmapText, javaSelf any, args ...any) *GDBitmapText {
+GDBitmapText_EnsureInitialized()
+
     for pass := 0; pass < 2; pass++ {
         if len(args) == 0 {
-            return NewGDBitmapText_1()
+            return JavaInit_NewGDBitmapText_1(this, javaSelf)
         }
         if len(args) == 6 && Java_IsArg[string](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[float64](args[2], pass) && Java_IsArg[int](args[3], pass) && Java_IsArg[int](args[4], pass) && Java_IsArg[string](args[5], pass) {
-            return NewGDBitmapText_2(Java_Arg[string](args[0]), Java_Arg[string](args[1]), Java_Arg[float64](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]), Java_Arg[string](args[5]))
+            return JavaInit_NewGDBitmapText_2(this, javaSelf, Java_Arg[string](args[0]), Java_Arg[string](args[1]), Java_Arg[float64](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]), Java_Arg[string](args[5]))
         }
     }
     panic("No Java overload of new GDBitmapText for the arguments")
 }
 func NewGDBitmapText_1() *GDBitmapText {
-    this := &GDBitmapText{}
+javaObject := new(GDBitmapText)
+ return JavaInit_NewGDBitmapText_1(javaObject, javaObject) }
+func JavaInit_NewGDBitmapText_1(this *GDBitmapText, javaSelf any) *GDBitmapText {
+GDBitmapText_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func NewGDBitmapText_2(asset string, metrics string, scale float64, wrap int, tint int, initial string) *GDBitmapText {
-    this := &GDBitmapText{}
+javaObject := new(GDBitmapText)
+ return JavaInit_NewGDBitmapText_2(javaObject, javaObject, asset, metrics, scale, wrap, tint, initial) }
+func JavaInit_NewGDBitmapText_2(this *GDBitmapText, javaSelf any, asset string, metrics string, scale float64, wrap int, tint int, initial string) *GDBitmapText {
+GDBitmapText_EnsureInitialized()
+
+    
     this.initFields()
         var image IImage = GDWorldImage_Load(asset); _ = image
         this.AtlasWidth = image.GetWidth()
@@ -128,7 +143,9 @@ func NewGDBitmapText_2(asset string, metrics string, scale float64, wrap int, ti
         }
         var value *strings.Builder = &strings.Builder{}; _ = value
         if !(len(initial) == 0) {
-            /* Otherwise - statement - ForEachStmt */
+            for code := range Java_DesktopRange[string](strings.Split(initial, ",")) { _ = code;
+                Java_StringBuilderAppend(value, rune(Java_ParseInt(code)))
+            }
         }
         this.SetText(value.String())
     return this
@@ -156,7 +173,7 @@ func (this *GDBitmapText) Height() int {
 
 
 func (this *GDBitmapText) SetTint(color int) {
-        if !Java_SameObject(this, GDBitmapText_EMPTY) && this.TintField != color {
+        if !Java_SameObject(this, (*GDBitmapText_EMPTY_Access())) && this.TintField != color {
             this.TintField = color
             this.Recolor = true
         }
@@ -193,7 +210,7 @@ func (this *GDBitmapText) ColorGlyphs(symbols string, rgb int) {
 
 
 func (this *GDBitmapText) SetText(value string) {
-        if Java_SameObject(this, GDBitmapText_EMPTY) || (this.TextField == value) {
+        if Java_SameObject(this, (*GDBitmapText_EMPTY_Access())) || (this.TextField == value) {
             return
         }
         this.TextField = value
@@ -279,6 +296,8 @@ func (this *GDBitmapText) Outline(glyph []int, dx int, dy int) {
 
 
 func (this *GDBitmapText) Paint(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if len(this.Pixels) == 0 {
             return
         }
@@ -308,3 +327,11 @@ func (this *GDBitmapText) Paint(graphics IGraphics, x int, y int) {
         graphics.DrawRGB(this.Pixels, 0, this.WidthField, x, y, this.WidthField, this.HeightField, true)
 }
 
+
+var GDBitmapText_classInit JavaClassInit
+func GDBitmapText_EnsureInitialized() {
+GDBitmapText_classInit.Ensure(func() {
+GDBitmapText_EMPTY = NewGDBitmapText()
+})
+}
+func GDBitmapText_EMPTY_Access() **GDBitmapText { GDBitmapText_EnsureInitialized(); return &GDBitmapText_EMPTY }

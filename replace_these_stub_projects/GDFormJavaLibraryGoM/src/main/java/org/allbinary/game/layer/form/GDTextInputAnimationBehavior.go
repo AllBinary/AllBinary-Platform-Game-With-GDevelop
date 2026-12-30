@@ -51,13 +51,18 @@ type GDTextInputAnimationBehavior struct {
 
 
 func NewGDTextInputAnimationBehavior() *GDTextInputAnimationBehavior {
-    this := &GDTextInputAnimationBehavior{}
-    this.GDItemAnimationBehavior = *NewGDItemAnimationBehavior()
+javaObject := new(GDTextInputAnimationBehavior)
+ return JavaInit_NewGDTextInputAnimationBehavior(javaObject, javaObject) }
+func JavaInit_NewGDTextInputAnimationBehavior(this *GDTextInputAnimationBehavior, javaSelf any) *GDTextInputAnimationBehavior {
+    
+    JavaInit_NewGDItemAnimationBehavior(&this.GDItemAnimationBehavior, javaSelf)
     return this
 }
 
 
 func (this *GDTextInputAnimationBehavior) Init(gdObject IGDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
+gdObject = JavaDesktopDynamic(gdObject)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -67,10 +72,14 @@ func (this *GDTextInputAnimationBehavior) SetAnimationArray(animationArray []IIn
 
 
 func (this *GDTextInputAnimationBehavior) Add(gameLayer IGDGameLayer) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
 }
 
 
 func (this *GDTextInputAnimationBehavior) ItemStateChanged(gameLayerAsItem IGDGameLayer) {
+gameLayerAsItem = JavaDesktopDynamic(gameLayerAsItem)
+
 }
 
 

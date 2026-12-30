@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDSceneGlobals struct {
+javaDesktopSelf any
+
     Instructions *GDInstructionState
     AnyKeyProcessorArray []IGameInputProcessor
     InputProcessorArray []IGameInputProcessor
@@ -60,7 +62,7 @@ func (this *GDSceneGlobals) GDSceneGlobals_() *GDSceneGlobals {
     return this
 }
 
-var GDSceneGlobals_ACTIVE *ThreadLocal = NewThreadLocal()
+var GDSceneGlobals_ACTIVE *ThreadLocal 
 
 func (this *GDSceneGlobals) initFields() {
     this.Instructions = NewGDInstructionState()
@@ -70,35 +72,46 @@ func (this *GDSceneGlobals) initFields() {
 }
 
 func NewGDSceneGlobals() *GDSceneGlobals {
-    this := &GDSceneGlobals{}
+javaObject := new(GDSceneGlobals)
+ return JavaInit_NewGDSceneGlobals(javaObject, javaObject) }
+func JavaInit_NewGDSceneGlobals(this *GDSceneGlobals, javaSelf any) *GDSceneGlobals {
+this.javaDesktopSelf = javaSelf
+
+GDSceneGlobals_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDSceneGlobals_HasCurrent() bool {
-        return GDSceneGlobals_ACTIVE.Get() != nil
+GDSceneGlobals_EnsureInitialized()
+
+        return (*GDSceneGlobals_ACTIVE_Access()).Get() != nil
 }
 
 
 func (this *GDSceneGlobals) Deactivate() {
-        if Java_SameObject(GDSceneGlobals_ACTIVE.Get(), this) {
-            GDSceneGlobals_ACTIVE.Remove()
+        if Java_SameObject((*GDSceneGlobals_ACTIVE_Access()).Get(), this) {
+            (*GDSceneGlobals_ACTIVE_Access()).Remove()
         }
 }
 
 
 func GDSceneGlobals_Current() IGDSceneGlobals {
-        var globals IGDSceneGlobals = Java_CollectionValue[IGDSceneGlobals](GDSceneGlobals_ACTIVE.Get()); _ = globals
+GDSceneGlobals_EnsureInitialized()
+
+        var globals IGDSceneGlobals = Java_CollectionValue[IGDSceneGlobals]((*GDSceneGlobals_ACTIVE_Access()).Get()); _ = globals
         if globals == nil {
-            panic(errors.New(fmt.Sprint("No active GDevelop scene")))
+            panic(errors.New(JavaDesktopString("No active GDevelop scene")))
         }
         return globals
 }
 
 
 func (this *GDSceneGlobals) Activate() {
-        GDSceneGlobals_ACTIVE.Set(this)
+        (*GDSceneGlobals_ACTIVE_Access()).Set(this)
 }
 
 // Public field names match the named children in a GDevelop coordinate array. 
@@ -115,10 +128,24 @@ func (this *VariablePoint) initFields() {
     
 
     func NewVariablePoint(x float64, y float64) *VariablePoint {
-        this := &VariablePoint{}
+javaObject := new(VariablePoint)
+ return JavaInit_NewVariablePoint(javaObject, javaObject, x, y) }
+func JavaInit_NewVariablePoint(this *VariablePoint, javaSelf any, x float64, y float64) *VariablePoint {
+        
         this.initFields()
             this.X = x
             this.Y = y
         return this
     }
 
+
+var GDSceneGlobals_classInit JavaClassInit
+func GDSceneGlobals_EnsureInitialized() {
+GDSceneGlobals_classInit.Ensure(func() {
+GDSceneGlobals_ACTIVE = NewThreadLocal()
+})
+}
+func GDSceneGlobals_ACTIVE_Access() **ThreadLocal { GDSceneGlobals_EnsureInitialized(); return &GDSceneGlobals_ACTIVE }
+
+func (this *GDSceneGlobals) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDSceneGlobals) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

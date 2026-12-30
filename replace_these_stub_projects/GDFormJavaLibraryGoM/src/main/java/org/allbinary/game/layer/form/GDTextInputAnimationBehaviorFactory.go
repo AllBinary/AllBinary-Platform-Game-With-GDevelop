@@ -46,17 +46,24 @@ type GDTextInputAnimationBehaviorFactory struct {
     GDAnimationBehaviorBaseFactory
 }
 
-var GDTextInputAnimationBehaviorFactory_Instance *GDTextInputAnimationBehaviorFactory = NewGDTextInputAnimationBehaviorFactory()
+var GDTextInputAnimationBehaviorFactory_Instance *GDTextInputAnimationBehaviorFactory 
 
 func NewGDTextInputAnimationBehaviorFactory() *GDTextInputAnimationBehaviorFactory {
-    this := &GDTextInputAnimationBehaviorFactory{}
-    this.GDAnimationBehaviorBaseFactory = *NewGDAnimationBehaviorBaseFactory()
+javaObject := new(GDTextInputAnimationBehaviorFactory)
+ return JavaInit_NewGDTextInputAnimationBehaviorFactory(javaObject, javaObject) }
+func JavaInit_NewGDTextInputAnimationBehaviorFactory(this *GDTextInputAnimationBehaviorFactory, javaSelf any) *GDTextInputAnimationBehaviorFactory {
+GDTextInputAnimationBehaviorFactory_EnsureInitialized()
+
+    
+    JavaInit_NewGDAnimationBehaviorBaseFactory(&this.GDAnimationBehaviorBaseFactory, javaSelf)
     return this
 }
 
 
 func GDTextInputAnimationBehaviorFactory_GetInstance() *GDTextInputAnimationBehaviorFactory {
-        return GDTextInputAnimationBehaviorFactory_Instance
+GDTextInputAnimationBehaviorFactory_EnsureInitialized()
+
+        return (*GDTextInputAnimationBehaviorFactory_Instance_Access())
 }
 
 
@@ -64,3 +71,11 @@ func (this *GDTextInputAnimationBehaviorFactory) Create() IGDAnimationBehaviorBa
         return NewGDTextInputAnimationBehavior()
 }
 
+
+var GDTextInputAnimationBehaviorFactory_classInit JavaClassInit
+func GDTextInputAnimationBehaviorFactory_EnsureInitialized() {
+GDTextInputAnimationBehaviorFactory_classInit.Ensure(func() {
+GDTextInputAnimationBehaviorFactory_Instance = NewGDTextInputAnimationBehaviorFactory()
+})
+}
+func GDTextInputAnimationBehaviorFactory_Instance_Access() **GDTextInputAnimationBehaviorFactory { GDTextInputAnimationBehaviorFactory_EnsureInitialized(); return &GDTextInputAnimationBehaviorFactory_Instance }

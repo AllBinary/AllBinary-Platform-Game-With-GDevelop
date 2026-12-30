@@ -68,35 +68,47 @@ func (this *GDPrimitiveDrawingAnimationFactory) initFields() {
 
 // Java overloads of new GDPrimitiveDrawingAnimationFactory
 func NewGDPrimitiveDrawingAnimationFactory(args ...any) *GDPrimitiveDrawingAnimationFactory {
+javaObject := new(GDPrimitiveDrawingAnimationFactory)
+ return JavaInit_NewGDPrimitiveDrawingAnimationFactory(javaObject, javaObject, args...) }
+func JavaInit_NewGDPrimitiveDrawingAnimationFactory(this *GDPrimitiveDrawingAnimationFactory, javaSelf any, args ...any) *GDPrimitiveDrawingAnimationFactory {
     for pass := 0; pass < 2; pass++ {
         if len(args) == 0 {
-            return NewGDPrimitiveDrawingAnimationFactory_1()
+            return JavaInit_NewGDPrimitiveDrawingAnimationFactory_1(this, javaSelf)
         }
         if len(args) == 5 && Java_IsArg[bool](args[0], pass) && Java_IsArg[bool](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[int](args[3], pass) && Java_IsArg[int](args[4], pass) {
-            return NewGDPrimitiveDrawingAnimationFactory_2(Java_Arg[bool](args[0]), Java_Arg[bool](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]))
+            return JavaInit_NewGDPrimitiveDrawingAnimationFactory_2(this, javaSelf, Java_Arg[bool](args[0]), Java_Arg[bool](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]))
         }
         if len(args) == 6 && Java_IsArg[bool](args[0], pass) && Java_IsArg[bool](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[int](args[3], pass) && Java_IsArg[int](args[4], pass) && Java_IsArg[bool](args[5], pass) {
-            return NewGDPrimitiveDrawingAnimationFactory_3(Java_Arg[bool](args[0]), Java_Arg[bool](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]), Java_Arg[bool](args[5]))
+            return JavaInit_NewGDPrimitiveDrawingAnimationFactory_3(this, javaSelf, Java_Arg[bool](args[0]), Java_Arg[bool](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]), Java_Arg[bool](args[5]))
         }
     }
     panic("No Java overload of new GDPrimitiveDrawingAnimationFactory for the arguments")
 }
 func NewGDPrimitiveDrawingAnimationFactory_1() *GDPrimitiveDrawingAnimationFactory {
-    this := &GDPrimitiveDrawingAnimationFactory{}
-        *this = *NewGDPrimitiveDrawingAnimationFactory(false, true, 1, 0, 0xffffff)
+javaObject := new(GDPrimitiveDrawingAnimationFactory)
+ return JavaInit_NewGDPrimitiveDrawingAnimationFactory_1(javaObject, javaObject) }
+func JavaInit_NewGDPrimitiveDrawingAnimationFactory_1(this *GDPrimitiveDrawingAnimationFactory, javaSelf any) *GDPrimitiveDrawingAnimationFactory {
+    
+        JavaInit_NewGDPrimitiveDrawingAnimationFactory(this, javaSelf, false, true, 1, 0, 0xffffff)
     return this
 }
 
 
 func NewGDPrimitiveDrawingAnimationFactory_2(absolute bool, filled bool, outlineSize int, outlineColor int, fillColor int) *GDPrimitiveDrawingAnimationFactory {
-    this := &GDPrimitiveDrawingAnimationFactory{}
-        *this = *NewGDPrimitiveDrawingAnimationFactory(absolute, filled, outlineSize, outlineColor, fillColor, true)
+javaObject := new(GDPrimitiveDrawingAnimationFactory)
+ return JavaInit_NewGDPrimitiveDrawingAnimationFactory_2(javaObject, javaObject, absolute, filled, outlineSize, outlineColor, fillColor) }
+func JavaInit_NewGDPrimitiveDrawingAnimationFactory_2(this *GDPrimitiveDrawingAnimationFactory, javaSelf any, absolute bool, filled bool, outlineSize int, outlineColor int, fillColor int) *GDPrimitiveDrawingAnimationFactory {
+    
+        JavaInit_NewGDPrimitiveDrawingAnimationFactory(this, javaSelf, absolute, filled, outlineSize, outlineColor, fillColor, true)
     return this
 }
 
 
 func NewGDPrimitiveDrawingAnimationFactory_3(absolute bool, filled bool, outlineSize int, outlineColor int, fillColor int, clearBetweenFrames bool) *GDPrimitiveDrawingAnimationFactory {
-    this := &GDPrimitiveDrawingAnimationFactory{}
+javaObject := new(GDPrimitiveDrawingAnimationFactory)
+ return JavaInit_NewGDPrimitiveDrawingAnimationFactory_3(javaObject, javaObject, absolute, filled, outlineSize, outlineColor, fillColor, clearBetweenFrames) }
+func JavaInit_NewGDPrimitiveDrawingAnimationFactory_3(this *GDPrimitiveDrawingAnimationFactory, javaSelf any, absolute bool, filled bool, outlineSize int, outlineColor int, fillColor int, clearBetweenFrames bool) *GDPrimitiveDrawingAnimationFactory {
+    
     this.initFields()
         this.ClearBetweenFrames = clearBetweenFrames
         this.Absolute = absolute
@@ -128,6 +140,8 @@ func (this *GDPrimitiveDrawingAnimationFactory) GetInstance(instanceId int) IAni
 
 // throws Exception
 func (this *GDPrimitiveDrawingAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         return this.Drawing()
 }
 

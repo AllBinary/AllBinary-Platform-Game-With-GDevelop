@@ -69,7 +69,7 @@ type GDGameCommandFactory struct {
     TITLE_GD_LAYOUT ICommand
 }
 
-var GDGameCommandFactory_Instance *GDGameCommandFactory = NewGDGameCommandFactory()
+var GDGameCommandFactory_Instance *GDGameCommandFactory 
 
 func (this *GDGameCommandFactory) initFields() {
     this.PHASE1_GD_LAYOUT = NewCommand("Phase1", StringUtil_GetInstance().EMPTY_STRING, Command_SCREEN, 1)
@@ -77,16 +77,31 @@ func (this *GDGameCommandFactory) initFields() {
 }
 
 func NewGDGameCommandFactory() *GDGameCommandFactory {
-    this := &amp;GDGameCommandFactory{}
+javaObject := new(GDGameCommandFactory)
+ return JavaInit_NewGDGameCommandFactory(javaObject, javaObject) }
+func JavaInit_NewGDGameCommandFactory(this *GDGameCommandFactory, javaSelf any) *GDGameCommandFactory {
+GDGameCommandFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDGameCommandFactory_GetInstance() *GDGameCommandFactory {
-        return GDGameCommandFactory_Instance
+GDGameCommandFactory_EnsureInitialized()
+
+        return (*GDGameCommandFactory_Instance_Access())
 }
 
+
+var GDGameCommandFactory_classInit JavaClassInit
+func GDGameCommandFactory_EnsureInitialized() {
+GDGameCommandFactory_classInit.Ensure(func() {
+GDGameCommandFactory_Instance = NewGDGameCommandFactory()
+})
+}
+func GDGameCommandFactory_Instance_Access() **GDGameCommandFactory { GDGameCommandFactory_EnsureInitialized(); return &amp;GDGameCommandFactory_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

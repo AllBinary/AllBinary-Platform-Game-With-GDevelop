@@ -65,8 +65,15 @@ func (this *SliderAnimation) initFields() {
 
 
 func NewSliderAnimation(animationInterfaceArray []IIndexedAnimation, width int, height int, animationBehavior IAnimationBehavior) *SliderAnimation {
-    this := &SliderAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(SliderAnimation)
+ return JavaInit_NewSliderAnimation(javaObject, javaObject, animationInterfaceArray, width, height, animationBehavior) }
+func JavaInit_NewSliderAnimation(this *SliderAnimation, javaSelf any, animationInterfaceArray []IIndexedAnimation, width int, height int, animationBehavior IAnimationBehavior) *SliderAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
         this.initFields()
         this.AnimationInterfaceArray = animationInterfaceArray
         this.Dx = this.AnimationInterfaceArray[3].GetDx()
@@ -136,6 +143,8 @@ func (this *SliderAnimation) NextFrame() {
 
 
 func (this *SliderAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var size int = len(this.AnimationInterfaceArray); _ = size
         for index := int(0); index < size; index++ {
             this.AnimationInterfaceArray[index].PaintXY(graphics, x, y)
@@ -144,6 +153,8 @@ func (this *SliderAnimation) PaintXY(graphics IGraphics, x int, y int) {
 
 
 func (this *SliderAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var size int = len(this.AnimationInterfaceArray); _ = size
         for index := int(0); index < size; index++ {
             this.AnimationInterfaceArray[index].PaintThreedXYZ(graphics, x, y, z)
@@ -167,7 +178,7 @@ func (this *SliderAnimation) SetValue(value int) {
             var newDx int = this.Dx + (value * this.Width / 100); _ = newDx
             this.AnimationInterfaceArray[3].SetDx(newDx)
             var customTextAnimation ICustomTextAnimation = (func() ICustomTextAnimation { value := any(this.AnimationInterfaceArray[4]); if value == nil { var zero ICustomTextAnimation; return zero }; return value.(ICustomTextAnimation) }()); _ = customTextAnimation
-            customTextAnimation.SetText(fmt.Sprint(this.Value))
+            customTextAnimation.SetText(JavaDesktopString(this.Value))
             customTextAnimation.SetDx(newDx + (this.GetThumbWidth() / 2) - (customTextAnimation.GetWidth() / 2))
         }
 }

@@ -106,7 +106,7 @@ type GD0SpecialAnimationImageResources struct {
     BaseResourceArray []string
 }
 
-var GD0SpecialAnimationImageResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0SpecialAnimationImageResources_Instance any 
 
 func (this *GD0SpecialAnimationImageResources) initFields() {
     this.ImageCopyUtil = ImageCopyUtil_GetInstance()
@@ -161,15 +161,19 @@ func (this *GD0SpecialAnimationImageResources) initFields() {
 
 // throws Exception
 func GD0SpecialAnimationImageResources_GetInstanceOrCreate() *GD0SpecialAnimationImageResources {
-        if GD0SpecialAnimationImageResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0SpecialAnimationImageResources_Instance = NewGD0SpecialAnimationImageResources()
+GD0SpecialAnimationImageResources_EnsureInitialized()
+
+        if (*GD0SpecialAnimationImageResources_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0SpecialAnimationImageResources_Instance_Access()) = NewGD0SpecialAnimationImageResources()
         }
-        return func() *GD0SpecialAnimationImageResources { value := any(GD0SpecialAnimationImageResources_Instance); if value == nil { var zero *GD0SpecialAnimationImageResources; return zero }; return value.(*GD0SpecialAnimationImageResources) }()
+        return func() *GD0SpecialAnimationImageResources { value := any((*GD0SpecialAnimationImageResources_Instance_Access())); if value == nil { var zero *GD0SpecialAnimationImageResources; return zero }; return value.(*GD0SpecialAnimationImageResources) }()
 }
 
 
 func GD0SpecialAnimationImageResources_GetInstance() *GD0SpecialAnimationImageResources {
-        return func() *GD0SpecialAnimationImageResources { value := any(GD0SpecialAnimationImageResources_Instance); if value == nil { var zero *GD0SpecialAnimationImageResources; return zero }; return value.(*GD0SpecialAnimationImageResources) }()
+GD0SpecialAnimationImageResources_EnsureInitialized()
+
+        return func() *GD0SpecialAnimationImageResources { value := any((*GD0SpecialAnimationImageResources_Instance_Access())); if value == nil { var zero *GD0SpecialAnimationImageResources; return zero }; return value.(*GD0SpecialAnimationImageResources) }()
 }
 
 
@@ -304,8 +308,13 @@ func (this *GD0SpecialAnimationImageResources) BaseHeight(index int) int {
 
 
 func NewGD0SpecialAnimationImageResources() *GD0SpecialAnimationImageResources {
-    this := &amp;GD0SpecialAnimationImageResources{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD0SpecialAnimationImageResources)
+ return JavaInit_NewGD0SpecialAnimationImageResources(javaObject, javaObject) }
+func JavaInit_NewGD0SpecialAnimationImageResources(this *GD0SpecialAnimationImageResources, javaSelf any) *GD0SpecialAnimationImageResources {
+GD0SpecialAnimationImageResources_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         var pointFactory *PointFactory = PointFactory_GetInstance(); _ = pointFactory
@@ -336,15 +345,15 @@ func NewGD0SpecialAnimationImageResources() *GD0SpecialAnimationImageResources {
         this.ShipRectangle = NewRectangle(pointFactory.ZERO_ZERO, this.ShipImageArray[0].GetWidth(), this.ShipImageArray[0].GetHeight())
         this.BackgroundResourceArray = []string{this.GdResources.BG_2}
         var BackgroundImage0 IImage = this.ImageCache.GetWithKey(this.BackgroundResourceArray[0]); _ = BackgroundImage0
-        this.BackgroundImageArray = []IImage{BackgroundImage0}
-        hashTable.Put(this.AnimationInterfaceFactoryInterfaceFactory.BACKGROUND_IMAGE_ARRAY_NAME, this.BackgroundImageArray)
-        this.BackgroundRectangle = NewRectangle(pointFactory.ZERO_ZERO, this.BackgroundImageArray[0].GetWidth(), this.BackgroundImageArray[0].GetHeight())
-        this.BulletResourceArray = []string{this.GdResources.LASER}
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment1">
-<xsl:text>        var BulletImage0 IImage = this.ImageCache.GetWithKey(this.BulletResourceArray[0]); _ = BulletImage0
+<xsl:text>        this.BackgroundImageArray = []IImage{BackgroundImage0}
+        hashTable.Put(this.AnimationInterfaceFactoryInterfaceFactory.BACKGROUND_IMAGE_ARRAY_NAME, this.BackgroundImageArray)
+        this.BackgroundRectangle = NewRectangle(pointFactory.ZERO_ZERO, this.BackgroundImageArray[0].GetWidth(), this.BackgroundImageArray[0].GetHeight())
+        this.BulletResourceArray = []string{this.GdResources.LASER}
+        var BulletImage0 IImage = this.ImageCache.GetWithKey(this.BulletResourceArray[0]); _ = BulletImage0
         this.BulletImageArray = []IImage{BulletImage0}
         hashTable.Put(this.AnimationInterfaceFactoryInterfaceFactory.BULLET_IMAGE_ARRAY_NAME, this.BulletImageArray)
         this.BulletRectangle = NewRectangle(pointFactory.ZERO_ZERO, this.BulletImageArray[0].GetWidth(), this.BulletImageArray[0].GetHeight())
@@ -396,11 +405,19 @@ func (this *GD0SpecialAnimationImageResources) ValidateSprites(name string, reso
         for index := int(0); index &lt; size; index++ {
             image = imageArray[index]
             if image.GetWidth() &gt; image.GetHeight() &amp;&amp; image.GetWidth() % image.GetHeight() != 0 {
-                this.LogUtil.Put(fmt.Sprint(NewStringMaker().Appendint(index).Append(name).Appendint(image.GetWidth()).Append(commonSeps.COLON).Appendint(image.GetHeight())), this, this.CommonStrings.PROCESS, errors.New(fmt.Sprint()))
+                this.LogUtil.Put(JavaDesktopString(NewStringMaker().Appendint(index).Append(name).Appendint(image.GetWidth()).Append(commonSeps.COLON).Appendint(image.GetHeight())), this, this.CommonStrings.PROCESS, errors.New(fmt.Sprint()))
             }
         }
 }
 
+
+var GD0SpecialAnimationImageResources_classInit JavaClassInit
+func GD0SpecialAnimationImageResources_EnsureInitialized() {
+GD0SpecialAnimationImageResources_classInit.Ensure(func() {
+GD0SpecialAnimationImageResources_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0SpecialAnimationImageResources_Instance_Access() *any { GD0SpecialAnimationImageResources_EnsureInitialized(); return &amp;GD0SpecialAnimationImageResources_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -456,7 +473,7 @@ type GD1SpecialAnimationImageResources struct {
     Instruction1bRectangle *Rectangle
 }
 
-var GD1SpecialAnimationImageResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1SpecialAnimationImageResources_Instance any 
 
 func (this *GD1SpecialAnimationImageResources) initFields() {
     this.ImageCopyUtil = ImageCopyUtil_GetInstance()
@@ -477,15 +494,19 @@ func (this *GD1SpecialAnimationImageResources) initFields() {
 
 // throws Exception
 func GD1SpecialAnimationImageResources_GetInstanceOrCreate() *GD1SpecialAnimationImageResources {
-        if GD1SpecialAnimationImageResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1SpecialAnimationImageResources_Instance = NewGD1SpecialAnimationImageResources()
+GD1SpecialAnimationImageResources_EnsureInitialized()
+
+        if (*GD1SpecialAnimationImageResources_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1SpecialAnimationImageResources_Instance_Access()) = NewGD1SpecialAnimationImageResources()
         }
-        return func() *GD1SpecialAnimationImageResources { value := any(GD1SpecialAnimationImageResources_Instance); if value == nil { var zero *GD1SpecialAnimationImageResources; return zero }; return value.(*GD1SpecialAnimationImageResources) }()
+        return func() *GD1SpecialAnimationImageResources { value := any((*GD1SpecialAnimationImageResources_Instance_Access())); if value == nil { var zero *GD1SpecialAnimationImageResources; return zero }; return value.(*GD1SpecialAnimationImageResources) }()
 }
 
 
 func GD1SpecialAnimationImageResources_GetInstance() *GD1SpecialAnimationImageResources {
-        return func() *GD1SpecialAnimationImageResources { value := any(GD1SpecialAnimationImageResources_Instance); if value == nil { var zero *GD1SpecialAnimationImageResources; return zero }; return value.(*GD1SpecialAnimationImageResources) }()
+GD1SpecialAnimationImageResources_EnsureInitialized()
+
+        return func() *GD1SpecialAnimationImageResources { value := any((*GD1SpecialAnimationImageResources_Instance_Access())); if value == nil { var zero *GD1SpecialAnimationImageResources; return zero }; return value.(*GD1SpecialAnimationImageResources) }()
 }
 
 
@@ -500,8 +521,13 @@ func (this *GD1SpecialAnimationImageResources) BackgroundHeight(index int) int {
 
 
 func NewGD1SpecialAnimationImageResources() *GD1SpecialAnimationImageResources {
-    this := &amp;GD1SpecialAnimationImageResources{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD1SpecialAnimationImageResources)
+ return JavaInit_NewGD1SpecialAnimationImageResources(javaObject, javaObject) }
+func JavaInit_NewGD1SpecialAnimationImageResources(this *GD1SpecialAnimationImageResources, javaSelf any) *GD1SpecialAnimationImageResources {
+GD1SpecialAnimationImageResources_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         var pointFactory *PointFactory = PointFactory_GetInstance(); _ = pointFactory
@@ -530,11 +556,19 @@ func (this *GD1SpecialAnimationImageResources) ValidateSprites(name string, reso
         for index := int(0); index &lt; size; index++ {
             image = imageArray[index]
             if image.GetWidth() &gt; image.GetHeight() &amp;&amp; image.GetWidth() % image.GetHeight() != 0 {
-                this.LogUtil.Put(fmt.Sprint(NewStringMaker().Appendint(index).Append(name).Appendint(image.GetWidth()).Append(commonSeps.COLON).Appendint(image.GetHeight())), this, this.CommonStrings.PROCESS, errors.New(fmt.Sprint()))
+                this.LogUtil.Put(JavaDesktopString(NewStringMaker().Appendint(index).Append(name).Appendint(image.GetWidth()).Append(commonSeps.COLON).Appendint(image.GetHeight())), this, this.CommonStrings.PROCESS, errors.New(fmt.Sprint()))
             }
         }
 }
 
+
+var GD1SpecialAnimationImageResources_classInit JavaClassInit
+func GD1SpecialAnimationImageResources_EnsureInitialized() {
+GD1SpecialAnimationImageResources_classInit.Ensure(func() {
+GD1SpecialAnimationImageResources_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1SpecialAnimationImageResources_Instance_Access() *any { GD1SpecialAnimationImageResources_EnsureInitialized(); return &amp;GD1SpecialAnimationImageResources_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

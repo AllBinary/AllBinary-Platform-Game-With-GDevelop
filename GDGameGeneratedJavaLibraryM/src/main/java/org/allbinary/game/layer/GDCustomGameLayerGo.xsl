@@ -74,8 +74,35 @@ func (this *GDCustomGameLayer) initFields() {
 
 
 func NewGDCustomGameLayer(layoutIndex int, primitiveDrawing IAnimation, gameLayerList IBasicArrayList, gameLayerDestroyedList IBasicArrayList, behaviorList IBasicArrayList, remoteInfo *RemoteInfo, groupInterface []*Group, gdName string, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface, layerInfo *Rectangle, rectangleArrayOfArrays [][]*Rectangle, gdObject IGDObject, animationBehavior IGDAnimationBehaviorBase, resetAnimationBehavior bool) *GDCustomGameLayer {
-    this := &amp;GDCustomGameLayer{}
-        this.GDGameLayer = *NewGDGameLayer(primitiveDrawing, gameLayerList, gameLayerDestroyedList, behaviorList, NewVelocityProperties(9600, 9600), remoteInfo, groupInterface, gdName, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, ViewPosition_GetInstanceD(), gdObject, animationBehavior, resetAnimationBehavior)
+primitiveDrawing = JavaDesktopDynamic(primitiveDrawing)
+
+gameLayerList = JavaDesktopDynamic(gameLayerList)
+
+gameLayerDestroyedList = JavaDesktopDynamic(gameLayerDestroyedList)
+
+behaviorList = JavaDesktopDynamic(behaviorList)
+
+gdObject = JavaDesktopDynamic(gdObject)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(GDCustomGameLayer)
+ return JavaInit_NewGDCustomGameLayer(javaObject, javaObject, layoutIndex, primitiveDrawing, gameLayerList, gameLayerDestroyedList, behaviorList, remoteInfo, groupInterface, gdName, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, gdObject, animationBehavior, resetAnimationBehavior) }
+func JavaInit_NewGDCustomGameLayer(this *GDCustomGameLayer, javaSelf any, layoutIndex int, primitiveDrawing IAnimation, gameLayerList IBasicArrayList, gameLayerDestroyedList IBasicArrayList, behaviorList IBasicArrayList, remoteInfo *RemoteInfo, groupInterface []*Group, gdName string, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface, layerInfo *Rectangle, rectangleArrayOfArrays [][]*Rectangle, gdObject IGDObject, animationBehavior IGDAnimationBehaviorBase, resetAnimationBehavior bool) *GDCustomGameLayer {
+primitiveDrawing = JavaDesktopDynamic(primitiveDrawing)
+
+gameLayerList = JavaDesktopDynamic(gameLayerList)
+
+gameLayerDestroyedList = JavaDesktopDynamic(gameLayerDestroyedList)
+
+behaviorList = JavaDesktopDynamic(behaviorList)
+
+gdObject = JavaDesktopDynamic(gdObject)
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewGDGameLayer(&amp;this.GDGameLayer, javaSelf, primitiveDrawing, gameLayerList, gameLayerDestroyedList, behaviorList, NewVelocityProperties(9600, 9600), remoteInfo, groupInterface, gdName, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, ViewPosition_GetInstanceD(), gdObject, animationBehavior, resetAnimationBehavior)
         this.initFields()
         var features *Features = Features_GetInstance(); _ = features
         var openGLFeatureFactory *OpenGLFeatureFactory = OpenGLFeatureFactory_GetInstance(); _ = openGLFeatureFactory
@@ -127,6 +154,8 @@ func (this *GDCustomGameLayer) TerrainMove(geographicMapInterfaceArray []IBasicG
 
 // throws Exception
 func (this *GDCustomGameLayer) TerrainEvent(dx int, dy int, geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition) {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
 }
 
 

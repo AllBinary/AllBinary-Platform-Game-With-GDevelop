@@ -52,7 +52,7 @@ type GDMinimap struct {
     ScaleY float64
 }
 
-var GDMinimap_NONE *GDMinimap = NewGDMinimap()
+var GDMinimap_NONE *GDMinimap 
 
 func (this *GDMinimap) initFields() {
     this.Dots = NewArrayList()
@@ -78,13 +78,20 @@ func (this *GDMinimap) initFields() {
 }
 
 func NewGDMinimap() *GDMinimap {
-    this := &GDMinimap{}
+javaObject := new(GDMinimap)
+ return JavaInit_NewGDMinimap(javaObject, javaObject) }
+func JavaInit_NewGDMinimap(this *GDMinimap, javaSelf any) *GDMinimap {
+GDMinimap_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *GDMinimap) Begin(map_ IGDGameLayer, follow bool, round bool, rotate bool, padding float64, range_ float64, speed float64, left float64, top float64, areaWidth float64, areaHeight float64, shiftX int, shiftY int, elapsed int64) {
+map_ = JavaDesktopDynamic(map_)
+
         this.Used = 0
         this.Width = map_.GDGameLayer_().GdObject.GDObject_().Width
         this.Height = map_.GDGameLayer_().GdObject.GDObject_().Height
@@ -106,6 +113,8 @@ func (this *GDMinimap) Begin(map_ IGDGameLayer, follow bool, round bool, rotate 
 
 
 func (this *GDMinimap) Focus(candidates IBasicArrayList) {
+candidates = JavaDesktopDynamic(candidates)
+
         if !this.Follow || candidates.Size() == 0 {
             return
         }
@@ -120,6 +129,8 @@ func (this *GDMinimap) Focus(candidates IBasicArrayList) {
 
 // throws Exception
 func (this *GDMinimap) Mark(layers IBasicArrayList, color string, shape string, size float64, edge bool, rotateMarker bool) {
+layers = JavaDesktopDynamic(layers)
+
         var rgb int = GDRichText_Rgb(color); _ = rgb
         var cos float64 = math.Cos(float64((float64(this.Angle) * math.Pi / 180))); _ = cos
         var sin float64 = math.Sin(float64((float64(this.Angle) * math.Pi / 180))); _ = sin
@@ -172,6 +183,8 @@ func (this *GDMinimap) Line(x1 int, y1 int, x2 int, y2 int, rgb int) {
 
 
 func (this *GDMinimap) Paint(graphics IGraphics, left int, top int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if this.Width <= 0 || this.Height <= 0 {
             return
         }
@@ -215,3 +228,11 @@ func (this *GDMinimap) Paint(graphics IGraphics, left int, top int) {
         graphics.DrawRGB(this.Pixels, 0, this.Width, left, top, this.Width, this.Height, true)
 }
 
+
+var GDMinimap_classInit JavaClassInit
+func GDMinimap_EnsureInitialized() {
+GDMinimap_classInit.Ensure(func() {
+GDMinimap_NONE = NewGDMinimap()
+})
+}
+func GDMinimap_NONE_Access() **GDMinimap { GDMinimap_EnsureInitialized(); return &GDMinimap_NONE }

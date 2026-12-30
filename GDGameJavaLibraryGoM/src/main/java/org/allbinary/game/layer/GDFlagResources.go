@@ -37,20 +37,27 @@ type GDFlagResources struct {
     FlagGameResources
 }
 
-var GDFlagResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GDFlagResources_Instance any 
 
 
 func GDFlagResources_GetInstance() IFlagGameResources {
-        if GDFlagResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GDFlagResources_Instance = NewGDFlagResources()
+GDFlagResources_EnsureInitialized()
+
+        if (*GDFlagResources_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GDFlagResources_Instance_Access()) = NewGDFlagResources()
         }
-        return func() *GDFlagResources { value := any(GDFlagResources_Instance); if value == nil { var zero *GDFlagResources; return zero }; return value.(*GDFlagResources) }()
+        return func() *GDFlagResources { value := any((*GDFlagResources_Instance_Access())); if value == nil { var zero *GDFlagResources; return zero }; return value.(*GDFlagResources) }()
 }
 
 
 func NewGDFlagResources() *GDFlagResources {
-    this := &GDFlagResources{}
-    this.FlagGameResources = *NewFlagGameResources()
+javaObject := new(GDFlagResources)
+ return JavaInit_NewGDFlagResources(javaObject, javaObject) }
+func JavaInit_NewGDFlagResources(this *GDFlagResources, javaSelf any) *GDFlagResources {
+GDFlagResources_EnsureInitialized()
+
+    
+    JavaInit_NewFlagGameResources(&this.FlagGameResources, javaSelf)
         var ROOT string = "/gd_flag"; _ = ROOT
         var SMALL string = "_64_by_64.png"; _ = SMALL
         var MEDIUM string = SMALL; _ = MEDIUM
@@ -63,3 +70,11 @@ func NewGDFlagResources() *GDFlagResources {
     return this
 }
 
+
+var GDFlagResources_classInit JavaClassInit
+func GDFlagResources_EnsureInitialized() {
+GDFlagResources_classInit.Ensure(func() {
+GDFlagResources_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GDFlagResources_Instance_Access() *any { GDFlagResources_EnsureInitialized(); return &GDFlagResources_Instance }

@@ -46,17 +46,32 @@ type NullGDGameLayerFactory struct {
     GDGameLayerFactory
 }
 
-var NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY *NullGDGameLayerFactory = NewNullGDGameLayerFactory()
+var NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY *NullGDGameLayerFactory 
 
 
 func NewNullGDGameLayerFactory() *NullGDGameLayerFactory {
-    this := &NullGDGameLayerFactory{}
-        this.GDGameLayerFactory = *NewGDGameLayerFactory(BasicArrayListUtil_GetInstance().GetImmutableInstance(), BasicArrayListUtil_GetInstance().GetImmutableInstance(), GroupFactory_GetInstance().NULL_GROUP_ARRAY, BasicArrayListUtil_GetInstance().GetImmutableInstance(), []AnimationInterfaceFactoryInterface{NullRotationAnimationFactory_GetFactoryInstance()}, []BasicAnimationInterfaceFactoryInterface{NullRotationAnimationFactory_GetFactoryInstance()}, RectangleFactory_SINGLETON, RectangleFactory_ARRAY_OF_ARRAYS, GDRotationBehaviorFactory_GetInstance(), false)
+javaObject := new(NullGDGameLayerFactory)
+ return JavaInit_NewNullGDGameLayerFactory(javaObject, javaObject) }
+func JavaInit_NewNullGDGameLayerFactory(this *NullGDGameLayerFactory, javaSelf any) *NullGDGameLayerFactory {
+NullGDGameLayerFactory_EnsureInitialized()
+
+    
+        JavaInit_NewGDGameLayerFactory(&this.GDGameLayerFactory, javaSelf, BasicArrayListUtil_GetInstance().GetImmutableInstance(), BasicArrayListUtil_GetInstance().GetImmutableInstance(), GroupFactory_GetInstance().NULL_GROUP_ARRAY, BasicArrayListUtil_GetInstance().GetImmutableInstance(), []AnimationInterfaceFactoryInterface{NullRotationAnimationFactory_GetFactoryInstance()}, []BasicAnimationInterfaceFactoryInterface{NullRotationAnimationFactory_GetFactoryInstance()}, RectangleFactory_SINGLETON, RectangleFactory_ARRAY_OF_ARRAYS, GDRotationBehaviorFactory_GetInstance(), false)
     return this
 }
 
 
 func (this *NullGDGameLayerFactory) Create_Java(gdObject IGDObject) IGDGameLayer {
+gdObject = JavaDesktopDynamic(gdObject)
+
         panic(errors.New(fmt.Sprint()))
 }
 
+
+var NullGDGameLayerFactory_classInit JavaClassInit
+func NullGDGameLayerFactory_EnsureInitialized() {
+NullGDGameLayerFactory_classInit.Ensure(func() {
+NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY = NewNullGDGameLayerFactory()
+})
+}
+func NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access() **NullGDGameLayerFactory { NullGDGameLayerFactory_EnsureInitialized(); return &NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY }

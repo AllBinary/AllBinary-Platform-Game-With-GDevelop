@@ -42,7 +42,7 @@ type GDVideoTimeline struct {
     VolumeField float64
 }
 
-var GDVideoTimeline_EMPTY *GDVideoTimeline = NewGDVideoTimeline(0, 1, 1, false, 0)
+var GDVideoTimeline_EMPTY *GDVideoTimeline 
 
 func (this *GDVideoTimeline) initFields() {
     
@@ -59,16 +59,21 @@ func (this *GDVideoTimeline) initFields() {
 
 
 func NewGDVideoTimeline(frames int, stripSize int, rate float64, loop bool, volume float64) *GDVideoTimeline {
-    this := &GDVideoTimeline{}
+javaObject := new(GDVideoTimeline)
+ return JavaInit_NewGDVideoTimeline(javaObject, javaObject, frames, stripSize, rate, loop, volume) }
+func JavaInit_NewGDVideoTimeline(this *GDVideoTimeline, javaSelf any, frames int, stripSize int, rate float64, loop bool, volume float64) *GDVideoTimeline {
+GDVideoTimeline_EnsureInitialized()
+
+    
     this.initFields()
         if frames < 0 || stripSize < 1 || !(rate > 0.0) {
-            panic(errors.New(fmt.Sprint("Invalid video dimensions")))
+            panic(errors.New(JavaDesktopString("Invalid video dimensions")))
         }
         this.Frames = frames
         this.StripSize = stripSize
         this.Rate = rate
         this.LoopField = loop
-        this.VolumeField = max(0, min(100.0, volume))
+        this.VolumeField = max(0.0, min(100.0, volume))
     return this
 }
 
@@ -135,7 +140,7 @@ func (this *GDVideoTimeline) Mute(enabled bool) {
 
 func (this *GDVideoTimeline) Volume_1(value float64) {
         if this.Frames > 0 {
-            this.VolumeField = max(0, min(100.0, value))
+            this.VolumeField = max(0.0, min(100.0, value))
         }
 }
 
@@ -171,7 +176,7 @@ func (this *GDVideoTimeline) Time() float64 {
 
 func (this *GDVideoTimeline) Seek(seconds float64) {
         if this.Frames > 0 && !math.IsNaN(float64(seconds)) {
-            this.TimeField = max(0, min(this.Duration(), seconds))
+            this.TimeField = max(0.0, min(this.Duration(), seconds))
         }
 }
 
@@ -183,7 +188,7 @@ func (this *GDVideoTimeline) Advance(milliseconds int64) {
         this.TimeField += float64(milliseconds) * 0.001
         if this.TimeField >= this.Duration() {
             if this.LoopField {
-                this.TimeField %= this.Duration()
+                this.TimeField = float64(math.Mod(float64(this.TimeField), float64(this.Duration())))
             } else {
                 this.TimeField = this.Duration()
                 this.PlayingField = false
@@ -206,3 +211,11 @@ func (this *GDVideoTimeline) Offset() int {
         return this.Frame() % this.StripSize
 }
 
+
+var GDVideoTimeline_classInit JavaClassInit
+func GDVideoTimeline_EnsureInitialized() {
+GDVideoTimeline_classInit.Ensure(func() {
+GDVideoTimeline_EMPTY = NewGDVideoTimeline(0, 1, 1.0, false, 0.0)
+})
+}
+func GDVideoTimeline_EMPTY_Access() **GDVideoTimeline { GDVideoTimeline_EnsureInitialized(); return &GDVideoTimeline_EMPTY }

@@ -68,7 +68,7 @@ type GD0SpecialAnimationObjectEventGDNodes struct {
     Globals *GD0SpecialAnimationGlobals
 }
 
-var GD0SpecialAnimationObjectEventGDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0SpecialAnimationObjectEventGDNodes_Instance any 
 
 func (this *GD0SpecialAnimationObjectEventGDNodes) initFields() {
     this.StringUtil = StringUtil_GetInstance()
@@ -84,16 +84,23 @@ func (this *GD0SpecialAnimationObjectEventGDNodes) initFields() {
 
 
 func GD0SpecialAnimationObjectEventGDNodes_GetInstance() *GD0SpecialAnimationObjectEventGDNodes {
-        if GD0SpecialAnimationObjectEventGDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0SpecialAnimationObjectEventGDNodes_Instance = NewGD0SpecialAnimationObjectEventGDNodes()
+GD0SpecialAnimationObjectEventGDNodes_EnsureInitialized()
+
+        if (*GD0SpecialAnimationObjectEventGDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0SpecialAnimationObjectEventGDNodes_Instance_Access()) = NewGD0SpecialAnimationObjectEventGDNodes()
         }
-        return func() *GD0SpecialAnimationObjectEventGDNodes { value := any(GD0SpecialAnimationObjectEventGDNodes_Instance); if value == nil { var zero *GD0SpecialAnimationObjectEventGDNodes; return zero }; return value.(*GD0SpecialAnimationObjectEventGDNodes) }()
+        return func() *GD0SpecialAnimationObjectEventGDNodes { value := any((*GD0SpecialAnimationObjectEventGDNodes_Instance_Access())); if value == nil { var zero *GD0SpecialAnimationObjectEventGDNodes; return zero }; return value.(*GD0SpecialAnimationObjectEventGDNodes) }()
 }
 
 
 func NewGD0SpecialAnimationObjectEventGDNodes() *GD0SpecialAnimationObjectEventGDNodes {
-    this := &amp;GD0SpecialAnimationObjectEventGDNodes{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD0SpecialAnimationObjectEventGDNodes)
+ return JavaInit_NewGD0SpecialAnimationObjectEventGDNodes(javaObject, javaObject) }
+func JavaInit_NewGD0SpecialAnimationObjectEventGDNodes(this *GD0SpecialAnimationObjectEventGDNodes, javaSelf any) *GD0SpecialAnimationObjectEventGDNodes {
+GD0SpecialAnimationObjectEventGDNodes_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -112,6 +119,14 @@ func NewGD0SpecialAnimationObjectEventGDNodes() *GD0SpecialAnimationObjectEventG
     return this
 }
 
+
+var GD0SpecialAnimationObjectEventGDNodes_classInit JavaClassInit
+func GD0SpecialAnimationObjectEventGDNodes_EnsureInitialized() {
+GD0SpecialAnimationObjectEventGDNodes_classInit.Ensure(func() {
+GD0SpecialAnimationObjectEventGDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0SpecialAnimationObjectEventGDNodes_Instance_Access() *any { GD0SpecialAnimationObjectEventGDNodes_EnsureInitialized(); return &amp;GD0SpecialAnimationObjectEventGDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -163,7 +178,7 @@ type GD1SpecialAnimationObjectEventGDNodes struct {
     Globals *GD1SpecialAnimationGlobals
 }
 
-var GD1SpecialAnimationObjectEventGDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1SpecialAnimationObjectEventGDNodes_Instance any 
 
 func (this *GD1SpecialAnimationObjectEventGDNodes) initFields() {
     this.StringUtil = StringUtil_GetInstance()
@@ -179,16 +194,23 @@ func (this *GD1SpecialAnimationObjectEventGDNodes) initFields() {
 
 
 func GD1SpecialAnimationObjectEventGDNodes_GetInstance() *GD1SpecialAnimationObjectEventGDNodes {
-        if GD1SpecialAnimationObjectEventGDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1SpecialAnimationObjectEventGDNodes_Instance = NewGD1SpecialAnimationObjectEventGDNodes()
+GD1SpecialAnimationObjectEventGDNodes_EnsureInitialized()
+
+        if (*GD1SpecialAnimationObjectEventGDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1SpecialAnimationObjectEventGDNodes_Instance_Access()) = NewGD1SpecialAnimationObjectEventGDNodes()
         }
-        return func() *GD1SpecialAnimationObjectEventGDNodes { value := any(GD1SpecialAnimationObjectEventGDNodes_Instance); if value == nil { var zero *GD1SpecialAnimationObjectEventGDNodes; return zero }; return value.(*GD1SpecialAnimationObjectEventGDNodes) }()
+        return func() *GD1SpecialAnimationObjectEventGDNodes { value := any((*GD1SpecialAnimationObjectEventGDNodes_Instance_Access())); if value == nil { var zero *GD1SpecialAnimationObjectEventGDNodes; return zero }; return value.(*GD1SpecialAnimationObjectEventGDNodes) }()
 }
 
 
 func NewGD1SpecialAnimationObjectEventGDNodes() *GD1SpecialAnimationObjectEventGDNodes {
-    this := &amp;GD1SpecialAnimationObjectEventGDNodes{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD1SpecialAnimationObjectEventGDNodes)
+ return JavaInit_NewGD1SpecialAnimationObjectEventGDNodes(javaObject, javaObject) }
+func JavaInit_NewGD1SpecialAnimationObjectEventGDNodes(this *GD1SpecialAnimationObjectEventGDNodes, javaSelf any) *GD1SpecialAnimationObjectEventGDNodes {
+GD1SpecialAnimationObjectEventGDNodes_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -207,6 +229,14 @@ func NewGD1SpecialAnimationObjectEventGDNodes() *GD1SpecialAnimationObjectEventG
     return this
 }
 
+
+var GD1SpecialAnimationObjectEventGDNodes_classInit JavaClassInit
+func GD1SpecialAnimationObjectEventGDNodes_EnsureInitialized() {
+GD1SpecialAnimationObjectEventGDNodes_classInit.Ensure(func() {
+GD1SpecialAnimationObjectEventGDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1SpecialAnimationObjectEventGDNodes_Instance_Access() *any { GD1SpecialAnimationObjectEventGDNodes_EnsureInitialized(); return &amp;GD1SpecialAnimationObjectEventGDNodes_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

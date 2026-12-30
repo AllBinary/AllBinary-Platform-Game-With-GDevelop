@@ -53,7 +53,7 @@ type GDUpgradePicker struct {
     Rerolls int
 }
 
-var GDUpgradePicker_EMPTY *GDUpgradePicker = NewGDUpgradePicker("", "", "", 0, 0, false, false, false)
+var GDUpgradePicker_EMPTY *GDUpgradePicker 
 
 func (this *GDUpgradePicker) initFields() {
     this.Cards = NewArrayList()
@@ -81,7 +81,12 @@ func (this *GDUpgradePicker) initFields() {
 
 
 func NewGDUpgradePicker(title string, subtitle string, rerollText string, rerolls int, spacing int, pause bool, darken bool, escape bool) *GDUpgradePicker {
-    this := &GDUpgradePicker{}
+javaObject := new(GDUpgradePicker)
+ return JavaInit_NewGDUpgradePicker(javaObject, javaObject, title, subtitle, rerollText, rerolls, spacing, pause, darken, escape) }
+func JavaInit_NewGDUpgradePicker(this *GDUpgradePicker, javaSelf any, title string, subtitle string, rerollText string, rerolls int, spacing int, pause bool, darken bool, escape bool) *GDUpgradePicker {
+GDUpgradePicker_EnsureInitialized()
+
+    
     this.initFields()
         this.OriginalTitle = title
         this.OriginalSubtitle = subtitle
@@ -192,6 +197,8 @@ func (this *GDUpgradePicker) Layout(width int, height int) {
 
 
 func (this *GDUpgradePicker) Input(state *GDInstructionState, layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         var frame int64 = state.FrameIndex(); _ = frame
         if !this.Opened || this.LastFrame == frame || this.Cards.IsEmpty() || !layer.IsVisible() {
             return
@@ -207,7 +214,7 @@ func (this *GDUpgradePicker) Input(state *GDInstructionState, layer IGDGameLayer
         var selection int = hit; _ = selection
         if selection < 0 {
             for i := int(0); i < min(4, count); i++ {
-                if state.JustPressed("Num" + fmt.Sprint((i + 1))) {
+                if state.JustPressed("Num" + JavaDesktopString((i + 1))) {
                     selection = i
                     break
                 }
@@ -229,7 +236,7 @@ func (this *GDUpgradePicker) Input(state *GDInstructionState, layer IGDGameLayer
             }
         }
         if selection >= 0 && selection < count {
-            this.PickedField = this.Cards.Get(selection).Id
+            this.PickedField = Java_CollectionValue[*GDUpgradePicker_Card](this.Cards.Get(selection)).Id
             this.PickedFrame = frame
             this.Close(state)
         }
@@ -237,6 +244,10 @@ func (this *GDUpgradePicker) Input(state *GDInstructionState, layer IGDGameLayer
 
 
 func GDUpgradePicker_Description(graphics IGraphics, text string, center int, y int, width int) {
+graphics = JavaDesktopDynamic(graphics)
+
+GDUpgradePicker_EnsureInitialized()
+
         var font IFont = graphics.GetFont(); _ = font
         var start int = 0; _ = start
         for row := int(0); row < 3 && start < len(text); row++ {
@@ -260,6 +271,8 @@ func GDUpgradePicker_Description(graphics IGraphics, text string, center int, y 
 
 
 func (this *GDUpgradePicker) Paint(graphics IGraphics, x int, y int, width int, height int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if !this.Opened || width <= 0 || height <= 0 {
             return
         }
@@ -289,7 +302,7 @@ func (this *GDUpgradePicker) Paint(graphics IGraphics, x int, y int, width int, 
                 var center int = left + w / 2; _ = center
                 GDSettingsDialog_Box(graphics, left, top, w, h, func() int { if i == this.Focused { return 0xffffff }; return card.Color() }())
                 GDSettingsDialog_Box(graphics, left + 4, top + 4, w - 8, h - 8, func() int { if i == this.Focused { return 0x394575 }; return 0x283253 }())
-                GDSettingsDialog_Text(graphics, fmt.Sprint((i + 1)) + "  " + card.Rarity, left + 14, top + h / 10, card.Color())
+                GDSettingsDialog_Text(graphics, JavaDesktopString((i + 1)) + "  " + card.Rarity, left + 14, top + h / 10, card.Color())
                 GDSettingsDialog_Center(graphics, card.Badge, center, top + h / 4)
                 graphics.SetFont(Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_BOLD, max(11, min(w / 10, h / 13))))
                 GDSettingsDialog_Center(graphics, card.Title, center, top + h * 2 / 5)
@@ -299,7 +312,7 @@ func (this *GDUpgradePicker) Paint(graphics IGraphics, x int, y int, width int, 
             }
             var button int = len(this.Bounds) - 4; _ = button
             GDSettingsDialog_Box(graphics, x + this.Bounds[button], y + this.Bounds[button + 1], this.Bounds[button + 2], this.Bounds[button + 3], func() int { if this.Rerolls > 0 { return 0x395d90 }; return 0x3e4353 }())
-            GDSettingsDialog_Center(graphics, this.RerollText + " (" + fmt.Sprint(this.Rerolls) + ")", x + width / 2, y + this.Bounds[button + 1] + this.Bounds[button + 3] / 2)
+            GDSettingsDialog_Center(graphics, this.RerollText + " (" + JavaDesktopString(this.Rerolls) + ")", x + width / 2, y + this.Bounds[button + 1] + this.Bounds[button + 3] / 2)
             return
         }(); tryControl1 == 1 {
             return
@@ -329,7 +342,12 @@ func (this *GDUpgradePicker_Card) initFields() {
     
 
     func NewGDUpgradePicker_Card(id string, title string, description string, icon string, rarity string, badge string, stat string) *GDUpgradePicker_Card {
-        this := &GDUpgradePicker_Card{}
+javaObject := new(GDUpgradePicker_Card)
+ return JavaInit_NewGDUpgradePicker_Card(javaObject, javaObject, id, title, description, icon, rarity, badge, stat) }
+func JavaInit_NewGDUpgradePicker_Card(this *GDUpgradePicker_Card, javaSelf any, id string, title string, description string, icon string, rarity string, badge string, stat string) *GDUpgradePicker_Card {
+GDUpgradePicker_EnsureInitialized()
+
+        
         this.initFields()
             this.Id = id
             this.Title = title
@@ -355,3 +373,11 @@ func (this *GDUpgradePicker_Card) initFields() {
             return 0x7be3b2
     }
 
+
+var GDUpgradePicker_classInit JavaClassInit
+func GDUpgradePicker_EnsureInitialized() {
+GDUpgradePicker_classInit.Ensure(func() {
+GDUpgradePicker_EMPTY = NewGDUpgradePicker("", "", "", 0, 0, false, false, false)
+})
+}
+func GDUpgradePicker_EMPTY_Access() **GDUpgradePicker { GDUpgradePicker_EnsureInitialized(); return &GDUpgradePicker_EMPTY }

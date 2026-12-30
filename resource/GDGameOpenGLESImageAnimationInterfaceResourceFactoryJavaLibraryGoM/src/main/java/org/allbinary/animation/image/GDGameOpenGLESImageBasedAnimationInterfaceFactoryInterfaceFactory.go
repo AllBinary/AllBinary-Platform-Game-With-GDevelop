@@ -49,8 +49,11 @@ type GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory struct {
 
 
 func NewGDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory() *GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory {
-    this := &GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory{}
-        this.GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory = *NewGDGameImageBasedAnimationInterfaceFactoryInterfaceFactory("OpenGL Image Animations")
+javaObject := new(GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewGDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewGDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory(this *GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory, javaSelf any) *GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory {
+    
+        JavaInit_NewGDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(&this.GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory, javaSelf, "OpenGL Image Animations")
     return this
 }
 

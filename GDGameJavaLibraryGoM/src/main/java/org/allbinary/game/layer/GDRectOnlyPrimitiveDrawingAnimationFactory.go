@@ -49,7 +49,10 @@ type GDRectOnlyPrimitiveDrawingAnimationFactory struct {
 
 
 func NewGDRectOnlyPrimitiveDrawingAnimationFactory() *GDRectOnlyPrimitiveDrawingAnimationFactory {
-    this := &GDRectOnlyPrimitiveDrawingAnimationFactory{}
+javaObject := new(GDRectOnlyPrimitiveDrawingAnimationFactory)
+ return JavaInit_NewGDRectOnlyPrimitiveDrawingAnimationFactory(javaObject, javaObject) }
+func JavaInit_NewGDRectOnlyPrimitiveDrawingAnimationFactory(this *GDRectOnlyPrimitiveDrawingAnimationFactory, javaSelf any) *GDRectOnlyPrimitiveDrawingAnimationFactory {
+    
     return this
 }
 
@@ -62,6 +65,8 @@ func (this *GDRectOnlyPrimitiveDrawingAnimationFactory) GetInstance(instanceId i
 
 // throws Exception
 func (this *GDRectOnlyPrimitiveDrawingAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         return NewGDRectOnlyPrimitiveDrawing()
 }
 

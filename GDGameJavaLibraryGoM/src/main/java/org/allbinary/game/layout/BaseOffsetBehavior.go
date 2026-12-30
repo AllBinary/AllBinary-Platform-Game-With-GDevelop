@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseOffsetBehavior struct {
+javaDesktopSelf any
+
 }
 
 // The Java class BaseOffsetBehavior has subclasses so its variables are this interface
@@ -56,16 +58,25 @@ func (this *BaseOffsetBehavior) BaseOffsetBehavior_() *BaseOffsetBehavior {
     return this
 }
 
-var BaseOffsetBehavior_Instance IBaseOffsetBehavior = NewBaseOffsetBehavior()
+var BaseOffsetBehavior_Instance IBaseOffsetBehavior 
 
 func NewBaseOffsetBehavior() *BaseOffsetBehavior {
-    this := &BaseOffsetBehavior{}
+javaObject := new(BaseOffsetBehavior)
+ return JavaInit_NewBaseOffsetBehavior(javaObject, javaObject) }
+func JavaInit_NewBaseOffsetBehavior(this *BaseOffsetBehavior, javaSelf any) *BaseOffsetBehavior {
+this.javaDesktopSelf = javaSelf
+
+BaseOffsetBehavior_EnsureInitialized()
+
+    
     return this
 }
 
 
 func BaseOffsetBehavior_GetInstance() IBaseOffsetBehavior {
-        return BaseOffsetBehavior_Instance
+BaseOffsetBehavior_EnsureInitialized()
+
+        return (*BaseOffsetBehavior_Instance_Access())
 }
 
 
@@ -78,3 +89,14 @@ func (this *BaseOffsetBehavior) PointY(value int) int {
         return 0
 }
 
+
+var BaseOffsetBehavior_classInit JavaClassInit
+func BaseOffsetBehavior_EnsureInitialized() {
+BaseOffsetBehavior_classInit.Ensure(func() {
+BaseOffsetBehavior_Instance = NewBaseOffsetBehavior()
+})
+}
+func BaseOffsetBehavior_Instance_Access() *IBaseOffsetBehavior { BaseOffsetBehavior_EnsureInitialized(); return &BaseOffsetBehavior_Instance }
+
+func (this *BaseOffsetBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseOffsetBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

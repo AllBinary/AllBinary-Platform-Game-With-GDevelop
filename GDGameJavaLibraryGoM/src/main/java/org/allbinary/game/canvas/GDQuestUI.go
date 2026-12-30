@@ -41,7 +41,12 @@ func (this *GDQuestUI) initFields() {
 }
 
 func NewGDQuestUI() *GDQuestUI {
-    this := &GDQuestUI{}
+javaObject := new(GDQuestUI)
+ return JavaInit_NewGDQuestUI(javaObject, javaObject) }
+func JavaInit_NewGDQuestUI(this *GDQuestUI, javaSelf any) *GDQuestUI {
+GDQuestUI_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -97,7 +102,11 @@ func (this *GDQuestUI) Process(data *GDInstruction, instruction string) bool {
         data.Collect(data.P(0), data.Selection)
         var accepted bool = false; _ = accepted
         var operation string = instruction[strings.LastIndex(instruction, string("::")) + 2:]; _ = operation
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](data.Selection) { _ = layer;
+            if layer.GDGameLayer_().QuestPanel != (*GDQuestUI_Panel_EMPTY_Access()) {
+                accepted = accepted || (layer.GDGameLayer_().QuestPanel.Process(data, layer, operation))
+            }
+        }
         return accepted
 }
 
@@ -120,7 +129,10 @@ func (this *Task) initFields() {
     
 
     func NewTask(title string, target int, reward int) *Task {
-        this := &Task{}
+javaObject := new(Task)
+ return JavaInit_NewTask(javaObject, javaObject, title, target, reward) }
+func JavaInit_NewTask(this *Task, javaSelf any, title string, target int, reward int) *Task {
+        
         this.initFields()
             this.Title = title
             this.Target = max(1, target)
@@ -145,7 +157,12 @@ func (this *GDQuestUI_Item) initFields() {
     
 
     func NewGDQuestUI_Item(name string, consumable bool) *GDQuestUI_Item {
-        this := &GDQuestUI_Item{}
+javaObject := new(GDQuestUI_Item)
+ return JavaInit_NewGDQuestUI_Item(javaObject, javaObject, name, consumable) }
+func JavaInit_NewGDQuestUI_Item(this *GDQuestUI_Item, javaSelf any, name string, consumable bool) *GDQuestUI_Item {
+GDQuestUI_EnsureInitialized()
+
+        
         this.initFields()
             this.Name = name
             this.Consumable = consumable
@@ -174,7 +191,7 @@ type GDQuestUI_Panel struct {
     Pointing bool
 }
 
-    var GDQuestUI_Panel_EMPTY *GDQuestUI_Panel = NewGDQuestUI_Panel(NewGDQuestUI(), "", "", "", 0, 0)
+    var GDQuestUI_Panel_EMPTY *GDQuestUI_Panel 
 
 func (this *GDQuestUI_Panel) initFields() {
         
@@ -200,7 +217,12 @@ func (this *GDQuestUI_Panel) initFields() {
     
 
     func NewGDQuestUI_Panel(ui *GDQuestUI, type_ string, title string, inventory string, width int, height int) *GDQuestUI_Panel {
-        this := &GDQuestUI_Panel{}
+javaObject := new(GDQuestUI_Panel)
+ return JavaInit_NewGDQuestUI_Panel(javaObject, javaObject, ui, type_, title, inventory, width, height) }
+func JavaInit_NewGDQuestUI_Panel(this *GDQuestUI_Panel, javaSelf any, ui *GDQuestUI, type_ string, title string, inventory string, width int, height int) *GDQuestUI_Panel {
+GDQuestUI_EnsureInitialized()
+
+        
         this.initFields()
             this.Ui = ui
             this.Type = type_
@@ -231,6 +253,8 @@ func (this *GDQuestUI_Panel) initFields() {
 
     // throws Exception
     func (this *GDQuestUI_Panel) Input(data *GDInstruction, layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
             var state *GDInstructionState = data.State; _ = state
             var frame int64 = state.FrameIndex(); _ = frame
             if frame == this.Sampled {
@@ -245,20 +269,44 @@ func (this *GDQuestUI_Panel) initFields() {
             }
             if ("MissionsDialog" == this.Type) {
                 var row int = 0; _ = row
-                /* Otherwise - statement - ForEachStmt */
+                for task := range Java_DesktopRange[*Task](this.Tasks.Values()) { _ = task;
+                    if !task.Claimed && task.Progress >= task.Target && state.TitleHit(layer, []int{this.Width, this.Height, 12, 54 + row * 44, this.Width - 24, 40}) == 0 {
+                        this.Claimed = frame
+                        task.Claimed = true
+                        data.Variables.Set(layer.GDGameLayer_().GdObject, "ClaimedAmount", task.Reward)
+                    }
+                    row++
+                }
             } else if ("PauseDialog" == this.Type) {
                 if state.TitleHit(layer, []int{this.Width, this.Height, 0, 50, this.Width, this.Height - 50}) == 0 {
                     this.Show(state, false)
                 }
             } else if this.Interactive {
                 var slot int = 0; _ = slot
-                /* Otherwise - statement - ForEachStmt */
+                for key := range Java_DesktopRange[string](this.Ui.Items.KeySet()) { _ = key;
+                    var item *GDQuestUI_Item = Java_CollectionValue[*GDQuestUI_Item](this.Ui.Items.Get(key)); _ = item
+                    if item.Count < 1 {
+                        continue
+                    }
+                    var bar bool = ("InventoryBar" == this.Type); _ = bar
+                    var x int = func() int { if bar { return slot * 84 }; return 12 }(); _ = x
+                    var y int = func() int { if bar { return 8 }; return 54 + slot * 44 }(); _ = y
+                    var w int = func() int { if bar { return 80 }; return this.Width - 24 }(); _ = w
+                    if item.Consumable && (state.JustPressed("Num" + JavaDesktopString((slot + 1))) || state.TitleHit(layer, []int{this.Width, this.Height, x, y, w, func() int { if bar { return 88 }; return 40 }()}) == 0) {
+                        this.Ui.Quantity(data, this.Inventory, key, item.Count - 1)
+                        this.Used = frame
+                        break
+                    }
+                    slot++
+                }
             }
     }
     
 
     // throws Exception
     func (this *GDQuestUI_Panel) Process(data *GDInstruction, layer IGDGameLayer, op string) bool {
+layer = JavaDesktopDynamic(layer)
+
             var state *GDInstructionState = data.State; _ = state
             this.Input(data, layer)
             switch op {
@@ -312,8 +360,8 @@ func (this *GDQuestUI_Panel) initFields() {
                     data.Collect(data.P(2), targets)
                     this.Pointing = !targets.IsEmpty()
                     if this.Pointing {
-                        this.MarkerX = targets.Get(0).GdObject.CenterX()
-                        this.MarkerY = targets.Get(0).GdObject.Y() - 16
+                        this.MarkerX = Java_CollectionValue[IGDGameLayer](targets.Get(0)).GDGameLayer_().GdObject.CenterX()
+                        this.MarkerY = Java_CollectionValue[IGDGameLayer](targets.Get(0)).GDGameLayer_().GdObject.Y() - 16
                     }
                     break
                 case "ClearTarget":
@@ -327,6 +375,8 @@ func (this *GDQuestUI_Panel) initFields() {
     
 
     func (this *GDQuestUI_Panel) Paint(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
             if strings.HasSuffix(this.Type, "Dialog") && !this.Opened {
                 return
             }
@@ -357,10 +407,30 @@ func (this *GDQuestUI_Panel) initFields() {
                     GDSettingsDialog_Center(graphics, "Resume", x + this.Width / 2, y + this.Height / 2)
                 } else if strings.HasPrefix(this.Type, "Inventory") {
                     var slot int = 0; _ = slot
-                    /* Otherwise - statement - ForEachStmt */
+                    for item := range Java_DesktopRange[*GDQuestUI_Item](this.Ui.Items.Values()) { _ = item;
+                        if item.Count < 1 {
+                            continue
+                        }
+                        var bar bool = (this.Type == "InventoryBar"); _ = bar
+                        var left int = func() int { if bar { return x + slot * 84 + 2 }; return x + 12 }(); _ = left
+                        var top int = func() int { if bar { return y + 10 }; return y + 54 + slot * 44 }(); _ = top
+                        var w int = func() int { if bar { return 80 }; return this.Width - 24 }(); _ = w
+                        GDSettingsDialog_Box(graphics, left, top, w, func() int { if bar { return 86 }; return 40 }(), func() int { if item.Equipped { return 0x236e72 }; return 0x34516c }())
+                        GDSettingsDialog_Center(graphics, item.Name, left + w / 2, top + (func() int { if bar { return 26 }; return 20 }()))
+                        if bar {
+                            GDSettingsDialog_Center(graphics, "x" + JavaDesktopString(item.Count), left + w / 2, top + 60)
+                        }
+                        slot++
+                    }
                 } else {
                     var row int = 0; _ = row
-                    /* Otherwise - statement - ForEachStmt */
+                    for task := range Java_DesktopRange[*Task](this.Tasks.Values()) { _ = task;
+                        var progress string = JavaDesktopString(min(task.Progress, task.Target)) + " / " + JavaDesktopString(task.Target); _ = progress
+                        var done bool = task.Progress >= task.Target; _ = done
+                        var claim bool = !task.Claimed && done && task.Reward > 0; _ = claim
+                        GDSettingsDialog_Text(graphics, task.Title + "   " + JavaDesktopString((func() string { if claim { return "Claim " + JavaDesktopString(task.Reward) }; return progress }())), x + 15, y + (func() int { if this.Opened { return 74 + 44 * row }; return 45 + 25 * row }()), func() int { if done { return 0x8ce6aa }; return 0xe4edf4 }())
+                        row++
+                    }
                 }
                 return
             }(); tryControl1 == 1 {
@@ -368,3 +438,11 @@ func (this *GDQuestUI_Panel) initFields() {
             }
     }
 
+
+var GDQuestUI_classInit JavaClassInit
+func GDQuestUI_EnsureInitialized() {
+GDQuestUI_classInit.Ensure(func() {
+GDQuestUI_Panel_EMPTY = NewGDQuestUI_Panel(NewGDQuestUI(), "", "", "", 0, 0)
+})
+}
+func GDQuestUI_Panel_EMPTY_Access() **GDQuestUI_Panel { GDQuestUI_EnsureInitialized(); return &GDQuestUI_Panel_EMPTY }

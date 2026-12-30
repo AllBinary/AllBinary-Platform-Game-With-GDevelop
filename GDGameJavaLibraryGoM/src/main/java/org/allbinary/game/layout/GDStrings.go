@@ -48,7 +48,7 @@ type GDStrings struct {
     LONG_RUNNING_WHILE_LOOP string
 }
 
-var GDStrings_Instance *GDStrings = NewGDStrings()
+var GDStrings_Instance *GDStrings 
 
 func (this *GDStrings) initFields() {
     this.CANVAS_NEW = "Canvas is to new to process this action: "
@@ -57,13 +57,28 @@ func (this *GDStrings) initFields() {
 }
 
 func NewGDStrings() *GDStrings {
-    this := &GDStrings{}
+javaObject := new(GDStrings)
+ return JavaInit_NewGDStrings(javaObject, javaObject) }
+func JavaInit_NewGDStrings(this *GDStrings, javaSelf any) *GDStrings {
+GDStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDStrings_GetInstance() *GDStrings {
-        return GDStrings_Instance
+GDStrings_EnsureInitialized()
+
+        return (*GDStrings_Instance_Access())
 }
 
+
+var GDStrings_classInit JavaClassInit
+func GDStrings_EnsureInitialized() {
+GDStrings_classInit.Ensure(func() {
+GDStrings_Instance = NewGDStrings()
+})
+}
+func GDStrings_Instance_Access() **GDStrings { GDStrings_EnsureInitialized(); return &GDStrings_Instance }

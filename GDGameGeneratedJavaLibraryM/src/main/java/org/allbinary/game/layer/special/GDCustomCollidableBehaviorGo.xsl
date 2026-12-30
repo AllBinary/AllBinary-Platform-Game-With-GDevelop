@@ -64,8 +64,11 @@ func (this *GDCustomCollidableBehavior) initFields() {
 
 
 func NewGDCustomCollidableBehavior(collidableBehavior *GDConditionWithGroupActions, collidable bool) *GDCustomCollidableBehavior {
-    this := &amp;GDCustomCollidableBehavior{}
-        this.CollidableBaseBehavior = *NewCollidableBaseBehavior(collidable)
+javaObject := new(GDCustomCollidableBehavior)
+ return JavaInit_NewGDCustomCollidableBehavior(javaObject, javaObject, collidableBehavior, collidable) }
+func JavaInit_NewGDCustomCollidableBehavior(this *GDCustomCollidableBehavior, javaSelf any, collidableBehavior *GDConditionWithGroupActions, collidable bool) *GDCustomCollidableBehavior {
+    
+        JavaInit_NewCollidableBaseBehavior(&amp;this.CollidableBaseBehavior, javaSelf, collidable)
         this.initFields()
         this.ConditionWIthGroupActions = collidableBehavior
     return this
@@ -73,12 +76,20 @@ func NewGDCustomCollidableBehavior(collidableBehavior *GDConditionWithGroupActio
 
 
 func (this *GDCustomCollidableBehavior) IsCollision(ownerLayer ICollidableCompositeLayer, collisionLayer ICollidableCompositeLayer) bool {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collisionLayer = JavaDesktopDynamic(collisionLayer)
+
         var collisionMaskCustomGameLayer *GDCustomGameLayer = (func() *GDCustomGameLayer { value := any(collisionLayer); if value == nil { var zero *GDCustomGameLayer; return zero }; return value.(*GDCustomGameLayer) }()); _ = collisionMaskCustomGameLayer
         return this.CollidableBaseBehavior.IsCollision(ownerLayer, collisionLayer)
 }
 
 
 func (this *GDCustomCollidableBehavior) IsCollision2(ownerLayer ICollidableCompositeLayer, collisionLayer ICollidableCompositeLayer) bool {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collisionLayer = JavaDesktopDynamic(collisionLayer)
+
         if (func() *GDCustomCollidableBehavior { value := any(collisionLayer.GetCollidableInferface()); if value == nil { var zero *GDCustomCollidableBehavior; return zero }; return value.(*GDCustomCollidableBehavior) }()).ConditionWIthGroupActions.GroupWithActionsList.Size() &gt; 0 {
             if ownerLayer.GetGroupInterface()[0] != collisionLayer.GetGroupInterface()[0] {
                 return this.CollidableBaseBehavior.IsCollision(ownerLayer, collisionLayer)
@@ -91,6 +102,10 @@ func (this *GDCustomCollidableBehavior) IsCollision2(ownerLayer ICollidableCompo
 
 // throws Exception
 func (this *GDCustomCollidableBehavior) Collide(ownerLayer ICollidableCompositeLayer, collisionLayer ICollidableCompositeLayer) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collisionLayer = JavaDesktopDynamic(collisionLayer)
+
         if (func() ICollidableDestroyableDamageableLayer { value := any(collisionLayer); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }()).IsDestroyed() {
             return
         }
@@ -122,6 +137,10 @@ func (this *GDCustomCollidableBehavior) Collide(ownerLayer ICollidableCompositeL
 
 
 func (this *GDCustomCollidableBehavior) IsCollisionInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) bool {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
         ForcedLogUtil_Log("No Longer Used", this)
         return false
 }
@@ -129,11 +148,19 @@ func (this *GDCustomCollidableBehavior) IsCollisionInterface(ownerLayer ICollida
 
 // throws Exception
 func (this *GDCustomCollidableBehavior) CollideInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
         ForcedLogUtil_Log("No Longer Used", this)
 }
 
 
 func (this *GDCustomCollidableBehavior) ToString(ownerLayer ICollidableCompositeLayer, collisionLayer ICollidableCompositeLayer, stringBuilder *StringMaker) string {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collisionLayer = JavaDesktopDynamic(collisionLayer)
+
         var size int = len(ownerLayer.GetGroupInterface()); _ = size
         for index := int(0); index &lt; size; index++ {
             stringBuilder.Append(this.StringUtil.ToString(ownerLayer.GetGroupInterface()[index]))
@@ -143,7 +170,7 @@ func (this *GDCustomCollidableBehavior) ToString(ownerLayer ICollidableComposite
         for index := int(0); index &lt; size; index++ {
             stringBuilder.Append(this.StringUtil.ToString(collisionLayer.GetGroupInterface()[index]))
         }
-        return fmt.Sprint(stringBuilder)
+        return JavaDesktopString(stringBuilder)
 }
 
 </xsl:text>

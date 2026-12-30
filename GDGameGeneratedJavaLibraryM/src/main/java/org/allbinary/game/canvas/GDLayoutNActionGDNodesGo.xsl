@@ -45,10 +45,10 @@
 <xsl:variable name="node20310" select="number(substring(generate-id($events[64]),2)) - 65536"/>
 <xsl:variable name="node21053" select="number(substring(generate-id($conditions[51]),2)) - 65536"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0 and $partition=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/><xsl:call-template name="fragment31"/><xsl:call-template name="fragment32"/><xsl:call-template name="fragment33"/><xsl:call-template name="fragment34"/><xsl:call-template name="fragment35"/><xsl:call-template name="fragment36"/><xsl:call-template name="fragment37"/></xsl:when>
-<xsl:when test="$index=0 and $partition=1"><xsl:call-template name="fragment38"/><xsl:call-template name="fragment39"/><xsl:call-template name="fragment40"/><xsl:call-template name="fragment41"/><xsl:call-template name="fragment42"/><xsl:call-template name="fragment43"/><xsl:call-template name="fragment44"/><xsl:call-template name="fragment45"/><xsl:call-template name="fragment46"/><xsl:call-template name="fragment47"/><xsl:call-template name="fragment48"/><xsl:call-template name="fragment49"/><xsl:call-template name="fragment50"/><xsl:call-template name="fragment51"/><xsl:call-template name="fragment52"/><xsl:call-template name="fragment53"/><xsl:call-template name="fragment54"/><xsl:call-template name="fragment55"/><xsl:call-template name="fragment56"/><xsl:call-template name="fragment57"/><xsl:call-template name="fragment58"/><xsl:call-template name="fragment59"/><xsl:call-template name="fragment60"/><xsl:call-template name="fragment61"/><xsl:call-template name="fragment62"/><xsl:call-template name="fragment63"/><xsl:call-template name="fragment64"/><xsl:call-template name="fragment65"/><xsl:call-template name="fragment66"/><xsl:call-template name="fragment67"/><xsl:call-template name="fragment68"/><xsl:call-template name="fragment69"/><xsl:call-template name="fragment70"/><xsl:call-template name="fragment71"/><xsl:call-template name="fragment72"/><xsl:call-template name="fragment73"/><xsl:call-template name="fragment74"/><xsl:call-template name="fragment75"/><xsl:call-template name="fragment76"/><xsl:call-template name="fragment77"/><xsl:call-template name="fragment78"/><xsl:call-template name="fragment79"/></xsl:when>
-<xsl:when test="$index=1 and $partition=0"><xsl:call-template name="fragment80"/><xsl:call-template name="fragment81"/><xsl:call-template name="fragment82"/></xsl:when>
-<xsl:when test="$index=1 and $partition=1"><xsl:call-template name="fragment83"/><xsl:call-template name="fragment84"/><xsl:call-template name="fragment85"/></xsl:when>
+<xsl:when test="$index=0 and $partition=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/><xsl:call-template name="fragment31"/><xsl:call-template name="fragment32"/><xsl:call-template name="fragment33"/><xsl:call-template name="fragment34"/><xsl:call-template name="fragment35"/><xsl:call-template name="fragment36"/><xsl:call-template name="fragment37"/><xsl:call-template name="fragment38"/><xsl:call-template name="fragment39"/></xsl:when>
+<xsl:when test="$index=0 and $partition=1"><xsl:call-template name="fragment40"/><xsl:call-template name="fragment41"/><xsl:call-template name="fragment42"/><xsl:call-template name="fragment43"/><xsl:call-template name="fragment44"/><xsl:call-template name="fragment45"/><xsl:call-template name="fragment46"/><xsl:call-template name="fragment47"/><xsl:call-template name="fragment48"/><xsl:call-template name="fragment49"/><xsl:call-template name="fragment50"/><xsl:call-template name="fragment51"/><xsl:call-template name="fragment52"/><xsl:call-template name="fragment53"/><xsl:call-template name="fragment54"/><xsl:call-template name="fragment55"/><xsl:call-template name="fragment56"/><xsl:call-template name="fragment57"/><xsl:call-template name="fragment58"/><xsl:call-template name="fragment59"/><xsl:call-template name="fragment60"/><xsl:call-template name="fragment61"/><xsl:call-template name="fragment62"/><xsl:call-template name="fragment63"/><xsl:call-template name="fragment64"/><xsl:call-template name="fragment65"/><xsl:call-template name="fragment66"/><xsl:call-template name="fragment67"/><xsl:call-template name="fragment68"/><xsl:call-template name="fragment69"/><xsl:call-template name="fragment70"/><xsl:call-template name="fragment71"/><xsl:call-template name="fragment72"/><xsl:call-template name="fragment73"/><xsl:call-template name="fragment74"/><xsl:call-template name="fragment75"/><xsl:call-template name="fragment76"/><xsl:call-template name="fragment77"/><xsl:call-template name="fragment78"/><xsl:call-template name="fragment79"/><xsl:call-template name="fragment80"/><xsl:call-template name="fragment81"/><xsl:call-template name="fragment82"/><xsl:call-template name="fragment83"/><xsl:call-template name="fragment84"/></xsl:when>
+<xsl:when test="$index=1 and $partition=0"><xsl:call-template name="fragment85"/><xsl:call-template name="fragment86"/><xsl:call-template name="fragment87"/><xsl:call-template name="fragment88"/></xsl:when>
+<xsl:when test="$index=1 and $partition=1"><xsl:call-template name="fragment89"/><xsl:call-template name="fragment90"/><xsl:call-template name="fragment91"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDLayoutNActionGDNodes</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -177,7 +177,7 @@ type GD0Action0GDNodes struct {
     NODE_21290 *GD21290GDNode
 }
 
-var GD0Action0GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Action0GDNodes_Instance any 
 
 func (this *GD0Action0GDNodes) initFields() {
     this.NullUtil = NullUtil_GetInstance()
@@ -203,7 +203,7 @@ func (this *GD0Action0GDNodes) initFields() {
     this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
     this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
     this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-    this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+    this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
     this.Scale = GD0LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = 1.0
@@ -263,29 +263,36 @@ func (this *GD0Action0GDNodes) initFields() {
     this.NODE_20673 = NewGD20673GDNode(this)
     this.NODE_20810 = NewGD20810GDNode(this)
     this.NODE_20901 = NewGD20901GDNode(this)
+    this.NODE_</xsl:text><xsl:value-of select="$node21053"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode(this)
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment1">
-<xsl:text>    this.NODE_</xsl:text><xsl:value-of select="$node21053"/><xsl:text> = NewGD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode(this)
-    this.NODE_21100 = NewGD21100GDNode(this)
+<xsl:text>    this.NODE_21100 = NewGD21100GDNode(this)
     this.NODE_21224 = NewGD21224GDNode(this)
     this.NODE_21272 = NewGD21272GDNode(this)
     this.NODE_21290 = NewGD21290GDNode(this)
 }
 
 func NewGD0Action0GDNodes() *GD0Action0GDNodes {
-    this := &amp;GD0Action0GDNodes{}
+javaObject := new(GD0Action0GDNodes)
+ return JavaInit_NewGD0Action0GDNodes(javaObject, javaObject) }
+func JavaInit_NewGD0Action0GDNodes(this *GD0Action0GDNodes, javaSelf any) *GD0Action0GDNodes {
+GD0Action0GDNodes_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GD0Action0GDNodes_GetInstance() *GD0Action0GDNodes {
-        if GD0Action0GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Action0GDNodes_Instance = NewGD0Action0GDNodes()
+GD0Action0GDNodes_EnsureInitialized()
+
+        if (*GD0Action0GDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Action0GDNodes_Instance_Access()) = NewGD0Action0GDNodes()
         }
-        return func() *GD0Action0GDNodes { value := any(GD0Action0GDNodes_Instance); if value == nil { var zero *GD0Action0GDNodes; return zero }; return value.(*GD0Action0GDNodes) }()
+        return func() *GD0Action0GDNodes { value := any((*GD0Action0GDNodes_Instance_Access())); if value == nil { var zero *GD0Action0GDNodes; return zero }; return value.(*GD0Action0GDNodes) }()
 }
 
 //Action - GDNode - for Condition totalRecursions=0 eventPosition=2 conditionEventPosition= 
@@ -330,7 +337,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -346,9 +353,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17130"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17130"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -396,12 +406,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17130"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -447,7 +461,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -463,10 +477,17 @@ func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17144"/><xsl:text>)
-            this.initFields()
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17144"/><xsl:text>)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>            this.initFields()
         return this
     }
     
@@ -494,11 +515,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) in
 
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>            this.GDNode.ProcessGDStats(gameLayerArray)
+            this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
@@ -517,12 +534,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17144"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -568,7 +589,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -584,9 +605,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17194"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17194"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -640,12 +664,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17194"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -691,8 +719,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-        this.GdUtil = GDUtil_GetInstance()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -707,9 +739,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17212"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17212"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -719,11 +754,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) in
     func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) Process() bool {
             this.GDNode.ProcessStats()
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>                defer func() {
+                defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
@@ -767,12 +798,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17212"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -818,7 +853,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -834,9 +869,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17230"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17230"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -890,18 +928,26 @@ func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17230"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
 //Action - GDNode - for Condition totalRecursions=0 eventPosition=2 conditionEventPosition= 
 type GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode struct {
-    Outer *GD0Action0GDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>    Outer *GD0Action0GDNodes
     GDNode
     NullUtil *NullUtil
     ArrayUtil *ArrayUtil
@@ -941,7 +987,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -950,20 +996,19 @@ func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) in
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
+        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
         this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17284"/><xsl:text> = "B: Action nodeId=N82820 - </xsl:text><xsl:value-of select="$node17284"/><xsl:text> type=ModVarScene parameters=enemyCount,=,24,"
 }
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17284"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17284"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -1017,12 +1062,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17284"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -1068,7 +1117,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -1084,9 +1133,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17302"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17302"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -1106,7 +1158,11 @@ func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) in
                 this.Globals.BombCount = 0
                 return
             }(); tryControl1 == 1 {
-                return tryResult1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>                return tryResult1
             }
             return true
     }
@@ -1140,12 +1196,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17302"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -1187,15 +1247,11 @@ func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) in
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>        this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
+        this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -1211,9 +1267,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17320"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17320"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -1267,12 +1326,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17320"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -1318,7 +1381,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -1326,7 +1389,11 @@ func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) in
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
-        this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>        this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
         this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17421"/><xsl:text> = "B: Action nodeId=N82957 - </xsl:text><xsl:value-of select="$node17421"/><xsl:text> type=SetX parameters=Left,=,0,"
@@ -1334,9 +1401,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17421"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17421"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -1394,23 +1464,23 @@ func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) in
                 LeftGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>                return tryResult1
+                return tryResult1
             }
             return true
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17421"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -1456,7 +1526,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -1472,9 +1542,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17484"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17484"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -1511,7 +1584,11 @@ func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) in
 
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
-            this.GDNode.ProcessMotionStats(motionGestureEvent)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>            this.GDNode.ProcessMotionStats(motionGestureEvent)
             return this.Process()
     }
     
@@ -1539,12 +1616,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17484"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetY(y)
     }
 
@@ -1590,7 +1671,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -1602,17 +1683,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) in
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
         this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_</xsl:text><xsl:value-of select="$node17511"/><xsl:text> = "B: Action nodeId=N83047 - </xsl:text><xsl:value-of select="$node17511"/><xsl:text> type=SetX parameters=Fire,=,this.gdUtil.SceneWindowWidth() - Fire.Width(null),"
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>}
+}
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17511"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17511"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -1677,12 +1757,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17511"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -1717,7 +1801,11 @@ type GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode struct {
 
 
 func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) initFields() {
-        this.NullUtil = NullUtil_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>        this.NullUtil = NullUtil_GetInstance()
         this.ArrayUtil = ArrayUtil_GetInstance()
         this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
@@ -1728,7 +1816,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -1744,9 +1832,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17574"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17574"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -1801,11 +1892,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) in
                 var ShipGDGameLayer IGDGameLayer = gameLayerArray[7]; _ = ShipGDGameLayer
                 var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
                 gdLocal_Ship.SetY(this.GdUtil.SceneWindowHeight() - gdLocal_Ship.HeightValue(nil) - (this.GdUtil.SceneWindowHeight() / 10))
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>                ShipGDGameLayer.UpdatePosition()
+                ShipGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -1815,12 +1902,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17574"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetY(y)
     }
 
@@ -1866,7 +1957,7 @@ func (this *GD17634GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -1882,9 +1973,12 @@ func (this *GD17634GDNode) initFields() {
     
 
     func NewGD17634GDNode(outer *GD0Action0GDNodes) *GD17634GDNode {
-        this := &amp;GD17634GDNode{}
+javaObject := new(GD17634GDNode)
+ return JavaInit_NewGD17634GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17634GDNode(this *GD17634GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD17634GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17634)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17634)
             this.initFields()
         return this
     }
@@ -1906,7 +2000,11 @@ func (this *GD17634GDNode) initFields() {
                 index++
             }
             var layoutGDNode IGDNode = func() IGDNode { value := any(gdLayoutGDNodes.LayoutGDNodeList.Get(index)); if value == nil { var zero IGDNode; return zero }; return value.(IGDNode) }(); _ = layoutGDNode
-            layoutGDNode.Process()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>            layoutGDNode.Process()
             return true
     }
     
@@ -1959,7 +2057,7 @@ func (this *GD17864GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -1975,9 +2073,12 @@ func (this *GD17864GDNode) initFields() {
     
 
     func NewGD17864GDNode(outer *GD0Action0GDNodes) *GD17864GDNode {
-        this := &amp;GD17864GDNode{}
+javaObject := new(GD17864GDNode)
+ return JavaInit_NewGD17864GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17864GDNode(this *GD17864GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD17864GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17864)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17864)
             this.initFields()
         return this
     }
@@ -2027,11 +2128,7 @@ func (this *GD17864GDNode) initFields() {
                 }()
                 var BackgroundGDGameLayerList IBasicArrayList = this.Globals.BackgroundGDGameLayerList; _ = BackgroundGDGameLayerList
                 var BackgroundGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(BackgroundGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BackgroundGDGameLayer
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>                var gdLocal_Background *GD0GDObjectsFactory_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }(); _ = gdLocal_Background
+                var gdLocal_Background *GD0GDObjectsFactory_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }(); _ = gdLocal_Background
                 gdLocal_Background.UpdateSize(this.GdUtil.SceneWindowWidth() + 30, this.GdUtil.SceneWindowHeight() + 30)
                 BackgroundGDGameLayer.UpdateSize()
                 BackgroundGDGameLayer.SetScalable()
@@ -2077,12 +2174,16 @@ func (this *GD17864GDNode) initFields() {
     
 
     func (this *GD17864GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD17864GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -2123,12 +2224,16 @@ func (this *GD17933GDNode) initFields() {
         this.TsUtil = TsUtil_GetInstance()
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
-        this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>        this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -2144,9 +2249,12 @@ func (this *GD17933GDNode) initFields() {
     
 
     func NewGD17933GDNode(outer *GD0Action0GDNodes) *GD17933GDNode {
-        this := &amp;GD17933GDNode{}
+javaObject := new(GD17933GDNode)
+ return JavaInit_NewGD17933GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17933GDNode(this *GD17933GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD17933GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17933)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17933)
             this.initFields()
         return this
     }
@@ -2211,12 +2319,16 @@ func (this *GD17933GDNode) initFields() {
     
 
     func (this *GD17933GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD17933GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -2261,13 +2373,9 @@ func (this *GD18132GDNode) initFields() {
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>        this.GdStrings = GDStrings_GetInstance()
+        this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -2284,9 +2392,12 @@ func (this *GD18132GDNode) initFields() {
     
 
     func NewGD18132GDNode(outer *GD0Action0GDNodes) *GD18132GDNode {
-        this := &amp;GD18132GDNode{}
+javaObject := new(GD18132GDNode)
+ return JavaInit_NewGD18132GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18132GDNode(this *GD18132GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18132GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18132)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18132)
             this.initFields()
         return this
     }
@@ -2327,12 +2438,16 @@ func (this *GD18132GDNode) initFields() {
     
 
     func (this *GD18132GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18132GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -2356,7 +2471,11 @@ type GD18150GDNode struct {
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
     GlobalResources *GDGlobalsGDResources
-    GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>    GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
     Globals *GD0SpecialAnimationGlobals
     GdObjectsFactory *GD0GDObjectsFactory
     ImageResources *GD0SpecialAnimationImageResources
@@ -2379,7 +2498,7 @@ func (this *GD18150GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -2396,9 +2515,12 @@ func (this *GD18150GDNode) initFields() {
     
 
     func NewGD18150GDNode(outer *GD0Action0GDNodes) *GD18150GDNode {
-        this := &amp;GD18150GDNode{}
+javaObject := new(GD18150GDNode)
+ return JavaInit_NewGD18150GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18150GDNode(this *GD18150GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18150GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18150)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18150)
             this.initFields()
         return this
     }
@@ -2439,12 +2561,16 @@ func (this *GD18150GDNode) initFields() {
     
 
     func (this *GD18150GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18150GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -2490,7 +2616,7 @@ func (this *GD18264GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -2506,9 +2632,12 @@ func (this *GD18264GDNode) initFields() {
     
 
     func NewGD18264GDNode(outer *GD0Action0GDNodes) *GD18264GDNode {
-        this := &amp;GD18264GDNode{}
+javaObject := new(GD18264GDNode)
+ return JavaInit_NewGD18264GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18264GDNode(this *GD18264GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18264GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18264)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18264)
             this.initFields()
         return this
     }
@@ -2519,11 +2648,7 @@ func (this *GD18264GDNode) initFields() {
             this.GDNode.ProcessStats()
             var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             this.GameGlobals.ControlsTimeoutTime = this.GameTickTimeDelayHelper.StartTime
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>            return true
+            return true
     }
     
 
@@ -2554,12 +2679,16 @@ func (this *GD18264GDNode) initFields() {
     
 
     func (this *GD18264GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18264GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -2603,9 +2732,13 @@ func (this *GD18282GDNode) initFields() {
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
-        this.GdStrings = GDStrings_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>        this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -2621,9 +2754,12 @@ func (this *GD18282GDNode) initFields() {
     
 
     func NewGD18282GDNode(outer *GD0Action0GDNodes) *GD18282GDNode {
-        this := &amp;GD18282GDNode{}
+javaObject := new(GD18282GDNode)
+ return JavaInit_NewGD18282GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18282GDNode(this *GD18282GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18282GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18282)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18282)
             this.initFields()
         return this
     }
@@ -2692,12 +2828,16 @@ func (this *GD18282GDNode) initFields() {
     
 
     func (this *GD18282GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18282GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -2743,7 +2883,7 @@ func (this *GD18324GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -2753,19 +2893,18 @@ func (this *GD18324GDNode) initFields() {
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>        this.Scale = GD0LayoutUtil_GetInstance().Scale
+        this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_18324 = "B: Action nodeId=N83860 - 18324 type=HideLayer parameters=,Overlay,"
 }
     
 
     func NewGD18324GDNode(outer *GD0Action0GDNodes) *GD18324GDNode {
-        this := &amp;GD18324GDNode{}
+javaObject := new(GD18324GDNode)
+ return JavaInit_NewGD18324GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18324GDNode(this *GD18324GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18324GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18324)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18324)
             this.initFields()
         return this
     }
@@ -2806,12 +2945,16 @@ func (this *GD18324GDNode) initFields() {
     
 
     func (this *GD18324GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18324GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -2829,7 +2972,11 @@ type GD18350GDNode struct {
     GameTickTimeDelayHelper *GameTickTimeDelayHelper
     GameGlobalsFactory *GameGlobalsFactory
     GdStrings *GDStrings
-    GdBehaviorUtil *GDBehaviorUtil
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    GdBehaviorUtil *GDBehaviorUtil
     AbeClientInformation AbeClientInformationInterface
     GdUtil *GDUtil
     GameGlobals *GDGameGlobals
@@ -2857,7 +3004,7 @@ func (this *GD18350GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -2873,9 +3020,12 @@ func (this *GD18350GDNode) initFields() {
     
 
     func NewGD18350GDNode(outer *GD0Action0GDNodes) *GD18350GDNode {
-        this := &amp;GD18350GDNode{}
+javaObject := new(GD18350GDNode)
+ return JavaInit_NewGD18350GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18350GDNode(this *GD18350GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18350GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18350)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18350)
             this.initFields()
         return this
     }
@@ -2939,12 +3089,16 @@ func (this *GD18350GDNode) initFields() {
     
 
     func (this *GD18350GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18350GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -2990,7 +3144,7 @@ func (this *GD18362GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -3001,18 +3155,17 @@ func (this *GD18362GDNode) initFields() {
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
         this.Scale = GD0LayoutUtil_GetInstance().Scale
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>        this.ACTION_AS_STRING_18362 = "B: Action nodeId=N83898 - 18362 type=Hide parameters=Fire,"
+        this.ACTION_AS_STRING_18362 = "B: Action nodeId=N83898 - 18362 type=Hide parameters=Fire,"
 }
     
 
     func NewGD18362GDNode(outer *GD0Action0GDNodes) *GD18362GDNode {
-        this := &amp;GD18362GDNode{}
+javaObject := new(GD18362GDNode)
+ return JavaInit_NewGD18362GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18362GDNode(this *GD18362GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18362GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18362)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18362)
             this.initFields()
         return this
     }
@@ -3053,7 +3206,11 @@ func (this *GD18362GDNode) initFields() {
     func (this *GD18362GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
-                defer func() {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>                defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
@@ -3076,12 +3233,16 @@ func (this *GD18362GDNode) initFields() {
     
 
     func (this *GD18362GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18362GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -3127,7 +3288,7 @@ func (this *GD18402GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -3143,9 +3304,12 @@ func (this *GD18402GDNode) initFields() {
     
 
     func NewGD18402GDNode(outer *GD0Action0GDNodes) *GD18402GDNode {
-        this := &amp;GD18402GDNode{}
+javaObject := new(GD18402GDNode)
+ return JavaInit_NewGD18402GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18402GDNode(this *GD18402GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18402GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18402)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18402)
             this.initFields()
         return this
     }
@@ -3210,12 +3374,16 @@ func (this *GD18402GDNode) initFields() {
     
 
     func (this *GD18402GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18402GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -3235,11 +3403,7 @@ type GD18420GDNode struct {
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
     AbeClientInformation AbeClientInformationInterface
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment14">
-<xsl:text>    GdUtil *GDUtil
+    GdUtil *GDUtil
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
     GlobalResources *GDGlobalsGDResources
@@ -3265,13 +3429,17 @@ func (this *GD18420GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
-        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
@@ -3281,9 +3449,12 @@ func (this *GD18420GDNode) initFields() {
     
 
     func NewGD18420GDNode(outer *GD0Action0GDNodes) *GD18420GDNode {
-        this := &amp;GD18420GDNode{}
+javaObject := new(GD18420GDNode)
+ return JavaInit_NewGD18420GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18420GDNode(this *GD18420GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18420GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18420)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18420)
             this.initFields()
         return this
     }
@@ -3348,12 +3519,16 @@ func (this *GD18420GDNode) initFields() {
     
 
     func (this *GD18420GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18420GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetY(y)
     }
 
@@ -3399,7 +3574,7 @@ func (this *GD18574GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -3415,9 +3590,12 @@ func (this *GD18574GDNode) initFields() {
     
 
     func NewGD18574GDNode(outer *GD0Action0GDNodes) *GD18574GDNode {
-        this := &amp;GD18574GDNode{}
+javaObject := new(GD18574GDNode)
+ return JavaInit_NewGD18574GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18574GDNode(this *GD18574GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18574GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18574)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18574)
             this.initFields()
         return this
     }
@@ -3454,11 +3632,7 @@ func (this *GD18574GDNode) initFields() {
 
     // throws Exception
     func (this *GD18574GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
             return this.Process()
     }
     
@@ -3477,7 +3651,11 @@ func (this *GD18574GDNode) initFields() {
                 var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
                 gdLocal_Invader2.SetY(88 + (20 * this.GdUtil.Variable(this.Globals.EnemyRow).(int)))
                 Invader2GDGameLayer.UpdatePosition()
-                return
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>                return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
@@ -3486,12 +3664,16 @@ func (this *GD18574GDNode) initFields() {
     
 
     func (this *GD18574GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18574GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetY(y)
     }
 
@@ -3537,7 +3719,7 @@ func (this *GD18592GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -3553,9 +3735,12 @@ func (this *GD18592GDNode) initFields() {
     
 
     func NewGD18592GDNode(outer *GD0Action0GDNodes) *GD18592GDNode {
-        this := &amp;GD18592GDNode{}
+javaObject := new(GD18592GDNode)
+ return JavaInit_NewGD18592GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18592GDNode(this *GD18592GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18592GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18592)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18592)
             this.initFields()
         return this
     }
@@ -3611,12 +3796,16 @@ func (this *GD18592GDNode) initFields() {
     
 
     func (this *GD18592GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18592GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -3663,7 +3852,7 @@ func (this *GD18660GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -3680,9 +3869,12 @@ func (this *GD18660GDNode) initFields() {
     
 
     func NewGD18660GDNode(outer *GD0Action0GDNodes) *GD18660GDNode {
-        this := &amp;GD18660GDNode{}
+javaObject := new(GD18660GDNode)
+ return JavaInit_NewGD18660GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18660GDNode(this *GD18660GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18660GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18660)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18660)
             this.initFields()
         return this
     }
@@ -3694,14 +3886,14 @@ func (this *GD18660GDNode) initFields() {
             var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
             var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
+            var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
+            var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+            gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader2.X() + (gdLocal_Invader2.WidthValue(nil) / 2), gdLocal_Invader2.Y(), 6)
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment16">
-<xsl:text>            var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
-            var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
-            gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader2.X() + (gdLocal_Invader2.WidthValue(nil) / 2), gdLocal_Invader2.Y(), 6)
-            this.ProcessCreateWithGDObject(gdLocal_Bomb)
+<xsl:template name="fragment17">
+<xsl:text>            this.ProcessCreateWithGDObject(gdLocal_Bomb)
             this.ProcessEnd()
             return true
     }
@@ -3723,6 +3915,8 @@ func (this *GD18660GDNode) initFields() {
 
     // throws Exception
     func (this *GD18660GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
             var BombGDGameLayer IGDGameLayer; _ = BombGDGameLayer
@@ -3730,7 +3924,7 @@ func (this *GD18660GDNode) initFields() {
                 if int(this.GameGlobals.CreationIndex[16]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[16] = 0
                 }
-                BombGDGameLayer = this.Resources.BombGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BOMB_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[16]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
+                BombGDGameLayer = this.Resources.BombGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.BOMB_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[16]))), gdObject, this.Scale, this.Scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access()))
                 this.GameGlobals.CreationIndex[16] = this.GameGlobals.CreationIndex[16] + 1
             } else {
                 BombGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BombCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
@@ -3791,12 +3985,16 @@ func (this *GD18660GDNode) initFields() {
     
 
     func (this *GD18660GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18660GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -3856,7 +4054,7 @@ func (this *GD18682GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -3872,14 +4070,13 @@ func (this *GD18682GDNode) initFields() {
     
 
     func NewGD18682GDNode(outer *GD0Action0GDNodes) *GD18682GDNode {
-        this := &amp;GD18682GDNode{}
+javaObject := new(GD18682GDNode)
+ return JavaInit_NewGD18682GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18682GDNode(this *GD18682GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18682GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18682)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>            this.initFields()
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18682)
+            this.initFields()
         return this
     }
     
@@ -3888,7 +4085,11 @@ func (this *GD18682GDNode) initFields() {
     func (this *GD18682GDNode) Process() bool {
             this.GDNode.ProcessStats()
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
-                defer func() {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>                defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
@@ -3934,12 +4135,16 @@ func (this *GD18682GDNode) initFields() {
     
 
     func (this *GD18682GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18682GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -3985,7 +4190,7 @@ func (this *GD18734GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -4001,9 +4206,12 @@ func (this *GD18734GDNode) initFields() {
     
 
     func NewGD18734GDNode(outer *GD0Action0GDNodes) *GD18734GDNode {
-        this := &amp;GD18734GDNode{}
+javaObject := new(GD18734GDNode)
+ return JavaInit_NewGD18734GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18734GDNode(this *GD18734GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18734GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18734)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18734)
             this.initFields()
         return this
     }
@@ -4068,12 +4276,16 @@ func (this *GD18734GDNode) initFields() {
     
 
     func (this *GD18734GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18734GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetY(y)
     }
 
@@ -4117,13 +4329,13 @@ func (this *GD18752GDNode) initFields() {
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
-        this.GdStrings = GDStrings_GetInstance()
-        this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment18">
-<xsl:text>        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+<xsl:template name="fragment19">
+<xsl:text>        this.GdStrings = GDStrings_GetInstance()
+        this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -4139,9 +4351,12 @@ func (this *GD18752GDNode) initFields() {
     
 
     func NewGD18752GDNode(outer *GD0Action0GDNodes) *GD18752GDNode {
-        this := &amp;GD18752GDNode{}
+javaObject := new(GD18752GDNode)
+ return JavaInit_NewGD18752GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18752GDNode(this *GD18752GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18752GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18752)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18752)
             this.initFields()
         return this
     }
@@ -4197,12 +4412,16 @@ func (this *GD18752GDNode) initFields() {
     
 
     func (this *GD18752GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18752GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -4249,7 +4468,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -4266,9 +4485,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node18820"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node18820"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -4305,6 +4527,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) in
 
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>gdObject = JavaDesktopDynamic(gdObject)
+
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
             var BombGDGameLayer IGDGameLayer; _ = BombGDGameLayer
@@ -4312,13 +4540,9 @@ func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) in
                 if int(this.GameGlobals.CreationIndex[16]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[16] = 0
                 }
-                BombGDGameLayer = this.Resources.BombGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BOMB_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[16]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
+                BombGDGameLayer = this.Resources.BombGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.BOMB_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[16]))), gdObject, this.Scale, this.Scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access()))
                 this.GameGlobals.CreationIndex[16] = this.GameGlobals.CreationIndex[16] + 1
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>            } else {
+            } else {
                 BombGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BombCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 BombGDGameLayer.SetGDObject(gdObject)
             }
@@ -4377,12 +4601,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node18820"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -4442,7 +4670,7 @@ func (this *GD18842GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -4458,9 +4686,12 @@ func (this *GD18842GDNode) initFields() {
     
 
     func NewGD18842GDNode(outer *GD0Action0GDNodes) *GD18842GDNode {
-        this := &amp;GD18842GDNode{}
+javaObject := new(GD18842GDNode)
+ return JavaInit_NewGD18842GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18842GDNode(this *GD18842GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18842GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18842)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18842)
             this.initFields()
         return this
     }
@@ -4497,7 +4728,11 @@ func (this *GD18842GDNode) initFields() {
     func (this *GD18842GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
-                defer func() {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>                defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
@@ -4516,18 +4751,18 @@ func (this *GD18842GDNode) initFields() {
     
 
     func (this *GD18842GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18842GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
-            panic(errors.New(fmt.Sprint()))
-</xsl:text>
-</xsl:template>
+gdObject = JavaDesktopDynamic(gdObject)
 
-<xsl:template name="fragment20">
-<xsl:text>    }
+            panic(errors.New(fmt.Sprint()))
+    }
 
 //Action - GDNode - for Condition totalRecursions=2 eventPosition=1 conditionEventPosition=3 
 type GD18860GDNode struct {
@@ -4571,7 +4806,7 @@ func (this *GD18860GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -4587,9 +4822,12 @@ func (this *GD18860GDNode) initFields() {
     
 
     func NewGD18860GDNode(outer *GD0Action0GDNodes) *GD18860GDNode {
-        this := &amp;GD18860GDNode{}
+javaObject := new(GD18860GDNode)
+ return JavaInit_NewGD18860GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18860GDNode(this *GD18860GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18860GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18860)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18860)
             this.initFields()
         return this
     }
@@ -4660,12 +4898,16 @@ func (this *GD18860GDNode) initFields() {
     
 
     func (this *GD18860GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18860GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -4711,7 +4953,7 @@ func (this *GD18993GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -4727,16 +4969,23 @@ func (this *GD18993GDNode) initFields() {
     
 
     func NewGD18993GDNode(outer *GD0Action0GDNodes) *GD18993GDNode {
-        this := &amp;GD18993GDNode{}
+javaObject := new(GD18993GDNode)
+ return JavaInit_NewGD18993GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18993GDNode(this *GD18993GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD18993GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18993)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18993)
             this.initFields()
         return this
     }
     
 
     // throws Exception
-    func (this *GD18993GDNode) Process() bool {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>    func (this *GD18993GDNode) Process() bool {
             this.GDNode.ProcessStats()
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
@@ -4775,11 +5024,7 @@ func (this *GD18993GDNode) initFields() {
                 }()
                 var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
                 var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment21">
-<xsl:text>                this.Globals.EnemyDirection = 1
+                this.Globals.EnemyDirection = 1
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -4789,12 +5034,16 @@ func (this *GD18993GDNode) initFields() {
     
 
     func (this *GD18993GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18993GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -4840,7 +5089,7 @@ func (this *GD19011GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -4856,9 +5105,12 @@ func (this *GD19011GDNode) initFields() {
     
 
     func NewGD19011GDNode(outer *GD0Action0GDNodes) *GD19011GDNode {
-        this := &amp;GD19011GDNode{}
+javaObject := new(GD19011GDNode)
+ return JavaInit_NewGD19011GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19011GDNode(this *GD19011GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD19011GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19011)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19011)
             this.initFields()
         return this
     }
@@ -4914,12 +5166,16 @@ func (this *GD19011GDNode) initFields() {
     
 
     func (this *GD19011GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19011GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -4965,7 +5221,7 @@ func (this *GD19052GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -4974,16 +5230,23 @@ func (this *GD19052GDNode) initFields() {
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
-        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
         this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19052 = "B: Action nodeId=N84588 - 19052 type=ModVarScene parameters=delayNominator,-,100,"
 }
     
 
     func NewGD19052GDNode(outer *GD0Action0GDNodes) *GD19052GDNode {
-        this := &amp;GD19052GDNode{}
+javaObject := new(GD19052GDNode)
+ return JavaInit_NewGD19052GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19052GDNode(this *GD19052GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD19052GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19052)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19052)
             this.initFields()
         return this
     }
@@ -5029,11 +5292,7 @@ func (this *GD19052GDNode) initFields() {
                 }()
                 var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
                 var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment22">
-<xsl:text>                this.Globals.DelayNominator -= 100
+                this.Globals.DelayNominator -= 100
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -5043,12 +5302,16 @@ func (this *GD19052GDNode) initFields() {
     
 
     func (this *GD19052GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19052GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -5094,7 +5357,7 @@ func (this *GD19113GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -5110,9 +5373,12 @@ func (this *GD19113GDNode) initFields() {
     
 
     func NewGD19113GDNode(outer *GD0Action0GDNodes) *GD19113GDNode {
-        this := &amp;GD19113GDNode{}
+javaObject := new(GD19113GDNode)
+ return JavaInit_NewGD19113GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19113GDNode(this *GD19113GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD19113GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19113)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19113)
             this.initFields()
         return this
     }
@@ -5168,12 +5434,16 @@ func (this *GD19113GDNode) initFields() {
     
 
     func (this *GD19113GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19113GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -5219,7 +5489,11 @@ func (this *GD19190GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -5235,9 +5509,12 @@ func (this *GD19190GDNode) initFields() {
     
 
     func NewGD19190GDNode(outer *GD0Action0GDNodes) *GD19190GDNode {
-        this := &amp;GD19190GDNode{}
+javaObject := new(GD19190GDNode)
+ return JavaInit_NewGD19190GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19190GDNode(this *GD19190GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD19190GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19190)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19190)
             this.initFields()
         return this
     }
@@ -5278,11 +5555,7 @@ func (this *GD19190GDNode) initFields() {
                 }()
                 var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
                 var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
                 var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 BaseGDGameLayer.SetDestroyed(true)
                 return
@@ -5317,12 +5590,16 @@ func (this *GD19190GDNode) initFields() {
     
 
     func (this *GD19190GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19190GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -5368,7 +5645,7 @@ func (this *GD19592GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -5384,9 +5661,12 @@ func (this *GD19592GDNode) initFields() {
     
 
     func NewGD19592GDNode(outer *GD0Action0GDNodes) *GD19592GDNode {
-        this := &amp;GD19592GDNode{}
+javaObject := new(GD19592GDNode)
+ return JavaInit_NewGD19592GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19592GDNode(this *GD19592GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD19592GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19592)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19592)
             this.initFields()
         return this
     }
@@ -5431,7 +5711,11 @@ func (this *GD19592GDNode) initFields() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
-                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19592, this, this.CommonStrings.PROCESS, e)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment25">
+<xsl:text>                this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19592, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
                 var LeftGDGameLayerList IBasicArrayList = this.Globals.LeftGDGameLayerList; _ = LeftGDGameLayerList
@@ -5450,12 +5734,16 @@ func (this *GD19592GDNode) initFields() {
     
 
     func (this *GD19592GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19592GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -5501,18 +5789,14 @@ func (this *GD19620GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment24">
-<xsl:text>        this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
+        this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
         this.Scale = GD0LayoutUtil_GetInstance().Scale
@@ -5521,9 +5805,12 @@ func (this *GD19620GDNode) initFields() {
     
 
     func NewGD19620GDNode(outer *GD0Action0GDNodes) *GD19620GDNode {
-        this := &amp;GD19620GDNode{}
+javaObject := new(GD19620GDNode)
+ return JavaInit_NewGD19620GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19620GDNode(this *GD19620GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD19620GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19620)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19620)
             this.initFields()
         return this
     }
@@ -5587,12 +5874,16 @@ func (this *GD19620GDNode) initFields() {
     
 
     func (this *GD19620GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19620GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -5638,7 +5929,7 @@ func (this *GD19634GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -5654,9 +5945,16 @@ func (this *GD19634GDNode) initFields() {
     
 
     func NewGD19634GDNode(outer *GD0Action0GDNodes) *GD19634GDNode {
-        this := &amp;GD19634GDNode{}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment26">
+<xsl:text>javaObject := new(GD19634GDNode)
+ return JavaInit_NewGD19634GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19634GDNode(this *GD19634GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD19634GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19634)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19634)
             this.initFields()
         return this
     }
@@ -5698,12 +5996,16 @@ func (this *GD19634GDNode) initFields() {
     
 
     func (this *GD19634GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19634GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -5750,15 +6052,11 @@ func (this *GD19833GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment25">
-<xsl:text>        this.GlobalResources = GDGlobalsGDResources_GetInstance()
+        this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
@@ -5771,9 +6069,12 @@ func (this *GD19833GDNode) initFields() {
     
 
     func NewGD19833GDNode(outer *GD0Action0GDNodes) *GD19833GDNode {
-        this := &amp;GD19833GDNode{}
+javaObject := new(GD19833GDNode)
+ return JavaInit_NewGD19833GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19833GDNode(this *GD19833GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD19833GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19833)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19833)
             this.initFields()
         return this
     }
@@ -5818,6 +6119,8 @@ func (this *GD19833GDNode) initFields() {
 
     // throws Exception
     func (this *GD19833GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
             var BulletGDGameLayer IGDGameLayer; _ = BulletGDGameLayer
@@ -5825,7 +6128,7 @@ func (this *GD19833GDNode) initFields() {
                 if int(this.GameGlobals.CreationIndex[9]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[9] = 0
                 }
-                BulletGDGameLayer = this.Resources.BulletGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BULLET_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[9]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
+                BulletGDGameLayer = this.Resources.BulletGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.BULLET_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[9]))), gdObject, this.Scale, this.Scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access()))
                 this.GameGlobals.CreationIndex[9] = this.GameGlobals.CreationIndex[9] + 1
             } else {
                 BulletGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BulletCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
@@ -5844,7 +6147,11 @@ func (this *GD19833GDNode) initFields() {
     // throws Exception
     func (this *GD19833GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
             this.GDNode.ProcessMotionStats(motionGestureEvent)
-            return this.Process()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment27">
+<xsl:text>            return this.Process()
     }
     
 
@@ -5894,12 +6201,16 @@ func (this *GD19833GDNode) initFields() {
     
 
     func (this *GD19833GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19833GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -5912,11 +6223,7 @@ func (this *GD19833GDNode) initFields() {
                 BulletGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
                 var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment26">
-<xsl:text>                allBinaryGameLayerManager.Insert(BulletGDGameLayer)
+                allBinaryGameLayerManager.Insert(BulletGDGameLayer)
             } else {
             }
     }
@@ -5963,7 +6270,7 @@ func (this *GD20010GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -5979,9 +6286,12 @@ func (this *GD20010GDNode) initFields() {
     
 
     func NewGD20010GDNode(outer *GD0Action0GDNodes) *GD20010GDNode {
-        this := &amp;GD20010GDNode{}
+javaObject := new(GD20010GDNode)
+ return JavaInit_NewGD20010GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20010GDNode(this *GD20010GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD20010GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20010)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20010)
             this.initFields()
         return this
     }
@@ -6035,7 +6345,11 @@ func (this *GD20010GDNode) initFields() {
                 }()
                 var ShipGDGameLayerList IBasicArrayList = this.Globals.ShipGDGameLayerList; _ = ShipGDGameLayerList
                 if ShipGDGameLayerList.Size() == 0 {
-                    tryControl1, tryResult1 = 1, false; return
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment28">
+<xsl:text>                    tryControl1, tryResult1 = 1, false; return
                 }
                 var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
                 var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
@@ -6050,12 +6364,16 @@ func (this *GD20010GDNode) initFields() {
     
 
     func (this *GD20010GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20010GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -6102,7 +6420,7 @@ func (this *GD20072GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -6119,9 +6437,12 @@ func (this *GD20072GDNode) initFields() {
     
 
     func NewGD20072GDNode(outer *GD0Action0GDNodes) *GD20072GDNode {
-        this := &amp;GD20072GDNode{}
+javaObject := new(GD20072GDNode)
+ return JavaInit_NewGD20072GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20072GDNode(this *GD20072GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD20072GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20072)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20072)
             this.initFields()
         return this
     }
@@ -6137,11 +6458,7 @@ func (this *GD20072GDNode) initFields() {
             }
             var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
             var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment27">
-<xsl:text>            var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
+            var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
             var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get(((this.ImageResources.BulletHeight(0))), ((this.ImageResources.BulletHeight(0))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
             gdLocal_Bullet.Set(this.StringUtil.EMPTY_STRING, gdLocal_Ship.X() + (gdLocal_Ship.WidthValue(nil) / 2) - 4, gdLocal_Ship.Y(), 6)
             this.ProcessCreateWithGDObject(gdLocal_Bullet)
@@ -6170,6 +6487,8 @@ func (this *GD20072GDNode) initFields() {
 
     // throws Exception
     func (this *GD20072GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
             var BulletGDGameLayer IGDGameLayer; _ = BulletGDGameLayer
@@ -6177,7 +6496,7 @@ func (this *GD20072GDNode) initFields() {
                 if int(this.GameGlobals.CreationIndex[9]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[9] = 0
                 }
-                BulletGDGameLayer = this.Resources.BulletGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BULLET_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[9]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
+                BulletGDGameLayer = this.Resources.BulletGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.BULLET_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[9]))), gdObject, this.Scale, this.Scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access()))
                 this.GameGlobals.CreationIndex[9] = this.GameGlobals.CreationIndex[9] + 1
             } else {
                 BulletGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BulletCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
@@ -6210,7 +6529,11 @@ func (this *GD20072GDNode) initFields() {
             var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
             var BulletGDGameLayerList IBasicArrayList = this.Globals.BulletGDGameLayerList; _ = BulletGDGameLayerList
             var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(this.GdObjectsFactory.BulletGDObjectFactory.Get(((this.ImageResources.BulletHeight(0))), ((this.ImageResources.BulletHeight(0))), this.Globals.BULLET_OBJECT_NAME)); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
-            gdLocal_Bullet.Set(this.StringUtil.EMPTY_STRING, gdLocal_Ship.X() + (gdLocal_Ship.WidthValue(nil) / 2) - 4, gdLocal_Ship.Y(), 6)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment29">
+<xsl:text>            gdLocal_Bullet.Set(this.StringUtil.EMPTY_STRING, gdLocal_Ship.X() + (gdLocal_Ship.WidthValue(nil) / 2) - 4, gdLocal_Ship.Y(), 6)
             this.ProcessCreateWithGDObject(gdLocal_Bullet)
             return false
     }
@@ -6246,12 +6569,16 @@ func (this *GD20072GDNode) initFields() {
     
 
     func (this *GD20072GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20072GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -6308,14 +6635,10 @@ func (this *GD20094GDNode) initFields() {
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment28">
-<xsl:text>        this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
+        this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -6331,9 +6654,12 @@ func (this *GD20094GDNode) initFields() {
     
 
     func NewGD20094GDNode(outer *GD0Action0GDNodes) *GD20094GDNode {
-        this := &amp;GD20094GDNode{}
+javaObject := new(GD20094GDNode)
+ return JavaInit_NewGD20094GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20094GDNode(this *GD20094GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD20094GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20094)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20094)
             this.initFields()
         return this
     }
@@ -6404,12 +6730,16 @@ func (this *GD20094GDNode) initFields() {
     
 
     func (this *GD20094GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20094GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -6436,7 +6766,11 @@ type GD20182GDNode struct {
     GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
     Globals *GD0SpecialAnimationGlobals
     GdObjectsFactory *GD0GDObjectsFactory
-    ImageResources *GD0SpecialAnimationImageResources
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment30">
+<xsl:text>    ImageResources *GD0SpecialAnimationImageResources
     Resources *GD0SpecialAnimationGDResources
     Scale float32
     ACTION_AS_STRING_20182 string
@@ -6455,7 +6789,7 @@ func (this *GD20182GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -6471,9 +6805,12 @@ func (this *GD20182GDNode) initFields() {
     
 
     func NewGD20182GDNode(outer *GD0Action0GDNodes) *GD20182GDNode {
-        this := &amp;GD20182GDNode{}
+javaObject := new(GD20182GDNode)
+ return JavaInit_NewGD20182GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20182GDNode(this *GD20182GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD20182GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20182)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20182)
             this.initFields()
         return this
     }
@@ -6536,11 +6873,7 @@ func (this *GD20182GDNode) initFields() {
                         e := Java_ToError(recovered)
                         _ = e
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20182, this, this.CommonStrings.PROCESS, e)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment29">
-<xsl:text>                    }
+                    }
                 }()
                 var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
                 var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
@@ -6556,12 +6889,16 @@ func (this *GD20182GDNode) initFields() {
     
 
     func (this *GD20182GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20182GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -6607,7 +6944,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -6623,9 +6960,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment31">
+<xsl:text>        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node20214"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node20214"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -6675,12 +7019,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node20214"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -6726,16 +7074,12 @@ func (this *GD20232GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment30">
-<xsl:text>        this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
+        this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
@@ -6746,9 +7090,12 @@ func (this *GD20232GDNode) initFields() {
     
 
     func NewGD20232GDNode(outer *GD0Action0GDNodes) *GD20232GDNode {
-        this := &amp;GD20232GDNode{}
+javaObject := new(GD20232GDNode)
+ return JavaInit_NewGD20232GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20232GDNode(this *GD20232GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD20232GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20232)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20232)
             this.initFields()
         return this
     }
@@ -6819,12 +7166,16 @@ func (this *GD20232GDNode) initFields() {
     
 
     func (this *GD20232GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20232GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -6841,7 +7192,11 @@ type GD20282GDNode struct {
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
     GameTickTimeDelayHelper *GameTickTimeDelayHelper
     GameGlobalsFactory *GameGlobalsFactory
-    GdStrings *GDStrings
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment32">
+<xsl:text>    GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
     AbeClientInformation AbeClientInformationInterface
     GdUtil *GDUtil
@@ -6870,7 +7225,7 @@ func (this *GD20282GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -6886,9 +7241,12 @@ func (this *GD20282GDNode) initFields() {
     
 
     func NewGD20282GDNode(outer *GD0Action0GDNodes) *GD20282GDNode {
-        this := &amp;GD20282GDNode{}
+javaObject := new(GD20282GDNode)
+ return JavaInit_NewGD20282GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20282GDNode(this *GD20282GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD20282GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20282)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20282)
             this.initFields()
         return this
     }
@@ -6964,16 +7322,16 @@ func (this *GD20282GDNode) initFields() {
     
 
     func (this *GD20282GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
-            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
-</xsl:text>
-</xsl:template>
+gameLayer = JavaDesktopDynamic(gameLayer)
 
-<xsl:template name="fragment31">
-<xsl:text>            this.ProcessGDObject(gdObject, x, y)
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
+            this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20282GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -7019,7 +7377,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -7035,10 +7393,17 @@ func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node20310"/><xsl:text>)
-            this.initFields()
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node20310"/><xsl:text>)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment33">
+<xsl:text>            this.initFields()
         return this
     }
     
@@ -7095,12 +7460,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node20310"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -7146,7 +7515,7 @@ func (this *GD20392GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -7162,9 +7531,12 @@ func (this *GD20392GDNode) initFields() {
     
 
     func NewGD20392GDNode(outer *GD0Action0GDNodes) *GD20392GDNode {
-        this := &amp;GD20392GDNode{}
+javaObject := new(GD20392GDNode)
+ return JavaInit_NewGD20392GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20392GDNode(this *GD20392GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD20392GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20392)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20392)
             this.initFields()
         return this
     }
@@ -7193,11 +7565,7 @@ func (this *GD20392GDNode) initFields() {
     
 
     // throws Exception
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment32">
-<xsl:text>    func (this *GD20392GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
+    func (this *GD20392GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
@@ -7244,14 +7612,22 @@ func (this *GD20392GDNode) initFields() {
     
 
     func (this *GD20392GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20392GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
-    }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment34">
+<xsl:text>    }
 
 //Action - GDNode - for Condition totalRecursions=1 eventPosition=1 conditionEventPosition=26 
 type GD20580GDNode struct {
@@ -7295,7 +7671,7 @@ func (this *GD20580GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -7311,9 +7687,12 @@ func (this *GD20580GDNode) initFields() {
     
 
     func NewGD20580GDNode(outer *GD0Action0GDNodes) *GD20580GDNode {
-        this := &amp;GD20580GDNode{}
+javaObject := new(GD20580GDNode)
+ return JavaInit_NewGD20580GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20580GDNode(this *GD20580GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD20580GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20580)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20580)
             this.initFields()
         return this
     }
@@ -7369,12 +7748,16 @@ func (this *GD20580GDNode) initFields() {
     
 
     func (this *GD20580GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20580GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -7420,16 +7803,12 @@ func (this *GD20641GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment33">
-<xsl:text>        this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
+        this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
@@ -7440,9 +7819,12 @@ func (this *GD20641GDNode) initFields() {
     
 
     func NewGD20641GDNode(outer *GD0Action0GDNodes) *GD20641GDNode {
-        this := &amp;GD20641GDNode{}
+javaObject := new(GD20641GDNode)
+ return JavaInit_NewGD20641GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20641GDNode(this *GD20641GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD20641GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20641)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20641)
             this.initFields()
         return this
     }
@@ -7483,7 +7865,11 @@ func (this *GD20641GDNode) initFields() {
                 }()
                 var BombGDGameLayer IGDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
                 var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
-                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment35">
+<xsl:text>                var BaseGDGameLayer IGDGameLayer = gameLayerArray[44]; _ = BaseGDGameLayer
                 var gdLocal_Base *Base = func() *Base { value := any(BaseGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Base; return zero }; return value.(*Base) }(); _ = gdLocal_Base
                 BaseGDGameLayer.SetDestroyed(true)
                 return
@@ -7518,12 +7904,16 @@ func (this *GD20641GDNode) initFields() {
     
 
     func (this *GD20641GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20641GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -7569,7 +7959,7 @@ func (this *GD20673GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -7585,9 +7975,12 @@ func (this *GD20673GDNode) initFields() {
     
 
     func NewGD20673GDNode(outer *GD0Action0GDNodes) *GD20673GDNode {
-        this := &amp;GD20673GDNode{}
+javaObject := new(GD20673GDNode)
+ return JavaInit_NewGD20673GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20673GDNode(this *GD20673GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD20673GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20673)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20673)
             this.initFields()
         return this
     }
@@ -7658,18 +8051,18 @@ func (this *GD20673GDNode) initFields() {
     
 
     func (this *GD20673GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20673GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
-            panic(errors.New(fmt.Sprint()))
-</xsl:text>
-</xsl:template>
+gdObject = JavaDesktopDynamic(gdObject)
 
-<xsl:template name="fragment34">
-<xsl:text>    }
+            panic(errors.New(fmt.Sprint()))
+    }
 
 //Action - GDNode - for Condition totalRecursions=0 eventPosition=30 conditionEventPosition= 
 type GD20810GDNode struct {
@@ -7713,13 +8106,17 @@ func (this *GD20810GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
-        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment36">
+<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
@@ -7729,9 +8126,12 @@ func (this *GD20810GDNode) initFields() {
     
 
     func NewGD20810GDNode(outer *GD0Action0GDNodes) *GD20810GDNode {
-        this := &amp;GD20810GDNode{}
+javaObject := new(GD20810GDNode)
+ return JavaInit_NewGD20810GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20810GDNode(this *GD20810GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD20810GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20810)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20810)
             this.initFields()
         return this
     }
@@ -7796,12 +8196,16 @@ func (this *GD20810GDNode) initFields() {
     
 
     func (this *GD20810GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20810GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -7847,7 +8251,7 @@ func (this *GD20901GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -7863,9 +8267,12 @@ func (this *GD20901GDNode) initFields() {
     
 
     func NewGD20901GDNode(outer *GD0Action0GDNodes) *GD20901GDNode {
-        this := &amp;GD20901GDNode{}
+javaObject := new(GD20901GDNode)
+ return JavaInit_NewGD20901GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20901GDNode(this *GD20901GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD20901GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20901)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20901)
             this.initFields()
         return this
     }
@@ -7889,11 +8296,7 @@ func (this *GD20901GDNode) initFields() {
     // throws Exception
     func (this *GD20901GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
             this.GDNode.ProcessMotionStats(motionGestureEvent)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment35">
-<xsl:text>            return this.Process()
+            return this.Process()
     }
     
 
@@ -7927,7 +8330,11 @@ func (this *GD20901GDNode) initFields() {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
-                        _ = e
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment37">
+<xsl:text>                        _ = e
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20901, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
@@ -7945,12 +8352,16 @@ func (this *GD20901GDNode) initFields() {
     
 
     func (this *GD20901GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20901GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -7996,7 +8407,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -8012,9 +8423,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode(outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node21053"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node21053"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -8056,12 +8470,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node21053"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -8107,15 +8525,11 @@ func (this *GD21100GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment36">
-<xsl:text>        this.GlobalResources = GDGlobalsGDResources_GetInstance()
+        this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
@@ -8127,9 +8541,12 @@ func (this *GD21100GDNode) initFields() {
     
 
     func NewGD21100GDNode(outer *GD0Action0GDNodes) *GD21100GDNode {
-        this := &amp;GD21100GDNode{}
+javaObject := new(GD21100GDNode)
+ return JavaInit_NewGD21100GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD21100GDNode(this *GD21100GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD21100GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(21100)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 21100)
             this.initFields()
         return this
     }
@@ -8138,7 +8555,11 @@ func (this *GD21100GDNode) initFields() {
     // throws Exception
     func (this *GD21100GDNode) Process() bool {
             this.GDNode.ProcessStats()
-            var size int = this.Globals.ScoreNUMGDGameLayerList.Size(); _ = size
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment38">
+<xsl:text>            var size int = this.Globals.ScoreNUMGDGameLayerList.Size(); _ = size
             var gameLayer IGDGameLayer; _ = gameLayer
             for index := int(0); index &lt; size; index++ {
                 gameLayer = func() IGDGameLayer { value := any(this.Globals.ScoreNUMGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
@@ -8170,12 +8591,16 @@ func (this *GD21100GDNode) initFields() {
     
 
     func (this *GD21100GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD21100GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -8221,7 +8646,7 @@ func (this *GD21224GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -8237,9 +8662,12 @@ func (this *GD21224GDNode) initFields() {
     
 
     func NewGD21224GDNode(outer *GD0Action0GDNodes) *GD21224GDNode {
-        this := &amp;GD21224GDNode{}
+javaObject := new(GD21224GDNode)
+ return JavaInit_NewGD21224GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD21224GDNode(this *GD21224GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD21224GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(21224)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 21224)
             this.initFields()
         return this
     }
@@ -8304,12 +8732,16 @@ func (this *GD21224GDNode) initFields() {
     
 
     func (this *GD21224GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD21224GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -8349,18 +8781,18 @@ func (this *GD21272GDNode) initFields() {
         this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
         this.BasicColorUtil = BasicColorUtil_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment37">
-<xsl:text>        this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
+        this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-        this.GdUtil = GDUtil_GetInstance()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment39">
+<xsl:text>        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -8375,9 +8807,12 @@ func (this *GD21272GDNode) initFields() {
     
 
     func NewGD21272GDNode(outer *GD0Action0GDNodes) *GD21272GDNode {
-        this := &amp;GD21272GDNode{}
+javaObject := new(GD21272GDNode)
+ return JavaInit_NewGD21272GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD21272GDNode(this *GD21272GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD21272GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(21272)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 21272)
             this.initFields()
         return this
     }
@@ -8418,12 +8853,16 @@ func (this *GD21272GDNode) initFields() {
     
 
     func (this *GD21272GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD21272GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -8469,7 +8908,7 @@ func (this *GD21290GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -8485,9 +8924,12 @@ func (this *GD21290GDNode) initFields() {
     
 
     func NewGD21290GDNode(outer *GD0Action0GDNodes) *GD21290GDNode {
-        this := &amp;GD21290GDNode{}
+javaObject := new(GD21290GDNode)
+ return JavaInit_NewGD21290GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD21290GDNode(this *GD21290GDNode, javaSelf any, outer *GD0Action0GDNodes) *GD21290GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(21290)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 21290)
             this.initFields()
         return this
     }
@@ -8528,19 +8970,31 @@ func (this *GD21290GDNode) initFields() {
     
 
     func (this *GD21290GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD21290GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
+
+var GD0Action0GDNodes_classInit JavaClassInit
+func GD0Action0GDNodes_EnsureInitialized() {
+GD0Action0GDNodes_classInit.Ensure(func() {
+GD0Action0GDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Action0GDNodes_Instance_Access() *any { GD0Action0GDNodes_EnsureInitialized(); return &amp;GD0Action0GDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment38">
+<xsl:template name="fragment40">
 <xsl:text>/*
  *objectsGroupsAsString=,Enemy,
  */
@@ -8673,7 +9127,7 @@ type GD0Action1GDNodes struct {
     NODE_21037 *GD21037GDNode
 }
 
-var GD0Action1GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Action1GDNodes_Instance any 
 
 func (this *GD0Action1GDNodes) initFields() {
     this.NullUtil = NullUtil_GetInstance()
@@ -8699,7 +9153,7 @@ func (this *GD0Action1GDNodes) initFields() {
     this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
     this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
     this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-    this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+    this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
     this.Scale = GD0LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = 1.0
@@ -8769,7 +9223,7 @@ func (this *GD0Action1GDNodes) initFields() {
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment39">
+<xsl:template name="fragment41">
 <xsl:text>    this.NODE_20915 = NewGD20915GDNode(this)
     this.NODE_20929 = NewGD20929GDNode(this)
     this.NODE_20947 = NewGD20947GDNode(this)
@@ -8778,17 +9232,24 @@ func (this *GD0Action1GDNodes) initFields() {
 }
 
 func NewGD0Action1GDNodes() *GD0Action1GDNodes {
-    this := &amp;GD0Action1GDNodes{}
+javaObject := new(GD0Action1GDNodes)
+ return JavaInit_NewGD0Action1GDNodes(javaObject, javaObject) }
+func JavaInit_NewGD0Action1GDNodes(this *GD0Action1GDNodes, javaSelf any) *GD0Action1GDNodes {
+GD0Action1GDNodes_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GD0Action1GDNodes_GetInstance() *GD0Action1GDNodes {
-        if GD0Action1GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Action1GDNodes_Instance = NewGD0Action1GDNodes()
+GD0Action1GDNodes_EnsureInitialized()
+
+        if (*GD0Action1GDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Action1GDNodes_Instance_Access()) = NewGD0Action1GDNodes()
         }
-        return func() *GD0Action1GDNodes { value := any(GD0Action1GDNodes_Instance); if value == nil { var zero *GD0Action1GDNodes; return zero }; return value.(*GD0Action1GDNodes) }()
+        return func() *GD0Action1GDNodes { value := any((*GD0Action1GDNodes_Instance_Access())); if value == nil { var zero *GD0Action1GDNodes; return zero }; return value.(*GD0Action1GDNodes) }()
 }
 
 //Action - GDNode - for Condition totalRecursions=0 eventPosition=2 conditionEventPosition= 
@@ -8833,7 +9294,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -8849,9 +9310,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17158"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17158"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -8905,12 +9369,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17158"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -8956,7 +9424,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -8972,9 +9440,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment42">
+<xsl:text>func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17176"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17176"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -8993,11 +9468,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) in
                 }()
                 this.Globals.EnemyRow = 1
                 return
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment40">
-<xsl:text>            }(); tryControl1 == 1 {
+            }(); tryControl1 == 1 {
                 return tryResult1
             }
             return true
@@ -9032,12 +9503,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17176"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -9083,7 +9558,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -9099,9 +9574,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17248"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17248"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -9155,12 +9633,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17248"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -9199,14 +9681,18 @@ func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) in
         this.ArrayUtil = ArrayUtil_GetInstance()
         this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
-        this.BasicColorUtil = BasicColorUtil_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment43">
+<xsl:text>        this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -9222,13 +9708,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment41">
-<xsl:text>        this := &amp;GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17266"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17266"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -9282,12 +9767,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17266"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -9333,7 +9822,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -9349,9 +9838,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17338"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17338"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -9398,19 +9890,27 @@ func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) in
                 this.Globals.BombFrequency = 2
                 return
             }(); tryControl1 == 1 {
-                return tryResult1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment44">
+<xsl:text>                return tryResult1
             }
             return true
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17338"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -9456,12 +9956,8 @@ func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment42">
-<xsl:text>        this.GdUtil = GDUtil_GetInstance()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -9476,9 +9972,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17439"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17439"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -9543,12 +10042,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17439"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetY(y)
     }
 
@@ -9594,13 +10097,17 @@ func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
-        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment45">
+<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
@@ -9610,9 +10117,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17466"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17466"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -9657,11 +10167,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) in
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment43">
-<xsl:text>                defer func() {
+                defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
@@ -9681,12 +10187,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17466"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -9732,7 +10242,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -9748,9 +10258,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17529"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17529"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -9780,7 +10293,11 @@ func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) in
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
-            }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment46">
+<xsl:text>            }
             return result
     }
     
@@ -9815,12 +10332,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17529"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetY(y)
     }
 
@@ -9866,13 +10387,9 @@ func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment44">
-<xsl:text>        this.GameGlobals = GDGameGlobals_GetInstance()
+        this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
@@ -9886,9 +10403,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17556"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17556"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -9953,12 +10473,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node17556"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -9987,7 +10511,11 @@ type GD17699GDNode struct {
     GdObjectsFactory *GD0GDObjectsFactory
     ImageResources *GD0SpecialAnimationImageResources
     Resources *GD0SpecialAnimationGDResources
-    Scale float32
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment47">
+<xsl:text>    Scale float32
     ACTION_AS_STRING_17699 string
 }
 
@@ -10004,7 +10532,7 @@ func (this *GD17699GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -10020,9 +10548,12 @@ func (this *GD17699GDNode) initFields() {
     
 
     func NewGD17699GDNode(outer *GD0Action1GDNodes) *GD17699GDNode {
-        this := &amp;GD17699GDNode{}
+javaObject := new(GD17699GDNode)
+ return JavaInit_NewGD17699GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17699GDNode(this *GD17699GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD17699GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17699)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17699)
             this.initFields()
         return this
     }
@@ -10093,15 +10624,11 @@ func (this *GD17727GDNode) initFields() {
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment45">
-<xsl:text>        this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
+        this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -10117,9 +10644,12 @@ func (this *GD17727GDNode) initFields() {
     
 
     func NewGD17727GDNode(outer *GD0Action1GDNodes) *GD17727GDNode {
-        this := &amp;GD17727GDNode{}
+javaObject := new(GD17727GDNode)
+ return JavaInit_NewGD17727GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17727GDNode(this *GD17727GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD17727GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17727)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17727)
             this.initFields()
         return this
     }
@@ -10190,7 +10720,11 @@ func (this *GD17727GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD17727GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment48">
+<xsl:text>    func (this *GD17727GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
@@ -10215,12 +10749,16 @@ func (this *GD17727GDNode) initFields() {
     
 
     func (this *GD17727GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD17727GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -10266,7 +10804,7 @@ func (this *GD17748GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -10282,9 +10820,12 @@ func (this *GD17748GDNode) initFields() {
     
 
     func NewGD17748GDNode(outer *GD0Action1GDNodes) *GD17748GDNode {
-        this := &amp;GD17748GDNode{}
+javaObject := new(GD17748GDNode)
+ return JavaInit_NewGD17748GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17748GDNode(this *GD17748GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD17748GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17748)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17748)
             this.initFields()
         return this
     }
@@ -10299,11 +10840,7 @@ func (this *GD17748GDNode) initFields() {
                         e := Java_ToError(recovered)
                         _ = e
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_17748, this, this.CommonStrings.PROCESS, e)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment46">
-<xsl:text>                    }
+                    }
                 }()
                 var size int = this.Globals.BackgroundGDGameLayerList.Size(); _ = size
                 var BackgroundGDGameLayer IGDGameLayer; _ = BackgroundGDGameLayer
@@ -10382,12 +10919,16 @@ func (this *GD17748GDNode) initFields() {
     
 
     func (this *GD17748GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD17748GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -10402,7 +10943,11 @@ type GD17778GDNode struct {
     BasicColorUtil *BasicColorUtil
     VirtualKeyboardEventHandler *VirtualKeyboardEventHandler
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
-    GameTickTimeDelayHelper *GameTickTimeDelayHelper
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment49">
+<xsl:text>    GameTickTimeDelayHelper *GameTickTimeDelayHelper
     GameGlobalsFactory *GameGlobalsFactory
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
@@ -10433,7 +10978,7 @@ func (this *GD17778GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -10449,9 +10994,12 @@ func (this *GD17778GDNode) initFields() {
     
 
     func NewGD17778GDNode(outer *GD0Action1GDNodes) *GD17778GDNode {
-        this := &amp;GD17778GDNode{}
+javaObject := new(GD17778GDNode)
+ return JavaInit_NewGD17778GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17778GDNode(this *GD17778GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD17778GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17778)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17778)
             this.initFields()
         return this
     }
@@ -10512,20 +11060,20 @@ func (this *GD17778GDNode) initFields() {
                 return tryResult1
             }
             return true
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment47">
-<xsl:text>    }
+    }
     
 
     func (this *GD17778GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD17778GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetY(y)
     }
 
@@ -10571,7 +11119,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -10587,9 +11135,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17836"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17836"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -10605,7 +11156,11 @@ func (this *GD</xsl:text><xsl:value-of select="$node17836"/><xsl:text>GDNode) in
             var index int = 0; _ = index
             for index &lt; size {
                 key = func() string { value := any(gdLayoutGDNodes.LayoutNameList.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }()
-                if this.TsUtil.CompareTo(key, LAYOUT) == 0 {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment50">
+<xsl:text>                if this.TsUtil.CompareTo(key, LAYOUT) == 0 {
                     break
                 }
                 index++
@@ -10664,7 +11219,7 @@ func (this *GD17885GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -10680,9 +11235,12 @@ func (this *GD17885GDNode) initFields() {
     
 
     func NewGD17885GDNode(outer *GD0Action1GDNodes) *GD17885GDNode {
-        this := &amp;GD17885GDNode{}
+javaObject := new(GD17885GDNode)
+ return JavaInit_NewGD17885GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17885GDNode(this *GD17885GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD17885GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17885)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17885)
             this.initFields()
         return this
     }
@@ -10731,11 +11289,7 @@ func (this *GD17885GDNode) initFields() {
                 }()
                 var BackgroundGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BackgroundGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BackgroundGDGameLayer
                 var gdLocal_Background *GD0GDObjectsFactory_Background = func() *GD0GDObjectsFactory_Background { value := any(BackgroundGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Background; return zero }; return value.(*GD0GDObjectsFactory_Background) }(); _ = gdLocal_Background
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment48">
-<xsl:text>                gdLocal_Background.ScaleY = float32((116 / 100))
+                gdLocal_Background.ScaleY = float32((116 / 100))
                 gdLocal_Background.ScaleX = gdLocal_Background.ScaleY
                 BackgroundGDGameLayer.SetScalable()
                 BackgroundGDGameLayer.UpdateGDObject(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
@@ -10780,12 +11334,16 @@ func (this *GD17885GDNode) initFields() {
     
 
     func (this *GD17885GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD17885GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -10829,9 +11387,13 @@ func (this *GD17915GDNode) initFields() {
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
-        this.GdStrings = GDStrings_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment51">
+<xsl:text>        this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -10847,9 +11409,12 @@ func (this *GD17915GDNode) initFields() {
     
 
     func NewGD17915GDNode(outer *GD0Action1GDNodes) *GD17915GDNode {
-        this := &amp;GD17915GDNode{}
+javaObject := new(GD17915GDNode)
+ return JavaInit_NewGD17915GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17915GDNode(this *GD17915GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD17915GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17915)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17915)
             this.initFields()
         return this
     }
@@ -10914,12 +11479,16 @@ func (this *GD17915GDNode) initFields() {
     
 
     func (this *GD17915GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD17915GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetY(y)
     }
 
@@ -10965,12 +11534,8 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment49">
-<xsl:text>        this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -10987,9 +11552,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node18005"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node18005"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -11014,7 +11582,11 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
             var gameLayerArray []IGDGameLayer = this.GameGlobals.TempGameLayerArray; _ = gameLayerArray
             var Invader1GDGameLayerList IBasicArrayList = this.Globals.Invader1GDGameLayerList; _ = Invader1GDGameLayerList
             var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(this.GdObjectsFactory.Invader1GDObjectFactory.Get(((this.ImageResources.Invader1Height(0))), ((this.ImageResources.Invader1Height(0))), this.Globals.INVADER1_OBJECT_NAME)); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
-            gdLocal_Invader1.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader1Count).(int) * 64, 24, 6)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment52">
+<xsl:text>            gdLocal_Invader1.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader1Count).(int) * 64, 24, 6)
             this.ProcessCreateWithGDObject(gdLocal_Invader1)
             return true
     }
@@ -11022,6 +11594,8 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
 
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
             var Invader1GDGameLayer IGDGameLayer; _ = Invader1GDGameLayer
@@ -11029,7 +11603,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
                 if int(this.GameGlobals.CreationIndex[4]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[4] = 0
                 }
-                Invader1GDGameLayer = this.Resources.Invader1GDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.INVADER1_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[4]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
+                Invader1GDGameLayer = this.Resources.Invader1GDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.INVADER1_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[4]))), gdObject, this.Scale, this.Scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access()))
                 this.GameGlobals.CreationIndex[4] = this.GameGlobals.CreationIndex[4] + 1
             } else {
                 Invader1GDGameLayer = func() IGDGameLayer { value := any(this.Globals.Invader1CacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
@@ -11086,12 +11660,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node18005"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -11143,11 +11721,7 @@ func (this *GD18027GDNode) initFields() {
         this.NullUtil = NullUtil_GetInstance()
         this.ArrayUtil = ArrayUtil_GetInstance()
         this.StringUtil = StringUtil_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment50">
-<xsl:text>        this.TsUtil = TsUtil_GetInstance()
+        this.TsUtil = TsUtil_GetInstance()
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
@@ -11155,7 +11729,7 @@ func (this *GD18027GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -11171,9 +11745,12 @@ func (this *GD18027GDNode) initFields() {
     
 
     func NewGD18027GDNode(outer *GD0Action1GDNodes) *GD18027GDNode {
-        this := &amp;GD18027GDNode{}
+javaObject := new(GD18027GDNode)
+ return JavaInit_NewGD18027GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18027GDNode(this *GD18027GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18027GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18027)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18027)
             this.initFields()
         return this
     }
@@ -11212,7 +11789,11 @@ func (this *GD18027GDNode) initFields() {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
-                        e := Java_ToError(recovered)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment53">
+<xsl:text>                        e := Java_ToError(recovered)
                         _ = e
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18027, this, this.CommonStrings.PROCESS, e)
                     }
@@ -11227,12 +11808,16 @@ func (this *GD18027GDNode) initFields() {
     
 
     func (this *GD18027GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18027GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -11279,7 +11864,7 @@ func (this *GD18045GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -11296,9 +11881,12 @@ func (this *GD18045GDNode) initFields() {
     
 
     func NewGD18045GDNode(outer *GD0Action1GDNodes) *GD18045GDNode {
-        this := &amp;GD18045GDNode{}
+javaObject := new(GD18045GDNode)
+ return JavaInit_NewGD18045GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18045GDNode(this *GD18045GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18045GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18045)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18045)
             this.initFields()
         return this
     }
@@ -11335,6 +11923,8 @@ func (this *GD18045GDNode) initFields() {
 
     // throws Exception
     func (this *GD18045GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
             var Invader2GDGameLayer IGDGameLayer; _ = Invader2GDGameLayer
@@ -11342,16 +11932,12 @@ func (this *GD18045GDNode) initFields() {
                 if int(this.GameGlobals.CreationIndex[5]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[5] = 0
                 }
-                Invader2GDGameLayer = this.Resources.Invader2GDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.INVADER2_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[5]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
+                Invader2GDGameLayer = this.Resources.Invader2GDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.INVADER2_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[5]))), gdObject, this.Scale, this.Scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access()))
                 this.GameGlobals.CreationIndex[5] = this.GameGlobals.CreationIndex[5] + 1
             } else {
                 Invader2GDGameLayer = func() IGDGameLayer { value := any(this.Globals.Invader2CacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 Invader2GDGameLayer.SetGDObject(gdObject)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment51">
-<xsl:text>            }
+            }
             var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
             var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
             this.GameGlobals.TempGameLayerArray[5] = Invader2GDGameLayer
@@ -11394,7 +11980,11 @@ func (this *GD18045GDNode) initFields() {
                 }()
                 var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
                 var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
-                var Invader2GDGameLayerList IBasicArrayList = this.Globals.Invader2GDGameLayerList; _ = Invader2GDGameLayerList
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment54">
+<xsl:text>                var Invader2GDGameLayerList IBasicArrayList = this.Globals.Invader2GDGameLayerList; _ = Invader2GDGameLayerList
                 var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(this.GdObjectsFactory.Invader2GDObjectFactory.Get(((this.ImageResources.Invader2Height(0))), ((this.ImageResources.Invader2Height(0))), this.Globals.INVADER2_OBJECT_NAME)); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
                 gdLocal_Invader2.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader2Count).(int) * 64, 88, 6)
                 this.ProcessCreateWithGDObject(gdLocal_Invader2)
@@ -11407,12 +11997,16 @@ func (this *GD18045GDNode) initFields() {
     
 
     func (this *GD18045GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18045GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -11472,7 +12066,7 @@ func (this *GD18067GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -11488,9 +12082,12 @@ func (this *GD18067GDNode) initFields() {
     
 
     func NewGD18067GDNode(outer *GD0Action1GDNodes) *GD18067GDNode {
-        this := &amp;GD18067GDNode{}
+javaObject := new(GD18067GDNode)
+ return JavaInit_NewGD18067GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18067GDNode(this *GD18067GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18067GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18067)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18067)
             this.initFields()
         return this
     }
@@ -11544,12 +12141,16 @@ func (this *GD18067GDNode) initFields() {
     
 
     func (this *GD18067GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18067GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -11574,11 +12175,7 @@ type GD18085GDNode struct {
     GdExtensionGDNodes *GDExtensionGDNodes
     GlobalResources *GDGlobalsGDResources
     GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment52">
-<xsl:text>    Globals *GD0SpecialAnimationGlobals
+    Globals *GD0SpecialAnimationGlobals
     GdObjectsFactory *GD0GDObjectsFactory
     ImageResources *GD0SpecialAnimationImageResources
     Resources *GD0SpecialAnimationGDResources
@@ -11600,7 +12197,7 @@ func (this *GD18085GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -11617,9 +12214,16 @@ func (this *GD18085GDNode) initFields() {
     
 
     func NewGD18085GDNode(outer *GD0Action1GDNodes) *GD18085GDNode {
-        this := &amp;GD18085GDNode{}
+javaObject := new(GD18085GDNode)
+ return JavaInit_NewGD18085GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18085GDNode(this *GD18085GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18085GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18085)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment55">
+<xsl:text>            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18085)
             this.initFields()
         return this
     }
@@ -11660,6 +12264,8 @@ func (this *GD18085GDNode) initFields() {
 
     // throws Exception
     func (this *GD18085GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
             var Invader3GDGameLayer IGDGameLayer; _ = Invader3GDGameLayer
@@ -11667,7 +12273,7 @@ func (this *GD18085GDNode) initFields() {
                 if int(this.GameGlobals.CreationIndex[6]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[6] = 0
                 }
-                Invader3GDGameLayer = this.Resources.Invader3GDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.INVADER3_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[6]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
+                Invader3GDGameLayer = this.Resources.Invader3GDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.INVADER3_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[6]))), gdObject, this.Scale, this.Scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access()))
                 this.GameGlobals.CreationIndex[6] = this.GameGlobals.CreationIndex[6] + 1
             } else {
                 Invader3GDGameLayer = func() IGDGameLayer { value := any(this.Globals.Invader3CacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
@@ -11722,11 +12328,7 @@ func (this *GD18085GDNode) initFields() {
                 var Invader3GDGameLayerList IBasicArrayList = this.Globals.Invader3GDGameLayerList; _ = Invader3GDGameLayerList
                 var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(this.GdObjectsFactory.Invader3GDObjectFactory.Get(((this.ImageResources.Invader3Height(0))), ((this.ImageResources.Invader3Height(0))), this.Globals.INVADER3_OBJECT_NAME)); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
                 gdLocal_Invader3.Set(this.StringUtil.EMPTY_STRING, this.GdUtil.Variable(this.Globals.Invader3Count).(int) * 64, 152, 6)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment53">
-<xsl:text>                this.ProcessCreateWithGDObject(gdLocal_Invader3)
+                this.ProcessCreateWithGDObject(gdLocal_Invader3)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
@@ -11736,12 +12338,16 @@ func (this *GD18085GDNode) initFields() {
     
 
     func (this *GD18085GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18085GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -11776,7 +12382,11 @@ type GD18107GDNode struct {
     GdBehaviorUtil *GDBehaviorUtil
     AbeClientInformation AbeClientInformationInterface
     GdUtil *GDUtil
-    GameGlobals *GDGameGlobals
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment56">
+<xsl:text>    GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
     GlobalResources *GDGlobalsGDResources
     GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
@@ -11801,7 +12411,7 @@ func (this *GD18107GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -11817,9 +12427,12 @@ func (this *GD18107GDNode) initFields() {
     
 
     func NewGD18107GDNode(outer *GD0Action1GDNodes) *GD18107GDNode {
-        this := &amp;GD18107GDNode{}
+javaObject := new(GD18107GDNode)
+ return JavaInit_NewGD18107GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18107GDNode(this *GD18107GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18107GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18107)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18107)
             this.initFields()
         return this
     }
@@ -11873,12 +12486,16 @@ func (this *GD18107GDNode) initFields() {
     
 
     func (this *GD18107GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18107GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -11925,7 +12542,7 @@ func (this *GD18168GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -11942,9 +12559,12 @@ func (this *GD18168GDNode) initFields() {
     
 
     func NewGD18168GDNode(outer *GD0Action1GDNodes) *GD18168GDNode {
-        this := &amp;GD18168GDNode{}
+javaObject := new(GD18168GDNode)
+ return JavaInit_NewGD18168GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18168GDNode(this *GD18168GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18168GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18168)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18168)
             this.initFields()
         return this
     }
@@ -11985,16 +12605,16 @@ func (this *GD18168GDNode) initFields() {
     
 
     func (this *GD18168GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
-</xsl:text>
-</xsl:template>
+gameLayer = JavaDesktopDynamic(gameLayer)
 
-<xsl:template name="fragment54">
-<xsl:text>            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18168GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -12031,7 +12651,11 @@ type GD18338GDNode struct {
 func (this *GD18338GDNode) initFields() {
         this.NullUtil = NullUtil_GetInstance()
         this.ArrayUtil = ArrayUtil_GetInstance()
-        this.StringUtil = StringUtil_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment57">
+<xsl:text>        this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
@@ -12040,7 +12664,7 @@ func (this *GD18338GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -12056,9 +12680,12 @@ func (this *GD18338GDNode) initFields() {
     
 
     func NewGD18338GDNode(outer *GD0Action1GDNodes) *GD18338GDNode {
-        this := &amp;GD18338GDNode{}
+javaObject := new(GD18338GDNode)
+ return JavaInit_NewGD18338GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18338GDNode(this *GD18338GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18338GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18338)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18338)
             this.initFields()
         return this
     }
@@ -12122,12 +12749,16 @@ func (this *GD18338GDNode) initFields() {
     
 
     func (this *GD18338GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18338GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -12173,7 +12804,7 @@ func (this *GD18438GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -12189,9 +12820,12 @@ func (this *GD18438GDNode) initFields() {
     
 
     func NewGD18438GDNode(outer *GD0Action1GDNodes) *GD18438GDNode {
-        this := &amp;GD18438GDNode{}
+javaObject := new(GD18438GDNode)
+ return JavaInit_NewGD18438GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18438GDNode(this *GD18438GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18438GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18438)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18438)
             this.initFields()
         return this
     }
@@ -12230,11 +12864,7 @@ func (this *GD18438GDNode) initFields() {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment55">
-<xsl:text>                        e := Java_ToError(recovered)
+                        e := Java_ToError(recovered)
                         _ = e
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18438, this, this.CommonStrings.PROCESS, e)
                     }
@@ -12251,12 +12881,20 @@ func (this *GD18438GDNode) initFields() {
     
 
     func (this *GD18438GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment58">
+<xsl:text>gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18438GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -12303,7 +12941,7 @@ func (this *GD18506GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -12320,9 +12958,12 @@ func (this *GD18506GDNode) initFields() {
     
 
     func NewGD18506GDNode(outer *GD0Action1GDNodes) *GD18506GDNode {
-        this := &amp;GD18506GDNode{}
+javaObject := new(GD18506GDNode)
+ return JavaInit_NewGD18506GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18506GDNode(this *GD18506GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18506GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18506)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18506)
             this.initFields()
         return this
     }
@@ -12359,6 +13000,8 @@ func (this *GD18506GDNode) initFields() {
 
     // throws Exception
     func (this *GD18506GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
             var BombGDGameLayer IGDGameLayer; _ = BombGDGameLayer
@@ -12366,7 +13009,7 @@ func (this *GD18506GDNode) initFields() {
                 if int(this.GameGlobals.CreationIndex[16]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[16] = 0
                 }
-                BombGDGameLayer = this.Resources.BombGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BOMB_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[16]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
+                BombGDGameLayer = this.Resources.BombGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.BOMB_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[16]))), gdObject, this.Scale, this.Scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access()))
                 this.GameGlobals.CreationIndex[16] = this.GameGlobals.CreationIndex[16] + 1
             } else {
                 BombGDGameLayer = func() IGDGameLayer { value := any(this.Globals.BombCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
@@ -12415,14 +13058,14 @@ func (this *GD18506GDNode) initFields() {
                 var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
                 var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
                 var BombGDGameLayerList IBasicArrayList = this.Globals.BombGDGameLayerList; _ = BombGDGameLayerList
+                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
+                gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader1.X() + (gdLocal_Invader1.WidthValue(nil) / 2), gdLocal_Invader1.Y(), 6)
+                this.ProcessCreateWithGDObject(gdLocal_Bomb)
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment56">
-<xsl:text>                var gdLocal_Bomb *Bomb = func() *Bomb { value := any(this.GdObjectsFactory.BombGDObjectFactory.Get(((this.ImageResources.BombHeight(0))), ((this.ImageResources.BombHeight(0))), this.Globals.BOMB_OBJECT_NAME)); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
-                gdLocal_Bomb.Set(this.StringUtil.EMPTY_STRING, gdLocal_Invader1.X() + (gdLocal_Invader1.WidthValue(nil) / 2), gdLocal_Invader1.Y(), 6)
-                this.ProcessCreateWithGDObject(gdLocal_Bomb)
-                return
+<xsl:template name="fragment59">
+<xsl:text>                return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
@@ -12431,12 +13074,16 @@ func (this *GD18506GDNode) initFields() {
     
 
     func (this *GD18506GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18506GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -12496,7 +13143,7 @@ func (this *GD18528GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -12512,9 +13159,12 @@ func (this *GD18528GDNode) initFields() {
     
 
     func NewGD18528GDNode(outer *GD0Action1GDNodes) *GD18528GDNode {
-        this := &amp;GD18528GDNode{}
+javaObject := new(GD18528GDNode)
+ return JavaInit_NewGD18528GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18528GDNode(this *GD18528GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18528GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18528)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18528)
             this.initFields()
         return this
     }
@@ -12570,12 +13220,16 @@ func (this *GD18528GDNode) initFields() {
     
 
     func (this *GD18528GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18528GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -12621,7 +13275,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -12637,20 +13291,23 @@ func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment60">
+<xsl:text>        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node18556"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node18556"/><xsl:text>)
             this.initFields()
         return this
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) Process() bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment57">
-<xsl:text>            var result bool = true; _ = result
+            var result bool = true; _ = result
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
@@ -12708,12 +13365,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node18556"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -12759,7 +13420,7 @@ func (this *GD18716GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -12775,9 +13436,12 @@ func (this *GD18716GDNode) initFields() {
     
 
     func NewGD18716GDNode(outer *GD0Action1GDNodes) *GD18716GDNode {
-        this := &amp;GD18716GDNode{}
+javaObject := new(GD18716GDNode)
+ return JavaInit_NewGD18716GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18716GDNode(this *GD18716GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18716GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18716)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18716)
             this.initFields()
         return this
     }
@@ -12842,12 +13506,20 @@ func (this *GD18716GDNode) initFields() {
     
 
     func (this *GD18716GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
-            this.ProcessGDObject(gdObject, x, y)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment61">
+<xsl:text>            this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18716GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -12862,11 +13534,7 @@ type GD18895GDNode struct {
     BasicColorUtil *BasicColorUtil
     VirtualKeyboardEventHandler *VirtualKeyboardEventHandler
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment58">
-<xsl:text>    GameTickTimeDelayHelper *GameTickTimeDelayHelper
+    GameTickTimeDelayHelper *GameTickTimeDelayHelper
     GameGlobalsFactory *GameGlobalsFactory
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
@@ -12897,7 +13565,7 @@ func (this *GD18895GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -12913,9 +13581,12 @@ func (this *GD18895GDNode) initFields() {
     
 
     func NewGD18895GDNode(outer *GD0Action1GDNodes) *GD18895GDNode {
-        this := &amp;GD18895GDNode{}
+javaObject := new(GD18895GDNode)
+ return JavaInit_NewGD18895GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18895GDNode(this *GD18895GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18895GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18895)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18895)
             this.initFields()
         return this
     }
@@ -12963,12 +13634,16 @@ func (this *GD18895GDNode) initFields() {
     
 
     func (this *GD18895GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18895GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13014,7 +13689,7 @@ func (this *GD18909GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -13030,9 +13705,12 @@ func (this *GD18909GDNode) initFields() {
     
 
     func NewGD18909GDNode(outer *GD0Action1GDNodes) *GD18909GDNode {
-        this := &amp;GD18909GDNode{}
+javaObject := new(GD18909GDNode)
+ return JavaInit_NewGD18909GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18909GDNode(this *GD18909GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD18909GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18909)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18909)
             this.initFields()
         return this
     }
@@ -13091,7 +13769,11 @@ func (this *GD18909GDNode) initFields() {
                         e := Java_ToError(recovered)
                         _ = e
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_18909, this, this.CommonStrings.PROCESS, e)
-                    }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment62">
+<xsl:text>                    }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
                 return
@@ -13103,12 +13785,16 @@ func (this *GD18909GDNode) initFields() {
     
 
     func (this *GD18909GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD18909GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13124,11 +13810,7 @@ type GD19095GDNode struct {
     VirtualKeyboardEventHandler *VirtualKeyboardEventHandler
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
     GameTickTimeDelayHelper *GameTickTimeDelayHelper
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment59">
-<xsl:text>    GameGlobalsFactory *GameGlobalsFactory
+    GameGlobalsFactory *GameGlobalsFactory
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
     AbeClientInformation AbeClientInformationInterface
@@ -13158,7 +13840,7 @@ func (this *GD19095GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -13174,9 +13856,12 @@ func (this *GD19095GDNode) initFields() {
     
 
     func NewGD19095GDNode(outer *GD0Action1GDNodes) *GD19095GDNode {
-        this := &amp;GD19095GDNode{}
+javaObject := new(GD19095GDNode)
+ return JavaInit_NewGD19095GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19095GDNode(this *GD19095GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19095GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19095)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19095)
             this.initFields()
         return this
     }
@@ -13232,12 +13917,16 @@ func (this *GD19095GDNode) initFields() {
     
 
     func (this *GD19095GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19095GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13283,7 +13972,7 @@ func (this *GD19259GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -13299,9 +13988,12 @@ func (this *GD19259GDNode) initFields() {
     
 
     func NewGD19259GDNode(outer *GD0Action1GDNodes) *GD19259GDNode {
-        this := &amp;GD19259GDNode{}
+javaObject := new(GD19259GDNode)
+ return JavaInit_NewGD19259GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19259GDNode(this *GD19259GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19259GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19259)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19259)
             this.initFields()
         return this
     }
@@ -13329,7 +14021,11 @@ func (this *GD19259GDNode) initFields() {
 
     // throws Exception
     func (this *GD19259GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
-            this.GDNode.ProcessMotionStats(motionGestureEvent)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment63">
+<xsl:text>            this.GDNode.ProcessMotionStats(motionGestureEvent)
             return this.Process()
     }
     
@@ -13355,12 +14051,16 @@ func (this *GD19259GDNode) initFields() {
     
 
     func (this *GD19259GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19259GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13371,11 +14071,7 @@ type GD19277GDNode struct {
     NullUtil *NullUtil
     ArrayUtil *ArrayUtil
     StringUtil *StringUtil
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment60">
-<xsl:text>    TsUtil *TsUtil
+    TsUtil *TsUtil
     BasicColorUtil *BasicColorUtil
     VirtualKeyboardEventHandler *VirtualKeyboardEventHandler
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
@@ -13410,7 +14106,7 @@ func (this *GD19277GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -13426,9 +14122,12 @@ func (this *GD19277GDNode) initFields() {
     
 
     func NewGD19277GDNode(outer *GD0Action1GDNodes) *GD19277GDNode {
-        this := &amp;GD19277GDNode{}
+javaObject := new(GD19277GDNode)
+ return JavaInit_NewGD19277GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19277GDNode(this *GD19277GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19277GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19277)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19277)
             this.initFields()
         return this
     }
@@ -13482,12 +14181,16 @@ func (this *GD19277GDNode) initFields() {
     
 
     func (this *GD19277GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19277GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13533,7 +14236,7 @@ func (this *GD19319GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -13549,9 +14252,12 @@ func (this *GD19319GDNode) initFields() {
     
 
     func NewGD19319GDNode(outer *GD0Action1GDNodes) *GD19319GDNode {
-        this := &amp;GD19319GDNode{}
+javaObject := new(GD19319GDNode)
+ return JavaInit_NewGD19319GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19319GDNode(this *GD19319GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19319GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19319)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19319)
             this.initFields()
         return this
     }
@@ -13569,7 +14275,11 @@ func (this *GD19319GDNode) initFields() {
                     }
                 }()
                 this.Globals.DelayNominator = 200 * this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)
-                return
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment64">
+<xsl:text>                return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
@@ -13605,12 +14315,16 @@ func (this *GD19319GDNode) initFields() {
     
 
     func (this *GD19319GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19319GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13625,11 +14339,7 @@ type GD19337GDNode struct {
     BasicColorUtil *BasicColorUtil
     VirtualKeyboardEventHandler *VirtualKeyboardEventHandler
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment61">
-<xsl:text>    GameTickTimeDelayHelper *GameTickTimeDelayHelper
+    GameTickTimeDelayHelper *GameTickTimeDelayHelper
     GameGlobalsFactory *GameGlobalsFactory
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
@@ -13660,7 +14370,7 @@ func (this *GD19337GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -13676,9 +14386,12 @@ func (this *GD19337GDNode) initFields() {
     
 
     func NewGD19337GDNode(outer *GD0Action1GDNodes) *GD19337GDNode {
-        this := &amp;GD19337GDNode{}
+javaObject := new(GD19337GDNode)
+ return JavaInit_NewGD19337GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19337GDNode(this *GD19337GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19337GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19337)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19337)
             this.initFields()
         return this
     }
@@ -13732,12 +14445,16 @@ func (this *GD19337GDNode) initFields() {
     
 
     func (this *GD19337GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19337GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13783,7 +14500,7 @@ func (this *GD19379GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -13799,9 +14516,12 @@ func (this *GD19379GDNode) initFields() {
     
 
     func NewGD19379GDNode(outer *GD0Action1GDNodes) *GD19379GDNode {
-        this := &amp;GD19379GDNode{}
+javaObject := new(GD19379GDNode)
+ return JavaInit_NewGD19379GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19379GDNode(this *GD19379GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19379GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19379)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19379)
             this.initFields()
         return this
     }
@@ -13814,7 +14534,11 @@ func (this *GD19379GDNode) initFields() {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
-                        _ = e
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment65">
+<xsl:text>                        _ = e
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_19379, this, this.CommonStrings.PROCESS, e)
                     }
                 }()
@@ -13855,12 +14579,16 @@ func (this *GD19379GDNode) initFields() {
     
 
     func (this *GD19379GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19379GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -13879,11 +14607,7 @@ type GD19397GDNode struct {
     GameGlobalsFactory *GameGlobalsFactory
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment62">
-<xsl:text>    AbeClientInformation AbeClientInformationInterface
+    AbeClientInformation AbeClientInformationInterface
     GdUtil *GDUtil
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
@@ -13910,7 +14634,7 @@ func (this *GD19397GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -13926,9 +14650,12 @@ func (this *GD19397GDNode) initFields() {
     
 
     func NewGD19397GDNode(outer *GD0Action1GDNodes) *GD19397GDNode {
-        this := &amp;GD19397GDNode{}
+javaObject := new(GD19397GDNode)
+ return JavaInit_NewGD19397GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19397GDNode(this *GD19397GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19397GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19397)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19397)
             this.initFields()
         return this
     }
@@ -13982,12 +14709,16 @@ func (this *GD19397GDNode) initFields() {
     
 
     func (this *GD19397GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19397GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14033,7 +14764,7 @@ func (this *GD19439GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -14049,10 +14780,17 @@ func (this *GD19439GDNode) initFields() {
     
 
     func NewGD19439GDNode(outer *GD0Action1GDNodes) *GD19439GDNode {
-        this := &amp;GD19439GDNode{}
+javaObject := new(GD19439GDNode)
+ return JavaInit_NewGD19439GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19439GDNode(this *GD19439GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19439GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19439)
-            this.initFields()
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19439)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment66">
+<xsl:text>            this.initFields()
         return this
     }
     
@@ -14105,12 +14843,16 @@ func (this *GD19439GDNode) initFields() {
     
 
     func (this *GD19439GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19439GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14134,11 +14876,7 @@ type GD19457GDNode struct {
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
     GlobalResources *GDGlobalsGDResources
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment63">
-<xsl:text>    GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
+    GdGlobalsObjectsFactory *GDGlobalsGDObjectsFactory
     Globals *GD0SpecialAnimationGlobals
     GdObjectsFactory *GD0GDObjectsFactory
     ImageResources *GD0SpecialAnimationImageResources
@@ -14160,7 +14898,7 @@ func (this *GD19457GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -14176,9 +14914,12 @@ func (this *GD19457GDNode) initFields() {
     
 
     func NewGD19457GDNode(outer *GD0Action1GDNodes) *GD19457GDNode {
-        this := &amp;GD19457GDNode{}
+javaObject := new(GD19457GDNode)
+ return JavaInit_NewGD19457GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19457GDNode(this *GD19457GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19457GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19457)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19457)
             this.initFields()
         return this
     }
@@ -14232,12 +14973,16 @@ func (this *GD19457GDNode) initFields() {
     
 
     func (this *GD19457GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19457GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14283,7 +15028,7 @@ func (this *GD19499GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -14295,13 +15040,20 @@ func (this *GD19499GDNode) initFields() {
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
         this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19499 = "B: Action nodeId=N85035 - 19499 type=ModVarScene parameters=delayNominator,=,500 * this.gdUtil.GlobalVariable(this.gameGlobals.difficultyNominator) / this.gdUtil.GlobalVariable(this.gameGlobals.defaultDenominator),"
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment67">
+<xsl:text>}
     
 
     func NewGD19499GDNode(outer *GD0Action1GDNodes) *GD19499GDNode {
-        this := &amp;GD19499GDNode{}
+javaObject := new(GD19499GDNode)
+ return JavaInit_NewGD19499GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19499GDNode(this *GD19499GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19499GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19499)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19499)
             this.initFields()
         return this
     }
@@ -14355,12 +15107,16 @@ func (this *GD19499GDNode) initFields() {
     
 
     func (this *GD19499GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19499GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14388,11 +15144,7 @@ type GD19517GDNode struct {
     Globals *GD0SpecialAnimationGlobals
     GdObjectsFactory *GD0GDObjectsFactory
     ImageResources *GD0SpecialAnimationImageResources
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment64">
-<xsl:text>    Resources *GD0SpecialAnimationGDResources
+    Resources *GD0SpecialAnimationGDResources
     Scale float32
     ACTION_AS_STRING_19517 string
 }
@@ -14410,7 +15162,7 @@ func (this *GD19517GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -14426,9 +15178,12 @@ func (this *GD19517GDNode) initFields() {
     
 
     func NewGD19517GDNode(outer *GD0Action1GDNodes) *GD19517GDNode {
-        this := &amp;GD19517GDNode{}
+javaObject := new(GD19517GDNode)
+ return JavaInit_NewGD19517GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19517GDNode(this *GD19517GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19517GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19517)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19517)
             this.initFields()
         return this
     }
@@ -14482,12 +15237,16 @@ func (this *GD19517GDNode) initFields() {
     
 
     func (this *GD19517GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19517GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14533,7 +15292,7 @@ func (this *GD19578GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -14542,16 +15301,23 @@ func (this *GD19578GDNode) initFields() {
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
-        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment68">
+<xsl:text>        this.Resources = GD0SpecialAnimationGDResources_GetInstance()
         this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_19578 = "B: Action nodeId=N85114 - 19578 type=ShowLayer parameters=,Overlay,"
 }
     
 
     func NewGD19578GDNode(outer *GD0Action1GDNodes) *GD19578GDNode {
-        this := &amp;GD19578GDNode{}
+javaObject := new(GD19578GDNode)
+ return JavaInit_NewGD19578GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19578GDNode(this *GD19578GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19578GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19578)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19578)
             this.initFields()
         return this
     }
@@ -14592,12 +15358,16 @@ func (this *GD19578GDNode) initFields() {
     
 
     func (this *GD19578GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19578GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14643,14 +15413,10 @@ func (this *GD19606GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment65">
-<xsl:text>        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
@@ -14663,9 +15429,12 @@ func (this *GD19606GDNode) initFields() {
     
 
     func NewGD19606GDNode(outer *GD0Action1GDNodes) *GD19606GDNode {
-        this := &amp;GD19606GDNode{}
+javaObject := new(GD19606GDNode)
+ return JavaInit_NewGD19606GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19606GDNode(this *GD19606GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19606GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19606)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19606)
             this.initFields()
         return this
     }
@@ -14729,12 +15498,16 @@ func (this *GD19606GDNode) initFields() {
     
 
     func (this *GD19606GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19606GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -14780,8 +15553,12 @@ func (this *GD19699GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-        this.GdUtil = GDUtil_GetInstance()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment69">
+<xsl:text>        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -14796,9 +15573,12 @@ func (this *GD19699GDNode) initFields() {
     
 
     func NewGD19699GDNode(outer *GD0Action1GDNodes) *GD19699GDNode {
-        this := &amp;GD19699GDNode{}
+javaObject := new(GD19699GDNode)
+ return JavaInit_NewGD19699GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19699GDNode(this *GD19699GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19699GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19699)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19699)
             this.initFields()
         return this
     }
@@ -14867,16 +15647,16 @@ func (this *GD19699GDNode) initFields() {
     
 
     func (this *GD19699GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment66">
-<xsl:text>    }
+    }
     
 
     func (this *GD19699GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -14922,7 +15702,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) in
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -14938,9 +15718,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode(outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node19766"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node19766"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -14977,7 +15760,11 @@ func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) in
 
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
-            this.GDNode.ProcessMotionStats(motionGestureEvent)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment70">
+<xsl:text>            this.GDNode.ProcessMotionStats(motionGestureEvent)
             return this.Process()
     }
     
@@ -15009,12 +15796,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) in
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD</xsl:text><xsl:value-of select="$node19766"/><xsl:text>GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -15060,7 +15851,7 @@ func (this *GD19855GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -15076,9 +15867,12 @@ func (this *GD19855GDNode) initFields() {
     
 
     func NewGD19855GDNode(outer *GD0Action1GDNodes) *GD19855GDNode {
-        this := &amp;GD19855GDNode{}
+javaObject := new(GD19855GDNode)
+ return JavaInit_NewGD19855GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19855GDNode(this *GD19855GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19855GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19855)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19855)
             this.initFields()
         return this
     }
@@ -15087,11 +15881,7 @@ func (this *GD19855GDNode) initFields() {
     // throws Exception
     func (this *GD19855GDNode) Process() bool {
             this.GDNode.ProcessStats()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment67">
-<xsl:text>            if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
+            if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
@@ -15153,12 +15943,16 @@ func (this *GD19855GDNode) initFields() {
     
 
     func (this *GD19855GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19855GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -15204,13 +15998,17 @@ func (this *GD19948GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
-        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment71">
+<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
@@ -15220,9 +16018,12 @@ func (this *GD19948GDNode) initFields() {
     
 
     func NewGD19948GDNode(outer *GD0Action1GDNodes) *GD19948GDNode {
-        this := &amp;GD19948GDNode{}
+javaObject := new(GD19948GDNode)
+ return JavaInit_NewGD19948GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19948GDNode(this *GD19948GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD19948GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19948)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19948)
             this.initFields()
         return this
     }
@@ -15291,12 +16092,16 @@ func (this *GD19948GDNode) initFields() {
     
 
     func (this *GD19948GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD19948GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -15333,11 +16138,7 @@ type GD20168GDNode struct {
 func (this *GD20168GDNode) initFields() {
         this.NullUtil = NullUtil_GetInstance()
         this.ArrayUtil = ArrayUtil_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment68">
-<xsl:text>        this.StringUtil = StringUtil_GetInstance()
+        this.StringUtil = StringUtil_GetInstance()
         this.TsUtil = TsUtil_GetInstance()
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
@@ -15346,7 +16147,7 @@ func (this *GD20168GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -15362,9 +16163,12 @@ func (this *GD20168GDNode) initFields() {
     
 
     func NewGD20168GDNode(outer *GD0Action1GDNodes) *GD20168GDNode {
-        this := &amp;GD20168GDNode{}
+javaObject := new(GD20168GDNode)
+ return JavaInit_NewGD20168GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20168GDNode(this *GD20168GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20168GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20168)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20168)
             this.initFields()
         return this
     }
@@ -15421,7 +16225,11 @@ func (this *GD20168GDNode) initFields() {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
-                        e := Java_ToError(recovered)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment72">
+<xsl:text>                        e := Java_ToError(recovered)
                         _ = e
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20168, this, this.CommonStrings.PROCESS, e)
                     }
@@ -15440,12 +16248,16 @@ func (this *GD20168GDNode) initFields() {
     
 
     func (this *GD20168GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20168GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -15491,7 +16303,7 @@ func (this *GD20196GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -15507,9 +16319,12 @@ func (this *GD20196GDNode) initFields() {
     
 
     func NewGD20196GDNode(outer *GD0Action1GDNodes) *GD20196GDNode {
-        this := &amp;GD20196GDNode{}
+javaObject := new(GD20196GDNode)
+ return JavaInit_NewGD20196GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20196GDNode(this *GD20196GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20196GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20196)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20196)
             this.initFields()
         return this
     }
@@ -15552,11 +16367,7 @@ func (this *GD20196GDNode) initFields() {
                         _ = e
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_20196, this, this.CommonStrings.PROCESS, e)
                     }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment69">
-<xsl:text>                }()
+                }()
                 var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
                 var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
                 var EnemyGDGameLayer IGDGameLayer = gameLayerArray[25]; _ = EnemyGDGameLayer
@@ -15571,12 +16382,16 @@ func (this *GD20196GDNode) initFields() {
     
 
     func (this *GD20196GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20196GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -15622,7 +16437,7 @@ func (this *GD20296GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -15638,9 +16453,16 @@ func (this *GD20296GDNode) initFields() {
     
 
     func NewGD20296GDNode(outer *GD0Action1GDNodes) *GD20296GDNode {
-        this := &amp;GD20296GDNode{}
+javaObject := new(GD20296GDNode)
+ return JavaInit_NewGD20296GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20296GDNode(this *GD20296GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20296GDNode {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment73">
+<xsl:text>        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20296)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20296)
             this.initFields()
         return this
     }
@@ -15716,12 +16538,16 @@ func (this *GD20296GDNode) initFields() {
     
 
     func (this *GD20296GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20296GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -15767,17 +16593,13 @@ func (this *GD20328GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
         this.GdGlobalsObjectsFactory = GDGlobalsGDObjectsFactory_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment70">
-<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
         this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
@@ -15787,9 +16609,12 @@ func (this *GD20328GDNode) initFields() {
     
 
     func NewGD20328GDNode(outer *GD0Action1GDNodes) *GD20328GDNode {
-        this := &amp;GD20328GDNode{}
+javaObject := new(GD20328GDNode)
+ return JavaInit_NewGD20328GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20328GDNode(this *GD20328GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20328GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20328)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20328)
             this.initFields()
         return this
     }
@@ -15860,15 +16685,23 @@ func (this *GD20328GDNode) initFields() {
     
 
     func (this *GD20328GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20328GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
+</xsl:text>
+</xsl:template>
 
+<xsl:template name="fragment74">
+<xsl:text>
 //Action - GDNode - for Condition totalRecursions=0 eventPosition=23 conditionEventPosition= 
 type GD20378GDNode struct {
     Outer *GD0Action1GDNodes
@@ -15911,7 +16744,7 @@ func (this *GD20378GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -15927,9 +16760,12 @@ func (this *GD20378GDNode) initFields() {
     
 
     func NewGD20378GDNode(outer *GD0Action1GDNodes) *GD20378GDNode {
-        this := &amp;GD20378GDNode{}
+javaObject := new(GD20378GDNode)
+ return JavaInit_NewGD20378GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20378GDNode(this *GD20378GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20378GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20378)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20378)
             this.initFields()
         return this
     }
@@ -16005,16 +16841,16 @@ func (this *GD20378GDNode) initFields() {
     
 
     func (this *GD20378GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment71">
-<xsl:text>    }
+    }
     
 
     func (this *GD20378GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -16060,7 +16896,7 @@ func (this *GD20406GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -16076,9 +16912,12 @@ func (this *GD20406GDNode) initFields() {
     
 
     func NewGD20406GDNode(outer *GD0Action1GDNodes) *GD20406GDNode {
-        this := &amp;GD20406GDNode{}
+javaObject := new(GD20406GDNode)
+ return JavaInit_NewGD20406GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20406GDNode(this *GD20406GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20406GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20406)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20406)
             this.initFields()
         return this
     }
@@ -16086,7 +16925,11 @@ func (this *GD20406GDNode) initFields() {
 
     // throws Exception
     func (this *GD20406GDNode) Process() bool {
-            this.GDNode.ProcessStats()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment75">
+<xsl:text>            this.GDNode.ProcessStats()
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
@@ -16149,12 +16992,16 @@ func (this *GD20406GDNode) initFields() {
     
 
     func (this *GD20406GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20406GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -16200,7 +17047,7 @@ func (this *GD20437GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -16216,9 +17063,12 @@ func (this *GD20437GDNode) initFields() {
     
 
     func NewGD20437GDNode(outer *GD0Action1GDNodes) *GD20437GDNode {
-        this := &amp;GD20437GDNode{}
+javaObject := new(GD20437GDNode)
+ return JavaInit_NewGD20437GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20437GDNode(this *GD20437GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20437GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20437)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20437)
             this.initFields()
         return this
     }
@@ -16243,11 +17093,7 @@ func (this *GD20437GDNode) initFields() {
                     BulletGDGameLayer = func() IGDGameLayer { value := any(BulletGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                     gdLocal_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }()
                     gdLocal_Bullet.SetY(float64(gdLocal_Bullet.YP) - (340.0 * this.GdUtil.TimeDelta()) * float64(this.GdUtil.GlobalVariable(this.GameGlobals.DifficultyNominator).(int)) / float64(this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)))
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment72">
-<xsl:text>                    BulletGDGameLayer.UpdatePosition()
+                    BulletGDGameLayer.UpdatePosition()
                 }
                 return
             }(); tryControl1 == 1 {
@@ -16287,12 +17133,16 @@ func (this *GD20437GDNode) initFields() {
     
 
     func (this *GD20437GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20437GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetY(y)
     }
 
@@ -16308,7 +17158,11 @@ type GD20478GDNode struct {
     VirtualKeyboardEventHandler *VirtualKeyboardEventHandler
     SmallBasicColorCacheFactory *SmallBasicColorCacheFactory
     GameTickTimeDelayHelper *GameTickTimeDelayHelper
-    GameGlobalsFactory *GameGlobalsFactory
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment76">
+<xsl:text>    GameGlobalsFactory *GameGlobalsFactory
     GdStrings *GDStrings
     GdBehaviorUtil *GDBehaviorUtil
     AbeClientInformation AbeClientInformationInterface
@@ -16338,7 +17192,7 @@ func (this *GD20478GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -16354,9 +17208,12 @@ func (this *GD20478GDNode) initFields() {
     
 
     func NewGD20478GDNode(outer *GD0Action1GDNodes) *GD20478GDNode {
-        this := &amp;GD20478GDNode{}
+javaObject := new(GD20478GDNode)
+ return JavaInit_NewGD20478GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20478GDNode(this *GD20478GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20478GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20478)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20478)
             this.initFields()
         return this
     }
@@ -16428,12 +17285,16 @@ func (this *GD20478GDNode) initFields() {
     
 
     func (this *GD20478GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20478GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -16479,12 +17340,8 @@ func (this *GD20525GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment73">
-<xsl:text>        this.GdUtil = GDUtil_GetInstance()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -16499,9 +17356,12 @@ func (this *GD20525GDNode) initFields() {
     
 
     func NewGD20525GDNode(outer *GD0Action1GDNodes) *GD20525GDNode {
-        this := &amp;GD20525GDNode{}
+javaObject := new(GD20525GDNode)
+ return JavaInit_NewGD20525GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20525GDNode(this *GD20525GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20525GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20525)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20525)
             this.initFields()
         return this
     }
@@ -16524,7 +17384,11 @@ func (this *GD20525GDNode) initFields() {
                 var gdLocal_Bomb *Bomb; _ = gdLocal_Bomb
                 for index2 := int(0); index2 &lt; size2; index2++ {
                     BombGDGameLayer = func() IGDGameLayer { value := any(BombGDGameLayerList.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
-                    gdLocal_Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment77">
+<xsl:text>                    gdLocal_Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }()
                     gdLocal_Bomb.SetY(float64(gdLocal_Bomb.YP) + 180.0 * this.GdUtil.TimeDelta())
                     BombGDGameLayer.UpdatePosition()
                 }
@@ -16566,12 +17430,16 @@ func (this *GD20525GDNode) initFields() {
     
 
     func (this *GD20525GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20525GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetY(y)
     }
 
@@ -16617,7 +17485,7 @@ func (this *GD20566GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -16633,9 +17501,12 @@ func (this *GD20566GDNode) initFields() {
     
 
     func NewGD20566GDNode(outer *GD0Action1GDNodes) *GD20566GDNode {
-        this := &amp;GD20566GDNode{}
+javaObject := new(GD20566GDNode)
+ return JavaInit_NewGD20566GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20566GDNode(this *GD20566GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20566GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20566)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20566)
             this.initFields()
         return this
     }
@@ -16707,17 +17578,17 @@ func (this *GD20566GDNode) initFields() {
     
 
     func (this *GD20566GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20566GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
-</xsl:text>
-</xsl:template>
+gdObject = JavaDesktopDynamic(gdObject)
 
-<xsl:template name="fragment74">
-<xsl:text>            panic(errors.New(fmt.Sprint()))
+            panic(errors.New(fmt.Sprint()))
     }
 
 //Action - GDNode - for Condition totalRecursions=0 eventPosition=27 conditionEventPosition= 
@@ -16762,8 +17633,12 @@ func (this *GD20627GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-        this.GdUtil = GDUtil_GetInstance()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment78">
+<xsl:text>        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -16778,9 +17653,12 @@ func (this *GD20627GDNode) initFields() {
     
 
     func NewGD20627GDNode(outer *GD0Action1GDNodes) *GD20627GDNode {
-        this := &amp;GD20627GDNode{}
+javaObject := new(GD20627GDNode)
+ return JavaInit_NewGD20627GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20627GDNode(this *GD20627GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20627GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20627)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20627)
             this.initFields()
         return this
     }
@@ -16856,12 +17734,16 @@ func (this *GD20627GDNode) initFields() {
     
 
     func (this *GD20627GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20627GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -16907,7 +17789,7 @@ func (this *GD20655GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -16923,9 +17805,12 @@ func (this *GD20655GDNode) initFields() {
     
 
     func NewGD20655GDNode(outer *GD0Action1GDNodes) *GD20655GDNode {
-        this := &amp;GD20655GDNode{}
+javaObject := new(GD20655GDNode)
+ return JavaInit_NewGD20655GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20655GDNode(this *GD20655GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20655GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20655)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20655)
             this.initFields()
         return this
     }
@@ -16949,11 +17834,7 @@ func (this *GD20655GDNode) initFields() {
             }
             return true
     }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment75">
-<xsl:text>    
+    
 
     // throws Exception
     func (this *GD20655GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
@@ -16981,18 +17862,26 @@ func (this *GD20655GDNode) initFields() {
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
-            }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment79">
+<xsl:text>            }
             return true
     }
     
 
     func (this *GD20655GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20655GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -17039,7 +17928,7 @@ func (this *GD20767GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -17056,9 +17945,12 @@ func (this *GD20767GDNode) initFields() {
     
 
     func NewGD20767GDNode(outer *GD0Action1GDNodes) *GD20767GDNode {
-        this := &amp;GD20767GDNode{}
+javaObject := new(GD20767GDNode)
+ return JavaInit_NewGD20767GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20767GDNode(this *GD20767GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20767GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20767)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20767)
             this.initFields()
         return this
     }
@@ -17091,6 +17983,8 @@ func (this *GD20767GDNode) initFields() {
 
     // throws Exception
     func (this *GD20767GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this.GDNode.ProcessCreateStats(gdObject)
             var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
             var UFOGDGameLayer IGDGameLayer; _ = UFOGDGameLayer
@@ -17098,7 +17992,7 @@ func (this *GD20767GDNode) initFields() {
                 if int(this.GameGlobals.CreationIndex[15]) == Integer_MAX_VALUE {
                     this.GameGlobals.CreationIndex[15] = 0
                 }
-                UFOGDGameLayer = this.Resources.UFOGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.UFO_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[15]))), gdObject, this.Scale, this.Scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS)
+                UFOGDGameLayer = this.Resources.UFOGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.UFO_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(int(this.GameGlobals.CreationIndex[15]))), gdObject, this.Scale, this.Scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access()))
                 this.GameGlobals.CreationIndex[15] = this.GameGlobals.CreationIndex[15] + 1
             } else {
                 UFOGDGameLayer = func() IGDGameLayer { value := any(this.Globals.UFOCacheGDGameLayerList.RemoveAt(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
@@ -17155,16 +18049,16 @@ func (this *GD20767GDNode) initFields() {
     
 
     func (this *GD20767GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
-            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
-</xsl:text>
-</xsl:template>
+gameLayer = JavaDesktopDynamic(gameLayer)
 
-<xsl:template name="fragment76">
-<xsl:text>            this.ProcessGDObject(gdObject, x, y)
+            var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
+            this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20767GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
     
@@ -17183,7 +18077,11 @@ func (this *GD20767GDNode) initFields() {
     }
 
 //Action - GDNode - for Condition totalRecursions=1 eventPosition=1 conditionEventPosition=29 
-type GD20789GDNode struct {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment80">
+<xsl:text>type GD20789GDNode struct {
     Outer *GD0Action1GDNodes
     GDNode
     NullUtil *NullUtil
@@ -17224,7 +18122,7 @@ func (this *GD20789GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -17240,9 +18138,12 @@ func (this *GD20789GDNode) initFields() {
     
 
     func NewGD20789GDNode(outer *GD0Action1GDNodes) *GD20789GDNode {
-        this := &amp;GD20789GDNode{}
+javaObject := new(GD20789GDNode)
+ return JavaInit_NewGD20789GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20789GDNode(this *GD20789GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20789GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20789)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20789)
             this.initFields()
         return this
     }
@@ -17290,12 +18191,16 @@ func (this *GD20789GDNode) initFields() {
     
 
     func (this *GD20789GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20789GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -17341,7 +18246,7 @@ func (this *GD20847GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -17357,9 +18262,12 @@ func (this *GD20847GDNode) initFields() {
     
 
     func NewGD20847GDNode(outer *GD0Action1GDNodes) *GD20847GDNode {
-        this := &amp;GD20847GDNode{}
+javaObject := new(GD20847GDNode)
+ return JavaInit_NewGD20847GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20847GDNode(this *GD20847GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20847GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20847)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20847)
             this.initFields()
         return this
     }
@@ -17413,11 +18321,7 @@ func (this *GD20847GDNode) initFields() {
     func (this *GD20847GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment77">
-<xsl:text>                defer func() {
+                defer func() {
                     if recovered := recover(); recovered != nil {
                         e := Java_ToError(recovered)
                         _ = e
@@ -17431,15 +18335,23 @@ func (this *GD20847GDNode) initFields() {
             }
             return true
     }
-    
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment81">
+<xsl:text>    
 
     func (this *GD20847GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20847GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -17485,7 +18397,7 @@ func (this *GD20915GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -17501,9 +18413,12 @@ func (this *GD20915GDNode) initFields() {
     
 
     func NewGD20915GDNode(outer *GD0Action1GDNodes) *GD20915GDNode {
-        this := &amp;GD20915GDNode{}
+javaObject := new(GD20915GDNode)
+ return JavaInit_NewGD20915GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20915GDNode(this *GD20915GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20915GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20915)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20915)
             this.initFields()
         return this
     }
@@ -17579,12 +18494,16 @@ func (this *GD20915GDNode) initFields() {
     
 
     func (this *GD20915GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20915GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -17630,7 +18549,7 @@ func (this *GD20929GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -17642,17 +18561,20 @@ func (this *GD20929GDNode) initFields() {
         this.Resources = GD0SpecialAnimationGDResources_GetInstance()
         this.Scale = GD0LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_20929 = "B: Action nodeId=N86465 - 20929 type=ModVarGlobal parameters=scoreLong,+,200000,"
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment78">
-<xsl:text>}
+}
     
 
     func NewGD20929GDNode(outer *GD0Action1GDNodes) *GD20929GDNode {
-        this := &amp;GD20929GDNode{}
+javaObject := new(GD20929GDNode)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment82">
+<xsl:text> return JavaInit_NewGD20929GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20929GDNode(this *GD20929GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20929GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20929)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20929)
             this.initFields()
         return this
     }
@@ -17702,12 +18624,16 @@ func (this *GD20929GDNode) initFields() {
     
 
     func (this *GD20929GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20929GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -17753,7 +18679,7 @@ func (this *GD20947GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -17769,9 +18695,12 @@ func (this *GD20947GDNode) initFields() {
     
 
     func NewGD20947GDNode(outer *GD0Action1GDNodes) *GD20947GDNode {
-        this := &amp;GD20947GDNode{}
+javaObject := new(GD20947GDNode)
+ return JavaInit_NewGD20947GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20947GDNode(this *GD20947GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20947GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20947)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20947)
             this.initFields()
         return this
     }
@@ -17829,12 +18758,16 @@ func (this *GD20947GDNode) initFields() {
     
 
     func (this *GD20947GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20947GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -17875,17 +18808,17 @@ func (this *GD20965GDNode) initFields() {
         this.TsUtil = TsUtil_GetInstance()
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
-        this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment83">
+<xsl:text>        this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
         this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment79">
-<xsl:text>        this.GdUtil = GDUtil_GetInstance()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -17900,9 +18833,12 @@ func (this *GD20965GDNode) initFields() {
     
 
     func NewGD20965GDNode(outer *GD0Action1GDNodes) *GD20965GDNode {
-        this := &amp;GD20965GDNode{}
+javaObject := new(GD20965GDNode)
+ return JavaInit_NewGD20965GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20965GDNode(this *GD20965GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD20965GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20965)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20965)
             this.initFields()
         return this
     }
@@ -17973,12 +18909,16 @@ func (this *GD20965GDNode) initFields() {
     
 
     func (this *GD20965GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD20965GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -18024,7 +18964,7 @@ func (this *GD21037GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -18040,9 +18980,12 @@ func (this *GD21037GDNode) initFields() {
     
 
     func NewGD21037GDNode(outer *GD0Action1GDNodes) *GD21037GDNode {
-        this := &amp;GD21037GDNode{}
+javaObject := new(GD21037GDNode)
+ return JavaInit_NewGD21037GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD21037GDNode(this *GD21037GDNode, javaSelf any, outer *GD0Action1GDNodes) *GD21037GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(21037)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 21037)
             this.initFields()
         return this
     }
@@ -18098,7 +19041,11 @@ func (this *GD21037GDNode) initFields() {
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
-                return
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment84">
+<xsl:text>                return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
@@ -18107,19 +19054,31 @@ func (this *GD21037GDNode) initFields() {
     
 
     func (this *GD21037GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD21037GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
+
+var GD0Action1GDNodes_classInit JavaClassInit
+func GD0Action1GDNodes_EnsureInitialized() {
+GD0Action1GDNodes_classInit.Ensure(func() {
+GD0Action1GDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Action1GDNodes_Instance_Access() *any { GD0Action1GDNodes_EnsureInitialized(); return &amp;GD0Action1GDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment80">
+<xsl:template name="fragment85">
 <xsl:text>/*
  *objectsGroupsAsString=,
  */
@@ -18188,7 +19147,7 @@ type GD1Action0GDNodes struct {
     NODE_22440 *GD22440GDNode
 }
 
-var GD1Action0GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1Action0GDNodes_Instance any 
 
 func (this *GD1Action0GDNodes) initFields() {
     this.NullUtil = NullUtil_GetInstance()
@@ -18214,7 +19173,7 @@ func (this *GD1Action0GDNodes) initFields() {
     this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
     this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
     this.Resources = GD1SpecialAnimationGDResources_GetInstance()
-    this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+    this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
     this.Scale = GD1LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0)
@@ -18225,17 +19184,24 @@ func (this *GD1Action0GDNodes) initFields() {
 }
 
 func NewGD1Action0GDNodes() *GD1Action0GDNodes {
-    this := &amp;GD1Action0GDNodes{}
+javaObject := new(GD1Action0GDNodes)
+ return JavaInit_NewGD1Action0GDNodes(javaObject, javaObject) }
+func JavaInit_NewGD1Action0GDNodes(this *GD1Action0GDNodes, javaSelf any) *GD1Action0GDNodes {
+GD1Action0GDNodes_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GD1Action0GDNodes_GetInstance() *GD1Action0GDNodes {
-        if GD1Action0GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1Action0GDNodes_Instance = NewGD1Action0GDNodes()
+GD1Action0GDNodes_EnsureInitialized()
+
+        if (*GD1Action0GDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1Action0GDNodes_Instance_Access()) = NewGD1Action0GDNodes()
         }
-        return func() *GD1Action0GDNodes { value := any(GD1Action0GDNodes_Instance); if value == nil { var zero *GD1Action0GDNodes; return zero }; return value.(*GD1Action0GDNodes) }()
+        return func() *GD1Action0GDNodes { value := any((*GD1Action0GDNodes_Instance_Access())); if value == nil { var zero *GD1Action0GDNodes; return zero }; return value.(*GD1Action0GDNodes) }()
 }
 
 //Action - GDNode - for Condition totalRecursions=0 eventPosition=1 conditionEventPosition= 
@@ -18280,7 +19246,7 @@ func (this *GD22284GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -18296,9 +19262,12 @@ func (this *GD22284GDNode) initFields() {
     
 
     func NewGD22284GDNode(outer *GD1Action0GDNodes) *GD22284GDNode {
-        this := &amp;GD22284GDNode{}
+javaObject := new(GD22284GDNode)
+ return JavaInit_NewGD22284GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD22284GDNode(this *GD22284GDNode, javaSelf any, outer *GD1Action0GDNodes) *GD22284GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(22284)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 22284)
             this.initFields()
         return this
     }
@@ -18356,27 +19325,31 @@ func (this *GD22284GDNode) initFields() {
                 }
                 var TitleGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(TitleGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = TitleGDGameLayer
                 var gdLocal_Title *Title = func() *Title { value := any(TitleGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Title; return zero }; return value.(*Title) }(); _ = gdLocal_Title
-                gdLocal_Title.SetX((this.GdUtil.SceneWindowWidth() / 2) - (gdLocal_Title.WidthValue(nil) / 2))
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment86">
+<xsl:text>                gdLocal_Title.SetX((this.GdUtil.SceneWindowWidth() / 2) - (gdLocal_Title.WidthValue(nil) / 2))
                 TitleGDGameLayer.UpdatePosition()
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
             return true
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment81">
-<xsl:text>    }
+    }
     
 
     func (this *GD22284GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD22284GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -18422,7 +19395,7 @@ func (this *GD22302GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -18438,9 +19411,12 @@ func (this *GD22302GDNode) initFields() {
     
 
     func NewGD22302GDNode(outer *GD1Action0GDNodes) *GD22302GDNode {
-        this := &amp;GD22302GDNode{}
+javaObject := new(GD22302GDNode)
+ return JavaInit_NewGD22302GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD22302GDNode(this *GD22302GDNode, javaSelf any, outer *GD1Action0GDNodes) *GD22302GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(22302)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 22302)
             this.initFields()
         return this
     }
@@ -18509,12 +19485,16 @@ func (this *GD22302GDNode) initFields() {
     
 
     func (this *GD22302GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD22302GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -18560,7 +19540,7 @@ func (this *GD22320GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -18572,13 +19552,20 @@ func (this *GD22320GDNode) initFields() {
         this.Resources = GD1SpecialAnimationGDResources_GetInstance()
         this.Scale = GD1LayoutUtil_GetInstance().Scale
         this.ACTION_AS_STRING_22320 = "B: Action nodeId=N87856 - 22320 type=SetX parameters=Instruction1b,=,(this.gdUtil.SceneWindowWidth() / 2) - (Instruction1b.Width(null) / 2),"
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment87">
+<xsl:text>}
     
 
     func NewGD22320GDNode(outer *GD1Action0GDNodes) *GD22320GDNode {
-        this := &amp;GD22320GDNode{}
+javaObject := new(GD22320GDNode)
+ return JavaInit_NewGD22320GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD22320GDNode(this *GD22320GDNode, javaSelf any, outer *GD1Action0GDNodes) *GD22320GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(22320)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 22320)
             this.initFields()
         return this
     }
@@ -18589,11 +19576,7 @@ func (this *GD22320GDNode) initFields() {
             if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                 defer func() {
                     if recovered := recover(); recovered != nil {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment82">
-<xsl:text>                        e := Java_ToError(recovered)
+                        e := Java_ToError(recovered)
                         _ = e
                 this.LogUtil.Put(this.CommonStrings.EXCEPTION_LABEL + this.ACTION_AS_STRING_22320, this, this.CommonStrings.PROCESS, e)
                     }
@@ -18651,12 +19634,16 @@ func (this *GD22320GDNode) initFields() {
     
 
     func (this *GD22320GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD22320GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -18702,7 +19689,7 @@ func (this *GD22440GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -18718,9 +19705,12 @@ func (this *GD22440GDNode) initFields() {
     
 
     func NewGD22440GDNode(outer *GD1Action0GDNodes) *GD22440GDNode {
-        this := &amp;GD22440GDNode{}
+javaObject := new(GD22440GDNode)
+ return JavaInit_NewGD22440GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD22440GDNode(this *GD22440GDNode, javaSelf any, outer *GD1Action0GDNodes) *GD22440GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(22440)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 22440)
             this.initFields()
         return this
     }
@@ -18785,19 +19775,35 @@ func (this *GD22440GDNode) initFields() {
     
 
     func (this *GD22440GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment88">
+<xsl:text>gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD22440GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
+
+var GD1Action0GDNodes_classInit JavaClassInit
+func GD1Action0GDNodes_EnsureInitialized() {
+GD1Action0GDNodes_classInit.Ensure(func() {
+GD1Action0GDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1Action0GDNodes_Instance_Access() *any { GD1Action0GDNodes_EnsureInitialized(); return &amp;GD1Action0GDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment83">
+<xsl:template name="fragment89">
 <xsl:text>/*
  *objectsGroupsAsString=,
  */
@@ -18865,7 +19871,7 @@ type GD1Action1GDNodes struct {
     NODE_22406 *GD22406GDNode
 }
 
-var GD1Action1GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1Action1GDNodes_Instance any 
 
 func (this *GD1Action1GDNodes) initFields() {
     this.NullUtil = NullUtil_GetInstance()
@@ -18891,7 +19897,7 @@ func (this *GD1Action1GDNodes) initFields() {
     this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
     this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
     this.Resources = GD1SpecialAnimationGDResources_GetInstance()
-    this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+    this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
     this.Scale = GD1LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0)
@@ -18901,17 +19907,24 @@ func (this *GD1Action1GDNodes) initFields() {
 }
 
 func NewGD1Action1GDNodes() *GD1Action1GDNodes {
-    this := &amp;GD1Action1GDNodes{}
+javaObject := new(GD1Action1GDNodes)
+ return JavaInit_NewGD1Action1GDNodes(javaObject, javaObject) }
+func JavaInit_NewGD1Action1GDNodes(this *GD1Action1GDNodes, javaSelf any) *GD1Action1GDNodes {
+GD1Action1GDNodes_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GD1Action1GDNodes_GetInstance() *GD1Action1GDNodes {
-        if GD1Action1GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1Action1GDNodes_Instance = NewGD1Action1GDNodes()
+GD1Action1GDNodes_EnsureInitialized()
+
+        if (*GD1Action1GDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1Action1GDNodes_Instance_Access()) = NewGD1Action1GDNodes()
         }
-        return func() *GD1Action1GDNodes { value := any(GD1Action1GDNodes_Instance); if value == nil { var zero *GD1Action1GDNodes; return zero }; return value.(*GD1Action1GDNodes) }()
+        return func() *GD1Action1GDNodes { value := any((*GD1Action1GDNodes_Instance_Access())); if value == nil { var zero *GD1Action1GDNodes; return zero }; return value.(*GD1Action1GDNodes) }()
 }
 
 //Action - GDNode - for Condition totalRecursions=0 eventPosition=1 conditionEventPosition= 
@@ -18956,7 +19969,7 @@ func (this *GD22266GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -18972,9 +19985,12 @@ func (this *GD22266GDNode) initFields() {
     
 
     func NewGD22266GDNode(outer *GD1Action1GDNodes) *GD22266GDNode {
-        this := &amp;GD22266GDNode{}
+javaObject := new(GD22266GDNode)
+ return JavaInit_NewGD22266GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD22266GDNode(this *GD22266GDNode, javaSelf any, outer *GD1Action1GDNodes) *GD22266GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(22266)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 22266)
             this.initFields()
         return this
     }
@@ -19016,12 +20032,16 @@ func (this *GD22266GDNode) initFields() {
     
 
     func (this *GD22266GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD22266GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
@@ -19063,16 +20083,16 @@ func (this *GD22338GDNode) initFields() {
         this.BasicColorUtil = BasicColorUtil_GetInstance()
         this.VirtualKeyboardEventHandler = VirtualKeyboardEventHandler_GetInstance()
         this.SmallBasicColorCacheFactory = SmallBasicColorCacheFactory_GetInstance()
-        this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
-        this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
-        this.GdStrings = GDStrings_GetInstance()
-        this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment84">
-<xsl:text>        this.GdUtil = GDUtil_GetInstance()
+<xsl:template name="fragment90">
+<xsl:text>        this.GameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
+        this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
+        this.GdStrings = GDStrings_GetInstance()
+        this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.GlobalResources = GDGlobalsGDResources_GetInstance()
@@ -19087,9 +20107,12 @@ func (this *GD22338GDNode) initFields() {
     
 
     func NewGD22338GDNode(outer *GD1Action1GDNodes) *GD22338GDNode {
-        this := &amp;GD22338GDNode{}
+javaObject := new(GD22338GDNode)
+ return JavaInit_NewGD22338GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD22338GDNode(this *GD22338GDNode, javaSelf any, outer *GD1Action1GDNodes) *GD22338GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(22338)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 22338)
             this.initFields()
         return this
     }
@@ -19158,12 +20181,16 @@ func (this *GD22338GDNode) initFields() {
     
 
     func (this *GD22338GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD22338GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             gdObject.SetX(x)
     }
 
@@ -19209,7 +20236,7 @@ func (this *GD22406GDNode) initFields() {
         this.GameGlobalsFactory = GameGlobalsFactory_GetInstance()
         this.GdStrings = GDStrings_GetInstance()
         this.GdBehaviorUtil = GDBehaviorUtil_GetInstance()
-        this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+        this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -19225,9 +20252,12 @@ func (this *GD22406GDNode) initFields() {
     
 
     func NewGD22406GDNode(outer *GD1Action1GDNodes) *GD22406GDNode {
-        this := &amp;GD22406GDNode{}
+javaObject := new(GD22406GDNode)
+ return JavaInit_NewGD22406GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD22406GDNode(this *GD22406GDNode, javaSelf any, outer *GD1Action1GDNodes) *GD22406GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(22406)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 22406)
             this.initFields()
         return this
     }
@@ -19256,7 +20286,11 @@ func (this *GD22406GDNode) initFields() {
                     var abCanvas IMyCanvas = func() IMyCanvas { value := any(abToGBUtil.AbCanvas); if value == nil { var zero IMyCanvas; return zero }; return value.(IMyCanvas) }(); _ = abCanvas
                     abCanvas.GetCustomCommandListener().CommandAction(GDGameCommandFactory_GetInstance().PHASE1_GD_LAYOUT, ProgressCanvasFactory_GetInstance())
                 }
-                return
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment91">
+<xsl:text>                return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
@@ -19283,11 +20317,7 @@ func (this *GD22406GDNode) initFields() {
                     }
                 }()
                 tryControl1, tryResult1 = 1, this.Process(); return
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment85">
-<xsl:text>                return
+                return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
@@ -19296,15 +20326,27 @@ func (this *GD22406GDNode) initFields() {
     
 
     func (this *GD22406GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
             var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
             this.ProcessGDObject(gdObject, x, y)
     }
     
 
     func (this *GD22406GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
             panic(errors.New(fmt.Sprint()))
     }
 
+
+var GD1Action1GDNodes_classInit JavaClassInit
+func GD1Action1GDNodes_EnsureInitialized() {
+GD1Action1GDNodes_classInit.Ensure(func() {
+GD1Action1GDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1Action1GDNodes_Instance_Access() *any { GD1Action1GDNodes_EnsureInitialized(); return &amp;GD1Action1GDNodes_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

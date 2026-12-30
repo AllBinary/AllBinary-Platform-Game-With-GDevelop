@@ -62,7 +62,14 @@ func (this *StartRunnable) initFields() {
 
 
 func NewStartRunnable(demoGameMidlet IDemoGameMidlet) *StartRunnable {
-    this := &StartRunnable{}
+demoGameMidlet = JavaDesktopDynamic(demoGameMidlet)
+
+javaObject := new(StartRunnable)
+ return JavaInit_NewStartRunnable(javaObject, javaObject, demoGameMidlet) }
+func JavaInit_NewStartRunnable(this *StartRunnable, javaSelf any, demoGameMidlet IDemoGameMidlet) *StartRunnable {
+demoGameMidlet = JavaDesktopDynamic(demoGameMidlet)
+
+    
     this.initFields()
         this.DemoGameMidlet = demoGameMidlet
         this.StartDemoGameMidletEvent = NewDemoGameMidletEvent(this.DemoGameMidlet, DemoGameMidletStateFactory_GetInstance().START_DEMO)

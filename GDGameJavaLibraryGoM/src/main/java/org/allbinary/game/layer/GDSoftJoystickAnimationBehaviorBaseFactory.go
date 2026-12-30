@@ -46,17 +46,24 @@ type GDSoftJoystickAnimationBehaviorBaseFactory struct {
     GDAnimationBehaviorBaseFactory
 }
 
-var GDSoftJoystickAnimationBehaviorBaseFactory_Instance *GDSoftJoystickAnimationBehaviorBaseFactory = NewGDSoftJoystickAnimationBehaviorBaseFactory()
+var GDSoftJoystickAnimationBehaviorBaseFactory_Instance *GDSoftJoystickAnimationBehaviorBaseFactory 
 
 func NewGDSoftJoystickAnimationBehaviorBaseFactory() *GDSoftJoystickAnimationBehaviorBaseFactory {
-    this := &GDSoftJoystickAnimationBehaviorBaseFactory{}
-    this.GDAnimationBehaviorBaseFactory = *NewGDAnimationBehaviorBaseFactory()
+javaObject := new(GDSoftJoystickAnimationBehaviorBaseFactory)
+ return JavaInit_NewGDSoftJoystickAnimationBehaviorBaseFactory(javaObject, javaObject) }
+func JavaInit_NewGDSoftJoystickAnimationBehaviorBaseFactory(this *GDSoftJoystickAnimationBehaviorBaseFactory, javaSelf any) *GDSoftJoystickAnimationBehaviorBaseFactory {
+GDSoftJoystickAnimationBehaviorBaseFactory_EnsureInitialized()
+
+    
+    JavaInit_NewGDAnimationBehaviorBaseFactory(&this.GDAnimationBehaviorBaseFactory, javaSelf)
     return this
 }
 
 
 func GDSoftJoystickAnimationBehaviorBaseFactory_GetInstance() IGDAnimationBehaviorBaseFactory {
-        return GDSoftJoystickAnimationBehaviorBaseFactory_Instance
+GDSoftJoystickAnimationBehaviorBaseFactory_EnsureInitialized()
+
+        return (*GDSoftJoystickAnimationBehaviorBaseFactory_Instance_Access())
 }
 
 
@@ -64,3 +71,11 @@ func (this *GDSoftJoystickAnimationBehaviorBaseFactory) Create() IGDAnimationBeh
         return NewGDSoftJoystickAnimationBehavior()
 }
 
+
+var GDSoftJoystickAnimationBehaviorBaseFactory_classInit JavaClassInit
+func GDSoftJoystickAnimationBehaviorBaseFactory_EnsureInitialized() {
+GDSoftJoystickAnimationBehaviorBaseFactory_classInit.Ensure(func() {
+GDSoftJoystickAnimationBehaviorBaseFactory_Instance = NewGDSoftJoystickAnimationBehaviorBaseFactory()
+})
+}
+func GDSoftJoystickAnimationBehaviorBaseFactory_Instance_Access() **GDSoftJoystickAnimationBehaviorBaseFactory { GDSoftJoystickAnimationBehaviorBaseFactory_EnsureInitialized(); return &GDSoftJoystickAnimationBehaviorBaseFactory_Instance }

@@ -48,12 +48,17 @@ type GDGameTouchButtonsBuilder struct {
 
 
 func NewGDGameTouchButtonsBuilder() *GDGameTouchButtonsBuilder {
-    this := &GDGameTouchButtonsBuilder{}
+javaObject := new(GDGameTouchButtonsBuilder)
+ return JavaInit_NewGDGameTouchButtonsBuilder(javaObject, javaObject) }
+func JavaInit_NewGDGameTouchButtonsBuilder(this *GDGameTouchButtonsBuilder, javaSelf any) *GDGameTouchButtonsBuilder {
+    
     return this
 }
 
 
 func GDGameTouchButtonsBuilder_GetInstance(sensorGameUpdateProcessor ISensorGameUpdateProcessor) IBaseTouchInput {
+sensorGameUpdateProcessor = JavaDesktopDynamic(sensorGameUpdateProcessor)
+
         if sensorGameUpdateProcessor.IsAnySensor() {
             return NewGDGameWithSensorTouchButtonsBuilder()
         } else if TouchScreenFactory_GetInstance().IsMultiTouch() {

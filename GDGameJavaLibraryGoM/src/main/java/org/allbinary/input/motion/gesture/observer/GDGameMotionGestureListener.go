@@ -61,7 +61,10 @@ func (this *GDGameMotionGestureListener) initFields() {
 
 
 func NewGDGameMotionGestureListener() *GDGameMotionGestureListener {
-    this := &GDGameMotionGestureListener{}
+javaObject := new(GDGameMotionGestureListener)
+ return JavaInit_NewGDGameMotionGestureListener(javaObject, javaObject) }
+func JavaInit_NewGDGameMotionGestureListener(this *GDGameMotionGestureListener, javaSelf any) *GDGameMotionGestureListener {
+    
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
     return this
@@ -69,6 +72,8 @@ func NewGDGameMotionGestureListener() *GDGameMotionGestureListener {
 
 
 func (this *GDGameMotionGestureListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(this.CommonStrings.NOT_IMPLEMENTED, this)
 }
 
@@ -150,7 +155,7 @@ func (this *GDGameMotionGestureListener) Released(ev *MotionGestureEvent) {
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append(this.CommonStrings.EXCEPTION_LABEL)
             stringBuffer.Append(StringUtil_GetInstance().ToString(ev.GetMotionGesture()))
-            this.LogUtil.Put(fmt.Sprint(stringBuffer), this, "release", e)
+            this.LogUtil.Put(JavaDesktopString(stringBuffer), this, "release", e)
                 }
             }()
             var size int = this.GameLayerDraggedList.Size(); _ = size
@@ -177,7 +182,7 @@ func (this *GDGameMotionGestureListener) OnMotionGestureEvent(ev *MotionGestureE
             var stringBuffer *StringMaker = NewStringMaker(); _ = stringBuffer
             stringBuffer.Append(this.CommonStrings.EXCEPTION_LABEL)
             stringBuffer.Append(StringUtil_GetInstance().ToString(ev.GetMotionGesture()))
-            this.LogUtil.Put(fmt.Sprint(stringBuffer), this, "onMotionGestureEvent", e)
+            this.LogUtil.Put(JavaDesktopString(stringBuffer), this, "onMotionGestureEvent", e)
                 }
             }()
             var motionGestureInput *MotionGestureInput = ev.GetMotionGesture(); _ = motionGestureInput

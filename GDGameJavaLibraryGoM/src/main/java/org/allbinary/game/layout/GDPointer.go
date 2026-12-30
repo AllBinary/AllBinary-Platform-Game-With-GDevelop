@@ -29,6 +29,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDPointer struct {
+javaDesktopSelf any
+
     Visible bool
     LatestButtonField int
 }
@@ -47,7 +49,7 @@ func (this *GDPointer) GDPointer_() *GDPointer {
     return this
 }
 
-var GDPointer_Instance IGDPointer = NewGDPointer()
+var GDPointer_Instance IGDPointer 
 
 func (this *GDPointer) initFields() {
     this.Visible = true
@@ -55,7 +57,14 @@ func (this *GDPointer) initFields() {
 }
 
 func NewGDPointer() *GDPointer {
-    this := &GDPointer{}
+javaObject := new(GDPointer)
+ return JavaInit_NewGDPointer(javaObject, javaObject) }
+func JavaInit_NewGDPointer(this *GDPointer, javaSelf any) *GDPointer {
+this.javaDesktopSelf = javaSelf
+
+GDPointer_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -76,19 +85,25 @@ func (this *GDPointer) LatestButton() int {
 
 
 func GDPointer_GetInstance() IGDPointer {
-        return GDPointer_Instance
+GDPointer_EnsureInitialized()
+
+        return (*GDPointer_Instance_Access())
 }
 
 
 func GDPointer_Install(pointer IGDPointer) {
-        GDPointer_Instance = pointer
+pointer = JavaDesktopDynamic(pointer)
+
+GDPointer_EnsureInitialized()
+
+        (*GDPointer_Instance_Access()) = pointer
 }
 
 
 func (this *GDPointer) SetVisible(show bool) {
         if this.Visible != show {
             this.Visible = show
-            this.UpdateCursor(show)
+            JavaDesktopDynamic[IGDPointer](this).UpdateCursor(show)
         }
 }
 
@@ -96,3 +111,14 @@ func (this *GDPointer) SetVisible(show bool) {
 func (this *GDPointer) UpdateCursor(show bool) {
 }
 
+
+var GDPointer_classInit JavaClassInit
+func GDPointer_EnsureInitialized() {
+GDPointer_classInit.Ensure(func() {
+GDPointer_Instance = NewGDPointer()
+})
+}
+func GDPointer_Instance_Access() *IGDPointer { GDPointer_EnsureInitialized(); return &GDPointer_Instance }
+
+func (this *GDPointer) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDPointer) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

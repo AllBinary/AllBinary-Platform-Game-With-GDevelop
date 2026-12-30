@@ -66,7 +66,10 @@ func (this *GDFieldPath) initFields() {
 
 
 func NewGDFieldPath(width float64, height float64, minimumLength float64) *GDFieldPath {
-    this := &GDFieldPath{}
+javaObject := new(GDFieldPath)
+ return JavaInit_NewGDFieldPath(javaObject, javaObject, width, height, minimumLength) }
+func JavaInit_NewGDFieldPath(this *GDFieldPath, javaSelf any, width float64, height float64, minimumLength float64) *GDFieldPath {
+    
     this.initFields()
         this.Width = max(1.0, width)
         this.Height = max(1.0, height)
@@ -81,7 +84,7 @@ func (this *GDFieldPath) Append(x float64, y float64) {
             this.Y = Arrays_CopyOf(this.Y, this.Count * 2)
         }
         if this.Count > 0 {
-            this.Length = int(float64(this.Length) + math.Hypot(float64(this.X[this.Count - 1] - x), float64(this.Y[this.Count - 1] - y)))
+            this.Length += math.Hypot(float64(this.X[this.Count - 1] - x), float64(this.Y[this.Count - 1] - y))
         }
         this.X[this.Count] = x
         this.Y[this.Count] = y
@@ -95,7 +98,7 @@ func (this *GDFieldPath) Reset(down bool, x float64, y float64) {
         this.Done = false
         this.Drawing = down
         this.Count = 0
-        this.Length = 0
+        this.Length = 0.0
         if down {
             this.Append(x, y)
         }
@@ -121,7 +124,7 @@ func (this *GDFieldPath) Step(frame int64, down bool, x float64, y float64) bool
             }
             if !down {
                 this.Drawing = false
-                this.Done = float64(this.Length) >= this.MinimumLength
+                this.Done = this.Length >= this.MinimumLength
                 this.Vertex = false
             }
         }
@@ -143,7 +146,7 @@ func (this *GDFieldPath) Condition(type_ string) bool {
             return this.Drawing
         }
         if strings.HasSuffix(type_, "::PathIsLongEnough") {
-            return float64(this.Length) >= this.MinimumLength
+            return this.Length >= this.MinimumLength
         }
         if strings.HasSuffix(type_, "::HasIntersection") {
             return this.Crossed()
@@ -198,12 +201,14 @@ func (this *GDFieldPath) Intersects(field *GDMarchingField, x float64, y float64
 
 func (this *GDFieldPath) Deposit(field *GDMarchingField) {
         for i := int(1); i < this.Count; i++ {
-            field.Stroke(this.X[i - 1], this.Y[i - 1], this.X[i], this.Y[i], 10, 1.5, false)
+            field.Stroke(this.X[i - 1], this.Y[i - 1], this.X[i], this.Y[i], 10.0, 1.5, false)
         }
 }
 
 
 func (this *GDFieldPath) Display(layer IGDGameLayer, x float64, y float64) {
+layer = JavaDesktopDynamic(layer)
+
         if !(func() bool { _, ok := any(layer.GDGameLayer_().PrimitiveDrawing).(*GDPrimitiveDrawing); return ok }()) {
             return
         }

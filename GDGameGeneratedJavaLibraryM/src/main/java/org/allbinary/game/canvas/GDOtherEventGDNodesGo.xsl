@@ -57,10 +57,10 @@
 <xsl:variable name="node21053" select="number(substring(generate-id($conditions[51]),2)) - 65536"/>
 <xsl:variable name="node21119" select="number(substring(generate-id($actions[124]),2)) - 65536"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0 and $partition=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/></xsl:when>
-<xsl:when test="$index=0 and $partition=1"><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/></xsl:when>
-<xsl:when test="$index=1 and $partition=0"><xsl:call-template name="fragment29"/></xsl:when>
-<xsl:when test="$index=1 and $partition=1"><xsl:call-template name="fragment30"/></xsl:when>
+<xsl:when test="$index=0 and $partition=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/></xsl:when>
+<xsl:when test="$index=0 and $partition=1"><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/></xsl:when>
+<xsl:when test="$index=1 and $partition=0"><xsl:call-template name="fragment31"/><xsl:call-template name="fragment32"/></xsl:when>
+<xsl:when test="$index=1 and $partition=1"><xsl:call-template name="fragment33"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDOtherEventGDNodes</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -151,7 +151,7 @@ type GD0BuiltIn0GDNodes struct {
     NODE_21241 *GD21241GDNode
 }
 
-var GD0BuiltIn0GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0BuiltIn0GDNodes_Instance any 
 
 func (this *GD0BuiltIn0GDNodes) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -211,15 +211,22 @@ func (this *GD0BuiltIn0GDNodes) initFields() {
 
 
 func GD0BuiltIn0GDNodes_GetInstance() *GD0BuiltIn0GDNodes {
-        if GD0BuiltIn0GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0BuiltIn0GDNodes_Instance = NewGD0BuiltIn0GDNodes()
+GD0BuiltIn0GDNodes_EnsureInitialized()
+
+        if (*GD0BuiltIn0GDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0BuiltIn0GDNodes_Instance_Access()) = NewGD0BuiltIn0GDNodes()
         }
-        return func() *GD0BuiltIn0GDNodes { value := any(GD0BuiltIn0GDNodes_Instance); if value == nil { var zero *GD0BuiltIn0GDNodes; return zero }; return value.(*GD0BuiltIn0GDNodes) }()
+        return func() *GD0BuiltIn0GDNodes { value := any((*GD0BuiltIn0GDNodes_Instance_Access())); if value == nil { var zero *GD0BuiltIn0GDNodes; return zero }; return value.(*GD0BuiltIn0GDNodes) }()
 }
 
 
 func NewGD0BuiltIn0GDNodes() *GD0BuiltIn0GDNodes {
-    this := &amp;GD0BuiltIn0GDNodes{}
+javaObject := new(GD0BuiltIn0GDNodes)
+ return JavaInit_NewGD0BuiltIn0GDNodes(javaObject, javaObject) }
+func JavaInit_NewGD0BuiltIn0GDNodes(this *GD0BuiltIn0GDNodes, javaSelf any) *GD0BuiltIn0GDNodes {
+GD0BuiltIn0GDNodes_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -248,9 +255,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode(outer *GD0BuiltIn0GDNodes) *GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD</xsl:text><xsl:value-of select="$node17091"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17091"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17091"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -320,24 +330,27 @@ func (this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode) in
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17114"/><xsl:text> = "Event - nodeId=N82650 - </xsl:text><xsl:value-of select="$node17114"/><xsl:text> position=2 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>}
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode(outer *GD0BuiltIn0GDNodes) *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17114"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17114"/><xsl:text>)
             this.initFields()
         return this
     }
     
 
     // throws Exception
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>    func (this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode) Process() bool {
+    func (this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode) Process() bool {
             this.GDNode.ProcessStats()
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>].Process() {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>].Process()
@@ -421,7 +434,11 @@ func (this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode) in
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17551"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17626"/><xsl:text>].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_17688].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
-                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17831].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>                this.GameGlobals.NodeArray[this.GameGlobals.NODE_17831].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_17956].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_18127].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
             }
@@ -433,11 +450,7 @@ func (this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode) in
     func (this *GD</xsl:text><xsl:value-of select="$node17114"/><xsl:text>GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>].ProcessGD(gameLayerArray) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>].ProcessGD(gameLayerArray)
+                this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17130"/><xsl:text>].ProcessGD(gameLayerArray)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17144"/><xsl:text>].ProcessGD(gameLayerArray)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17158"/><xsl:text>].ProcessGD(gameLayerArray)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17176"/><xsl:text>].ProcessGD(gameLayerArray)
@@ -529,9 +542,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode(outer *GD0BuiltIn0GDNodes) *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17461"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17461"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -564,9 +580,15 @@ func (this *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode) in
 
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var RightGDGameLayer IGDGameLayer; _ = RightGDGameLayer
             var index int = 0; _ = index
-            for index &lt; gdGameLayerList.Size() {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>            for index &lt; gdGameLayerList.Size() {
                 var initialSize int = gdGameLayerList.Size(); _ = initialSize
                 RightGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[11] = RightGDGameLayer
@@ -587,11 +609,7 @@ type GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode struct {
     GdUtil *GDUtil
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    Globals *GD0SpecialAnimationGlobals
+    Globals *GD0SpecialAnimationGlobals
     EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17551"/><xsl:text> string
 }
 
@@ -607,9 +625,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode(outer *GD0BuiltIn0GDNodes) *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17551"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17551"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -642,6 +663,8 @@ func (this *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode) in
 
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var ShipGDGameLayer IGDGameLayer; _ = ShipGDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
@@ -681,9 +704,12 @@ func (this *GD17722GDNode) initFields() {
     
 
     func NewGD17722GDNode(outer *GD0BuiltIn0GDNodes) *GD17722GDNode {
-        this := &amp;GD17722GDNode{}
+javaObject := new(GD17722GDNode)
+ return JavaInit_NewGD17722GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17722GDNode(this *GD17722GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD17722GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17722)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17722)
             this.initFields()
         return this
     }
@@ -716,6 +742,8 @@ func (this *GD17722GDNode) initFields() {
 
     // throws Exception
     func (this *GD17722GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var BackgroundGDGameLayer IGDGameLayer; _ = BackgroundGDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
@@ -755,9 +783,12 @@ func (this *GD17773GDNode) initFields() {
     
 
     func NewGD17773GDNode(outer *GD0BuiltIn0GDNodes) *GD17773GDNode {
-        this := &amp;GD17773GDNode{}
+javaObject := new(GD17773GDNode)
+ return JavaInit_NewGD17773GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17773GDNode(this *GD17773GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD17773GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17773)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17773)
             this.initFields()
         return this
     }
@@ -790,11 +821,17 @@ func (this *GD17773GDNode) initFields() {
 
     // throws Exception
     func (this *GD17773GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var BaseGDGameLayer IGDGameLayer; _ = BaseGDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
                 var initialSize int = gdGameLayerList.Size(); _ = initialSize
-                BaseGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>                BaseGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
                 this.GameGlobals.TempGameLayerArray[19] = BaseGDGameLayer
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_17778].ProcessGD(this.GameGlobals.TempGameLayerArray)
                 if initialSize &gt; gdGameLayerList.Size() {
@@ -826,9 +863,12 @@ func (this *GD17801GDNode) initFields() {
     
 
     func NewGD17801GDNode(outer *GD0BuiltIn0GDNodes) *GD17801GDNode {
-        this := &amp;GD17801GDNode{}
+javaObject := new(GD17801GDNode)
+ return JavaInit_NewGD17801GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17801GDNode(this *GD17801GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD17801GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17801)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17801)
             this.initFields()
         return this
     }
@@ -853,17 +893,16 @@ func (this *GD17831GDNode) initFields() {
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.EVENT_AS_STRING_17831 = "Event - nodeId=N83367 - 17831 position=12 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>}
+}
     
 
     func NewGD17831GDNode(outer *GD0BuiltIn0GDNodes) *GD17831GDNode {
-        this := &amp;GD17831GDNode{}
+javaObject := new(GD17831GDNode)
+ return JavaInit_NewGD17831GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17831GDNode(this *GD17831GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD17831GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17831)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17831)
             this.initFields()
         return this
     }
@@ -952,9 +991,12 @@ func (this *GD17910GDNode) initFields() {
     
 
     func NewGD17910GDNode(outer *GD0BuiltIn0GDNodes) *GD17910GDNode {
-        this := &amp;GD17910GDNode{}
+javaObject := new(GD17910GDNode)
+ return JavaInit_NewGD17910GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17910GDNode(this *GD17910GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD17910GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17910)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17910)
             this.initFields()
         return this
     }
@@ -987,6 +1029,8 @@ func (this *GD17910GDNode) initFields() {
 
     // throws Exception
     func (this *GD17910GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var BaseGDGameLayer IGDGameLayer; _ = BaseGDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
@@ -1024,9 +1068,12 @@ func (this *GD18211GDNode) initFields() {
     
 
     func NewGD18211GDNode(outer *GD0BuiltIn0GDNodes) *GD18211GDNode {
-        this := &amp;GD18211GDNode{}
+javaObject := new(GD18211GDNode)
+ return JavaInit_NewGD18211GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18211GDNode(this *GD18211GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD18211GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18211)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18211)
             this.initFields()
         return this
     }
@@ -1051,13 +1098,20 @@ func (this *GD18241GDNode) initFields() {
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.EVENT_AS_STRING_18241 = "Event - nodeId=N83777 - 18241 position=5 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>}
     
 
     func NewGD18241GDNode(outer *GD0BuiltIn0GDNodes) *GD18241GDNode {
-        this := &amp;GD18241GDNode{}
+javaObject := new(GD18241GDNode)
+ return JavaInit_NewGD18241GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18241GDNode(this *GD18241GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD18241GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18241)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18241)
             this.initFields()
         return this
     }
@@ -1129,11 +1183,7 @@ func (this *GD18241GDNode) ProcessReleased(args ...any) bool {
 }
 
 //BuiltinCommonInstructions::Standard - //nodeId=18301 - //BuiltinCommonInstructions - //Event - //repeatExpression=
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>type GD18301GDNode struct {
+type GD18301GDNode struct {
     Outer *GD0BuiltIn0GDNodes
     GDNode
     NullUtil *NullUtil
@@ -1156,9 +1206,12 @@ func (this *GD18301GDNode) initFields() {
     
 
     func NewGD18301GDNode(outer *GD0BuiltIn0GDNodes) *GD18301GDNode {
-        this := &amp;GD18301GDNode{}
+javaObject := new(GD18301GDNode)
+ return JavaInit_NewGD18301GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18301GDNode(this *GD18301GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD18301GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18301)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18301)
             this.initFields()
         return this
     }
@@ -1263,9 +1316,12 @@ func (this *GD18551GDNode) initFields() {
     
 
     func NewGD18551GDNode(outer *GD0BuiltIn0GDNodes) *GD18551GDNode {
-        this := &amp;GD18551GDNode{}
+javaObject := new(GD18551GDNode)
+ return JavaInit_NewGD18551GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18551GDNode(this *GD18551GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD18551GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18551)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18551)
             this.initFields()
         return this
     }
@@ -1298,12 +1354,18 @@ func (this *GD18551GDNode) initFields() {
 
     // throws Exception
     func (this *GD18551GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var Invader2GDGameLayer IGDGameLayer; _ = Invader2GDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
                 var initialSize int = gdGameLayerList.Size(); _ = initialSize
                 Invader2GDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
-                this.GameGlobals.TempGameLayerArray[5] = Invader2GDGameLayer
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>                this.GameGlobals.TempGameLayerArray[5] = Invader2GDGameLayer
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18556"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_18574].ProcessGD(this.GameGlobals.TempGameLayerArray)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_18592].ProcessGD(this.GameGlobals.TempGameLayerArray)
@@ -1340,9 +1402,12 @@ func (this *GD18610GDNode) initFields() {
     
 
     func NewGD18610GDNode(outer *GD0BuiltIn0GDNodes) *GD18610GDNode {
-        this := &amp;GD18610GDNode{}
+javaObject := new(GD18610GDNode)
+ return JavaInit_NewGD18610GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18610GDNode(this *GD18610GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD18610GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18610)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18610)
             this.initFields()
         return this
     }
@@ -1398,11 +1463,7 @@ func (this *GD18610GDNode) ProcessReleased(args ...any) bool {
 }
 
 //BuiltinCommonInstructions::Standard - //nodeId=18701 - //BuiltinCommonInstructions - //Event - //repeatExpression=
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>type GD18701GDNode struct {
+type GD18701GDNode struct {
     Outer *GD0BuiltIn0GDNodes
     GDNode
     NullUtil *NullUtil
@@ -1425,9 +1486,12 @@ func (this *GD18701GDNode) initFields() {
     
 
     func NewGD18701GDNode(outer *GD0BuiltIn0GDNodes) *GD18701GDNode {
-        this := &amp;GD18701GDNode{}
+javaObject := new(GD18701GDNode)
+ return JavaInit_NewGD18701GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18701GDNode(this *GD18701GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD18701GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18701)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18701)
             this.initFields()
         return this
     }
@@ -1501,9 +1565,12 @@ func (this *GD18711GDNode) initFields() {
     
 
     func NewGD18711GDNode(outer *GD0BuiltIn0GDNodes) *GD18711GDNode {
-        this := &amp;GD18711GDNode{}
+javaObject := new(GD18711GDNode)
+ return JavaInit_NewGD18711GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18711GDNode(this *GD18711GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD18711GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18711)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18711)
             this.initFields()
         return this
     }
@@ -1536,6 +1603,8 @@ func (this *GD18711GDNode) initFields() {
 
     // throws Exception
     func (this *GD18711GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var Invader3GDGameLayer IGDGameLayer; _ = Invader3GDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
@@ -1577,9 +1646,16 @@ func (this *GD18770GDNode) initFields() {
     
 
     func NewGD18770GDNode(outer *GD0BuiltIn0GDNodes) *GD18770GDNode {
-        this := &amp;GD18770GDNode{}
+javaObject := new(GD18770GDNode)
+ return JavaInit_NewGD18770GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18770GDNode(this *GD18770GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD18770GDNode {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18770)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18770)
             this.initFields()
         return this
     }
@@ -1658,9 +1734,12 @@ func (this *GD18890GDNode) initFields() {
     
 
     func NewGD18890GDNode(outer *GD0BuiltIn0GDNodes) *GD18890GDNode {
-        this := &amp;GD18890GDNode{}
+javaObject := new(GD18890GDNode)
+ return JavaInit_NewGD18890GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18890GDNode(this *GD18890GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD18890GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18890)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18890)
             this.initFields()
         return this
     }
@@ -1706,11 +1785,7 @@ func (this *GD18890GDNode) initFields() {
     func (this *GD18890GDNode) ProcessReleased_1() bool {
             this.GDNode.ProcessReleasedStats()
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18895].ProcessReleased()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18909].ProcessReleased()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18909].ProcessReleased()
             return false
     }
 
@@ -1748,9 +1823,12 @@ func (this *GD18970GDNode) initFields() {
     
 
     func NewGD18970GDNode(outer *GD0BuiltIn0GDNodes) *GD18970GDNode {
-        this := &amp;GD18970GDNode{}
+javaObject := new(GD18970GDNode)
+ return JavaInit_NewGD18970GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18970GDNode(this *GD18970GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD18970GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18970)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18970)
             this.initFields()
         return this
     }
@@ -1850,9 +1928,16 @@ func (this *GD19072GDNode) initFields() {
     
 
     func NewGD19072GDNode(outer *GD0BuiltIn0GDNodes) *GD19072GDNode {
-        this := &amp;GD19072GDNode{}
+javaObject := new(GD19072GDNode)
+ return JavaInit_NewGD19072GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19072GDNode(this *GD19072GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD19072GDNode {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19072)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19072)
             this.initFields()
         return this
     }
@@ -1947,9 +2032,12 @@ func (this *GD19652GDNode) initFields() {
     
 
     func NewGD19652GDNode(outer *GD0BuiltIn0GDNodes) *GD19652GDNode {
-        this := &amp;GD19652GDNode{}
+javaObject := new(GD19652GDNode)
+ return JavaInit_NewGD19652GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19652GDNode(this *GD19652GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD19652GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19652)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19652)
             this.initFields()
         return this
     }
@@ -1986,11 +2074,7 @@ func (this *GD19652GDNode) initFields() {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_19676].ProcessGD(gameLayerArray)
             }
             return true
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>    }
+    }
     
 
     // throws Exception
@@ -2037,9 +2121,12 @@ func (this *GD19743GDNode) initFields() {
     
 
     func NewGD19743GDNode(outer *GD0BuiltIn0GDNodes) *GD19743GDNode {
-        this := &amp;GD19743GDNode{}
+javaObject := new(GD19743GDNode)
+ return JavaInit_NewGD19743GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19743GDNode(this *GD19743GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD19743GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19743)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19743)
             this.initFields()
         return this
     }
@@ -2129,9 +2216,16 @@ func (this *GD19810GDNode) initFields() {
     
 
     func NewGD19810GDNode(outer *GD0BuiltIn0GDNodes) *GD19810GDNode {
-        this := &amp;GD19810GDNode{}
+javaObject := new(GD19810GDNode)
+ return JavaInit_NewGD19810GDNode(javaObject, javaObject, outer) }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>func JavaInit_NewGD19810GDNode(this *GD19810GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD19810GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19810)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19810)
             this.initFields()
         return this
     }
@@ -2230,9 +2324,12 @@ func (this *GD19883GDNode) initFields() {
     
 
     func NewGD19883GDNode(outer *GD0BuiltIn0GDNodes) *GD19883GDNode {
-        this := &amp;GD19883GDNode{}
+javaObject := new(GD19883GDNode)
+ return JavaInit_NewGD19883GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19883GDNode(this *GD19883GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD19883GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19883)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19883)
             this.initFields()
         return this
     }
@@ -2284,11 +2381,7 @@ func (this *GD19883GDNode) ProcessReleased(args ...any) bool {
 
 //BuiltinCommonInstructions::Standard - //nodeId=20030 - //BuiltinCommonInstructions - //Event - //repeatExpression=
 type GD20030GDNode struct {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>    Outer *GD0BuiltIn0GDNodes
+    Outer *GD0BuiltIn0GDNodes
     GDNode
     NullUtil *NullUtil
     GdUtil *GDUtil
@@ -2310,9 +2403,12 @@ func (this *GD20030GDNode) initFields() {
     
 
     func NewGD20030GDNode(outer *GD0BuiltIn0GDNodes) *GD20030GDNode {
-        this := &amp;GD20030GDNode{}
+javaObject := new(GD20030GDNode)
+ return JavaInit_NewGD20030GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20030GDNode(this *GD20030GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD20030GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20030)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20030)
             this.initFields()
         return this
     }
@@ -2396,9 +2492,12 @@ func (this *GD20121GDNode) initFields() {
     
 
     func NewGD20121GDNode(outer *GD0BuiltIn0GDNodes) *GD20121GDNode {
-        this := &amp;GD20121GDNode{}
+javaObject := new(GD20121GDNode)
+ return JavaInit_NewGD20121GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20121GDNode(this *GD20121GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD20121GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20121)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20121)
             this.initFields()
         return this
     }
@@ -2426,7 +2525,11 @@ func (this *GD20121GDNode) initFields() {
     
 
     // throws Exception
-    func (this *GD20121GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    func (this *GD20121GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
             return true
     }
@@ -2472,9 +2575,12 @@ func (this *GD20144GDNode) initFields() {
     
 
     func NewGD20144GDNode(outer *GD0BuiltIn0GDNodes) *GD20144GDNode {
-        this := &amp;GD20144GDNode{}
+javaObject := new(GD20144GDNode)
+ return JavaInit_NewGD20144GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20144GDNode(this *GD20144GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD20144GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20144)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20144)
             this.initFields()
         return this
     }
@@ -2561,11 +2667,7 @@ func (this *GD20144GDNode) ProcessReleased(args ...any) bool {
 }
 
 //BuiltinCommonInstructions::Standard - //nodeId=20354 - //BuiltinCommonInstructions - //Event - //repeatExpression=
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>type GD20354GDNode struct {
+type GD20354GDNode struct {
     Outer *GD0BuiltIn0GDNodes
     GDNode
     NullUtil *NullUtil
@@ -2588,9 +2690,12 @@ func (this *GD20354GDNode) initFields() {
     
 
     func NewGD20354GDNode(outer *GD0BuiltIn0GDNodes) *GD20354GDNode {
-        this := &amp;GD20354GDNode{}
+javaObject := new(GD20354GDNode)
+ return JavaInit_NewGD20354GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20354GDNode(this *GD20354GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD20354GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20354)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20354)
             this.initFields()
         return this
     }
@@ -2652,7 +2757,11 @@ func (this *GD20354GDNode) initFields() {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_20392].ProcessReleased()
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_20406].ProcessReleased()
                 return true
-            }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>            }
             return false
     }
 
@@ -2690,9 +2799,12 @@ func (this *GD20432GDNode) initFields() {
     
 
     func NewGD20432GDNode(outer *GD0BuiltIn0GDNodes) *GD20432GDNode {
-        this := &amp;GD20432GDNode{}
+javaObject := new(GD20432GDNode)
+ return JavaInit_NewGD20432GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20432GDNode(this *GD20432GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD20432GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20432)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20432)
             this.initFields()
         return this
     }
@@ -2725,6 +2837,8 @@ func (this *GD20432GDNode) initFields() {
 
     // throws Exception
     func (this *GD20432GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var BulletGDGameLayer IGDGameLayer; _ = BulletGDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
@@ -2764,9 +2878,12 @@ func (this *GD20520GDNode) initFields() {
     
 
     func NewGD20520GDNode(outer *GD0BuiltIn0GDNodes) *GD20520GDNode {
-        this := &amp;GD20520GDNode{}
+javaObject := new(GD20520GDNode)
+ return JavaInit_NewGD20520GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20520GDNode(this *GD20520GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD20520GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20520)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20520)
             this.initFields()
         return this
     }
@@ -2799,6 +2916,8 @@ func (this *GD20520GDNode) initFields() {
 
     // throws Exception
     func (this *GD20520GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var BombGDGameLayer IGDGameLayer; _ = BombGDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
@@ -2832,19 +2951,18 @@ func (this *GD20543GDNode) initFields() {
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.EVENT_AS_STRING_20543 = "Event - nodeId=N86079 - 20543 position=1 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
 }
     
 
     func NewGD20543GDNode(outer *GD0BuiltIn0GDNodes) *GD20543GDNode {
-        this := &amp;GD20543GDNode{}
+javaObject := new(GD20543GDNode)
+ return JavaInit_NewGD20543GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20543GDNode(this *GD20543GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD20543GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20543)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20543)
             this.initFields()
         return this
     }
@@ -2916,7 +3034,11 @@ func (this *GD20543GDNode) ProcessReleased(args ...any) bool {
 }
 
 //BuiltinCommonInstructions::Standard - //nodeId=20603 - //BuiltinCommonInstructions - //Event - //repeatExpression=
-type GD20603GDNode struct {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>type GD20603GDNode struct {
     Outer *GD0BuiltIn0GDNodes
     GDNode
     NullUtil *NullUtil
@@ -2939,9 +3061,12 @@ func (this *GD20603GDNode) initFields() {
     
 
     func NewGD20603GDNode(outer *GD0BuiltIn0GDNodes) *GD20603GDNode {
-        this := &amp;GD20603GDNode{}
+javaObject := new(GD20603GDNode)
+ return JavaInit_NewGD20603GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20603GDNode(this *GD20603GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD20603GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20603)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20603)
             this.initFields()
         return this
     }
@@ -3046,9 +3171,12 @@ func (this *GD20722GDNode) initFields() {
     
 
     func NewGD20722GDNode(outer *GD0BuiltIn0GDNodes) *GD20722GDNode {
-        this := &amp;GD20722GDNode{}
+javaObject := new(GD20722GDNode)
+ return JavaInit_NewGD20722GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20722GDNode(this *GD20722GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD20722GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20722)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20722)
             this.initFields()
         return this
     }
@@ -3092,11 +3220,7 @@ func (this *GD20722GDNode) initFields() {
             }
             return true
     }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>    
+    
 
     // throws Exception
     func (this *GD20722GDNode) ProcessReleased_1() bool {
@@ -3142,9 +3266,12 @@ func (this *GD20744GDNode) initFields() {
     
 
     func NewGD20744GDNode(outer *GD0BuiltIn0GDNodes) *GD20744GDNode {
-        this := &amp;GD20744GDNode{}
+javaObject := new(GD20744GDNode)
+ return JavaInit_NewGD20744GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20744GDNode(this *GD20744GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD20744GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20744)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20744)
             this.initFields()
         return this
     }
@@ -3169,7 +3296,11 @@ func (this *GD20744GDNode) initFields() {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_20767].ProcessCreate()
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_20789].ProcessGD(this.GameGlobals.TempGameLayerArray)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_20767].ProcessEnd()
-            }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>            }
             return true
     }
     
@@ -3243,9 +3374,12 @@ func (this *GD20991GDNode) initFields() {
     
 
     func NewGD20991GDNode(outer *GD0BuiltIn0GDNodes) *GD20991GDNode {
-        this := &amp;GD20991GDNode{}
+javaObject := new(GD20991GDNode)
+ return JavaInit_NewGD20991GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20991GDNode(this *GD20991GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD20991GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20991)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20991)
             this.initFields()
         return this
     }
@@ -3319,9 +3453,12 @@ func (this *GD21014GDNode) initFields() {
     
 
     func NewGD21014GDNode(outer *GD0BuiltIn0GDNodes) *GD21014GDNode {
-        this := &amp;GD21014GDNode{}
+javaObject := new(GD21014GDNode)
+ return JavaInit_NewGD21014GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD21014GDNode(this *GD21014GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD21014GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(21014)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 21014)
             this.initFields()
         return this
     }
@@ -3377,11 +3514,7 @@ func (this *GD21014GDNode) initFields() {
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_21019].ProcessReleased() {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_21037].ProcessReleased()
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node21053"/><xsl:text>].ProcessReleased()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>                return true
+                return true
             }
             return false
     }
@@ -3420,9 +3553,12 @@ func (this *GD21072GDNode) initFields() {
     
 
     func NewGD21072GDNode(outer *GD0BuiltIn0GDNodes) *GD21072GDNode {
-        this := &amp;GD21072GDNode{}
+javaObject := new(GD21072GDNode)
+ return JavaInit_NewGD21072GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD21072GDNode(this *GD21072GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD21072GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(21072)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 21072)
             this.initFields()
         return this
     }
@@ -3452,7 +3588,11 @@ func (this *GD21072GDNode) initFields() {
     // throws Exception
     func (this *GD21072GDNode) ProcessGD(gameLayerArray []IGDGameLayer) bool {
             this.GDNode.ProcessGDStats(gameLayerArray)
-            return true
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>            return true
     }
     
 
@@ -3494,9 +3634,12 @@ func (this *GD21142GDNode) initFields() {
     
 
     func NewGD21142GDNode(outer *GD0BuiltIn0GDNodes) *GD21142GDNode {
-        this := &amp;GD21142GDNode{}
+javaObject := new(GD21142GDNode)
+ return JavaInit_NewGD21142GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD21142GDNode(this *GD21142GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD21142GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(21142)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 21142)
             this.initFields()
         return this
     }
@@ -3525,9 +3668,12 @@ func (this *GD21172GDNode) initFields() {
     
 
     func NewGD21172GDNode(outer *GD0BuiltIn0GDNodes) *GD21172GDNode {
-        this := &amp;GD21172GDNode{}
+javaObject := new(GD21172GDNode)
+ return JavaInit_NewGD21172GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD21172GDNode(this *GD21172GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD21172GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(21172)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 21172)
             this.initFields()
         return this
     }
@@ -3606,17 +3752,28 @@ func (this *GD21241GDNode) initFields() {
     
 
     func NewGD21241GDNode(outer *GD0BuiltIn0GDNodes) *GD21241GDNode {
-        this := &amp;GD21241GDNode{}
+javaObject := new(GD21241GDNode)
+ return JavaInit_NewGD21241GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD21241GDNode(this *GD21241GDNode, javaSelf any, outer *GD0BuiltIn0GDNodes) *GD21241GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(21241)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 21241)
             this.initFields()
         return this
     }
 
+
+var GD0BuiltIn0GDNodes_classInit JavaClassInit
+func GD0BuiltIn0GDNodes_EnsureInitialized() {
+GD0BuiltIn0GDNodes_classInit.Ensure(func() {
+GD0BuiltIn0GDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0BuiltIn0GDNodes_Instance_Access() *any { GD0BuiltIn0GDNodes_EnsureInitialized(); return &amp;GD0BuiltIn0GDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment14">
+<xsl:template name="fragment15">
 <xsl:text>// Generated Code Do Not Modify
 
 package allbinary
@@ -3711,7 +3868,7 @@ type GD0BuiltIn1GDNodes struct {
     NODE_21267 *GD21267GDNode
 }
 
-var GD0BuiltIn1GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0BuiltIn1GDNodes_Instance any 
 
 func (this *GD0BuiltIn1GDNodes) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -3778,15 +3935,22 @@ func (this *GD0BuiltIn1GDNodes) initFields() {
 
 
 func GD0BuiltIn1GDNodes_GetInstance() *GD0BuiltIn1GDNodes {
-        if GD0BuiltIn1GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0BuiltIn1GDNodes_Instance = NewGD0BuiltIn1GDNodes()
+GD0BuiltIn1GDNodes_EnsureInitialized()
+
+        if (*GD0BuiltIn1GDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0BuiltIn1GDNodes_Instance_Access()) = NewGD0BuiltIn1GDNodes()
         }
-        return func() *GD0BuiltIn1GDNodes { value := any(GD0BuiltIn1GDNodes_Instance); if value == nil { var zero *GD0BuiltIn1GDNodes; return zero }; return value.(*GD0BuiltIn1GDNodes) }()
+        return func() *GD0BuiltIn1GDNodes { value := any((*GD0BuiltIn1GDNodes_Instance_Access())); if value == nil { var zero *GD0BuiltIn1GDNodes; return zero }; return value.(*GD0BuiltIn1GDNodes) }()
 }
 
 
 func NewGD0BuiltIn1GDNodes() *GD0BuiltIn1GDNodes {
-    this := &amp;GD0BuiltIn1GDNodes{}
+javaObject := new(GD0BuiltIn1GDNodes)
+ return JavaInit_NewGD0BuiltIn1GDNodes(javaObject, javaObject) }
+func JavaInit_NewGD0BuiltIn1GDNodes(this *GD0BuiltIn1GDNodes, javaSelf any) *GD0BuiltIn1GDNodes {
+GD0BuiltIn1GDNodes_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -3813,9 +3977,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17356"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17356"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -3842,10 +4009,17 @@ func (this *GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17386"/><xsl:text>)
-            this.initFields()
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17386"/><xsl:text>)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>            this.initFields()
         return this
     }
 
@@ -3869,17 +4043,16 @@ func (this *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode) in
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17416"/><xsl:text> = "Event - nodeId=N82952 - </xsl:text><xsl:value-of select="$node17416"/><xsl:text> position=3 totalRecursions=1 type=BuiltinCommonInstructions::ForEach disable="
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>}
+}
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17416"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17416"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -3912,6 +4085,8 @@ func (this *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode) in
 
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var LeftGDGameLayer IGDGameLayer; _ = LeftGDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
@@ -3951,9 +4126,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17506"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17506"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -3986,6 +4164,8 @@ func (this *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode) in
 
     // throws Exception
     func (this *GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var FireGDGameLayer IGDGameLayer; _ = FireGDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
@@ -4023,9 +4203,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17596"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17596"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -4047,16 +4230,23 @@ func (this *GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode) in
         this.NullUtil = NullUtil_GetInstance()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
-        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>        this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17626"/><xsl:text> = "Event - nodeId=N83162 - </xsl:text><xsl:value-of select="$node17626"/><xsl:text> position=8 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable=true"
 }
     
 
     func NewGD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node17626"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node17626"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -4083,9 +4273,12 @@ func (this *GD17658GDNode) initFields() {
     
 
     func NewGD17658GDNode(outer *GD0BuiltIn1GDNodes) *GD17658GDNode {
-        this := &amp;GD17658GDNode{}
+javaObject := new(GD17658GDNode)
+ return JavaInit_NewGD17658GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17658GDNode(this *GD17658GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD17658GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17658)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17658)
             this.initFields()
         return this
     }
@@ -4110,17 +4303,16 @@ func (this *GD17688GDNode) initFields() {
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.EVENT_AS_STRING_17688 = "Event - nodeId=N83224 - 17688 position=10 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable=true"
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>}
+}
     
 
     func NewGD17688GDNode(outer *GD0BuiltIn1GDNodes) *GD17688GDNode {
-        this := &amp;GD17688GDNode{}
+javaObject := new(GD17688GDNode)
+ return JavaInit_NewGD17688GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17688GDNode(this *GD17688GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD17688GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17688)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17688)
             this.initFields()
         return this
     }
@@ -4149,9 +4341,12 @@ func (this *GD17859GDNode) initFields() {
     
 
     func NewGD17859GDNode(outer *GD0BuiltIn1GDNodes) *GD17859GDNode {
-        this := &amp;GD17859GDNode{}
+javaObject := new(GD17859GDNode)
+ return JavaInit_NewGD17859GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17859GDNode(this *GD17859GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD17859GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17859)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17859)
             this.initFields()
         return this
     }
@@ -4184,6 +4379,8 @@ func (this *GD17859GDNode) initFields() {
 
     // throws Exception
     func (this *GD17859GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var BackgroundGDGameLayer IGDGameLayer; _ = BackgroundGDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
@@ -4223,9 +4420,12 @@ func (this *GD17956GDNode) initFields() {
     
 
     func NewGD17956GDNode(outer *GD0BuiltIn1GDNodes) *GD17956GDNode {
-        this := &amp;GD17956GDNode{}
+javaObject := new(GD17956GDNode)
+ return JavaInit_NewGD17956GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17956GDNode(this *GD17956GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD17956GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17956)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17956)
             this.initFields()
         return this
     }
@@ -4307,7 +4507,11 @@ type GD17979GDNode struct {
 
 
 func (this *GD17979GDNode) initFields() {
-        this.NullUtil = NullUtil_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>        this.NullUtil = NullUtil_GetInstance()
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -4319,9 +4523,12 @@ func (this *GD17979GDNode) initFields() {
     
 
     func NewGD17979GDNode(outer *GD0BuiltIn1GDNodes) *GD17979GDNode {
-        this := &amp;GD17979GDNode{}
+javaObject := new(GD17979GDNode)
+ return JavaInit_NewGD17979GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD17979GDNode(this *GD17979GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD17979GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(17979)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 17979)
             this.initFields()
         return this
     }
@@ -4334,7 +4541,7 @@ func (this *GD17979GDNode) initFields() {
             for this.GameGlobals.NodeArray[this.GameGlobals.NODE_17981].Process() {
                 this.IterationTotal++
                 if this.IterationTotal % 10000 == 0 {
-                    this.LogUtil.PutF(this.EVENT_AS_STRING_17979 + this.GdStrings.LONG_RUNNING_WHILE_LOOP + fmt.Sprint(this.IterationTotal), this, this.CommonStrings.PROCESS)
+                    this.LogUtil.PutF(this.EVENT_AS_STRING_17979 + this.GdStrings.LONG_RUNNING_WHILE_LOOP + JavaDesktopString(this.IterationTotal), this, this.CommonStrings.PROCESS)
                 }
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>].ProcessCreate()
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_18027].Process()
@@ -4357,7 +4564,7 @@ func (this *GD17979GDNode) initFields() {
             for this.GameGlobals.NodeArray[this.GameGlobals.NODE_17981].ProcessIndex(index3) {
                 this.IterationTotal++
                 if this.IterationTotal % 10000 == 0 {
-                    this.LogUtil.PutF(this.EVENT_AS_STRING_17979 + this.GdStrings.LONG_RUNNING_WHILE_LOOP + fmt.Sprint(this.IterationTotal), this, this.CommonStrings.PROCESS)
+                    this.LogUtil.PutF(this.EVENT_AS_STRING_17979 + this.GdStrings.LONG_RUNNING_WHILE_LOOP + JavaDesktopString(this.IterationTotal), this, this.CommonStrings.PROCESS)
                 }
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>].ProcessCreate()
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_18027].ProcessIndex(index3)
@@ -4376,15 +4583,11 @@ func (this *GD17979GDNode) initFields() {
     // throws Exception
     func (this *GD17979GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
             this.GDNode.ProcessMotionStats(motionGestureEvent)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>            this.IterationTotal = 0
+            this.IterationTotal = 0
             for this.GameGlobals.NodeArray[this.GameGlobals.NODE_17981].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
                 this.IterationTotal++
                 if this.IterationTotal % 10000 == 0 {
-                    this.LogUtil.PutF(this.EVENT_AS_STRING_17979 + this.GdStrings.LONG_RUNNING_WHILE_LOOP + fmt.Sprint(this.IterationTotal), this, this.CommonStrings.PROCESS)
+                    this.LogUtil.PutF(this.EVENT_AS_STRING_17979 + this.GdStrings.LONG_RUNNING_WHILE_LOOP + JavaDesktopString(this.IterationTotal), this, this.CommonStrings.PROCESS)
                 }
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>].ProcessCreate()
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_18027].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
@@ -4407,7 +4610,7 @@ func (this *GD17979GDNode) initFields() {
             for this.GameGlobals.NodeArray[this.GameGlobals.NODE_17981].ProcessGD(gameLayerArray) {
                 this.IterationTotal++
                 if this.IterationTotal % 10000 == 0 {
-                    this.LogUtil.PutF(this.EVENT_AS_STRING_17979 + this.GdStrings.LONG_RUNNING_WHILE_LOOP + fmt.Sprint(this.IterationTotal), this, this.CommonStrings.PROCESS)
+                    this.LogUtil.PutF(this.EVENT_AS_STRING_17979 + this.GdStrings.LONG_RUNNING_WHILE_LOOP + JavaDesktopString(this.IterationTotal), this, this.CommonStrings.PROCESS)
                 }
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>].ProcessGD(this.GameGlobals.TempGameLayerArray)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_18027].ProcessGD(gameLayerArray)
@@ -4446,9 +4649,12 @@ func (this *GD18127GDNode) initFields() {
     
 
     func NewGD18127GDNode(outer *GD0BuiltIn1GDNodes) *GD18127GDNode {
-        this := &amp;GD18127GDNode{}
+javaObject := new(GD18127GDNode)
+ return JavaInit_NewGD18127GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18127GDNode(this *GD18127GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD18127GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18127)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18127)
             this.initFields()
         return this
     }
@@ -4505,7 +4711,11 @@ func (this *GD18127GDNode) initFields() {
 
 // Java overloads of GD18127GDNode.processReleased
 func (this *GD18127GDNode) ProcessReleased(args ...any) bool {
-    for pass := 0; pass &lt; 2; pass++ {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>    for pass := 0; pass &lt; 2; pass++ {
         if len(args) == 0 {
             return this.ProcessReleased_1()
         }
@@ -4537,9 +4747,12 @@ func (this *GD18188GDNode) initFields() {
     
 
     func NewGD18188GDNode(outer *GD0BuiltIn1GDNodes) *GD18188GDNode {
-        this := &amp;GD18188GDNode{}
+javaObject := new(GD18188GDNode)
+ return JavaInit_NewGD18188GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18188GDNode(this *GD18188GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD18188GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18188)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18188)
             this.initFields()
         return this
     }
@@ -4613,9 +4826,12 @@ func (this *GD18375GDNode) initFields() {
     
 
     func NewGD18375GDNode(outer *GD0BuiltIn1GDNodes) *GD18375GDNode {
-        this := &amp;GD18375GDNode{}
+javaObject := new(GD18375GDNode)
+ return JavaInit_NewGD18375GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18375GDNode(this *GD18375GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD18375GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18375)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18375)
             this.initFields()
         return this
     }
@@ -4634,11 +4850,7 @@ func (this *GD18375GDNode) initFields() {
             }
             return true
     }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment18">
-<xsl:text>    
+    
 
     // throws Exception
     func (this *GD18375GDNode) ProcessIndex(index3 int) bool {
@@ -4734,9 +4946,12 @@ func (this *GD18397GDNode) initFields() {
     
 
     func NewGD18397GDNode(outer *GD0BuiltIn1GDNodes) *GD18397GDNode {
-        this := &amp;GD18397GDNode{}
+javaObject := new(GD18397GDNode)
+ return JavaInit_NewGD18397GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18397GDNode(this *GD18397GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD18397GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18397)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18397)
             this.initFields()
         return this
     }
@@ -4769,6 +4984,12 @@ func (this *GD18397GDNode) initFields() {
 
     // throws Exception
     func (this *GD18397GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var Invader1GDGameLayer IGDGameLayer; _ = Invader1GDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
@@ -4810,9 +5031,12 @@ func (this *GD18456GDNode) initFields() {
     
 
     func NewGD18456GDNode(outer *GD0BuiltIn1GDNodes) *GD18456GDNode {
-        this := &amp;GD18456GDNode{}
+javaObject := new(GD18456GDNode)
+ return JavaInit_NewGD18456GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18456GDNode(this *GD18456GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD18456GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18456)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18456)
             this.initFields()
         return this
     }
@@ -4889,19 +5113,18 @@ func (this *GD18935GDNode) initFields() {
     
 
     func NewGD18935GDNode(outer *GD0BuiltIn1GDNodes) *GD18935GDNode {
-        this := &amp;GD18935GDNode{}
+javaObject := new(GD18935GDNode)
+ return JavaInit_NewGD18935GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18935GDNode(this *GD18935GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD18935GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18935)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18935)
             this.initFields()
         return this
     }
 
 //BuiltinCommonInstructions::ForEach - //nodeId=18965 - //BuiltinCommonInstructions - //Event - //repeatExpression=
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>type GD18965GDNode struct {
+type GD18965GDNode struct {
     Outer *GD0BuiltIn1GDNodes
     GDNode
     NullUtil *NullUtil
@@ -4924,9 +5147,12 @@ func (this *GD18965GDNode) initFields() {
     
 
     func NewGD18965GDNode(outer *GD0BuiltIn1GDNodes) *GD18965GDNode {
-        this := &amp;GD18965GDNode{}
+javaObject := new(GD18965GDNode)
+ return JavaInit_NewGD18965GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD18965GDNode(this *GD18965GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD18965GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(18965)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 18965)
             this.initFields()
         return this
     }
@@ -4965,6 +5191,8 @@ func (this *GD18965GDNode) initFields() {
 
     // throws Exception
     func (this *GD18965GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var EnemyGDGameLayer IGDGameLayer; _ = EnemyGDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
@@ -5004,9 +5232,12 @@ func (this *GD19029GDNode) initFields() {
     
 
     func NewGD19029GDNode(outer *GD0BuiltIn1GDNodes) *GD19029GDNode {
-        this := &amp;GD19029GDNode{}
+javaObject := new(GD19029GDNode)
+ return JavaInit_NewGD19029GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19029GDNode(this *GD19029GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19029GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19029)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19029)
             this.initFields()
         return this
     }
@@ -5026,7 +5257,11 @@ func (this *GD19029GDNode) initFields() {
     func (this *GD19029GDNode) ProcessIndex(index3 int) bool {
             this.GDNode.ProcessStats()
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19034].ProcessIndex(index3) {
-                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19052].ProcessIndex(index3)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>                this.GameGlobals.NodeArray[this.GameGlobals.NODE_19052].ProcessIndex(index3)
             }
             return true
     }
@@ -5094,9 +5329,12 @@ func (this *GD19136GDNode) initFields() {
     
 
     func NewGD19136GDNode(outer *GD0BuiltIn1GDNodes) *GD19136GDNode {
-        this := &amp;GD19136GDNode{}
+javaObject := new(GD19136GDNode)
+ return JavaInit_NewGD19136GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19136GDNode(this *GD19136GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19136GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19136)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19136)
             this.initFields()
         return this
     }
@@ -5125,9 +5363,12 @@ func (this *GD19166GDNode) initFields() {
     
 
     func NewGD19166GDNode(outer *GD0BuiltIn1GDNodes) *GD19166GDNode {
-        this := &amp;GD19166GDNode{}
+javaObject := new(GD19166GDNode)
+ return JavaInit_NewGD19166GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19166GDNode(this *GD19166GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19166GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19166)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19166)
             this.initFields()
         return this
     }
@@ -5184,11 +5425,7 @@ func (this *GD19166GDNode) initFields() {
     }
 
 // Java overloads of GD19166GDNode.processReleased
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment20">
-<xsl:text>func (this *GD19166GDNode) ProcessReleased(args ...any) bool {
+func (this *GD19166GDNode) ProcessReleased(args ...any) bool {
     for pass := 0; pass &lt; 2; pass++ {
         if len(args) == 0 {
             return this.ProcessReleased_1()
@@ -5219,9 +5456,12 @@ func (this *GD19206GDNode) initFields() {
     
 
     func NewGD19206GDNode(outer *GD0BuiltIn1GDNodes) *GD19206GDNode {
-        this := &amp;GD19206GDNode{}
+javaObject := new(GD19206GDNode)
+ return JavaInit_NewGD19206GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19206GDNode(this *GD19206GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19206GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19206)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19206)
             this.initFields()
         return this
     }
@@ -5250,9 +5490,12 @@ func (this *GD19236GDNode) initFields() {
     
 
     func NewGD19236GDNode(outer *GD0BuiltIn1GDNodes) *GD19236GDNode {
-        this := &amp;GD19236GDNode{}
+javaObject := new(GD19236GDNode)
+ return JavaInit_NewGD19236GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19236GDNode(this *GD19236GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19236GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19236)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19236)
             this.initFields()
         return this
     }
@@ -5304,7 +5547,11 @@ func (this *GD19236GDNode) initFields() {
 
     // throws Exception
     func (this *GD19236GDNode) ProcessReleased_1() bool {
-            this.GDNode.ProcessReleasedStats()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>            this.GDNode.ProcessReleasedStats()
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19241].ProcessReleased() {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_19259].ProcessReleased()
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_19277].ProcessReleased()
@@ -5347,9 +5594,12 @@ func (this *GD19296GDNode) initFields() {
     
 
     func NewGD19296GDNode(outer *GD0BuiltIn1GDNodes) *GD19296GDNode {
-        this := &amp;GD19296GDNode{}
+javaObject := new(GD19296GDNode)
+ return JavaInit_NewGD19296GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19296GDNode(this *GD19296GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19296GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19296)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19296)
             this.initFields()
         return this
     }
@@ -5444,9 +5694,12 @@ func (this *GD19356GDNode) initFields() {
     
 
     func NewGD19356GDNode(outer *GD0BuiltIn1GDNodes) *GD19356GDNode {
-        this := &amp;GD19356GDNode{}
+javaObject := new(GD19356GDNode)
+ return JavaInit_NewGD19356GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19356GDNode(this *GD19356GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19356GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19356)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19356)
             this.initFields()
         return this
     }
@@ -5476,11 +5729,7 @@ func (this *GD19356GDNode) initFields() {
 
     // throws Exception
     func (this *GD19356GDNode) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment21">
-<xsl:text>            this.GDNode.ProcessMotionStats(motionGestureEvent)
+            this.GDNode.ProcessMotionStats(motionGestureEvent)
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19361].ProcessMotion(motionGestureEvent, lastMotionGestureInput) {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_19379].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_19397].ProcessMotion(motionGestureEvent, lastMotionGestureInput)
@@ -5545,9 +5794,12 @@ func (this *GD19416GDNode) initFields() {
     
 
     func NewGD19416GDNode(outer *GD0BuiltIn1GDNodes) *GD19416GDNode {
-        this := &amp;GD19416GDNode{}
+javaObject := new(GD19416GDNode)
+ return JavaInit_NewGD19416GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19416GDNode(this *GD19416GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19416GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19416)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19416)
             this.initFields()
         return this
     }
@@ -5571,7 +5823,11 @@ func (this *GD19416GDNode) initFields() {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_19439].ProcessIndex(index3)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_19457].ProcessIndex(index3)
             }
-            return true
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>            return true
     }
     
 
@@ -5642,9 +5898,12 @@ func (this *GD19476GDNode) initFields() {
     
 
     func NewGD19476GDNode(outer *GD0BuiltIn1GDNodes) *GD19476GDNode {
-        this := &amp;GD19476GDNode{}
+javaObject := new(GD19476GDNode)
+ return JavaInit_NewGD19476GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19476GDNode(this *GD19476GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19476GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19476)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19476)
             this.initFields()
         return this
     }
@@ -5739,13 +5998,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode {
+        
         this.Outer = outer
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment22">
-<xsl:text>            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node19536"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node19536"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -5819,9 +6077,12 @@ func (this *GD19559GDNode) initFields() {
     
 
     func NewGD19559GDNode(outer *GD0BuiltIn1GDNodes) *GD19559GDNode {
-        this := &amp;GD19559GDNode{}
+javaObject := new(GD19559GDNode)
+ return JavaInit_NewGD19559GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19559GDNode(this *GD19559GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19559GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19559)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19559)
             this.initFields()
         return this
     }
@@ -5829,7 +6090,11 @@ func (this *GD19559GDNode) initFields() {
 
     // throws Exception
     func (this *GD19559GDNode) Process() bool {
-            this.GDNode.ProcessStats()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>            this.GDNode.ProcessStats()
             return true
     }
     
@@ -5926,9 +6191,12 @@ func (this *GD19676GDNode) initFields() {
     
 
     func NewGD19676GDNode(outer *GD0BuiltIn1GDNodes) *GD19676GDNode {
-        this := &amp;GD19676GDNode{}
+javaObject := new(GD19676GDNode)
+ return JavaInit_NewGD19676GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19676GDNode(this *GD19676GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19676GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19676)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19676)
             this.initFields()
         return this
     }
@@ -6012,19 +6280,18 @@ func (this *GD19719GDNode) initFields() {
         this.GdUtil = GDUtil_GetInstance()
         this.GameGlobals = GDGameGlobals_GetInstance()
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
+        this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.EVENT_AS_STRING_19719 = "Event - nodeId=N85255 - 19719 position=2 totalRecursions=1 type=BuiltinCommonInstructions::Standard disable="
 }
     
 
     func NewGD19719GDNode(outer *GD0BuiltIn1GDNodes) *GD19719GDNode {
-        this := &amp;GD19719GDNode{}
+javaObject := new(GD19719GDNode)
+ return JavaInit_NewGD19719GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19719GDNode(this *GD19719GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19719GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19719)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19719)
             this.initFields()
         return this
     }
@@ -6085,7 +6352,11 @@ func (this *GD19719GDNode) ProcessReleased(args ...any) bool {
 }
 
 //BuiltinCommonInstructions::Standard - //nodeId=19786 - //BuiltinCommonInstructions - //Event - //repeatExpression=
-type GD19786GDNode struct {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment25">
+<xsl:text>type GD19786GDNode struct {
     Outer *GD0BuiltIn1GDNodes
     GDNode
     NullUtil *NullUtil
@@ -6108,9 +6379,12 @@ func (this *GD19786GDNode) initFields() {
     
 
     func NewGD19786GDNode(outer *GD0BuiltIn1GDNodes) *GD19786GDNode {
-        this := &amp;GD19786GDNode{}
+javaObject := new(GD19786GDNode)
+ return JavaInit_NewGD19786GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19786GDNode(this *GD19786GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19786GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19786)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19786)
             this.initFields()
         return this
     }
@@ -6194,9 +6468,12 @@ func (this *GD19906GDNode) initFields() {
     
 
     func NewGD19906GDNode(outer *GD0BuiltIn1GDNodes) *GD19906GDNode {
-        this := &amp;GD19906GDNode{}
+javaObject := new(GD19906GDNode)
+ return JavaInit_NewGD19906GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19906GDNode(this *GD19906GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19906GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19906)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19906)
             this.initFields()
         return this
     }
@@ -6280,9 +6557,12 @@ func (this *GD19925GDNode) initFields() {
     
 
     func NewGD19925GDNode(outer *GD0BuiltIn1GDNodes) *GD19925GDNode {
-        this := &amp;GD19925GDNode{}
+javaObject := new(GD19925GDNode)
+ return JavaInit_NewGD19925GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19925GDNode(this *GD19925GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19925GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19925)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19925)
             this.initFields()
         return this
     }
@@ -6323,11 +6603,7 @@ func (this *GD19925GDNode) initFields() {
             this.GDNode.ProcessGDStats(gameLayerArray)
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19930].ProcessGD(gameLayerArray) {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_19948].ProcessGD(gameLayerArray)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment24">
-<xsl:text>            }
+            }
             return true
     }
     
@@ -6376,9 +6652,16 @@ func (this *GD19968GDNode) initFields() {
     
 
     func NewGD19968GDNode(outer *GD0BuiltIn1GDNodes) *GD19968GDNode {
-        this := &amp;GD19968GDNode{}
+javaObject := new(GD19968GDNode)
+ return JavaInit_NewGD19968GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19968GDNode(this *GD19968GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19968GDNode {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment26">
+<xsl:text>        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19968)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19968)
             this.initFields()
         return this
     }
@@ -6462,9 +6745,12 @@ func (this *GD19987GDNode) initFields() {
     
 
     func NewGD19987GDNode(outer *GD0BuiltIn1GDNodes) *GD19987GDNode {
-        this := &amp;GD19987GDNode{}
+javaObject := new(GD19987GDNode)
+ return JavaInit_NewGD19987GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD19987GDNode(this *GD19987GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD19987GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(19987)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 19987)
             this.initFields()
         return this
     }
@@ -6554,9 +6840,12 @@ func (this *GD20049GDNode) initFields() {
     
 
     func NewGD20049GDNode(outer *GD0BuiltIn1GDNodes) *GD20049GDNode {
-        this := &amp;GD20049GDNode{}
+javaObject := new(GD20049GDNode)
+ return JavaInit_NewGD20049GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20049GDNode(this *GD20049GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD20049GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20049)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20049)
             this.initFields()
         return this
     }
@@ -6617,11 +6906,7 @@ func (this *GD20049GDNode) initFields() {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_20094].ProcessReleased()
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_20072].ProcessReleased()
                 return true
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment25">
-<xsl:text>            }
+            }
             return false
     }
 
@@ -6659,9 +6944,16 @@ func (this *GD20258GDNode) initFields() {
     
 
     func NewGD20258GDNode(outer *GD0BuiltIn1GDNodes) *GD20258GDNode {
-        this := &amp;GD20258GDNode{}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment27">
+<xsl:text>javaObject := new(GD20258GDNode)
+ return JavaInit_NewGD20258GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20258GDNode(this *GD20258GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD20258GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20258)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20258)
             this.initFields()
         return this
     }
@@ -6766,9 +7058,12 @@ func (this *GD20455GDNode) initFields() {
     
 
     func NewGD20455GDNode(outer *GD0BuiltIn1GDNodes) *GD20455GDNode {
-        this := &amp;GD20455GDNode{}
+javaObject := new(GD20455GDNode)
+ return JavaInit_NewGD20455GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20455GDNode(this *GD20455GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD20455GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20455)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20455)
             this.initFields()
         return this
     }
@@ -6858,9 +7153,12 @@ func (this *GD20497GDNode) initFields() {
     
 
     func NewGD20497GDNode(outer *GD0BuiltIn1GDNodes) *GD20497GDNode {
-        this := &amp;GD20497GDNode{}
+javaObject := new(GD20497GDNode)
+ return JavaInit_NewGD20497GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20497GDNode(this *GD20497GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD20497GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20497)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20497)
             this.initFields()
         return this
     }
@@ -6898,11 +7196,7 @@ func (this *GD20497GDNode) initFields() {
     func (this *GD20497GDNode) ProcessReleased_1() bool {
             this.GDNode.ProcessReleasedStats()
             return true
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment26">
-<xsl:text>    }
+    }
 
 // Java overloads of GD20497GDNode.processReleased
 func (this *GD20497GDNode) ProcessReleased(args ...any) bool {
@@ -6923,7 +7217,11 @@ type GD20699GDNode struct {
     GameGlobals *GDGameGlobals
     GdExtensionGDNodes *GDExtensionGDNodes
     Globals *GD0SpecialAnimationGlobals
-    EVENT_AS_STRING_20699 string
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment28">
+<xsl:text>    EVENT_AS_STRING_20699 string
 }
 
 
@@ -6938,9 +7236,12 @@ func (this *GD20699GDNode) initFields() {
     
 
     func NewGD20699GDNode(outer *GD0BuiltIn1GDNodes) *GD20699GDNode {
-        this := &amp;GD20699GDNode{}
+javaObject := new(GD20699GDNode)
+ return JavaInit_NewGD20699GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20699GDNode(this *GD20699GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD20699GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20699)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20699)
             this.initFields()
         return this
     }
@@ -7014,9 +7315,12 @@ func (this *GD20805GDNode) initFields() {
     
 
     func NewGD20805GDNode(outer *GD0BuiltIn1GDNodes) *GD20805GDNode {
-        this := &amp;GD20805GDNode{}
+javaObject := new(GD20805GDNode)
+ return JavaInit_NewGD20805GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20805GDNode(this *GD20805GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD20805GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20805)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20805)
             this.initFields()
         return this
     }
@@ -7049,6 +7353,8 @@ func (this *GD20805GDNode) initFields() {
 
     // throws Exception
     func (this *GD20805GDNode) ProcessList(gdGameLayerList IBasicArrayList) {
+gdGameLayerList = JavaDesktopDynamic(gdGameLayerList)
+
             var UFOGDGameLayer IGDGameLayer; _ = UFOGDGameLayer
             var index int = 0; _ = index
             for index &lt; gdGameLayerList.Size() {
@@ -7088,9 +7394,12 @@ func (this *GD20828GDNode) initFields() {
     
 
     func NewGD20828GDNode(outer *GD0BuiltIn1GDNodes) *GD20828GDNode {
-        this := &amp;GD20828GDNode{}
+javaObject := new(GD20828GDNode)
+ return JavaInit_NewGD20828GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20828GDNode(this *GD20828GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD20828GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20828)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20828)
             this.initFields()
         return this
     }
@@ -7180,9 +7489,12 @@ func (this *GD20877GDNode) initFields() {
     
 
     func NewGD20877GDNode(outer *GD0BuiltIn1GDNodes) *GD20877GDNode {
-        this := &amp;GD20877GDNode{}
+javaObject := new(GD20877GDNode)
+ return JavaInit_NewGD20877GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD20877GDNode(this *GD20877GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD20877GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(20877)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 20877)
             this.initFields()
         return this
     }
@@ -7197,18 +7509,18 @@ func (this *GD20877GDNode) initFields() {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_20929].ProcessGD(this.GameGlobals.TempGameLayerArray)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_20947].ProcessGD(this.GameGlobals.TempGameLayerArray)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_20965].ProcessGD(this.GameGlobals.TempGameLayerArray)
-            }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment29">
+<xsl:text>            }
             return true
     }
     
 
     // throws Exception
     func (this *GD20877GDNode) ProcessIndex(index3 int) bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment27">
-<xsl:text>            this.GDNode.ProcessStats()
+            this.GDNode.ProcessStats()
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20882].ProcessIndex(index3) {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_20901].ProcessIndex(index3)
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_20915].ProcessIndex(index3)
@@ -7296,9 +7608,12 @@ func (this *GD21095GDNode) initFields() {
     
 
     func NewGD21095GDNode(outer *GD0BuiltIn1GDNodes) *GD21095GDNode {
-        this := &amp;GD21095GDNode{}
+javaObject := new(GD21095GDNode)
+ return JavaInit_NewGD21095GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD21095GDNode(this *GD21095GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD21095GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(21095)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 21095)
             this.initFields()
         return this
     }
@@ -7377,9 +7692,12 @@ func (this *GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode) in
     
 
     func NewGD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode(outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode {
-        this := &amp;GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode{}
+javaObject := new(GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode)
+ return JavaInit_NewGD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode(this *GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(</xsl:text><xsl:value-of select="$node21119"/><xsl:text>)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, </xsl:text><xsl:value-of select="$node21119"/><xsl:text>)
             this.initFields()
         return this
     }
@@ -7449,13 +7767,20 @@ func (this *GD21267GDNode) initFields() {
         this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
         this.Globals = GD0SpecialAnimationGlobals_GetInstance()
         this.EVENT_AS_STRING_21267 = "Event - nodeId=N86803 - 21267 position=40 totalRecursions=0 type=BuiltinCommonInstructions::Standard disable="
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment30">
+<xsl:text>}
     
 
     func NewGD21267GDNode(outer *GD0BuiltIn1GDNodes) *GD21267GDNode {
-        this := &amp;GD21267GDNode{}
+javaObject := new(GD21267GDNode)
+ return JavaInit_NewGD21267GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD21267GDNode(this *GD21267GDNode, javaSelf any, outer *GD0BuiltIn1GDNodes) *GD21267GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(21267)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 21267)
             this.initFields()
         return this
     }
@@ -7473,11 +7798,7 @@ func (this *GD21267GDNode) initFields() {
     // throws Exception
     func (this *GD21267GDNode) ProcessIndex(index3 int) bool {
             this.GDNode.ProcessStats()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment28">
-<xsl:text>            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21272].ProcessIndex(index3)
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_21272].ProcessIndex(index3)
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_21290].ProcessIndex(index3)
             return true
     }
@@ -7519,10 +7840,18 @@ func (this *GD21267GDNode) ProcessReleased(args ...any) bool {
     return this.GDNode.ProcessReleased(args...)
 }
 
+
+var GD0BuiltIn1GDNodes_classInit JavaClassInit
+func GD0BuiltIn1GDNodes_EnsureInitialized() {
+GD0BuiltIn1GDNodes_classInit.Ensure(func() {
+GD0BuiltIn1GDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0BuiltIn1GDNodes_Instance_Access() *any { GD0BuiltIn1GDNodes_EnsureInitialized(); return &amp;GD0BuiltIn1GDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment29">
+<xsl:template name="fragment31">
 <xsl:text>// Generated Code Do Not Modify
 
 package allbinary
@@ -7572,7 +7901,7 @@ type GD1BuiltIn0GDNodes struct {
     NODE_22424 *GD22424GDNode
 }
 
-var GD1BuiltIn0GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1BuiltIn0GDNodes_Instance any 
 
 func (this *GD1BuiltIn0GDNodes) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -7594,15 +7923,22 @@ func (this *GD1BuiltIn0GDNodes) initFields() {
 
 
 func GD1BuiltIn0GDNodes_GetInstance() *GD1BuiltIn0GDNodes {
-        if GD1BuiltIn0GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1BuiltIn0GDNodes_Instance = NewGD1BuiltIn0GDNodes()
+GD1BuiltIn0GDNodes_EnsureInitialized()
+
+        if (*GD1BuiltIn0GDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1BuiltIn0GDNodes_Instance_Access()) = NewGD1BuiltIn0GDNodes()
         }
-        return func() *GD1BuiltIn0GDNodes { value := any(GD1BuiltIn0GDNodes_Instance); if value == nil { var zero *GD1BuiltIn0GDNodes; return zero }; return value.(*GD1BuiltIn0GDNodes) }()
+        return func() *GD1BuiltIn0GDNodes { value := any((*GD1BuiltIn0GDNodes_Instance_Access())); if value == nil { var zero *GD1BuiltIn0GDNodes; return zero }; return value.(*GD1BuiltIn0GDNodes) }()
 }
 
 
 func NewGD1BuiltIn0GDNodes() *GD1BuiltIn0GDNodes {
-    this := &amp;GD1BuiltIn0GDNodes{}
+javaObject := new(GD1BuiltIn0GDNodes)
+ return JavaInit_NewGD1BuiltIn0GDNodes(javaObject, javaObject) }
+func JavaInit_NewGD1BuiltIn0GDNodes(this *GD1BuiltIn0GDNodes, javaSelf any) *GD1BuiltIn0GDNodes {
+GD1BuiltIn0GDNodes_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -7631,9 +7967,12 @@ func (this *GD22250GDNode) initFields() {
     
 
     func NewGD22250GDNode(outer *GD1BuiltIn0GDNodes) *GD22250GDNode {
-        this := &amp;GD22250GDNode{}
+javaObject := new(GD22250GDNode)
+ return JavaInit_NewGD22250GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD22250GDNode(this *GD22250GDNode, javaSelf any, outer *GD1BuiltIn0GDNodes) *GD22250GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(22250)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 22250)
             this.initFields()
         return this
     }
@@ -7743,9 +8082,12 @@ func (this *GD22424GDNode) initFields() {
     
 
     func NewGD22424GDNode(outer *GD1BuiltIn0GDNodes) *GD22424GDNode {
-        this := &amp;GD22424GDNode{}
+javaObject := new(GD22424GDNode)
+ return JavaInit_NewGD22424GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD22424GDNode(this *GD22424GDNode, javaSelf any, outer *GD1BuiltIn0GDNodes) *GD22424GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(22424)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 22424)
             this.initFields()
         return this
     }
@@ -7787,7 +8129,11 @@ func (this *GD22424GDNode) initFields() {
 
     // throws Exception
     func (this *GD22424GDNode) ProcessReleased_1() bool {
-            this.GDNode.ProcessReleasedStats()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment32">
+<xsl:text>            this.GDNode.ProcessReleasedStats()
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22429].ProcessReleased() {
                 this.GameGlobals.NodeArray[this.GameGlobals.NODE_22440].ProcessReleased()
                 return true
@@ -7805,10 +8151,18 @@ func (this *GD22424GDNode) ProcessReleased(args ...any) bool {
     return this.GDNode.ProcessReleased(args...)
 }
 
+
+var GD1BuiltIn0GDNodes_classInit JavaClassInit
+func GD1BuiltIn0GDNodes_EnsureInitialized() {
+GD1BuiltIn0GDNodes_classInit.Ensure(func() {
+GD1BuiltIn0GDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1BuiltIn0GDNodes_Instance_Access() *any { GD1BuiltIn0GDNodes_EnsureInitialized(); return &amp;GD1BuiltIn0GDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment30">
+<xsl:template name="fragment33">
 <xsl:text>// Generated Code Do Not Modify
 
 package allbinary
@@ -7858,7 +8212,7 @@ type GD1BuiltIn1GDNodes struct {
     NODE_22387 *GD22387GDNode
 }
 
-var GD1BuiltIn1GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1BuiltIn1GDNodes_Instance any 
 
 func (this *GD1BuiltIn1GDNodes) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -7880,15 +8234,22 @@ func (this *GD1BuiltIn1GDNodes) initFields() {
 
 
 func GD1BuiltIn1GDNodes_GetInstance() *GD1BuiltIn1GDNodes {
-        if GD1BuiltIn1GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1BuiltIn1GDNodes_Instance = NewGD1BuiltIn1GDNodes()
+GD1BuiltIn1GDNodes_EnsureInitialized()
+
+        if (*GD1BuiltIn1GDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1BuiltIn1GDNodes_Instance_Access()) = NewGD1BuiltIn1GDNodes()
         }
-        return func() *GD1BuiltIn1GDNodes { value := any(GD1BuiltIn1GDNodes_Instance); if value == nil { var zero *GD1BuiltIn1GDNodes; return zero }; return value.(*GD1BuiltIn1GDNodes) }()
+        return func() *GD1BuiltIn1GDNodes { value := any((*GD1BuiltIn1GDNodes_Instance_Access())); if value == nil { var zero *GD1BuiltIn1GDNodes; return zero }; return value.(*GD1BuiltIn1GDNodes) }()
 }
 
 
 func NewGD1BuiltIn1GDNodes() *GD1BuiltIn1GDNodes {
-    this := &amp;GD1BuiltIn1GDNodes{}
+javaObject := new(GD1BuiltIn1GDNodes)
+ return JavaInit_NewGD1BuiltIn1GDNodes(javaObject, javaObject) }
+func JavaInit_NewGD1BuiltIn1GDNodes(this *GD1BuiltIn1GDNodes, javaSelf any) *GD1BuiltIn1GDNodes {
+GD1BuiltIn1GDNodes_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -7915,9 +8276,12 @@ func (this *GD22357GDNode) initFields() {
     
 
     func NewGD22357GDNode(outer *GD1BuiltIn1GDNodes) *GD22357GDNode {
-        this := &amp;GD22357GDNode{}
+javaObject := new(GD22357GDNode)
+ return JavaInit_NewGD22357GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD22357GDNode(this *GD22357GDNode, javaSelf any, outer *GD1BuiltIn1GDNodes) *GD22357GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(22357)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 22357)
             this.initFields()
         return this
     }
@@ -7946,9 +8310,12 @@ func (this *GD22387GDNode) initFields() {
     
 
     func NewGD22387GDNode(outer *GD1BuiltIn1GDNodes) *GD22387GDNode {
-        this := &amp;GD22387GDNode{}
+javaObject := new(GD22387GDNode)
+ return JavaInit_NewGD22387GDNode(javaObject, javaObject, outer) }
+func JavaInit_NewGD22387GDNode(this *GD22387GDNode, javaSelf any, outer *GD1BuiltIn1GDNodes) *GD22387GDNode {
+        
         this.Outer = outer
-            this.GDNode = *NewGDNode(22387)
+            JavaInit_NewGDNode(&amp;this.GDNode, javaSelf, 22387)
             this.initFields()
         return this
     }
@@ -8008,6 +8375,14 @@ func (this *GD22387GDNode) ProcessReleased(args ...any) bool {
     return this.GDNode.ProcessReleased(args...)
 }
 
+
+var GD1BuiltIn1GDNodes_classInit JavaClassInit
+func GD1BuiltIn1GDNodes_EnsureInitialized() {
+GD1BuiltIn1GDNodes_classInit.Ensure(func() {
+GD1BuiltIn1GDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1BuiltIn1GDNodes_Instance_Access() *any { GD1BuiltIn1GDNodes_EnsureInitialized(); return &amp;GD1BuiltIn1GDNodes_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

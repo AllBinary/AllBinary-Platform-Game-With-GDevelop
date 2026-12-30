@@ -55,7 +55,7 @@ type GD0LayoutUtil struct {
     Scale float32
 }
 
-var GD0LayoutUtil_Instance *GD0LayoutUtil = NewGD0LayoutUtil()
+var GD0LayoutUtil_Instance *GD0LayoutUtil 
 
 func (this *GD0LayoutUtil) initFields() {
     this.Scale = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0)
@@ -63,16 +63,31 @@ func (this *GD0LayoutUtil) initFields() {
 
 
 func GD0LayoutUtil_GetInstance() *GD0LayoutUtil {
-        return GD0LayoutUtil_Instance
+GD0LayoutUtil_EnsureInitialized()
+
+        return (*GD0LayoutUtil_Instance_Access())
 }
 
 
 func NewGD0LayoutUtil() *GD0LayoutUtil {
-    this := &amp;GD0LayoutUtil{}
+javaObject := new(GD0LayoutUtil)
+ return JavaInit_NewGD0LayoutUtil(javaObject, javaObject) }
+func JavaInit_NewGD0LayoutUtil(this *GD0LayoutUtil, javaSelf any) *GD0LayoutUtil {
+GD0LayoutUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var GD0LayoutUtil_classInit JavaClassInit
+func GD0LayoutUtil_EnsureInitialized() {
+GD0LayoutUtil_classInit.Ensure(func() {
+GD0LayoutUtil_Instance = NewGD0LayoutUtil()
+})
+}
+func GD0LayoutUtil_Instance_Access() **GD0LayoutUtil { GD0LayoutUtil_EnsureInitialized(); return &amp;GD0LayoutUtil_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -111,7 +126,7 @@ type GD1LayoutUtil struct {
     Scale float32
 }
 
-var GD1LayoutUtil_Instance *GD1LayoutUtil = NewGD1LayoutUtil()
+var GD1LayoutUtil_Instance *GD1LayoutUtil 
 
 func (this *GD1LayoutUtil) initFields() {
     this.Scale = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0)
@@ -119,16 +134,31 @@ func (this *GD1LayoutUtil) initFields() {
 
 
 func GD1LayoutUtil_GetInstance() *GD1LayoutUtil {
-        return GD1LayoutUtil_Instance
+GD1LayoutUtil_EnsureInitialized()
+
+        return (*GD1LayoutUtil_Instance_Access())
 }
 
 
 func NewGD1LayoutUtil() *GD1LayoutUtil {
-    this := &amp;GD1LayoutUtil{}
+javaObject := new(GD1LayoutUtil)
+ return JavaInit_NewGD1LayoutUtil(javaObject, javaObject) }
+func JavaInit_NewGD1LayoutUtil(this *GD1LayoutUtil, javaSelf any) *GD1LayoutUtil {
+GD1LayoutUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var GD1LayoutUtil_classInit JavaClassInit
+func GD1LayoutUtil_EnsureInitialized() {
+GD1LayoutUtil_classInit.Ensure(func() {
+GD1LayoutUtil_Instance = NewGD1LayoutUtil()
+})
+}
+func GD1LayoutUtil_Instance_Access() **GD1LayoutUtil { GD1LayoutUtil_EnsureInitialized(); return &amp;GD1LayoutUtil_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

@@ -63,7 +63,14 @@ func (this *GDTiledLayerFactory) initFields() {
 
 
 func NewGDTiledLayerFactory(tileLayer *TileLayer, cellTypeIdToGeographicMapCellType []int, map_ *TiledMap, tileSetImage IImage, debugColor *BasicColor) *GDTiledLayerFactory {
-    this := &GDTiledLayerFactory{}
+tileSetImage = JavaDesktopDynamic(tileSetImage)
+
+javaObject := new(GDTiledLayerFactory)
+ return JavaInit_NewGDTiledLayerFactory(javaObject, javaObject, tileLayer, cellTypeIdToGeographicMapCellType, map_, tileSetImage, debugColor) }
+func JavaInit_NewGDTiledLayerFactory(this *GDTiledLayerFactory, javaSelf any, tileLayer *TileLayer, cellTypeIdToGeographicMapCellType []int, map_ *TiledMap, tileSetImage IImage, debugColor *BasicColor) *GDTiledLayerFactory {
+tileSetImage = JavaDesktopDynamic(tileSetImage)
+
+    
     this.initFields()
         this.TileLayer = tileLayer
         this.Map = map_
@@ -75,6 +82,8 @@ func NewGDTiledLayerFactory(tileLayer *TileLayer, cellTypeIdToGeographicMapCellT
 
 // throws Exception
 func (this *GDTiledLayerFactory) GetInstance(raceTrackInfo *RaceTrackInfo, raceTrackData IRaceTrackData) IAllBinaryTiledLayer {
+raceTrackData = JavaDesktopDynamic(raceTrackData)
+
         this.UseAsMiniAllBinaryTiledLayerLateInit = NewPlacementAllBinaryJ2METiledLayer(SmallIntegerSingletonFactory_GetInstance().GetAt(-1), NewTiledLayer(this.Map.GetWidth(), this.Map.GetHeight(), this.TileSetImage, int((this.Map.GetTileWidth())), int((this.Map.GetTileHeight()))), this.TileLayer.GetMapArray(), this.DebugColor.IntValue())
         return this.UseAsMiniAllBinaryTiledLayerLateInit
 }
@@ -82,6 +91,8 @@ func (this *GDTiledLayerFactory) GetInstance(raceTrackInfo *RaceTrackInfo, raceT
 
 // throws Exception
 func (this *GDTiledLayerFactory) GetMiniInstance(raceTrackData IRaceTrackData) IAllBinaryTiledLayer {
+raceTrackData = JavaDesktopDynamic(raceTrackData)
+
         return this.UseAsMiniAllBinaryTiledLayerLateInit
 }
 

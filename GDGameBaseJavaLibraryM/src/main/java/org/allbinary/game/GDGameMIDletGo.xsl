@@ -16,7 +16,7 @@
 <xsl:param name="GD_DURATION"/>
 <xsl:param name="GD_FILE_NAME"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="true()"><xsl:call-template name="fragment0"/></xsl:when>
+<xsl:when test="true()"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDGameMIDlet</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -65,9 +65,35 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDGameMIDlet struct {
+javaDesktopSelf any
+
     SpecialDemoGameMidlet
     GameTickTimeDelayHelper *GameTickTimeDelayHelper
     GameGlobalsFactory *GameGlobalsFactory
+}
+
+// The Java class GDGameMIDlet has subclasses so its variables are this interface
+type IGDGameMIDlet interface {
+    ISpecialDemoGameMidlet
+    GDGameMIDlet_() *GDGameMIDlet
+    GetHelpPaintable() IHelpPaintable
+    CreateDemoGameCanvasRunnableInterface() GameCanvasRunnableInterface
+    CreateGDGamePhase1CanvasRunnableInterface(args ...any) GameCanvasRunnableInterface
+    SetGDGamePhase1CanvasRunnableInterface()
+    CreateGameCanvasRunnable(allBinaryGameLayerManager IAllBinaryGameLayerManager) GameCanvasRunnableInterface
+    CreateGDGameTitleCanvasRunnableInterface(args ...any) GameCanvasRunnableInterface
+    SetGDGameTitleCanvasRunnableInterface()
+    CreateHighScoresCanvas() *HighScoresCanvas
+    GetHighestLevel() int
+    CreateGameLayerManager() IAllBinaryGameLayerManager
+    MediaShutdown()
+    SetDisplay(newDisplay IDisplayable)
+    StartGameCanvasRunnableInterface()
+    CommandAction(command ICommand, displayable2 IDisplayable)
+}
+
+func (this *GDGameMIDlet) GDGameMIDlet_() *GDGameMIDlet {
+    return this
 }
 
 
@@ -78,8 +104,17 @@ func (this *GDGameMIDlet) initFields() {
 
 
 func NewGDGameMIDlet(clientInformationFactory IClientInformationFactory) *GDGameMIDlet {
-    this := &amp;GDGameMIDlet{}
-        this.SpecialDemoGameMidlet = *NewSpecialDemoGameMidlet(clientInformationFactory, LicenseLoadingTypeFactory_GetIntance().OTHER, NewLicensedDemoSetupFactory(), NewLicenseCheckRunnableFactory())
+clientInformationFactory = JavaDesktopDynamic(clientInformationFactory)
+
+javaObject := new(GDGameMIDlet)
+ return JavaInit_NewGDGameMIDlet(javaObject, javaObject, clientInformationFactory) }
+func JavaInit_NewGDGameMIDlet(this *GDGameMIDlet, javaSelf any, clientInformationFactory IClientInformationFactory) *GDGameMIDlet {
+clientInformationFactory = JavaDesktopDynamic(clientInformationFactory)
+
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewSpecialDemoGameMidlet(&amp;this.SpecialDemoGameMidlet, javaSelf, clientInformationFactory, LicenseLoadingTypeFactory_GetIntance().OTHER, NewLicensedDemoSetupFactory(), NewLicenseCheckRunnableFactory())
         this.initFields()
         var SIZE int = 26; _ = SIZE
         var groupNames []string = make([]string, SIZE); _ = groupNames
@@ -87,7 +122,7 @@ func NewGDGameMIDlet(clientInformationFactory IClientInformationFactory) *GDGame
         var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
         for index := int(0); index &lt; SIZE; index++ {
             stringBuilder.Delete(0, stringBuilder.Length())
-            groupNames[index] = fmt.Sprint(stringBuilder.Append(GROUP_).Appendint(index))
+            groupNames[index] = JavaDesktopString(stringBuilder.Append(GROUP_).Appendint(index))
         }
         GroupFactory_GetInstance().Init(int16(SIZE), groupNames)
         GroupLayerManagerListener_GetInstance().Init(SIZE)
@@ -129,6 +164,8 @@ func (this *GDGameMIDlet) CreateGDGamePhase1CanvasRunnableInterface(args ...any)
 
 // throws Exception
 func (this *GDGameMIDlet) CreateGDGamePhase1CanvasRunnableInterface_2(allBinaryGameLayerManager IAllBinaryGameLayerManager) GameCanvasRunnableInterface {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
         return NewGDGamePhase1Canvas(this.AbeClientInformation, this, allBinaryGameLayerManager)
 }
 
@@ -146,6 +183,8 @@ func (this *GDGameMIDlet) SetGDGamePhase1CanvasRunnableInterface() {
 
 // throws Exception
 func (this *GDGameMIDlet) CreateGameCanvasRunnable(allBinaryGameLayerManager IAllBinaryGameLayerManager) GameCanvasRunnableInterface {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
         return this.CreateGDGameTitleCanvasRunnableInterface(allBinaryGameLayerManager)
 }
 
@@ -171,6 +210,8 @@ func (this *GDGameMIDlet) CreateGDGameTitleCanvasRunnableInterface(args ...any) 
 
 // throws Exception
 func (this *GDGameMIDlet) CreateGDGameTitleCanvasRunnableInterface_2(allBinaryGameLayerManager IAllBinaryGameLayerManager) GameCanvasRunnableInterface {
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
         return NewGDGameTitleCanvas(this.AbeClientInformation, this, allBinaryGameLayerManager)
 }
 
@@ -218,6 +259,8 @@ func (this *GDGameMIDlet) MediaShutdown() {
 
 
 func (this *GDGameMIDlet) SetDisplay(newDisplay IDisplayable) {
+newDisplay = JavaDesktopDynamic(newDisplay)
+
         this.GameGlobalsFactory.NewDisplaybleTime = time.Now().UnixMilli()
         this.SpecialDemoGameMidlet.SetDisplay(newDisplay)
 }
@@ -232,6 +275,10 @@ func (this *GDGameMIDlet) StartGameCanvasRunnableInterface() {
 
 // synchronized
 func (this *GDGameMIDlet) CommandAction(command ICommand, displayable2 IDisplayable) {
+command = JavaDesktopDynamic(command)
+
+displayable2 = JavaDesktopDynamic(displayable2)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -246,7 +293,11 @@ func (this *GDGameMIDlet) CommandAction(command ICommand, displayable2 IDisplaya
             var gdGameCommandFactory *GDGameCommandFactory = GDGameCommandFactory_GetInstance(); _ = gdGameCommandFactory
             var displayable IDisplayable = this.GetCurrentDisplayable(); _ = displayable
             if func() bool { _, ok := any(displayable).(IRunnableCanvas); return ok }() {
-                var runnableCanvas IRunnableCanvas = func() IRunnableCanvas { value := any(displayable); if value == nil { var zero IRunnableCanvas; return zero }; return value.(IRunnableCanvas) }(); _ = runnableCanvas
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>                var runnableCanvas IRunnableCanvas = func() IRunnableCanvas { value := any(displayable); if value == nil { var zero IRunnableCanvas; return zero }; return value.(IRunnableCanvas) }(); _ = runnableCanvas
                 runnableCanvas.End2()
             }
             if Java_Equals(command, gdGameCommandFactory.PHASE1_GD_LAYOUT) {
@@ -270,6 +321,9 @@ func (this *GDGameMIDlet) CommandAction(command ICommand, displayable2 IDisplaya
         }
 }
 
+
+func (this *GDGameMIDlet) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDGameMIDlet) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

@@ -48,7 +48,7 @@ type GDGameLayerStrings struct {
     MULTIPLE_TIMES string
 }
 
-var GDGameLayerStrings_Instance *GDGameLayerStrings = NewGDGameLayerStrings()
+var GDGameLayerStrings_Instance *GDGameLayerStrings 
 
 func (this *GDGameLayerStrings) initFields() {
     this.ADD_FORCE_AL = "AddForceUsingPolarCoordinates"
@@ -57,13 +57,28 @@ func (this *GDGameLayerStrings) initFields() {
 }
 
 func NewGDGameLayerStrings() *GDGameLayerStrings {
-    this := &GDGameLayerStrings{}
+javaObject := new(GDGameLayerStrings)
+ return JavaInit_NewGDGameLayerStrings(javaObject, javaObject) }
+func JavaInit_NewGDGameLayerStrings(this *GDGameLayerStrings, javaSelf any) *GDGameLayerStrings {
+GDGameLayerStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDGameLayerStrings_GetInstance() *GDGameLayerStrings {
-        return GDGameLayerStrings_Instance
+GDGameLayerStrings_EnsureInitialized()
+
+        return (*GDGameLayerStrings_Instance_Access())
 }
 
+
+var GDGameLayerStrings_classInit JavaClassInit
+func GDGameLayerStrings_EnsureInitialized() {
+GDGameLayerStrings_classInit.Ensure(func() {
+GDGameLayerStrings_Instance = NewGDGameLayerStrings()
+})
+}
+func GDGameLayerStrings_Instance_Access() **GDGameLayerStrings { GDGameLayerStrings_EnsureInitialized(); return &GDGameLayerStrings_Instance }

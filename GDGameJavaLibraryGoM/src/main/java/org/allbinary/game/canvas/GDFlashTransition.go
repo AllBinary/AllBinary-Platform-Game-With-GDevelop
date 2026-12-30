@@ -40,7 +40,7 @@ type GDFlashTransition struct {
     Row []int
 }
 
-var GDFlashTransition_NONE []*GDFlashTransition = make([]*GDFlashTransition, 0)
+var GDFlashTransition_NONE []*GDFlashTransition 
 
 func (this *GDFlashTransition) initFields() {
     
@@ -55,7 +55,12 @@ func (this *GDFlashTransition) initFields() {
 
 
 func NewGDFlashTransition(clock *GDInstructionState, color int, seconds float64, type_ string, direction string, opacity int) *GDFlashTransition {
-    this := &GDFlashTransition{}
+javaObject := new(GDFlashTransition)
+ return JavaInit_NewGDFlashTransition(javaObject, javaObject, clock, color, seconds, type_, direction, opacity) }
+func JavaInit_NewGDFlashTransition(this *GDFlashTransition, javaSelf any, clock *GDInstructionState, color int, seconds float64, type_ string, direction string, opacity int) *GDFlashTransition {
+GDFlashTransition_EnsureInitialized()
+
+    
     this.initFields()
         this.Clock = clock
         this.Start = clock.SceneTime()
@@ -87,6 +92,8 @@ func (this *GDFlashTransition) Progress() float64 {
 
 
 func (this *GDFlashTransition) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var progress float64 = this.Progress(); _ = progress
         if progress <= 0.0 {
             return
@@ -145,3 +152,11 @@ func (this *GDFlashTransition) Paint(graphics IGraphics) {
         }
 }
 
+
+var GDFlashTransition_classInit JavaClassInit
+func GDFlashTransition_EnsureInitialized() {
+GDFlashTransition_classInit.Ensure(func() {
+GDFlashTransition_NONE = make([]*GDFlashTransition, 0)
+})
+}
+func GDFlashTransition_NONE_Access() *[]*GDFlashTransition { GDFlashTransition_EnsureInitialized(); return &GDFlashTransition_NONE }

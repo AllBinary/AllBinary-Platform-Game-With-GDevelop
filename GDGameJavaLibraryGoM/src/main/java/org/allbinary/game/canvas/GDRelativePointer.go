@@ -58,7 +58,10 @@ func (this *GDRelativePointer) initFields() {
 }
 
 func NewGDRelativePointer() *GDRelativePointer {
-    this := &GDRelativePointer{}
+javaObject := new(GDRelativePointer)
+ return JavaInit_NewGDRelativePointer(javaObject, javaObject) }
+func JavaInit_NewGDRelativePointer(this *GDRelativePointer, javaSelf any) *GDRelativePointer {
+    
     this.initFields()
     return this
 }
@@ -102,6 +105,8 @@ func (this *GDRelativePointer) Reset() {
 
 
 func (this *GDRelativePointer) Pressed(id int, point IGPoint) {
+point = JavaDesktopDynamic(point)
+
         if this.Contact && this.ContactId != id {
             return
         }
@@ -114,6 +119,8 @@ func (this *GDRelativePointer) Pressed(id int, point IGPoint) {
 
 
 func (this *GDRelativePointer) Moved(id int, point IGPoint, ended bool) {
+point = JavaDesktopDynamic(point)
+
         if !this.Contact || id != this.ContactId {
             return
         }

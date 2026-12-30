@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type TempMovementBehavior struct {
+javaDesktopSelf any
+
 }
 
 // The Java class TempMovementBehavior has subclasses so its variables are this interface
@@ -54,10 +56,28 @@ func (this *TempMovementBehavior) TempMovementBehavior_() *TempMovementBehavior 
     return this
 }
 
-var TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR ITempMovementBehavior = NewTempMovementBehavior()
+var TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR ITempMovementBehavior 
 
 func NewTempMovementBehavior() *TempMovementBehavior {
-    this := &TempMovementBehavior{}
+javaObject := new(TempMovementBehavior)
+ return JavaInit_NewTempMovementBehavior(javaObject, javaObject) }
+func JavaInit_NewTempMovementBehavior(this *TempMovementBehavior, javaSelf any) *TempMovementBehavior {
+this.javaDesktopSelf = javaSelf
+
+TempMovementBehavior_EnsureInitialized()
+
+    
     return this
 }
 
+
+var TempMovementBehavior_classInit JavaClassInit
+func TempMovementBehavior_EnsureInitialized() {
+TempMovementBehavior_classInit.Ensure(func() {
+TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR = NewTempMovementBehavior()
+})
+}
+func TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR_Access() *ITempMovementBehavior { TempMovementBehavior_EnsureInitialized(); return &TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR }
+
+func (this *TempMovementBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *TempMovementBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

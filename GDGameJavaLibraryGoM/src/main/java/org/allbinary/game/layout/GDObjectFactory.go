@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDObjectFactory struct {
+javaDesktopSelf any
+
 }
 
 // The Java class GDObjectFactory has subclasses so its variables are this interface
@@ -57,7 +59,12 @@ func (this *GDObjectFactory) GDObjectFactory_() *GDObjectFactory {
 
 
 func NewGDObjectFactory() *GDObjectFactory {
-    this := &GDObjectFactory{}
+javaObject := new(GDObjectFactory)
+ return JavaInit_NewGDObjectFactory(javaObject, javaObject) }
+func JavaInit_NewGDObjectFactory(this *GDObjectFactory, javaSelf any) *GDObjectFactory {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -66,3 +73,6 @@ func (this *GDObjectFactory) Get(width int, height int, name string) IGDObject {
         panic(errors.New(fmt.Sprint()))
 }
 
+
+func (this *GDObjectFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDObjectFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

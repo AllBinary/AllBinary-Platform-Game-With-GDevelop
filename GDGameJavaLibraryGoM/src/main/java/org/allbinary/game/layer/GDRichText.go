@@ -49,8 +49,8 @@ type GDRichText struct {
     DrawnStyles int
 }
 
-var GDRichText_NONE *GDRichText = NewGDRichText()
-var GDRichText_Renderer *GDRichText__Renderer = NewGDRichText__Renderer()
+var GDRichText_NONE *GDRichText 
+var GDRichText_Renderer *GDRichText__Renderer 
 
 func (this *GDRichText) initFields() {
     
@@ -73,14 +73,21 @@ func (this *GDRichText) initFields() {
 }
 
 func NewGDRichText() *GDRichText {
-    this := &GDRichText{}
+javaObject := new(GDRichText)
+ return JavaInit_NewGDRichText(javaObject, javaObject) }
+func JavaInit_NewGDRichText(this *GDRichText, javaSelf any) *GDRichText {
+GDRichText_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDRichText_Install(renderer *GDRichText__Renderer) {
-        GDRichText_Renderer = renderer
+GDRichText_EnsureInitialized()
+
+        (*GDRichText_Renderer_Access()) = renderer
 }
 
 
@@ -111,20 +118,26 @@ func (this *GDRichText) ConfigureOutlined(alignment string, fontSize int, color 
 
 
 func GDRichText_Rgb(value string) int {
+GDRichText_EnsureInitialized()
+
         if strings.HasPrefix(value, "#") {
             return Java_ParseIntRadix(value[1:], 16)
         }
         var first int = strings.Index(value, string(';')); _ = first
         var last int = strings.LastIndex(value, string(';')); _ = last
         if first <= 0 || (int32(first) == int32(last)) {
-            panic(errors.New(fmt.Sprint(value)))
+            panic(errors.New(JavaDesktopString(value)))
         }
         return (Java_ParseInt(value[0:first]) << 16) | (Java_ParseInt(value[first + 1:last]) << 8) | Java_ParseInt(value[last + 1:])
 }
 
 
 func (this *GDRichText) Paint(graphics IGraphics, layer IGDGameLayer, x int, y int) bool {
-        return GDRichText_Renderer.Paint(this, graphics, layer, x, y)
+graphics = JavaDesktopDynamic(graphics)
+
+layer = JavaDesktopDynamic(layer)
+
+        return (*GDRichText_Renderer_Access()).Paint(this, graphics, layer, x, y)
 }
 
 type GDRichText__Renderer struct {
@@ -132,12 +145,31 @@ type GDRichText__Renderer struct {
 
 
 func NewGDRichText__Renderer() *GDRichText__Renderer {
-    this := &GDRichText__Renderer{}
+javaObject := new(GDRichText__Renderer)
+ return JavaInit_NewGDRichText__Renderer(javaObject, javaObject) }
+func JavaInit_NewGDRichText__Renderer(this *GDRichText__Renderer, javaSelf any) *GDRichText__Renderer {
+GDRichText_EnsureInitialized()
+
+    
     return this
 }
     
 
     func (this *GDRichText__Renderer) Paint(style *GDRichText, graphics IGraphics, layer IGDGameLayer, x int, y int) bool {
+graphics = JavaDesktopDynamic(graphics)
+
+layer = JavaDesktopDynamic(layer)
+
             return false
     }
 
+
+var GDRichText_classInit JavaClassInit
+func GDRichText_EnsureInitialized() {
+GDRichText_classInit.Ensure(func() {
+GDRichText_NONE = NewGDRichText()
+GDRichText_Renderer = NewGDRichText__Renderer()
+})
+}
+func GDRichText_NONE_Access() **GDRichText { GDRichText_EnsureInitialized(); return &GDRichText_NONE }
+func GDRichText_Renderer_Access() **GDRichText__Renderer { GDRichText_EnsureInitialized(); return &GDRichText_Renderer }

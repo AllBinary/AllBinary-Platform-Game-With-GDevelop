@@ -29,6 +29,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDItemAnimationBehavior struct {
+javaDesktopSelf any
+
     GDAnimationBehaviorBase
     GameKeyFactory *GameKeyFactory
     HasFocusField bool
@@ -58,8 +60,13 @@ func (this *GDItemAnimationBehavior) initFields() {
 }
 
 func NewGDItemAnimationBehavior() *GDItemAnimationBehavior {
-    this := &GDItemAnimationBehavior{}
-    this.GDAnimationBehaviorBase = *NewGDAnimationBehaviorBase()
+javaObject := new(GDItemAnimationBehavior)
+ return JavaInit_NewGDItemAnimationBehavior(javaObject, javaObject) }
+func JavaInit_NewGDItemAnimationBehavior(this *GDItemAnimationBehavior, javaSelf any) *GDItemAnimationBehavior {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewGDAnimationBehaviorBase(&this.GDAnimationBehaviorBase, javaSelf)
     this.initFields()
     return this
 }
@@ -97,3 +104,6 @@ func (this *GDItemAnimationBehavior) Traverse(gameKeyCode int, top int, bottom i
         return 0
 }
 
+
+func (this *GDItemAnimationBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDItemAnimationBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

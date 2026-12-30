@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDAnimationBehaviorBase struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
 }
 
@@ -64,25 +66,36 @@ func (this *GDAnimationBehaviorBase) GDAnimationBehaviorBase_() *GDAnimationBeha
     return this
 }
 
-var GDAnimationBehaviorBase_Instance IGDAnimationBehaviorBase = NewGDAnimationBehaviorBase()
+var GDAnimationBehaviorBase_Instance IGDAnimationBehaviorBase 
 
 func (this *GDAnimationBehaviorBase) initFields() {
     this.LogUtil = LogUtil_GetInstance()
 }
 
 func NewGDAnimationBehaviorBase() *GDAnimationBehaviorBase {
-    this := &GDAnimationBehaviorBase{}
+javaObject := new(GDAnimationBehaviorBase)
+ return JavaInit_NewGDAnimationBehaviorBase(javaObject, javaObject) }
+func JavaInit_NewGDAnimationBehaviorBase(this *GDAnimationBehaviorBase, javaSelf any) *GDAnimationBehaviorBase {
+this.javaDesktopSelf = javaSelf
+
+GDAnimationBehaviorBase_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDAnimationBehaviorBase_GetInstance() IGDAnimationBehaviorBase {
-        return GDAnimationBehaviorBase_Instance
+GDAnimationBehaviorBase_EnsureInitialized()
+
+        return (*GDAnimationBehaviorBase_Instance_Access())
 }
 
 
 func (this *GDAnimationBehaviorBase) Init(gdObject IGDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
+gdObject = JavaDesktopDynamic(gdObject)
+
         var size int = len(animationInterfaceFactoryInterfaceArray); _ = size
         var initIndexedAnimationInterfaceArray []IIndexedAnimation = make([]IIndexedAnimation, size); _ = initIndexedAnimationInterfaceArray
         for index := int(0); index < size; index++ {
@@ -92,8 +105,8 @@ func (this *GDAnimationBehaviorBase) Init(gdObject IGDObject, animationInterface
                         e := Java_ToError(recovered)
                         _ = e
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-                this.LogUtil.Put(fmt.Sprint(NewStringMaker().Append(fmt.Sprint(animationInterfaceFactoryInterfaceArray[index])).Append(" index: ").Appendint(index)), this, commonStrings.CONSTRUCTOR, e)
-                this.LogUtil.Put(fmt.Sprint(gdObject), this, commonStrings.CONSTRUCTOR, e)
+                this.LogUtil.Put(JavaDesktopString(NewStringMaker().Append(JavaDesktopString(animationInterfaceFactoryInterfaceArray[index])).Append(" index: ").Appendint(index)), this, commonStrings.CONSTRUCTOR, e)
+                this.LogUtil.Put(JavaDesktopString(gdObject), this, commonStrings.CONSTRUCTOR, e)
                     }
                 }()
                 initIndexedAnimationInterfaceArray[index] = func() IIndexedAnimation { value := any(animationInterfaceFactoryInterfaceArray[index].GetInstance(Java_HashCode(gdObject))); if value == nil { var zero IIndexedAnimation; return zero }; return value.(IIndexedAnimation) }()
@@ -120,22 +133,45 @@ func (this *GDAnimationBehaviorBase) SetFocus(focused bool) {
 
 
 func (this *GDAnimationBehaviorBase) Add(gameLayer IGDGameLayer) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
 }
 
 
 // throws Exception
 func (this *GDAnimationBehaviorBase) Set(gameLayer IGDGameLayer, gdObject IGDObject) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
+gdObject = JavaDesktopDynamic(gdObject)
+
 }
 
 
 func (this *GDAnimationBehaviorBase) SetRotation(gameLayer IGDGameLayer, angleAdjustment int16) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
 }
 
 
 func (this *GDAnimationBehaviorBase) Animate(gdObject IGDObject, initIndexedAnimationInterfaceArray []IIndexedAnimation, timeDelta int64) {
+gdObject = JavaDesktopDynamic(gdObject)
+
 }
 
 
 func (this *GDAnimationBehaviorBase) ToString(gdObject IGDObject, stringBuffer *StringMaker) {
+gdObject = JavaDesktopDynamic(gdObject)
+
 }
 
+
+var GDAnimationBehaviorBase_classInit JavaClassInit
+func GDAnimationBehaviorBase_EnsureInitialized() {
+GDAnimationBehaviorBase_classInit.Ensure(func() {
+GDAnimationBehaviorBase_Instance = NewGDAnimationBehaviorBase()
+})
+}
+func GDAnimationBehaviorBase_Instance_Access() *IGDAnimationBehaviorBase { GDAnimationBehaviorBase_EnsureInitialized(); return &GDAnimationBehaviorBase_Instance }
+
+func (this *GDAnimationBehaviorBase) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDAnimationBehaviorBase) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

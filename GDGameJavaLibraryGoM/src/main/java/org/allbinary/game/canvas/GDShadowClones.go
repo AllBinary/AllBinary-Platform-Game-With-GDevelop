@@ -46,7 +46,14 @@ func (this *GDShadowClones) initFields() {
 
 
 func NewGDShadowClones(owner IGDGameLayer) *GDShadowClones {
-    this := &GDShadowClones{}
+owner = JavaDesktopDynamic(owner)
+
+javaObject := new(GDShadowClones)
+ return JavaInit_NewGDShadowClones(javaObject, javaObject, owner) }
+func JavaInit_NewGDShadowClones(this *GDShadowClones, javaSelf any, owner IGDGameLayer) *GDShadowClones {
+owner = JavaDesktopDynamic(owner)
+
+    
     this.initFields()
         this.Owner = owner
     return this
@@ -84,8 +91,8 @@ func GDShadowClones_Scale(value float32, end float64, ratio float64, copyScale b
 
 // throws Exception
 func (this *GDShadowClones) Animate(state *GDInstructionState, factory *GDExtensionObjectList, count int, gap int, start float64, end float64, targetScale float64, scaleX bool, scaleY bool, angle bool, animation bool, frame bool, horizontal bool, vertical bool) {
-        if count < 0 || gap < 0 || int64(count) * max(gap, 1) >= Integer_MAX_VALUE {
-            panic(errors.New(fmt.Sprint("Invalid shadow history size")))
+        if count < 0 || gap < 0 || int64(count) * int64(max(gap, 1)) >= int64(Integer_MAX_VALUE) {
+            panic(errors.New(JavaDesktopString("Invalid shadow history size")))
         }
         var source IGDObject = this.Owner.GDGameLayer_().GdObject; _ = source
         var size int = count * gap + 1; _ = size
@@ -98,13 +105,13 @@ func (this *GDShadowClones) Animate(state *GDInstructionState, factory *GDExtens
                 this.History.Add(initial)
             }
         }
-        this.History.Get(this.Head).Read(this.Owner)
+        func() *Pose { value := any(this.History.Get(this.Head)); if value == nil { var zero *Pose; return zero }; return value.(*Pose) }().Read(this.Owner)
         this.Trim(count)
         var lastOpacity float64 = max(end, (start - end) / float64((count + 1))); _ = lastOpacity
         var lastScale float64 = max(targetScale, 1.0 / float64((count + 1))); _ = lastScale
         for i := int(0); i < count; i++ {
-            var pose *Pose = Java_CollectionValue[*Pose](this.History.Get((this.Head + size - (i + 1) * gap) % size)); _ = pose
-            if this.Clones.Size() == i || this.Clones.Get(i).IsDestroyed() {
+            var pose *Pose = func() *Pose { value := any(this.History.Get((this.Head + size - (i + 1) * gap) % size)); if value == nil { var zero *Pose; return zero }; return value.(*Pose) }(); _ = pose
+            if this.Clones.Size() == i || func() IGDGameLayer { value := any(this.Clones.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().IsDestroyed() {
                 var next IGDGameLayer = factory.Create(state, pose.X, pose.Y, source.GDObject_().GdLayerName); _ = next
                 if this.Clones.Size() == i {
                     this.Clones.Add(next)
@@ -117,7 +124,7 @@ func (this *GDShadowClones) Animate(state *GDInstructionState, factory *GDExtens
                 next.MoveDXYZ(0, 0, next.GDGameLayer_().GdObject.GDObject_().ZOrder - next.GetZP())
                 state.UpdateDepth(next)
             }
-            var clone IGDGameLayer = Java_CollectionValue[IGDGameLayer](this.Clones.Get(i)); _ = clone
+            var clone IGDGameLayer = func() IGDGameLayer { value := any(this.Clones.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = clone
             var anyType IGDObject = clone.GDGameLayer_().GdObject; _ = anyType
             var ratio float64 = (float64(i) + 1.0) / float64(count); _ = ratio
             clone.SetPosition(pose.X, pose.Y, anyType.GDObject_().ZOrder)
@@ -161,13 +168,18 @@ func (this *Pose) initFields() {
 }
 
 func NewPose() *Pose {
-    this := &Pose{}
+javaObject := new(Pose)
+ return JavaInit_NewPose(javaObject, javaObject) }
+func JavaInit_NewPose(this *Pose, javaSelf any) *Pose {
+    
     this.initFields()
     return this
 }
     
 
     func (this *Pose) Read(owner IGDGameLayer) {
+owner = JavaDesktopDynamic(owner)
+
             var anyType IGDObject = owner.GDGameLayer_().GdObject; _ = anyType
             this.X = anyType.X()
             this.Y = anyType.Y()

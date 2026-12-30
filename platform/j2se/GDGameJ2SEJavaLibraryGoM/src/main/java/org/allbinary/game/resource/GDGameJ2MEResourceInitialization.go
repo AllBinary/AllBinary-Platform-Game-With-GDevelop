@@ -48,8 +48,11 @@ type GDGameJ2MEResourceInitialization struct {
 
 
 func NewGDGameJ2MEResourceInitialization() *GDGameJ2MEResourceInitialization {
-    this := &GDGameJ2MEResourceInitialization{}
-    this.GDGameResourceInitialization = *NewGDGameResourceInitialization()
+javaObject := new(GDGameJ2MEResourceInitialization)
+ return JavaInit_NewGDGameJ2MEResourceInitialization(javaObject, javaObject) }
+func JavaInit_NewGDGameJ2MEResourceInitialization(this *GDGameJ2MEResourceInitialization, javaSelf any) *GDGameJ2MEResourceInitialization {
+    
+    JavaInit_NewGDGameResourceInitialization(&this.GDGameResourceInitialization, javaSelf)
     return this
 }
 

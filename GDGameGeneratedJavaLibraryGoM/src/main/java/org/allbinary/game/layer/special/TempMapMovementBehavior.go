@@ -46,16 +46,31 @@ type TempMapMovementBehavior struct {
     TempMovementBehavior
 }
 
-var TempMapMovementBehavior_Instance *TempMapMovementBehavior = NewTempMapMovementBehavior()
+var TempMapMovementBehavior_Instance *TempMapMovementBehavior 
 
 func NewTempMapMovementBehavior() *TempMapMovementBehavior {
-    this := &TempMapMovementBehavior{}
-    this.TempMovementBehavior = *NewTempMovementBehavior()
+javaObject := new(TempMapMovementBehavior)
+ return JavaInit_NewTempMapMovementBehavior(javaObject, javaObject) }
+func JavaInit_NewTempMapMovementBehavior(this *TempMapMovementBehavior, javaSelf any) *TempMapMovementBehavior {
+TempMapMovementBehavior_EnsureInitialized()
+
+    
+    JavaInit_NewTempMovementBehavior(&this.TempMovementBehavior, javaSelf)
     return this
 }
 
 
 func TempMapMovementBehavior_GetInstance() *TempMapMovementBehavior {
-        return TempMapMovementBehavior_Instance
+TempMapMovementBehavior_EnsureInitialized()
+
+        return (*TempMapMovementBehavior_Instance_Access())
 }
 
+
+var TempMapMovementBehavior_classInit JavaClassInit
+func TempMapMovementBehavior_EnsureInitialized() {
+TempMapMovementBehavior_classInit.Ensure(func() {
+TempMapMovementBehavior_Instance = NewTempMapMovementBehavior()
+})
+}
+func TempMapMovementBehavior_Instance_Access() **TempMapMovementBehavior { TempMapMovementBehavior_EnsureInitialized(); return &TempMapMovementBehavior_Instance }

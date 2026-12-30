@@ -56,8 +56,15 @@ func (this *GDThreedBehavior) initFields() {
 
 
 func NewGDThreedBehavior(animationBehavior IGDAnimationBehaviorBase, rotationAnimationInterfaceArray []IRotationAnimation) *GDThreedBehavior {
-    this := &GDThreedBehavior{}
-        this.GDTwodBehavior = *NewGDTwodBehavior(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(GDThreedBehavior)
+ return JavaInit_NewGDThreedBehavior(javaObject, javaObject, animationBehavior, rotationAnimationInterfaceArray) }
+func JavaInit_NewGDThreedBehavior(this *GDThreedBehavior, javaSelf any, animationBehavior IGDAnimationBehaviorBase, rotationAnimationInterfaceArray []IRotationAnimation) *GDThreedBehavior {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewGDTwodBehavior(&this.GDTwodBehavior, javaSelf, animationBehavior)
         this.initFields()
         this.RotationAnimationInterfaceArray = rotationAnimationInterfaceArray
     return this
@@ -66,12 +73,18 @@ func NewGDThreedBehavior(animationBehavior IGDAnimationBehaviorBase, rotationAni
 
 // throws Exception
 func (this *GDThreedBehavior) Reset(gameLayer IGDGameLayer, gdObject IGDObject) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
+gdObject = JavaDesktopDynamic(gdObject)
+
         this.GDTwodBehavior.Reset(gameLayer, gdObject)
         this.RotationRemainderZ = 0.0
 }
 
 
 func (this *GDThreedBehavior) UpdateRotation(gameLayer IGDGameLayer, timeDelta int64) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
         this.GDTwodBehavior.UpdateRotation(gameLayer, timeDelta)
         var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
         var newPortion float32 = (gdObject.GDObject_().RotationZP * float32(timeDelta) / 1000); _ = newPortion
@@ -87,6 +100,8 @@ func (this *GDThreedBehavior) UpdateRotation(gameLayer IGDGameLayer, timeDelta i
 
 
 func (this *GDThreedBehavior) SetRotationZ(gdObject IGDObject, angleAdjustment int16) {
+gdObject = JavaDesktopDynamic(gdObject)
+
         var rotationAnimation IRotationAnimation = this.RotationAnimationInterfaceArray[gdObject.GDObject_().Animation]; _ = rotationAnimation
         if int(angleAdjustment) > 0 {
             var value int16 = angleAdjustment; _ = value

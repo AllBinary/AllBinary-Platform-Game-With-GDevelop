@@ -47,12 +47,17 @@ type MusicManagerFactory struct {
 
 
 func NewMusicManagerFactory() *MusicManagerFactory {
-    this := &MusicManagerFactory{}
+javaObject := new(MusicManagerFactory)
+ return JavaInit_NewMusicManagerFactory(javaObject, javaObject) }
+func JavaInit_NewMusicManagerFactory(this *MusicManagerFactory, javaSelf any) *MusicManagerFactory {
+    
     return this
 }
 
 
 func MusicManagerFactory_CreateMusicManager(list IBasicArrayList) *MusicManager {
+list = JavaDesktopDynamic(list)
+
         return NewMusicManager(reflect.TypeOf((*MusicService)(nil)).Elem(), list)
 }
 

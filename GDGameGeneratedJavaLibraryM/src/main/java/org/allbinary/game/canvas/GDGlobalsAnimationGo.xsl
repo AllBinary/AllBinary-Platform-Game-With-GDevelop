@@ -64,7 +64,7 @@ type GDGlobalsSpecialAnimation struct {
     GdExtensionGDNodes *GDExtensionGDNodes
 }
 
-var GDGlobalsSpecialAnimation_Instance *GDGlobalsSpecialAnimation = NewGDGlobalsSpecialAnimation()
+var GDGlobalsSpecialAnimation_Instance *GDGlobalsSpecialAnimation 
 
 func (this *GDGlobalsSpecialAnimation) initFields() {
     this.NullUtil = NullUtil_GetInstance()
@@ -77,13 +77,20 @@ func (this *GDGlobalsSpecialAnimation) initFields() {
 
 
 func GDGlobalsSpecialAnimation_GetInstance() *GDGlobalsSpecialAnimation {
-        return GDGlobalsSpecialAnimation_Instance
+GDGlobalsSpecialAnimation_EnsureInitialized()
+
+        return (*GDGlobalsSpecialAnimation_Instance_Access())
 }
 
 
 func NewGDGlobalsSpecialAnimation() *GDGlobalsSpecialAnimation {
-    this := &amp;GDGlobalsSpecialAnimation{}
-    this.GDSpecialAnimation = *NewGDSpecialAnimation()
+javaObject := new(GDGlobalsSpecialAnimation)
+ return JavaInit_NewGDGlobalsSpecialAnimation(javaObject, javaObject) }
+func JavaInit_NewGDGlobalsSpecialAnimation(this *GDGlobalsSpecialAnimation, javaSelf any) *GDGlobalsSpecialAnimation {
+GDGlobalsSpecialAnimation_EnsureInitialized()
+
+    
+    JavaInit_NewGDSpecialAnimation(&amp;this.GDSpecialAnimation, javaSelf)
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
     return this
@@ -108,10 +115,20 @@ func (this *GDGlobalsSpecialAnimation) Process_Java(timeDelta int64) {
 
 
 func (this *GDGlobalsSpecialAnimation) Paint(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var basicColorUtil IBasicColorSetUtil = BasicColorSetUtil_GetInstance(); _ = basicColorUtil
         basicColorUtil.SetBasicColorP3(graphics, BasicColorFactory_GetInstance().RED, BasicColorFactory_GetInstance().RED.IntValue())
 }
 
+
+var GDGlobalsSpecialAnimation_classInit JavaClassInit
+func GDGlobalsSpecialAnimation_EnsureInitialized() {
+GDGlobalsSpecialAnimation_classInit.Ensure(func() {
+GDGlobalsSpecialAnimation_Instance = NewGDGlobalsSpecialAnimation()
+})
+}
+func GDGlobalsSpecialAnimation_Instance_Access() **GDGlobalsSpecialAnimation { GDGlobalsSpecialAnimation_EnsureInitialized(); return &amp;GDGlobalsSpecialAnimation_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

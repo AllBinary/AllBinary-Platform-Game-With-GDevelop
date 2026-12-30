@@ -56,7 +56,10 @@ func (this *FileSystem) FileSystem_() *FileSystem {
 
 
 func NewFileSystem() *FileSystem {
-    this := &FileSystem{}
+javaObject := new(FileSystem)
+ return JavaInit_NewFileSystem(javaObject, javaObject) }
+func JavaInit_NewFileSystem(this *FileSystem, javaSelf any) *FileSystem {
+    
     return this
 }
 
@@ -93,7 +96,7 @@ func FileSystem_ReadDirectory(currentDirPath string, fileList []string) []string
         var totalPages int = (len(realFilePathAsStringArray) / PAGE_SIZE) + 1; _ = totalPages
         fileList = make([]string, totalPages * PAGE_SIZE)
         var size int = len(realFilePathAsStringArray); _ = size
-        logUtil.PutF(fmt.Sprint(NewStringMaker().Append("FileSystem::ReadDirectory - total files: ").Appendint(size)), currentDirPath, commonStrings.PROCESS)
+        logUtil.PutF(JavaDesktopString(NewStringMaker().Append("FileSystem::ReadDirectory - total files: ").Appendint(size)), currentDirPath, commonStrings.PROCESS)
         var remainingPageSize int = len(fileList) - len(realFilePathAsStringArray); _ = remainingPageSize
         for index := int(size); index < remainingPageSize; index++ {
             fileList[index] = stringUtil.EMPTY_STRING

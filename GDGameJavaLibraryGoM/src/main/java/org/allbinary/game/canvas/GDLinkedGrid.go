@@ -36,7 +36,10 @@ var GDLinkedGrid_DISTANCE string = "__linkTools.weightSum"
 
 
 func NewGDLinkedGrid() *GDLinkedGrid {
-    this := &GDLinkedGrid{}
+javaObject := new(GDLinkedGrid)
+ return JavaInit_NewGDLinkedGrid(javaObject, javaObject) }
+func JavaInit_NewGDLinkedGrid(this *GDLinkedGrid, javaSelf any) *GDLinkedGrid {
+    
     return this
 }
 
@@ -53,7 +56,7 @@ func GDLinkedGrid_Enqueue(open *ArrayList, node *GDLinkedGrid_Node) {
                 left = middle + 1
             }
         }
-        open.Add(left, node)
+        Java_ListAddAt(open, left, node)
 }
 
 
@@ -78,7 +81,7 @@ func GDLinkedGrid_PathAction(data *GDInstruction, operation string) bool {
                     data.State.LinkMotion.Put(actor, motion)
                     result = true
                 } else {
-                    data.State.LinkMotion.Remove(actor)
+                    data.State.LinkMotion.Hashtable.Remove(actor)
                 }
                 continue
             }
@@ -87,7 +90,7 @@ func GDLinkedGrid_PathAction(data *GDInstruction, operation string) bool {
                 continue
             }
             if (operation == "ForgetPath") {
-                data.State.LinkMotion.Remove(actor)
+                data.State.LinkMotion.Hashtable.Remove(actor)
                 result = true
             } else if (operation == "HasReachedNode") && motion.AtNode || (operation == "HasReachedDestination") && motion.Arrived() || (operation == "IsMoving") && motion.Moving() {
                 result = true
@@ -103,10 +106,16 @@ func GDLinkedGrid_Reach(data *GDInstruction, node int, weighted bool) bool {
         matches.Reset()
         var candidates *ArrayList = NewArrayList(); _ = candidates
         data.CollectScene(data.P(1), candidates)
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](candidates) { _ = layer;
+            matches.Consider(layer)
+        }
         data.Collect(data.P(1), candidates)
         var available *JavaTypedMap[IGDGameLayer, bool] = NewJavaTypedMap[IGDGameLayer, bool](); _ = available
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](candidates) { _ = layer;
+            if !layer.IsDestroyed() {
+                available.Put(layer, true)
+            }
+        }
         var targets *ArrayList = NewArrayList(); _ = targets
         data.Collect(data.P(2), targets)
         if targets.IsEmpty() || available.IsEmpty() {
@@ -119,7 +128,14 @@ func GDLinkedGrid_Reach(data *GDInstruction, node int, weighted bool) bool {
         var skipFirst bool = weighted && (strings.EqualFold("yes", data.P(7)) || strings.EqualFold("true", data.P(7))); _ = skipFirst
         var path string = "linktools_Cost." + costClass; _ = path
         var open *ArrayList = NewArrayList(); _ = open
-        /* Otherwise - statement - ForEachStmt */
+        for target := range Java_DesktopRange[IGDGameLayer](targets) { _ = target;
+            if target.IsDestroyed() {
+                continue
+            }
+            var start float64 = func() float64 { if (len(initial) == 0) { return 0.0 }; return data.NumericVariable(target.GDGameLayer_().GdObject, initial) }(); _ = start
+            data.Variables.Set(target.GDGameLayer_().GdObject, GDLinkedGrid_DISTANCE, start)
+            GDLinkedGrid_Enqueue(open, NewGDLinkedGrid_Node(target, start, 0))
+        }
         var found bool = false; _ = found
         for !open.IsEmpty() {
             var current *GDLinkedGrid_Node = Java_CollectionValue[*GDLinkedGrid_Node](open.Remove(open.Size() - 1)); _ = current
@@ -141,7 +157,7 @@ func GDLinkedGrid_Reach(data *GDInstruction, node int, weighted bool) bool {
                     continue
                 }
                 var sum float64 = func() float64 { if skipFirst && current.Depth == 0 { return current.Cost }; return current.Cost + cost }(); _ = sum
-                available.Remove(next)
+                available.Hashtable.Remove(next)
                 matches.Include(next)
                 found = true
                 data.Variables.Set(next.GDGameLayer_().GdObject, GDLinkedGrid_DISTANCE, sum)
@@ -162,7 +178,26 @@ func GDLinkedGrid_Snap(data *GDInstruction) bool {
         var offsetX float64 = data.N(4); _ = offsetX
         var offsetY float64 = data.N(5); _ = offsetY
         data.Collect(data.P(1), data.Selection)
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](data.Selection) { _ = layer;
+            if layer.IsDestroyed() {
+                continue
+            }
+            var x float64 = (float64(layer.GDGameLayer_().GdObject.X()) - offsetX) / width; _ = x
+            var y float64 = (float64(layer.GDGameLayer_().GdObject.Y()) - offsetY) / height; _ = y
+            var col int64 = int64(math.Floor(float64(2.0 * x) + 0.5)); _ = col
+            var row int64 = int64(math.Floor(float64(2.0 * y) + 0.5)); _ = row
+            if (col + row) % 2 != 0 {
+                var dx float64 = x - float64(col) * 0.5; _ = dx
+                var dy float64 = y - float64(row) * 0.5; _ = dy
+                if max(dx, -(dx)) > max(dy, -(dy)) {
+                    col += int64(func() int { if dx > 0.0 { return 1 }; return -1 }())
+                } else {
+                    row += int64(func() int { if dy > 0.0 { return 1 }; return -1 }())
+                }
+            }
+            layer.SetPosition(int(int64(math.Floor(float64(offsetX + float64(col) * 0.5 * width) + 0.5))), int(int64(math.Floor(float64(offsetY + float64(row) * 0.5 * height) + 0.5))), layer.GetZP())
+            layer.UpdateGDObject(0)
+        }
         return true
 }
 
@@ -178,7 +213,21 @@ func GDLinkedGrid_LinkIsometric(data *GDInstruction) bool {
         var neighbors *ArrayList = NewArrayList(); _ = neighbors
         data.Collect(data.P(1), data.Selection)
         data.Collect(data.P(2), neighbors)
-        /* Otherwise - statement - ForEachStmt */
+        for source := range Java_DesktopRange[IGDGameLayer](data.Selection) { _ = source;
+            if source.IsDestroyed() {
+                continue
+            }
+            for neighbor := range Java_DesktopRange[IGDGameLayer](neighbors) { _ = neighbor;
+                if source == neighbor || neighbor.IsDestroyed() {
+                    continue
+                }
+                var x float64 = float64(max(source.GDGameLayer_().GdObject.X() - neighbor.GDGameLayer_().GdObject.X(), -(source.GDGameLayer_().GdObject.X() - neighbor.GDGameLayer_().GdObject.X()))); _ = x
+                var y float64 = float64(max(source.GDGameLayer_().GdObject.Y() - neighbor.GDGameLayer_().GdObject.Y(), -(source.GDGameLayer_().GdObject.Y() - neighbor.GDGameLayer_().GdObject.Y()))); _ = y
+                if GDLinkedGrid_InCell(x - width * 0.5, y - height * 0.5, width, height) || (diagonal && (GDLinkedGrid_InCell(x - width, y, width, height) || GDLinkedGrid_InCell(x, y - height, width, height))) {
+                    GDInstruction_Link(source, neighbor)
+                }
+            }
+        }
         return true
 }
 
@@ -202,7 +251,14 @@ func (this *GDLinkedGrid_Node) initFields() {
     
 
     func NewGDLinkedGrid_Node(layer IGDGameLayer, cost float64, depth int) *GDLinkedGrid_Node {
-        this := &GDLinkedGrid_Node{}
+layer = JavaDesktopDynamic(layer)
+
+javaObject := new(GDLinkedGrid_Node)
+ return JavaInit_NewGDLinkedGrid_Node(javaObject, javaObject, layer, cost, depth) }
+func JavaInit_NewGDLinkedGrid_Node(this *GDLinkedGrid_Node, javaSelf any, layer IGDGameLayer, cost float64, depth int) *GDLinkedGrid_Node {
+layer = JavaDesktopDynamic(layer)
+
+        
         this.initFields()
             this.Layer = layer
             this.Cost = cost
@@ -230,7 +286,10 @@ func (this *GDLinkedGrid_Motion) initFields() {
 }
 
 func NewGDLinkedGrid_Motion() *GDLinkedGrid_Motion {
-    this := &GDLinkedGrid_Motion{}
+javaObject := new(GDLinkedGrid_Motion)
+ return JavaInit_NewGDLinkedGrid_Motion(javaObject, javaObject) }
+func JavaInit_NewGDLinkedGrid_Motion(this *GDLinkedGrid_Motion, javaSelf any) *GDLinkedGrid_Motion {
+    
     this.initFields()
     return this
 }
@@ -248,6 +307,8 @@ func NewGDLinkedGrid_Motion() *GDLinkedGrid_Motion {
 
     // throws Exception
     func (this *GDLinkedGrid_Motion) Route(data *GDInstruction, actor IGDGameLayer, terrain *ArrayList, destinations *ArrayList, costClass string) bool {
+actor = JavaDesktopDynamic(actor)
+
             this.Path.Clear()
             this.Next = 0
             this.AtNode = false
@@ -256,9 +317,18 @@ func NewGDLinkedGrid_Motion() *GDLinkedGrid_Motion {
             this.Y = float64(actor.GDGameLayer_().GdObject.Y())
             var toward *JavaTypedMap[IGDGameLayer, IGDGameLayer] = NewJavaTypedMap[IGDGameLayer, IGDGameLayer](); _ = toward
             var available *JavaTypedMap[IGDGameLayer, bool] = NewJavaTypedMap[IGDGameLayer, bool](); _ = available
-            /* Otherwise - statement - ForEachStmt */
+            for cell := range Java_DesktopRange[IGDGameLayer](terrain) { _ = cell;
+                if !cell.IsDestroyed() {
+                    available.Put(cell, true)
+                }
+            }
             var open *ArrayList = NewArrayList(); _ = open
-            /* Otherwise - statement - ForEachStmt */
+            for destination := range Java_DesktopRange[IGDGameLayer](destinations) { _ = destination;
+                if !destination.IsDestroyed() {
+                    open.Add(NewGDLinkedGrid_Node(destination, 0.0, 0))
+                    available.Hashtable.Remove(destination)
+                }
+            }
             var field string = "linktools_Cost." + costClass; _ = field
             for !open.IsEmpty() && !toward.ContainsKey(actor) {
                 var current *GDLinkedGrid_Node = Java_CollectionValue[*GDLinkedGrid_Node](open.Remove(open.Size() - 1)); _ = current
@@ -269,7 +339,7 @@ func NewGDLinkedGrid_Motion() *GDLinkedGrid_Motion {
                         toward.Put(actor, current.Layer)
                         break
                     }
-                    if available.Remove(adjacent) == nil {
+                    if available.Hashtable.Remove(adjacent) == nil {
                         continue
                     }
                     if !(len(costClass) == 0) && !data.Variables.Has(adjacent.GDGameLayer_().GdObject, field) {
@@ -294,6 +364,8 @@ func NewGDLinkedGrid_Motion() *GDLinkedGrid_Motion {
 
     // throws Exception
     func (this *GDLinkedGrid_Motion) Step(actor IGDGameLayer, millis int64, acceleration float64, maximum float64, rotate bool, rotationSpeed float64, offset float64) {
+actor = JavaDesktopDynamic(actor)
+
             if !this.Moving() {
                 return
             }
@@ -321,7 +393,7 @@ func NewGDLinkedGrid_Motion() *GDLinkedGrid_Motion {
                 var angle float64 = float64(actor.GDGameLayer_().GdObject.Angle()); _ = angle
                 var turn float64 = math.Remainder(float64(heading - angle), float64(360)); _ = turn
                 var maxTurn float64 = rotationSpeed * dt; _ = maxTurn
-                actor.GDGameLayer_().GdObject.SetAngle(int16(int64(math.Floor(float64(angle + float64(max(-maxTurn, min(maxTurn, turn)))) + 0.5))), actor)
+                actor.GDGameLayer_().GdObject.SetAngle(int16(int64(math.Floor(float64(angle + max(-maxTurn, min(maxTurn, turn))) + 0.5))), actor)
             }
             actor.SetPosition(int(int64(math.Floor(float64(this.X) + 0.5))), int(int64(math.Floor(float64(this.Y) + 0.5))), actor.GetZP())
             actor.UpdateGDObject(0)

@@ -39,13 +39,18 @@ func (this *GDEventForces) initFields() {
 }
 
 func NewGDEventForces() *GDEventForces {
-    this := &GDEventForces{}
+javaObject := new(GDEventForces)
+ return JavaInit_NewGDEventForces(javaObject, javaObject) }
+func JavaInit_NewGDEventForces(this *GDEventForces, javaSelf any) *GDEventForces {
+    
     this.initFields()
     return this
 }
 
 
 func (this *GDEventForces) SetVelocity(layer IGDGameLayer, x float64, y float64) {
+layer = JavaDesktopDynamic(layer)
+
         var motion *GDEventForces_Motion = NewGDEventForces_Motion(); _ = motion
         motion.Vx = x
         motion.Vy = y
@@ -54,6 +59,8 @@ func (this *GDEventForces) SetVelocity(layer IGDGameLayer, x float64, y float64)
 
 
 func (this *GDEventForces) Add(layer IGDGameLayer, degrees float64, speed float64) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Motions.ContainsKey(layer.GDGameLayer_().GdObject) {
             this.Motions.Put(layer.GDGameLayer_().GdObject, NewGDEventForces_Motion())
         }
@@ -64,6 +71,8 @@ func (this *GDEventForces) Add(layer IGDGameLayer, degrees float64, speed float6
 
 
 func (this *GDEventForces) Speed(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Motions.ContainsKey(layer.GDGameLayer_().GdObject) {
             return 0.0
         }
@@ -73,6 +82,8 @@ func (this *GDEventForces) Speed(layer IGDGameLayer) float64 {
 
 
 func (this *GDEventForces) Angle(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Motions.ContainsKey(layer.GDGameLayer_().GdObject) {
             return float64(layer.GDGameLayer_().GdObject.ForceAngleValue())
         }
@@ -82,6 +93,8 @@ func (this *GDEventForces) Angle(layer IGDGameLayer) float64 {
 
 
 func (this *GDEventForces) ReflectNormal(layer IGDGameLayer, nx float64, ny float64) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Motions.ContainsKey(layer.GDGameLayer_().GdObject) {
             return
         }
@@ -98,6 +111,8 @@ func (this *GDEventForces) ReflectNormal(layer IGDGameLayer, nx float64, ny floa
 
 
 func (this *GDEventForces) Reflect(layer IGDGameLayer, horizontal bool, sign int) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Motions.ContainsKey(layer.GDGameLayer_().GdObject) {
             return
         }
@@ -113,6 +128,8 @@ func (this *GDEventForces) Reflect(layer IGDGameLayer, horizontal bool, sign int
 
 
 func (this *GDEventForces) Stop(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         this.Motions.Remove(layer.GDGameLayer_().GdObject)
         layer.StopForce()
 }
@@ -120,6 +137,8 @@ func (this *GDEventForces) Stop(layer IGDGameLayer) {
 
 // throws Exception
 func (this *GDEventForces) Impulse(layer IGDGameLayer, degrees float64, speed float64, elapsed int64) {
+layer = JavaDesktopDynamic(layer)
+
         if elapsed <= 0 || layer.IsDestroyed() {
             return
         }
@@ -133,6 +152,8 @@ func (this *GDEventForces) Impulse(layer IGDGameLayer, degrees float64, speed fl
 
 
 func (this *GDEventForces) Component(layer IGDGameLayer, horizontal bool, frame int64) float64 {
+layer = JavaDesktopDynamic(layer)
+
         var motion *GDEventForces_Motion = Java_CollectionValue[*GDEventForces_Motion](this.Motions.Get(layer.GDGameLayer_().GdObject)); _ = motion
         if motion == nil {
             return 0.0
@@ -146,6 +167,8 @@ func (this *GDEventForces) Component(layer IGDGameLayer, horizontal bool, frame 
 
 
 func (this *GDEventForces) ImpulseXY_1(layer IGDGameLayer, vx float64, vy float64, elapsed int64) {
+layer = JavaDesktopDynamic(layer)
+
         this.MoveBy(layer, vx * float64(elapsed) / 1000.0, vy * float64(elapsed) / 1000.0, elapsed)
 }
 
@@ -166,6 +189,8 @@ func (this *GDEventForces) ImpulseXY(args ...any) {
 
 
 func (this *GDEventForces) ImpulseXY_2(layer IGDGameLayer, vx float64, vy float64, elapsed int64, frame int64) {
+layer = JavaDesktopDynamic(layer)
+
         this.ImpulseXY(layer, vx, vy, elapsed)
         var motion *GDEventForces_Motion = Java_CollectionValue[*GDEventForces_Motion](this.Motions.Get(layer.GDGameLayer_().GdObject)); _ = motion
         if motion.ImpulseFrame != frame {
@@ -179,6 +204,8 @@ func (this *GDEventForces) ImpulseXY_2(layer IGDGameLayer, vx float64, vy float6
 
 
 func (this *GDEventForces) MoveBy(layer IGDGameLayer, dx float64, dy float64, elapsed int64) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Motions.ContainsKey(layer.GDGameLayer_().GdObject) {
             this.Motions.Put(layer.GDGameLayer_().GdObject, NewGDEventForces_Motion())
         }
@@ -188,6 +215,8 @@ func (this *GDEventForces) MoveBy(layer IGDGameLayer, dx float64, dy float64, el
 
 // throws Exception
 func (this *GDEventForces) Rotate(layer IGDGameLayer, degrees float64) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Motions.ContainsKey(layer.GDGameLayer_().GdObject) {
             this.Motions.Put(layer.GDGameLayer_().GdObject, NewGDEventForces_Motion())
         }
@@ -202,6 +231,8 @@ func (this *GDEventForces) Rotate(layer IGDGameLayer, degrees float64) {
 
 
 func (this *GDEventForces) Advance(layer IGDGameLayer, motion *GDEventForces_Motion, x float64, y float64, elapsed int64) {
+layer = JavaDesktopDynamic(layer)
+
         motion.XFraction += x
         motion.YFraction += y
         var dx int = int(int64(math.Floor(float64(motion.XFraction) + 0.5))); _ = dx
@@ -215,6 +246,8 @@ func (this *GDEventForces) Advance(layer IGDGameLayer, motion *GDEventForces_Mot
 
 // throws Exception
 func (this *GDEventForces) Step(layers IBasicArrayList, elapsed int64) {
+layers = JavaDesktopDynamic(layers)
+
         if elapsed <= 0 {
             return
         }
@@ -257,7 +290,10 @@ func (this *GDEventForces_Motion) initFields() {
 }
 
 func NewGDEventForces_Motion() *GDEventForces_Motion {
-    this := &GDEventForces_Motion{}
+javaObject := new(GDEventForces_Motion)
+ return JavaInit_NewGDEventForces_Motion(javaObject, javaObject) }
+func JavaInit_NewGDEventForces_Motion(this *GDEventForces_Motion, javaSelf any) *GDEventForces_Motion {
+    
     this.initFields()
     return this
 }

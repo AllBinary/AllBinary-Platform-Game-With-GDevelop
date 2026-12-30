@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDNode struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     CommonStrings *CommonStrings
     NodeStatsFactory IBaseGDNodeStats
@@ -105,7 +107,12 @@ func (this *GDNode) initFields() {
 
 
 func NewGDNode(name int) *GDNode {
-    this := &GDNode{}
+javaObject := new(GDNode)
+ return JavaInit_NewGDNode(javaObject, javaObject, name) }
+func JavaInit_NewGDNode(this *GDNode, javaSelf any, name int) *GDNode {
+this.javaDesktopSelf = javaSelf
+
+    
     this.initFields()
         this.Name = name
         this.Init()
@@ -266,6 +273,8 @@ func (this *GDNode) ProcessCreate() bool {
 
 // throws Exception
 func (this *GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
+gdObject = JavaDesktopDynamic(gdObject)
+
         if true {
             panic(errors.New(fmt.Sprint()))
         }
@@ -275,6 +284,8 @@ func (this *GDNode) ProcessCreateWithGDObject(gdObject IGDObject) bool {
 
 // throws Exception
 func (this *GDNode) ProcessCreateByName(gdObject IGDObject, createString string, createIndex int) bool {
+gdObject = JavaDesktopDynamic(gdObject)
+
         if true {
             panic(errors.New(fmt.Sprint()))
         }
@@ -292,11 +303,15 @@ func (this *GDNode) ProcessCreateGD(gameLayerArray []IGDGameLayer) bool {
 
 
 func (this *GDNode) ProcessCreateStats(gdObject IGDObject) {
+gdObject = JavaDesktopDynamic(gdObject)
+
         this.NodeStatsFactory.Push(10, this.Name)
 }
 
 
 func (this *GDNode) ProcessReleasedStats_2(gdObject IGDObject) {
+gdObject = JavaDesktopDynamic(gdObject)
+
         this.NodeStatsFactory.Push(11, this.Name)
 }
 
@@ -314,11 +329,15 @@ func (this *GDNode) ProcessGDStats(gameLayerArray []IGDGameLayer) {
 
 
 func (this *GDNode) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
         panic(errors.New(fmt.Sprint()))
 }
 
 
 func (this *GDNode) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -356,3 +375,6 @@ func (this *GDNode) GetName() int64 {
         return int64(this.Name)
 }
 
+
+func (this *GDNode) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDNode) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -51,7 +51,7 @@ type GDBehaviorUtil struct {
     MAX int
 }
 
-var GDBehaviorUtil_Instance *GDBehaviorUtil = NewGDBehaviorUtil()
+var GDBehaviorUtil_Instance *GDBehaviorUtil 
 
 func (this *GDBehaviorUtil) initFields() {
     this.PATHFINDING_BEHAVIOR_INDEX = 0
@@ -63,14 +63,21 @@ func (this *GDBehaviorUtil) initFields() {
 }
 
 func NewGDBehaviorUtil() *GDBehaviorUtil {
-    this := &GDBehaviorUtil{}
+javaObject := new(GDBehaviorUtil)
+ return JavaInit_NewGDBehaviorUtil(javaObject, javaObject) }
+func JavaInit_NewGDBehaviorUtil(this *GDBehaviorUtil, javaSelf any) *GDBehaviorUtil {
+GDBehaviorUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDBehaviorUtil_GetInstance() *GDBehaviorUtil {
-        return GDBehaviorUtil_Instance
+GDBehaviorUtil_EnsureInitialized()
+
+        return (*GDBehaviorUtil_Instance_Access())
 }
 
 
@@ -85,3 +92,11 @@ func (this *GDBehaviorUtil) GetInstance(index int) IGDBehavior {
     panic("unreachable")
 }
 
+
+var GDBehaviorUtil_classInit JavaClassInit
+func GDBehaviorUtil_EnsureInitialized() {
+GDBehaviorUtil_classInit.Ensure(func() {
+GDBehaviorUtil_Instance = NewGDBehaviorUtil()
+})
+}
+func GDBehaviorUtil_Instance_Access() **GDBehaviorUtil { GDBehaviorUtil_EnsureInitialized(); return &GDBehaviorUtil_Instance }

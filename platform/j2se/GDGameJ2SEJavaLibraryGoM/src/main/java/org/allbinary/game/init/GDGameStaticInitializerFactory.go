@@ -46,16 +46,29 @@ type GDGameStaticInitializerFactory struct {
     BasicBuildGameInitializerFactory
 }
 
-var GDGameStaticInitializerFactory_STATIC GameInitializationInterface = NewJ2MEGDGameStaticInitializer([]IResourceInitialization{NewGDGameJ2MEEarlyResourceInitialization(), NewGDGameResourceInitialization(), NewGDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization(), NewGDGameJ2MEAnimationInterfaceFactoryResourceInitialization()}, 15)
+var GDGameStaticInitializerFactory_STATIC GameInitializationInterface 
 
 func NewGDGameStaticInitializerFactory() *GDGameStaticInitializerFactory {
-    this := &GDGameStaticInitializerFactory{}
-    this.BasicBuildGameInitializerFactory = *NewBasicBuildGameInitializerFactory()
+javaObject := new(GDGameStaticInitializerFactory)
+ return JavaInit_NewGDGameStaticInitializerFactory(javaObject, javaObject) }
+func JavaInit_NewGDGameStaticInitializerFactory(this *GDGameStaticInitializerFactory, javaSelf any) *GDGameStaticInitializerFactory {
+GDGameStaticInitializerFactory_EnsureInitialized()
+
+    
+    JavaInit_NewBasicBuildGameInitializerFactory(&this.BasicBuildGameInitializerFactory, javaSelf)
     return this
 }
 
 
 func (this *GDGameStaticInitializerFactory) GetInstance() GameInitializationInterface {
-        return GDGameStaticInitializerFactory_STATIC
+        return (*GDGameStaticInitializerFactory_STATIC_Access())
 }
 
+
+var GDGameStaticInitializerFactory_classInit JavaClassInit
+func GDGameStaticInitializerFactory_EnsureInitialized() {
+GDGameStaticInitializerFactory_classInit.Ensure(func() {
+GDGameStaticInitializerFactory_STATIC = NewJ2MEGDGameStaticInitializer([]IResourceInitialization{NewGDGameJ2MEEarlyResourceInitialization(), NewGDGameResourceInitialization(), NewGDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization(), NewGDGameJ2MEAnimationInterfaceFactoryResourceInitialization()}, 15)
+})
+}
+func GDGameStaticInitializerFactory_STATIC_Access() *GameInitializationInterface { GDGameStaticInitializerFactory_EnsureInitialized(); return &GDGameStaticInitializerFactory_STATIC }

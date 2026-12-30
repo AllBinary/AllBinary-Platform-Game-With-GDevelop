@@ -58,8 +58,27 @@ func (this *PlayerInput) initFields() {
 
 
 func NewPlayerInput(keyEventList IBasicArrayList, removalKeyEventList IBasicArrayList, gameKeyEventList IBasicArrayList, removalGameKeyEventList IBasicArrayList, playerInputId int) *PlayerInput {
-    this := &PlayerInput{}
-        this.PlayerGameInput = *NewPlayerGameInput(gameKeyEventList, removalGameKeyEventList, playerInputId)
+keyEventList = JavaDesktopDynamic(keyEventList)
+
+removalKeyEventList = JavaDesktopDynamic(removalKeyEventList)
+
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+removalGameKeyEventList = JavaDesktopDynamic(removalGameKeyEventList)
+
+javaObject := new(PlayerInput)
+ return JavaInit_NewPlayerInput(javaObject, javaObject, keyEventList, removalKeyEventList, gameKeyEventList, removalGameKeyEventList, playerInputId) }
+func JavaInit_NewPlayerInput(this *PlayerInput, javaSelf any, keyEventList IBasicArrayList, removalKeyEventList IBasicArrayList, gameKeyEventList IBasicArrayList, removalGameKeyEventList IBasicArrayList, playerInputId int) *PlayerInput {
+keyEventList = JavaDesktopDynamic(keyEventList)
+
+removalKeyEventList = JavaDesktopDynamic(removalKeyEventList)
+
+gameKeyEventList = JavaDesktopDynamic(gameKeyEventList)
+
+removalGameKeyEventList = JavaDesktopDynamic(removalGameKeyEventList)
+
+    
+        JavaInit_NewPlayerGameInput(&this.PlayerGameInput, javaSelf, gameKeyEventList, removalGameKeyEventList, playerInputId)
         this.initFields()
         this.KeyEventList = keyEventList
         this.RemovalKeyEventList = removalKeyEventList

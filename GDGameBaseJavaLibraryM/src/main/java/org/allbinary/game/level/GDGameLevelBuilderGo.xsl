@@ -92,7 +92,14 @@ func (this *GDGamePhase1LevelBuilder) initFields() {
 
 
 func NewGDGamePhase1LevelBuilder(layerManager IAllBinaryGameLayerManager) *GDGamePhase1LevelBuilder {
-    this := &amp;GDGamePhase1LevelBuilder{}
+layerManager = JavaDesktopDynamic(layerManager)
+
+javaObject := new(GDGamePhase1LevelBuilder)
+ return JavaInit_NewGDGamePhase1LevelBuilder(javaObject, javaObject, layerManager) }
+func JavaInit_NewGDGamePhase1LevelBuilder(this *GDGamePhase1LevelBuilder, javaSelf any, layerManager IAllBinaryGameLayerManager) *GDGamePhase1LevelBuilder {
+layerManager = JavaDesktopDynamic(layerManager)
+
+    
     this.initFields()
         this.LayerManager = layerManager
     return this
@@ -120,6 +127,8 @@ func (this *GDGamePhase1LevelBuilder) Build() {
 
 // throws Exception
 func (this *GDGamePhase1LevelBuilder) Visit(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         layerInterface.SetVisible(true)
         this.LayerManager.Append(layerInterface)
 }
@@ -199,7 +208,14 @@ func (this *GDGameTitleLevelBuilder) initFields() {
 
 
 func NewGDGameTitleLevelBuilder(layerManager IAllBinaryGameLayerManager) *GDGameTitleLevelBuilder {
-    this := &amp;GDGameTitleLevelBuilder{}
+layerManager = JavaDesktopDynamic(layerManager)
+
+javaObject := new(GDGameTitleLevelBuilder)
+ return JavaInit_NewGDGameTitleLevelBuilder(javaObject, javaObject, layerManager) }
+func JavaInit_NewGDGameTitleLevelBuilder(this *GDGameTitleLevelBuilder, javaSelf any, layerManager IAllBinaryGameLayerManager) *GDGameTitleLevelBuilder {
+layerManager = JavaDesktopDynamic(layerManager)
+
+    
     this.initFields()
         this.LayerManager = layerManager
     return this
@@ -227,6 +243,8 @@ func (this *GDGameTitleLevelBuilder) Build() {
 
 // throws Exception
 func (this *GDGameTitleLevelBuilder) Visit(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         layerInterface.SetVisible(true)
         this.LayerManager.Append(layerInterface)
 }

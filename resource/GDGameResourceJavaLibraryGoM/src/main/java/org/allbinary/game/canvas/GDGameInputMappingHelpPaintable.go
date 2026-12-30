@@ -48,26 +48,37 @@ type GDGameInputMappingHelpPaintable struct {
 
 // Implements AnimationInterface
 
-var GDGameInputMappingHelpPaintable_SINGLETON IHelpPaintable = NewGDGameInputMappingHelpPaintable()
+var GDGameInputMappingHelpPaintable_SINGLETON IHelpPaintable 
 
 
 func GDGameInputMappingHelpPaintable_GetInstance() IHelpPaintable {
-        return GDGameInputMappingHelpPaintable_SINGLETON
+GDGameInputMappingHelpPaintable_EnsureInitialized()
+
+        return (*GDGameInputMappingHelpPaintable_SINGLETON_Access())
 }
 
 
 func NewGDGameInputMappingHelpPaintable() *GDGameInputMappingHelpPaintable {
-    this := &GDGameInputMappingHelpPaintable{}
-        this.InputMappingHelpPaintable = *NewInputMappingHelpPaintable(GDGameGameInputMappingFactory_GetInstance().Get(), BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().YELLOW)
+javaObject := new(GDGameInputMappingHelpPaintable)
+ return JavaInit_NewGDGameInputMappingHelpPaintable(javaObject, javaObject) }
+func JavaInit_NewGDGameInputMappingHelpPaintable(this *GDGameInputMappingHelpPaintable, javaSelf any) *GDGameInputMappingHelpPaintable {
+GDGameInputMappingHelpPaintable_EnsureInitialized()
+
+    
+        JavaInit_NewInputMappingHelpPaintable(&this.InputMappingHelpPaintable, javaSelf, GDGameGameInputMappingFactory_GetInstance().Get(), BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().YELLOW)
     return this
 }
 
 
 func (this *GDGameInputMappingHelpPaintable) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
 func (this *GDGameInputMappingHelpPaintable) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 
 
@@ -75,3 +86,11 @@ func (this *GDGameInputMappingHelpPaintable) PaintThreedXYZ(graphics IGraphics, 
 func (this *GDGameInputMappingHelpPaintable) NextFrame() {
 }
 
+
+var GDGameInputMappingHelpPaintable_classInit JavaClassInit
+func GDGameInputMappingHelpPaintable_EnsureInitialized() {
+GDGameInputMappingHelpPaintable_classInit.Ensure(func() {
+GDGameInputMappingHelpPaintable_SINGLETON = NewGDGameInputMappingHelpPaintable()
+})
+}
+func GDGameInputMappingHelpPaintable_SINGLETON_Access() *IHelpPaintable { GDGameInputMappingHelpPaintable_EnsureInitialized(); return &GDGameInputMappingHelpPaintable_SINGLETON }

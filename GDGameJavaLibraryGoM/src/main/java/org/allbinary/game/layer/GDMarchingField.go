@@ -50,7 +50,7 @@ type GDMarchingField struct {
     FloodQueue []int
 }
 
-var GDMarchingField_EMPTY *GDMarchingField = NewGDMarchingField(0, 0, 1, 1)
+var GDMarchingField_EMPTY *GDMarchingField 
 
 func (this *GDMarchingField) initFields() {
     
@@ -88,7 +88,7 @@ func (this *GDMarchingField) FillOpacity() int {
 
 func (this *GDMarchingField) SetFillColor(color int) {
         var next int = (this.Fill & 0xff000000) | (color & 0xffffff); _ = next
-        if this.Fill != next && !Java_SameObject(this, GDMarchingField_EMPTY) {
+        if this.Fill != next && !Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) {
             this.Fill = next
             this.Dirty = true
         }
@@ -97,7 +97,7 @@ func (this *GDMarchingField) SetFillColor(color int) {
 
 func (this *GDMarchingField) SetFillOpacity(opacity int) {
         var next int = (this.Fill & 0xffffff) | (max(0, min(255, opacity)) << 24); _ = next
-        if this.Fill != next && !Java_SameObject(this, GDMarchingField_EMPTY) {
+        if this.Fill != next && !Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) {
             this.Fill = next
             this.Dirty = true
         }
@@ -130,7 +130,7 @@ func (this *GDMarchingField) SetInterpolated(value bool) {
 
 
 func (this *GDMarchingField) SetThreshold(threshold float64) {
-        if !Java_SameObject(this, GDMarchingField_EMPTY) && this.ThresholdField != threshold {
+        if !Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) && this.ThresholdField != threshold {
             this.ThresholdField = threshold
             this.Dirty = true
             this.HitboxesDirty = true
@@ -139,7 +139,7 @@ func (this *GDMarchingField) SetThreshold(threshold float64) {
 
 
 func (this *GDMarchingField) SetFillOutside(value bool) {
-        if !Java_SameObject(this, GDMarchingField_EMPTY) && this.Outside != value {
+        if !Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) && this.Outside != value {
             this.Outside = value
             this.Dirty = true
         }
@@ -147,7 +147,7 @@ func (this *GDMarchingField) SetFillOutside(value bool) {
 
 
 func (this *GDMarchingField) SetCellSize(width float64, height float64) {
-        if Java_SameObject(this, GDMarchingField_EMPTY) || width < 1.0 || height < 1.0 || math.IsNaN(float64(width)) || math.IsNaN(float64(height)) {
+        if Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) || width < 1.0 || height < 1.0 || math.IsNaN(float64(width)) || math.IsNaN(float64(height)) {
             return
         }
         if width != this.CellWidthField || height != this.CellHeightField {
@@ -201,7 +201,7 @@ func (this *GDMarchingField) Contains(x float64, y float64) bool {
 
 
 func (this *GDMarchingField) InitializeTerritory(border float64) {
-        if Java_SameObject(this, GDMarchingField_EMPTY) {
+        if Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) {
             return
         }
         this.TerritoryBorder = border
@@ -246,7 +246,7 @@ func (this *GDMarchingField) Visit(x int, y int, threshold float64, fillValue fl
 
 
 func (this *GDMarchingField) Flood(originX float64, originY float64, limit float64, thickness float64, cappingRatio float64, erase bool) {
-        if Java_SameObject(this, GDMarchingField_EMPTY) {
+        if Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) {
             return
         }
         var columns int = this.Columns(); _ = columns
@@ -255,7 +255,7 @@ func (this *GDMarchingField) Flood(originX float64, originY float64, limit float
             this.FloodQueue = make([]int, rows * columns)
         }
         var radius float64 = thickness / this.CellWidthField; _ = radius
-        var fillValue float64 = func() float64 { if erase { return 0 }; return max(limit, radius * radius * 1024.0 * 1024.0) }(); _ = fillValue
+        var fillValue float64 = func() float64 { if erase { return 0.0 }; return max(limit, radius * radius * 1024.0 * 1024.0) }(); _ = fillValue
         var count int = this.Visit(int(int64(math.Floor(float64(originX / this.CellWidthField) + 0.5))), int(int64(math.Floor(float64(originY / this.CellHeightField) + 0.5))), limit, fillValue, erase, 0); _ = count
         if count == 0 {
             return
@@ -304,7 +304,7 @@ func (this *GDMarchingField) Rows() int {
 
 
 func (this *GDMarchingField) SetGridValue(column int, row int, value float64) {
-        if Java_SameObject(this, GDMarchingField_EMPTY) || column < 0 || row < 0 || column >= this.Columns() || row >= this.Rows() {
+        if Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) || column < 0 || row < 0 || column >= this.Columns() || row >= this.Rows() {
             return
         }
         if this.Values[row][column] != value {
@@ -316,26 +316,36 @@ func (this *GDMarchingField) SetGridValue(column int, row int, value float64) {
 
 
 func (this *GDMarchingField) Transform(coefficient float64, offset float64) {
-        if Java_SameObject(this, GDMarchingField_EMPTY) {
+        if Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) {
             return
         }
-        /* Otherwise - statement - ForEachStmt */
+        for row := range Java_DesktopRange[[]float64](this.Values) { _ = row;
+            for x := int(0); x < len(row); x++ {
+                row[x] = func() float64 { if coefficient == 0.0 { return offset }; return coefficient * row[x] + offset }()
+            }
+        }
         this.Dirty = true
         this.HitboxesDirty = true
 }
 
 
 func (this *GDMarchingField) Clamp(minimum float64, maximum float64) {
-        if Java_SameObject(this, GDMarchingField_EMPTY) {
+        if Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) {
             return
         }
-        /* Otherwise - statement - ForEachStmt */
+        for row := range Java_DesktopRange[[]float64](this.Values) { _ = row;
+            for x := int(0); x < len(row); x++ {
+                row[x] = max(minimum, min(maximum, row[x]))
+            }
+        }
         this.Dirty = true
         this.HitboxesDirty = true
 }
 
 
 func GDMarchingField_Combine(old float64, value float64, operation string) float64 {
+GDMarchingField_EnsureInitialized()
+
         switch operation {
             case "Addition":
                 return old + value
@@ -353,7 +363,7 @@ func GDMarchingField_Combine(old float64, value float64, operation string) float
 
 
 func (this *GDMarchingField) Hill(centerX float64, centerY float64, height float64, radius float64, opacity float64, cappingRatio float64, operation string) {
-        if Java_SameObject(this, GDMarchingField_EMPTY) || radius <= 0.0 {
+        if Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) || radius <= 0.0 {
             return
         }
         var peak float64 = max(1.0, height); _ = peak
@@ -369,7 +379,7 @@ func (this *GDMarchingField) Hill(centerX float64, centerY float64, height float
                 var dx float64 = float64(x) - centerX / this.CellWidthField; _ = dx
                 var distanceSquared float64 = max(1.0 / float64((1024 * 1024)), dx * dx + dy * dy); _ = distanceSquared
                 var strength float64 = opacity * peak * math.Exp(float64(-distanceSquared * scale)); _ = strength
-                this.SetGridValue(x, y, GDMarchingField_Combine(this.Values[y][x], strength, operation))
+                this.SetGridValue(x, y, GDMarchingField_Combine(float64(this.Values[y][x]), strength, operation))
             }
         }
 }
@@ -382,8 +392,8 @@ func (this *GDMarchingField) Normal(pointX float64, pointY float64, component in
         if this.Rows() < 3 || this.Columns() < 3 {
             return float64(func() int { if component == 2 { return 1 }; return 0 }())
         }
-        var gridX float64 = max(1, min(float64(this.Columns() - 2), pointX / this.CellWidthField)); _ = gridX
-        var gridY float64 = max(1, min(float64(this.Rows() - 2), pointY / this.CellHeightField)); _ = gridY
+        var gridX float64 = max(1.0, min(float64(this.Columns() - 2), pointX / this.CellWidthField)); _ = gridX
+        var gridY float64 = max(1.0, min(float64(this.Rows() - 2), pointY / this.CellHeightField)); _ = gridY
         var column int = int(gridX); _ = column
         var row int = int(gridY); _ = row
         var nx float64 = 0.0; _ = nx
@@ -416,7 +426,7 @@ func (this *GDMarchingField) Normal(pointX float64, pointY float64, component in
 
 
 func (this *GDMarchingField) Merge(source *GDMarchingField, operation string) {
-        if Java_SameObject(this, GDMarchingField_EMPTY) || source == GDMarchingField_EMPTY {
+        if Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) || source == (*GDMarchingField_EMPTY_Access()) {
             return
         }
         var rows int = min(len(this.Values), len(source.Values)); _ = rows
@@ -443,7 +453,9 @@ func (this *GDMarchingField) Clear() {
         if len(this.Values) != rows || len(this.Values[0]) != columns {
             this.Values = func() [][]float64 { array := make([][]float64, rows); for index := range array { array[index] = make([]float64, columns) }; return array }()
         } else {
-            /* Otherwise - statement - ForEachStmt */
+            for row := range Java_DesktopRange[[]float64](this.Values) { _ = row;
+                Arrays_Fill(row, 0.0)
+            }
         }
         this.Dirty = true
         this.HitboxesDirty = true
@@ -451,12 +463,17 @@ func (this *GDMarchingField) Clear() {
 
 
 func NewGDMarchingField(width int, height int, cellWidth int, cellHeight int) *GDMarchingField {
-    this := &GDMarchingField{}
+javaObject := new(GDMarchingField)
+ return JavaInit_NewGDMarchingField(javaObject, javaObject, width, height, cellWidth, cellHeight) }
+func JavaInit_NewGDMarchingField(this *GDMarchingField, javaSelf any, width int, height int, cellWidth int, cellHeight int) *GDMarchingField {
+GDMarchingField_EnsureInitialized()
+
+    
     this.initFields()
         this.WidthField = width
         this.HeightField = height
-        this.CellWidthField = max(1, cellWidth)
-        this.CellHeightField = max(1, cellHeight)
+        this.CellWidthField = float64(max(1, cellWidth))
+        this.CellHeightField = float64(max(1, cellHeight))
         this.Values = func() [][]float64 { array := make([][]float64, 1 + int(math.Ceil(float64(float64(height) / this.CellHeightField)))); for index := range array { array[index] = make([]float64, 1 + int(math.Ceil(float64(float64(width) / this.CellWidthField)))) }; return array }()
     return this
 }
@@ -483,7 +500,7 @@ func (this *GDMarchingField) Stroke(args ...any) {
 
 
 func (this *GDMarchingField) Stroke_2(startX float64, startY float64, endX float64, endY float64, radius float64, cap_ float64, erase bool, additive bool) {
-        if radius <= 0.0 || Java_SameObject(this, GDMarchingField_EMPTY) {
+        if radius <= 0.0 || Java_SameObject(this, (*GDMarchingField_EMPTY_Access())) {
             return
         }
         var dx float64 = endX - startX; _ = dx
@@ -499,7 +516,7 @@ func (this *GDMarchingField) Stroke_2(startX float64, startY float64, endX float
             var y float64 = float64(row) * this.CellHeightField - startY; _ = y
             for col := int(firstX); col <= lastX; col++ {
                 var x float64 = float64(col) * this.CellWidthField - startX; _ = x
-                var t float64 = func() float64 { if length2 == 0.0 { return 0 }; return max(0, min(1.0, (x * dx + y * dy) / length2)) }(); _ = t
+                var t float64 = func() float64 { if length2 == 0.0 { return 0.0 }; return max(0.0, min(1.0, (x * dx + y * dy) / length2)) }(); _ = t
                 var a float64 = x - t * dx; _ = a
                 var b float64 = y - t * dy; _ = b
                 var d2 float64 = a * a + b * b; _ = d2
@@ -507,7 +524,7 @@ func (this *GDMarchingField) Stroke_2(startX float64, startY float64, endX float
                     continue
                 }
                 var old float64 = float64(this.Values[row][col]); _ = old
-                var strength float64 = r2 / float64(max(d2, 0.000001)); _ = strength
+                var strength float64 = r2 / max(d2, 0.000001); _ = strength
                 var value float64 = func() float64 { if erase { return min(old, d2 / r2) }; return func() float64 { if additive { return old + strength }; return max(old, strength) }() }(); _ = value
                 if old != value {
                     this.Values[row][col] = value
@@ -622,6 +639,8 @@ func (this *GDMarchingField) Hitboxes() []int {
 
 
 func (this *GDMarchingField) PaintFill(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         if this.LastRow > this.FirstRow {
             graphics.DrawRGB(this.Pixels, this.FirstRow * this.WidthField, this.WidthField, 0, this.FirstRow, this.WidthField, this.LastRow - this.FirstRow, true)
         }
@@ -629,9 +648,19 @@ func (this *GDMarchingField) PaintFill(graphics IGraphics) {
 
 
 func (this *GDMarchingField) Paint(graphics IGraphics, image *GDWorldImage, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var spans []int = this.Runs; _ = spans
         for i := int(0); i < len(spans); i += 4 {
             image.Region(graphics, x, y, spans[i], spans[i + 1], spans[i + 2], spans[i + 3])
         }
 }
 
+
+var GDMarchingField_classInit JavaClassInit
+func GDMarchingField_EnsureInitialized() {
+GDMarchingField_classInit.Ensure(func() {
+GDMarchingField_EMPTY = NewGDMarchingField(0, 0, 1, 1)
+})
+}
+func GDMarchingField_EMPTY_Access() **GDMarchingField { GDMarchingField_EnsureInitialized(); return &GDMarchingField_EMPTY }

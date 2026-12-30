@@ -54,8 +54,15 @@ func (this *GDTwodBehavior2) initFields() {
 
 
 func NewGDTwodBehavior2(animationBehavior IGDAnimationBehaviorBase) *GDTwodBehavior2 {
-    this := &GDTwodBehavior2{}
-        this.GDTwodBehavior = *NewGDTwodBehavior(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(GDTwodBehavior2)
+ return JavaInit_NewGDTwodBehavior2(javaObject, javaObject, animationBehavior) }
+func JavaInit_NewGDTwodBehavior2(this *GDTwodBehavior2, javaSelf any, animationBehavior IGDAnimationBehaviorBase) *GDTwodBehavior2 {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewGDTwodBehavior(&this.GDTwodBehavior, javaSelf, animationBehavior)
         this.initFields()
     return this
 }

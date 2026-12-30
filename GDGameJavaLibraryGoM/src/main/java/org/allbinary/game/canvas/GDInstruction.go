@@ -109,19 +109,19 @@ type GDInstruction struct {
     RayMasks []*RayMask
 }
 
-var GDInstruction_NO_PICK []IGDGameLayer = make([]IGDGameLayer, 0)
-var GDInstruction_NO_ORBIT *Orbit = NewOrbit()
-var GDInstruction_NO_RECOLOR_IMAGES [][]*GDWorldImage = func() [][]*GDWorldImage { array := make([][]*GDWorldImage, 0); for index := range array { array[index] = make([]*GDWorldImage, 0) }; return array }()
-var GDInstruction_NO_RECOLOR_NAMES [][]string = func() [][]string { array := make([][]string, 0); for index := range array { array[index] = make([]string, 0) }; return array }()
-var GDInstruction_NO_SAVE_BINDINGS *Definition = NewDefinition()
-var GDInstruction_NO_TESTER_CONTROLS [][]string = func() [][]string { array := make([][]string, 0); for index := range array { array[index] = make([]string, 0) }; return array }()
-var GDInstruction_NO_DEFAULTS []string = make([]string, 0)
-var GDInstruction_NO_HEALTH_DEFAULTS [][]string = func() [][]string { array := make([][]string, 0); for index := range array { array[index] = make([]string, 0) }; return array }()
-var GDInstruction_NO_CONTACT []float64 = make([]float64, 0)
+var GDInstruction_NO_PICK []IGDGameLayer 
+var GDInstruction_NO_ORBIT *Orbit 
+var GDInstruction_NO_RECOLOR_IMAGES [][]*GDWorldImage 
+var GDInstruction_NO_RECOLOR_NAMES [][]string 
+var GDInstruction_NO_SAVE_BINDINGS *Definition 
+var GDInstruction_NO_TESTER_CONTROLS [][]string 
+var GDInstruction_NO_DEFAULTS []string 
+var GDInstruction_NO_HEALTH_DEFAULTS [][]string 
+var GDInstruction_NO_CONTACT []float64 
 var GDInstruction_BOMB_CELL int = 48
 var GDInstruction_BOMB_CLEARANCE int = 59
 var GDInstruction_BOMB_DEPTH int = 10
-var GDInstruction_NO_MASKS []*RayMask = make([]*RayMask, 0)
+var GDInstruction_NO_MASKS []*RayMask 
 
 func (this *GDInstruction) initFields() {
     
@@ -129,17 +129,17 @@ func (this *GDInstruction) initFields() {
     
     
     this.CreationBindings = NewArrayList()
-    this.OrbitDefaults = GDInstruction_NO_ORBIT
+    this.OrbitDefaults = (*GDInstruction_NO_ORBIT_Access())
     this.NamedObjects = NewJavaTypedMap[string, *GDExtensionObjectList]()
     this.DungeonImages = NewJavaTypedMap[string, string]()
     this.SliceImages = NewJavaTypedMap[string, string]()
-    this.RecolorImages = GDInstruction_NO_RECOLOR_IMAGES
-    this.RecolorNames = GDInstruction_NO_RECOLOR_NAMES
+    this.RecolorImages = (*GDInstruction_NO_RECOLOR_IMAGES_Access())
+    this.RecolorNames = (*GDInstruction_NO_RECOLOR_NAMES_Access())
     this.TargetCollision = -1
     
     
-    this.CollisionContext = GDInstruction_NO_PICK
-    this.CreateSource = GDInstruction_NO_PICK
+    this.CollisionContext = (*GDInstruction_NO_PICK_Access())
+    this.CreateSource = (*GDInstruction_NO_PICK_Access())
     this.CollisionActionOffset = -1
     this.ChoiceBounds = make([]int, 0)
     this.ChoiceName = ""
@@ -149,16 +149,16 @@ func (this *GDInstruction) initFields() {
     
     
     this.FloodTiles = make([]*GDExtensionObjectList, 0)
-    this.Bubble = GDChatBubble_NONE
+    this.Bubble = (*GDChatBubble_NONE_Access())
     this.BubbleText = make([]*GDExtensionObjectList, 0)
     this.BubbleInitial = make([]string, 0)
     this.ResultNode = -1
-    this.SaveBindings = GDInstruction_NO_SAVE_BINDINGS
+    this.SaveBindings = (*GDInstruction_NO_SAVE_BINDINGS_Access())
     this.SceneConditionArguments = -1
     
     
     this.DirectoryResult = ""
-    this.TesterControls = GDInstruction_NO_TESTER_CONTROLS
+    this.TesterControls = (*GDInstruction_NO_TESTER_CONTROLS_Access())
     
     
     
@@ -170,9 +170,9 @@ func (this *GDInstruction) initFields() {
     this.CaptionFilters = NewArrayList()
     this.BehaviorExpressions = NewJavaTypedMap[string, IGDNode]()
     
-    this.BehaviorDefaults = GDInstruction_NO_DEFAULTS
+    this.BehaviorDefaults = (*GDInstruction_NO_DEFAULTS_Access())
     
-    this.HealthDefaults = GDInstruction_NO_HEALTH_DEFAULTS
+    this.HealthDefaults = (*GDInstruction_NO_HEALTH_DEFAULTS_Access())
     
     
     
@@ -199,13 +199,26 @@ func (this *GDInstruction) initFields() {
     
     
     this.SpawnTarget = make([]*GDExtensionObjectList, 1)
-    this.RayMasks = GDInstruction_NO_MASKS
+    this.RayMasks = (*GDInstruction_NO_MASKS_Access())
 }
 
 
 func NewGDInstruction(scene IGDSceneGlobals, game IGDGlobals, channels []IBasicArrayList, type_ string, inverted bool, parameters []string) *GDInstruction {
-    this := &GDInstruction{}
-        this.GDInstructionOperands = *NewGDInstructionOperands(scene, game)
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
+javaObject := new(GDInstruction)
+ return JavaInit_NewGDInstruction(javaObject, javaObject, scene, game, channels, type_, inverted, parameters) }
+func JavaInit_NewGDInstruction(this *GDInstruction, javaSelf any, scene IGDSceneGlobals, game IGDGlobals, channels []IBasicArrayList, type_ string, inverted bool, parameters []string) *GDInstruction {
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
+GDInstruction_EnsureInitialized()
+
+    
+        JavaInit_NewGDInstructionOperands(&this.GDInstructionOperands, javaSelf, scene, game)
         this.initFields()
         this.Type = type_
         if ("DialogueTree::KeyPressed" == type_) || ("DialogueTree::KeyReleased" == type_) || ("KeyFromTextPressed" == type_) || ("KeyFromTextReleased" == type_) || ("AnyKeyPressed" == type_) || ("AnyKeyReleased" == type_) {
@@ -232,15 +245,17 @@ func (this *GDInstruction) WithRecolorFrames(names [][]string) *GDInstruction {
 
 // throws Exception
 func (this *GDInstruction) Recolor(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if len(this.RecolorImages) == 0 {
             if len(this.RecolorNames) == 0 {
-                panic(errors.New(fmt.Sprint("Missing Recolorizer frames " + layer.GDGameLayer_().GdObject.GDObject_().Name)))
+                panic(errors.New(JavaDesktopString("Missing Recolorizer frames " + layer.GDGameLayer_().GdObject.GDObject_().Name)))
             }
             var images [][]*GDWorldImage = make([][]*GDWorldImage, len(this.RecolorNames)); _ = images
             for i := int(0); i < len(this.RecolorNames); i++ {
                 var names []string = this.RecolorNames[i]; _ = names
                 if len(names) == 0 {
-                    panic(errors.New(fmt.Sprint("Empty Recolorizer animation " + fmt.Sprint(i))))
+                    panic(errors.New(JavaDesktopString("Empty Recolorizer animation " + JavaDesktopString(i))))
                 }
                 images[i] = make([]*GDWorldImage, len(names))
                 for j := int(0); j < len(names); j++ {
@@ -267,7 +282,7 @@ func (this *GDInstruction) SliceObjects(picked []IGDGameLayer) bool {
         if factory == nil {
             return false
         }
-        this.Collect(this.P(1), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
         if this.Selection.IsEmpty() {
             return false
         }
@@ -373,9 +388,9 @@ func (this *GDInstruction) GridCell() bool {
         var snap bool = (this.Type == "TileMapTools::SnapOnTile"); _ = snap
         var remove bool = (this.Type == "TileMapTools::RemoveTileAtObject"); _ = remove
         var cursorIndex int = func() int { if snap || remove { return 1 }; return 3 }(); _ = cursorIndex
-        this.Collect(this.P(cursorIndex), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(cursorIndex), this.Selection)
         var maps *ArrayList = NewArrayList(); _ = maps
-        this.Collect(this.P(cursorIndex + 1), maps)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(cursorIndex + 1), maps)
         if maps.IsEmpty() || this.Selection.IsEmpty() {
             return false
         }
@@ -478,6 +493,8 @@ func (this *GDInstruction) WithOrbit(quantity float64, speed float64, radiusX fl
 
 // throws Exception
 func (this *GDInstruction) Orbit(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.State.Orbits.ContainsKey(layer) {
             this.State.Orbits.Put(layer, NewJavaTypedMap[string, *Orbit]())
         }
@@ -515,11 +532,11 @@ func (this *GDInstruction) Orbit(layer IGDGameLayer) {
                 break
             case "AnimateOrbitingObjects":
                 if !this.CreationBindings.IsEmpty() {
-                    orbit.Animate(this.State, layer, func() *GDExtensionObjectList { value := any(this.CreationBindings.Get(0)); if value == nil { var zero *GDExtensionObjectList; return zero }; return value.(*GDExtensionObjectList) }(), this.Util.TimeDelta())
+                    orbit.Animate(this.State, layer, Java_CollectionValue[*GDExtensionObjectList](this.CreationBindings.Get(0)), this.Util.TimeDelta())
                 }
                 break
             default:
-                panic(errors.New(fmt.Sprint(this.Type)))
+                panic(errors.New(JavaDesktopString(this.Type)))
         }
 }
 
@@ -575,7 +592,7 @@ func (this *GDInstruction) P(index int) string {
 
 // throws Exception
 func (this *GDInstruction) N(index int) float64 {
-        return this.Number(this.P(index))
+        return JavaDesktopDynamic[IGDInstructionOperands](this).Number(this.P(index))
 }
 
 
@@ -588,7 +605,7 @@ func (this *GDInstruction) S(index int) string {
                 var source string = this.StructurePath(expression[strings.Index(expression, string('(')) + 1:comma]); _ = source
                 var path string = this.StructurePath(expression[comma + 1:len(expression) - 1]); _ = path
                 var layers *ArrayList = NewArrayList(); _ = layers
-                this.Collect(source, layers)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(source, layers)
                 if layers.IsEmpty() {
                     return ""
                 }
@@ -598,11 +615,11 @@ func (this *GDInstruction) S(index int) string {
                 }
                 var wrapper *JSONArray = NewJSONArray(); _ = wrapper
                 wrapper.Put(this.StorageJson(this.Variables.Get(anyType, path)))
-                var encoded string = fmt.Sprint(wrapper); _ = encoded
+                var encoded string = JavaDesktopString(wrapper); _ = encoded
                 return encoded[1:len(encoded) - 1]
             }
         }
-        return this.Text(expression)
+        return JavaDesktopDynamic[IGDInstructionOperands](this).Text(expression)
 }
 
 
@@ -615,7 +632,7 @@ func (this *GDInstruction) ExecuteAwaited(continuation []IGDNode) bool {
 
 // throws Exception
 func (this *GDInstruction) Execute_1() bool {
-        return this.Execute(-1, GDInstruction_NO_PICK)
+        return this.Execute(-1, (*GDInstruction_NO_PICK_Access()))
 }
 
 // Java overloads of GDInstruction.execute
@@ -634,7 +651,7 @@ func (this *GDInstruction) Execute(args ...any) bool {
 
 // throws Exception
 func (this *GDInstruction) ExecuteIndex(index int) bool {
-        return this.Execute(index, GDInstruction_NO_PICK)
+        return this.Execute(index, (*GDInstruction_NO_PICK_Access()))
 }
 
 
@@ -655,6 +672,10 @@ func (this *GDInstruction) ExecuteLinkSource(picked []IGDGameLayer, slot int) bo
 
 // throws Exception
 func (this *GDInstruction) LinkCreated(created IGDGameLayer, source IGDGameLayer) bool {
+created = JavaDesktopDynamic(created)
+
+source = JavaDesktopDynamic(source)
+
         if created == nil || source == nil || created.IsDestroyed() || source.IsDestroyed() {
             return false
         }
@@ -665,11 +686,15 @@ func (this *GDInstruction) LinkCreated(created IGDGameLayer, source IGDGameLayer
 
 // throws Exception
 func (this *GDInstruction) ScaleCreatedText(created []IGDGameLayer) bool {
-        this.Context = GDInstruction_NO_PICK
+        this.Context = (*GDInstruction_NO_PICK_Access())
         this.Selection.Clear()
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](created) { _ = layer;
+            if layer != nil && !layer.IsDestroyed() {
+                this.Selection.Add(layer)
+            }
+        }
         for this.Selected = 0; this.Selected < this.Selection.Size(); this.Selected++ {
-            this.Change(func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
+            this.Change(Java_CollectionValue[IGDGameLayer](this.Selection.Get(this.Selected)))
         }
         return !this.Selection.IsEmpty()
 }
@@ -688,9 +713,9 @@ func (this *GDInstruction) ExecuteExtension(names []string, objects []any, ints 
         for i := int(first); i < len(names); i++ {
             if objects != nil && i < len(objects) && objects[i] != nil {
                 var argument any = objects[i]; _ = argument
-                if (this.Type == "CopyArgumentToVariable2") && (reflect.TypeOf(argument).Kind() == reflect.Slice) {
+                if (this.Type == "CopyArgumentToVariable2") && Java_ClassIsArray(reflect.TypeOf(argument)) {
                     var length int = Array_GetLength(argument); _ = length
-                    var copy_ any = Array_NewInstance(reflect.TypeOf(argument).Elem(), length); _ = copy_
+                    var copy_ any = Array_NewInstance(Java_ClassGetComponentType(reflect.TypeOf(argument)), length); _ = copy_
                     reflect.Copy(reflect.ValueOf(copy_).Slice(0, 0 + length), reflect.ValueOf(argument).Slice(0, 0 + length))
                     this.Arguments.Put(names[i], copy_)
                 } else {
@@ -713,7 +738,7 @@ func (this *GDInstruction) StoragePicked(client any, layers []IGDGameLayer) bool
         this.Context = layers
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
             defer func() {
-            this.Context = GDInstruction_NO_PICK
+            this.Context = (*GDInstruction_NO_PICK_Access())
             }()
             tryControl1, tryResult1 = 1, this.Storage(func() AbeClientInformationInterface { value := any(client); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()); return
             return
@@ -727,12 +752,12 @@ func (this *GDInstruction) StoragePicked(client any, layers []IGDGameLayer) bool
 
 // throws Exception
 func (this *GDInstruction) StorageExists(client any) bool {
-        return this.StoragePicked(client, GDInstruction_NO_PICK)
+        return this.StoragePicked(client, (*GDInstruction_NO_PICK_Access()))
 }
 
 
 func (this *GDInstruction) WithSavedVariable(name string, global bool) *GDInstruction {
-        if this.SaveBindings == GDInstruction_NO_SAVE_BINDINGS {
+        if this.SaveBindings == (*GDInstruction_NO_SAVE_BINDINGS_Access()) {
             this.SaveBindings = NewDefinition()
         }
         this.SaveBindings.Variable(name, global)
@@ -741,7 +766,7 @@ func (this *GDInstruction) WithSavedVariable(name string, global bool) *GDInstru
 
 
 func (this *GDInstruction) WithSavedSprite(name string, factory *GDExtensionObjectList, standard bool, profiles string) *GDInstruction {
-        if this.SaveBindings == GDInstruction_NO_SAVE_BINDINGS {
+        if this.SaveBindings == (*GDInstruction_NO_SAVE_BINDINGS_Access()) {
             this.SaveBindings = NewDefinition()
         }
         this.SaveBindings.AnyType(name, factory, standard, profiles)
@@ -751,6 +776,8 @@ func (this *GDInstruction) WithSavedSprite(name string, factory *GDExtensionObje
 
 // throws Exception
 func (this *GDInstruction) Storage(client AbeClientInformationInterface) bool {
+client = JavaDesktopDynamic(client)
+
         if ("SaveState::CreateGameSaveStateInStorage" == this.Type) || ("SaveState::RestoreGameSaveStateFromStorage" == this.Type) {
             this.State.Saves.Run(this.State, this.Scene, this.Game, this.SaveBindings, this.S(1), this.S(2), ("SaveState::CreateGameSaveStateInStorage" == this.Type), client)
             return true
@@ -787,7 +814,7 @@ func (this *GDInstruction) Storage(client AbeClientInformationInterface) bool {
             var serialized string; _ = serialized
             if (strings.HasPrefix(text, "ToJSON(") || strings.HasPrefix(text, "this.gdUtil.ToJSON(")) && strings.HasSuffix(text, ")") {
                 var path string = this.StructurePath(text[strings.Index(text, string('(')) + 1:len(text) - 1]); _ = path
-                serialized = fmt.Sprint(this.StorageJson(this.Variables.Get(this.Owner(path), path)))
+                serialized = JavaDesktopString(this.StorageJson(this.Variables.Get(this.Owner(path), path)))
             } else {
                 serialized = this.S(2)
             }
@@ -805,10 +832,12 @@ func (this *GDInstruction) StorageJson(value any) any {
         }
         if func() bool { _, ok := any(value).(interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }); return ok }() {
             var fields *JSONObject = NewJSONObject(); _ = fields
-            /* Otherwise - statement - ForEachStmt */
+            for entry := range Java_DesktopRange[Entry]((func() interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] } { value := any(value); if value == nil { var zero interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }; return zero }; return value.(interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }) }()).EntrySet()) { _ = entry;
+                fields.Put(JavaDesktopString(entry.GetKey()), this.StorageJson(entry.GetValue()))
+            }
             return fields
         }
-        if (reflect.TypeOf(value).Kind() == reflect.Slice) {
+        if Java_ClassIsArray(reflect.TypeOf(value)) {
             var items *JSONArray = NewJSONArray(); _ = items
             for index := int(0); index < Array_GetLength(value); index++ {
                 items.Put(this.StorageJson(Array_Get(value, index)))
@@ -817,8 +846,20 @@ func (this *GDInstruction) StorageJson(value any) any {
         }
         if func() bool { _, ok := any(value).(*GDStructure); return ok }() {
             var fields *JSONObject = NewJSONObject(); _ = fields
-            /* Otherwise - statement - ForEachStmt */
-            /* Otherwise - statement - ForEachStmt */
+            for field := range Java_DesktopRange[*Field](Java_DesktopFields(reflect.TypeOf(value), false)) { _ = field;
+                var key string = field.GetName(); _ = key
+                if !Modifier_IsPublic(field.GetModifiers()) || Modifier_IsStatic(field.GetModifiers()) || field.IsSynthetic() || (strings.HasSuffix(key, "Index") && this.Variables.Has(value, key[0:len(key) - 5])) {
+                    continue
+                }
+                if !strings.HasSuffix(key, "JSONObject") && !strings.HasSuffix(key, "JSONArray") {
+                    fields.Put(key, this.StorageJson(Java_ReadField(field, value)))
+                }
+            }
+            for member := range Java_DesktopRange[string](this.Variables.StructureKeys(value, make([]string, 0))) { _ = member;
+                if !fields.Has(member) {
+                    fields.Put(member, this.StorageJson(this.Variables.Get(value, member)))
+                }
+            }
             return fields
         }
         return value
@@ -850,7 +891,7 @@ func (this *GDInstruction) ReadNumber(record *JSONObject, path string) bool {
         }
         var value any = current.Get(key); _ = value
         if ("ReadStringFromStorage" == this.Type) || ("LireFichierTxt" == this.Type) {
-            this.Variables.Set(this.Owner(this.P(3)), this.P(3), fmt.Sprint(value))
+            this.Variables.Set(this.Owner(this.P(3)), this.P(3), JavaDesktopString(value))
             return true
         }
         if !(Java_IsNumber(value)) && !(func() bool { _, ok := any(value).(string); return ok }()) {
@@ -865,7 +906,7 @@ func (this *GDInstruction) ReadNumber(record *JSONObject, path string) bool {
             tryControl1, tryResult1 = 1, false; return
                 }
             }()
-            number = Java_ParseDouble(fmt.Sprint(value))
+            number = Java_ParseDouble(JavaDesktopString(value))
             return
         }(); tryControl1 == 1 {
             return tryResult1
@@ -879,20 +920,26 @@ func (this *GDInstruction) ReadNumber(record *JSONObject, path string) bool {
 
 
 func GDInstruction_CopyValue(source any) any {
+GDInstruction_EnsureInitialized()
+
         if func() bool { _, ok := any(source).(interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }); return ok }() {
             var result *JavaTypedMap[string, any] = NewJavaTypedMap[string, any](); _ = result
             var values interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] } = func() interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] } { value := any(source); if value == nil { var zero interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }; return zero }; return value.(interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }) }(); _ = values
-            /* Otherwise - statement - ForEachStmt */
+            for key := range Java_DesktopRange[any](values.KeySet()) { _ = key;
+                result.Put(JavaDesktopString(key), GDInstruction_CopyValue(values.Get(key)))
+            }
             return result
         }
         if func() bool { _, ok := any(source).(*ArrayList); return ok }() {
             var copy_ *ArrayList = NewArrayList(); _ = copy_
-            /* Otherwise - statement - ForEachStmt */
+            for child := range Java_DesktopRange[any](func() *ArrayList { value := any(source); if value == nil { var zero *ArrayList; return zero }; return value.(*ArrayList) }()) { _ = child;
+                copy_.Add(GDInstruction_CopyValue(child))
+            }
             return copy_
         }
-        if (reflect.TypeOf(source).Kind() == reflect.Slice) {
+        if Java_ClassIsArray(reflect.TypeOf(source)) {
             var length int = Array_GetLength(source); _ = length
-            var component reflect.Type = reflect.TypeOf(source).Elem(); _ = component
+            var component reflect.Type = Java_ClassGetComponentType(reflect.TypeOf(source)); _ = component
             var copy_ any = Array_NewInstance(component, length); _ = copy_
             if Java_IsPrimitiveType(component) {
                 reflect.Copy(reflect.ValueOf(copy_).Slice(0, 0 + length), reflect.ValueOf(source).Slice(0, 0 + length))
@@ -929,7 +976,7 @@ func (this *GDInstruction) CopyToArgument(argument string, source string) bool {
         if func() bool { _, ok := any(target).(interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }); return ok }() && func() bool { _, ok := any(copy_).(interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }); return ok }() {
             var destination interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] } = func() interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] } { value := any(target); if value == nil { var zero interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }; return zero }; return value.(interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }) }(); _ = destination
             destination.Clear()
-            destination.PutAll(func() interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] } { value := any(copy_); if value == nil { var zero interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }; return zero }; return value.(interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }) }())
+            Java_MapPutAll(destination, func() interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] } { value := any(copy_); if value == nil { var zero interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }; return zero }; return value.(interface { Get(any) any; Put(any, any) any; Remove(any) any; ContainsKey(any) bool; ContainsValue(any) bool; Size() int; IsEmpty() bool; Clear(); KeySet() Set[any]; EntrySet() Set[any] }) }())
             return true
         }
         if func() bool { _, ok := any(target).(*ArrayList); return ok }() && func() bool { _, ok := any(copy_).(*ArrayList); return ok }() {
@@ -938,7 +985,7 @@ func (this *GDInstruction) CopyToArgument(argument string, source string) bool {
             destination.AddAll(func() *ArrayList { value := any(copy_); if value == nil { var zero *ArrayList; return zero }; return value.(*ArrayList) }())
             return true
         }
-        if reflect.TypeOf(target) == reflect.TypeOf(copy_) && (reflect.TypeOf(target).Kind() == reflect.Slice) && Array_GetLength(target) == Array_GetLength(copy_) {
+        if reflect.TypeOf(target) == reflect.TypeOf(copy_) && Java_ClassIsArray(reflect.TypeOf(target)) && Array_GetLength(target) == Array_GetLength(copy_) {
             func(src any, from int, dst any, to int, n int) { reflect.Copy(reflect.ValueOf(dst).Slice(to, to+n), reflect.ValueOf(src).Slice(from, from+n)) }(copy_, 0, target, 0, Array_GetLength(copy_))
             return true
         }
@@ -980,7 +1027,7 @@ func (this *GDInstruction) Adjusted_2(original float64, operator int) float64 {
             case "=":
                 return delta
             default:
-                panic(errors.New(fmt.Sprint("Audio operator " + this.P(operator))))
+                panic(errors.New(JavaDesktopString("Audio operator " + this.P(operator))))
         }
     panic("unreachable")
 }
@@ -989,7 +1036,7 @@ func (this *GDInstruction) Adjusted_2(original float64, operator int) float64 {
 // throws Exception
 func (this *GDInstruction) AdjustAudioChannel() bool {
         var index int = int(this.N(1)); _ = index
-        var channel *Channel = Java_CollectionValue[*Channel]((func() any { if ("ModPlayingOffsetSoundChannel" == this.Type) || ("SetSoundChannelPitch" == this.Type) || ("SetSoundChannelVolume" == this.Type) { return this.Game.GDGlobals_().SoundChannels }; return this.Game.GDGlobals_().MusicChannels }()).Get(index)); _ = channel
+        var channel *Channel = Java_CollectionValue[*Channel]((func() *JavaTypedMap[int, *Channel] { if ("ModPlayingOffsetSoundChannel" == this.Type) || ("SetSoundChannelPitch" == this.Type) || ("SetSoundChannelVolume" == this.Type) { return this.Game.GDGlobals_().SoundChannels }; return this.Game.GDGlobals_().MusicChannels }()).Get(index)); _ = channel
         if channel == nil {
             return false
         }
@@ -997,10 +1044,10 @@ func (this *GDInstruction) AdjustAudioChannel() bool {
             GDGlobals_ApplyPitch(channel.Player, this.Adjusted(GDGlobals_Pitch(channel)))
         } else if strings.HasPrefix(this.Type, "ModPlayingOffset") {
             var position float64 = this.Adjusted(float64(channel.Player.GetMediaTime()) / 1000000.0); _ = position
-            channel.Player.SetMediaTime(int64((max(0.0, position) * 1000000)))
+            channel.Player.SetMediaTime(int64((max(0.0, position) * 1000000.0)))
         } else {
             var music *Channel = channel; _ = music
-            var volume float64 = max(0, min(100.0, this.Adjusted(float64(music.Volume) + music.VolumeFraction))); _ = volume
+            var volume float64 = max(0.0, min(100.0, this.Adjusted(float64(music.Volume) + music.VolumeFraction))); _ = volume
             var rounded int = int(int64(math.Floor(float64(volume) + 0.5))); _ = rounded
             if rounded != music.Volume {
                 music.SetVolume(rounded)
@@ -1026,13 +1073,24 @@ func (this *GDInstruction) Matches(left float64, op int) bool {
 
 // throws Exception
 func (this *GDInstruction) ReadStructure(destination any, source *JSONObject) {
-        /* Otherwise - statement - ForEachStmt */
+        for key := range Java_DesktopRange[any](Java_JSONObjectKeys(source)) { _ = key;
+            var child string = JavaDesktopString(key); _ = child
+            var value any = source.Get(child); _ = value
+            if func() bool { _, ok := any(value).(*JSONObject); return ok }() && this.Variables.Has(destination, child) {
+                var nested any = this.Variables.Get(destination, child); _ = nested
+                if !(func() bool { _, ok := any(nested).(string); return ok }()) && !(Java_IsNumber(nested)) && !(func() bool { _, ok := any(nested).(bool); return ok }()) {
+                    this.ReadStructure(nested, func() *JSONObject { value := any(value); if value == nil { var zero *JSONObject; return zero }; return value.(*JSONObject) }())
+                    continue
+                }
+            }
+            this.Variables.Set(destination, child, this.JsonValue(value))
+        }
 }
 
 
 // throws Exception
 func (this *GDInstruction) JsonValue(item any) any {
-        if item == JSONObject_NULL {
+        if item == (*JSONObject_NULL_Access()) {
             return ""
         }
         if func() bool { _, ok := any(item).(*JSONObject); return ok }() {
@@ -1054,16 +1112,25 @@ func (this *GDInstruction) JsonValue(item any) any {
 
 // throws Exception
 func (this *GDInstruction) FollowGroup() bool {
-        this.Collect(this.P(1), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
         if this.Selection.IsEmpty() {
             return false
         }
-        var layerName string = func() IGDGameLayer { value := any(this.Selection.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject.GDObject_().GdLayerName; _ = layerName
+        var layerName string = Java_CollectionValue[IGDGameLayer](this.Selection.Get(0)).GDGameLayer_().GdObject.GDObject_().GdLayerName; _ = layerName
         var left float64 = float64(Double_POSITIVE_INFINITY); _ = left
         var top float64 = float64(Double_POSITIVE_INFINITY); _ = top
         var right float64 = float64(Double_NEGATIVE_INFINITY); _ = right
         var bottom float64 = float64(Double_NEGATIVE_INFINITY); _ = bottom
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = layer;
+            if layer.IsDestroyed() {
+                continue
+            }
+            var anyType IGDObject = layer.GDGameLayer_().GdObject; _ = anyType
+            left = min(left, GDInstructionOperands_Property(anyType, "BoundingBoxLeft"))
+            top = min(top, GDInstructionOperands_Property(anyType, "BoundingBoxTop"))
+            right = max(right, GDInstructionOperands_Property(anyType, "BoundingBoxRight"))
+            bottom = max(bottom, GDInstructionOperands_Property(anyType, "BoundingBoxBottom"))
+        }
         if !Double_IsFinite(left) {
             return false
         }
@@ -1075,7 +1142,7 @@ func (this *GDInstruction) FollowGroup() bool {
         var ratio float64 = func() float64 { if speed > 0.0 { return speed }; return 0.05 }(); _ = ratio
         var screenWidth int = this.Util.SceneWindowWidth(); _ = screenWidth
         var screenHeight int = this.Util.SceneWindowHeight(); _ = screenHeight
-        var targetZoom float64 = min(func() float64 { if maximum == 0.0 { return 1.0 }; return maximum }(), min(screenWidth / max(1.0, width), screenHeight / max(1.0, height))); _ = targetZoom
+        var targetZoom float64 = min(func() float64 { if maximum == 0.0 { return 1.0 }; return maximum }(), min(float64(screenWidth) / max(1.0, width), float64(screenHeight) / max(1.0, height))); _ = targetZoom
         this.Variables.Set(this.Scene, "__FollowObjects.CameraWidth", width)
         this.Variables.Set(this.Scene, "__FollowObjects.CameraHeight", height)
         this.Variables.Set(this.Scene, "__FollowObjects.CameraZoom", targetZoom)
@@ -1109,7 +1176,7 @@ func (this *GDInstruction) CopySetting(index int) bool {
 
 // throws Exception
 func (this *GDInstruction) Travel(index int, picked []IGDGameLayer) bool {
-        this.Collect(this.P(1), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
         if this.Selection.IsEmpty() {
             return false
         }
@@ -1136,12 +1203,18 @@ func (this *GDInstruction) Travel(index int, picked []IGDGameLayer) bool {
 
 
 func (this *GDInstruction) SourceLayerForTravel(picked []IGDGameLayer) IGDGameLayer {
-        /* Otherwise - statement - ForEachStmt */
-        return func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+        for layer := range Java_DesktopRange[IGDGameLayer](picked) { _ = layer;
+            if layer != nil && this.Selection.Contains(layer) {
+                return layer
+            }
+        }
+        return Java_CollectionValue[IGDGameLayer](this.Selection.Get(this.Selected))
 }
 
 
 func (this *GDInstruction) WithSceneCondition(node IGDNode, count int) *GDInstruction {
+node = JavaDesktopDynamic(node)
+
         this.BehaviorExpressions.Put(this.Type, node)
         this.SceneConditionArguments = count
         return this
@@ -1155,7 +1228,7 @@ func (this *GDInstruction) EvaluateSceneCondition(index int, picked []IGDGameLay
             node.ProcessExtensionParams(make([]any, 1), make([]int, 1), make([]int64, 1), make([]float32, 1))
             return this.Inverted != Java_Equals(true, node.GetReturnValue())
         }
-        this.Collect(this.P(1), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
         for i := int(0); i < this.Selection.Size(); i++ {
             var layer IGDGameLayer = func() IGDGameLayer { value := any(this.Selection.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
             if index >= 0 && (int32(index) != int32(i)) {
@@ -1174,6 +1247,8 @@ func (this *GDInstruction) EvaluateSceneCondition(index int, picked []IGDGameLay
 
 
 func (this *GDInstruction) WithSettingsClient(client AbeClientInformationInterface) *GDInstruction {
+client = JavaDesktopDynamic(client)
+
         this.State.Dialogs.Bind(client)
         return this
 }
@@ -1194,20 +1269,96 @@ func (this *GDInstruction) AfterDirectoryCreation(result string) *GDInstruction 
 
 // throws Exception
 func (this *GDInstruction) Transition(start bool) bool {
-        this.Collect(this.P(0), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
         var matched bool = false; _ = matched
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = layer;
+            if layer.IsDestroyed() {
+                continue
+            }
+            if !start {
+                matched = matched || (len(layer.GDGameLayer_().Transition) != 0 && layer.GDGameLayer_().Transition[0].Ended())
+            } else if len(layer.GDGameLayer_().Transition) == 0 || layer.GDGameLayer_().Transition[0].Ended() {
+                var color string = this.S(2); _ = color
+                layer.GDGameLayer_().Transition = []*GDFlashTransition{NewGDFlashTransition(this.State, func() int { if (len(color) == 0) { return 0 }; return GDRichText_Rgb(color) }(), this.N(3), this.S(4), this.S(5), func() int { if (len(this.P(6)) == 0) { return 255 }; return int(this.N(6)) }())}
+                matched = true
+            }
+        }
         return this.Inverted != matched
 }
 
 
 // throws Exception
 func (this *GDInstruction) DialogueBox() bool {
-        this.Collect(this.P(0), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
         var operation string = this.Type[strings.LastIndex(this.Type, string("::")) + 2:]; _ = operation
         var frame int64 = this.State.FrameIndex(); _ = frame
         var matches bool = false; _ = matches
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = layer;
+            var box *GDDialogueBox = layer.GDGameLayer_().DialogueBox; _ = box
+            if box == (*GDDialogueBox_EMPTY_Access()) {
+                continue
+            }
+            box.Input(this.State, layer)
+            switch operation {
+                case "IsOpen":
+                    matches = matches || (box.IsOpen())
+                    continue
+                case "IsTyping":
+                    matches = matches || (box.Typing())
+                    continue
+                case "IsWaitingForChoice":
+                    matches = matches || (box.Waiting())
+                    continue
+                case "WasFinished":
+                    matches = matches || (box.Finished(frame))
+                    continue
+                case "HasJustAdvanced":
+                    matches = matches || (box.Advanced(frame))
+                    continue
+                case "WasTypedCharacter":
+                    matches = matches || (box.Typed(frame))
+                    continue
+                case "WasChoicePicked":
+                    matches = matches || (box.Chose(frame))
+                    continue
+                case "IsChoicePicked":
+                    matches = matches || (box.Chose(frame) && (box.Picked(frame) == this.S(1)))
+                    continue
+                case "Open":
+                    box.Open(this.State)
+                    break
+                case "Close":
+                    box.Close(this.State)
+                    break
+                case "Clear":
+                    box.Clear()
+                    break
+                case "SkipTyping":
+                    box.Skip()
+                    break
+                case "Advance":
+                    box.Advance(this.State)
+                    break
+                case "AddLine", "ShowLine":
+                    box.AddLine(this.State, this.S(1), this.S(2), this.S(3), (operation == "ShowLine"))
+                    break
+                case "AddChoice":
+                    box.AddChoice(this.S(1), this.S(2))
+                    break
+                case "SetTypingSpeed":
+                    box.SetSpeed(this.N(1))
+                    break
+                case "SetShouldPauseGame":
+                    box.SetPause(this.State, strings.EqualFold("yes", this.P(1)) || strings.EqualFold(this.P(1), "true"))
+                    break
+                case "SetShouldShowPortrait":
+                    box.SetPortrait(strings.EqualFold("yes", this.P(1)) || strings.EqualFold(this.P(1), "true"))
+                    break
+                default:
+                    return false
+            }
+            matches = true
+        }
         return this.Inverted != matches
 }
 
@@ -1224,31 +1375,200 @@ func (this *GDInstruction) WithGamepadTester(controls [][]string, width int, hei
 
 // throws Exception
 func (this *GDInstruction) WeaponHud() bool {
-        this.Collect(this.P(0), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
         var operation string = this.Type[strings.LastIndex(this.Type, string("::")) + 2:]; _ = operation
         var matched bool = false; _ = matched
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = layer;
+            var hud *GDWeaponHud = layer.GDGameLayer_().WeaponHud; _ = hud
+            if hud == (*GDWeaponHud_EMPTY_Access()) {
+                continue
+            }
+            switch operation {
+                case "WasWeaponChanged":
+                    matched = matched || (hud.Changed(this.State, layer))
+                    continue
+                case "SetSlot":
+                    hud.SetSlot(int(this.N(1)), this.S(3), int(this.N(5)), int(this.N(6)), int(this.N(7)), ("yes" == this.P(8)) || strings.EqualFold(this.P(8), "true"))
+                    break
+                case "SelectSlot":
+                    hud.Select(int(this.N(1)), this.State.FrameIndex())
+                    break
+                case "SetAmmo":
+                    hud.Ammo(int(this.N(1)), int(this.N(2)), int(this.N(3)))
+                    break
+                case "SetReloadTimeLeft":
+                    hud.Reload(this.N(1), this.N(2))
+                    break
+                case "TriggerFireFlash", "TriggerEmptyFlash":
+                    hud.Flash(time.Now().UnixMilli(), (operation == "TriggerEmptyFlash"))
+                    break
+                default:
+                    return false
+            }
+            matched = true
+        }
         return this.Inverted != matched
 }
 
 
 // throws Exception
 func (this *GDInstruction) UpgradePicker() bool {
-        this.Collect(this.P(0), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
         var operation string = this.Type[strings.LastIndex(this.Type, string("::")) + 2:]; _ = operation
         var frame int64 = this.State.FrameIndex(); _ = frame
         var matches bool = false; _ = matches
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = layer;
+            var picker *GDUpgradePicker = layer.GDGameLayer_().UpgradePicker; _ = picker
+            if picker == (*GDUpgradePicker_EMPTY_Access()) {
+                continue
+            }
+            picker.Input(this.State, layer)
+            switch operation {
+                case "IsOpen":
+                    matches = matches || (picker.IsOpen())
+                    continue
+                case "WasCardPicked":
+                    matches = matches || (picker.WasPicked(frame))
+                    continue
+                case "IsCardPicked":
+                    matches = matches || (picker.Picked(frame, this.S(1)))
+                    continue
+                case "WasRerolled":
+                    matches = matches || (picker.Rerolled(frame))
+                    continue
+                case "Clear":
+                    picker.Clear()
+                    break
+                case "AddCard":
+                    picker.Add(this.S(1), this.S(2), this.S(3), this.S(4), this.S(5), this.S(6), this.S(7))
+                    break
+                case "SetTitle":
+                    picker.Title = this.S(1)
+                    break
+                case "SetSubtitle":
+                    picker.Subtitle = this.S(1)
+                    break
+                case "SetRerollText":
+                    picker.RerollText = this.S(1)
+                    break
+                case "SetRerollCount":
+                    picker.Rerolls = max(0, int(this.N(1)))
+                    break
+                case "Open":
+                    picker.Open(this.State)
+                    break
+                case "Close":
+                    picker.Close(this.State)
+                    break
+                default:
+                    return false
+            }
+            matches = true
+        }
         return this.Inverted != matches
 }
 
 
 // throws Exception
 func (this *GDInstruction) Inventory() bool {
-        this.Collect(this.P(0), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
         var op string = this.Type[strings.LastIndex(this.Type, string("::")) + 2:]; _ = op
         var matched bool = false; _ = matched
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = layer;
+            var shop *GDShopDialog = layer.GDGameLayer_().Shop; _ = shop
+            if shop == (*GDShopDialog_EMPTY_Access()) {
+                continue
+            }
+            shop.Input(this.State, layer)
+            switch op {
+                case "IsOpen":
+                    matched = matched || (layer.IsVisible())
+                    continue
+                case "IsItemBought":
+                    matched = matched || (!(len(shop.Bought()) == 0))
+                    continue
+                case "WasItemBought":
+                    matched = matched || ((shop.Bought() == this.S(1)))
+                    continue
+                case "IsPurchaseFailed":
+                    matched = matched || (!(len(shop.Failure()) == 0))
+                    continue
+                case "WasClosed":
+                    matched = matched || (shop.Closed(this.State.FrameIndex()))
+                    continue
+                case "IsItemLocked":
+                    matched = matched || (shop.Known(this.S(1)) && shop.Item(this.S(1)).Locked)
+                    continue
+                case "Open":
+                    shop.Open(layer, this.State.FrameIndex())
+                    break
+                case "Amount":
+                    matched = matched || (this.Matches(float64(shop.Amount().(int)), 1))
+                    continue
+                case "SetAmount":
+                    shop.Amount(int(this.Adjusted(float64(shop.Amount().(int)), 1)))
+                    break
+                case "SetAmountInstantly":
+                    shop.Amount(int(this.N(1)))
+                    break
+                case "SetMoney":
+                    shop.Money(this.S(1), int(this.N(2)))
+                    break
+                case "AddItem":
+                    shop.Add(this.S(1), this.S(2), this.S(3), int(this.N(4)), this.S(5), this.S(6))
+                    break
+                case "AddItemsFromVariable":
+                    var source string = this.P(1); _ = source
+                    var values any = this.Variables.Get(this.Owner(source), source); _ = values
+                    for i := int(0); this.Variables.Has(values, JavaDesktopString(i)); i++ {
+                        var row any = this.Variables.Get(values, JavaDesktopString(i)); _ = row
+                        shop.Add(JavaDesktopString(this.Variables.Get(row, "Id")), JavaDesktopString(this.Variables.Get(row, "Title")), JavaDesktopString(this.Variables.Get(row, "Description")), int(this.NumericVariable(row, "Price")), JavaDesktopString(this.Variables.Get(row, "Icon")), JavaDesktopString(this.Variables.Get(row, "Category")))
+                    }
+                    break
+                case "SaveToVariable", "LoadFromVariable":
+                    var path string = this.P(1) + ".ShopInventory"; _ = path
+                    if ("SaveToVariable" == op) {
+                        this.Variables.Set(this.Owner(path), path, shop.Save())
+                    } else if this.Variables.Has(this.Owner(path), path) {
+                        shop.Load(JavaDesktopString(this.Variables.Get(this.Owner(path), path)))
+                    }
+                    break
+                default:
+                    var id string = this.S(1); _ = id
+                    if !shop.Known(id) {
+                        continue
+                    }
+                    var item *GDShopDialog_Item = shop.Item(id); _ = item
+                    switch op {
+                        case "SetItemMaxLevel":
+                            item.Max = max(0, int(this.N(2)))
+                            break
+                        case "SetItemLevel":
+                            item.Level = max(0, int(this.N(2)))
+                            break
+                        case "SetItemPriceMultiplier":
+                            item.Multiplier = max(0.0, this.N(2))
+                            break
+                        case "SetItemCurrency":
+                            item.Currency = this.S(2)
+                            break
+                        case "SetItemCanBeEquipped":
+                            item.Equip = ("yes" == this.P(2)) || strings.EqualFold(this.P(2), "true")
+                            break
+                        case "EquipItem":
+                            shop.Equip(item)
+                            break
+                        case "LockItem":
+                            item.Locked = ("yes" == this.P(2)) || strings.EqualFold(this.P(2), "true")
+                            item.LockReason = this.S(3)
+                            break
+                        default:
+                            return false
+                    }
+                    break
+            }
+            matched = true
+        }
         return this.Inverted != matched
 }
 
@@ -1259,12 +1579,53 @@ func (this *GDInstruction) Dialog() bool {
             return this.Inverted != (this.State.Dialogs.Number(this.S(1)) >= 0.5)
         }
         if (this.Type == "SettingsDialog::ChoiceValue") {
-            return this.Inverted != GDInstructionOperands_Compare(strings.Compare(this.State.Dialogs.Label(this.S(3)), this.S(2)), this.P(1), 0)
+            return this.Inverted != GDInstructionOperands_Compare(float64(strings.Compare(this.State.Dialogs.Label(this.S(3)), this.S(2))), this.P(1), 0.0)
         }
-        this.Collect(this.P(0), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
         var operation string = this.Type[strings.LastIndex(this.Type, string("::")) + 2:]; _ = operation
         var matched bool = false; _ = matched
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = layer;
+            var dialog *GDSettingsDialog = layer.GDGameLayer_().Dialog; _ = dialog
+            if dialog == (*GDSettingsDialog_EMPTY_Access()) {
+                continue
+            }
+            dialog.Input(this.State, layer)
+            switch operation {
+                case "AddSlider":
+                    dialog.Slider(this.State, this.S(1), this.S(2), this.N(3), this.N(4), this.N(5), this.N(6), this.S(7), this.S(8))
+                    break
+                case "AddChoice":
+                    dialog.Choice(this.State, this.S(1), this.S(2), this.S(3), int(this.N(4)), this.S(5))
+                    break
+                case "AddToggle":
+                    dialog.Toggle(this.State, this.S(1), this.S(2), strings.EqualFold("yes", this.P(3)) || strings.EqualFold(this.P(3), "true"), this.S(4))
+                    break
+                case "SetDescription":
+                    dialog.Describe(this.S(1), this.S(2))
+                    break
+                case "Open":
+                    dialog.Open(this.State, layer)
+                    break
+                case "IsOpen":
+                    matched = matched || (layer.IsVisible())
+                    continue
+                case "WasClosed":
+                    matched = matched || (dialog.WasClosed(this.State.FrameIndex()))
+                    continue
+                case "WasAnySettingChanged":
+                    matched = matched || (dialog.Changed(this.State.FrameIndex()))
+                    continue
+                case "IsSelectionMoved":
+                    matched = matched || (dialog.Moved(this.State.FrameIndex()))
+                    continue
+                case "IsButtonClicked":
+                    matched = matched || (dialog.Clicked(this.S(1)))
+                    continue
+                default:
+                    return false
+            }
+            matched = true
+        }
         return this.Inverted != matched
 }
 
@@ -1294,7 +1655,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
             return GDDungeonGenerator_Generate(this, strings.HasSuffix(this.Type, "Cave"), this.NamedObjects, this.DungeonImages)
         }
         if (this.Type == "DungeonGenerator::IsRoomEntrance") {
-            this.Collect(this.P(1), this.Selection)
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
             return this.Inverted != (!this.Selection.IsEmpty() && this.NumericVariable(this.SourceLayer(this.Selection).GDGameLayer_().GdObject, "__DungeonGenerator.IsRoomEntrance") != 0.0)
         }
         if strings.HasPrefix(this.Type, "DialogueTree::") {
@@ -1303,49 +1664,76 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
         if strings.HasPrefix(this.Type, "BoidsMovement::BoidsMovement::") {
             var operation string = this.Type[strings.LastIndex(this.Type, string("::")) + 2:]; _ = operation
             if ("MoveToObject" == operation) {
-                this.Collect(this.P(2), this.Selection)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), this.Selection)
                 if this.Selection.IsEmpty() {
                     return false
                 }
                 var target IGDGameLayer = func() IGDGameLayer { value := any(this.Selection.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = target
-                this.Collect(this.P(0), this.Selection)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
                 var weight float64 = this.N(3); _ = weight
-                /* Otherwise - statement - ForEachStmt */
+                for bird := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = bird;
+                    this.State.Flock.Seek(bird, target, weight)
+                }
             } else if ("MoveToPosition" == operation) {
                 var x float64 = this.N(2); _ = x
                 var y float64 = this.N(3); _ = y
                 var weight float64 = this.N(4); _ = weight
-                this.Collect(this.P(0), this.Selection)
-                /* Otherwise - statement - ForEachStmt */
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
+                for bird := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = bird;
+                    this.State.Flock.Seek(bird, x, y, weight)
+                }
             } else if ("AvoidObject" == operation) {
                 var radius float64 = this.N(3); _ = radius
                 var weight float64 = this.N(4); _ = weight
                 var obstacles *ArrayList = NewArrayList(); _ = obstacles
-                this.Collect(this.P(2), obstacles)
-                this.Collect(this.P(0), this.Selection)
-                /* Otherwise - statement - ForEachStmt */
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), obstacles)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
+                for bird := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = bird;
+                    for obstacle := range Java_DesktopRange[IGDGameLayer](obstacles) { _ = obstacle;
+                        if bird != obstacle {
+                            this.State.Flock.Avoid(bird, float64(obstacle.GDGameLayer_().GdObject.CenterX()), float64(obstacle.GDGameLayer_().GdObject.CenterY()), radius, weight)
+                        }
+                    }
+                }
             } else if strings.HasPrefix(operation, "Set") {
-                this.Collect(this.P(0), this.Selection)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
                 var key string = operation[3:]; _ = key
                 var value float64 = this.N(2); _ = value
-                /* Otherwise - statement - ForEachStmt */
+                for bird := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = bird;
+                    this.State.Flock.Set(bird, key, value)
+                }
             }
             return true
         }
         if (this.Type == "GameOverDialog::GameOverDialog::SetScore") || (this.Type == "GameOverDialog::GameOverDialog::IsRetryClicked") {
-            this.Collect(this.P(0), this.Selection)
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
             var accepted bool = false; _ = accepted
-            /* Otherwise - statement - ForEachStmt */
+            for dialogLayer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = dialogLayer;
+                var gameOver *GDGameOverDialog = dialogLayer.GDGameLayer_().GameOverDialog; _ = gameOver
+                if gameOver == (*GDGameOverDialog_EMPTY_Access()) {
+                    continue
+                }
+                if strings.HasSuffix(this.Type, "::SetScore") {
+                    gameOver.SetScore(int(this.N(1)))
+                    accepted = true
+                } else {
+                    accepted = accepted || (gameOver.RetryClicked(this.State, dialogLayer))
+                }
+            }
             return this.Inverted != accepted
         }
         if this.State.Quests.Enabled && (strings.HasPrefix(this.Type, "InventoryUI::") || strings.HasPrefix(this.Type, "Objectives::") || strings.HasPrefix(this.Type, "ObjectiveMarker::") || strings.HasPrefix(this.Type, "PauseMenu::PauseDialog::") || (this.Type == "Inventories::SetItemCount") || (this.Type == "Inventories::SetIsItemEquipped") || (this.Type == "Inventories::RemoveItem")) {
             return this.Inverted != this.State.Quests.Process(this, this.Type)
         }
         if strings.HasPrefix(this.Type, "CharacterSelector::CharacterSelector::") {
-            this.Collect(this.P(0), this.Selection)
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
             var operation string = this.Type[strings.LastIndex(this.Type, string("::")) + 2:]; _ = operation
             var matched bool = false; _ = matched
-            /* Otherwise - statement - ForEachStmt */
+            for layer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = layer;
+                if layer.GDGameLayer_().CharacterSelector != (*GDCharacterSelector_EMPTY_Access()) {
+                    matched = matched || (layer.GDGameLayer_().CharacterSelector.Process(this, layer, operation))
+                }
+            }
             return this.Inverted != matched
         }
         if strings.HasPrefix(this.Type, "WeaponHUD::WeaponHUD::") {
@@ -1367,7 +1755,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
             return this.Inventory()
         }
         if (this.Type == "FloatingText::FloatingText::SetText") {
-            this.Collect(this.P(0), this.Selection)
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(0), this.Selection)
             if this.Selection.IsEmpty() {
                 return false
             }
@@ -1381,24 +1769,45 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
         }
         if strings.HasPrefix(this.Type, "TitleMenu::TitleMenu::") {
             var name string = this.P(0); _ = name
-            this.Collect(name, this.Selection)
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(name, this.Selection)
             var check bool = strings.HasSuffix(this.Type, "::WasAnyButtonClicked"); _ = check
             var clicked bool = false; _ = clicked
-            /* Otherwise - statement - ForEachStmt */
+            for layer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = layer;
+                var menu *GDTitleMenu = layer.GDGameLayer_().TitleMenu; _ = menu
+                if menu == (*GDTitleMenu_EMPTY_Access()) {
+                    continue
+                }
+                if check && menu.Input(this.State, layer) {
+                    this.State.TitleClicks.Put(name, menu.Clicked())
+                    clicked = true
+                } else if strings.HasSuffix(this.Type, "::SetButtonEnabled") {
+                    menu.Enable(this.S(1), strings.EqualFold("yes", this.P(2)) || strings.EqualFold("true", this.P(2)))
+                } else if strings.HasSuffix(this.Type, "::ShowMenu") || strings.HasSuffix(this.Type, "::HideMenu") {
+                    menu.Show(layer, strings.HasSuffix(this.Type, "::ShowMenu"))
+                }
+            }
             if check && !clicked {
-                this.State.TitleClicks.Remove(name)
+                this.State.TitleClicks.Hashtable.Remove(name)
             }
             return !check || this.Inverted != clicked
         }
         if len(this.ChoiceBounds) > 0 {
-            this.Collect(this.ChoiceName, this.Selection)
-            /* Otherwise - statement - ForEachStmt */
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.ChoiceName, this.Selection)
+            for choice := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = choice;
+                if this.State.ChoiceClicked(choice, this.ChoiceBounds) {
+                    return !this.Inverted
+                }
+            }
             return this.Inverted
         }
         if ("RTSUnitSelection::IsSelected" == this.Type) || ("RTSUnitSelection::IsPreSelected" == this.Type) {
-            this.Collect(this.P(1), this.Selection)
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
             var pending bool = strings.HasSuffix(this.Type, "::IsPreSelected"); _ = pending
-            /* Otherwise - statement - ForEachStmt */
+            for unit := range Java_DesktopRange[IGDGameLayer](picked) { _ = unit;
+                if unit != nil && this.Selection.Contains(unit) {
+                    return this.Inverted != this.State.UnitSelection.Contains(unit, pending)
+                }
+            }
             for i := int(0); i < this.Selection.Size(); i++ {
                 var candidate IGDGameLayer = func() IGDGameLayer { value := any(this.Selection.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = candidate
                 if index >= 0 && (int32(i) != int32(index)) {
@@ -1446,7 +1855,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                     painter.GDGameLayer_().GdObject.GDObject_().ZOrder = int(this.N(4))
                     painter.SetPosition(painter.GetXP(), painter.GetYP(), painter.GDGameLayer_().GdObject.GDObject_().ZOrder)
                     this.State.UpdateDepth(painter)
-                    this.Collect(this.P(1), this.Selection)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
                     this.State.UnitSelection.Update(this.State, this.Selection, painter, this.Util.MouseX(), this.Util.MouseY(), this.P(7), this.P(5), this.P(6), this.BoxColor)
                     return true
                 }
@@ -1459,13 +1868,13 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 return this.Inverted != this.State.RoomCamera.Zooming
             case "RoomBasedCameraMovement::MoveCameraToActiveRoom":
                 {
-                    this.Collect(this.P(1), this.Selection)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
                     var triggers *ArrayList = NewArrayList(); _ = triggers
-                    this.Collect(this.P(2), triggers)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), triggers)
                     if triggers.IsEmpty() {
                         return false
                     }
-                    this.State.RoomCamera.Follow(this.State, this.Selection, triggers.Get(0).GdObject, this.S(3), this.N(4), this.N(5), this.N(6), this.N(7), this.Util.SceneWindowWidth(), this.Util.SceneWindowHeight())
+                    this.State.RoomCamera.Follow(this.State, this.Selection, Java_CollectionValue[IGDGameLayer](triggers.Get(0)).GDGameLayer_().GdObject, this.S(3), this.N(4), this.N(5), this.N(6), this.N(7), this.Util.SceneWindowWidth(), this.Util.SceneWindowHeight())
                     return true
                 }
             fallthrough
@@ -1489,7 +1898,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 return true
             case "Checkpoints::SaveCheckpoint", "Checkpoints::CheckpointExist", "Checkpoints::LoadCheckpoint":
                 {
-                    this.Collect(this.P(1), this.Selection)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
                     var save bool = strings.HasSuffix(this.Type, "::SaveCheckpoint"); _ = save
                     var exists bool = strings.HasSuffix(this.Type, "::CheckpointExist"); _ = exists
                     if this.Selection.IsEmpty() {
@@ -1502,8 +1911,19 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                         var x float64 = this.N(2); _ = x
                         var y float64 = this.N(3); _ = y
                         var selectedOwner bool = false; _ = selectedOwner
-                        /* Otherwise - statement - ForEachStmt */
-                        /* Otherwise - statement - ForEachStmt */
+                        for candidate := range Java_DesktopRange[IGDGameLayer](this.Context) { _ = candidate;
+                            if this.Selection.Contains(candidate) {
+                                selectedOwner = true
+                                break
+                            }
+                        }
+                        for owner := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = owner;
+                            if selectedOwner && owner != this.SourceLayer(this.Selection) {
+                                continue
+                            }
+                            this.Variables.Set(owner.GDGameLayer_().GdObject, horizontal, x)
+                            this.Variables.Set(owner.GDGameLayer_().GdObject, vertical, y)
+                        }
                         return true
                     }
                     var owner IGDObject = this.SourceLayer(this.Selection).GDGameLayer_().GdObject; _ = owner
@@ -1517,8 +1937,11 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                     var x int = func() int { if present { return int(this.NumericVariable(owner, horizontal)) }; return 0 }(); _ = x
                     var y int = func() int { if present { return int(this.NumericVariable(owner, vertical)) }; return 0 }(); _ = y
                     var targets *ArrayList = NewArrayList(); _ = targets
-                    this.Collect(this.P(2), targets)
-                    /* Otherwise - statement - ForEachStmt */
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), targets)
+                    for target := range Java_DesktopRange[IGDGameLayer](targets) { _ = target;
+                        target.SetPosition(x, y, target.GetZP())
+                        target.UpdateGDObject(0)
+                    }
                     return true
                 }
             fallthrough
@@ -1537,35 +1960,41 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                     if len(this.FloodTiles) == 0 {
                         return false
                     }
-                    this.Collect(this.P(1), this.Selection)
-                    /* Otherwise - statement - ForEachStmt */
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
+                    for rectangle := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = rectangle;
+                        this.FloodTiles[0].Fill(this.State, rectangle.GDGameLayer_().GdObject, this.N(3), this.N(4), this.S(5), int(this.N(6)))
+                    }
                     return true
                 }
             fallthrough
             case "ChatBubble::ChatBubble::DrawChatBubble", "ChatBubble::ChatBubble::DrawChatBubbleWithNameTag":
-                this.Collect(name, this.Selection)
-                if this.Selection.IsEmpty() || this.Bubble == GDChatBubble_NONE {
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(name, this.Selection)
+                if this.Selection.IsEmpty() || this.Bubble == (*GDChatBubble_NONE_Access()) {
                     return false
                 }
                 this.Bubble.Update(int(this.N(2)), int(this.N(3)), this.BubbleString(0), this.BubbleString(1))
                 return true
             case "SpriteMasking::Mask":
                 var masks *ArrayList = NewArrayList(); _ = masks
-                this.Collect(this.P(2), masks)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), masks)
                 if masks.IsEmpty() {
                     return false
                 }
-                this.Collect(this.P(1), this.Selection)
-                /* Otherwise - statement - ForEachStmt */
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
+                for masked := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = masked;
+                    masked.ClipToSprite(Java_CollectionValue[IGDGameLayer](masks.Get(0)), this.MaskAnchorX, this.MaskAnchorY)
+                }
                 return !this.Selection.IsEmpty()
             case "SpriteMasking::MaskWithShapePainter":
                 var painters *ArrayList = NewArrayList(); _ = painters
-                this.Collect(this.P(2), painters)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), painters)
                 if painters.IsEmpty() {
                     return false
                 }
-                this.Collect(this.P(1), this.Selection)
-                /* Otherwise - statement - ForEachStmt */
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
+                for masked := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = masked;
+                    masked.GDGameLayer_().FieldMask = Java_CollectionValue[IGDGameLayer](painters.Get(0)).GDGameLayer_().Field
+                }
                 return !this.Selection.IsEmpty()
             case "CurvedMovement::CreatePathFromSvg":
                 this.State.Curves.Create(this.S(1), this.S(2))
@@ -1601,8 +2030,10 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 this.Variables.AppendAll(this.Scene, this.P(1), this.P(2))
                 return true
             case "ArrayTools::ObjectShuffle":
-                this.Collect(this.P(1), this.Selection)
-                /* Otherwise - statement - ForEachStmt */
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
+                for targetLayer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = targetLayer;
+                    this.Variables.Reorder(targetLayer.GDGameLayer_().GdObject, this.P(2), true)
+                }
                 return true
             case "ArrayTools::Shuffle", "ArrayTools::Sort":
                 this.Variables.Reorder(this.Scene, this.P(1), (this.Type == "ArrayTools::Shuffle"))
@@ -1612,8 +2043,8 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 var children any = this.Variables.Get(owner, name); _ = children
                 if func() bool { _, ok := any(children).([][]string); return ok }() {
                     this.Variables.Set(owner, name, func() [][]string { array := make([][]string, 0); for index := range array { array[index] = make([]string, 0) }; return array }())
-                } else if children != nil && (reflect.TypeOf(children).Kind() == reflect.Slice) {
-                    this.Variables.Set(owner, name, Array_NewInstance(reflect.TypeOf(children).Elem(), 0))
+                } else if children != nil && Java_ClassIsArray(reflect.TypeOf(children)) {
+                    this.Variables.Set(owner, name, Array_NewInstance(Java_ClassGetComponentType(reflect.TypeOf(children)), 0))
                 } else if func() bool { _, ok := any(children).(*HashMap); return ok }() {
                     (func() *JavaTypedMap[any, any] { value := any(children); if value == nil { var zero *JavaTypedMap[any, any]; return zero }; return value.(*JavaTypedMap[any, any]) }()).Clear()
                 }
@@ -1624,7 +2055,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
             case "SceneVariableChildCount":
                 return this.Inverted != this.Matches(float64(this.Variables.Count(this.Scene, name)), 1)
             case "RemoveVariableAt":
-                this.Variables.Resize(this.Owner(name), name, int(this.N(1)), 0, false)
+                this.Variables.Resize(this.Owner(name), name, int(this.N(1)), 0.0, false)
                 return true
             case "VariableRemoveChild":
                 this.Variables.RemoveChild(this.Owner(name), name, this.S(1))
@@ -1634,7 +2065,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
             case "VariableChildCount":
                 return this.Inverted != this.Matches(float64(this.Variables.Count(this.Owner(name), name)), 1)
             case "CompareArgumentAsNumber":
-                return this.Inverted != this.Matches(this.Number(GDInstructionOperands_Unquote(name)), 1)
+                return this.Inverted != this.Matches(JavaDesktopDynamic[IGDInstructionOperands](this).Number(GDInstructionOperands_Unquote(name)), 1)
             case "CopyVariableToArgument", "CopyVariableToArgument2":
                 return this.CopyToArgument(name, this.StructurePath(this.P(1)))
             case "CopyArgumentToVariable2":
@@ -1667,17 +2098,33 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
             case "GlobalVolume":
                 return this.Inverted != this.Matches(this.Game.MasterVolume(), 1)
             case "Toolbar::SelectedTool":
-                return this.Inverted != GDInstructionOperands_Compare(strings.Compare(this.State.SelectedTool, this.S(2)), this.P(1), 0)
+                return this.Inverted != GDInstructionOperands_Compare(float64(strings.Compare(this.State.SelectedTool, this.S(2))), this.P(1), 0.0)
             case "Toolbar::SetTool":
                 this.State.SelectedTool = this.S(2)
-                this.Collect(this.P(1), this.Selection)
-                /* Otherwise - statement - ForEachStmt */
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
+                for button := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = button;
+                    this.State.SetSwitch(button, (this.State.SelectedTool == this.Variables.Get(button.GDGameLayer_().GdObject, "BuildingName")))
+                }
                 return true
             case "Toolbar::UpdateToolSelection":
-                this.Collect(this.P(1), this.Selection)
-                /* Otherwise - statement - ForEachStmt */
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
+                for button := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = button;
+                    if this.State.JustSwitched(button, true) {
+                        for otherButton := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = otherButton;
+                            if otherButton != button {
+                                this.State.SetSwitch(otherButton, false)
+                            }
+                        }
+                        break
+                    }
+                }
                 this.State.SelectedTool = "None"
-                /* Otherwise - statement - ForEachStmt */
+                for button := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = button;
+                    if this.State.Checked(button) {
+                        this.State.SelectedTool = JavaDesktopString(this.Variables.Get(button.GDGameLayer_().GdObject, "BuildingName"))
+                        break
+                    }
+                }
                 return true
             case "SetGlobalVolume", "ModGlobalVolume":
                 this.Game.SetMasterVolume(this.Adjusted(this.Game.MasterVolume(), 1))
@@ -1685,7 +2132,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
             case "SetSoundChannelPitch", "SetSoundChannelVolume", "SetMusicChannelVolume", "ModVolumeMusicCanal", "ModPitchMusicChannel", "ModPlayingOffsetMusicChannel", "ModPlayingOffsetSoundChannel":
                 return this.AdjustAudioChannel()
             case "SoundChannelPlayingOffset", "MusicChannelPlayingOffset":
-                var playback *Channel = Java_CollectionValue[*Channel]((func() any { if ("SoundChannelPlayingOffset" == this.Type) { return this.Game.GDGlobals_().SoundChannels }; return this.Game.GDGlobals_().MusicChannels }()).Get(int(this.N(1)))); _ = playback
+                var playback *Channel = Java_CollectionValue[*Channel]((func() *JavaTypedMap[int, *Channel] { if ("SoundChannelPlayingOffset" == this.Type) { return this.Game.GDGlobals_().SoundChannels }; return this.Game.GDGlobals_().MusicChannels }()).Get(int(this.N(1)))); _ = playback
                 return this.Inverted != this.Matches(func() float64 { if playback == nil { return 0.0 }; return float64(playback.Player.GetMediaTime()) / 1000000.0 }(), 2)
             case "SoundChannelPitch":
                 return this.Inverted != this.Matches(GDGlobals_Pitch(this.Game.GDGlobals_().SoundChannels.Get(int(this.N(1)))), 2)
@@ -1778,7 +2225,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                     case "=", "":
                         break
                     default:
-                        panic(errors.New(fmt.Sprint("Camera rotation operator " + this.P(1))))
+                        panic(errors.New(JavaDesktopString("Camera rotation operator " + this.P(1))))
                 }
                 this.State.CameraAngles.Put(angleLayer, angleValue)
                 return true
@@ -1817,9 +2264,9 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 }
                 return true
             case "MouseX", "CursorX":
-                return this.Inverted != this.Matches(this.Util.MouseX() + this.State.CameraX.GetOrDefault(this.S(3), 0), 1)
+                return this.Inverted != this.Matches(float64(this.Util.MouseX() + this.State.CameraX.GetOrDefault(this.S(3), 0)), 1)
             case "MouseY", "SourisY":
-                return this.Inverted != this.Matches(this.Util.MouseY() + this.State.CameraY.GetOrDefault(this.S(3), 0), 1)
+                return this.Inverted != this.Matches(float64(this.Util.MouseY() + this.State.CameraY.GetOrDefault(this.S(3), 0)), 1)
             case "SoundPaused":
                 return this.Inverted != this.Game.SoundPaused(int(this.N(1)))
             case "SoundStopped":
@@ -1835,12 +2282,12 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 }
             fallthrough
             case "NumberVariable":
-                return this.Inverted != this.Matches(this.Number(name), 1)
+                return this.Inverted != this.Matches(JavaDesktopDynamic[IGDInstructionOperands](this).Number(name), 1)
             case "StringVariable":
                 var stringField string = func() string { if strings.Contains(name, "].") { return this.StructurePath(name) }; return name }(); _ = stringField
                 var stringOwner any = this.Owner(stringField); _ = stringOwner
-                var currentText string = func() string { if this.Variables.Has(stringOwner, stringField) { return fmt.Sprint(this.Variables.Get(stringOwner, stringField)) }; return "" }(); _ = currentText
-                return this.Inverted != GDInstructionOperands_Compare(strings.Compare(currentText, this.S(2)), this.P(1), 0)
+                var currentText string = func() string { if this.Variables.Has(stringOwner, stringField) { return JavaDesktopString(this.Variables.Get(stringOwner, stringField)) }; return "" }(); _ = currentText
+                return this.Inverted != GDInstructionOperands_Compare(float64(strings.Compare(currentText, this.S(2))), this.P(1), 0.0)
             case "SetStringVariable":
                 this.Variables.Set(this.Owner(name), func() string { if strings.Contains(name, "].") { return this.StructurePath(name) }; return name }(), this.S(2))
                 return true
@@ -1873,7 +2320,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 return true
             case "ModVarSceneTxt":
                 var textPath string = this.StructurePath(name); _ = textPath
-                var textPrefix string = func() string { if ("+" == this.P(1)) && this.Variables.Has(this.Scene, textPath) { return fmt.Sprint(this.Variables.Get(this.Scene, textPath)) }; return "" }(); _ = textPrefix
+                var textPrefix string = func() string { if ("+" == this.P(1)) && this.Variables.Has(this.Scene, textPath) { return JavaDesktopString(this.Variables.Get(this.Scene, textPath)) }; return "" }(); _ = textPrefix
                 this.Variables.Set(this.Scene, textPath, textPrefix + this.S(2))
                 return true
             case "ModVarScene":
@@ -1881,7 +2328,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 var next float64 = this.N(2); _ = next
                 var accumulate bool = strings.Contains(this.P(2), "TimeDelta(") && (("+" == this.P(1)) || ("-" == this.P(1))); _ = accumulate
                 var stored float64 = func() float64 { if ("=" == this.P(1)) || !this.Variables.Has(this.Scene, numericPath) { return 0.0 }; return Java_NumberDoubleValue((func() any { value := any(this.Variables.Get(this.Scene, numericPath)); if value == nil { var zero any; return zero }; return value.(any) }())) }(); _ = stored
-                var prior float64 = func() float64 { if accumulate { return stored + float64(this.State.SceneFractions.GetOrDefault(numericPath, 0.0)) }; return stored }(); _ = prior
+                var prior float64 = func() float64 { if accumulate { return stored + this.State.SceneFractions.GetOrDefault(numericPath, 0.0) }; return stored }(); _ = prior
                 var result float64; _ = result
                 switch this.P(1) {
                     case "+":
@@ -1903,13 +2350,13 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 if strings.Contains(this.P(2), ".DraggableSliderControl::") || (("=" == this.P(1)) && (strings.Contains(this.P(2), "/") || strings.Contains(this.P(2), "ExtendedMath::")) && result != math.RoundToEven(float64(result))) {
                     this.State.SliderNumbers.Put(numericPath, result)
                 } else {
-                    this.State.SliderNumbers.Remove(numericPath)
+                    this.State.SliderNumbers.Hashtable.Remove(numericPath)
                 }
                 if accumulate {
                     var written float64 = Java_NumberDoubleValue((func() any { value := any(this.Variables.Get(this.Scene, numericPath)); if value == nil { var zero any; return zero }; return value.(any) }())); _ = written
                     this.State.SceneFractions.Put(numericPath, result - written)
                 } else {
-                    this.State.SceneFractions.Remove(numericPath)
+                    this.State.SceneFractions.Hashtable.Remove(numericPath)
                 }
                 return true
             case "SetNumberVariable":
@@ -1989,8 +2436,18 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 {
                     var end int = len(this.Parameters) - 1; _ = end
                     var animationIndex int = Java_ParseInt(this.P(end)); _ = animationIndex
-                    this.Collect(this.P(1), this.Selection)
-                    /* Otherwise - statement - ForEachStmt */
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
+                    for player := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = player;
+                        if !this.State.Platforms.Grounded(player) || !(this.P(animationIndex) == player.GDGameLayer_().GdObject.GetAnimationFromIndex(player.GDGameLayer_().GdObject.GDObject_().Animation)) {
+                            continue
+                        }
+                        var frame int = player.GetIndexedAnimationInterface().GetFrame(); _ = frame
+                        for i := int(animationIndex + 1); i < end; i++ {
+                            if frame == Java_ParseInt(this.P(i)) {
+                                return !this.Inverted
+                            }
+                        }
+                    }
                     return this.Inverted
                 }
             fallthrough
@@ -2039,7 +2496,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                     var controllerName string = this.State.GamepadType(int(controllerPlayer)); _ = controllerName
                     var length int = len(controllerType); _ = length
                     for offset := int(0); offset <= len(controllerName) - length; offset++ {
-                        if controllerName.RegionMatches(true, offset, controllerType, 0, length) {
+                        if String_RegionMatches(controllerName, true, offset, controllerType, 0, length) {
                             return !this.Inverted
                         }
                     }
@@ -2091,21 +2548,37 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                     var requireHit bool = (this.Type == "AnyCollisionPoint"); _ = requireHit
                     var pointX float64 = this.N(1); _ = pointX
                     var pointY float64 = this.N(2); _ = pointY
-                    this.Collect(name, this.Selection)
-                    /* Otherwise - statement - ForEachStmt */
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(name, this.Selection)
+                    for candidate := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = candidate;
+                        if !candidate.IsDestroyed() && this.State.Platforms.Contains(candidate, int(int64(math.Floor(float64(pointX + this.OriginX * float64(max(candidate.GDGameLayer_().GdObject.GDObject_().ScaleX, -(candidate.GDGameLayer_().GdObject.GDObject_().ScaleX)))) + 0.5))), int(int64(math.Floor(float64(pointY + this.OriginY * float64(max(candidate.GDGameLayer_().GdObject.GDObject_().ScaleY, -(candidate.GDGameLayer_().GdObject.GDObject_().ScaleY)))) + 0.5)))) {
+                            return this.Inverted != requireHit
+                        }
+                    }
                     return this.Inverted == requireHit
                 }
             fallthrough
             case "NoCursorOnVisibleObject", "NoCursorOnObject", "CursorOnAny":
                 var matchRequired bool = (this.Type == "CursorOnAny"); _ = matchRequired
                 var visibleOnly bool = (this.Type == "NoCursorOnVisibleObject"); _ = visibleOnly
-                this.Collect(name, this.Selection)
-                /* Otherwise - statement - ForEachStmt */
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(name, this.Selection)
+                for candidate := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = candidate;
+                    if visibleOnly && !candidate.IsVisible() {
+                        continue
+                    }
+                    if !candidate.IsDestroyed() && this.State.OverPointer(candidate, this.Util.MouseX(), this.Util.MouseY()) {
+                        return this.Inverted != matchRequired
+                    }
+                }
                 return this.Inverted == matchRequired
             case "NoJoystickPressed", "SpriteMultitouchJoystick::SpriteMultitouchJoystick::IsPressed":
-                this.Collect(name, this.Selection)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(name, this.Selection)
                 var joystickPressed bool = false; _ = joystickPressed
-                /* Otherwise - statement - ForEachStmt */
+                for joystick := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = joystick;
+                    if this.State.Pressing(joystick) {
+                        joystickPressed = true
+                        break
+                    }
+                }
                 return this.Inverted != (func() bool { if ("NoJoystickPressed" == this.Type) { return !joystickPressed }; return joystickPressed }())
             case "MouseButtonFromTextPressed", "SourisBouton", "MouseButtonPressed":
                 return this.Inverted != this.State.PointerDown(this.S(1))
@@ -2119,9 +2592,14 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 this.State.Swipe.Layer = this.S(2)
                 return true
             case "SwipeGesture::DrawSwipe":
-                this.Collect(this.P(1), this.Selection)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
                 if this.State.Swipe.Active {
-                    /* Otherwise - statement - ForEachStmt */
+                    for painter := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = painter;
+                        if func() bool { _, ok := any(painter.GDGameLayer_().PrimitiveDrawing).(*GDPrimitiveDrawing); return ok }() {
+                            var swipe *Swipe = this.State.Swipe; _ = swipe
+                            (func() *GDPrimitiveDrawing { value := any(painter.GDGameLayer_().PrimitiveDrawing); if value == nil { var zero *GDPrimitiveDrawing; return zero }; return value.(*GDPrimitiveDrawing) }()).Draw(false, swipe.X - painter.GetXP(), swipe.Y - painter.GetYP(), swipe.LastX - painter.GetXP(), swipe.LastY - painter.GetYP(), int(this.N(2)))
+                        }
+                    }
                 }
                 return true
             case "SwipeGesture::IsSwipeInProgress":
@@ -2135,7 +2613,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
             case "AnyKeyPressed":
                 return this.Inverted != this.State.AnyKeyPressed()
             case "NbObjet":
-                return this.Inverted != this.Matches(float64(this.CountInstances(name, len(this.InstanceFilters) > 0)), 1)
+                return this.Inverted != this.Matches(float64(JavaDesktopDynamic[IGDInstructionOperands](this).CountInstances(name, len(this.InstanceFilters) > 0)), 1)
             case "KeyReleased":
                 return this.Inverted != this.State.JustReleased(this.S(1))
             case "MouseButtonReleased":
@@ -2170,7 +2648,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 if strings.Contains(name, ".") {
                     var booleanOwner any = this.Owner(name); _ = booleanOwner
                     var current bool = this.Variables.Has(booleanOwner, name) && Java_Equals(true, this.Variables.Get(booleanOwner, name)); _ = current
-                    this.Variables.Set(booleanOwner, name, func() any { if ("Toggle" == this.P(1)) { return !current }; return strings.EqualFold(this.P(1), "true") }())
+                    this.Variables.Set(booleanOwner, name, func() bool { if ("Toggle" == this.P(1)) { return !current }; return strings.EqualFold(this.P(1), "true") }())
                     return true
                 }
                 this.State.EventNumbers.Put(name, func() float64 { if strings.EqualFold(this.P(1), "true") { return 1.0 }; return 0.0 }())
@@ -2181,21 +2659,25 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                     var current bool = this.Variables.Has(booleanOwner, name) && Java_Equals(true, this.Variables.Get(booleanOwner, name)); _ = current
                     return this.Inverted != (current == strings.EqualFold(this.P(1), "true"))
                 }
-                return this.Inverted != ((this.State.EventNumbers.GetOrDefault(name, 0.0) != 0) == strings.EqualFold(this.P(1), "true"))
+                return this.Inverted != ((this.State.EventNumbers.GetOrDefault(name, 0.0) != 0.0) == strings.EqualFold(this.P(1), "true"))
             case "VarGlobalTxt":
                 {
                     var variable string = this.StructurePath(name); _ = variable
-                    var value string = func() string { if this.Variables.Has(this.Game, variable) { return fmt.Sprint(this.Variables.Get(this.Game, variable)) }; return this.Game.GDGlobals_().ImplicitStructureStrings.GetOrDefault(variable, "") }(); _ = value
-                    return this.Inverted != GDInstructionOperands_Compare(value.CompareTo(this.S(2)), this.P(1), 0)
+                    var value string = func() string { if this.Variables.Has(this.Game, variable) { return JavaDesktopString(this.Variables.Get(this.Game, variable)) }; return this.Game.GDGlobals_().ImplicitStructureStrings.GetOrDefault(variable, "") }(); _ = value
+                    return this.Inverted != GDInstructionOperands_Compare(float64(strings.Compare(value, this.S(2))), this.P(1), 0.0)
                 }
             fallthrough
             case "BuiltinCommonInstructions::CompareStrings":
                 if strings.HasSuffix(name, ".ObjectName()") && this.State.HasPointerInput() {
-                    this.Collect(name[0:len(name) - len(".ObjectName()")], this.Selection)
-                    /* Otherwise - statement - ForEachStmt */
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(name[0:len(name) - len(".ObjectName()")], this.Selection)
+                    for candidate := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = candidate;
+                        if (this.State.Pressing(candidate) || this.State.Clicked(candidate)) && GDInstructionOperands_Compare(float64(strings.Compare(candidate.GDGameLayer_().GdObject.GDObject_().Name, this.S(2))), this.P(1), 0.0) {
+                            return !this.Inverted
+                        }
+                    }
                     return this.Inverted
                 }
-                return this.Inverted != GDInstructionOperands_Compare(strings.Compare(this.S(0), this.S(2)), this.P(1), 0)
+                return this.Inverted != GDInstructionOperands_Compare(float64(strings.Compare(this.S(0), this.S(2))), this.P(1), 0.0)
             case "TimerPaused":
                 return this.Inverted != this.State.TimerPaused(this.S(1))
             case "PauseTimer":
@@ -2221,17 +2703,36 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
             case "Sticker::IsStuck", "Sticker::Sticker::IsStuck":
                 {
                     var first int = func() int { if (this.Type == "Sticker::IsStuck") { return 1 }; return 0 }(); _ = first
-                    this.Collect(this.P(first), this.Selection)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(first), this.Selection)
                     var parents *ArrayList = NewArrayList(); _ = parents
-                    this.Collect(this.P(first + 2), parents)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(first + 2), parents)
                     if this.ResultNode >= 0 {
                         var matches *GDInstanceSelection = this.State.Picks(this.ResultNode); _ = matches
                         matches.Reset()
                         var found bool = false; _ = found
-                        /* Otherwise - statement - ForEachStmt */
+                        for child := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = child;
+                            matches.Consider(child)
+                            var attached bool = false; _ = attached
+                            for parent := range Java_DesktopRange[IGDGameLayer](parents) { _ = parent;
+                                if this.State.Attached(child, parent) {
+                                    attached = true
+                                    break
+                                }
+                            }
+                            if attached != this.Inverted {
+                                matches.Include(child)
+                                found = true
+                            }
+                        }
                         return found
                     }
-                    /* Otherwise - statement - ForEachStmt */
+                    for child := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = child;
+                        for parent := range Java_DesktopRange[IGDGameLayer](parents) { _ = parent;
+                            if this.State.Attached(child, parent) {
+                                return !this.Inverted
+                            }
+                        }
+                    }
                     return this.Inverted
                 }
             fallthrough
@@ -2242,11 +2743,26 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 if this.ResultNode >= 0 {
                     return this.Objects(name, index, picked)
                 }
-                this.Collect(name, this.Selection)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(name, this.Selection)
                 var destinationsForDistance *ArrayList = NewArrayList(); _ = destinationsForDistance
-                this.Collect(this.P(1), destinationsForDistance)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), destinationsForDistance)
                 var distanceLimit float64 = this.N(2); _ = distanceLimit
-                /* Otherwise - statement - ForEachStmt */
+                for from := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = from;
+                    if from.IsDestroyed() {
+                        continue
+                    }
+                    for to := range Java_DesktopRange[IGDGameLayer](destinationsForDistance) { _ = to;
+                        if from == to || to.IsDestroyed() {
+                            continue
+                        }
+                        var dx float64 = float64(to.GDGameLayer_().GdObject.CenterX() - from.GDGameLayer_().GdObject.CenterX()); _ = dx
+                        var dy float64 = float64(to.GDGameLayer_().GdObject.CenterY() - from.GDGameLayer_().GdObject.CenterY()); _ = dy
+                        if this.Inverted != (math.Sqrt(float64(dx * dx + dy * dy)) < distanceLimit) {
+                            this.Pick(picked, from)
+                            return true
+                        }
+                    }
+                }
                 return false
             case "LinkTools::LinkPathFinding::MoveTo", "LinkTools::LinkPathFinding::ForgetPath", "LinkTools::LinkPathFinding::HasReachedNode", "LinkTools::LinkPathFinding::HasReachedDestination", "LinkTools::LinkPathFinding::IsMoving":
                 return this.Inverted != GDLinkedGrid_PathAction(this, this.Type[strings.LastIndex(this.Type, string("::")) + 2:])
@@ -2263,9 +2779,9 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
             case "LinkTools::LinkHexagonalNeighbors":
                 return this.LinkHexagonalNeighbors(picked)
             case "LinkedObjects::PickObjectsLinkedTo":
-                this.Collect(this.P(1), this.Selection)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
                 var sources *ArrayList = NewArrayList(); _ = sources
-                this.Collect(this.P(2), sources)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), sources)
                 if !sources.IsEmpty() && len(picked) > 0 {
                     var source IGDGameLayer = this.SourceLayer(sources); _ = source
                     sources.Clear()
@@ -2274,28 +2790,53 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 var linked *GDInstanceSelection = this.State.Picks(this.ResultNode); _ = linked
                 linked.Reset()
                 var foundLink bool = false; _ = foundLink
-                /* Otherwise - statement - ForEachStmt */
+                for candidate := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = candidate;
+                    linked.Consider(candidate)
+                    for source := range Java_DesktopRange[IGDGameLayer](sources) { _ = source;
+                        if candidate.GDGameLayer_().LinkedGDGameLayerList.Contains(source) || source.GDGameLayer_().LinkedGDGameLayerList.Contains(candidate) {
+                            linked.Include(candidate)
+                            if !foundLink {
+                                this.Pick(picked, candidate)
+                            }
+                            foundLink = true
+                            break
+                        }
+                    }
+                }
                 return this.Inverted != foundLink
             case "LinkedObjects::RemoveLinkBetween":
-                this.Collect(this.P(1), this.Selection)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
                 var linkedPartners *ArrayList = NewArrayList(); _ = linkedPartners
-                this.Collect(this.P(2), linkedPartners)
-                /* Otherwise - statement - ForEachStmt */
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), linkedPartners)
+                for source := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = source;
+                    for partner := range Java_DesktopRange[IGDGameLayer](linkedPartners) { _ = partner;
+                        source.GDGameLayer_().LinkedGDGameLayerList.Remove(partner)
+                        partner.GDGameLayer_().LinkedGDGameLayerList.Remove(source)
+                    }
+                }
                 return true
             case "LinkedObjects::RemoveAllLinksOf":
-                this.Collect(this.P(1), this.Selection)
-                /* Otherwise - statement - ForEachStmt */
-                /* Otherwise - statement - ForEachStmt */
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
+                for selectedOwner := range Java_DesktopRange[IGDGameLayer](picked) { _ = selectedOwner;
+                    if selectedOwner != nil && this.Selection.Contains(selectedOwner) {
+                        this.Selection.Clear()
+                        this.Selection.Add(selectedOwner)
+                        break
+                    }
+                }
+                for linkedOwner := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = linkedOwner;
+                    GDInstruction_UnlinkAll(linkedOwner)
+                }
                 return true
             case "RectangleMovement::MoveToNearestCorner", "RectangleMovement::MoveAlongBorderOfObject":
                 return this.FollowRectangleBorder(picked)
             case "LinkedObjects::LinkObjects":
-                this.Collect(this.P(1), this.Selection)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
                 if this.CreatedOrbitTarget && this.Selection.Size() > 1 {
-                    this.Selection.SubList(0, this.Selection.Size() - 1).Clear()
+                    Java_SubList(this.Selection, 0, this.Selection.Size() - 1).Clear()
                 }
                 var partners *ArrayList = NewArrayList(); _ = partners
-                this.Collect(this.P(2), partners)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), partners)
                 if len(this.InstanceFilters) > 0 && len(picked) == 1 {
                     GDInstruction_RestrictLinkSource(this.Selection, picked[0])
                     GDInstruction_RestrictLinkSource(partners, picked[0])
@@ -2311,7 +2852,11 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                         partners.Add(nearest)
                     }
                 }
-                /* Otherwise - statement - ForEachStmt */
+                for first := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = first;
+                    for second := range Java_DesktopRange[IGDGameLayer](partners) { _ = second;
+                        GDInstruction_Link(first, second)
+                    }
+                }
                 return true
             case "CharacterMovement::ChooseAnimationDirection":
                 return this.Objects(this.P(1), index, picked)
@@ -2322,37 +2867,37 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
             case "SnapToGrid::SnapObjectToVirtualGrid":
                 return this.Objects(this.P(1), index, picked)
             case "AjoutObjConcern", "PickAllInstances":
-                this.Collect(func() string { if (len(this.P(1)) == 0) { return name }; return this.P(1) }(), this.Selection)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(func() string { if (len(this.P(1)) == 0) { return name }; return this.P(1) }(), this.Selection)
                 return !this.Inverted
             case "Raycaster3D::RaycastFromCameraCenter":
                 return this.Inverted != this.CastViewRay(picked)
             case "SceneInstancesCount":
-                return this.Inverted != this.Matches(float64(this.CountInstances(this.P(1), false)), 2)
+                return this.Inverted != this.Matches(float64(JavaDesktopDynamic[IGDInstructionOperands](this).CountInstances(this.P(1), false)), 2)
             case "BuiltinCommonInstructions::CompareNumbers", "Egal":
                 return this.Inverted != this.Matches(this.N(0), 1)
             case "RenderToSprite::RenderObject":
                 {
-                    this.Collect(this.P(1), this.Selection)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
                     if this.Selection.IsEmpty() {
                         return false
                     }
                     var sprites *ArrayList = NewArrayList(); _ = sprites
-                    this.Collect(this.P(2), sprites)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), sprites)
                     if sprites.IsEmpty() {
                         return false
                     }
-                    var target IGDGameLayer = func() IGDGameLayer { if this.CreatedOrbitTarget { return sprites.Get(sprites.Size() - 1) }; return this.SourceLayer(sprites) }(); _ = target
+                    var target IGDGameLayer = func() IGDGameLayer { if this.CreatedOrbitTarget { return Java_CollectionValue[IGDGameLayer](sprites.Get(sprites.Size() - 1)) }; return this.SourceLayer(sprites) }(); _ = target
                     return this.State.RenderStroke(this.SourceLayer(this.Selection), target)
                 }
             fallthrough
             case "RenderToSprite::RenderScene":
                 {
-                    this.Collect(this.P(1), this.Selection)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
                     if this.Selection.IsEmpty() {
                         return true
                     }
                     var target IGDGameLayer = this.PickedViewLayer(); _ = target
-                    if target.GDGameLayer_().RenderView == GDRenderView_EMPTY {
+                    if target.GDGameLayer_().RenderView == (*GDRenderView_EMPTY_Access()) {
                         target.GDGameLayer_().RenderView = NewGDRenderView()
                     }
                     target.GDGameLayer_().RenderView.Capture(this.State.LayerManager, this.State.CameraLeft(""), this.State.CameraTop(""), this.Util.SceneWindowWidth(), this.Util.SceneWindowHeight(), this.P(2))
@@ -2361,7 +2906,7 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
             fallthrough
             case "FixCamera":
                 {
-                    this.Collect(this.P(1), this.Selection)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
                     if this.Selection.IsEmpty() {
                         return true
                     }
@@ -2376,9 +2921,9 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                 }
             fallthrough
             case "CentreCamera", "CenterCameraOnObject":
-                this.Collect(this.P(1), this.Selection)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
                 if !this.Selection.IsEmpty() {
-                    var focus IGDObject = func() IGDGameLayer { value := any(this.Selection.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject; _ = focus
+                    var focus IGDObject = Java_CollectionValue[IGDGameLayer](this.Selection.Get(0)).GDGameLayer_().GdObject; _ = focus
                     var camera string = this.S(3); _ = camera
                     var left int = focus.X() + focus.GDObject_().Width / 2 - this.Util.SceneWindowWidth() / 2; _ = left
                     var top int = focus.Y() + focus.GDObject_().Height / 2 - this.Util.SceneWindowHeight() / 2; _ = top
@@ -2386,14 +2931,14 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
                         this.State.CenterWorldView(camera, left, top)
                         return true
                     }
-                    var physicsTarget bool = this.State.HasPhysics() && this.State.Physics().HasAnchor(func() IGDGameLayer { value := any(this.Selection.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(), "Center"); _ = physicsTarget
+                    var physicsTarget bool = this.State.HasPhysics() && this.State.Physics().HasAnchor(Java_CollectionValue[IGDGameLayer](this.Selection.Get(0)), "Center"); _ = physicsTarget
                     if physicsTarget && (strings.EqualFold("yes", this.P(2)) || strings.EqualFold("true", this.P(2))) {
-                        this.State.Physics().FollowCamera(camera, func() IGDGameLayer { value := any(this.Selection.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
+                        this.State.Physics().FollowCamera(camera, Java_CollectionValue[IGDGameLayer](this.Selection.Get(0)))
                     }
-                    if this.State.UsesGroupCamera(camera) || this.State.Platforms.HasBodies() || this.State.TopDown.UsesGrid(func() IGDGameLayer { value := any(this.Selection.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()) || this.State.HasPhysics() {
+                    if this.State.UsesGroupCamera(camera) || this.State.Platforms.HasBodies() || this.State.TopDown.UsesGrid(Java_CollectionValue[IGDGameLayer](this.Selection.Get(0))) || this.State.HasPhysics() {
                         this.State.CenterWorldView(camera, left, top)
                     } else {
-                        this.SetCameraOrigin(camera, float64(this.State.CameraLeft(camera)) + left, this.State.CameraTop(camera) + top)
+                        this.SetCameraOrigin(camera, this.State.CameraLeft(camera) + left, this.State.CameraTop(camera) + top)
                     }
                 }
                 return true
@@ -2440,40 +2985,61 @@ func (this *GDInstruction) Execute_2(index int, picked []IGDGameLayer) bool {
 
 
 func (this *GDInstruction) WithNumberFilter(name string, operator string, value string, inverted bool) *GDInstruction {
-        this.NumberFilters.Add([]string{name, operator, value, fmt.Sprint(inverted)})
+        this.NumberFilters.Add([]string{name, operator, value, JavaDesktopString(inverted)})
         return this
 }
 
 
 // throws Exception
 func (this *GDInstruction) MatchesNumbers(anyType IGDObject) bool {
-        /* Otherwise - statement - ForEachStmt */
+anyType = JavaDesktopDynamic(anyType)
+
+        for filter := range Java_DesktopRange[[]string](this.NumberFilters) { _ = filter;
+            var value float64 = this.NumericVariable(anyType, filter[0]); _ = value
+            if strings.EqualFold(filter[3], "true") == GDInstructionOperands_Compare(value, filter[1], JavaDesktopDynamic[IGDInstructionOperands](this).Number(filter[2])) {
+                return false
+            }
+        }
         return true
 }
 
 
 func (this *GDInstruction) WithStringFilter(name string, operator string, text string, inverted bool) *GDInstruction {
-        this.StringFilters.Add([]string{name, operator, text, fmt.Sprint(inverted)})
+        this.StringFilters.Add([]string{name, operator, text, JavaDesktopString(inverted)})
         return this
 }
 
 
 func (this *GDInstruction) WithCaptionFilter(operator string, text string, inverted bool) *GDInstruction {
-        this.CaptionFilters.Add([]string{operator, text, fmt.Sprint(inverted)})
+        this.CaptionFilters.Add([]string{operator, text, JavaDesktopString(inverted)})
         return this
 }
 
 
 // throws Exception
 func (this *GDInstruction) MatchesCaptions(layer IGDGameLayer) bool {
-        /* Otherwise - statement - ForEachStmt */
+layer = JavaDesktopDynamic(layer)
+
+        for filter := range Java_DesktopRange[[]string](this.CaptionFilters) { _ = filter;
+            var comparison int = strings.Compare(layer.Text(), JavaDesktopDynamic[IGDInstructionOperands](this).Text(filter[1])); _ = comparison
+            if strings.EqualFold(filter[2], "true") == GDInstructionOperands_Compare(float64(comparison), filter[0], 0.0) {
+                return false
+            }
+        }
         return true
 }
 
 
 // throws Exception
 func (this *GDInstruction) MatchesStrings(anyType IGDObject) bool {
-        /* Otherwise - statement - ForEachStmt */
+anyType = JavaDesktopDynamic(anyType)
+
+        for filter := range Java_DesktopRange[[]string](this.StringFilters) { _ = filter;
+            var stored string = func() string { if this.Variables.Has(anyType, filter[0]) { return JavaDesktopString(this.Variables.Get(anyType, filter[0])) }; return "" }(); _ = stored
+            if strings.EqualFold(filter[3], "true") == GDInstructionOperands_Compare(float64(strings.Compare(stored, JavaDesktopDynamic[IGDInstructionOperands](this).Text(filter[2]))), filter[1], 0.0) {
+                return false
+            }
+        }
         return true
 }
 
@@ -2485,6 +3051,8 @@ func (this *GDInstruction) WithAccumulatedForce() *GDInstruction {
 
 
 func (this *GDInstruction) WithBehaviorAction(node IGDNode, defaults ...string) *GDInstruction {
+node = JavaDesktopDynamic(node)
+
         this.BehaviorAction = true
         this.BehaviorExpressions.Put(this.Type, node)
         this.BehaviorDefaults = defaults
@@ -2506,6 +3074,8 @@ func (this *GDInstruction) WithSwipe(seconds float64, distance float64) *GDInstr
 
 
 func (this *GDInstruction) WithBehaviorExpression(function string, node IGDNode) *GDInstruction {
+node = JavaDesktopDynamic(node)
+
         this.BehaviorExpressions.Put(function, node)
         return this
 }
@@ -2513,7 +3083,9 @@ func (this *GDInstruction) WithBehaviorExpression(function string, node IGDNode)
 
 // throws Exception
 func (this *GDInstruction) BehaviorValue(layer IGDGameLayer, function string, argument string) float64 {
-        var name string = strings.ReplaceAll(function, string("::this.gdUtil."), string("::")); _ = name
+layer = JavaDesktopDynamic(layer)
+
+        var name string = strings.ReplaceAll(function, "::this.gdUtil.", "::"); _ = name
         if strings.HasSuffix(name, "::JoystickAngle") {
             return this.State.Joystick(layer, true)
         }
@@ -2525,21 +3097,21 @@ func (this *GDInstruction) BehaviorValue(layer IGDGameLayer, function string, ar
         }
         if strings.HasSuffix(name, ".ObjectStack::HeightOf") {
             var elements *ArrayList = NewArrayList(); _ = elements
-            this.Collect(strings.TrimSpace(argument), elements)
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(strings.TrimSpace(argument), elements)
             if elements.IsEmpty() {
                 return float64(-1)
             }
             var stack *ArrayList = this.State.Stack(layer); _ = stack
-            if this.Selected < this.Selection.Size() && elements.Contains(func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()) {
-                return stack.IndexOf(func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
+            if this.Selected < this.Selection.Size() && elements.Contains(Java_CollectionValue[IGDGameLayer](this.Selection.Get(this.Selected))) {
+                return float64(stack.IndexOf(Java_CollectionValue[IGDGameLayer](this.Selection.Get(this.Selected))))
             }
-            return stack.IndexOf(this.SourceLayer(elements))
+            return float64(stack.IndexOf(this.SourceLayer(elements)))
         }
         if strings.HasSuffix(name, ".ObjectSpawner::SpawnerCapacity") {
-            return float64(this.State.Spawner(layer).Capacity)
+            return float64(this.State.Spawner(layer).CapacityField)
         }
         if strings.HasSuffix(name, ".ObjectSpawner::SpawnPeriod") {
-            return this.State.Spawner(layer).Period
+            return this.State.Spawner(layer).PeriodField
         }
         if strings.HasSuffix(name, "::AimingAngle") || strings.Contains(name, ".PlayingCard::") {
             return this.GDInstructionOperands.BehaviorValue(layer, function, argument)
@@ -2549,7 +3121,7 @@ func (this *GDInstruction) BehaviorValue(layer IGDGameLayer, function string, ar
             return this.GDInstructionOperands.BehaviorValue(layer, function, argument)
         }
         var behavior string = name[strings.Index(name, string('.')) + 1:strings.Index(name, string("::"))]; _ = behavior
-        var arguments []any = func() []any { if (len(argument) == 0) { return []any{"", layer, behavior} }; return []any{"", layer, behavior, this.Number(argument)} }(); _ = arguments
+        var arguments []any = func() []any { if (len(argument) == 0) { return []any{"", layer, behavior} }; return []any{"", layer, behavior, JavaDesktopDynamic[IGDInstructionOperands](this).Number(argument)} }(); _ = arguments
         expression.ProcessExtensionParams(arguments, make([]int, len(arguments)), make([]int64, len(arguments)), make([]float32, len(arguments)))
         return Java_NumberDoubleValue((func() any { value := any(expression.GetReturnValue()); if value == nil { var zero any; return zero }; return value.(any) }()))
 }
@@ -2564,6 +3136,8 @@ func (this *GDInstruction) WithButtonFilter(type_ string, inverted bool) *GDInst
 
 // throws Exception
 func (this *GDInstruction) ButtonMatches(layer IGDGameLayer, type_ string) bool {
+layer = JavaDesktopDynamic(layer)
+
         if !this.State.LayerVisible(layer.GDGameLayer_().GdObject.GDObject_().GdLayerName) {
             return false
         }
@@ -2652,6 +3226,10 @@ func (this *GDInstruction) WithCollisionSlot(slot int) *GDInstruction {
 
 
 func GDInstruction_TileOverlap(map_ IGDGameLayer, left float64, top float64, right float64, bottom float64) bool {
+map_ = JavaDesktopDynamic(map_)
+
+GDInstruction_EnsureInitialized()
+
         var surfaces []int = map_.GDGameLayer_().TileSurfaces; _ = surfaces
         for i := int(0); i < len(surfaces); i += 4 {
             if right > float64(map_.GetXP() + surfaces[i]) && bottom > float64(map_.GetYP() + surfaces[i + 1]) && left < float64(map_.GetXP() + surfaces[i + 2]) && top < float64(map_.GetYP() + surfaces[i + 3]) {
@@ -2664,12 +3242,18 @@ func GDInstruction_TileOverlap(map_ IGDGameLayer, left float64, top float64, rig
 
 // throws Exception
 func GDInstruction_IntersectsTiles(map_ IGDGameLayer, other IGDGameLayer) bool {
+map_ = JavaDesktopDynamic(map_)
+
+other = JavaDesktopDynamic(other)
+
+GDInstruction_EnsureInitialized()
+
         var surfaces []int = other.GDGameLayer_().TileSurfaces; _ = surfaces
-        if Java_SameArray(surfaces, GDGameLayer_NO_TILE_SURFACES) {
+        if Java_SameArray(surfaces, (*GDGameLayer_NO_TILE_SURFACES_Access())) {
             return GDInstruction_TileOverlap(map_, GDInstructionOperands_Property(other.GDGameLayer_().GdObject, "BoundingBoxLeft"), GDInstructionOperands_Property(other.GDGameLayer_().GdObject, "BoundingBoxTop"), GDInstructionOperands_Property(other.GDGameLayer_().GdObject, "BoundingBoxRight"), GDInstructionOperands_Property(other.GDGameLayer_().GdObject, "BoundingBoxBottom"))
         }
         for i := int(0); i < len(surfaces); i += 4 {
-            if GDInstruction_TileOverlap(map_, other.GetXP() + surfaces[i], other.GetYP() + surfaces[i + 1], other.GetXP() + surfaces[i + 2], other.GetYP() + surfaces[i + 3]) {
+            if GDInstruction_TileOverlap(map_, float64(other.GetXP() + surfaces[i]), float64(other.GetYP() + surfaces[i + 1]), float64(other.GetXP() + surfaces[i + 2]), float64(other.GetYP() + surfaces[i + 3])) {
                 return true
             }
         }
@@ -2678,6 +3262,12 @@ func GDInstruction_IntersectsTiles(map_ IGDGameLayer, other IGDGameLayer) bool {
 
 
 func GDInstruction_OrbitContact(surface IGDObject, moving IGDObject, contact []float64) bool {
+surface = JavaDesktopDynamic(surface)
+
+moving = JavaDesktopDynamic(moving)
+
+GDInstruction_EnsureInitialized()
+
         var angle float64 = (float64(surface.Angle()) * math.Pi / 180); _ = angle
         var cos float64 = math.Cos(float64(angle)); _ = cos
         var sin float64 = math.Sin(float64(angle)); _ = sin
@@ -2699,13 +3289,17 @@ func GDInstruction_OrbitContact(surface IGDObject, moving IGDObject, contact []f
             var sign float64 = math.Copysign(float64(1.0), float64(func() float64 { if along < across { return u }; return v }())); _ = sign
             contact[0] = sign * (func() float64 { if along < across { return cos }; return -sin }())
             contact[1] = sign * (func() float64 { if along < across { return sin }; return cos }())
-            contact[2] = min(along, across) + 1
+            contact[2] = min(along, across) + 1.0
         }
         return true
 }
 
 
 func GDInstruction_FieldContact(field *GDMarchingField, body IGDGameLayer, displacement []float64) bool {
+body = JavaDesktopDynamic(body)
+
+GDInstruction_EnsureInitialized()
+
         var left float64 = GDInstructionOperands_EdgeCoordinate(body, "BoundingBoxLeft"); _ = left
         var right float64 = GDInstructionOperands_EdgeCoordinate(body, "BoundingBoxRight"); _ = right
         var top float64 = GDInstructionOperands_EdgeCoordinate(body, "BoundingBoxTop"); _ = top
@@ -2744,14 +3338,20 @@ func GDInstruction_FieldContact(field *GDMarchingField, body IGDGameLayer, displ
 
 // throws Exception
 func GDInstruction_Intersects(first IGDGameLayer, second IGDGameLayer) bool {
+first = JavaDesktopDynamic(first)
+
+second = JavaDesktopDynamic(second)
+
+GDInstruction_EnsureInitialized()
+
         if first == second || first.IsDestroyed() || second.IsDestroyed() {
             return false
         }
-        if first.GDGameLayer_().Field != GDMarchingField_EMPTY {
-            return GDInstruction_FieldContact(first.GDGameLayer_().Field, second, GDInstruction_NO_CONTACT)
+        if first.GDGameLayer_().Field != (*GDMarchingField_EMPTY_Access()) {
+            return GDInstruction_FieldContact(first.GDGameLayer_().Field, second, (*GDInstruction_NO_CONTACT_Access()))
         }
-        if second.GDGameLayer_().Field != GDMarchingField_EMPTY {
-            return GDInstruction_FieldContact(second.GDGameLayer_().Field, first, GDInstruction_NO_CONTACT)
+        if second.GDGameLayer_().Field != (*GDMarchingField_EMPTY_Access()) {
+            return GDInstruction_FieldContact(second.GDGameLayer_().Field, first, (*GDInstruction_NO_CONTACT_Access()))
         }
         if first.HasPathBox() && second.HasPathBox() {
             return first.PathContact(second)
@@ -2759,10 +3359,10 @@ func GDInstruction_Intersects(first IGDGameLayer, second IGDGameLayer) bool {
         var a IGDObject = first.GDGameLayer_().GdObject; _ = a
         var b IGDObject = second.GDGameLayer_().GdObject; _ = b
         if b.GDObject_().OrbitSurface && int(a.Angle()) == 0 {
-            return GDInstruction_OrbitContact(b, a, GDInstruction_NO_CONTACT)
+            return GDInstruction_OrbitContact(b, a, (*GDInstruction_NO_CONTACT_Access()))
         }
         if a.GDObject_().OrbitSurface && int(b.Angle()) == 0 {
-            return GDInstruction_OrbitContact(a, b, GDInstruction_NO_CONTACT)
+            return GDInstruction_OrbitContact(a, b, (*GDInstruction_NO_CONTACT_Access()))
         }
         if int(a.Angle()) == 0 && int(b.Angle()) == 0 && a.GDObject_().Width > 0 && a.GDObject_().Height > 0 && b.GDObject_().Width > 0 && b.GDObject_().Height > 0 {
             if len(a.CollisionParts()) > 0 && len(b.CollisionParts()) == 0 {
@@ -2775,10 +3375,10 @@ func GDInstruction_Intersects(first IGDGameLayer, second IGDGameLayer) bool {
         if a.GDObject_().Width > 0 && b.GDObject_().Width > 0 && a.GDObject_().Height > 0 && b.GDObject_().Height > 0 && (GDInstructionOperands_Property(a, "BoundingBoxRight") < GDInstructionOperands_Property(b, "BoundingBoxLeft") || GDInstructionOperands_Property(b, "BoundingBoxRight") < GDInstructionOperands_Property(a, "BoundingBoxLeft") || GDInstructionOperands_Property(a, "BoundingBoxBottom") < GDInstructionOperands_Property(b, "BoundingBoxTop") || GDInstructionOperands_Property(b, "BoundingBoxBottom") < GDInstructionOperands_Property(a, "BoundingBoxTop")) {
             return false
         }
-        if !Java_SameArray(first.GDGameLayer_().TileSurfaces, GDGameLayer_NO_TILE_SURFACES) {
+        if !Java_SameArray(first.GDGameLayer_().TileSurfaces, (*GDGameLayer_NO_TILE_SURFACES_Access())) {
             return GDInstruction_IntersectsTiles(first, second)
         }
-        if !Java_SameArray(second.GDGameLayer_().TileSurfaces, GDGameLayer_NO_TILE_SURFACES) {
+        if !Java_SameArray(second.GDGameLayer_().TileSurfaces, (*GDGameLayer_NO_TILE_SURFACES_Access())) {
             return GDInstruction_IntersectsTiles(second, first)
         }
         if b.GDObject_().Width == 0 && b.GDObject_().Height == 0 && a.GDObject_().Width > 0 && a.GDObject_().Height > 0 {
@@ -2789,6 +3389,10 @@ func GDInstruction_Intersects(first IGDGameLayer, second IGDGameLayer) bool {
 
 
 func GDInstruction_RestrictLinkSource(layers *ArrayList, source IGDGameLayer) {
+source = JavaDesktopDynamic(source)
+
+GDInstruction_EnsureInitialized()
+
         if layers.Contains(source) {
             layers.Clear()
             layers.Add(source)
@@ -2798,14 +3402,52 @@ func GDInstruction_RestrictLinkSource(layers *ArrayList, source IGDGameLayer) {
 
 // throws Exception
 func (this *GDInstruction) FollowRectangleBorder(picked []IGDGameLayer) bool {
-        this.Collect(this.P(1), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
         if len(picked) == 1 {
             GDInstruction_RestrictLinkSource(this.Selection, picked[0])
         }
         var centers *ArrayList = NewArrayList(); _ = centers
-        this.Collect(this.P(3), centers)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(3), centers)
         var chooseCorner bool = (this.Type == "RectangleMovement::MoveToNearestCorner"); _ = chooseCorner
-        /* Otherwise - statement - ForEachStmt */
+        for moving := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = moving;
+            if moving.IsDestroyed() || moving.GDGameLayer_().RectanglePath == (*GDRectanglePath_EMPTY_Access()) {
+                continue
+            }
+            var selectedCenter int = -1; _ = selectedCenter
+            var distance float64 = float64(Double_POSITIVE_INFINITY); _ = distance
+            for i := int(0); i < centers.Size(); i++ {
+                var center IGDGameLayer = Java_CollectionValue[IGDGameLayer](centers.Get(i)); _ = center
+                if moving == center || center.IsDestroyed() {
+                    continue
+                }
+                if moving.GDGameLayer_().LinkedGDGameLayerList.Contains(center) {
+                    selectedCenter = i
+                    break
+                }
+                var nextDistance float64 = GDInstructionOperands_DistanceToClosestEdge(center, moving); _ = nextDistance
+                if nextDistance < distance {
+                    distance = nextDistance
+                    selectedCenter = i
+                }
+            }
+            if selectedCenter < 0 {
+                continue
+            }
+            var center IGDGameLayer = Java_CollectionValue[IGDGameLayer](centers.Get(selectedCenter)); _ = center
+            if !moving.GDGameLayer_().LinkedGDGameLayerList.Contains(center) {
+                GDInstruction_Link(moving, center)
+                this.Variables.Set(moving.GDGameLayer_().GdObject, "__RectangleMovement.Linked", true)
+                this.Variables.Set(moving.GDGameLayer_().GdObject, "__RectangleMovement.DistanceToClosestEdge", distance)
+            }
+            var path *GDRectanglePath = moving.GDGameLayer_().RectanglePath; _ = path
+            path.Set("SetLeft", GDInstructionOperands_EdgeCoordinate(center, "BoundingBoxLeft"))
+            path.Set("SetRight", GDInstructionOperands_EdgeCoordinate(center, "BoundingBoxRight"))
+            path.Set("SetTop", GDInstructionOperands_EdgeCoordinate(center, "BoundingBoxTop"))
+            path.Set("SetBottom", GDInstructionOperands_EdgeCoordinate(center, "BoundingBoxBottom"))
+            if chooseCorner {
+                path.NearestCorner(GDInstructionOperands_MovingCenter(moving, true), GDInstructionOperands_MovingCenter(moving, false))
+            }
+        }
         return true
 }
 
@@ -2818,6 +3460,10 @@ func (this *GDInstruction) WithUnlinkOnDelete() *GDInstruction {
 
 // throws Exception
 func GDInstruction_UnlinkAll(owner IGDGameLayer) {
+owner = JavaDesktopDynamic(owner)
+
+GDInstruction_EnsureInitialized()
+
         var links IBasicArrayList = owner.GDGameLayer_().LinkedGDGameLayerList; _ = links
         for n := int(links.Size() - 1); n >= 0; n-- {
             var partner IGDGameLayer = func() IGDGameLayer { value := any(links.Get(n)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = partner
@@ -2829,6 +3475,12 @@ func GDInstruction_UnlinkAll(owner IGDGameLayer) {
 
 // throws Exception
 func GDInstruction_Link(first IGDGameLayer, second IGDGameLayer) {
+first = JavaDesktopDynamic(first)
+
+second = JavaDesktopDynamic(second)
+
+GDInstruction_EnsureInitialized()
+
         if first == second || first.IsDestroyed() || second.IsDestroyed() {
             return
         }
@@ -2842,12 +3494,16 @@ func GDInstruction_Link(first IGDGameLayer, second IGDGameLayer) {
 
 
 func GDInstruction_BombCoordinate(position int) int {
+GDInstruction_EnsureInitialized()
+
         return int(int64(math.Floor(float64(float64(position) / float64(GDInstruction_BOMB_CELL)) + 0.5))) * GDInstruction_BOMB_CELL
 }
 
 
 // throws Exception
 func (this *GDInstruction) CanPutBomb(player IGDGameLayer) bool {
+player = JavaDesktopDynamic(player)
+
         var settings string = "__behavior." + this.P(1) + "."; _ = settings
         var capacity int = int(this.NumericVariable(player.GDGameLayer_().GdObject, settings + "BombCapacity")); _ = capacity
         var id int = int(this.NumericVariable(player.GDGameLayer_().GdObject, settings + "Id")); _ = id
@@ -2855,13 +3511,25 @@ func (this *GDInstruction) CanPutBomb(player IGDGameLayer) bool {
         var y int = GDInstruction_BombCoordinate(player.GDGameLayer_().GdObject.Y()); _ = y
         this.CollectScene(this.P(2), this.State.BombCandidates)
         var owned int = 0; _ = owned
-        /* Otherwise - statement - ForEachStmt */
+        for bomb := range Java_DesktopRange[IGDGameLayer](this.State.BombCandidates) { _ = bomb;
+            if bomb.IsDestroyed() {
+                continue
+            }
+            if bomb.GDGameLayer_().GdObject.X() == x && bomb.GDGameLayer_().GdObject.Y() == y {
+                return false
+            }
+            if this.NumericVariable(bomb.GDGameLayer_().GdObject, "__behavior." + this.P(3) + ".PlayerId") == float64(id) {
+                owned++
+            }
+        }
         return owned < capacity
 }
 
 
 // throws Exception
 func (this *GDInstruction) PutBomb(player IGDGameLayer) {
+player = JavaDesktopDynamic(player)
+
         var factory *GDExtensionObjectList = Java_CollectionValue[*GDExtensionObjectList](this.NamedObjects.Get(this.P(2))); _ = factory
         if factory == nil || !this.CanPutBomb(player) {
             return
@@ -2876,7 +3544,7 @@ func (this *GDInstruction) PutBomb(player IGDGameLayer) {
         this.Variables.Set(bomb.GDGameLayer_().GdObject, behavior + "PlayerId", id)
         this.Variables.Set(bomb.GDGameLayer_().GdObject, this.P(3) + "::PlayerId", id)
         this.Variables.Set(bomb.GDGameLayer_().GdObject, behavior + "ExplosionRange", range_)
-        this.Variables.Set(bomb.GDGameLayer_().GdObject, "IsOverlaping." + fmt.Sprint(id), true)
+        this.Variables.Set(bomb.GDGameLayer_().GdObject, "IsOverlaping." + JavaDesktopString(id), true)
         this.State.ResetObjectTimer(bomb, "Detonator")
         bomb.GDGameLayer_().GdObject.GDObject_().ZOrder = bomb.GDGameLayer_().GdObject.GDObject_().PlacementDepthBase + y + GDInstruction_BOMB_DEPTH
         bomb.MoveDXYZ(0, 0, bomb.GDGameLayer_().GdObject.GDObject_().ZOrder - bomb.GetZP())
@@ -2886,38 +3554,101 @@ func (this *GDInstruction) PutBomb(player IGDGameLayer) {
 
 // throws Exception
 func (this *GDInstruction) BombContact(player IGDGameLayer, allow bool) {
-        var key string = "IsOverlaping." + fmt.Sprint(int(this.NumericVariable(player.GDGameLayer_().GdObject, "__behavior." + this.P(1) + ".Id"))); _ = key
+player = JavaDesktopDynamic(player)
+
+        var key string = "IsOverlaping." + JavaDesktopString(int(this.NumericVariable(player.GDGameLayer_().GdObject, "__behavior." + this.P(1) + ".Id"))); _ = key
         this.CollectScene(this.P(2), this.State.BombCandidates)
-        /* Otherwise - statement - ForEachStmt */
+        for bomb := range Java_DesktopRange[IGDGameLayer](this.State.BombCandidates) { _ = bomb;
+            if bomb.IsDestroyed() {
+                continue
+            }
+            var touching bool = GDInstruction_Intersects(player, bomb); _ = touching
+            if allow {
+                if touching {
+                    this.Variables.Set(bomb.GDGameLayer_().GdObject, key, true)
+                }
+                continue
+            }
+            if Java_Equals(true, this.Variables.Get(bomb.GDGameLayer_().GdObject, key)) {
+                var distance float64 = math.Hypot(float64(player.GDGameLayer_().GdObject.CenterX() - bomb.GDGameLayer_().GdObject.CenterX()), float64(player.GDGameLayer_().GdObject.CenterY() - bomb.GDGameLayer_().GdObject.CenterY())); _ = distance
+                if distance <= float64(GDInstruction_BOMB_CLEARANCE) {
+                    continue
+                }
+                this.Variables.Set(bomb.GDGameLayer_().GdObject, key, false)
+            }
+            if touching {
+                this.State.TopDown.Separate(player, bomb)
+            }
+        }
 }
 
 
 // throws Exception
 func (this *GDInstruction) CalculateGridNeighbors() bool {
-        this.Collect(this.P(1), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
         var neighbors *ArrayList = NewArrayList(); _ = neighbors
-        this.Collect(this.P(2), neighbors)
-        /* Otherwise - statement - ForEachStmt */
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), neighbors)
+        for cell := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = cell;
+            if cell.IsDestroyed() {
+                continue
+            }
+            var tile IGDObject = cell.GDGameLayer_().GdObject; _ = tile
+            var centerX int = tile.CenterX(); _ = centerX
+            var centerY int = tile.CenterY(); _ = centerY
+            var count int = 0; _ = count
+            for row := int(-1); row <= 1; row++ {
+                for column := int(-1); column <= 1; column++ {
+                    var x int = centerX + column * tile.GDObject_().Width; _ = x
+                    var y int = centerY + row * tile.GDObject_().Width; _ = y
+                    for neighbor := range Java_DesktopRange[IGDGameLayer](neighbors) { _ = neighbor;
+                        if neighbor == cell || neighbor.IsDestroyed() {
+                            continue
+                        }
+                        if this.LinkPoint(neighbor, float64(x) + this.OriginX * float64(max(neighbor.GDGameLayer_().GdObject.GDObject_().ScaleX, -(neighbor.GDGameLayer_().GdObject.GDObject_().ScaleX))), float64(y) + this.OriginY * float64(max(neighbor.GDGameLayer_().GdObject.GDObject_().ScaleY, -(neighbor.GDGameLayer_().GdObject.GDObject_().ScaleY)))) {
+                            count++
+                            break
+                        }
+                    }
+                }
+            }
+            this.Variables.Set(tile, GDInstructionOperands_GRID_NEIGHBORS, count)
+        }
         return true
 }
 
 
 // throws Exception
 func (this *GDInstruction) LinkHexagonalNeighbors(picked []IGDGameLayer) bool {
-        this.Collect(this.P(1), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
         if len(picked) == 1 {
             GDInstruction_RestrictLinkSource(this.Selection, picked[0])
         }
         var neighbors *ArrayList = NewArrayList(); _ = neighbors
-        this.Collect(this.P(2), neighbors)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), neighbors)
         var width float64 = this.N(3); _ = width
         var row float64 = this.N(4) * 0.75; _ = row
-        /* Otherwise - statement - ForEachStmt */
+        for source := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = source;
+            if source.IsDestroyed() {
+                continue
+            }
+            for neighbor := range Java_DesktopRange[IGDGameLayer](neighbors) { _ = neighbor;
+                if neighbor == source || neighbor.IsDestroyed() {
+                    continue
+                }
+                var x float64 = float64(source.GDGameLayer_().GdObject.X()) + this.OriginX * float64(max(neighbor.GDGameLayer_().GdObject.GDObject_().ScaleX, -(neighbor.GDGameLayer_().GdObject.GDObject_().ScaleX))); _ = x
+                var y float64 = float64(source.GDGameLayer_().GdObject.Y()) + this.OriginY * float64(max(neighbor.GDGameLayer_().GdObject.GDObject_().ScaleY, -(neighbor.GDGameLayer_().GdObject.GDObject_().ScaleY))); _ = y
+                if this.LinkPoint(neighbor, x + width, y) || this.LinkPoint(neighbor, x - width, y) || this.LinkPoint(neighbor, x + width / 2.0, y + row) || this.LinkPoint(neighbor, x - width / 2.0, y + row) || this.LinkPoint(neighbor, x + width / 2.0, y - row) || this.LinkPoint(neighbor, x - width / 2.0, y - row) {
+                    GDInstruction_Link(source, neighbor)
+                }
+            }
+        }
         return true
 }
 
 
 func (this *GDInstruction) LinkPoint(neighbor IGDGameLayer, x float64, y float64) bool {
+neighbor = JavaDesktopDynamic(neighbor)
+
         return this.State.Platforms.Contains(neighbor, int(int64(math.Floor(float64(x) + 0.5))), int(int64(math.Floor(float64(y) + 0.5))))
 }
 
@@ -2927,12 +3658,18 @@ func (this *GDInstruction) CanReach(picked []IGDGameLayer) bool {
         var result *GDInstanceSelection = this.State.Picks(this.ResultNode); _ = result
         result.Reset()
         this.CollectScene(this.P(1), this.Selection)
-        /* Otherwise - statement - ForEachStmt */
-        this.Collect(this.P(1), this.Selection)
+        for candidate := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = candidate;
+            result.Consider(candidate)
+        }
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
         var remaining *JavaTypedMap[IGDGameLayer, bool] = NewJavaTypedMap[IGDGameLayer, bool](); _ = remaining
-        /* Otherwise - statement - ForEachStmt */
+        for candidate := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = candidate;
+            if !candidate.IsDestroyed() {
+                remaining.Put(candidate, true)
+            }
+        }
         var queue *ArrayList = NewArrayList(); _ = queue
-        this.Collect(this.P(2), queue)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), queue)
         var head int = 0; _ = head
         var distance int = 0; _ = distance
         var found bool = false; _ = found
@@ -2949,7 +3686,7 @@ func (this *GDInstruction) CanReach(picked []IGDGameLayer) bool {
                 var links IBasicArrayList = source.GDGameLayer_().LinkedGDGameLayerList; _ = links
                 for i := int(0); i < links.Size(); i++ {
                     var adjacent IGDGameLayer = func() IGDGameLayer { value := any(links.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = adjacent
-                    if remaining.Remove(adjacent) == nil {
+                    if remaining.Hashtable.Remove(adjacent) == nil {
                         continue
                     }
                     result.Include(adjacent)
@@ -2980,14 +3717,35 @@ func (this *GDInstruction) SelectPhysicsPairs() bool {
         var matches *GDInstanceSelection = this.State.Picks(this.ResultNode); _ = matches
         matches.Reset()
         var targets *ArrayList = NewArrayList(); _ = targets
-        this.Collect(this.P(2), targets)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), targets)
         var started bool = (this.Type == "Physics2::CollisionStarted"); _ = started
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = layer;
+            matches.Consider(layer)
+        }
         if !this.Inverted {
-            /* Otherwise - statement - ForEachStmt */
+            for target := range Java_DesktopRange[IGDGameLayer](targets) { _ = target;
+                matches.Consider(target)
+            }
         }
         var found bool = false; _ = found
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = layer;
+            if layer.IsDestroyed() {
+                continue
+            }
+            var hit bool = false; _ = hit
+            for target := range Java_DesktopRange[IGDGameLayer](targets) { _ = target;
+                if layer != target && !target.IsDestroyed() && this.State.Physics().Touching(layer, target, started) {
+                    hit = true
+                    if !this.Inverted {
+                        matches.Include(target)
+                    }
+                }
+            }
+            if hit != this.Inverted {
+                matches.Include(layer)
+                found = true
+            }
+        }
         return found
 }
 
@@ -2997,16 +3755,62 @@ func (this *GDInstruction) SelectPair() bool {
         var matches *GDInstanceSelection = this.State.Picks(this.ResultNode); _ = matches
         matches.Reset()
         var targets *ArrayList = NewArrayList(); _ = targets
-        this.Collect(this.P(1), targets)
-        /* Otherwise - statement - ForEachStmt */
-        /* Otherwise - statement - ForEachStmt */
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), targets)
+        for layer := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = layer;
+            matches.Consider(layer)
+        }
+        for layer := range Java_DesktopRange[IGDGameLayer](targets) { _ = layer;
+            matches.Consider(layer)
+        }
         var found bool = false; _ = found
-        /* Otherwise - statement - ForEachStmt */
+        for source := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = source;
+            if source.IsDestroyed() {
+                continue
+            }
+            var blocked bool = false; _ = blocked
+            for target := range Java_DesktopRange[IGDGameLayer](targets) { _ = target;
+                if source == target || target.IsDestroyed() {
+                    continue
+                }
+                var a IGDObject = source.GDGameLayer_().GdObject; _ = a
+                var b IGDObject = target.GDGameLayer_().GdObject; _ = b
+                var x float64 = float64(a.X()) - a.GDObject_().BoxOriginX * float64(max(a.GDObject_().ScaleX, -(a.GDObject_().ScaleX))); _ = x
+                var y float64 = float64(a.Y()) - a.GDObject_().BoxOriginY * float64(max(a.GDObject_().ScaleY, -(a.GDObject_().ScaleY))); _ = y
+                var u float64 = float64(b.X()) - b.GDObject_().BoxOriginX * float64(max(b.GDObject_().ScaleX, -(b.GDObject_().ScaleX))); _ = u
+                var v float64 = float64(b.Y()) - b.GDObject_().BoxOriginY * float64(max(b.GDObject_().ScaleY, -(b.GDObject_().ScaleY))); _ = v
+                if x + float64(a.GDObject_().Width) <= u || x >= u + float64(b.GDObject_().Width) || y + float64(a.GDObject_().Height) <= v || y >= v + float64(b.GDObject_().Height) {
+                    continue
+                }
+                if this.Inverted {
+                    blocked = true
+                    break
+                }
+                if this.MovingPair {
+                    if this.PairFrame == this.State.FrameIndex() && this.PreviousPairX == a.X() && this.PreviousPairY == a.Y() {
+                        panic(errors.New(JavaDesktopString("Collision loop did not move " + a.GDObject_().Name)))
+                    }
+                    this.PairFrame = this.State.FrameIndex()
+                    this.PreviousPairX = a.X()
+                    this.PreviousPairY = a.Y()
+                }
+                matches.Include(source)
+                matches.Include(target)
+                return true
+            }
+            if this.Inverted && !blocked {
+                matches.Include(source)
+                found = true
+            }
+        }
         return found
 }
 
 
 func (this *GDInstruction) SaveActionPair(source IGDGameLayer, target IGDGameLayer) {
+source = JavaDesktopDynamic(source)
+
+target = JavaDesktopDynamic(target)
+
         this.CollisionContext[0] = source
         this.CollisionContext[1] = target
         this.Pick(this.CollisionContext, source)
@@ -3019,6 +3823,10 @@ func (this *GDInstruction) SaveActionPair(source IGDGameLayer, target IGDGameLay
 
 // throws Exception
 func (this *GDInstruction) FilteredContact(source IGDGameLayer, target IGDGameLayer) bool {
+source = JavaDesktopDynamic(source)
+
+target = JavaDesktopDynamic(target)
+
         var a IGDObject = source.GDGameLayer_().GdObject; _ = a
         var b IGDObject = target.GDGameLayer_().GdObject; _ = b
         if len(this.Parameters) > 4 && int(a.Angle()) == 0 && int(b.Angle()) == 0 {
@@ -3032,14 +3840,44 @@ func (this *GDInstruction) FilteredContact(source IGDGameLayer, target IGDGameLa
 // throws Exception
 func (this *GDInstruction) CollisionSelection(picked []IGDGameLayer) bool {
         var targets *ArrayList = NewArrayList(); _ = targets
-        this.Collect(this.P(1), targets)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), targets)
         var filter bool = (this.Type == "CollisionNP"); _ = filter
         var selection *GDInstanceSelection = this.State.Picks(this.ResultNode); _ = selection
         if filter {
             selection.Reset()
         }
         var matched bool = false; _ = matched
-        /* Otherwise - statement - ForEachStmt */
+        for source := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = source;
+            if source.IsDestroyed() {
+                continue
+            }
+            var overlap bool = false; _ = overlap
+            for target := range Java_DesktopRange[IGDGameLayer](targets) { _ = target;
+                if source == target || target.IsDestroyed() {
+                    continue
+                }
+                overlap = func() bool { if filter { return this.FilteredContact(source, target) }; return GDInstruction_Intersects(source, target) }()
+                if overlap {
+                    if filter && !matched && !this.Inverted && this.CollisionActionOffset >= 0 {
+                        this.SaveActionPair(source, target)
+                    }
+                    break
+                }
+            }
+            if filter {
+                selection.Consider(source)
+                if this.Inverted != overlap {
+                    if !matched {
+                        this.Pick(picked, source)
+                        this.Pick(this.CreateSource, source)
+                    }
+                    selection.Include(source)
+                    matched = true
+                }
+            } else if overlap != (this.Type == "AllCollide") {
+                return this.Inverted
+            }
+        }
         return func() bool { if filter { return matched }; return !this.Inverted }()
 }
 
@@ -3047,7 +3885,7 @@ func (this *GDInstruction) CollisionSelection(picked []IGDGameLayer) bool {
 // throws Exception
 func (this *GDInstruction) Colliding(picked []IGDGameLayer) bool {
         var candidates *ArrayList = NewArrayList(); _ = candidates
-        this.Collect(this.P(1), candidates)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), candidates)
         if this.IteratedCollisionTarget && this.CollisionSlot >= 0 && this.CollisionSlot < len(picked) {
             var iteration IGDGameLayer = picked[this.CollisionSlot]; _ = iteration
             if !candidates.Contains(iteration) {
@@ -3060,10 +3898,56 @@ func (this *GDInstruction) Colliding(picked []IGDGameLayer) bool {
             var hits *GDInstanceSelection = this.State.Picks(this.TargetCollision); _ = hits
             hits.Reset()
             var found bool = false; _ = found
-            /* Otherwise - statement - ForEachStmt */
+            for second := range Java_DesktopRange[IGDGameLayer](candidates) { _ = second;
+                hits.Consider(second)
+                if second.IsDestroyed() {
+                    continue
+                }
+                var contact bool = false; _ = contact
+                for first := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = first;
+                    if first != second && !first.IsDestroyed() && this.FilteredContact(first, second) {
+                        contact = true
+                        if this.CollisionActionOffset >= 0 {
+                            this.SaveActionPair(first, second)
+                        } else {
+                            this.Pick(this.CollisionContext, first)
+                        }
+                        if this.CollisionSlot >= 0 && this.CollisionSlot < len(this.CollisionContext) {
+                            this.CollisionContext[this.CollisionSlot] = second
+                        }
+                        break
+                    }
+                }
+                if !Java_SameArray(contact, this.Inverted) {
+                    hits.Include(second)
+                    found = true
+                }
+            }
             return found
         }
-        /* Otherwise - statement - ForEachStmt */
+        for first := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = first;
+            if first.IsDestroyed() {
+                continue
+            }
+            for second := range Java_DesktopRange[IGDGameLayer](candidates) { _ = second;
+                if first == second || second.IsDestroyed() {
+                    continue
+                }
+                if GDInstruction_Intersects(first, second) {
+                    if this.Inverted {
+                        return false
+                    }
+                    if this.CollisionActionOffset >= 0 {
+                        this.SaveActionPair(first, second)
+                    }
+                    this.Pick(picked, first)
+                    if this.CollisionSlot >= 0 && this.CollisionSlot < len(picked) {
+                        picked[this.CollisionSlot] = second
+                    }
+                    return true
+                }
+            }
+        }
         return this.Inverted
 }
 
@@ -3107,7 +3991,7 @@ func (this *GDInstruction) WithDistanceTargets(output int) *GDInstruction {
 func (this *GDInstruction) SelectDistanceTargets() bool {
         var result *GDInstanceSelection = this.State.Picks(this.ResultNode); _ = result
         result.Reset()
-        this.Collect(this.P(1), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
         var nearest IGDGameLayer = Java_CollectionValue[IGDGameLayer](this.State.NearestByNode.Get(this.NearestNode)); _ = nearest
         var matched bool = false; _ = matched
         for this.Selected = 0; this.Selected < this.Selection.Size(); this.Selected++ {
@@ -3140,6 +4024,8 @@ func (this *GDInstruction) WithObjectSlot(slot int) *GDInstruction {
 
 
 func (this *GDInstruction) Pick(picked []IGDGameLayer, layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if this.ObjectSlot >= 0 && this.ObjectSlot < len(picked) {
             picked[this.ObjectSlot] = layer
         }
@@ -3154,7 +4040,7 @@ func (this *GDInstruction) Objects(name string, index int, picked []IGDGameLayer
         } else if sceneIndex {
             this.CollectScene(name, this.Selection)
         } else {
-            this.Collect(name, this.Selection)
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(name, this.Selection)
         }
         if ((this.Type == "VarObjet") && strings.Contains(this.P(3), ".Variable(") && !strings.HasPrefix(this.P(3), name + ".")) || this.PlatformCollisionSelection || (this.Type == "Raycast") || (this.Type == "RaycastToPosition") || (this.Type == "CollisionPoint") || (this.Type == "PickRandomInstance") || (this.Type == "AjoutHasard") || strings.HasPrefix(this.Type, "ObjectStack::Contains") || (this.Type == "ObjectStack::HasOnTop") {
         } else if this.ObjectSlot >= 0 && this.ObjectSlot < len(picked) {
@@ -3167,10 +4053,19 @@ func (this *GDInstruction) Objects(name string, index int, picked []IGDGameLayer
                 this.Selection.Add(layer)
             }
         } else {
-            /* Otherwise - statement - ForEachStmt */
+            for layer := range Java_DesktopRange[IGDGameLayer](picked) { _ = layer;
+                if layer != nil && len(this.InstanceFilters) > 0 && (name == layer.GDGameLayer_().GdObject.GDObject_().Name) && !this.Selection.Contains(layer) {
+                    return false
+                }
+                if layer != nil && ((name == layer.GDGameLayer_().GdObject.GDObject_().Name) || this.Selection.Contains(layer)) {
+                    this.Selection.Clear()
+                    this.Selection.Add(layer)
+                    break
+                }
+            }
         }
         if this.CreatedOrbitTarget && index < 0 && this.Selection.Size() > 1 {
-            this.Selection.SubList(0, this.Selection.Size() - 1).Clear()
+            Java_SubList(this.Selection, 0, this.Selection.Size() - 1).Clear()
         }
         if index >= 0 {
             if index >= this.Selection.Size() {
@@ -3181,7 +4076,9 @@ func (this *GDInstruction) Objects(name string, index int, picked []IGDGameLayer
                 if !sceneIndex || this.State.OverPointer(layer, this.Util.MouseX(), this.Util.MouseY()) {
                     this.Selection.Add(layer)
                     if sceneIndex {
-                        /* Otherwise - statement - ForEachStmt */
+                        for node := range Java_DesktopRange[int](this.InstanceFilters) { _ = node;
+                            this.State.Picks(node).Restrict(this.Selection)
+                        }
                     }
                 }
             }
@@ -3190,7 +4087,7 @@ func (this *GDInstruction) Objects(name string, index int, picked []IGDGameLayer
             var action *GDExtensionExpression = func() *GDExtensionExpression { value := any(this.BehaviorExpressions.Get(this.Type)); if value == nil { var zero *GDExtensionExpression; return zero }; return value.(*GDExtensionExpression) }(); _ = action
             for i := int(0); i < this.Selection.Size(); i++ {
                 this.Selected = i
-                action.ApplyTo(this, func() IGDGameLayer { value := any(this.Selection.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(), this.HealthDefaults)
+                action.ApplyTo(this, Java_CollectionValue[IGDGameLayer](this.Selection.Get(i)), this.HealthDefaults)
             }
             return true
         }
@@ -3219,13 +4116,13 @@ func (this *GDInstruction) Objects(name string, index int, picked []IGDGameLayer
                 var chosen bool = matches.Choose(this.Selection, this.State.InstanceRandom); _ = chosen
                 if chosen && !this.Inverted {
                     matches.Restrict(this.Selection)
-                    this.Pick(picked, func() IGDGameLayer { value := any(this.Selection.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
+                    this.Pick(picked, Java_CollectionValue[IGDGameLayer](this.Selection.Get(0)))
                 }
                 return this.Inverted != chosen
             }
             if (this.Type == "EstTourne") {
                 var targets *ArrayList = NewArrayList(); _ = targets
-                this.Collect(this.P(1), targets)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), targets)
                 return matches.Facing(this.Selection, targets, this.N(2), this.Inverted)
             }
             var found bool = false; _ = found
@@ -3246,7 +4143,7 @@ func (this *GDInstruction) Objects(name string, index int, picked []IGDGameLayer
             return found
         }
         if (this.Type == "PickNearest") {
-            this.State.NearestByNode.Remove(this.NearestNode)
+            this.State.NearestByNode.Hashtable.Remove(this.NearestNode)
             if this.Selection.IsEmpty() {
                 return false
             }
@@ -3254,7 +4151,13 @@ func (this *GDInstruction) Objects(name string, index int, picked []IGDGameLayer
             var y float64 = this.N(2); _ = y
             var nearest IGDGameLayer = func() IGDGameLayer { value := any(this.Selection.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = nearest
             var best float64 = math.Hypot(float64(float64(nearest.GDGameLayer_().GdObject.CenterX()) - x), float64(float64(nearest.GDGameLayer_().GdObject.CenterY()) - y)); _ = best
-            /* Otherwise - statement - ForEachStmt */
+            for candidate := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = candidate;
+                var distance float64 = math.Hypot(float64(float64(candidate.GDGameLayer_().GdObject.CenterX()) - x), float64(float64(candidate.GDGameLayer_().GdObject.CenterY()) - y)); _ = distance
+                if func() bool { if this.Inverted { return distance > best }; return distance < best }() {
+                    nearest = candidate
+                    best = distance
+                }
+            }
             this.Pick(picked, nearest)
             if this.NearestNode >= 0 {
                 this.State.NearestByNode.Put(this.NearestNode, nearest)
@@ -3268,7 +4171,7 @@ func (this *GDInstruction) Objects(name string, index int, picked []IGDGameLayer
         if (this.Type == "PickedInstancesCount") {
             return this.Inverted != this.Matches(float64(this.PickedCount(name, this.Selection)), 1)
         }
-        var action bool = (strings.HasPrefix(this.Type, "LevelSelector::LevelSelector::") && !strings.HasSuffix(this.Type, "::IsAnyLevelChosen")) || this.OrbitDefaults != GDInstruction_NO_ORBIT || (this.Type == "ObjectStack::ObjectStack::AddOnTop") || (this.Type == "ObjectStack::ObjectStack::Remove") || (this.Type == "ObjectStack::ObjectStack::Clear") || strings.HasPrefix(this.Type, "Recolorizer::") || (this.Type == "PlayingCard::PlayingCard::SetCardId") || (this.Type == "GamepadTester::GamepadTester::SetPlayerId") || (this.Type == "CancellableDraggable::CancellableDraggable::CancelLastDragging") || (this.Type == "CancellableDraggable::CancellableDraggable::CancelLastDraggingS") || (this.Type == "Sticker::Sticker::Unstick") || (this.Type == "ObjectStack::ObjectStack::MoveInto") || (this.Type == "ObjectStack::ObjectStack::Shuffle") || (this.Type == "ThreeDFlip::ThreeDFlip::Flip") || (this.Type == "Territory::Territory::Initialize") || (this.Type == "PathPainter::PathPainter::Abort") || (this.Type == "PathPainter::PathPainter::Reset") || (this.Type == "PathPainter::PathPainter::DrawPathOnField") || (this.Type == "SpriteToggleSwitch::SpriteToggleSwitch::ToggleChecked") || (strings.HasPrefix(this.Type, "Turret::Turret::") && !(this.Type == "Turret::Turret::IsMoving")) || (this.Type == "ThreeDFlip::ThreeDFlip::FlipToSecond") || (strings.HasPrefix(this.Type, "Flash::Flash") && !strings.HasSuffix(this.Type, "::IsFlashing")) || (this.Type == "ObjectSpawner::ObjectSpawner::SetSpawnerCapacity") || strings.HasPrefix(this.Type, "VideoAction::") || (this.Type == "ObjectSpawner::ObjectSpawner::SetSpawnPeriod") || (this.Type == "ObjectSpawner::ObjectSpawner::SpawnObject") || (strings.HasPrefix(this.Type, "MarchingSquares::MarchingSquaresBehavior::") && !strings.HasSuffix(this.Type, "::ContainsPoint") && !strings.HasSuffix(this.Type, "::CheckFieldValue") && !strings.HasSuffix(this.Type, "::CheckFillOutside")) || strings.HasPrefix(this.Type, "PrimitiveDrawing::") || (strings.HasPrefix(this.Type, "Physics2::Add") && strings.Contains(this.Type, "Joint")) || (this.Type == "Physics2::SetFixedRotation") || (this.Type == "Physics2::SetDynamic") || (this.Type == "Physics2::ApplyImpulse") || (this.Type == "Physics2::ApplyForceTowardPosition") || (this.Type == "Physics2::SetStatic") || (this.Type == "Physics2::LinearVelocityX") || (this.Type == "Physics2::LinearVelocityY") || (this.Type == "Physics2::LinearVelocityAngle") || (this.Type == "Physics2::LinearDamping") || (this.Type == "Physics2::ApplyForce") || (this.Type == "Physics2::ApplyImpulseTowardPosition") || (this.Type == "Physics2::ApplyPolarImpulse") || (this.Type == "Physics2::ApplyPolarForce") || (this.Type == "Physics2::ApplyTorque") || (this.Type == "ModVarObjet") || (this.Type == "OpacityCapability::OpacityBehavior::SetValue") || (this.Type == "Player::PlayerBehavior::PutBomb") || (this.Type == "Player::PlayerBehavior::AllowToWalkOnBomb") || (this.Type == "Player::PlayerBehavior::SeparateFromBomb") || (this.Type == "PauseObjectTimer") || (this.Type == "UnPauseObjectTimer") || (this.Type == "RemoveObjectTimer") || (this.Type == "Delete") || (this.Type == "ResetObjectTimer") || (this.Type == "SetNumberObjectVariable") || (this.Type == "Tween::TweenBehavior::AddObjectPositionTween2") || (this.Type == "Tween::TweenBehavior::AddObjectOpacityTween2") || (this.Type == "Tween::AddObjectOpacityTween") || (this.Type == "Tween::AddObjectScaleTween") || (this.Type == "Tween::AddObjectAngleTween") || (this.Type == "Tween::AddObjectPositionTween") || (this.Type == "Tween::AddObjectPositionXTween") || (this.Type == "Tween::AddObjectPositionYTween") || (this.Type == "Tween::TweenBehavior::AddObjectPositionXTween2") || (this.Type == "Tween::TweenBehavior::AddObjectPositionYTween2") || (this.Type == "Tween::TweenBehavior::AddObjectScaleTween2") || (this.Type == "SetCenter") || (this.Type == "SetCenterX") || (this.Type == "SetCenterY") || (this.Type == "FlippableCapability::FlippableBehavior::FlipY") || (this.Type == "FlippableCapability::FlippableBehavior::FlipX") || (this.Type == "SpriteMultitouchJoystick::SpriteMultitouchJoystick::TeleportAndPress") || (this.Type == "SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl") || (this.Type == "ActivateBehavior") || strings.HasPrefix(this.Type, "TopDownMovementBehavior::Simulate") || (this.Type == "AdvancedJump::HorizontalDash::SimulateDashKey") || (this.Type == "AdvancedJump::DiveDash::SimulateDiveKey") || strings.HasPrefix(this.Type, "HedgehogPlatformer::HedgehogCharacter::Simulate") || (this.Type == "HedgehogPlatformer::HedgehogCharacterRolling::SimulateSpindashOrJumpKey") || (this.Type == "PlatformBehavior::SimulateLeftKey") || (this.Type == "PlatformBehavior::SimulateRightKey") || (this.Type == "PlatformBehavior::SimulateJumpKey") || (this.Type == "PlatformBehavior::SimulateUpKey") || (this.Type == "PlatformBehavior::SimulateDownKey") || (this.Type == "PlatformBehavior::SimulateLadderKey") || (this.Type == "TextContainerCapability::TextContainerBehavior::SetValue") || (this.Type == "TextInput::TextInputObject::SetText") || (this.Type == "TextObject::String") || (this.Type == "EnableEffect") || (this.Type == "SetEffectStringParameter") || (this.Type == "SetEffectDoubleParameter") || (this.Type == "SnapToGrid::SnapObjectToVirtualGrid") || (this.Type == "SetStringObjectVariable") || (this.Type == "SetBooleanObjectVariable") || (this.Type == "SetObjectVariableAsBoolean") || (this.Type == "Sticker::Sticker::Stick") || (this.Type == "ToggleObjectVariableAsBoolean") || (this.Type == "PushStringToObjectVariable") || (this.Type == "PushNumberToObjectVariable") || (this.Type == "ObjectVariableRemoveAt") || (this.Type == "PlatformBehavior::SetCanJump") || (this.Type == "PlatformBehavior::JumpSpeed") || (this.Type == "PlatformBehavior::SimulateControl") || (this.Type == "PlatformBehavior::JumpSustainTime") || (this.Type == "PlatformBehavior::Gravity") || (this.Type == "PlatformBehavior::MaxFallingSpeed") || (this.Type == "PlatformerTrajectory::PlatformerEvaluator::SetJumpHeight") || (this.Type == "PlatformerTrajectory::PlatformerEvaluator::DrawJump") || (this.Type == "SetX") || (this.Type == "SetY") || (this.Type == "Show") || (this.Type == "Hide") || (this.Type == "BehaviorRemapper::RemapForPlatformer::SetCustom") || (this.Type == "PauseAnimation") || (this.Type == "PlayAnimation") || (this.Type == "AnimatableCapability::AnimatableBehavior::PauseAnimation") || (this.Type == "AnimatableCapability::AnimatableBehavior::PlayAnimation") || (this.Type == "BBText::SetWrappingWidth") || (this.Type == "BBText::SetColor") || (this.Type == "TextObject::Text::SetFontSize") || (this.Type == "TextObject::Scale") || (this.Type == "TextObject::WrappingWidth") || (this.Type == "ResourceBar::ResourceBar::SetValue") || (this.Type == "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue") || (this.Type == "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetMaxValue") || (this.Type == "Tween::StopTween") || (this.Type == "Tween::TweenBehavior::AddObjectVariableTween3") || (this.Type == "Tween::TweenBehavior::AddObjectOpacityTween3") || (strings.HasPrefix(this.Type, "AbilityBar::AbilityBar::") && !strings.HasSuffix(this.Type, "::WasTriggered")) || (this.Type == "ScoreCounter::ScoreCounter::SetScore") || (this.Type == "PanelSpriteButton::PanelSpriteButton::SetLabelText") || (this.Type == "PanelSpriteButton::PanelSpriteButton::SetOpacity") || (this.Type == "PanelSpriteButton::PanelSpriteButton::Activate") || (this.Type == "TopDownMovementBehavior::MaxSpeed") || (this.Type == "TopDownMovementBehavior::Deceleration") || strings.HasPrefix(this.Type, "TileMap::Set") || (this.Type == "TopDownMovementBehavior::IgnoreDefaultControls") || (this.Type == "ChangeLayer") || (this.Type == "ChangeScaleWidth") || (this.Type == "ChangeScaleHeight") || (this.Type == "SetXY") || (this.Type == "MettreXY") || (this.Type == "MettreX") || (this.Type == "MettreY") || (this.Type == "Health::Health::Hit") || (this.Type == "Health::Health::SetHealth") || (this.Type == "MagneticEffect::MagneticEffect::Attraction") || (this.Type == "MagneticEffect::MagneticEffect::StopAttraction") || (strings.HasPrefix(this.Type, "RectangleMovement::RectangleMovement::") && !strings.Contains(this.Type, "::Is")) || (this.Type == "CurvedMovement::SpeedPathMovement::SetPath") || (this.Type == "CurvedMovement::SpeedPathMovement::SetPositionOnPath") || (this.Type == "CurvedMovement::SpeedPathMovement::AccelarateAt") || (this.Type == "AddForceVers") || (this.Type == "AddForceTowardObject") || (this.Type == "PutAroundPosition") || (this.Type == "PutAroundObject") || (this.Type == "AddForceAL") || (this.Type == "AddForceXY") || (this.Type == "ChangeScale") || (this.Type == "ChangePlan") || (this.Type == "SetZOrder") || (this.Type == "AnimatableCapability::AnimatableBehavior::SetSpeedScale") || (this.Type == "SpineObject::SpineObject::SetAnimation") || (this.Type == "ChangeAnimationSpeedScale") || (this.Type == "PlatformBehavior::MaxSpeed") || (this.Type == "FlipX") || (this.Type == "AnimatableCapability::AnimatableBehavior::SetName") || strings.HasPrefix(this.Type, "Bounce::Bounce::BounceOff") || (this.Type == "SpriteToggleSwitch::SpriteToggleSwitch::SetChecked") || (this.Type == "DraggablePhysics::DraggablePhysics::SetMaxForce") || (this.Type == "DraggablePhysics::DraggablePhysics::SetMouseButton") || (this.Type == "DraggablePhysics::DraggablePhysics::SetFrequency") || (this.Type == "DraggablePhysics::DraggablePhysics::SetDamping") || (this.Type == "DraggablePhysics::DraggablePhysics::ReleaseDrag") || (this.Type == "PanelSpriteSlider::PanelSpriteSlider::SetValue") || (this.Type == "PanelSpriteSlider::PanelSpriteSlider::Activate") || (this.Type == "ScalableCapability::ScalableBehavior::SetX") || (this.Type == "ScalableCapability::ScalableBehavior::SetY") || (this.Type == "ResizableCapability::ResizableBehavior::SetWidth") || (this.Type == "ResizableCapability::ResizableBehavior::SetHeight") || (this.Type == "FaceForward::FaceForward::SetRotationSpeed") || (this.Type == "Checkbox::Checkbox::SetChecked") || (this.Type == "DraggableSliderControl::DraggableSliderControl::SetValue") || (this.Type == "DraggableSliderControl::DraggableSliderControl::SetValueMax") || (this.Type == "BitmapText::SetTint") || (this.Type == "BitmapText::BitmapTextObject::SetText") || (this.Type == "BitmapText::BitmapTextObject::SetOpacity") || (this.Type == "ScalableCapability::ScalableBehavior::SetValue") || (this.Type == "ChangeColor") || (this.Type == "Opacity") || (this.Type == "Rotate") || (this.Type == "RotateTowardPosition") || (this.Type == "TourneVersPos") || (this.Type == "TourneVers") || (this.Type == "MultitouchJoystick::MultitouchJoystick::ActivateJoystick") || (this.Type == "RotateTowardAngle") || (this.Type == "TiledUnitsBar::TiledUnitsBar::SetValue") || (this.Type == "TiledSpriteObject::Width") || (this.Type == "TiledSpriteObject::SetOpacity") || (this.Type == "TiledSpriteObject::XOffset") || (this.Type == "TiledSpriteObject::YOffset") || (this.Type == "SeparateFromObjects") || (this.Type == "AddForceTowardPosition") || (this.Type == "PathfindingBehavior::MaxSpeed") || (this.Type == "PathfindingBehavior::SetDestination") || (this.Type == "NavMeshPathfinding::MoveTo") || (this.Type == "CharacterMovement::ChooseAnimationDirection") || (this.Type == "DrawPathfinding::DrawPathfinding::DrawPathfinding") || (this.Type == "SetAngle") || (this.Type == "ChangeDirection") || (this.Type == "Arreter") || (this.Type == "ClearForces") || (this.Type == "ChangeSprite") || (this.Type == "ChangeAnimation") || (this.Type == "SetAnimationName") || (this.Type == "AnimatableCapability::AnimatableBehavior::SetIndex"); _ = action
+        var action bool = (strings.HasPrefix(this.Type, "LevelSelector::LevelSelector::") && !strings.HasSuffix(this.Type, "::IsAnyLevelChosen")) || this.OrbitDefaults != (*GDInstruction_NO_ORBIT_Access()) || (this.Type == "ObjectStack::ObjectStack::AddOnTop") || (this.Type == "ObjectStack::ObjectStack::Remove") || (this.Type == "ObjectStack::ObjectStack::Clear") || strings.HasPrefix(this.Type, "Recolorizer::") || (this.Type == "PlayingCard::PlayingCard::SetCardId") || (this.Type == "GamepadTester::GamepadTester::SetPlayerId") || (this.Type == "CancellableDraggable::CancellableDraggable::CancelLastDragging") || (this.Type == "CancellableDraggable::CancellableDraggable::CancelLastDraggingS") || (this.Type == "Sticker::Sticker::Unstick") || (this.Type == "ObjectStack::ObjectStack::MoveInto") || (this.Type == "ObjectStack::ObjectStack::Shuffle") || (this.Type == "ThreeDFlip::ThreeDFlip::Flip") || (this.Type == "Territory::Territory::Initialize") || (this.Type == "PathPainter::PathPainter::Abort") || (this.Type == "PathPainter::PathPainter::Reset") || (this.Type == "PathPainter::PathPainter::DrawPathOnField") || (this.Type == "SpriteToggleSwitch::SpriteToggleSwitch::ToggleChecked") || (strings.HasPrefix(this.Type, "Turret::Turret::") && !(this.Type == "Turret::Turret::IsMoving")) || (this.Type == "ThreeDFlip::ThreeDFlip::FlipToSecond") || (strings.HasPrefix(this.Type, "Flash::Flash") && !strings.HasSuffix(this.Type, "::IsFlashing")) || (this.Type == "ObjectSpawner::ObjectSpawner::SetSpawnerCapacity") || strings.HasPrefix(this.Type, "VideoAction::") || (this.Type == "ObjectSpawner::ObjectSpawner::SetSpawnPeriod") || (this.Type == "ObjectSpawner::ObjectSpawner::SpawnObject") || (strings.HasPrefix(this.Type, "MarchingSquares::MarchingSquaresBehavior::") && !strings.HasSuffix(this.Type, "::ContainsPoint") && !strings.HasSuffix(this.Type, "::CheckFieldValue") && !strings.HasSuffix(this.Type, "::CheckFillOutside")) || strings.HasPrefix(this.Type, "PrimitiveDrawing::") || (strings.HasPrefix(this.Type, "Physics2::Add") && strings.Contains(this.Type, "Joint")) || (this.Type == "Physics2::SetFixedRotation") || (this.Type == "Physics2::SetDynamic") || (this.Type == "Physics2::ApplyImpulse") || (this.Type == "Physics2::ApplyForceTowardPosition") || (this.Type == "Physics2::SetStatic") || (this.Type == "Physics2::LinearVelocityX") || (this.Type == "Physics2::LinearVelocityY") || (this.Type == "Physics2::LinearVelocityAngle") || (this.Type == "Physics2::LinearDamping") || (this.Type == "Physics2::ApplyForce") || (this.Type == "Physics2::ApplyImpulseTowardPosition") || (this.Type == "Physics2::ApplyPolarImpulse") || (this.Type == "Physics2::ApplyPolarForce") || (this.Type == "Physics2::ApplyTorque") || (this.Type == "ModVarObjet") || (this.Type == "OpacityCapability::OpacityBehavior::SetValue") || (this.Type == "Player::PlayerBehavior::PutBomb") || (this.Type == "Player::PlayerBehavior::AllowToWalkOnBomb") || (this.Type == "Player::PlayerBehavior::SeparateFromBomb") || (this.Type == "PauseObjectTimer") || (this.Type == "UnPauseObjectTimer") || (this.Type == "RemoveObjectTimer") || (this.Type == "Delete") || (this.Type == "ResetObjectTimer") || (this.Type == "SetNumberObjectVariable") || (this.Type == "Tween::TweenBehavior::AddObjectPositionTween2") || (this.Type == "Tween::TweenBehavior::AddObjectOpacityTween2") || (this.Type == "Tween::AddObjectOpacityTween") || (this.Type == "Tween::AddObjectScaleTween") || (this.Type == "Tween::AddObjectAngleTween") || (this.Type == "Tween::AddObjectPositionTween") || (this.Type == "Tween::AddObjectPositionXTween") || (this.Type == "Tween::AddObjectPositionYTween") || (this.Type == "Tween::TweenBehavior::AddObjectPositionXTween2") || (this.Type == "Tween::TweenBehavior::AddObjectPositionYTween2") || (this.Type == "Tween::TweenBehavior::AddObjectScaleTween2") || (this.Type == "SetCenter") || (this.Type == "SetCenterX") || (this.Type == "SetCenterY") || (this.Type == "FlippableCapability::FlippableBehavior::FlipY") || (this.Type == "FlippableCapability::FlippableBehavior::FlipX") || (this.Type == "SpriteMultitouchJoystick::SpriteMultitouchJoystick::TeleportAndPress") || (this.Type == "SpriteMultitouchJoystick::SpriteMultitouchJoystick::ActivateControl") || (this.Type == "ActivateBehavior") || strings.HasPrefix(this.Type, "TopDownMovementBehavior::Simulate") || (this.Type == "AdvancedJump::HorizontalDash::SimulateDashKey") || (this.Type == "AdvancedJump::DiveDash::SimulateDiveKey") || strings.HasPrefix(this.Type, "HedgehogPlatformer::HedgehogCharacter::Simulate") || (this.Type == "HedgehogPlatformer::HedgehogCharacterRolling::SimulateSpindashOrJumpKey") || (this.Type == "PlatformBehavior::SimulateLeftKey") || (this.Type == "PlatformBehavior::SimulateRightKey") || (this.Type == "PlatformBehavior::SimulateJumpKey") || (this.Type == "PlatformBehavior::SimulateUpKey") || (this.Type == "PlatformBehavior::SimulateDownKey") || (this.Type == "PlatformBehavior::SimulateLadderKey") || (this.Type == "TextContainerCapability::TextContainerBehavior::SetValue") || (this.Type == "TextInput::TextInputObject::SetText") || (this.Type == "TextObject::String") || (this.Type == "EnableEffect") || (this.Type == "SetEffectStringParameter") || (this.Type == "SetEffectDoubleParameter") || (this.Type == "SnapToGrid::SnapObjectToVirtualGrid") || (this.Type == "SetStringObjectVariable") || (this.Type == "SetBooleanObjectVariable") || (this.Type == "SetObjectVariableAsBoolean") || (this.Type == "Sticker::Sticker::Stick") || (this.Type == "ToggleObjectVariableAsBoolean") || (this.Type == "PushStringToObjectVariable") || (this.Type == "PushNumberToObjectVariable") || (this.Type == "ObjectVariableRemoveAt") || (this.Type == "PlatformBehavior::SetCanJump") || (this.Type == "PlatformBehavior::JumpSpeed") || (this.Type == "PlatformBehavior::SimulateControl") || (this.Type == "PlatformBehavior::JumpSustainTime") || (this.Type == "PlatformBehavior::Gravity") || (this.Type == "PlatformBehavior::MaxFallingSpeed") || (this.Type == "PlatformerTrajectory::PlatformerEvaluator::SetJumpHeight") || (this.Type == "PlatformerTrajectory::PlatformerEvaluator::DrawJump") || (this.Type == "SetX") || (this.Type == "SetY") || (this.Type == "Show") || (this.Type == "Hide") || (this.Type == "BehaviorRemapper::RemapForPlatformer::SetCustom") || (this.Type == "PauseAnimation") || (this.Type == "PlayAnimation") || (this.Type == "AnimatableCapability::AnimatableBehavior::PauseAnimation") || (this.Type == "AnimatableCapability::AnimatableBehavior::PlayAnimation") || (this.Type == "BBText::SetWrappingWidth") || (this.Type == "BBText::SetColor") || (this.Type == "TextObject::Text::SetFontSize") || (this.Type == "TextObject::Scale") || (this.Type == "TextObject::WrappingWidth") || (this.Type == "ResourceBar::ResourceBar::SetValue") || (this.Type == "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetValue") || (this.Type == "PanelSpriteContinuousBar::PanelSpriteContinuousBar::SetMaxValue") || (this.Type == "Tween::StopTween") || (this.Type == "Tween::TweenBehavior::AddObjectVariableTween3") || (this.Type == "Tween::TweenBehavior::AddObjectOpacityTween3") || (strings.HasPrefix(this.Type, "AbilityBar::AbilityBar::") && !strings.HasSuffix(this.Type, "::WasTriggered")) || (this.Type == "ScoreCounter::ScoreCounter::SetScore") || (this.Type == "PanelSpriteButton::PanelSpriteButton::SetLabelText") || (this.Type == "PanelSpriteButton::PanelSpriteButton::SetOpacity") || (this.Type == "PanelSpriteButton::PanelSpriteButton::Activate") || (this.Type == "TopDownMovementBehavior::MaxSpeed") || (this.Type == "TopDownMovementBehavior::Deceleration") || strings.HasPrefix(this.Type, "TileMap::Set") || (this.Type == "TopDownMovementBehavior::IgnoreDefaultControls") || (this.Type == "ChangeLayer") || (this.Type == "ChangeScaleWidth") || (this.Type == "ChangeScaleHeight") || (this.Type == "SetXY") || (this.Type == "MettreXY") || (this.Type == "MettreX") || (this.Type == "MettreY") || (this.Type == "Health::Health::Hit") || (this.Type == "Health::Health::SetHealth") || (this.Type == "MagneticEffect::MagneticEffect::Attraction") || (this.Type == "MagneticEffect::MagneticEffect::StopAttraction") || (strings.HasPrefix(this.Type, "RectangleMovement::RectangleMovement::") && !strings.Contains(this.Type, "::Is")) || (this.Type == "CurvedMovement::SpeedPathMovement::SetPath") || (this.Type == "CurvedMovement::SpeedPathMovement::SetPositionOnPath") || (this.Type == "CurvedMovement::SpeedPathMovement::AccelarateAt") || (this.Type == "AddForceVers") || (this.Type == "AddForceTowardObject") || (this.Type == "PutAroundPosition") || (this.Type == "PutAroundObject") || (this.Type == "AddForceAL") || (this.Type == "AddForceXY") || (this.Type == "ChangeScale") || (this.Type == "ChangePlan") || (this.Type == "SetZOrder") || (this.Type == "AnimatableCapability::AnimatableBehavior::SetSpeedScale") || (this.Type == "SpineObject::SpineObject::SetAnimation") || (this.Type == "ChangeAnimationSpeedScale") || (this.Type == "PlatformBehavior::MaxSpeed") || (this.Type == "FlipX") || (this.Type == "AnimatableCapability::AnimatableBehavior::SetName") || strings.HasPrefix(this.Type, "Bounce::Bounce::BounceOff") || (this.Type == "SpriteToggleSwitch::SpriteToggleSwitch::SetChecked") || (this.Type == "DraggablePhysics::DraggablePhysics::SetMaxForce") || (this.Type == "DraggablePhysics::DraggablePhysics::SetMouseButton") || (this.Type == "DraggablePhysics::DraggablePhysics::SetFrequency") || (this.Type == "DraggablePhysics::DraggablePhysics::SetDamping") || (this.Type == "DraggablePhysics::DraggablePhysics::ReleaseDrag") || (this.Type == "PanelSpriteSlider::PanelSpriteSlider::SetValue") || (this.Type == "PanelSpriteSlider::PanelSpriteSlider::Activate") || (this.Type == "ScalableCapability::ScalableBehavior::SetX") || (this.Type == "ScalableCapability::ScalableBehavior::SetY") || (this.Type == "ResizableCapability::ResizableBehavior::SetWidth") || (this.Type == "ResizableCapability::ResizableBehavior::SetHeight") || (this.Type == "FaceForward::FaceForward::SetRotationSpeed") || (this.Type == "Checkbox::Checkbox::SetChecked") || (this.Type == "DraggableSliderControl::DraggableSliderControl::SetValue") || (this.Type == "DraggableSliderControl::DraggableSliderControl::SetValueMax") || (this.Type == "BitmapText::SetTint") || (this.Type == "BitmapText::BitmapTextObject::SetText") || (this.Type == "BitmapText::BitmapTextObject::SetOpacity") || (this.Type == "ScalableCapability::ScalableBehavior::SetValue") || (this.Type == "ChangeColor") || (this.Type == "Opacity") || (this.Type == "Rotate") || (this.Type == "RotateTowardPosition") || (this.Type == "TourneVersPos") || (this.Type == "TourneVers") || (this.Type == "MultitouchJoystick::MultitouchJoystick::ActivateJoystick") || (this.Type == "RotateTowardAngle") || (this.Type == "TiledUnitsBar::TiledUnitsBar::SetValue") || (this.Type == "TiledSpriteObject::Width") || (this.Type == "TiledSpriteObject::SetOpacity") || (this.Type == "TiledSpriteObject::XOffset") || (this.Type == "TiledSpriteObject::YOffset") || (this.Type == "SeparateFromObjects") || (this.Type == "AddForceTowardPosition") || (this.Type == "PathfindingBehavior::MaxSpeed") || (this.Type == "PathfindingBehavior::SetDestination") || (this.Type == "NavMeshPathfinding::MoveTo") || (this.Type == "CharacterMovement::ChooseAnimationDirection") || (this.Type == "DrawPathfinding::DrawPathfinding::DrawPathfinding") || (this.Type == "SetAngle") || (this.Type == "ChangeDirection") || (this.Type == "Arreter") || (this.Type == "ClearForces") || (this.Type == "ChangeSprite") || (this.Type == "ChangeAnimation") || (this.Type == "SetAnimationName") || (this.Type == "AnimatableCapability::AnimatableBehavior::SetIndex"); _ = action
         var end int = this.Selection.Size(); _ = end
         for this.Selected = 0; this.Selected < end; this.Selected++ {
             var layer IGDGameLayer = func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
@@ -3292,29 +4195,35 @@ func (this *GDInstruction) Objects(name string, index int, picked []IGDGameLayer
 
 // throws Exception
 func (this *GDInstruction) Test(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         if ("GamepadTester::GamepadTester::PlayerId" == this.Type) {
-            return len(layer.GDGameLayer_().GamepadTester) > 0 && this.Matches(layer.GDGameLayer_().GamepadTester[0].Player, 1)
+            return len(layer.GDGameLayer_().GamepadTester) > 0 && this.Matches(float64(layer.GDGameLayer_().GamepadTester[0].Player), 1)
         }
         if ("ResizableCapability::ResizableBehavior::Width" == this.Type) {
-            return this.Matches(float64(func() int { if layer.GDGameLayer_().StrokeSurface == GDStrokeSurface_EMPTY { return layer.GDGameLayer_().GdObject.GDObject_().Width }; return layer.GDGameLayer_().StrokeSurface.Width() }()), 2)
+            return this.Matches(float64(func() int { if layer.GDGameLayer_().StrokeSurface == (*GDStrokeSurface_EMPTY_Access()) { return layer.GDGameLayer_().GdObject.GDObject_().Width }; return layer.GDGameLayer_().StrokeSurface.Width() }()), 2)
         }
         if ("ResizableCapability::ResizableBehavior::Height" == this.Type) {
-            return this.Matches(float64(func() int { if layer.GDGameLayer_().StrokeSurface == GDStrokeSurface_EMPTY { return layer.GDGameLayer_().GdObject.GDObject_().Height }; return layer.GDGameLayer_().StrokeSurface.Height() }()), 2)
+            return this.Matches(float64(func() int { if layer.GDGameLayer_().StrokeSurface == (*GDStrokeSurface_EMPTY_Access()) { return layer.GDGameLayer_().GdObject.GDObject_().Height }; return layer.GDGameLayer_().StrokeSurface.Height() }()), 2)
         }
         if strings.HasPrefix(this.Type, "PathPainter::PathPainter::") {
             if !this.State.FieldPaths.ContainsKey(layer) {
                 return false
             }
             var path *GDFieldPath = Java_CollectionValue[*GDFieldPath](this.State.FieldPaths.Get(layer)); _ = path
-            var x float64 = this.Number("CursorX()"); _ = x
-            var y float64 = this.Number("CursorY()"); _ = y
+            var x float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number("CursorX()"); _ = x
+            var y float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number("CursorY()"); _ = y
             if path.Step(this.State.FrameIndex(), this.State.PointerDown("Left"), x, y) {
                 path.Display(layer, x, y)
             }
             if strings.HasSuffix(this.Type, "::HasIntersectionWithBall") {
                 var fields *ArrayList = NewArrayList(); _ = fields
-                this.Collect(this.P(2), fields)
-                /* Otherwise - statement - ForEachStmt */
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), fields)
+                for field := range Java_DesktopRange[IGDGameLayer](fields) { _ = field;
+                    if !field.IsDestroyed() && path.Intersects(field.GDGameLayer_().Field, x, y) {
+                        return true
+                    }
+                }
                 return false
             }
             return path.Condition(this.Type)
@@ -3380,13 +4289,32 @@ func (this *GDInstruction) Test(layer IGDGameLayer) bool {
         }
         if ("ObjectStack::Contains" == this.Type) || ("ObjectStack::ContainsAt" == this.Type) || ("ObjectStack::HasOnTop" == this.Type) || ("ObjectStack::ContainsBetween" == this.Type) {
             var owners *ArrayList = NewArrayList(); _ = owners
-            this.Collect(this.P(1), owners)
-            /* Otherwise - statement - ForEachStmt */
+            JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), owners)
+            for candidate := range Java_DesktopRange[IGDGameLayer](this.Context) { _ = candidate;
+                if candidate != nil && owners.Contains(candidate) {
+                    owners.Clear()
+                    owners.Add(candidate)
+                    break
+                }
+            }
             var interval bool = (this.Type == "ObjectStack::ContainsBetween"); _ = interval
             var at bool = (this.Type == "ObjectStack::ContainsAt"); _ = at
             var low int = func() int { if interval || at { return int(this.N(4)) }; return 0 }(); _ = low
             var high int = func() int { if interval { return int(this.N(5)) }; return func() int { if at { return low }; return Integer_MAX_VALUE }() }(); _ = high
-            /* Otherwise - statement - ForEachStmt */
+            for owner := range Java_DesktopRange[IGDGameLayer](owners) { _ = owner;
+                var stack *ArrayList = this.State.Stack(owner); _ = stack
+                var position int = stack.IndexOf(layer); _ = position
+                if position < 0 {
+                    continue
+                }
+                if (this.Type == "ObjectStack::HasOnTop") {
+                    if position == stack.Size() - 1 {
+                        return true
+                    }
+                } else if position >= low && position <= high {
+                    return true
+                }
+            }
             return false
         }
         if ("ThreeDFlip::ThreeDFlip::IsFlipped" == this.Type) {
@@ -3429,13 +4357,13 @@ func (this *GDInstruction) Test(layer IGDGameLayer) bool {
             args[2] = this.P(1)
             var others *ArrayList = NewArrayList(); _ = others
             for p := int(2); p < len(this.Parameters); p++ {
-                this.Collect(this.P(p), others)
-                args[p + 1] = func() string { if others.IsEmpty() { return this.S(p) }; return others.Get(0) }()
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(p), others)
+                args[p + 1] = func() any { if others.IsEmpty() { return this.S(p) }; return Java_CollectionValue[IGDGameLayer](others.Get(0)) }()
             }
             node.ProcessExtensionParams(args, make([]int, len(args)), make([]int64, len(args)), make([]float32, len(args)))
             var result any = node.GetReturnValue(); _ = result
             if func() bool { _, ok := any(result).(string); return ok }() && len(this.Parameters) >= 4 {
-                return GDInstructionOperands_Compare(strings.Compare((func() string { value := any(result); if value == nil { var zero string; return zero }; return value.(string) }()), this.S(3)), this.P(2), 0)
+                return GDInstructionOperands_Compare(float64(strings.Compare((func() string { value := any(result); if value == nil { var zero string; return zero }; return value.(string) }()), this.S(3))), this.P(2), 0.0)
             }
             if Java_IsNumber(result) && len(this.Parameters) >= 4 && (("=" == this.P(2)) || ("!=" == this.P(2)) || strings.HasPrefix(this.P(2), "<") || strings.HasPrefix(this.P(2), ">")) {
                 return this.Matches(Java_NumberDoubleValue((func() any { value := any(result); if value == nil { var zero any; return zero }; return value.(any) }())), 2)
@@ -3479,9 +4407,13 @@ func (this *GDInstruction) Test(layer IGDGameLayer) bool {
                 return this.State.TopDown.Moving(layer) || layer.GetVelocityProperties().GetVelocityXBasicDecimalP().GetUnscaled() != 0 || layer.GetVelocityProperties().GetVelocityYBasicDecimalP().GetUnscaled() != 0
             case "Distance":
                 var distanceTargets *ArrayList = NewArrayList(); _ = distanceTargets
-                this.Collect(this.P(1), distanceTargets)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), distanceTargets)
                 var limit float64 = this.N(2); _ = limit
-                /* Otherwise - statement - ForEachStmt */
+                for otherLayer := range Java_DesktopRange[IGDGameLayer](distanceTargets) { _ = otherLayer;
+                    if layer != otherLayer && !otherLayer.IsDestroyed() && math.Hypot(float64(otherLayer.GDGameLayer_().GdObject.CenterX() - anyType.CenterX()), float64(otherLayer.GDGameLayer_().GdObject.CenterY() - anyType.CenterY())) < limit {
+                        return true
+                    }
+                }
                 return false
             case "ZOrder", "Plan":
                 return this.Matches(float64(anyType.GDObject_().ZOrder - anyType.GDObject_().PlacementDepthBase), 1)
@@ -3535,10 +4467,18 @@ func (this *GDInstruction) Test(layer IGDGameLayer) bool {
                         return anyType.GDObject_().Video.ToggleRequested(false)
                     }
                     var videoControls *ArrayList = NewArrayList(); _ = videoControls
-                    this.Collect(this.P(1), videoControls)
-                    /* Otherwise - statement - ForEachStmt */
-                    this.Collect(this.P(2), videoControls)
-                    /* Otherwise - statement - ForEachStmt */
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), videoControls)
+                    for button := range Java_DesktopRange[IGDGameLayer](videoControls) { _ = button;
+                        if this.State.Clicked(button) {
+                            return anyType.GDObject_().Video.ToggleRequested(true)
+                        }
+                    }
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), videoControls)
+                    for control := range Java_DesktopRange[IGDGameLayer](videoControls) { _ = control;
+                        if this.State.Clicked(control) {
+                            return anyType.GDObject_().Video.ToggleRequested(false)
+                        }
+                    }
                     return anyType.GDObject_().Video.ToggleRequested(this.State.Clicked(layer))
                 }
             fallthrough
@@ -3574,9 +4514,9 @@ func (this *GDInstruction) Test(layer IGDGameLayer) bool {
             case "TextInput::TextInputObject::Focused":
                 return layer.GetDimensionalBehavior().GetAnimationBehavior().HasFocus()
             case "CompareObjectText", "TextInput::TextInputObject::Text":
-                return GDInstructionOperands_Compare(strings.Compare(layer.Text(), this.S(2)), this.P(1), 0)
+                return GDInstructionOperands_Compare(float64(strings.Compare(layer.Text(), this.S(2))), this.P(1), 0.0)
             case "TextContainerCapability::TextContainerBehavior::Value":
-                return GDInstructionOperands_Compare(strings.Compare(layer.Text(), this.S(3)), this.P(2), 0)
+                return GDInstructionOperands_Compare(float64(strings.Compare(layer.Text(), this.S(3))), this.P(2), 0.0)
             case "VarObjet":
                 if strings.Contains(this.P(3), ".Variable(") || func() bool { _, ok := any(this.Variables.Get(anyType, this.P(1))).(string); return ok }() {
                     return this.Matches(this.NumericVariable(anyType, this.P(1)), 2)
@@ -3586,8 +4526,8 @@ func (this *GDInstruction) Test(layer IGDGameLayer) bool {
                 var objectNumber any = this.Variables.Get(anyType, this.P(1)); _ = objectNumber
                 return this.Matches(func() float64 { if Java_IsNumber(objectNumber) { return Java_NumberDoubleValue((func() any { value := any(objectNumber); if value == nil { var zero any; return zero }; return value.(any) }())) }; return 0.0 }(), 2)
             case "StringObjectVariable":
-                var value string = func() string { if this.Variables.Has(anyType, this.P(1)) { return fmt.Sprint(this.Variables.Get(anyType, this.P(1))) }; return "" }(); _ = value
-                return GDInstructionOperands_Compare(strings.Compare(value, this.S(3)), this.P(2), 0)
+                var value string = func() string { if this.Variables.Has(anyType, this.P(1)) { return JavaDesktopString(this.Variables.Get(anyType, this.P(1))) }; return "" }(); _ = value
+                return GDInstructionOperands_Compare(float64(strings.Compare(value, this.S(3))), this.P(2), 0.0)
             case "IsEffectEnabled":
                 var effect string = this.S(1); _ = effect
                 return anyType.HasEffect(effect) && !("false" == this.State.Effects(layer).Get(effect))
@@ -3653,14 +4593,14 @@ func (this *GDInstruction) Test(layer IGDGameLayer) bool {
                 return this.Matches(math.Hypot(float64(this.State.Physics().Velocity(layer, true).(float64)), float64(this.State.Physics().Velocity(layer, false).(float64))), 2)
             case "Physics2::CollisionStarted", "Physics2::Collision":
                 var colliders *ArrayList = NewArrayList(); _ = colliders
-                this.Collect(this.P(2), colliders)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), colliders)
                 return this.State.Physics().Touching(layer, colliders, ("Physics2::CollisionStarted" == this.Type))
             case "CollisionPoint":
                 return this.State.Platforms.Contains(layer, int(int64(math.Floor(float64(this.N(1) + this.OriginX * float64(max(anyType.GDObject_().ScaleX, -(anyType.GDObject_().ScaleX)))) + 0.5))), int(int64(math.Floor(float64(this.N(2) + this.OriginY * float64(max(anyType.GDObject_().ScaleY, -(anyType.GDObject_().ScaleY)))) + 0.5))))
             case "SpineObject::SpineObject::Animation":
-                return GDInstructionOperands_Compare(anyType.GDObject_().AnimationMixingDuration, this.P(1), float32(this.N(2)))
+                return GDInstructionOperands_Compare(float64(anyType.GDObject_().AnimationMixingDuration), this.P(1), float64(float32(this.N(2))))
             case "AnimatableCapability::AnimatableBehavior::Name":
-                return GDInstructionOperands_Compare(strings.Compare(anyType.GetAnimationFromIndex(anyType.GDObject_().Animation), this.S(3)), this.P(2), 0)
+                return GDInstructionOperands_Compare(float64(strings.Compare(anyType.GetAnimationFromIndex(anyType.GDObject_().Animation), this.S(3))), this.P(2), 0.0)
             case "AnimationName":
                 return (this.S(1) == anyType.GetAnimationFromIndex(anyType.GDObject_().Animation))
             case "SourisSurObjet", "IsCursorOnObject":
@@ -3670,8 +4610,8 @@ func (this *GDInstruction) Test(layer IGDGameLayer) bool {
             case "AnimationEnded", "AnimationEnded2":
                 return layer.HasAnimationEnded()
             case "AngleOfDisplacement", "IsTotalForceAngleAround":
-                var vx float64 = layer.GetVelocityProperties().GetVelocityXBasicDecimalP().GetUnscaled(); _ = vx
-                var vy float64 = layer.GetVelocityProperties().GetVelocityYBasicDecimalP().GetUnscaled(); _ = vy
+                var vx float64 = float64(layer.GetVelocityProperties().GetVelocityXBasicDecimalP().GetUnscaled()); _ = vx
+                var vy float64 = float64(layer.GetVelocityProperties().GetVelocityYBasicDecimalP().GetUnscaled()); _ = vy
                 var angle float64 = func() float64 { if this.State.EventForces.Speed(layer) > 0.0 { return this.State.EventForces.Angle(layer) }; return (float64(math.Atan2(float64(vy), float64(vx))) * 180 / math.Pi) }(); _ = angle
                 if ("AngleOfDisplacement" == this.Type) {
                     return max(this.N(1) - (func() float64 { if angle < 0.0 { return angle + 360.0 }; return angle }()), -(this.N(1) - (func() float64 { if angle < 0.0 { return angle + 360.0 }; return angle }()))) < this.N(2) / 2.0
@@ -3685,6 +4625,8 @@ func (this *GDInstruction) Test(layer IGDGameLayer) bool {
 
 
 func GDInstruction_Around(angle float64, target float64, tolerance float64) bool {
+GDInstruction_EnsureInitialized()
+
         return max(math.Remainder(float64(angle - target), float64(360)), -(math.Remainder(float64(angle - target), float64(360)))) <= tolerance
 }
 
@@ -3711,19 +4653,19 @@ func (this *GDInstruction) CenterPosition(position int, size int, op int) int {
 
 // throws Exception
 func (this *GDInstruction) Reflect(factory *GDExtensionObjectList) bool {
-        this.Collect(this.P(5), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(5), this.Selection)
         if this.Selection.IsEmpty() {
             return false
         }
-        var surface int = func() IGDGameLayer { value := any(this.Selection.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GetYP(); _ = surface
-        this.Collect(this.P(2), this.Selection)
+        var surface int = Java_CollectionValue[IGDGameLayer](this.Selection.Get(0)).GetYP(); _ = surface
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), this.Selection)
         for this.Selected = 0; this.Selected < this.Selection.Size(); this.Selected++ {
             var source IGDGameLayer = func() IGDGameLayer { value := any(this.Selection.Get(this.Selected)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = source
             if source.IsDestroyed() {
                 continue
             }
             if !this.State.Reflections.ContainsKey(source) {
-                this.State.Reflections.Put(source, NewHashMap())
+                this.State.Reflections.Put(source, NewJavaTypedMap[string, IGDGameLayer]())
             }
             var copies *JavaTypedMap[string, IGDGameLayer] = Java_CollectionValue[*JavaTypedMap[string, IGDGameLayer]](this.State.Reflections.Get(source)); _ = copies
             var target string = this.P(1); _ = target
@@ -3735,7 +4677,7 @@ func (this *GDInstruction) Reflect(factory *GDExtensionObjectList) bool {
             var mirror IGDGameLayer = Java_CollectionValue[IGDGameLayer](copies.Get(target)); _ = mirror
             if ("yes" == this.P(8)) || ("true" == this.P(8)) {
                 mirror.SetDestroyed(true)
-                copies.Remove(target)
+                copies.Hashtable.Remove(target)
                 continue
             }
             mirror.SetVisible(source.IsVisible() && float64(y) >= float64(source.GetYP()) + this.N(9))
@@ -3747,9 +4689,69 @@ func (this *GDInstruction) Reflect(factory *GDExtensionObjectList) bool {
 
 // throws Exception
 func (this *GDInstruction) Bounce(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         var obstacles *ArrayList = NewArrayList(); _ = obstacles
-        this.Collect(this.P(2), obstacles)
-        /* Otherwise - statement - ForEachStmt */
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), obstacles)
+        for obstacle := range Java_DesktopRange[IGDGameLayer](obstacles) { _ = obstacle;
+            if obstacle == layer || obstacle.IsDestroyed() {
+                continue
+            }
+            if obstacle.GDGameLayer_().Field != (*GDMarchingField_EMPTY_Access()) {
+                var shift []float64 = make([]float64, 2); _ = shift
+                if !GDInstruction_FieldContact(obstacle.GDGameLayer_().Field, layer, shift) {
+                    continue
+                }
+                var horizontal bool = shift[0] != 0.0; _ = horizontal
+                var sign int = func() int { if (func() float64 { if horizontal { return shift[0] }; return shift[1] }()) < 0.0 { return -1 }; return 1 }(); _ = sign
+                if horizontal {
+                    var value int64 = layer.GetVelocityProperties().GetVelocityXBasicDecimalP().GetUnscaled(); _ = value
+                    layer.GetVelocityProperties().GetVelocityXBasicDecimalP().Setint(sign * int(max(value, -(value))))
+                } else {
+                    var value int64 = layer.GetVelocityProperties().GetVelocityYBasicDecimalP().GetUnscaled(); _ = value
+                    layer.GetVelocityProperties().GetVelocityYBasicDecimalP().Setint(sign * int(max(value, -(value))))
+                }
+                this.State.EventForces.Reflect(layer, horizontal, sign)
+                layer.SetPosition(layer.GetXP() + int(shift[0]), layer.GetYP() + int(shift[1]), layer.GetZP())
+                layer.GDGameLayer_().GdObject.GDObject_().ForceAngle = layer.LinearVelocityAngle()
+                layer.UpdateGDObject(0)
+                break
+            }
+            if obstacle.GDGameLayer_().GdObject.GDObject_().OrbitSurface && int(layer.GDGameLayer_().GdObject.Angle()) == 0 && this.State.EventForces.Speed(layer) > 0.0 && (this.Type == "Bounce::Bounce::BounceOff") {
+                var contact []float64 = make([]float64, 3); _ = contact
+                if !GDInstruction_OrbitContact(obstacle.GDGameLayer_().GdObject, layer.GDGameLayer_().GdObject, contact) {
+                    continue
+                }
+                this.State.EventForces.ReflectNormal(layer, contact[0], contact[1])
+                layer.SetPosition(layer.GetXP() + int(int64(math.Floor(float64(contact[0] * contact[2]) + 0.5))), layer.GetYP() + int(int64(math.Floor(float64(contact[1] * contact[2]) + 0.5))), layer.GetZP())
+                layer.UpdateGDObject(0)
+                break
+            }
+            var dx int = min(layer.GetX2(), obstacle.GetX2()) - max(layer.GetXP(), obstacle.GetXP()); _ = dx
+            var dy int = min(layer.GetY2(), obstacle.GetY2()) - max(layer.GetYP(), obstacle.GetYP()); _ = dy
+            if dx < 0 || dy < 0 {
+                continue
+            }
+            var horizontal bool = strings.HasSuffix(this.Type, "Horizontally") || (!strings.HasSuffix(this.Type, "Vertically") && dx < dy); _ = horizontal
+            var x int = layer.GetXP(); _ = x
+            var y int = layer.GetYP(); _ = y
+            if horizontal {
+                var sign int = func() int { if x + layer.GetX2() < obstacle.GetXP() + obstacle.GetX2() { return -1 }; return 1 }(); _ = sign
+                var value int64 = layer.GetVelocityProperties().GetVelocityXBasicDecimalP().GetUnscaled(); _ = value
+                layer.GetVelocityProperties().GetVelocityXBasicDecimalP().Setint(sign * int(max(value, -(value))))
+                this.State.EventForces.Reflect(layer, true, sign)
+                layer.SetPosition(x + sign * (dx + 1), y, layer.GetZP())
+            } else {
+                var sign int = func() int { if y + layer.GetY2() < obstacle.GetYP() + obstacle.GetY2() { return -1 }; return 1 }(); _ = sign
+                var value int64 = layer.GetVelocityProperties().GetVelocityYBasicDecimalP().GetUnscaled(); _ = value
+                layer.GetVelocityProperties().GetVelocityYBasicDecimalP().Setint(sign * int(max(value, -(value))))
+                this.State.EventForces.Reflect(layer, false, sign)
+                layer.SetPosition(x, y + sign * (dy + 1), layer.GetZP())
+            }
+            layer.GDGameLayer_().GdObject.GDObject_().ForceAngle = layer.LinearVelocityAngle()
+            layer.UpdateGDObject(0)
+            break
+        }
 }
 
 
@@ -3780,21 +4782,25 @@ func (this *GDInstruction) Spawn(index int, picked []IGDGameLayer, target *GDExt
 
 
 func GDInstruction_MoveStackRange(destination *ArrayList, height int, source *ArrayList, lower int, upper int) {
+GDInstruction_EnsureInitialized()
+
         var first int = max(0, lower); _ = first
         var last int = min(upper, source.Size() - 1); _ = last
         if first > last {
             return
         }
         var position int = func() int { if height < 0 { return max(0, destination.Size() + height) }; return min(height, destination.Size()) }(); _ = position
-        var moved *ArrayList = NewArrayList(source.SubList(first, last + 1)); _ = moved
-        source.SubList(first, last + 1).Clear()
-        destination.AddAll(min(position, destination.Size()), moved)
+        var moved *ArrayList = NewArrayList(Java_SubList(source, first, last + 1)); _ = moved
+        Java_SubList(source, first, last + 1).Clear()
+        Java_ListInsertAll(destination, min(position, destination.Size()), moved)
 }
 
 
 // throws Exception
 func (this *GDInstruction) Change(layer IGDGameLayer) {
-        if layer.GDGameLayer_().StrokeSurface != GDStrokeSurface_EMPTY && strings.HasPrefix(this.Type, "PrimitiveDrawing::") {
+layer = JavaDesktopDynamic(layer)
+
+        if layer.GDGameLayer_().StrokeSurface != (*GDStrokeSurface_EMPTY_Access()) && strings.HasPrefix(this.Type, "PrimitiveDrawing::") {
             var surface *GDStrokeSurface = layer.GDGameLayer_().StrokeSurface; _ = surface
             switch this.Type {
                 case "PrimitiveDrawing::Drawer::ClearShapes":
@@ -3823,7 +4829,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                     break
             }
         }
-        if this.FieldCellWidth > 0 && layer.GDGameLayer_().Field == GDMarchingField_EMPTY {
+        if this.FieldCellWidth > 0 && layer.GDGameLayer_().Field == (*GDMarchingField_EMPTY_Access()) {
             layer.InitField(this.Util.SceneWindowWidth(), this.Util.SceneWindowHeight(), this.FieldCellWidth, this.FieldCellHeight)
             layer.GDGameLayer_().Field.SetInterpolated(true)
             layer.GDGameLayer_().Field.SetFill(255, 255, 255, 255)
@@ -3863,27 +4869,33 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
             case "ObjectStack::ObjectStack::MoveInto":
                 {
                     var sources *ArrayList = NewArrayList(); _ = sources
-                    this.Collect(this.P(3), sources)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(3), sources)
                     var height int = int(this.N(2)); _ = height
                     var lower int = int(this.N(5)); _ = lower
                     var upper int = int(this.N(6)); _ = upper
-                    /* Otherwise - statement - ForEachStmt */
+                    for source := range Java_DesktopRange[IGDGameLayer](sources) { _ = source;
+                        GDInstruction_MoveStackRange(this.State.Stack(layer), height, this.State.Stack(source), lower, upper)
+                    }
                     break
                 }
             fallthrough
             case "ObjectStack::ObjectStack::AddOnTop":
                 var additions *ArrayList = NewArrayList(); _ = additions
-                this.Collect(this.P(2), additions)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), additions)
                 if this.NewestStackMember && additions.Size() > 1 {
-                    additions.SubList(0, additions.Size() - 1).Clear()
+                    Java_SubList(additions, 0, additions.Size() - 1).Clear()
                 }
                 var stack *ArrayList = this.State.Stack(layer); _ = stack
-                /* Otherwise - statement - ForEachStmt */
+                for addition := range Java_DesktopRange[IGDGameLayer](additions) { _ = addition;
+                    if !stack.Contains(addition) {
+                        stack.Add(addition)
+                    }
+                }
                 break
             case "ObjectStack::ObjectStack::Remove":
                 var removals *ArrayList = NewArrayList(); _ = removals
-                this.Collect(this.P(2), removals)
-                this.State.Stack(layer).RemoveAll(removals)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), removals)
+                Java_CollectionRemoveAll(this.State.Stack(layer), removals)
                 break
             case "ObjectStack::ObjectStack::Clear":
                 this.State.Stack(layer).Clear()
@@ -3894,7 +4906,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                     for i := int(cards.Size() - 1); i > 0; i-- {
                         var otherIndex int = int((rand.Float64() * float64((i + 1)))); _ = otherIndex
                         var card IGDGameLayer = Java_CollectionValue[IGDGameLayer](cards.Get(i)); _ = card
-                        cards.Set(i, cards.Get(otherIndex))
+                        cards.Set(i, Java_CollectionValue[IGDGameLayer](cards.Get(otherIndex)))
                         cards.Set(otherIndex, card)
                     }
                     break
@@ -3908,10 +4920,10 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 break
             case "ObjectSpawner::ObjectSpawner::SetSpawnerCapacity":
                 var owner *GDObjectSpawner = this.State.Spawner(layer); _ = owner
-                owner.Capacity = int(this.Adjusted(float64(owner.Capacity), 2))
+                owner.CapacityField = int(this.Adjusted(float64(owner.CapacityField), 2))
                 break
             case "ObjectSpawner::ObjectSpawner::SetSpawnPeriod":
-                this.State.Spawner(layer).Period = max(0.0, this.N(2))
+                this.State.Spawner(layer).PeriodField = max(0.0, this.N(2))
                 break
             case "ObjectSpawner::ObjectSpawner::SpawnObject":
                 this.State.Spawner(layer).Spawn(this.State, layer, this.SpawnTarget[0])
@@ -3946,9 +4958,13 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
             case "MarchingSquares::MarchingSquaresBehavior::MergeField":
                 {
                     var fields *ArrayList = NewArrayList(); _ = fields
-                    this.Collect(this.P(2), fields)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), fields)
                     var operation string = this.S(4); _ = operation
-                    /* Otherwise - statement - ForEachStmt */
+                    for field := range Java_DesktopRange[IGDGameLayer](fields) { _ = field;
+                        if !field.IsDestroyed() {
+                            layer.GDGameLayer_().Field.Merge(field.GDGameLayer_().Field, operation)
+                        }
+                    }
                     break
                 }
             fallthrough
@@ -3959,7 +4975,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 layer.GDGameLayer_().Field.Flood(this.N(2), this.N(3), this.N(4), this.N(5), func() float64 { if (len(this.P(6)) == 0) { return 0.0 }; return this.N(6) }(), strings.HasSuffix(this.Type, "::UpsidedownFloodFrom"))
                 break
             case "Territory::Territory::Initialize":
-                layer.GDGameLayer_().Field.InitializeTerritory(19)
+                layer.GDGameLayer_().Field.InitializeTerritory(19.0)
                 break
             case "PathPainter::PathPainter::DrawPathOnField":
                 {
@@ -3967,8 +4983,12 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                         break
                     }
                     var fields *ArrayList = NewArrayList(); _ = fields
-                    this.Collect(this.P(2), fields)
-                    /* Otherwise - statement - ForEachStmt */
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), fields)
+                    for field := range Java_DesktopRange[IGDGameLayer](fields) { _ = field;
+                        if !field.IsDestroyed() {
+                            this.State.FieldPaths.Get(layer).Deposit(field.GDGameLayer_().Field)
+                        }
+                    }
                     break
                 }
             fallthrough
@@ -3978,8 +4998,8 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                         break
                     }
                     var path *GDFieldPath = Java_CollectionValue[*GDFieldPath](this.State.FieldPaths.Get(layer)); _ = path
-                    var cursorX float64 = this.Number("CursorX()"); _ = cursorX
-                    var cursorY float64 = this.Number("CursorY()"); _ = cursorY
+                    var cursorX float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number("CursorX()"); _ = cursorX
+                    var cursorY float64 = JavaDesktopDynamic[IGDInstructionOperands](this).Number("CursorY()"); _ = cursorY
                     path.Reset(strings.HasSuffix(this.Type, "::Reset") && this.State.PointerDown("Left"), cursorX, cursorY)
                     path.Display(layer, cursorX, cursorY)
                     break
@@ -4056,7 +5076,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 layer.Control().Rectangle(int(this.N(1)) - shiftX, int(this.N(2)) - shiftY, int(this.N(3)) - shiftX, int(this.N(4)) - shiftY, layer.Control().Outline)
                 break
             case "PrimitiveDrawing::FillOpacity":
-                if layer.GDGameLayer_().Field != GDMarchingField_EMPTY {
+                if layer.GDGameLayer_().Field != (*GDMarchingField_EMPTY_Access()) {
                     layer.GDGameLayer_().Field.SetFillOpacity(int(this.Adjusted(float64(layer.GDGameLayer_().Field.FillOpacity()), 1)))
                 }
                 if func() bool { _, ok := any(layer.GDGameLayer_().PrimitiveDrawing).(*GDPrimitiveDrawing); return ok }() {
@@ -4065,7 +5085,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 }
                 break
             case "PrimitiveDrawing::OutlineColor", "PrimitiveDrawing::FillColor", "PrimitiveDrawing::LineV2", "PrimitiveDrawing::Line", "PrimitiveDrawing::Circle":
-                if layer.GDGameLayer_().Field != GDMarchingField_EMPTY && (this.Type == "PrimitiveDrawing::FillColor") {
+                if layer.GDGameLayer_().Field != (*GDMarchingField_EMPTY_Access()) && (this.Type == "PrimitiveDrawing::FillColor") {
                     layer.GDGameLayer_().Field.SetFillColor(GDRichText_Rgb(this.S(1)))
                     break
                 }
@@ -4088,7 +5108,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                     jointId = this.State.Physics().Gear(this)
                 } else {
                     var partners *ArrayList = NewArrayList(); _ = partners
-                    this.Collect(this.P(func() int { if ("Physics2::AddMotorJoint" == this.Type) { return 2 }; return 4 }()), partners)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(func() int { if ("Physics2::AddMotorJoint" == this.Type) { return 2 }; return 4 }()), partners)
                     if partners.IsEmpty() {
                         break
                     }
@@ -4107,7 +5127,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 break
             case "Physics2::AddRevoluteJoint":
                 if !this.State.Physics().Ready() {
-                    this.State.AfterSeconds(0, NewGDInstruction_Anonymous1(this))
+                    this.State.AfterSeconds(0.0, NewGDInstruction_Anonymous1(this))
                     break
                 }
                 var joint int = this.State.Physics().Pivot(layer, this.N(2), this.N(3), ("yes" == this.P(4)), this.N(5), this.N(6), this.N(7), ("yes" == this.P(8)), this.N(9), this.N(10)); _ = joint
@@ -4378,8 +5398,12 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
             case "PlatformerTrajectory::PlatformerEvaluator::DrawJump":
                 {
                     var jumpPainters *ArrayList = NewArrayList(); _ = jumpPainters
-                    this.Collect(this.P(2), jumpPainters)
-                    /* Otherwise - statement - ForEachStmt */
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), jumpPainters)
+                    for jumpPainter := range Java_DesktopRange[IGDGameLayer](jumpPainters) { _ = jumpPainter;
+                        if func() bool { _, ok := any(jumpPainter.GDGameLayer_().PrimitiveDrawing).(*GDPrimitiveDrawing); return ok }() {
+                            this.State.Platforms.DrawJump(layer, func() *GDPrimitiveDrawing { value := any(jumpPainter.GDGameLayer_().PrimitiveDrawing); if value == nil { var zero *GDPrimitiveDrawing; return zero }; return value.(*GDPrimitiveDrawing) }())
+                        }
+                    }
                     break
                 }
             fallthrough
@@ -4417,7 +5441,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
             fallthrough
             case "SetXY", "MettreXY":
                 if ("+" == this.P(1)) && ("+" == this.P(3)) {
-                    this.State.EventForces.MoveBy(layer, this.N(2), this.N(4), this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta)
+                    this.State.EventForces.MoveBy(layer, this.N(2), this.N(4), int64(this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta))
                     break
                 }
                 var nextX int = int((this.N(2) * float64((func() int { if ("*" == this.P(1)) { return layer.GDGameLayer_().GdObject.X() }; return 1 }())))); _ = nextX
@@ -4451,7 +5475,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                         result = int((float64(current) / operand))
                         break
                     default:
-                        panic(errors.New(fmt.Sprint(this.P(1))))
+                        panic(errors.New(JavaDesktopString(this.P(1))))
                 }
                 if horizontal {
                     layer.GDGameLayer_().GdObject.SetX(result)
@@ -4626,7 +5650,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
             case "PutAroundObject":
                 {
                     var centers *ArrayList = NewArrayList(); _ = centers
-                    this.Collect(this.P(1), centers)
+                    JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), centers)
                     if centers.IsEmpty() {
                         break
                     }
@@ -4648,11 +5672,11 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 }
             fallthrough
             case "MagneticEffect::MagneticEffect::StopAttraction":
-                this.State.Attracted.Remove(layer)
+                this.State.Attracted.Hashtable.Remove(layer)
                 break
             case "MagneticEffect::MagneticEffect::Attraction":
                 var magnets *ArrayList = NewArrayList(); _ = magnets
-                this.Collect(this.P(2), magnets)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), magnets)
                 if magnets.IsEmpty() {
                     break
                 }
@@ -4669,11 +5693,11 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                     } else {
                         var speed float64 = this.N(4); _ = speed
                         if Double_IsFinite(speed) {
-                            this.State.EventForces.Impulse(layer, (float64(math.Atan2(float64(magneticY), float64(magneticX))) * 180 / math.Pi), speed, this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta)
+                            this.State.EventForces.Impulse(layer, (float64(math.Atan2(float64(magneticY), float64(magneticX))) * 180 / math.Pi), speed, int64(this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta))
                         }
                     }
                     if !("yes" == this.P(5)) && !strings.EqualFold(this.P(5), "true") && separation >= this.N(3) {
-                        this.State.Attracted.Remove(layer)
+                        this.State.Attracted.Hashtable.Remove(layer)
                     }
                 }
                 break
@@ -4697,11 +5721,11 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 break
             case "TourneVers", "AddForceTowardObject", "AddForceVers":
                 var destinations *ArrayList = NewArrayList(); _ = destinations
-                this.Collect(this.P(1), destinations)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), destinations)
                 if destinations.IsEmpty() {
                     break
                 }
-                var target IGDObject = destinations.Get(0).GdObject; _ = target
+                var target IGDObject = Java_CollectionValue[IGDGameLayer](destinations.Get(0)).GDGameLayer_().GdObject; _ = target
                 var heading float64 = (float64(math.Atan2(float64(target.CenterY() - layer.GDGameLayer_().GdObject.CenterY()), float64(target.CenterX() - layer.GDGameLayer_().GdObject.CenterX()))) * 180 / math.Pi); _ = heading
                 if ("TourneVers" == this.Type) {
                     if target.CenterX() != layer.GDGameLayer_().GdObject.CenterX() || target.CenterY() != layer.GDGameLayer_().GdObject.CenterY() {
@@ -4710,7 +5734,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                     break
                 }
                 if this.N(3) == 0.0 {
-                    this.State.EventForces.Impulse(layer, heading, this.N(2), this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta)
+                    this.State.EventForces.Impulse(layer, heading, this.N(2), int64(this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta))
                 } else if (this.Type == "AddForceTowardObject") && ("1" == this.P(3)) {
                     this.State.EventForces.Add(layer, heading, this.N(2))
                 } else {
@@ -4721,7 +5745,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 if (this.AccumulatedForce || this.CreatedOrbitTarget || strings.Contains(this.P(2), ".Value(")) && this.N(3) != 0.0 {
                     this.State.EventForces.Add(layer, this.N(1), this.N(2))
                 } else if this.N(3) == 0.0 && !strings.Contains(this.P(1), "LinearVelocityAngle(") {
-                    this.State.EventForces.Impulse(layer, this.N(1), this.N(2), this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta)
+                    this.State.EventForces.Impulse(layer, this.N(1), this.N(2), int64(this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta))
                 } else {
                     layer.AddForceUsingPolarCoordinates(func() float64 { if strings.Contains(this.P(1), "LinearVelocityAngle(") { return float64(layer.LinearVelocityAngle()) }; return this.N(1) }(), this.N(2), this.N(3))
                 }
@@ -4732,7 +5756,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 if ("1" == this.P(3)) {
                     this.State.EventForces.SetVelocity(layer, forceX, forceY)
                 } else {
-                    this.State.EventForces.ImpulseXY(layer, forceX, forceY, this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta, this.State.FrameIndex())
+                    this.State.EventForces.ImpulseXY(layer, forceX, forceY, int64(this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta), this.State.FrameIndex())
                 }
                 break
             case "Delete":
@@ -4777,14 +5801,14 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 break
             case "MultitouchJoystick::MultitouchJoystick::ActivateJoystick":
                 if !this.CreationBindings.IsEmpty() {
-                    this.State.ActivateJoystick(layer, func() *GDExtensionObjectList { value := any(this.CreationBindings.Get(0)); if value == nil { var zero *GDExtensionObjectList; return zero }; return value.(*GDExtensionObjectList) }())
+                    this.State.ActivateJoystick(layer, Java_CollectionValue[*GDExtensionObjectList](this.CreationBindings.Get(0)))
                 }
                 break
             case "RotateTowardAngle":
                 var fromAngle float64 = float64(layer.GDGameLayer_().GdObject.Angle()); _ = fromAngle
                 var angleDistance float64 = math.Remainder(float64(this.N(1) - fromAngle), float64(360)); _ = angleDistance
                 var turnLimit float64 = func() float64 { if this.N(2) == 0.0 { return 180.0 }; return max(this.N(2), -(this.N(2))) * this.Util.TimeDelta() }(); _ = turnLimit
-                layer.GDGameLayer_().GdObject.SetAngle(int16(int64(math.Floor(float64(fromAngle + float64(max(-turnLimit, min(turnLimit, angleDistance)))) + 0.5))), layer)
+                layer.GDGameLayer_().GdObject.SetAngle(int16(int64(math.Floor(float64(fromAngle + max(-turnLimit, min(turnLimit, angleDistance))) + 0.5))), layer)
                 break
             case "TiledUnitsBar::TiledUnitsBar::SetValue":
                 layer.SetUnits(this.N(2))
@@ -4797,8 +5821,16 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 break
             case "SeparateFromObjects":
                 var barriers *ArrayList = NewArrayList(); _ = barriers
-                this.Collect(this.P(1), barriers)
-                /* Otherwise - statement - ForEachStmt */
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), barriers)
+                for barrier := range Java_DesktopRange[IGDGameLayer](barriers) { _ = barrier;
+                    if barrier != layer && !barrier.IsDestroyed() {
+                        if this.State.Navigation.ContainsObstacle(barrier) {
+                            this.State.TopDown.UseNavigationCollision(layer)
+                        } else {
+                            this.State.TopDown.Separate(layer, barrier)
+                        }
+                    }
+                }
                 break
             case "AddForceTowardPosition":
                 var aimX float64 = this.N(1) - float64(layer.GDGameLayer_().GdObject.CenterX()); _ = aimX
@@ -4808,7 +5840,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                     if ("1" == this.P(4)) {
                         this.State.EventForces.Add(layer, targetHeading, this.N(3))
                     } else {
-                        this.State.EventForces.Impulse(layer, targetHeading, this.N(3), this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta)
+                        this.State.EventForces.Impulse(layer, targetHeading, this.N(3), int64(this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta))
                     }
                 }
                 break
@@ -4819,8 +5851,8 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                     var destination float64 = (float64(math.Atan2(float64(dy), float64(dx))) * 180 / math.Pi); _ = destination
                     var speed float64 = max(this.N(3), -(this.N(3))); _ = speed
                     var limit float64 = func() float64 { if speed == 0.0 { return 180.0 }; return speed * this.Util.TimeDelta() }(); _ = limit
-                    var rotation float64 = math.Remainder(float64(destination - layer.GDGameLayer_().GdObject.Angle()), float64(360)); _ = rotation
-                    var angle float64 = float64(int(layer.GDGameLayer_().GdObject.Angle()) + max(-limit, min(limit, rotation))); _ = angle
+                    var rotation float64 = math.Remainder(float64(destination - float64(layer.GDGameLayer_().GdObject.Angle())), float64(360)); _ = rotation
+                    var angle float64 = float64(layer.GDGameLayer_().GdObject.Angle()) + max(-limit, min(limit, rotation)); _ = angle
                     layer.GDGameLayer_().GdObject.SetAngle(int16(int64(math.Floor(float64(angle) + 0.5))), layer)
                 }
                 break
@@ -4871,7 +5903,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 layer.GDGameLayer_().BitmapText.SetTint(GDInstruction_TintColor(this.S(1)))
                 break
             case "BitmapText::BitmapTextObject::SetText":
-                layer.GDGameLayer_().BitmapText.SetText(fmt.Sprint((func() string { if ("+" == this.P(1)) { return layer.GDGameLayer_().BitmapText.Text() }; return "" }())) + this.S(2))
+                layer.GDGameLayer_().BitmapText.SetText(JavaDesktopString((func() string { if ("+" == this.P(1)) { return layer.GDGameLayer_().BitmapText.Text() }; return "" }())) + this.S(2))
                 break
             case "BehaviorRemapper::RemapForPlatformer::SetCustom":
                 this.State.Platforms.MapControls(layer, this.P(2), this.P(3), this.P(4), this.P(5), this.P(6))
@@ -4880,7 +5912,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 this.Recolor(layer)
                 break
             case "Recolorizer::SpriteRecolorizer::ResetColor", "Recolorizer::PanelSpriteRecolorizer::ResetColor", "Recolorizer::TiledSpriteRecolorizer::ResetColor":
-                layer.GDGameLayer_().Recolorizer = GDRecolorizer_EMPTY
+                layer.GDGameLayer_().Recolorizer = (*GDRecolorizer_EMPTY_Access())
                 break
             case "ChangeColor":
                 var tint int = func() int { if strings.Contains(this.P(1), "RandomColor::") { return (0xff000000 | this.Util.Random(0xffffff).(int)) }; return GDInstruction_TintColor(this.S(1)) }(); _ = tint
@@ -4917,15 +5949,15 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                     default:
                         opacity = value
                 }
-                layer.GDGameLayer_().GdObject.GDObject_().Opacity = float32(max(0, min(255, opacity)))
-                layer.UpdateGDObject(this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta)
+                layer.GDGameLayer_().GdObject.GDObject_().Opacity = float32(max(0.0, min(255.0, opacity)))
+                layer.UpdateGDObject(int64(this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta))
                 break
             case "ScalableCapability::ScalableBehavior::SetValue":
                 var scale float32 = float32(this.Adjusted(float64(layer.GDGameLayer_().GdObject.GDObject_().ScaleX), 2)); _ = scale
                 layer.GDGameLayer_().GdObject.GDObject_().ScaleX = scale
                 layer.GDGameLayer_().GdObject.GDObject_().ScaleY = scale
                 layer.SetScalable()
-                layer.UpdateGDObject(this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta)
+                layer.UpdateGDObject(int64(this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta))
                 break
             case "Rotate":
                 this.State.EventForces.Rotate(layer, this.N(1) * this.Util.TimeDelta())
@@ -4939,7 +5971,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 this.State.EventForces.Stop(layer)
                 break
             case "SetStringObjectVariable":
-                var prefix string = func() string { if ("+" == this.P(2)) && this.Variables.Has(layer.GDGameLayer_().GdObject, this.P(1)) { return fmt.Sprint(this.Variables.Get(layer.GDGameLayer_().GdObject, this.P(1))) }; return "" }(); _ = prefix
+                var prefix string = func() string { if ("+" == this.P(2)) && this.Variables.Has(layer.GDGameLayer_().GdObject, this.P(1)) { return JavaDesktopString(this.Variables.Get(layer.GDGameLayer_().GdObject, this.P(1))) }; return "" }(); _ = prefix
                 this.Variables.Set(layer.GDGameLayer_().GdObject, this.P(1), prefix + this.S(3))
                 break
             case "CancellableDraggable::CancellableDraggable::CancelLastDragging", "CancellableDraggable::CancellableDraggable::CancelLastDraggingS":
@@ -4953,11 +5985,16 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 break
             case "Sticker::Sticker::Stick":
                 var bases *ArrayList = NewArrayList(); _ = bases
-                this.Collect(this.P(2), bases)
+                JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(2), bases)
                 if !bases.IsEmpty() {
                     var base IGDGameLayer = this.SourceLayer(bases); _ = base
                     if len(this.InstanceFilters) > 0 && bases.Size() > 1 {
-                        /* Otherwise - statement - ForEachStmt */
+                        for candidate := range Java_DesktopRange[IGDGameLayer](bases) { _ = candidate;
+                            if GDInstruction_Intersects(layer, candidate) {
+                                base = candidate
+                                break
+                            }
+                        }
                     }
                     this.State.Stick(layer, base)
                 }
@@ -4976,7 +6013,7 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 this.Variables.PushString(layer.GDGameLayer_().GdObject, this.P(1), this.S(2))
                 break
             case "ObjectVariableRemoveAt":
-                this.Variables.Resize(layer.GDGameLayer_().GdObject, this.P(1), int(this.N(2)), 0, false)
+                this.Variables.Resize(layer.GDGameLayer_().GdObject, this.P(1), int(this.N(2)), 0.0, false)
                 break
             case "PushNumberToObjectVariable":
                 this.Variables.Resize(layer.GDGameLayer_().GdObject, this.P(1), 0, this.N(2), true)
@@ -4988,9 +6025,9 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
                 }
                 var effects *JavaTypedMap[string, string] = this.State.Effects(layer); _ = effects
                 if (this.Type == "EnableEffect") {
-                    effects.Put(effect, fmt.Sprint(("yes" == this.P(2)) || ("oui" == this.P(2))))
+                    effects.Put(effect, JavaDesktopString(("yes" == this.P(2)) || ("oui" == this.P(2))))
                 } else {
-                    effects.Put(effect + "/" + this.S(2), func() string { if (this.Type == "SetEffectDoubleParameter") { return fmt.Sprint(this.N(3)) }; return this.S(3) }())
+                    effects.Put(effect + "/" + this.S(2), func() string { if (this.Type == "SetEffectDoubleParameter") { return JavaDesktopString(this.N(3)) }; return this.S(3) }())
                 }
                 this.ApplyEffectColor(layer, effect, effects)
         }
@@ -4998,25 +6035,29 @@ func (this *GDInstruction) Change(layer IGDGameLayer) {
 
 
 func GDInstruction_TintColor(color string) int {
+GDInstruction_EnsureInitialized()
+
         if len(color) == 7 && strings.HasPrefix(color, "#") {
             return 0xff000000 | Java_ParseIntRadix(color[1:], 16)
         }
         var first int = strings.Index(color, string(';')); _ = first
         var last int = strings.LastIndex(color, string(';')); _ = last
         if first < 1 || last <= first {
-            panic(errors.New(fmt.Sprint(color)))
+            panic(errors.New(JavaDesktopString(color)))
         }
         return BasicColorUtil_GetInstance().GetARGB(255, Java_ParseInt(strings.TrimSpace(color[0:first])), Java_ParseInt(strings.TrimSpace(color[first + 1:last])), Java_ParseInt(strings.TrimSpace(color[last + 1:])))
 }
 
 
 func (this *GDInstruction) ApplyEffectColor(layer IGDGameLayer, effect string, effects *JavaTypedMap[string, string]) {
+layer = JavaDesktopDynamic(layer)
+
         var color string = Java_CollectionValue[string](effects.GetOrDefault(effect + "/color", "")); _ = color
         if ("false" == effects.Get(effect)) {
             if (effect == effects.Get("/activeColor")) && this.State.OriginalColors.ContainsKey(layer) {
                 layer.GDGameLayer_().GdObject.GDObject_().BasicColor = this.State.OriginalColors.Remove(layer)
                 layer.SetBasicColor(layer.GDGameLayer_().GdObject.GDObject_().BasicColor)
-                effects.Remove("/activeColor")
+                effects.Hashtable.Remove("/activeColor")
             }
             return
         }
@@ -5047,6 +6088,8 @@ func (this *GDInstruction) ApplyEffectColor(layer IGDGameLayer, effect string, e
 
 
 func GDInstruction_Clamp(offset int, min_ int, max_ int, size int) int {
+GDInstruction_EnsureInitialized()
+
         if max_ - min_ < size {
             return min_ + (max_ - min_ - size) / 2
         }
@@ -5055,6 +6098,8 @@ func GDInstruction_Clamp(offset int, min_ int, max_ int, size int) int {
 
 
 func (this *GDInstruction) ExpressionProperty(anyType IGDObject, name string) float64 {
+anyType = JavaDesktopDynamic(anyType)
+
         if ("ClampCamera" == this.Type) || ("SetCameraCenterX" == this.Type) || ("SetCameraCenterY" == this.Type) {
             if ("X" == name) {
                 return float64(anyType.X() + this.State.CameraLeft(anyType.GDObject_().GdLayerName) - this.State.ProjectedOrigin(anyType.GDObject_().GdLayerName, true))
@@ -5068,8 +6113,12 @@ func (this *GDInstruction) ExpressionProperty(anyType IGDObject, name string) fl
 
 
 func (this *GDInstruction) PickedViewLayer() IGDGameLayer {
-        /* Otherwise - statement - ForEachStmt */
-        return func() IGDGameLayer { value := any(this.Selection.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
+        for layer := range Java_DesktopRange[IGDGameLayer](this.Context) { _ = layer;
+            if layer != nil && this.Selection.Contains(layer) {
+                return layer
+            }
+        }
+        return Java_CollectionValue[IGDGameLayer](this.Selection.Get(0))
 }
 
 
@@ -5121,7 +6170,7 @@ func (this *GDInstruction) MoveCamera(horizontal bool) bool {
                 next = int(operand)
                 break
             default:
-                panic(errors.New(fmt.Sprint("Camera operator " + this.P(1))))
+                panic(errors.New(JavaDesktopString("Camera operator " + this.P(1))))
         }
         if this.RoomView {
             this.State.CenterWorldView(name, func() int { if horizontal { return next - halfSize }; return left }(), func() int { if horizontal { return top }; return next - halfSize }())
@@ -5150,7 +6199,7 @@ func (this *GDInstruction) SetCameraOrigin(name string, nextX int, nextY int) {
                     var layer IGDGameLayer = func() IGDGameLayer { value := any(manager.GetLayerAt(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
                     if (name == layer.GDGameLayer_().GdObject.GDObject_().GdLayerName) {
                         layer.SetPosition(layer.GetXP() + deltaX, layer.GetYP() + deltaY, layer.GetZP())
-                        layer.UpdateGDObject(this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta)
+                        layer.UpdateGDObject(int64(this.Util.GlobalsGameTickTimeDelayHelper.TimeDelta))
                     }
                 }
             }
@@ -5161,6 +6210,8 @@ func (this *GDInstruction) SetCameraOrigin(name string, nextX int, nextY int) {
 
 
 func GDInstruction_Hit(x float64, y float64, dx float64, dy float64, left float64, top float64, right float64, bottom float64, far bool) float64 {
+GDInstruction_EnsureInitialized()
+
         var enter float64 = 0.0; _ = enter
         var exit float64 = 1.0; _ = exit
         if dx == 0.0 {
@@ -5184,6 +6235,8 @@ func GDInstruction_Hit(x float64, y float64, dx float64, dy float64, left float6
 
 
 func GDInstruction_BoxHit(state *GDInstructionState, distance float64, left float64, top float64, right float64, bottom float64, z float64, depth float64) float64 {
+GDInstruction_EnsureInitialized()
+
         var dx float64 = state.RayDX * distance; _ = dx
         var dy float64 = state.RayDY * distance; _ = dy
         var entry float64 = GDInstruction_Hit(state.RayX, state.RayY, dx, dy, left, top, right, bottom, false); _ = entry
@@ -5204,13 +6257,13 @@ func GDInstruction_BoxHit(state *GDInstructionState, distance float64, left floa
 // throws Exception
 func (this *GDInstruction) CastViewRay(picked []IGDGameLayer) bool {
         if !this.State.HasViewRay {
-            panic(errors.New(fmt.Sprint("Camera view ray unavailable")))
+            panic(errors.New(JavaDesktopString("Camera view ray unavailable")))
         }
         var range_ float64 = this.N(2); _ = range_
         if !(range_ > 0.0) {
             return false
         }
-        this.Collect(this.P(1), this.Selection)
+        JavaDesktopDynamic[IGDInstructionOperands](this).Collect(this.P(1), this.Selection)
         var best int = -1; _ = best
         var nearest float64 = float64(Double_POSITIVE_INFINITY); _ = nearest
         for index := int(0); index < this.Selection.Size(); index++ {
@@ -5224,7 +6277,7 @@ func (this *GDInstruction) CastViewRay(picked []IGDGameLayer) bool {
             }
             var z float64 = Java_NumberDoubleValue((func() any { value := any(this.Variables.Get(anyType, "ProjectionZ")); if value == nil { var zero any; return zero }; return value.(any) }())); _ = z
             var depth float64 = Java_NumberDoubleValue((func() any { value := any(this.Variables.Get(anyType, "ProjectionDepth")); if value == nil { var zero any; return zero }; return value.(any) }())); _ = depth
-            var hit float64 = GDInstruction_BoxHit(this.State, range_, anyType.X(), anyType.Y(), anyType.X2(), anyType.Y2(), z, depth); _ = hit
+            var hit float64 = GDInstruction_BoxHit(this.State, range_, float64(anyType.X()), float64(anyType.Y()), float64(anyType.X2()), float64(anyType.Y2()), z, depth); _ = hit
             if hit < nearest {
                 nearest = hit
                 best = index
@@ -5235,7 +6288,7 @@ func (this *GDInstruction) CastViewRay(picked []IGDGameLayer) bool {
         }
         this.State.IntersectionX = this.State.RayX + nearest * this.State.RayDX
         this.State.IntersectionY = this.State.RayY + nearest * this.State.RayDY
-        this.Pick(picked, func() IGDGameLayer { value := any(this.Selection.Get(best)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
+        this.Pick(picked, Java_CollectionValue[IGDGameLayer](this.Selection.Get(best)))
         return true
 }
 
@@ -5250,6 +6303,8 @@ func (this *GDInstruction) WithRayMask(name string, animation int, polygons [][]
 
 
 func GDInstruction_HitPolygon(points []float64, x float64, y float64, dx float64, dy float64, far bool) float64 {
+GDInstruction_EnsureInitialized()
+
         var best float64 = float64(Double_NaN); _ = best
         for i := int(0); i < len(points); i += 2 {
             var next int = (i + 2) % len(points); _ = next
@@ -5275,8 +6330,27 @@ func GDInstruction_HitPolygon(points []float64, x float64, y float64, dx float64
 
 
 func (this *GDInstruction) SpriteHit(anyType IGDObject, x float64, y float64, dx float64, dy float64, far bool) float64 {
-        /* Otherwise - statement - ForEachStmt */
-        return GDInstruction_Hit(x, y, dx, dy, anyType.X(), anyType.Y(), anyType.X2(), anyType.Y2(), far)
+anyType = JavaDesktopDynamic(anyType)
+
+        for mask := range Java_DesktopRange[*RayMask](this.RayMasks) { _ = mask;
+            if !(mask.Name == anyType.GDObject_().Name) || mask.Animation != anyType.GDObject_().Animation {
+                continue
+            }
+            if anyType.GDObject_().ScaleX == 0.0 || anyType.GDObject_().ScaleY == 0.0 {
+                return float64(Double_NaN)
+            }
+            var originX float64 = float64(func() int { if anyType.GDObject_().ScaleX < 0.0 { return anyType.X2() }; return anyType.X() }()); _ = originX
+            var originY float64 = float64(func() int { if anyType.GDObject_().ScaleY < 0.0 { return anyType.Y2() }; return anyType.Y() }()); _ = originY
+            var best float64 = float64(Double_NaN); _ = best
+            for polygon := range Java_DesktopRange[[]float64](mask.Polygons) { _ = polygon;
+                var t float64 = GDInstruction_HitPolygon(polygon, (x - originX) / float64(anyType.GDObject_().ScaleX), (y - originY) / float64(anyType.GDObject_().ScaleY), dx / float64(anyType.GDObject_().ScaleX), dy / float64(anyType.GDObject_().ScaleY), far); _ = t
+                if math.IsNaN(float64(best)) || (func() bool { if far { return t > best }; return t < best }()) {
+                    best = t
+                }
+            }
+            return best
+        }
+        return GDInstruction_Hit(x, y, dx, dy, float64(anyType.X()), float64(anyType.Y()), float64(anyType.X2()), float64(anyType.Y2()), far)
 }
 
 
@@ -5293,7 +6367,7 @@ func (this *GDInstruction) Raycast(picked []IGDGameLayer) bool {
         var best float64 = float64(func() int { if far { return -1 }; return 2 }()); _ = best
         var found int = -1; _ = found
         for i := int(0); i < this.Selection.Size(); i++ {
-            var anyType IGDObject = func() IGDGameLayer { value := any(this.Selection.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }().GDGameLayer_().GdObject; _ = anyType
+            var anyType IGDObject = Java_CollectionValue[IGDGameLayer](this.Selection.Get(i)).GDGameLayer_().GdObject; _ = anyType
             var radians float64 = (float64(func() int { if polar { return int(anyType.Angle()) }; return 0 }()) * math.Pi / 180); _ = radians
             var cos float64 = math.Cos(float64(radians)); _ = cos
             var sin float64 = math.Sin(float64(radians)); _ = sin
@@ -5312,10 +6386,12 @@ func (this *GDInstruction) Raycast(picked []IGDGameLayer) bool {
         this.Variables.Set(this.Scene, this.P(6), y + best * dy)
         if this.ResultNode >= 0 {
             var hits *GDInstanceSelection = this.State.Picks(this.ResultNode); _ = hits
-            /* Otherwise - statement - ForEachStmt */
-            hits.Include(func() IGDGameLayer { value := any(this.Selection.Get(found)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
+            for target := range Java_DesktopRange[IGDGameLayer](this.Selection) { _ = target;
+                hits.Consider(target)
+            }
+            hits.Include(Java_CollectionValue[IGDGameLayer](this.Selection.Get(found)))
         }
-        this.Pick(picked, func() IGDGameLayer { value := any(this.Selection.Get(found)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
+        this.Pick(picked, Java_CollectionValue[IGDGameLayer](this.Selection.Get(found)))
         return true
 }
 
@@ -5325,7 +6401,12 @@ type GDInstruction_Anonymous1 struct {
 }
 
 func NewGDInstruction_Anonymous1(outer *GDInstruction) *GDInstruction_Anonymous1 {
-    this := &GDInstruction_Anonymous1{}
+javaObject := new(GDInstruction_Anonymous1)
+ return JavaInit_NewGDInstruction_Anonymous1(javaObject, javaObject, outer) }
+func JavaInit_NewGDInstruction_Anonymous1(this *GDInstruction_Anonymous1, javaSelf any, outer *GDInstruction) *GDInstruction_Anonymous1 {
+GDInstruction_EnsureInitialized()
+
+    
     this.Outer = outer
     return this
 }
@@ -5338,7 +6419,7 @@ func NewGDInstruction_Anonymous1(outer *GDInstruction) *GDInstruction_Anonymous1
                                     if recovered := recover(); recovered != nil {
                                         error_ := Java_ToError(recovered)
                                         _ = error_
-                                panic(errors.New(fmt.Sprint(error_)))
+                                panic(errors.New(JavaDesktopString(error_)))
                                     }
                                 }()
                                 this.Execute()
@@ -5363,7 +6444,10 @@ func (this *RayMask) initFields() {
     
 
     func NewRayMask(name string, animation int, polygons [][]float64) *RayMask {
-        this := &RayMask{}
+javaObject := new(RayMask)
+ return JavaInit_NewRayMask(javaObject, javaObject, name, animation, polygons) }
+func JavaInit_NewRayMask(this *RayMask, javaSelf any, name string, animation int, polygons [][]float64) *RayMask {
+        
         this.initFields()
             this.Name = name
             this.Animation = animation
@@ -5371,3 +6455,29 @@ func (this *RayMask) initFields() {
         return this
     }
 
+
+var GDInstruction_classInit JavaClassInit
+func GDInstruction_EnsureInitialized() {
+GDInstruction_classInit.Ensure(func() {
+GDInstruction_NO_PICK = make([]IGDGameLayer, 0)
+GDInstruction_NO_ORBIT = NewOrbit()
+GDInstruction_NO_RECOLOR_IMAGES = func() [][]*GDWorldImage { array := make([][]*GDWorldImage, 0); for index := range array { array[index] = make([]*GDWorldImage, 0) }; return array }()
+GDInstruction_NO_RECOLOR_NAMES = func() [][]string { array := make([][]string, 0); for index := range array { array[index] = make([]string, 0) }; return array }()
+GDInstruction_NO_SAVE_BINDINGS = NewDefinition()
+GDInstruction_NO_TESTER_CONTROLS = func() [][]string { array := make([][]string, 0); for index := range array { array[index] = make([]string, 0) }; return array }()
+GDInstruction_NO_DEFAULTS = make([]string, 0)
+GDInstruction_NO_HEALTH_DEFAULTS = func() [][]string { array := make([][]string, 0); for index := range array { array[index] = make([]string, 0) }; return array }()
+GDInstruction_NO_CONTACT = make([]float64, 0)
+GDInstruction_NO_MASKS = make([]*RayMask, 0)
+})
+}
+func GDInstruction_NO_PICK_Access() *[]IGDGameLayer { GDInstruction_EnsureInitialized(); return &GDInstruction_NO_PICK }
+func GDInstruction_NO_ORBIT_Access() **Orbit { GDInstruction_EnsureInitialized(); return &GDInstruction_NO_ORBIT }
+func GDInstruction_NO_RECOLOR_IMAGES_Access() *[][]*GDWorldImage { GDInstruction_EnsureInitialized(); return &GDInstruction_NO_RECOLOR_IMAGES }
+func GDInstruction_NO_RECOLOR_NAMES_Access() *[][]string { GDInstruction_EnsureInitialized(); return &GDInstruction_NO_RECOLOR_NAMES }
+func GDInstruction_NO_SAVE_BINDINGS_Access() **Definition { GDInstruction_EnsureInitialized(); return &GDInstruction_NO_SAVE_BINDINGS }
+func GDInstruction_NO_TESTER_CONTROLS_Access() *[][]string { GDInstruction_EnsureInitialized(); return &GDInstruction_NO_TESTER_CONTROLS }
+func GDInstruction_NO_DEFAULTS_Access() *[]string { GDInstruction_EnsureInitialized(); return &GDInstruction_NO_DEFAULTS }
+func GDInstruction_NO_HEALTH_DEFAULTS_Access() *[][]string { GDInstruction_EnsureInitialized(); return &GDInstruction_NO_HEALTH_DEFAULTS }
+func GDInstruction_NO_CONTACT_Access() *[]float64 { GDInstruction_EnsureInitialized(); return &GDInstruction_NO_CONTACT }
+func GDInstruction_NO_MASKS_Access() *[]*RayMask { GDInstruction_EnsureInitialized(); return &GDInstruction_NO_MASKS }

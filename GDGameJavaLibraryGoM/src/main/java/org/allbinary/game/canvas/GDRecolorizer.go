@@ -35,7 +35,7 @@ type GDRecolorizer struct {
     Rendered *JavaTypedMap[*GDWorldImage, *GDWorldImage]
 }
 
-var GDRecolorizer_EMPTY *GDRecolorizer = NewGDRecolorizer()
+var GDRecolorizer_EMPTY *GDRecolorizer 
 
 func (this *GDRecolorizer) initFields() {
     
@@ -48,18 +48,28 @@ func (this *GDRecolorizer) initFields() {
 
 // Java overloads of new GDRecolorizer
 func NewGDRecolorizer(args ...any) *GDRecolorizer {
+javaObject := new(GDRecolorizer)
+ return JavaInit_NewGDRecolorizer(javaObject, javaObject, args...) }
+func JavaInit_NewGDRecolorizer(this *GDRecolorizer, javaSelf any, args ...any) *GDRecolorizer {
+GDRecolorizer_EnsureInitialized()
+
     for pass := 0; pass < 2; pass++ {
         if len(args) == 0 {
-            return NewGDRecolorizer_1()
+            return JavaInit_NewGDRecolorizer_1(this, javaSelf)
         }
         if len(args) == 3 && Java_IsArg[*GDRecolorizer](args[0], pass) && Java_IsArg[[][]*GDWorldImage](args[1], pass) && Java_IsArg[*Rule](args[2], pass) {
-            return NewGDRecolorizer_2(Java_Arg[*GDRecolorizer](args[0]), Java_Arg[[][]*GDWorldImage](args[1]), Java_Arg[*Rule](args[2]))
+            return JavaInit_NewGDRecolorizer_2(this, javaSelf, Java_Arg[*GDRecolorizer](args[0]), Java_Arg[[][]*GDWorldImage](args[1]), Java_Arg[*Rule](args[2]))
         }
     }
     panic("No Java overload of new GDRecolorizer for the arguments")
 }
 func NewGDRecolorizer_1() *GDRecolorizer {
-    this := &GDRecolorizer{}
+javaObject := new(GDRecolorizer)
+ return JavaInit_NewGDRecolorizer_1(javaObject, javaObject) }
+func JavaInit_NewGDRecolorizer_1(this *GDRecolorizer, javaSelf any) *GDRecolorizer {
+GDRecolorizer_EnsureInitialized()
+
+    
     this.initFields()
         this.Rules = make([]*Rule, 0)
         this.Sources = func() [][]*GDWorldImage { array := make([][]*GDWorldImage, 0); for index := range array { array[index] = make([]*GDWorldImage, 0) }; return array }()
@@ -68,7 +78,12 @@ func NewGDRecolorizer_1() *GDRecolorizer {
 
 
 func NewGDRecolorizer_2(previous *GDRecolorizer, sources [][]*GDWorldImage, rule *Rule) *GDRecolorizer {
-    this := &GDRecolorizer{}
+javaObject := new(GDRecolorizer)
+ return JavaInit_NewGDRecolorizer_2(javaObject, javaObject, previous, sources, rule) }
+func JavaInit_NewGDRecolorizer_2(this *GDRecolorizer, javaSelf any, previous *GDRecolorizer, sources [][]*GDWorldImage, rule *Rule) *GDRecolorizer {
+GDRecolorizer_EnsureInitialized()
+
+    
     this.initFields()
         this.Sources = sources
         this.Rules = make([]*Rule, len(previous.Rules) + 1)
@@ -79,6 +94,8 @@ func NewGDRecolorizer_2(previous *GDRecolorizer, sources [][]*GDWorldImage, rule
 
 
 func GDRecolorizer_Apply(pixels []int, rules []*Rule) {
+GDRecolorizer_EnsureInitialized()
+
         var pixel *Hsl = NewHsl(0); _ = pixel
         for i := int(0); i < len(pixels); i++ {
             var color int = pixels[i]; _ = color
@@ -128,7 +145,10 @@ func (this *Hsl) initFields() {
     
 
     func NewHsl(color int) *Hsl {
-        this := &Hsl{}
+javaObject := new(Hsl)
+ return JavaInit_NewHsl(javaObject, javaObject, color) }
+func JavaInit_NewHsl(this *Hsl, javaSelf any, color int) *Hsl {
+        
         this.initFields()
             this.Set(color)
         return this
@@ -178,7 +198,10 @@ func (this *Rule) initFields() {
     
 
     func NewRule(from int, to int, hue float64, saturation float64, lightness float64) *Rule {
-        this := &Rule{}
+javaObject := new(Rule)
+ return JavaInit_NewRule(javaObject, javaObject, from, to, hue, saturation, lightness) }
+func JavaInit_NewRule(this *Rule, javaSelf any, from int, to int, hue float64, saturation float64, lightness float64) *Rule {
+        
         this.initFields()
             this.From = NewHsl(from)
             this.To = NewHsl(to)
@@ -212,3 +235,11 @@ func (this *Rule) initFields() {
             return GDInstructionOperands_Channel(hue, saturation, lightness, 0) << 16 | GDInstructionOperands_Channel(hue, saturation, lightness, 8) << 8 | GDInstructionOperands_Channel(hue, saturation, lightness, 4)
     }
 
+
+var GDRecolorizer_classInit JavaClassInit
+func GDRecolorizer_EnsureInitialized() {
+GDRecolorizer_classInit.Ensure(func() {
+GDRecolorizer_EMPTY = NewGDRecolorizer()
+})
+}
+func GDRecolorizer_EMPTY_Access() **GDRecolorizer { GDRecolorizer_EnsureInitialized(); return &GDRecolorizer_EMPTY }

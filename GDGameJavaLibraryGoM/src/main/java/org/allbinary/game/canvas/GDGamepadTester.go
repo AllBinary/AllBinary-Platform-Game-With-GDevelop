@@ -39,7 +39,7 @@ type GDGamepadTester struct {
     Player int
 }
 
-var GDGamepadTester_NONE []*GDGamepadTester = make([]*GDGamepadTester, 0)
+var GDGamepadTester_NONE []*GDGamepadTester 
 var GDGamepadTester_CELL int = 100
 var GDGamepadTester_MARKER int = 16
 var GDGamepadTester_TRAVEL int = 34
@@ -57,7 +57,12 @@ func (this *GDGamepadTester) initFields() {
 
 
 func NewGDGamepadTester(state *GDInstructionState, player int, specs [][]string, width int, height int, sceneWidth int, sceneHeight int) *GDGamepadTester {
-    this := &GDGamepadTester{}
+javaObject := new(GDGamepadTester)
+ return JavaInit_NewGDGamepadTester(javaObject, javaObject, state, player, specs, width, height, sceneWidth, sceneHeight) }
+func JavaInit_NewGDGamepadTester(this *GDGamepadTester, javaSelf any, state *GDInstructionState, player int, specs [][]string, width int, height int, sceneWidth int, sceneHeight int) *GDGamepadTester {
+GDGamepadTester_EnsureInitialized()
+
+    
     this.initFields()
         this.State = state
         this.Player = player
@@ -65,7 +70,11 @@ func NewGDGamepadTester(state *GDInstructionState, player int, specs [][]string,
         this.Height = height
         this.SceneWidth = sceneWidth
         this.SceneHeight = sceneHeight
-        /* Otherwise - statement - ForEachStmt */
+        for spec := range Java_DesktopRange[[]string](specs) { _ = spec;
+            if len(spec) == 5 && !(len(spec[2]) == 0) {
+                this.Controls.Add(NewGDGamepadTester_Control(state, spec))
+            }
+        }
     return this
 }
 
@@ -98,6 +107,8 @@ func (this *GDGamepadTester) Offset(right bool, vertical bool) int {
 
 
 func (this *GDGamepadTester) Draw(graphics IGraphics, control *GDGamepadTester_Control, left int, top int, scale float64, alpha int, direction string) {
+graphics = JavaDesktopDynamic(graphics)
+
         if ("Dpad" == control.Name) && !(direction == control.Frame) {
             return
         }
@@ -138,13 +149,17 @@ func (this *GDGamepadTester) Draw(graphics IGraphics, control *GDGamepadTester_C
 
 
 func (this *GDGamepadTester) Paint(graphics IGraphics, layer IGDGameLayer, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
+layer = JavaDesktopDynamic(layer)
+
         var alpha int = int(layer.GDGameLayer_().GdObject.GDObject_().Opacity); _ = alpha
         if alpha <= 0 {
             return
         }
         var availableWidth int = graphics.GetClipWidth(); _ = availableWidth
         var availableHeight int = graphics.GetClipHeight(); _ = availableHeight
-        var scale float64 = func() float64 { if this.SceneWidth > 0 && this.SceneHeight > 0 && availableWidth > 0 && availableHeight > 0 { return min(1.0, min(float64(availableWidth) / float64(this.SceneWidth), float64(availableHeight) / float64(this.SceneHeight))) }; return 1 }(); _ = scale
+        var scale float64 = func() float64 { if this.SceneWidth > 0 && this.SceneHeight > 0 && availableWidth > 0 && availableHeight > 0 { return min(1.0, min(float64(availableWidth) / float64(this.SceneWidth), float64(availableHeight) / float64(this.SceneHeight))) }; return 1.0 }(); _ = scale
         var left int = int(int64(math.Floor(float64(float64(x) * scale) + 0.5))); _ = left
         var top int = int(int64(math.Floor(float64(float64(y) * scale) + 0.5))); _ = top
         var oldColor int = graphics.GetColor(); _ = oldColor
@@ -158,11 +173,13 @@ func (this *GDGamepadTester) Paint(graphics IGraphics, layer IGDGameLayer, x int
             graphics.SetColor(func() int { if online { return 0xff404040 }; return 0xff292929 }())
             graphics.FillRect(left, top, int(int64(math.Floor(float64(float64(this.Width) * scale) + 0.5))), int(int64(math.Floor(float64(float64(this.Height) * scale) + 0.5))))
             var direction string = this.Direction(); _ = direction
-            /* Otherwise - statement - ForEachStmt */
+            for control := range Java_DesktopRange[*GDGamepadTester_Control](this.Controls) { _ = control;
+                this.Draw(graphics, control, left, top, scale, alpha, direction)
+            }
             var center int = left + int(int64(math.Floor(float64(65.0 * scale) + 0.5))); _ = center
             graphics.SetColor(func() int { if online { return 0xffe4e4e4 }; return 0xff989898 }())
             graphics.SetFont(Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_BOLD, max(12, int((46.0 * scale)))))
-            graphics.DrawString("P" + fmt.Sprint(this.Player), center, top + int((53.0 * scale)), Graphics_HCENTER | Graphics_TOP)
+            graphics.DrawString("P" + JavaDesktopString(this.Player), center, top + int((53.0 * scale)), Graphics_HCENTER | Graphics_TOP)
             graphics.SetFont(Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_PLAIN, max(9, int((16.0 * scale)))))
             graphics.DrawString(func() string { if online { return "Connected" }; return "Disconnected" }(), center, top + int((123.0 * scale)), Graphics_HCENTER | Graphics_TOP)
             return
@@ -192,7 +209,12 @@ func (this *GDGamepadTester_Control) initFields() {
     
 
     func NewGDGamepadTester_Control(state *GDInstructionState, spec []string) *GDGamepadTester_Control {
-        this := &GDGamepadTester_Control{}
+javaObject := new(GDGamepadTester_Control)
+ return JavaInit_NewGDGamepadTester_Control(javaObject, javaObject, state, spec) }
+func JavaInit_NewGDGamepadTester_Control(this *GDGamepadTester_Control, javaSelf any, state *GDInstructionState, spec []string) *GDGamepadTester_Control {
+GDGamepadTester_EnsureInitialized()
+
+        
         this.initFields()
             this.Name = spec[0]
             this.Frame = spec[1]
@@ -211,3 +233,11 @@ func (this *GDGamepadTester_Control) initFields() {
         return this
     }
 
+
+var GDGamepadTester_classInit JavaClassInit
+func GDGamepadTester_EnsureInitialized() {
+GDGamepadTester_classInit.Ensure(func() {
+GDGamepadTester_NONE = make([]*GDGamepadTester, 0)
+})
+}
+func GDGamepadTester_NONE_Access() *[]*GDGamepadTester { GDGamepadTester_EnsureInitialized(); return &GDGamepadTester_NONE }

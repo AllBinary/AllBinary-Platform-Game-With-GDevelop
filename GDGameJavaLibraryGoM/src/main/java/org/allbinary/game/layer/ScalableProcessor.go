@@ -46,22 +46,41 @@ type ScalableProcessor struct {
     ScalableBaseProcessor
 }
 
-var ScalableProcessor_Instance *ScalableProcessor = NewScalableProcessor()
+var ScalableProcessor_Instance *ScalableProcessor 
 
 func NewScalableProcessor() *ScalableProcessor {
-    this := &ScalableProcessor{}
-    this.ScalableBaseProcessor = *NewScalableBaseProcessor()
+javaObject := new(ScalableProcessor)
+ return JavaInit_NewScalableProcessor(javaObject, javaObject) }
+func JavaInit_NewScalableProcessor(this *ScalableProcessor, javaSelf any) *ScalableProcessor {
+ScalableProcessor_EnsureInitialized()
+
+    
+    JavaInit_NewScalableBaseProcessor(&this.ScalableBaseProcessor, javaSelf)
     return this
 }
 
 
 func ScalableProcessor_GetInstance() *ScalableProcessor {
-        return ScalableProcessor_Instance
+ScalableProcessor_EnsureInitialized()
+
+        return (*ScalableProcessor_Instance_Access())
 }
 
 
 func (this *ScalableProcessor) Process(gameLayer IGDGameLayer, initIndexedAnimationInterface IIndexedAnimation) {
+initIndexedAnimationInterface = JavaDesktopDynamic(initIndexedAnimationInterface)
+
+gameLayer = JavaDesktopDynamic(gameLayer)
+
         var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
         initIndexedAnimationInterface.SetScale(gdObject.GDObject_().ScaleX, gdObject.GDObject_().ScaleY)
 }
 
+
+var ScalableProcessor_classInit JavaClassInit
+func ScalableProcessor_EnsureInitialized() {
+ScalableProcessor_classInit.Ensure(func() {
+ScalableProcessor_Instance = NewScalableProcessor()
+})
+}
+func ScalableProcessor_Instance_Access() **ScalableProcessor { ScalableProcessor_EnsureInitialized(); return &ScalableProcessor_Instance }

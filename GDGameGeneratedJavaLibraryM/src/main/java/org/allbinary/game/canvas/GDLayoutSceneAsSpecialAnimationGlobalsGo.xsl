@@ -238,7 +238,7 @@ type GD0SpecialAnimationGlobals struct {
     LayerManagerEventListener ILayerManagerEventListener
 }
 
-var GD0SpecialAnimationGlobals_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0SpecialAnimationGlobals_Instance any 
 
 func (this *GD0SpecialAnimationGlobals) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -381,7 +381,7 @@ func (this *GD0SpecialAnimationGlobals) initFields() {
     this.InvaderTimerTimeDelayHelper = NewTimeDelayHelper((1000 * this.GdUtil.Variable(this.DelayNominator).(int) / this.GdUtil.GlobalVariable(this.GameGlobals.DefaultDenominator).(int)))
     this.MouseButtonGDNode_19564 = this.GdNodeUtil.NULL_GDNODE
     this.UFOTimerTimeDelayHelper = NewTimeDelayHelper((1000 * 15))
-    this.EventListenerInterfaceLastPoint = GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER
+    this.EventListenerInterfaceLastPoint = (*GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER_Access())
     this.LastPointGDNode = this.GdNodeUtil.NULL_GDNODE
     this.InUseMotionEventListIndex = 0
     this.ProcessingMotionEventListIndex = 0
@@ -428,15 +428,19 @@ func (this *GD0SpecialAnimationGlobals) initFields() {
 
 
 func GD0SpecialAnimationGlobals_GetInstanceOrCreate() *GD0SpecialAnimationGlobals {
-        if GD0SpecialAnimationGlobals_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0SpecialAnimationGlobals_Instance = NewGD0SpecialAnimationGlobals()
+GD0SpecialAnimationGlobals_EnsureInitialized()
+
+        if (*GD0SpecialAnimationGlobals_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0SpecialAnimationGlobals_Instance_Access()) = NewGD0SpecialAnimationGlobals()
         }
-        return func() *GD0SpecialAnimationGlobals { value := any(GD0SpecialAnimationGlobals_Instance); if value == nil { var zero *GD0SpecialAnimationGlobals; return zero }; return value.(*GD0SpecialAnimationGlobals) }()
+        return func() *GD0SpecialAnimationGlobals { value := any((*GD0SpecialAnimationGlobals_Instance_Access())); if value == nil { var zero *GD0SpecialAnimationGlobals; return zero }; return value.(*GD0SpecialAnimationGlobals) }()
 }
 
 
 func GD0SpecialAnimationGlobals_GetInstance() *GD0SpecialAnimationGlobals {
-        return func() *GD0SpecialAnimationGlobals { value := any(GD0SpecialAnimationGlobals_Instance); if value == nil { var zero *GD0SpecialAnimationGlobals; return zero }; return value.(*GD0SpecialAnimationGlobals) }()
+GD0SpecialAnimationGlobals_EnsureInitialized()
+
+        return func() *GD0SpecialAnimationGlobals { value := any((*GD0SpecialAnimationGlobals_Instance_Access())); if value == nil { var zero *GD0SpecialAnimationGlobals; return zero }; return value.(*GD0SpecialAnimationGlobals) }()
 }
 
 
@@ -457,8 +461,13 @@ func (this *GD0SpecialAnimationGlobals) Reset() {
 
 
 func NewGD0SpecialAnimationGlobals() *GD0SpecialAnimationGlobals {
-    this := &amp;GD0SpecialAnimationGlobals{}
-    this.GDSceneGlobals = *NewGDSceneGlobals()
+javaObject := new(GD0SpecialAnimationGlobals)
+ return JavaInit_NewGD0SpecialAnimationGlobals(javaObject, javaObject) }
+func JavaInit_NewGD0SpecialAnimationGlobals(this *GD0SpecialAnimationGlobals, javaSelf any) *GD0SpecialAnimationGlobals {
+GD0SpecialAnimationGlobals_EnsureInitialized()
+
+    
+    JavaInit_NewGDSceneGlobals(&amp;this.GDSceneGlobals, javaSelf)
     this.initFields()
         var scale float32 = GD0LayoutUtil_GetInstance().Scale; _ = scale
         var scaleLayout int = 1; _ = scaleLayout
@@ -489,18 +498,20 @@ func NewGD0SpecialAnimationGlobals() *GD0SpecialAnimationGlobals {
         this.EnemyGDGameLayerRemoveListOfList.Add(this.Invader3RemoveList)
         this.EnemyCacheGDGameLayerListOfList.Add(this.Invader3CacheGDGameLayerList)
         var layerManagerEventHandler *LayerManagerEventHandler = LayerManagerEventHandler_GetInstance(); _ = layerManagerEventHandler
-        this.LayerManagerEventListener = NewGD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener(this, this)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>        this.LayerManagerEventListener = NewGD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener(this, this)
         layerManagerEventHandler.AddListener(this.LayerManagerEventListener)
     return this
 }
 
 
 func (this *GD0SpecialAnimationGlobals) LayerManagerEventListenerRemove(layerInterface IAllBinaryLayer) {
-</xsl:text>
-</xsl:template>
+layerInterface = JavaDesktopDynamic(layerInterface)
 
-<xsl:template name="fragment2">
-<xsl:text>        if this.Invader1GDGameLayerDestroyedList.Contains(layerInterface) {
+        if this.Invader1GDGameLayerDestroyedList.Contains(layerInterface) {
             this.Invader1GDGameLayerDestroyedList.Remove(layerInterface)
             if !this.Invader1CacheGDGameLayerList.Contains(layerInterface) {
                 this.Invader1CacheGDGameLayerList.Add(layerInterface)
@@ -599,9 +610,14 @@ func (this *GD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener) ini
     
 
     func NewGD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener(outer *GD0SpecialAnimationGlobals, gdGameGlobals *GD0SpecialAnimationGlobals) *GD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener {
-        this := &amp;GD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener{}
+javaObject := new(GD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener)
+ return JavaInit_NewGD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener(javaObject, javaObject, outer, gdGameGlobals) }
+func JavaInit_NewGD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener(this *GD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener, javaSelf any, outer *GD0SpecialAnimationGlobals, gdGameGlobals *GD0SpecialAnimationGlobals) *GD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener {
+GD0SpecialAnimationGlobals_EnsureInitialized()
+
+        
         this.Outer = outer
-        this.LayerManagerEventListener = *NewLayerManagerEventListener()
+        JavaInit_NewLayerManagerEventListener(&amp;this.LayerManagerEventListener, javaSelf)
         this.initFields()
             this.GdGameGlobals = gdGameGlobals
         return this
@@ -614,6 +630,14 @@ func (this *GD0SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener) ini
             this.GdGameGlobals.LayerManagerEventListenerRemove(layerInterface)
     }
 
+
+var GD0SpecialAnimationGlobals_classInit JavaClassInit
+func GD0SpecialAnimationGlobals_EnsureInitialized() {
+GD0SpecialAnimationGlobals_classInit.Ensure(func() {
+GD0SpecialAnimationGlobals_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0SpecialAnimationGlobals_Instance_Access() *any { GD0SpecialAnimationGlobals_EnsureInitialized(); return &amp;GD0SpecialAnimationGlobals_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -728,7 +752,7 @@ type GD1SpecialAnimationGlobals struct {
     LayerManagerEventListener ILayerManagerEventListener
 }
 
-var GD1SpecialAnimationGlobals_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1SpecialAnimationGlobals_Instance any 
 
 func (this *GD1SpecialAnimationGlobals) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -782,7 +806,7 @@ func (this *GD1SpecialAnimationGlobals) initFields() {
     this.SPRITE = this.GameGlobals.SPRITE
     this.TEXTOBJECT__TEXT = this.GameGlobals.TEXTOBJECT__TEXT
     this.MouseButtonGDNode_22392 = this.GdNodeUtil.NULL_GDNODE
-    this.EventListenerInterfaceLastPoint = GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER
+    this.EventListenerInterfaceLastPoint = (*GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER_Access())
     this.LastPointGDNode = this.GdNodeUtil.NULL_GDNODE
     this.InUseMotionEventListIndex = 0
     this.ProcessingMotionEventListIndex = 0
@@ -807,15 +831,19 @@ func (this *GD1SpecialAnimationGlobals) initFields() {
 
 
 func GD1SpecialAnimationGlobals_GetInstanceOrCreate() *GD1SpecialAnimationGlobals {
-        if GD1SpecialAnimationGlobals_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1SpecialAnimationGlobals_Instance = NewGD1SpecialAnimationGlobals()
+GD1SpecialAnimationGlobals_EnsureInitialized()
+
+        if (*GD1SpecialAnimationGlobals_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1SpecialAnimationGlobals_Instance_Access()) = NewGD1SpecialAnimationGlobals()
         }
-        return func() *GD1SpecialAnimationGlobals { value := any(GD1SpecialAnimationGlobals_Instance); if value == nil { var zero *GD1SpecialAnimationGlobals; return zero }; return value.(*GD1SpecialAnimationGlobals) }()
+        return func() *GD1SpecialAnimationGlobals { value := any((*GD1SpecialAnimationGlobals_Instance_Access())); if value == nil { var zero *GD1SpecialAnimationGlobals; return zero }; return value.(*GD1SpecialAnimationGlobals) }()
 }
 
 
 func GD1SpecialAnimationGlobals_GetInstance() *GD1SpecialAnimationGlobals {
-        return func() *GD1SpecialAnimationGlobals { value := any(GD1SpecialAnimationGlobals_Instance); if value == nil { var zero *GD1SpecialAnimationGlobals; return zero }; return value.(*GD1SpecialAnimationGlobals) }()
+GD1SpecialAnimationGlobals_EnsureInitialized()
+
+        return func() *GD1SpecialAnimationGlobals { value := any((*GD1SpecialAnimationGlobals_Instance_Access())); if value == nil { var zero *GD1SpecialAnimationGlobals; return zero }; return value.(*GD1SpecialAnimationGlobals) }()
 }
 
 
@@ -824,8 +852,13 @@ func (this *GD1SpecialAnimationGlobals) Reset() {
 
 
 func NewGD1SpecialAnimationGlobals() *GD1SpecialAnimationGlobals {
-    this := &amp;GD1SpecialAnimationGlobals{}
-    this.GDSceneGlobals = *NewGDSceneGlobals()
+javaObject := new(GD1SpecialAnimationGlobals)
+ return JavaInit_NewGD1SpecialAnimationGlobals(javaObject, javaObject) }
+func JavaInit_NewGD1SpecialAnimationGlobals(this *GD1SpecialAnimationGlobals, javaSelf any) *GD1SpecialAnimationGlobals {
+GD1SpecialAnimationGlobals_EnsureInitialized()
+
+    
+    JavaInit_NewGDSceneGlobals(&amp;this.GDSceneGlobals, javaSelf)
     this.initFields()
         var scale float32 = GD1LayoutUtil_GetInstance().Scale; _ = scale
         var scaleLayout int = 1; _ = scaleLayout
@@ -843,10 +876,16 @@ func NewGD1SpecialAnimationGlobals() *GD1SpecialAnimationGlobals {
 
 
 func (this *GD1SpecialAnimationGlobals) LayerManagerEventListenerRemove(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if this.BackgroundGDGameLayerDestroyedList.Contains(layerInterface) {
             this.BackgroundGDGameLayerDestroyedList.Remove(layerInterface)
             if !this.BackgroundCacheGDGameLayerList.Contains(layerInterface) {
-                this.BackgroundCacheGDGameLayerList.Add(layerInterface)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>                this.BackgroundCacheGDGameLayerList.Add(layerInterface)
             } else {
             }
         }
@@ -865,13 +904,14 @@ func (this *GD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener) ini
     
 
     func NewGD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener(outer *GD1SpecialAnimationGlobals, gdGameGlobals *GD1SpecialAnimationGlobals) *GD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener {
-</xsl:text>
-</xsl:template>
+javaObject := new(GD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener)
+ return JavaInit_NewGD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener(javaObject, javaObject, outer, gdGameGlobals) }
+func JavaInit_NewGD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener(this *GD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener, javaSelf any, outer *GD1SpecialAnimationGlobals, gdGameGlobals *GD1SpecialAnimationGlobals) *GD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener {
+GD1SpecialAnimationGlobals_EnsureInitialized()
 
-<xsl:template name="fragment4">
-<xsl:text>        this := &amp;GD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener{}
+        
         this.Outer = outer
-        this.LayerManagerEventListener = *NewLayerManagerEventListener()
+        JavaInit_NewLayerManagerEventListener(&amp;this.LayerManagerEventListener, javaSelf)
         this.initFields()
             this.GdGameGlobals = gdGameGlobals
         return this
@@ -884,6 +924,14 @@ func (this *GD1SpecialAnimationGlobals_LayoutSceneLayerManagerEventListener) ini
             this.GdGameGlobals.LayerManagerEventListenerRemove(layerInterface)
     }
 
+
+var GD1SpecialAnimationGlobals_classInit JavaClassInit
+func GD1SpecialAnimationGlobals_EnsureInitialized() {
+GD1SpecialAnimationGlobals_classInit.Ensure(func() {
+GD1SpecialAnimationGlobals_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1SpecialAnimationGlobals_Instance_Access() *any { GD1SpecialAnimationGlobals_EnsureInitialized(); return &amp;GD1SpecialAnimationGlobals_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

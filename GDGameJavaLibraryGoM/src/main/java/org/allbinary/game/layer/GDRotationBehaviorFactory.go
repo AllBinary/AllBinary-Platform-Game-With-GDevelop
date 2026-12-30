@@ -46,17 +46,24 @@ type GDRotationBehaviorFactory struct {
     GDAnimationBehaviorBaseFactory
 }
 
-var GDRotationBehaviorFactory_Instance *GDRotationBehaviorFactory = NewGDRotationBehaviorFactory()
+var GDRotationBehaviorFactory_Instance *GDRotationBehaviorFactory 
 
 func NewGDRotationBehaviorFactory() *GDRotationBehaviorFactory {
-    this := &GDRotationBehaviorFactory{}
-    this.GDAnimationBehaviorBaseFactory = *NewGDAnimationBehaviorBaseFactory()
+javaObject := new(GDRotationBehaviorFactory)
+ return JavaInit_NewGDRotationBehaviorFactory(javaObject, javaObject) }
+func JavaInit_NewGDRotationBehaviorFactory(this *GDRotationBehaviorFactory, javaSelf any) *GDRotationBehaviorFactory {
+GDRotationBehaviorFactory_EnsureInitialized()
+
+    
+    JavaInit_NewGDAnimationBehaviorBaseFactory(&this.GDAnimationBehaviorBaseFactory, javaSelf)
     return this
 }
 
 
 func GDRotationBehaviorFactory_GetInstance() IGDAnimationBehaviorBaseFactory {
-        return GDRotationBehaviorFactory_Instance
+GDRotationBehaviorFactory_EnsureInitialized()
+
+        return (*GDRotationBehaviorFactory_Instance_Access())
 }
 
 
@@ -64,3 +71,11 @@ func (this *GDRotationBehaviorFactory) Create() IGDAnimationBehaviorBase {
         return NewGDRotationBehavior()
 }
 
+
+var GDRotationBehaviorFactory_classInit JavaClassInit
+func GDRotationBehaviorFactory_EnsureInitialized() {
+GDRotationBehaviorFactory_classInit.Ensure(func() {
+GDRotationBehaviorFactory_Instance = NewGDRotationBehaviorFactory()
+})
+}
+func GDRotationBehaviorFactory_Instance_Access() **GDRotationBehaviorFactory { GDRotationBehaviorFactory_EnsureInitialized(); return &GDRotationBehaviorFactory_Instance }

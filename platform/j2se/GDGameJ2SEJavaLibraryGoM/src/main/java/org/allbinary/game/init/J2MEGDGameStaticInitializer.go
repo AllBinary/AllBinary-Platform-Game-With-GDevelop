@@ -49,8 +49,11 @@ type J2MEGDGameStaticInitializer struct {
 
 
 func NewJ2MEGDGameStaticInitializer(resourceInitializationArray []IResourceInitialization, portion int) *J2MEGDGameStaticInitializer {
-    this := &J2MEGDGameStaticInitializer{}
-        this.GDGameStaticInitializer = *NewGDGameStaticInitializer(resourceInitializationArray, portion)
+javaObject := new(J2MEGDGameStaticInitializer)
+ return JavaInit_NewJ2MEGDGameStaticInitializer(javaObject, javaObject, resourceInitializationArray, portion) }
+func JavaInit_NewJ2MEGDGameStaticInitializer(this *J2MEGDGameStaticInitializer, javaSelf any, resourceInitializationArray []IResourceInitialization, portion int) *J2MEGDGameStaticInitializer {
+    
+        JavaInit_NewGDGameStaticInitializer(&this.GDGameStaticInitializer, javaSelf, resourceInitializationArray, portion)
     return this
 }
 

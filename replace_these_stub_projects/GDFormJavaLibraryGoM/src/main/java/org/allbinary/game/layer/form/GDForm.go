@@ -36,7 +36,10 @@ type GDForm struct {
 
 
 func NewGDForm() *GDForm {
-    this := &GDForm{}
+javaObject := new(GDForm)
+ return JavaInit_NewGDForm(javaObject, javaObject) }
+func JavaInit_NewGDForm(this *GDForm, javaSelf any) *GDForm {
+    
     return this
 }
 
@@ -85,10 +88,14 @@ func (this *GDForm) OnUpGameKeyEvent(gameKeyEvent *GameKeyEvent) {
 
 
 func (this *GDForm) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
 }
 
 
 func (this *GDForm) Append(gameLayerAsItem IGDGameLayer) int {
+gameLayerAsItem = JavaDesktopDynamic(gameLayerAsItem)
+
         return -1
 }
 
@@ -117,14 +124,20 @@ func (this *GDForm) GetWidth() int {
 
 
 func (this *GDForm) Insert(itemNum int, gameLayerAsItem IGDGameLayer) {
+gameLayerAsItem = JavaDesktopDynamic(gameLayerAsItem)
+
 }
 
 
 func (this *GDForm) Set(itemNum int, gameLayerAsItem IGDGameLayer) {
+gameLayerAsItem = JavaDesktopDynamic(gameLayerAsItem)
+
 }
 
 
 func (this *GDForm) SetItemStateListener(iListener GDGameLayerItemStateListener) {
+iListener = JavaDesktopDynamic(iListener)
+
 }
 
 
@@ -134,6 +147,8 @@ func (this *GDForm) Size() int {
 
 
 func (this *GDForm) FireItemStateListener_1(gameLayerAsItem IGDGameLayer) {
+gameLayerAsItem = JavaDesktopDynamic(gameLayerAsItem)
+
 }
 
 // Java overloads of GDForm.fireItemStateListener

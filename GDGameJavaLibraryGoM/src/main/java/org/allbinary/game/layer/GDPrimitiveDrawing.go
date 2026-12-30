@@ -91,8 +91,11 @@ func (this *GDPrimitiveDrawing) initFields() {
 }
 
 func NewGDPrimitiveDrawing() *GDPrimitiveDrawing {
-    this := &GDPrimitiveDrawing{}
-    this.Animation = *NewAnimation()
+javaObject := new(GDPrimitiveDrawing)
+ return JavaInit_NewGDPrimitiveDrawing(javaObject, javaObject) }
+func JavaInit_NewGDPrimitiveDrawing(this *GDPrimitiveDrawing, javaSelf any) *GDPrimitiveDrawing {
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     this.initFields()
     return this
 }
@@ -115,6 +118,10 @@ func GDPrimitiveDrawing_Over(foreground int, background int) int {
 
 
 func (this *GDPrimitiveDrawing) PaintStrokes(graphics IGraphics, list IBasicArrayList, start int, x int, y int) int {
+graphics = JavaDesktopDynamic(graphics)
+
+list = JavaDesktopDynamic(list)
+
         var end int = start; _ = end
         var left int = Integer_MAX_VALUE; _ = left
         var top int = Integer_MAX_VALUE; _ = top
@@ -175,7 +182,7 @@ func (this *GDPrimitiveDrawing) ClearShapes() {
 
 func (this *GDPrimitiveDrawing) Rectangle(x int, y int, x2 int, y2 int) {
         this.Draw(false, x, y, x2, y2, 1)
-        this.Strokes.Get(this.StrokeIndex - 2).Rectangle = true
+        func() *Stroke { value := any(this.Strokes.Get(this.StrokeIndex - 2)); if value == nil { var zero *Stroke; return zero }; return value.(*Stroke) }().Rectangle = true
 }
 
 
@@ -192,7 +199,7 @@ func (this *GDPrimitiveDrawing) Draw(circle bool, x int, y int, endX int, endY i
         for this.Strokes.Size() <= this.StrokeIndex {
             this.Strokes.Add(NewStroke())
         }
-        var stroke *Stroke = Java_CollectionValue[*Stroke](this.Strokes.Get(this.StrokeIndex)); _ = stroke
+        var stroke *Stroke = func() *Stroke { value := any(this.Strokes.Get(this.StrokeIndex)); if value == nil { var zero *Stroke; return zero }; return value.(*Stroke) }(); _ = stroke
         this.StrokeIndex += 2
         stroke.Circle = circle
         stroke.Rectangle = false
@@ -264,6 +271,8 @@ func (this *GDPrimitiveDrawing) AddFillRectangle(x int, y int, x2 int, y2 int) {
 
 
 func (this *GDPrimitiveDrawing) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var animationList IBasicArrayList = this.AnimationList; _ = animationList
         var size int = animationList.Size(); _ = size
         for index := int(0); index < size; index++ {
@@ -280,6 +289,8 @@ func (this *GDPrimitiveDrawing) PaintXY(graphics IGraphics, x int, y int) {
 
 
 func (this *GDPrimitiveDrawing) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var animationList IBasicArrayList = this.AnimationList; _ = animationList
         var size int = animationList.Size(); _ = size
         var animation IAnimation; _ = animation
@@ -324,14 +335,19 @@ func (this *Stroke) initFields() {
 }
 
 func NewStroke() *Stroke {
-    this := &Stroke{}
-    this.Animation = *NewAnimation()
+javaObject := new(Stroke)
+ return JavaInit_NewStroke(javaObject, javaObject) }
+func JavaInit_NewStroke(this *Stroke, javaSelf any) *Stroke {
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     this.initFields()
     return this
 }
     
 
     func (this *Stroke) PaintWithOutline(graphics IGraphics, ax int, ay int, bx int, by int) {
+graphics = JavaDesktopDynamic(graphics)
+
             var sizeRadius float64 = func() float64 { if this.Rectangle { return 0.0 }; return (func() float64 { if this.Circle { return float64(this.Size) }; return float64(this.Size) * 0.5 }()) }(); _ = sizeRadius
             var extent int = int(math.Ceil(float64(sizeRadius))) + this.Thickness; _ = extent
             var minX int = min(ax, bx); _ = minX
@@ -363,7 +379,7 @@ func NewStroke() *Stroke {
                         var distance int = max(max(minX - col, col - maxX + 1), max(minY - row, row - maxY + 1)); _ = distance
                         this.Pixels[Java_PostIncrement(&index)] = func() int { if distance <= 0 { return inside }; return func() int { if distance <= this.Thickness { return outside }; return 0 }() }()
                     } else {
-                        var s float64 = func() float64 { if length == 0.0 { return 0 }; return min(1, max(0.0, (float64((col - ax)) * dx + float64((row - ay)) * dy) / length)) }(); _ = s
+                        var s float64 = func() float64 { if length == 0.0 { return 0.0 }; return min(1.0, max(0.0, (float64((col - ax)) * dx + float64((row - ay)) * dy) / length)) }(); _ = s
                         var x float64 = float64(col - ax) - s * dx; _ = x
                         var y float64 = float64(row - ay) - s * dy; _ = y
                         var square float64 = x * x + y * y; _ = square
@@ -376,6 +392,8 @@ func NewStroke() *Stroke {
     
 
     func (this *Stroke) PaintFill(graphics IGraphics, ax int, ay int, bx int, by int) {
+graphics = JavaDesktopDynamic(graphics)
+
             if this.Opacity == 0 || this.Fill < 0 {
                 return
             }
@@ -419,7 +437,7 @@ func NewStroke() *Stroke {
             for row := int(top); row < bottom; row++ {
                 var index int = (row - minY) * width + left - minX; _ = index
                 for col := int(left); col < right; col++ {
-                    var t float64 = func() float64 { if length == 0.0 { return 0 }; return max(0, min(1.0, (float64((col - ax)) * dx + float64((row - ay)) * dy) / length)) }(); _ = t
+                    var t float64 = func() float64 { if length == 0.0 { return 0.0 }; return max(0.0, min(1.0, (float64((col - ax)) * dx + float64((row - ay)) * dy) / length)) }(); _ = t
                     var x float64 = float64(col - ax) - t * dx; _ = x
                     var y float64 = float64(row - ay) - t * dy; _ = y
                     if x * x + y * y <= extent * extent {
@@ -432,6 +450,8 @@ func NewStroke() *Stroke {
     
 
     func (this *Stroke) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
             var ax int = x + this.X1; _ = ax
             var ay int = y + this.Y1; _ = ay
             if this.Rectangle || this.OutlineAlpha < 255 {
@@ -497,8 +517,11 @@ func (this *Band) initFields() {
     
 
     func NewBand(x []int, upper []int, lower []int, painter *GDPrimitiveDrawing) *Band {
-        this := &Band{}
-        this.Animation = *NewAnimation()
+javaObject := new(Band)
+ return JavaInit_NewBand(javaObject, javaObject, x, upper, lower, painter) }
+func JavaInit_NewBand(this *Band, javaSelf any, x []int, upper []int, lower []int, painter *GDPrimitiveDrawing) *Band {
+        
+        JavaInit_NewAnimation(&this.Animation, javaSelf)
         this.initFields()
             this.X = x
             this.Upper = upper
@@ -511,6 +534,8 @@ func (this *Band) initFields() {
     
 
     func (this *Band) PaintXY(graphics IGraphics, left int, top int) {
+graphics = JavaDesktopDynamic(graphics)
+
             if this.Fill >= 0 {
                 graphics.SetColor(0xff000000 | this.Fill)
                 var min_ int = graphics.GetClipX() - left; _ = min_

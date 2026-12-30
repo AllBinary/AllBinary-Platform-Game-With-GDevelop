@@ -48,7 +48,7 @@ type GDNodeStatsFactory struct {
     CallStackGDNodeStats *CallStackGDNodeStats
 }
 
-var GDNodeStatsFactory_Instance IBaseGDNodeStats = NewBaseGDNodeStats()
+var GDNodeStatsFactory_Instance IBaseGDNodeStats 
 
 func (this *GDNodeStatsFactory) initFields() {
     this.CallCountGDNodeStats = NewCallCountGDNodeStats()
@@ -56,15 +56,22 @@ func (this *GDNodeStatsFactory) initFields() {
 }
 
 func NewGDNodeStatsFactory() *GDNodeStatsFactory {
-    this := &GDNodeStatsFactory{}
-    this.BaseGDNodeStats = *NewBaseGDNodeStats()
+javaObject := new(GDNodeStatsFactory)
+ return JavaInit_NewGDNodeStatsFactory(javaObject, javaObject) }
+func JavaInit_NewGDNodeStatsFactory(this *GDNodeStatsFactory, javaSelf any) *GDNodeStatsFactory {
+GDNodeStatsFactory_EnsureInitialized()
+
+    
+    JavaInit_NewBaseGDNodeStats(&this.BaseGDNodeStats, javaSelf)
     this.initFields()
     return this
 }
 
 
 func GDNodeStatsFactory_GetInstance() IBaseGDNodeStats {
-        return GDNodeStatsFactory_Instance
+GDNodeStatsFactory_EnsureInitialized()
+
+        return (*GDNodeStatsFactory_Instance_Access())
 }
 
 
@@ -85,3 +92,11 @@ func (this *GDNodeStatsFactory) Log(stringBuilder *StringMaker, anyType any) {
         this.CallStackGDNodeStats.Log(stringBuilder, anyType)
 }
 
+
+var GDNodeStatsFactory_classInit JavaClassInit
+func GDNodeStatsFactory_EnsureInitialized() {
+GDNodeStatsFactory_classInit.Ensure(func() {
+GDNodeStatsFactory_Instance = NewBaseGDNodeStats()
+})
+}
+func GDNodeStatsFactory_Instance_Access() *IBaseGDNodeStats { GDNodeStatsFactory_EnsureInitialized(); return &GDNodeStatsFactory_Instance }

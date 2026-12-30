@@ -46,7 +46,7 @@ type GDGameGameInputMappingFactory struct {
     GameInputMappingArray []*GameInputMapping
 }
 
-var GDGameGameInputMappingFactory_SINGLETON *GDGameGameInputMappingFactory = NewGDGameGameInputMappingFactory()
+var GDGameGameInputMappingFactory_SINGLETON *GDGameGameInputMappingFactory 
 
 func (this *GDGameGameInputMappingFactory) initFields() {
     this.GameInputMappingArray = make([]*GameInputMapping, 7)
@@ -54,12 +54,19 @@ func (this *GDGameGameInputMappingFactory) initFields() {
 
 
 func GDGameGameInputMappingFactory_GetInstance() *GDGameGameInputMappingFactory {
-        return GDGameGameInputMappingFactory_SINGLETON
+GDGameGameInputMappingFactory_EnsureInitialized()
+
+        return (*GDGameGameInputMappingFactory_SINGLETON_Access())
 }
 
 
 func NewGDGameGameInputMappingFactory() *GDGameGameInputMappingFactory {
-    this := &GDGameGameInputMappingFactory{}
+javaObject := new(GDGameGameInputMappingFactory)
+ return JavaInit_NewGDGameGameInputMappingFactory(javaObject, javaObject) }
+func JavaInit_NewGDGameGameInputMappingFactory(this *GDGameGameInputMappingFactory, javaSelf any) *GDGameGameInputMappingFactory {
+GDGameGameInputMappingFactory_EnsureInitialized()
+
+    
     this.initFields()
         var gameKeyFactory *GameKeyFactory = GameKeyFactory_GetInstance(); _ = gameKeyFactory
         this.GameInputMappingArray[0] = NewGameInputMapping("Fire", gameKeyFactory.KEY_NUM1)
@@ -77,3 +84,11 @@ func (this *GDGameGameInputMappingFactory) Get() []*GameInputMapping {
         return this.GameInputMappingArray
 }
 
+
+var GDGameGameInputMappingFactory_classInit JavaClassInit
+func GDGameGameInputMappingFactory_EnsureInitialized() {
+GDGameGameInputMappingFactory_classInit.Ensure(func() {
+GDGameGameInputMappingFactory_SINGLETON = NewGDGameGameInputMappingFactory()
+})
+}
+func GDGameGameInputMappingFactory_SINGLETON_Access() **GDGameGameInputMappingFactory { GDGameGameInputMappingFactory_EnsureInitialized(); return &GDGameGameInputMappingFactory_SINGLETON }

@@ -40,9 +40,9 @@ type GDLightMap struct {
     Ready bool
 }
 
-var GDLightMap_NONE *GDLightMap = NewGDLightMap()
+var GDLightMap_NONE *GDLightMap 
 var GDLightMap_RAYS int = 1024
-var GDLightMap_ANGLE float64 = 2.0 * Math_PI / float64(GDLightMap_RAYS)
+var GDLightMap_ANGLE float64 
 
 func (this *GDLightMap) initFields() {
     this.Lights = NewArrayList()
@@ -56,7 +56,12 @@ func (this *GDLightMap) initFields() {
 }
 
 func NewGDLightMap() *GDLightMap {
-    this := &GDLightMap{}
+javaObject := new(GDLightMap)
+ return JavaInit_NewGDLightMap(javaObject, javaObject) }
+func JavaInit_NewGDLightMap(this *GDLightMap, javaSelf any) *GDLightMap {
+GDLightMap_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -87,10 +92,12 @@ func (this *GDLightMap) Begin(width int, height int, red int, green int, blue in
 
 // throws Exception
 func (this *GDLightMap) AddLight(layers IBasicArrayList, radius int, red int, green int, blue int, texture string) {
+layers = JavaDesktopDynamic(layers)
+
         for i := int(0); i < layers.Size(); i++ {
             var layer IGDGameLayer = func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
             if this.Lights.IsEmpty() {
-                layer.GDGameLayer_().LightMap = this
+                layer.GDGameLayer_().LightMap = JavaDesktopAs(layer.GDGameLayer_().LightMap, this)
             }
             this.Lights.Add(NewLight(layer, radius, red, green, blue, texture))
         }
@@ -98,6 +105,8 @@ func (this *GDLightMap) AddLight(layers IBasicArrayList, radius int, red int, gr
 
 
 func (this *GDLightMap) AddObstacle(layers IBasicArrayList, width float64, height float64, points []float64) {
+layers = JavaDesktopDynamic(layers)
+
         for i := int(0); i < layers.Size(); i++ {
             this.Obstacles.Add(NewGDLightMap_Obstacle(func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(), width, height, points))
         }
@@ -111,12 +120,59 @@ func (this *GDLightMap) Finish() {
 
 // synchronized
 func (this *GDLightMap) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         if !this.Ready || this.Width == 0 || !GDCameraProjection_GetInstance().ReadFrame(graphics, this.Pixels, this.Width, this.Height) {
             return
         }
         Arrays_Fill(this.Colors, this.Ambient)
-        /* Otherwise - statement - ForEachStmt */
-        /* Otherwise - statement - ForEachStmt */
+        for obstacle := range Java_DesktopRange[*GDLightMap_Obstacle](this.Obstacles) { _ = obstacle;
+            obstacle.Update()
+        }
+        for light := range Java_DesktopRange[*Light](this.Lights) { _ = light;
+            if !light.Layer.IsVisible() || !light.Layer.GDGameLayer_().SceneLayerVisible {
+                continue
+            }
+            var radius int = light.Radius; _ = radius
+            Arrays_Fill(light.Reach, radius * radius)
+            for obstacle := range Java_DesktopRange[*GDLightMap_Obstacle](this.Obstacles) { _ = obstacle;
+                if obstacle.Layer.IsVisible() && obstacle.Layer.GDGameLayer_().SceneLayerVisible {
+                    light.Shadow(obstacle.World)
+                }
+            }
+            var cx int = light.Layer.GetXP(); _ = cx
+            var cy int = light.Layer.GetYP(); _ = cy
+            var angle int = func() int { if light.Textured { return int(light.Layer.GDGameLayer_().GdObject.Angle()) }; return 0 }(); _ = angle
+            var cos float64 = math.Cos(float64((float64(angle) * math.Pi / 180))); _ = cos
+            var sin float64 = math.Sin(float64((float64(angle) * math.Pi / 180))); _ = sin
+            var right int = min(cx + radius, this.Width); _ = right
+            var bottom int = min(cy + radius, this.Height); _ = bottom
+            var left int = max(0, cx - radius); _ = left
+            for y := int(max(0, cy - radius)); y < bottom; y++ {
+                var dy int = y - cy; _ = dy
+                var index int = y * this.Width + left; _ = index
+                var sample int = (dy + radius) * radius * 2 + left - cx + radius; _ = sample
+                for x := int(left); x < right; func() { x++; index++; sample++ }() {
+                    var dx int = x - cx; _ = dx
+                    var rgb int; _ = rgb
+                    if angle == 0 {
+                        rgb = int(light.Tint[sample])
+                    } else {
+                        var u int = radius + int(int64(math.Floor(float64(float64(dx) * cos + float64(dy) * sin) + 0.5))); _ = u
+                        var v int = radius + int(int64(math.Floor(float64(float64(dy) * cos - float64(dx) * sin) + 0.5))); _ = v
+                        if u < 0 || v < 0 || u >= radius * 2 || v >= radius * 2 {
+                            continue
+                        }
+                        rgb = int(light.Tint[v * radius * 2 + u])
+                    }
+                    if rgb == 0 || dx * dx + dy * dy > int(light.Reach[light.Ray[sample]]) {
+                        continue
+                    }
+                    var old int = this.Colors[index]; _ = old
+                    this.Colors[index] = (min(255, (old >> 16) + (rgb >> 16)) << 16) | (min(255, ((old >> 8) & 255) + ((rgb >> 8) & 255)) << 8) | min(255, (old & 255) + (rgb & 255))
+                }
+            }
+        }
         for index := int(0); index < len(this.Pixels); index++ {
             var pixel int = this.Pixels[index]; _ = pixel
             var color int = this.Colors[index]; _ = color
@@ -150,7 +206,14 @@ func (this *Light) initFields() {
     
 
     func NewLight(layer IGDGameLayer, radius int, red int, green int, blue int, texture string) *Light {
-        this := &Light{}
+layer = JavaDesktopDynamic(layer)
+
+javaObject := new(Light)
+ return JavaInit_NewLight(javaObject, javaObject, layer, radius, red, green, blue, texture) }
+func JavaInit_NewLight(this *Light, javaSelf any, layer IGDGameLayer, radius int, red int, green int, blue int, texture string) *Light {
+layer = JavaDesktopDynamic(layer)
+
+        
         this.initFields()
             this.Layer = layer
             this.Textured = !(len(texture) == 0)
@@ -169,8 +232,8 @@ func (this *Light) initFields() {
                 image.GetRGB(source, 0, width, 0, 0, width, height)
             }
             for i := int(0); i < GDLightMap_RAYS; i++ {
-                this.Dx[i] = math.Cos(float64(float64(i) * GDLightMap_ANGLE))
-                this.Dy[i] = math.Sin(float64(float64(i) * GDLightMap_ANGLE))
+                this.Dx[i] = math.Cos(float64(float64(i) * (*GDLightMap_ANGLE_Access())))
+                this.Dy[i] = math.Sin(float64(float64(i) * (*GDLightMap_ANGLE_Access())))
             }
             for y := int(0); y < side; y++ {
                 for x := int(0); x < side; x++ {
@@ -180,7 +243,7 @@ func (this *Light) initFields() {
                         continue
                     }
                     var angle float64 = math.Atan2(float64(y - radius), float64(x - radius)); _ = angle
-                    this.Ray[index] = int16((int(int64(math.Floor(float64(angle / GDLightMap_ANGLE) + 0.5))) & (GDLightMap_RAYS - 1)))
+                    this.Ray[index] = int16((int(int64(math.Floor(float64(angle / (*GDLightMap_ANGLE_Access())) + 0.5))) & (GDLightMap_RAYS - 1)))
                     var pixel int = source[(y * height / side) * width + x * width / side]; _ = pixel
                     var strength float64 = (1.0 - distance / float64(radius)) * float64((int(uint32(pixel) >> (24)))) * float64((pixel & 255)) / 65025.0; _ = strength
                     this.Tint[index] = (int((float64(red) * strength)) << 16) | (int((float64(green) * strength)) << 8) | int((float64(blue) * strength))
@@ -236,7 +299,16 @@ func (this *GDLightMap_Obstacle) initFields() {
     
 
     func NewGDLightMap_Obstacle(layer IGDGameLayer, width float64, height float64, vertices []float64) *GDLightMap_Obstacle {
-        this := &GDLightMap_Obstacle{}
+layer = JavaDesktopDynamic(layer)
+
+javaObject := new(GDLightMap_Obstacle)
+ return JavaInit_NewGDLightMap_Obstacle(javaObject, javaObject, layer, width, height, vertices) }
+func JavaInit_NewGDLightMap_Obstacle(this *GDLightMap_Obstacle, javaSelf any, layer IGDGameLayer, width float64, height float64, vertices []float64) *GDLightMap_Obstacle {
+layer = JavaDesktopDynamic(layer)
+
+GDLightMap_EnsureInitialized()
+
+        
         this.initFields()
             this.Layer = layer
             this.Width = width
@@ -261,3 +333,13 @@ func (this *GDLightMap_Obstacle) initFields() {
             }
     }
 
+
+var GDLightMap_classInit JavaClassInit
+func GDLightMap_EnsureInitialized() {
+GDLightMap_classInit.Ensure(func() {
+GDLightMap_NONE = NewGDLightMap()
+GDLightMap_ANGLE = 2.0 * Math_PI / float64(GDLightMap_RAYS)
+})
+}
+func GDLightMap_NONE_Access() **GDLightMap { GDLightMap_EnsureInitialized(); return &GDLightMap_NONE }
+func GDLightMap_ANGLE_Access() *float64 { GDLightMap_EnsureInitialized(); return &GDLightMap_ANGLE }

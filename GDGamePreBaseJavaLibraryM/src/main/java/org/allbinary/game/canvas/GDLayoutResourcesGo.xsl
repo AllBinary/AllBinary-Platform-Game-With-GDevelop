@@ -123,7 +123,7 @@ type GD0SpecialAnimationResources struct {
     BASE_RECTANGLE_NAME string
 }
 
-var GD0SpecialAnimationResources_Instance *GD0SpecialAnimationResources = NewGD0SpecialAnimationResources()
+var GD0SpecialAnimationResources_Instance *GD0SpecialAnimationResources 
 
 func (this *GD0SpecialAnimationResources) initFields() {
     this.INVADER1_IMAGE_ARRAY_NAME = "Invader1_image_array"
@@ -194,17 +194,32 @@ func (this *GD0SpecialAnimationResources) initFields() {
 
 
 func GD0SpecialAnimationResources_GetInstance() *GD0SpecialAnimationResources {
-        return GD0SpecialAnimationResources_Instance
+GD0SpecialAnimationResources_EnsureInitialized()
+
+        return (*GD0SpecialAnimationResources_Instance_Access())
 }
 
 
 func NewGD0SpecialAnimationResources() *GD0SpecialAnimationResources {
-    this := &amp;GD0SpecialAnimationResources{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD0SpecialAnimationResources)
+ return JavaInit_NewGD0SpecialAnimationResources(javaObject, javaObject) }
+func JavaInit_NewGD0SpecialAnimationResources(this *GD0SpecialAnimationResources, javaSelf any) *GD0SpecialAnimationResources {
+GD0SpecialAnimationResources_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
     return this
 }
 
+
+var GD0SpecialAnimationResources_classInit JavaClassInit
+func GD0SpecialAnimationResources_EnsureInitialized() {
+GD0SpecialAnimationResources_classInit.Ensure(func() {
+GD0SpecialAnimationResources_Instance = NewGD0SpecialAnimationResources()
+})
+}
+func GD0SpecialAnimationResources_Instance_Access() **GD0SpecialAnimationResources { GD0SpecialAnimationResources_EnsureInitialized(); return &amp;GD0SpecialAnimationResources_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -267,7 +282,7 @@ type GD1SpecialAnimationResources struct {
     INSTRUCTION1B_RECTANGLE_NAME string
 }
 
-var GD1SpecialAnimationResources_Instance *GD1SpecialAnimationResources = NewGD1SpecialAnimationResources()
+var GD1SpecialAnimationResources_Instance *GD1SpecialAnimationResources 
 
 func (this *GD1SpecialAnimationResources) initFields() {
     this.BACKGROUND_IMAGE_ARRAY_NAME = "Background_image_array"
@@ -294,17 +309,32 @@ func (this *GD1SpecialAnimationResources) initFields() {
 
 
 func GD1SpecialAnimationResources_GetInstance() *GD1SpecialAnimationResources {
-        return GD1SpecialAnimationResources_Instance
+GD1SpecialAnimationResources_EnsureInitialized()
+
+        return (*GD1SpecialAnimationResources_Instance_Access())
 }
 
 
 func NewGD1SpecialAnimationResources() *GD1SpecialAnimationResources {
-    this := &amp;GD1SpecialAnimationResources{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD1SpecialAnimationResources)
+ return JavaInit_NewGD1SpecialAnimationResources(javaObject, javaObject) }
+func JavaInit_NewGD1SpecialAnimationResources(this *GD1SpecialAnimationResources, javaSelf any) *GD1SpecialAnimationResources {
+GD1SpecialAnimationResources_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
     return this
 }
 
+
+var GD1SpecialAnimationResources_classInit JavaClassInit
+func GD1SpecialAnimationResources_EnsureInitialized() {
+GD1SpecialAnimationResources_classInit.Ensure(func() {
+GD1SpecialAnimationResources_Instance = NewGD1SpecialAnimationResources()
+})
+}
+func GD1SpecialAnimationResources_Instance_Access() **GD1SpecialAnimationResources { GD1SpecialAnimationResources_EnsureInitialized(); return &amp;GD1SpecialAnimationResources_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

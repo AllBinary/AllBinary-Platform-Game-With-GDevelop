@@ -72,7 +72,10 @@ func (this *GDFormInput) GDFormInput_() *GDFormInput {
 
 
 func NewGDFormInput() *GDFormInput {
-    this := &GDFormInput{}
+javaObject := new(GDFormInput)
+ return JavaInit_NewGDFormInput(javaObject, javaObject) }
+func JavaInit_NewGDFormInput(this *GDFormInput, javaSelf any) *GDFormInput {
+    
     return this
 }
 
@@ -82,6 +85,8 @@ func (this *GDFormInput) OnEventRaw(keyCode int, deviceId int, repeated bool) {
 
 
 func (this *GDFormInput) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
 }
 
 

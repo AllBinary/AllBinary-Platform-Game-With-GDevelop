@@ -57,7 +57,7 @@ type GDLazyResources struct {
     RequiredResourcesBeforeLoadingArray []string
 }
 
-var GDLazyResources_Instance *GDLazyResources = NewGDLazyResources()
+var GDLazyResources_Instance *GDLazyResources 
 
 func (this *GDLazyResources) initFields() {
     this.GdResources = GDResources_GetInstance()
@@ -67,16 +67,31 @@ func (this *GDLazyResources) initFields() {
 }
 
 func NewGDLazyResources() *GDLazyResources {
-    this := &amp;GDLazyResources{}
+javaObject := new(GDLazyResources)
+ return JavaInit_NewGDLazyResources(javaObject, javaObject) }
+func JavaInit_NewGDLazyResources(this *GDLazyResources, javaSelf any) *GDLazyResources {
+GDLazyResources_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDLazyResources_GetInstance() *GDLazyResources {
-        return GDLazyResources_Instance
+GDLazyResources_EnsureInitialized()
+
+        return (*GDLazyResources_Instance_Access())
 }
 
+
+var GDLazyResources_classInit JavaClassInit
+func GDLazyResources_EnsureInitialized() {
+GDLazyResources_classInit.Ensure(func() {
+GDLazyResources_Instance = NewGDLazyResources()
+})
+}
+func GDLazyResources_Instance_Access() **GDLazyResources { GDLazyResources_EnsureInitialized(); return &amp;GDLazyResources_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

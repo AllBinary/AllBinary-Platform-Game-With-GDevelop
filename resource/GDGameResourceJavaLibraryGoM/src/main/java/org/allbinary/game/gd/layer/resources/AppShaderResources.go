@@ -49,7 +49,7 @@ type AppShaderResources struct {
     FRAGMENT_ARRAY []string
 }
 
-var AppShaderResources_Instance *AppShaderResources = NewAppShaderResources()
+var AppShaderResources_Instance *AppShaderResources 
 
 func (this *AppShaderResources) initFields() {
     this.LIKE2_FIXED_PIPLINE_LIGHTING_VERTEX_SHADER = "like2_fixed_pipeline_lighting_vertex_shader_glsl"
@@ -59,14 +59,21 @@ func (this *AppShaderResources) initFields() {
 }
 
 func NewAppShaderResources() *AppShaderResources {
-    this := &AppShaderResources{}
+javaObject := new(AppShaderResources)
+ return JavaInit_NewAppShaderResources(javaObject, javaObject) }
+func JavaInit_NewAppShaderResources(this *AppShaderResources, javaSelf any) *AppShaderResources {
+AppShaderResources_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func AppShaderResources_GetInstance() *AppShaderResources {
-        return AppShaderResources_Instance
+AppShaderResources_EnsureInitialized()
+
+        return (*AppShaderResources_Instance_Access())
 }
 
 
@@ -79,3 +86,11 @@ func (this *AppShaderResources) GetFragmentShader(shaderIndex int) string {
         return this.FRAGMENT_ARRAY[shaderIndex]
 }
 
+
+var AppShaderResources_classInit JavaClassInit
+func AppShaderResources_EnsureInitialized() {
+AppShaderResources_classInit.Ensure(func() {
+AppShaderResources_Instance = NewAppShaderResources()
+})
+}
+func AppShaderResources_Instance_Access() **AppShaderResources { AppShaderResources_EnsureInitialized(); return &AppShaderResources_Instance }

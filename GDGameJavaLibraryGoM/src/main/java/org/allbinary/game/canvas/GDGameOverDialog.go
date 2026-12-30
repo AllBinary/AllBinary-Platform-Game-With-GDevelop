@@ -40,7 +40,7 @@ type GDGameOverDialog struct {
     Challenge string
 }
 
-var GDGameOverDialog_EMPTY *GDGameOverDialog = NewGDGameOverDialog("", "", "", 0, make([]int, 0))
+var GDGameOverDialog_EMPTY *GDGameOverDialog 
 
 func (this *GDGameOverDialog) initFields() {
     
@@ -55,7 +55,12 @@ func (this *GDGameOverDialog) initFields() {
 
 
 func NewGDGameOverDialog(header string, highScore string, retry string, maximum int, bounds []int) *GDGameOverDialog {
-    this := &GDGameOverDialog{}
+javaObject := new(GDGameOverDialog)
+ return JavaInit_NewGDGameOverDialog(javaObject, javaObject, header, highScore, retry, maximum, bounds) }
+func JavaInit_NewGDGameOverDialog(this *GDGameOverDialog, javaSelf any, header string, highScore string, retry string, maximum int, bounds []int) *GDGameOverDialog {
+GDGameOverDialog_EnsureInitialized()
+
+    
     this.initFields()
         this.Header = header
         this.HighScore = highScore
@@ -72,18 +77,22 @@ func (this *GDGameOverDialog) Reset() {
 
 
 func (this *GDGameOverDialog) SetScore(score int) {
-        this.ScoreLabel = "You got " + fmt.Sprint(score) + " points!"
-        this.Challenge = func() string { if score < this.Maximum { return "Can you get " + fmt.Sprint(this.Maximum) + " points?" }; return this.HighScore }()
+        this.ScoreLabel = "You got " + JavaDesktopString(score) + " points!"
+        this.Challenge = func() string { if score < this.Maximum { return "Can you get " + JavaDesktopString(this.Maximum) + " points?" }; return this.HighScore }()
         this.Ready = true
 }
 
 
 func (this *GDGameOverDialog) RetryClicked(state *GDInstructionState, layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Ready && layer.IsVisible() && state.TitleHit(layer, this.Bounds) == 0
 }
 
 
 func (this *GDGameOverDialog) Paint(graphics IGraphics, x int, y int, width int, height int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if !this.Ready || width <= 0 || height <= 0 || this.Bounds[0] <= 0 || this.Bounds[1] <= 0 {
             return
         }
@@ -113,3 +122,11 @@ func (this *GDGameOverDialog) Paint(graphics IGraphics, x int, y int, width int,
         }
 }
 
+
+var GDGameOverDialog_classInit JavaClassInit
+func GDGameOverDialog_EnsureInitialized() {
+GDGameOverDialog_classInit.Ensure(func() {
+GDGameOverDialog_EMPTY = NewGDGameOverDialog("", "", "", 0, make([]int, 0))
+})
+}
+func GDGameOverDialog_EMPTY_Access() **GDGameOverDialog { GDGameOverDialog_EnsureInitialized(); return &GDGameOverDialog_EMPTY }

@@ -68,7 +68,7 @@ var _ = unicode.IsDigit
 type GDGamePhase1CanvasRunnable struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
-    DemoGameMidlet *GDGameMIDlet
+    DemoGameMidlet IGDGameMIDlet
     Hashtable *ABHashtable[any, any]
     StartGameMidletEvent *DemoGameMidletEvent
 }
@@ -86,9 +86,16 @@ func (this *GDGamePhase1CanvasRunnable) initFields() {
 
 
 func NewGDGamePhase1CanvasRunnable(demoGameMidlet IDemoGameMidlet, hashtable *ABHashtable[any, any]) *GDGamePhase1CanvasRunnable {
-    this := &amp;GDGamePhase1CanvasRunnable{}
+demoGameMidlet = JavaDesktopDynamic(demoGameMidlet)
+
+javaObject := new(GDGamePhase1CanvasRunnable)
+ return JavaInit_NewGDGamePhase1CanvasRunnable(javaObject, javaObject, demoGameMidlet, hashtable) }
+func JavaInit_NewGDGamePhase1CanvasRunnable(this *GDGamePhase1CanvasRunnable, javaSelf any, demoGameMidlet IDemoGameMidlet, hashtable *ABHashtable[any, any]) *GDGamePhase1CanvasRunnable {
+demoGameMidlet = JavaDesktopDynamic(demoGameMidlet)
+
+    
     this.initFields()
-        this.DemoGameMidlet = func() *GDGameMIDlet { value := any(demoGameMidlet); if value == nil { var zero *GDGameMIDlet; return zero }; return value.(*GDGameMIDlet) }()
+        this.DemoGameMidlet = func() IGDGameMIDlet { value := any(demoGameMidlet); if value == nil { var zero IGDGameMIDlet; return zero }; return value.(IGDGameMIDlet) }()
         this.Hashtable = hashtable
         this.StartGameMidletEvent = NewDemoGameMidletEvent(this, DemoGameMidletStateFactory_GetInstance().START_GAME)
     return this
@@ -169,7 +176,7 @@ var _ = unicode.IsDigit
 type GDGameTitleCanvasRunnable struct {
     LogUtil *LogUtil
     CommonStrings *CommonStrings
-    DemoGameMidlet *GDGameMIDlet
+    DemoGameMidlet IGDGameMIDlet
     Hashtable *ABHashtable[any, any]
     StartGameMidletEvent *DemoGameMidletEvent
 }
@@ -187,9 +194,16 @@ func (this *GDGameTitleCanvasRunnable) initFields() {
 
 
 func NewGDGameTitleCanvasRunnable(demoGameMidlet IDemoGameMidlet, hashtable *ABHashtable[any, any]) *GDGameTitleCanvasRunnable {
-    this := &amp;GDGameTitleCanvasRunnable{}
+demoGameMidlet = JavaDesktopDynamic(demoGameMidlet)
+
+javaObject := new(GDGameTitleCanvasRunnable)
+ return JavaInit_NewGDGameTitleCanvasRunnable(javaObject, javaObject, demoGameMidlet, hashtable) }
+func JavaInit_NewGDGameTitleCanvasRunnable(this *GDGameTitleCanvasRunnable, javaSelf any, demoGameMidlet IDemoGameMidlet, hashtable *ABHashtable[any, any]) *GDGameTitleCanvasRunnable {
+demoGameMidlet = JavaDesktopDynamic(demoGameMidlet)
+
+    
     this.initFields()
-        this.DemoGameMidlet = func() *GDGameMIDlet { value := any(demoGameMidlet); if value == nil { var zero *GDGameMIDlet; return zero }; return value.(*GDGameMIDlet) }()
+        this.DemoGameMidlet = func() IGDGameMIDlet { value := any(demoGameMidlet); if value == nil { var zero IGDGameMIDlet; return zero }; return value.(IGDGameMIDlet) }()
         this.Hashtable = hashtable
         this.StartGameMidletEvent = NewDemoGameMidletEvent(this, DemoGameMidletStateFactory_GetInstance().START_GAME)
     return this

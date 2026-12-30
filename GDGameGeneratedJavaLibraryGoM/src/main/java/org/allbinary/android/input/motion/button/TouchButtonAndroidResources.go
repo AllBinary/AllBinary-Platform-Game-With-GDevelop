@@ -50,7 +50,10 @@ type TouchButtonAndroidResources struct {
 
 
 func NewTouchButtonAndroidResources() *TouchButtonAndroidResources {
-    this := &TouchButtonAndroidResources{}
+javaObject := new(TouchButtonAndroidResources)
+ return JavaInit_NewTouchButtonAndroidResources(javaObject, javaObject) }
+func JavaInit_NewTouchButtonAndroidResources(this *TouchButtonAndroidResources, javaSelf any) *TouchButtonAndroidResources {
+    
     this.TouchButtonAndroidResources_Init = *NewInit()
     return this
 }

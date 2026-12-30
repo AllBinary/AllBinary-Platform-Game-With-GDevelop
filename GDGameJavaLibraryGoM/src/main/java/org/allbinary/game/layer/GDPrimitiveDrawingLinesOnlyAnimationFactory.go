@@ -49,7 +49,10 @@ type GDPrimitiveDrawingLinesOnlyAnimationFactory struct {
 
 
 func NewGDPrimitiveDrawingLinesOnlyAnimationFactory() *GDPrimitiveDrawingLinesOnlyAnimationFactory {
-    this := &GDPrimitiveDrawingLinesOnlyAnimationFactory{}
+javaObject := new(GDPrimitiveDrawingLinesOnlyAnimationFactory)
+ return JavaInit_NewGDPrimitiveDrawingLinesOnlyAnimationFactory(javaObject, javaObject) }
+func JavaInit_NewGDPrimitiveDrawingLinesOnlyAnimationFactory(this *GDPrimitiveDrawingLinesOnlyAnimationFactory, javaSelf any) *GDPrimitiveDrawingLinesOnlyAnimationFactory {
+    
     return this
 }
 
@@ -62,6 +65,8 @@ func (this *GDPrimitiveDrawingLinesOnlyAnimationFactory) GetInstance(instanceId 
 
 // throws Exception
 func (this *GDPrimitiveDrawingLinesOnlyAnimationFactory) GetInstanceAnimation(animationInterface IAnimation) IAnimation {
+animationInterface = JavaDesktopDynamic(animationInterface)
+
         return NewGDPrimitiveDrawingLinesOnly()
 }
 

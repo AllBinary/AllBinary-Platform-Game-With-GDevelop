@@ -54,8 +54,15 @@ func (this *GDDestroyableSimpleBehavior) initFields() {
 
 
 func NewGDDestroyableSimpleBehavior(ownerLayer ICollidableCompositeLayer) *GDDestroyableSimpleBehavior {
-    this := &GDDestroyableSimpleBehavior{}
-        this.DestroyableSimpleBehavior = *NewDestroyableSimpleBehavior(ownerLayer)
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+javaObject := new(GDDestroyableSimpleBehavior)
+ return JavaInit_NewGDDestroyableSimpleBehavior(javaObject, javaObject, ownerLayer) }
+func JavaInit_NewGDDestroyableSimpleBehavior(this *GDDestroyableSimpleBehavior, javaSelf any, ownerLayer ICollidableCompositeLayer) *GDDestroyableSimpleBehavior {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+    
+        JavaInit_NewDestroyableSimpleBehavior(&this.DestroyableSimpleBehavior, javaSelf, ownerLayer)
         this.initFields()
     return this
 }

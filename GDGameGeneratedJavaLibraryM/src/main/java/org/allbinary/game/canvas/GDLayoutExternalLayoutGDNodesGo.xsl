@@ -59,7 +59,7 @@ type GD0SpecialAnimationExternalLayoutGDNodes struct {
     LayoutGDNodeList IBasicArrayList
 }
 
-var GD0SpecialAnimationExternalLayoutGDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0SpecialAnimationExternalLayoutGDNodes_Instance any 
 
 func (this *GD0SpecialAnimationExternalLayoutGDNodes) initFields() {
     this.Globals = GD0SpecialAnimationGlobals_GetInstance()
@@ -69,10 +69,12 @@ func (this *GD0SpecialAnimationExternalLayoutGDNodes) initFields() {
 
 
 func GD0SpecialAnimationExternalLayoutGDNodes_GetInstance() *GD0SpecialAnimationExternalLayoutGDNodes {
-        if GD0SpecialAnimationExternalLayoutGDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0SpecialAnimationExternalLayoutGDNodes_Instance = NewGD0SpecialAnimationExternalLayoutGDNodes()
+GD0SpecialAnimationExternalLayoutGDNodes_EnsureInitialized()
+
+        if (*GD0SpecialAnimationExternalLayoutGDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0SpecialAnimationExternalLayoutGDNodes_Instance_Access()) = NewGD0SpecialAnimationExternalLayoutGDNodes()
         }
-        return func() *GD0SpecialAnimationExternalLayoutGDNodes { value := any(GD0SpecialAnimationExternalLayoutGDNodes_Instance); if value == nil { var zero *GD0SpecialAnimationExternalLayoutGDNodes; return zero }; return value.(*GD0SpecialAnimationExternalLayoutGDNodes) }()
+        return func() *GD0SpecialAnimationExternalLayoutGDNodes { value := any((*GD0SpecialAnimationExternalLayoutGDNodes_Instance_Access())); if value == nil { var zero *GD0SpecialAnimationExternalLayoutGDNodes; return zero }; return value.(*GD0SpecialAnimationExternalLayoutGDNodes) }()
 }
 
 
@@ -113,8 +115,13 @@ func (this *GD0SpecialAnimationExternalLayoutGDNodes) CreateSpecialAnimationGDRe
 
 
 func NewGD0SpecialAnimationExternalLayoutGDNodes() *GD0SpecialAnimationExternalLayoutGDNodes {
-    this := &amp;GD0SpecialAnimationExternalLayoutGDNodes{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD0SpecialAnimationExternalLayoutGDNodes)
+ return JavaInit_NewGD0SpecialAnimationExternalLayoutGDNodes(javaObject, javaObject) }
+func JavaInit_NewGD0SpecialAnimationExternalLayoutGDNodes(this *GD0SpecialAnimationExternalLayoutGDNodes, javaSelf any) *GD0SpecialAnimationExternalLayoutGDNodes {
+GD0SpecialAnimationExternalLayoutGDNodes_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -141,6 +148,14 @@ func NewGD0SpecialAnimationExternalLayoutGDNodes() *GD0SpecialAnimationExternalL
     return this
 }
 
+
+var GD0SpecialAnimationExternalLayoutGDNodes_classInit JavaClassInit
+func GD0SpecialAnimationExternalLayoutGDNodes_EnsureInitialized() {
+GD0SpecialAnimationExternalLayoutGDNodes_classInit.Ensure(func() {
+GD0SpecialAnimationExternalLayoutGDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0SpecialAnimationExternalLayoutGDNodes_Instance_Access() *any { GD0SpecialAnimationExternalLayoutGDNodes_EnsureInitialized(); return &amp;GD0SpecialAnimationExternalLayoutGDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -183,7 +198,7 @@ type GD1SpecialAnimationExternalLayoutGDNodes struct {
     LayoutGDNodeList IBasicArrayList
 }
 
-var GD1SpecialAnimationExternalLayoutGDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1SpecialAnimationExternalLayoutGDNodes_Instance any 
 
 func (this *GD1SpecialAnimationExternalLayoutGDNodes) initFields() {
     this.Globals = GD1SpecialAnimationGlobals_GetInstance()
@@ -193,10 +208,12 @@ func (this *GD1SpecialAnimationExternalLayoutGDNodes) initFields() {
 
 
 func GD1SpecialAnimationExternalLayoutGDNodes_GetInstance() *GD1SpecialAnimationExternalLayoutGDNodes {
-        if GD1SpecialAnimationExternalLayoutGDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1SpecialAnimationExternalLayoutGDNodes_Instance = NewGD1SpecialAnimationExternalLayoutGDNodes()
+GD1SpecialAnimationExternalLayoutGDNodes_EnsureInitialized()
+
+        if (*GD1SpecialAnimationExternalLayoutGDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1SpecialAnimationExternalLayoutGDNodes_Instance_Access()) = NewGD1SpecialAnimationExternalLayoutGDNodes()
         }
-        return func() *GD1SpecialAnimationExternalLayoutGDNodes { value := any(GD1SpecialAnimationExternalLayoutGDNodes_Instance); if value == nil { var zero *GD1SpecialAnimationExternalLayoutGDNodes; return zero }; return value.(*GD1SpecialAnimationExternalLayoutGDNodes) }()
+        return func() *GD1SpecialAnimationExternalLayoutGDNodes { value := any((*GD1SpecialAnimationExternalLayoutGDNodes_Instance_Access())); if value == nil { var zero *GD1SpecialAnimationExternalLayoutGDNodes; return zero }; return value.(*GD1SpecialAnimationExternalLayoutGDNodes) }()
 }
 
 
@@ -237,8 +254,13 @@ func (this *GD1SpecialAnimationExternalLayoutGDNodes) CreateSpecialAnimationGDRe
 
 
 func NewGD1SpecialAnimationExternalLayoutGDNodes() *GD1SpecialAnimationExternalLayoutGDNodes {
-    this := &amp;GD1SpecialAnimationExternalLayoutGDNodes{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD1SpecialAnimationExternalLayoutGDNodes)
+ return JavaInit_NewGD1SpecialAnimationExternalLayoutGDNodes(javaObject, javaObject) }
+func JavaInit_NewGD1SpecialAnimationExternalLayoutGDNodes(this *GD1SpecialAnimationExternalLayoutGDNodes, javaSelf any) *GD1SpecialAnimationExternalLayoutGDNodes {
+GD1SpecialAnimationExternalLayoutGDNodes_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -259,6 +281,14 @@ func NewGD1SpecialAnimationExternalLayoutGDNodes() *GD1SpecialAnimationExternalL
     return this
 }
 
+
+var GD1SpecialAnimationExternalLayoutGDNodes_classInit JavaClassInit
+func GD1SpecialAnimationExternalLayoutGDNodes_EnsureInitialized() {
+GD1SpecialAnimationExternalLayoutGDNodes_classInit.Ensure(func() {
+GD1SpecialAnimationExternalLayoutGDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1SpecialAnimationExternalLayoutGDNodes_Instance_Access() *any { GD1SpecialAnimationExternalLayoutGDNodes_EnsureInitialized(); return &amp;GD1SpecialAnimationExternalLayoutGDNodes_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

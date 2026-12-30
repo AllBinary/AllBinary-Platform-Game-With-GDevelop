@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory struct {
+javaDesktopSelf any
+
     BaseResourceAnimationInterfaceFactoryInterfaceFactory
 }
 
@@ -65,8 +67,13 @@ var GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory_DEFAULT_IMAGE_ANIM
 
 
 func NewGDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(name string) *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory {
-    this := &GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory{}
-        this.BaseResourceAnimationInterfaceFactoryInterfaceFactory = *NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(name, StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable())
+javaObject := new(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewGDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(javaObject, javaObject, name) }
+func JavaInit_NewGDGameImageBasedAnimationInterfaceFactoryInterfaceFactory(this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory, javaSelf any, name string) *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory {
+this.javaDesktopSelf = javaSelf
+
+    
+        JavaInit_NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(&this.BaseResourceAnimationInterfaceFactoryInterfaceFactory, javaSelf, name, StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable())
     return this
 }
 
@@ -79,6 +86,8 @@ func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) Init(leve
 
 // throws Exception
 func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) InitImageCache(imageCache IImageCache, level int) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         if this.IsInitialized() {
             return
         }
@@ -86,9 +95,9 @@ func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) InitImage
         var loadingString string = Java_ObjectToString(this) + " Loading: "; _ = loadingString
         var index int = 0; _ = index
         var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
-        progressCanvas.AddNormalPortion(portion, loadingString + fmt.Sprint(Java_PostIncrement(&index)))
+        progressCanvas.AddNormalPortion(portion, loadingString + JavaDesktopString(Java_PostIncrement(&index)))
         this.AddRectangles()
-        progressCanvas.AddNormalPortion(portion, loadingString + fmt.Sprint(Java_PostIncrement(&index)))
+        progressCanvas.AddNormalPortion(portion, loadingString + JavaDesktopString(Java_PostIncrement(&index)))
         this.BaseResourceAnimationInterfaceFactoryInterfaceFactory.Init(level)
 }
 
@@ -118,3 +127,6 @@ func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) IsFeature
 func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) AddRectangles() {
 }
 
+
+func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -45,15 +45,30 @@ var _ = unicode.IsDigit
 type GDGameSoundsFactory struct {
 }
 
-var GDGameSoundsFactory_STATIC SoundsFactoryInterface = NewGDGameSounds()
+var GDGameSoundsFactory_STATIC SoundsFactoryInterface 
 
 func NewGDGameSoundsFactory() *GDGameSoundsFactory {
-    this := &GDGameSoundsFactory{}
+javaObject := new(GDGameSoundsFactory)
+ return JavaInit_NewGDGameSoundsFactory(javaObject, javaObject) }
+func JavaInit_NewGDGameSoundsFactory(this *GDGameSoundsFactory, javaSelf any) *GDGameSoundsFactory {
+GDGameSoundsFactory_EnsureInitialized()
+
+    
     return this
 }
 
 
 func GDGameSoundsFactory_GetInstance() SoundsFactoryInterface {
-        return GDGameSoundsFactory_STATIC
+GDGameSoundsFactory_EnsureInitialized()
+
+        return (*GDGameSoundsFactory_STATIC_Access())
 }
 
+
+var GDGameSoundsFactory_classInit JavaClassInit
+func GDGameSoundsFactory_EnsureInitialized() {
+GDGameSoundsFactory_classInit.Ensure(func() {
+GDGameSoundsFactory_STATIC = NewGDGameSounds()
+})
+}
+func GDGameSoundsFactory_STATIC_Access() *SoundsFactoryInterface { GDGameSoundsFactory_EnsureInitialized(); return &GDGameSoundsFactory_STATIC }

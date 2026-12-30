@@ -61,7 +61,7 @@ type GD0GameSoundsFactory struct {
     SoundList IBasicArrayList
 }
 
-var GD0GameSoundsFactory_Instance *GD0GameSoundsFactory = NewGD0GameSoundsFactory()
+var GD0GameSoundsFactory_Instance *GD0GameSoundsFactory 
 
 func (this *GD0GameSoundsFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -71,12 +71,19 @@ func (this *GD0GameSoundsFactory) initFields() {
 
 
 func GD0GameSoundsFactory_GetInstance() *GD0GameSoundsFactory {
-        return GD0GameSoundsFactory_Instance
+GD0GameSoundsFactory_EnsureInitialized()
+
+        return (*GD0GameSoundsFactory_Instance_Access())
 }
 
 
 func NewGD0GameSoundsFactory() *GD0GameSoundsFactory {
-    this := &amp;GD0GameSoundsFactory{}
+javaObject := new(GD0GameSoundsFactory)
+ return JavaInit_NewGD0GameSoundsFactory(javaObject, javaObject) }
+func JavaInit_NewGD0GameSoundsFactory(this *GD0GameSoundsFactory, javaSelf any) *GD0GameSoundsFactory {
+GD0GameSoundsFactory_EnsureInitialized()
+
+    
     this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -101,6 +108,14 @@ func NewGD0GameSoundsFactory() *GD0GameSoundsFactory {
     return this
 }
 
+
+var GD0GameSoundsFactory_classInit JavaClassInit
+func GD0GameSoundsFactory_EnsureInitialized() {
+GD0GameSoundsFactory_classInit.Ensure(func() {
+GD0GameSoundsFactory_Instance = NewGD0GameSoundsFactory()
+})
+}
+func GD0GameSoundsFactory_Instance_Access() **GD0GameSoundsFactory { GD0GameSoundsFactory_EnsureInitialized(); return &amp;GD0GameSoundsFactory_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -145,7 +160,7 @@ type GD1GameSoundsFactory struct {
     SoundList IBasicArrayList
 }
 
-var GD1GameSoundsFactory_Instance *GD1GameSoundsFactory = NewGD1GameSoundsFactory()
+var GD1GameSoundsFactory_Instance *GD1GameSoundsFactory 
 
 func (this *GD1GameSoundsFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -155,12 +170,19 @@ func (this *GD1GameSoundsFactory) initFields() {
 
 
 func GD1GameSoundsFactory_GetInstance() *GD1GameSoundsFactory {
-        return GD1GameSoundsFactory_Instance
+GD1GameSoundsFactory_EnsureInitialized()
+
+        return (*GD1GameSoundsFactory_Instance_Access())
 }
 
 
 func NewGD1GameSoundsFactory() *GD1GameSoundsFactory {
-    this := &amp;GD1GameSoundsFactory{}
+javaObject := new(GD1GameSoundsFactory)
+ return JavaInit_NewGD1GameSoundsFactory(javaObject, javaObject) }
+func JavaInit_NewGD1GameSoundsFactory(this *GD1GameSoundsFactory, javaSelf any) *GD1GameSoundsFactory {
+GD1GameSoundsFactory_EnsureInitialized()
+
+    
     this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -178,6 +200,14 @@ func NewGD1GameSoundsFactory() *GD1GameSoundsFactory {
     return this
 }
 
+
+var GD1GameSoundsFactory_classInit JavaClassInit
+func GD1GameSoundsFactory_EnsureInitialized() {
+GD1GameSoundsFactory_classInit.Ensure(func() {
+GD1GameSoundsFactory_Instance = NewGD1GameSoundsFactory()
+})
+}
+func GD1GameSoundsFactory_Instance_Access() **GD1GameSoundsFactory { GD1GameSoundsFactory_EnsureInitialized(); return &amp;GD1GameSoundsFactory_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

@@ -46,7 +46,7 @@ type GDVariableNameUtil struct {
     NOT_FOUND any
 }
 
-var GDVariableNameUtil_Instance *GDVariableNameUtil = NewGDVariableNameUtil()
+var GDVariableNameUtil_Instance *GDVariableNameUtil 
 
 func (this *GDVariableNameUtil) initFields() {
     this.NOT_FOUND = NullUtil_GetInstance().NULL_OBJECT
@@ -54,12 +54,19 @@ func (this *GDVariableNameUtil) initFields() {
 
 
 func GDVariableNameUtil_GetInstance() *GDVariableNameUtil {
-        return GDVariableNameUtil_Instance
+GDVariableNameUtil_EnsureInitialized()
+
+        return (*GDVariableNameUtil_Instance_Access())
 }
 
 
 func NewGDVariableNameUtil() *GDVariableNameUtil {
-    this := &GDVariableNameUtil{}
+javaObject := new(GDVariableNameUtil)
+ return JavaInit_NewGDVariableNameUtil(javaObject, javaObject) }
+func JavaInit_NewGDVariableNameUtil(this *GDVariableNameUtil, javaSelf any) *GDVariableNameUtil {
+GDVariableNameUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -72,22 +79,22 @@ func (this *GDVariableNameUtil) Convert_1(old int, value any) int {
 // Java overloads of GDVariableNameUtil.convert
 func (this *GDVariableNameUtil) Convert(args ...any) any {
     for pass := 0; pass < 2; pass++ {
-        if len(args) == 2 && Java_IsArg[int](args[0], pass) && Java_IsArg[any](args[1], pass) {
+        if len(args) == 2 && pass > 0 && Java_IsArg[int](args[0], pass) && Java_IsArg[any](args[1], pass) {
             return this.Convert_1(Java_Arg[int](args[0]), Java_Arg[any](args[1]))
         }
-        if len(args) == 2 && Java_IsArg[int64](args[0], pass) && Java_IsArg[any](args[1], pass) {
+        if len(args) == 2 && pass > 0 && Java_IsArg[int64](args[0], pass) && Java_IsArg[any](args[1], pass) {
             return this.Convert_2(Java_Arg[int64](args[0]), Java_Arg[any](args[1]))
         }
-        if len(args) == 2 && Java_IsArg[float32](args[0], pass) && Java_IsArg[any](args[1], pass) {
+        if len(args) == 2 && pass > 0 && Java_IsArg[float32](args[0], pass) && Java_IsArg[any](args[1], pass) {
             return this.Convert_3(Java_Arg[float32](args[0]), Java_Arg[any](args[1]))
         }
-        if len(args) == 2 && Java_IsArg[float64](args[0], pass) && Java_IsArg[any](args[1], pass) {
+        if len(args) == 2 && pass > 0 && Java_IsArg[float64](args[0], pass) && Java_IsArg[any](args[1], pass) {
             return this.Convert_4(Java_Arg[float64](args[0]), Java_Arg[any](args[1]))
         }
-        if len(args) == 2 && Java_IsArg[bool](args[0], pass) && Java_IsArg[any](args[1], pass) {
+        if len(args) == 2 && pass > 0 && Java_IsArg[bool](args[0], pass) && Java_IsArg[any](args[1], pass) {
             return this.Convert_5(Java_Arg[bool](args[0]), Java_Arg[any](args[1]))
         }
-        if len(args) == 2 && Java_IsArg[string](args[0], pass) && Java_IsArg[any](args[1], pass) {
+        if len(args) == 2 && pass > 0 && Java_IsArg[string](args[0], pass) && Java_IsArg[any](args[1], pass) {
             return this.Convert_6(Java_Arg[string](args[0]), Java_Arg[any](args[1]))
         }
     }
@@ -115,15 +122,23 @@ func (this *GDVariableNameUtil) Convert_5(old bool, value any) bool {
 }
 
 
-func (this *GDVariableNameUtil) ArrayValue(current T, value any) T {
+func (this *GDVariableNameUtil) ArrayValue(current any, value any) any {
         if value != nil && reflect.TypeOf(current) == reflect.TypeOf(value) {
-            return func() T { value := any(value); if value == nil { var zero T; return zero }; return value.(T) }()
+            return func() any { value := any(value); if value == nil { var zero any; return zero }; return value.(any) }()
         }
         return current
 }
 
 
 func (this *GDVariableNameUtil) Convert_6(old string, value any) string {
-        return fmt.Sprint(value)
+        return JavaDesktopString(value)
 }
 
+
+var GDVariableNameUtil_classInit JavaClassInit
+func GDVariableNameUtil_EnsureInitialized() {
+GDVariableNameUtil_classInit.Ensure(func() {
+GDVariableNameUtil_Instance = NewGDVariableNameUtil()
+})
+}
+func GDVariableNameUtil_Instance_Access() **GDVariableNameUtil { GDVariableNameUtil_EnsureInitialized(); return &GDVariableNameUtil_Instance }

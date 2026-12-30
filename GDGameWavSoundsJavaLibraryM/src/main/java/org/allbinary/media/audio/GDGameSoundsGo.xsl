@@ -64,8 +64,11 @@ func (this *GDGameSounds) initFields() {
 }
 
 func NewGDGameSounds() *GDGameSounds {
-    this := &amp;GDGameSounds{}
-    this.BaseSoundsFactory = *NewBaseSoundsFactory()
+javaObject := new(GDGameSounds)
+ return JavaInit_NewGDGameSounds(javaObject, javaObject) }
+func JavaInit_NewGDGameSounds(this *GDGameSounds, javaSelf any) *GDGameSounds {
+    
+    JavaInit_NewBaseSoundsFactory(&amp;this.BaseSoundsFactory, javaSelf)
     this.initFields()
     return this
 }

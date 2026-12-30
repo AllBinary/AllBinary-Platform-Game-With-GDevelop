@@ -76,8 +76,11 @@ func (this *GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfac
 
 
 func NewGD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(hashtable *ABHashtable[any, any], rectangleHashtable *ABHashtable[any, any], rectangleArrayHashtable *ABHashtable[any, any]) *GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
-    this := &amp;GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory{}
-        this.BaseResourceAnimationInterfaceFactoryInterfaceFactory = *NewBaseResourceAnimationInterfaceFactoryInterfaceFactory("Game Image Animations", hashtable, rectangleHashtable, rectangleArrayHashtable)
+javaObject := new(GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewGD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(javaObject, javaObject, hashtable, rectangleHashtable, rectangleArrayHashtable) }
+func JavaInit_NewGD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(this *GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory, javaSelf any, hashtable *ABHashtable[any, any], rectangleHashtable *ABHashtable[any, any], rectangleArrayHashtable *ABHashtable[any, any]) *GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
+    
+        JavaInit_NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(&amp;this.BaseResourceAnimationInterfaceFactoryInterfaceFactory, javaSelf, "Game Image Animations", hashtable, rectangleHashtable, rectangleArrayHashtable)
         this.initFields()
     return this
 }
@@ -91,6 +94,8 @@ func (this *GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfac
 
 // throws Exception
 func (this *GD0GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_Java(imageCache IImageCache, level int) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         if this.IsInitialized() {
             return
         }
@@ -196,8 +201,11 @@ func (this *GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfac
 
 
 func NewGD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(hashtable *ABHashtable[any, any], rectangleHashtable *ABHashtable[any, any], rectangleArrayHashtable *ABHashtable[any, any]) *GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
-    this := &amp;GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory{}
-        this.BaseResourceAnimationInterfaceFactoryInterfaceFactory = *NewBaseResourceAnimationInterfaceFactoryInterfaceFactory("Game Image Animations", hashtable, rectangleHashtable, rectangleArrayHashtable)
+javaObject := new(GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewGD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(javaObject, javaObject, hashtable, rectangleHashtable, rectangleArrayHashtable) }
+func JavaInit_NewGD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(this *GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory, javaSelf any, hashtable *ABHashtable[any, any], rectangleHashtable *ABHashtable[any, any], rectangleArrayHashtable *ABHashtable[any, any]) *GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
+    
+        JavaInit_NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(&amp;this.BaseResourceAnimationInterfaceFactoryInterfaceFactory, javaSelf, "Game Image Animations", hashtable, rectangleHashtable, rectangleArrayHashtable)
         this.initFields()
     return this
 }
@@ -211,6 +219,8 @@ func (this *GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfac
 
 // throws Exception
 func (this *GD1GameTouchGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_Java(imageCache IImageCache, level int) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         if this.IsInitialized() {
             return
         }

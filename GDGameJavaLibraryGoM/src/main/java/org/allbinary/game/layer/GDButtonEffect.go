@@ -54,7 +54,7 @@ type GDButtonEffect struct {
     Outline []int
 }
 
-var GDButtonEffect_EMPTY *GDButtonEffect = NewGDButtonEffect()
+var GDButtonEffect_EMPTY *GDButtonEffect 
 
 func (this *GDButtonEffect) initFields() {
     this.Mode = ""
@@ -86,25 +86,40 @@ func (this *GDButtonEffect) initFields() {
 
 // Java overloads of new GDButtonEffect
 func NewGDButtonEffect(args ...any) *GDButtonEffect {
+javaObject := new(GDButtonEffect)
+ return JavaInit_NewGDButtonEffect(javaObject, javaObject, args...) }
+func JavaInit_NewGDButtonEffect(this *GDButtonEffect, javaSelf any, args ...any) *GDButtonEffect {
+GDButtonEffect_EnsureInitialized()
+
     for pass := 0; pass < 2; pass++ {
         if len(args) == 0 {
-            return NewGDButtonEffect_1()
+            return JavaInit_NewGDButtonEffect_1(this, javaSelf)
         }
         if len(args) == 4 && Java_IsArg[string](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[string](args[3], pass) {
-            return NewGDButtonEffect_2(Java_Arg[string](args[0]), Java_Arg[string](args[1]), Java_Arg[int](args[2]), Java_Arg[string](args[3]))
+            return JavaInit_NewGDButtonEffect_2(this, javaSelf, Java_Arg[string](args[0]), Java_Arg[string](args[1]), Java_Arg[int](args[2]), Java_Arg[string](args[3]))
         }
     }
     panic("No Java overload of new GDButtonEffect for the arguments")
 }
 func NewGDButtonEffect_1() *GDButtonEffect {
-    this := &GDButtonEffect{}
+javaObject := new(GDButtonEffect)
+ return JavaInit_NewGDButtonEffect_1(javaObject, javaObject) }
+func JavaInit_NewGDButtonEffect_1(this *GDButtonEffect, javaSelf any) *GDButtonEffect {
+GDButtonEffect_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func NewGDButtonEffect_2(mode string, asset string, thickness int, outline string) *GDButtonEffect {
-    this := &GDButtonEffect{}
+javaObject := new(GDButtonEffect)
+ return JavaInit_NewGDButtonEffect_2(javaObject, javaObject, mode, asset, thickness, outline) }
+func JavaInit_NewGDButtonEffect_2(this *GDButtonEffect, javaSelf any, mode string, asset string, thickness int, outline string) *GDButtonEffect {
+GDButtonEffect_EnsureInitialized()
+
+    
     this.initFields()
         this.Mode = mode
         this.Thickness = thickness
@@ -159,6 +174,8 @@ func (this *GDButtonEffect) Ease(t float64) float64 {
 
 // throws Exception
 func (this *GDButtonEffect) Update(layer IGDGameLayer, next string, requested string, now int64, easing string, millis int64) {
+layer = JavaDesktopDynamic(layer)
+
         var changed bool = !(next == this.State); _ = changed
         if changed {
             this.Duration = func() int64 { if (len(this.State) == 0) { return 0 }; return millis }()
@@ -209,6 +226,8 @@ func (this *GDButtonEffect) Update(layer IGDGameLayer, next string, requested st
 
 
 func (this *GDButtonEffect) Rasterize(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if len(this.Source) == 0 {
             return
         }
@@ -248,6 +267,8 @@ func (this *GDButtonEffect) Rasterize(layer IGDGameLayer) {
 
 
 func (this *GDButtonEffect) Paint(graphics IGraphics, x int, y int) bool {
+graphics = JavaDesktopDynamic(graphics)
+
         if len(this.Output) == 0 {
             return false
         }
@@ -262,3 +283,11 @@ func (this *GDButtonEffect) Paint(graphics IGraphics, x int, y int) bool {
         return true
 }
 
+
+var GDButtonEffect_classInit JavaClassInit
+func GDButtonEffect_EnsureInitialized() {
+GDButtonEffect_classInit.Ensure(func() {
+GDButtonEffect_EMPTY = NewGDButtonEffect()
+})
+}
+func GDButtonEffect_EMPTY_Access() **GDButtonEffect { GDButtonEffect_EnsureInitialized(); return &GDButtonEffect_EMPTY }

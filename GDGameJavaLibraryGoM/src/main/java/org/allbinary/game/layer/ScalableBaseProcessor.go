@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ScalableBaseProcessor struct {
+javaDesktopSelf any
+
 }
 
 // The Java class ScalableBaseProcessor has subclasses so its variables are this interface
@@ -55,19 +57,43 @@ func (this *ScalableBaseProcessor) ScalableBaseProcessor_() *ScalableBaseProcess
     return this
 }
 
-var ScalableBaseProcessor_Instance IScalableBaseProcessor = NewScalableBaseProcessor()
+var ScalableBaseProcessor_Instance IScalableBaseProcessor 
 
 func NewScalableBaseProcessor() *ScalableBaseProcessor {
-    this := &ScalableBaseProcessor{}
+javaObject := new(ScalableBaseProcessor)
+ return JavaInit_NewScalableBaseProcessor(javaObject, javaObject) }
+func JavaInit_NewScalableBaseProcessor(this *ScalableBaseProcessor, javaSelf any) *ScalableBaseProcessor {
+this.javaDesktopSelf = javaSelf
+
+ScalableBaseProcessor_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ScalableBaseProcessor_GetInstance() IScalableBaseProcessor {
-        return ScalableBaseProcessor_Instance
+ScalableBaseProcessor_EnsureInitialized()
+
+        return (*ScalableBaseProcessor_Instance_Access())
 }
 
 
 func (this *ScalableBaseProcessor) Process(gameLayer IGDGameLayer, initIndexedAnimationInterface IIndexedAnimation) {
+initIndexedAnimationInterface = JavaDesktopDynamic(initIndexedAnimationInterface)
+
+gameLayer = JavaDesktopDynamic(gameLayer)
+
 }
 
+
+var ScalableBaseProcessor_classInit JavaClassInit
+func ScalableBaseProcessor_EnsureInitialized() {
+ScalableBaseProcessor_classInit.Ensure(func() {
+ScalableBaseProcessor_Instance = NewScalableBaseProcessor()
+})
+}
+func ScalableBaseProcessor_Instance_Access() *IScalableBaseProcessor { ScalableBaseProcessor_EnsureInitialized(); return &ScalableBaseProcessor_Instance }
+
+func (this *ScalableBaseProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ScalableBaseProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

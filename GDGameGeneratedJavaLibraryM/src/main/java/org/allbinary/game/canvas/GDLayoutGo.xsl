@@ -79,7 +79,7 @@ type GD0SpecialAnimation struct {
     Clear bool
 }
 
-var GD0SpecialAnimation_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0SpecialAnimation_Instance any 
 
 func (this *GD0SpecialAnimation) initFields() {
     this.NullUtil = NullUtil_GetInstance()
@@ -103,20 +103,28 @@ func (this *GD0SpecialAnimation) initFields() {
 
 // throws Exception
 func GD0SpecialAnimation_GetInstance_1(abCanvas IMyCanvas, allBinaryGameLayerManager IAllBinaryGameLayerManager) *GD0SpecialAnimation {
+abCanvas = JavaDesktopDynamic(abCanvas)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+GD0SpecialAnimation_EnsureInitialized()
+
         var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
         abToGBUtil.AbCanvas = abCanvas
         abToGBUtil.AllBinaryGameLayerManager = allBinaryGameLayerManager
-        if GD0SpecialAnimation_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0SpecialAnimation_Instance = NewGD0SpecialAnimation()
+        if (*GD0SpecialAnimation_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0SpecialAnimation_Instance_Access()) = NewGD0SpecialAnimation()
         } else {
-            var myInstance *GD0SpecialAnimation = func() *GD0SpecialAnimation { value := any(GD0SpecialAnimation_Instance); if value == nil { var zero *GD0SpecialAnimation; return zero }; return value.(*GD0SpecialAnimation) }(); _ = myInstance
+            var myInstance *GD0SpecialAnimation = func() *GD0SpecialAnimation { value := any((*GD0SpecialAnimation_Instance_Access())); if value == nil { var zero *GD0SpecialAnimation; return zero }; return value.(*GD0SpecialAnimation) }(); _ = myInstance
             myInstance.ReinitInstances()
         }
-        return func() *GD0SpecialAnimation { value := any(GD0SpecialAnimation_Instance); if value == nil { var zero *GD0SpecialAnimation; return zero }; return value.(*GD0SpecialAnimation) }()
+        return func() *GD0SpecialAnimation { value := any((*GD0SpecialAnimation_Instance_Access())); if value == nil { var zero *GD0SpecialAnimation; return zero }; return value.(*GD0SpecialAnimation) }()
 }
 
 // Java overloads of GD0SpecialAnimation.getInstance
 func GD0SpecialAnimation_GetInstance(args ...any) *GD0SpecialAnimation {
+GD0SpecialAnimation_EnsureInitialized()
+
     for pass := 0; pass &lt; 2; pass++ {
         if len(args) == 2 &amp;&amp; Java_IsArg[IMyCanvas](args[0], pass) &amp;&amp; Java_IsArg[IAllBinaryGameLayerManager](args[1], pass) {
             return GD0SpecialAnimation_GetInstance_1(Java_Arg[IMyCanvas](args[0]), Java_Arg[IAllBinaryGameLayerManager](args[1]))
@@ -130,13 +138,20 @@ func GD0SpecialAnimation_GetInstance(args ...any) *GD0SpecialAnimation {
 
 
 func GD0SpecialAnimation_GetInstance_2() *GD0SpecialAnimation {
-        return func() *GD0SpecialAnimation { value := any(GD0SpecialAnimation_Instance); if value == nil { var zero *GD0SpecialAnimation; return zero }; return value.(*GD0SpecialAnimation) }()
+GD0SpecialAnimation_EnsureInitialized()
+
+        return func() *GD0SpecialAnimation { value := any((*GD0SpecialAnimation_Instance_Access())); if value == nil { var zero *GD0SpecialAnimation; return zero }; return value.(*GD0SpecialAnimation) }()
 }
 
 
 func NewGD0SpecialAnimation() *GD0SpecialAnimation {
-    this := &amp;GD0SpecialAnimation{}
-    this.GDSpecialAnimation = *NewGDSpecialAnimation()
+javaObject := new(GD0SpecialAnimation)
+ return JavaInit_NewGD0SpecialAnimation(javaObject, javaObject) }
+func JavaInit_NewGD0SpecialAnimation(this *GD0SpecialAnimation, javaSelf any) *GD0SpecialAnimation {
+GD0SpecialAnimation_EnsureInitialized()
+
+    
+    JavaInit_NewGDSpecialAnimation(&amp;this.GDSpecialAnimation, javaSelf)
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         var scale float32 = GD0LayoutUtil_GetInstance().Scale; _ = scale
@@ -243,16 +258,16 @@ func (this *GD0SpecialAnimation) Process() {
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19416].Process()
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19476].Process()
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node19536"/><xsl:text>].Process()
-            this.GameGlobals.NodeArray[this.GameGlobals.NODE_19559].Process()
-            this.GameGlobals.NodeArray[this.GameGlobals.NODE_19883].Process()
-            this.GameGlobals.NodeArray[this.GameGlobals.NODE_19906].Process()
-            this.GameGlobals.NodeArray[this.GameGlobals.NODE_19968].Process()
-            this.GameGlobals.NodeArray[this.GameGlobals.NODE_20030].Process()
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment1">
-<xsl:text>            this.GameGlobals.NodeArray[this.GameGlobals.NODE_20121].Process()
+<xsl:text>            this.GameGlobals.NodeArray[this.GameGlobals.NODE_19559].Process()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_19883].Process()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_19906].Process()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_19968].Process()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_20030].Process()
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_20121].Process()
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20144].Process()
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20258].Process()
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20354].Process()
@@ -382,17 +397,17 @@ func (this *GD0SpecialAnimation) Process() {
                     gameLayer = (func() IGDGameLayer { value := any(this.Globals.ScoreNUMGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
                     gameLayer.Process(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                     gameLayer.Animate(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
-                }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>                }
             }
             if !Java_SameArray(this.Globals.UFOGDGameLayerList.BasicArrayList_().ObjectArray, this.NullUtil.NULL_OBJECT_ARRAY) {
                 var removeList IBasicArrayList = NewBasicArrayListD(); _ = removeList
                 size = this.Globals.UFOGDGameLayerList.Size()
                 for index := int(0); index &lt; size; index++ {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>                    if this.Globals.DestroyOutsideBehavior.Process(this.Globals.UFOGDGameLayerList, index, this.Globals.Graphics) {
+                    if this.Globals.DestroyOutsideBehavior.Process(this.Globals.UFOGDGameLayerList, index, this.Globals.Graphics) {
                         removeList.Add(this.Globals.UFOGDGameLayerList.Get(index))
                     }
                 }
@@ -454,6 +469,8 @@ func (this *GD0SpecialAnimation) Process() {
 
 
 func (this *GD0SpecialAnimation) Paint(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var basicColorUtil IBasicColorSetUtil = BasicColorSetUtil_GetInstance(); _ = basicColorUtil
         basicColorUtil.SetBasicColorP3(graphics, BasicColorFactory_GetInstance().RED, BasicColorFactory_GetInstance().RED.IntValue())
         this.TextObjectText5(x, y)
@@ -533,7 +550,11 @@ func (this *GD0SpecialAnimation) Close() {
         for index := int(0); index &lt; size; index++ {
             var motionEventList IBasicArrayList = motionEventListOfList[index]; _ = motionEventList
             motionEventList.Clear()
-        }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>        }
         this.Globals.LastMotionGestureInput = this.TouchMotionGestureFactory.NO_MOTION
 }
 
@@ -546,11 +567,7 @@ func (this *GD0SpecialAnimation) ReinitInstances() {
         this.Globals.Reset()
         var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
         var allBinaryGameLayerManager IAllBinaryGameLayerManager = abToGBUtil.AllBinaryGameLayerManager; _ = allBinaryGameLayerManager
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>        var size int; _ = size
+        var size int; _ = size
         var gameLayer IGDGameLayer; _ = gameLayer
         size = this.Globals.ShipGDInstanceGDGameLayerList.Size()
         for index := int(0); index &lt; size; index++ {
@@ -687,6 +704,14 @@ func (this *GD0SpecialAnimation) GetGlobals() IGDSceneGlobals {
         return this.Globals
 }
 
+
+var GD0SpecialAnimation_classInit JavaClassInit
+func GD0SpecialAnimation_EnsureInitialized() {
+GD0SpecialAnimation_classInit.Ensure(func() {
+GD0SpecialAnimation_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0SpecialAnimation_Instance_Access() *any { GD0SpecialAnimation_EnsureInitialized(); return &amp;GD0SpecialAnimation_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -745,7 +770,7 @@ type GD1SpecialAnimation struct {
     Clear bool
 }
 
-var GD1SpecialAnimation_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1SpecialAnimation_Instance any 
 
 func (this *GD1SpecialAnimation) initFields() {
     this.NullUtil = NullUtil_GetInstance()
@@ -769,20 +794,28 @@ func (this *GD1SpecialAnimation) initFields() {
 
 // throws Exception
 func GD1SpecialAnimation_GetInstance_1(abCanvas IMyCanvas, allBinaryGameLayerManager IAllBinaryGameLayerManager) *GD1SpecialAnimation {
+abCanvas = JavaDesktopDynamic(abCanvas)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+GD1SpecialAnimation_EnsureInitialized()
+
         var abToGBUtil *ABToGBUtil = ABToGBUtil_GetInstance(); _ = abToGBUtil
         abToGBUtil.AbCanvas = abCanvas
         abToGBUtil.AllBinaryGameLayerManager = allBinaryGameLayerManager
-        if GD1SpecialAnimation_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1SpecialAnimation_Instance = NewGD1SpecialAnimation()
+        if (*GD1SpecialAnimation_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1SpecialAnimation_Instance_Access()) = NewGD1SpecialAnimation()
         } else {
-            var myInstance *GD1SpecialAnimation = func() *GD1SpecialAnimation { value := any(GD1SpecialAnimation_Instance); if value == nil { var zero *GD1SpecialAnimation; return zero }; return value.(*GD1SpecialAnimation) }(); _ = myInstance
+            var myInstance *GD1SpecialAnimation = func() *GD1SpecialAnimation { value := any((*GD1SpecialAnimation_Instance_Access())); if value == nil { var zero *GD1SpecialAnimation; return zero }; return value.(*GD1SpecialAnimation) }(); _ = myInstance
             myInstance.ReinitInstances()
         }
-        return func() *GD1SpecialAnimation { value := any(GD1SpecialAnimation_Instance); if value == nil { var zero *GD1SpecialAnimation; return zero }; return value.(*GD1SpecialAnimation) }()
+        return func() *GD1SpecialAnimation { value := any((*GD1SpecialAnimation_Instance_Access())); if value == nil { var zero *GD1SpecialAnimation; return zero }; return value.(*GD1SpecialAnimation) }()
 }
 
 // Java overloads of GD1SpecialAnimation.getInstance
 func GD1SpecialAnimation_GetInstance(args ...any) *GD1SpecialAnimation {
+GD1SpecialAnimation_EnsureInitialized()
+
     for pass := 0; pass &lt; 2; pass++ {
         if len(args) == 2 &amp;&amp; Java_IsArg[IMyCanvas](args[0], pass) &amp;&amp; Java_IsArg[IAllBinaryGameLayerManager](args[1], pass) {
             return GD1SpecialAnimation_GetInstance_1(Java_Arg[IMyCanvas](args[0]), Java_Arg[IAllBinaryGameLayerManager](args[1]))
@@ -796,13 +829,20 @@ func GD1SpecialAnimation_GetInstance(args ...any) *GD1SpecialAnimation {
 
 
 func GD1SpecialAnimation_GetInstance_2() *GD1SpecialAnimation {
-        return func() *GD1SpecialAnimation { value := any(GD1SpecialAnimation_Instance); if value == nil { var zero *GD1SpecialAnimation; return zero }; return value.(*GD1SpecialAnimation) }()
+GD1SpecialAnimation_EnsureInitialized()
+
+        return func() *GD1SpecialAnimation { value := any((*GD1SpecialAnimation_Instance_Access())); if value == nil { var zero *GD1SpecialAnimation; return zero }; return value.(*GD1SpecialAnimation) }()
 }
 
 
 func NewGD1SpecialAnimation() *GD1SpecialAnimation {
-    this := &amp;GD1SpecialAnimation{}
-    this.GDSpecialAnimation = *NewGDSpecialAnimation()
+javaObject := new(GD1SpecialAnimation)
+ return JavaInit_NewGD1SpecialAnimation(javaObject, javaObject) }
+func JavaInit_NewGD1SpecialAnimation(this *GD1SpecialAnimation, javaSelf any) *GD1SpecialAnimation {
+GD1SpecialAnimation_EnsureInitialized()
+
+    
+    JavaInit_NewGDSpecialAnimation(&amp;this.GDSpecialAnimation, javaSelf)
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         var scale float32 = GD1LayoutUtil_GetInstance().Scale; _ = scale
@@ -908,18 +948,18 @@ func (this *GD1SpecialAnimation) Process() {
                     gameLayer = (func() IGDGameLayer { value := any(this.Globals.BackgroundGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
                     gameLayer.Process(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                     gameLayer.Animate(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
-                }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>                }
             }
             if !Java_SameArray(this.Globals.TitleGDGameLayerList.BasicArrayList_().ObjectArray, this.NullUtil.NULL_OBJECT_ARRAY) {
                 size = this.Globals.TitleGDGameLayerList.Size()
                 var gameLayer IGDGameLayer; _ = gameLayer
                 for index := int(0); index &lt; size; index++ {
                     gameLayer = (func() IGDGameLayer { value := any(this.Globals.TitleGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }())
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>                    gameLayer.Process(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
+                    gameLayer.Process(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                     gameLayer.Animate(this.GdUtil.GlobalsGameTickTimeDelayHelper.TimeDelta)
                 }
             }
@@ -959,6 +999,8 @@ func (this *GD1SpecialAnimation) Process() {
 
 
 func (this *GD1SpecialAnimation) Paint(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var basicColorUtil IBasicColorSetUtil = BasicColorSetUtil_GetInstance(); _ = basicColorUtil
         basicColorUtil.SetBasicColorP3(graphics, BasicColorFactory_GetInstance().RED, BasicColorFactory_GetInstance().RED.IntValue())
         this.TextObjectText1(x, y)
@@ -1062,18 +1104,18 @@ func (this *GD1SpecialAnimation) ReinitInstances() {
             allBinaryGameLayerManager.Insert(gameLayer)
         }
         this.Globals.BackgroundGDGameLayerList.AddAllList(this.Globals.BackgroundGDInstanceGDGameLayerList)
-        size = this.Globals.TitleGDInstanceGDGameLayerList.Size()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>        size = this.Globals.TitleGDInstanceGDGameLayerList.Size()
         for index := int(0); index &lt; size; index++ {
             gameLayer = func() IGDGameLayer { value := any(this.Globals.TitleGDInstanceGDGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()
             gameLayer.GetDimensionalBehavior().GetAnimationBehavior().Add(gameLayer)
             gameLayer.GDGameLayer_().GdObject.Reset()
             gameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
             allBinaryGameLayerManager.Insert(gameLayer)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>        }
+        }
         this.Globals.TitleGDGameLayerList.AddAllList(this.Globals.TitleGDInstanceGDGameLayerList)
         size = this.Globals.Instruction1GDInstanceGDGameLayerList.Size()
         for index := int(0); index &lt; size; index++ {
@@ -1134,6 +1176,14 @@ func (this *GD1SpecialAnimation) GetGlobals() IGDSceneGlobals {
         return this.Globals
 }
 
+
+var GD1SpecialAnimation_classInit JavaClassInit
+func GD1SpecialAnimation_EnsureInitialized() {
+GD1SpecialAnimation_classInit.Ensure(func() {
+GD1SpecialAnimation_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1SpecialAnimation_Instance_Access() *any { GD1SpecialAnimation_EnsureInitialized(); return &amp;GD1SpecialAnimation_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

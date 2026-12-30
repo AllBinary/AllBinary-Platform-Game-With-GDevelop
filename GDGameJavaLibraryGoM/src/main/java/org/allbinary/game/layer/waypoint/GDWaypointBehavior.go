@@ -29,6 +29,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDWaypointBehavior struct {
+javaDesktopSelf any
+
     WaypointBehaviorBase
     LogUtil *LogUtil
     UnitWaypointStrings *UnitWaypointStrings
@@ -101,7 +103,7 @@ func (this *GDWaypointBehavior) GDWaypointBehavior_() *GDWaypointBehavior {
     return this
 }
 
-var GDWaypointBehavior_DEFAULT IBasicArrayList = NewImmutableBasicArrayList("DefaultAndImmutable", 0)
+var GDWaypointBehavior_DEFAULT IBasicArrayList 
 
 func (this *GDWaypointBehavior) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -128,14 +130,29 @@ func (this *GDWaypointBehavior) initFields() {
 
 
 func NewGDWaypointBehavior(associatedAdvancedRTSGameLayer PathFindingLayerInterface, fakeWaypoint ICollidableDestroyableDamageableLayer) *GDWaypointBehavior {
-    this := &GDWaypointBehavior{}
-    this.WaypointBehaviorBase = *NewWaypointBehaviorBase()
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
+fakeWaypoint = JavaDesktopDynamic(fakeWaypoint)
+
+javaObject := new(GDWaypointBehavior)
+ return JavaInit_NewGDWaypointBehavior(javaObject, javaObject, associatedAdvancedRTSGameLayer, fakeWaypoint) }
+func JavaInit_NewGDWaypointBehavior(this *GDWaypointBehavior, javaSelf any, associatedAdvancedRTSGameLayer PathFindingLayerInterface, fakeWaypoint ICollidableDestroyableDamageableLayer) *GDWaypointBehavior {
+associatedAdvancedRTSGameLayer = JavaDesktopDynamic(associatedAdvancedRTSGameLayer)
+
+fakeWaypoint = JavaDesktopDynamic(fakeWaypoint)
+
+this.javaDesktopSelf = javaSelf
+
+GDWaypointBehavior_EnsureInitialized()
+
+    
+    JavaInit_NewWaypointBehaviorBase(&this.WaypointBehaviorBase, javaSelf)
     this.initFields()
         this.AssociatedAdvancedRTSGameLayer = associatedAdvancedRTSGameLayer
         this.CompleteTimeDelayHelper = NewTimeDelayHelper(30000)
         this.TargetListP = NewBasicArrayListD()
         this.PossibleTargetList = NewBasicArrayListD()
-        this.SetWaypointPathsList(GDWaypointBehavior_DEFAULT)
+        this.SetWaypointPathsList((*GDWaypointBehavior_DEFAULT_Access()))
         this.CurrentGeographicMapCellHistoryP = NewGeographicMapCellHistory()
         this.FAKE_WAYPOINT_LAYER = fakeWaypoint
     return this
@@ -148,6 +165,8 @@ func (this *GDWaypointBehavior) InitRange(weaponRange int) {
 
 
 func (this *GDWaypointBehavior) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
         ForcedLogUtil_Log(EventStrings_GetInstance().PERFORMANCE_MESSAGE, this)
 }
 
@@ -157,7 +176,7 @@ func (this *GDWaypointBehavior) OnWaypointEvent(event *RTSLayerEvent) {
         var advancedRTSGameLayer PathFindingLayerInterface = func() PathFindingLayerInterface { value := any(event.GetRtsLayer()); if value == nil { var zero PathFindingLayerInterface; return zero }; return value.(PathFindingLayerInterface) }(); _ = advancedRTSGameLayer
         this.AssociatedAdvancedRTSGameLayer.GetWaypointLogHelper().OnWaypointEvent(this.AssociatedAdvancedRTSGameLayer, advancedRTSGameLayer)
         if this.AssociatedAdvancedRTSGameLayer.IsSelected() {
-            this.AddWaypointFromUser(advancedRTSGameLayer)
+            JavaDesktopDynamic[IGDWaypointBehavior](this).AddWaypointFromUser(advancedRTSGameLayer)
         } else if advancedRTSGameLayer.ShouldAddWaypointFromBuilding() {
             this.AddWaypointFromBuilding(advancedRTSGameLayer)
         }
@@ -166,16 +185,20 @@ func (this *GDWaypointBehavior) OnWaypointEvent(event *RTSLayerEvent) {
 
 // throws Exception
 func (this *GDWaypointBehavior) AddWaypointFromUser(advancedRTSGameLayer PathFindingLayerInterface) {
+advancedRTSGameLayer = JavaDesktopDynamic(advancedRTSGameLayer)
+
 }
 
 
 // throws Exception
 func (this *GDWaypointBehavior) AddWaypointFromBuilding(advancedRTSGameLayer PathFindingLayerInterface) {
+advancedRTSGameLayer = JavaDesktopDynamic(advancedRTSGameLayer)
+
         if advancedRTSGameLayer == PrimaryWaypointHelper_GetInstance().GetWaypointLayer() || advancedRTSGameLayer.GetParentLayer() == this.AssociatedAdvancedRTSGameLayer.GetParentLayer() {
             if !this.TargetListP.Contains(advancedRTSGameLayer) {
                 this.AssociatedAdvancedRTSGameLayer.GetWaypointLogHelper().AddWaypointFromBuilding(this.AssociatedAdvancedRTSGameLayer, advancedRTSGameLayer)
                 if advancedRTSGameLayer.IsDestroyed() {
-                    panic(errors.New(fmt.Sprint("Trying to add a dead: " + fmt.Sprint(advancedRTSGameLayer))))
+                    panic(errors.New(JavaDesktopString("Trying to add a dead: " + JavaDesktopString(advancedRTSGameLayer))))
                 }
                 this.TargetListP.Add(advancedRTSGameLayer)
                 this.AssociatedAdvancedRTSGameLayer.GetWaypointLogHelper().AddWaypointFromBuildingList(this.AssociatedAdvancedRTSGameLayer, advancedRTSGameLayer, this.TargetListP)
@@ -191,10 +214,12 @@ func (this *GDWaypointBehavior) IsWaypointListEmptyOrOnlyTargets() bool {
 
 // throws Exception
 func (this *GDWaypointBehavior) InsertWaypoint(index int, rtsLayer ICollidableDestroyableDamageableLayer) bool {
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
         if this.CanInsertWaypoint(index, rtsLayer) {
             this.AssociatedAdvancedRTSGameLayer.GetWaypointLogHelper().InsertWaypoint(this.AssociatedAdvancedRTSGameLayer, index, rtsLayer, this.GetName())
             if rtsLayer.IsDestroyed() {
-                panic(errors.New(fmt.Sprint("Trying to add a dead: " + fmt.Sprint(rtsLayer))))
+                panic(errors.New(JavaDesktopString("Trying to add a dead: " + JavaDesktopString(rtsLayer))))
             }
             this.TargetListP.AddAt(index, rtsLayer)
             this.AssociatedAdvancedRTSGameLayer.GetWaypointLogHelper().InsertWaypointList(this.AssociatedAdvancedRTSGameLayer, index, rtsLayer, this.GetName(), this.TargetListP)
@@ -216,6 +241,8 @@ func (this *GDWaypointBehavior) Move() {
 
 // throws Exception
 func (this *GDWaypointBehavior) SetRandomGeographicMapCellHistory(pathsList IBasicArrayList) {
+pathsList = JavaDesktopDynamic(pathsList)
+
         if pathsList == BasicArrayListUtil_GetInstance().GetImmutableInstance() {
             this.AssociatedAdvancedRTSGameLayer.GetWaypointLogHelper().SetRandomGeographicMapCellHistory(this.AssociatedAdvancedRTSGameLayer)
             return
@@ -224,25 +251,29 @@ func (this *GDWaypointBehavior) SetRandomGeographicMapCellHistory(pathsList IBas
         this.AssociatedAdvancedRTSGameLayer.GetWaypointLogHelper().SetRandomGeographicMapCellHistoryList(this.AssociatedAdvancedRTSGameLayer, pathsList)
         if size > 0 {
             var geographicMapCellPositionBasicArrayList IBasicArrayList = func() IBasicArrayList { value := any(BasicArrayListUtil_GetInstance().GetRandom(pathsList)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = geographicMapCellPositionBasicArrayList
-            this.SetGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList)
+            JavaDesktopDynamic[IGDWaypointBehavior](this).SetGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList)
         }
 }
 
 
 // throws Exception
 func (this *GDWaypointBehavior) SetGeographicMapCellHistoryPath(geographicMapCellPositionBasicArrayList IBasicArrayList) {
+geographicMapCellPositionBasicArrayList = JavaDesktopDynamic(geographicMapCellPositionBasicArrayList)
+
         this.LastPathGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION
         if this.AssociatedAdvancedRTSGameLayer.IsShowMoreCaptionStates() {
             this.AssociatedAdvancedRTSGameLayer.GetCaptionAnimationHelper().Update(this.UnitWaypointStrings.PATHING, BasicColorFactory_GetInstance().GREEN)
         }
         this.CurrentGeographicMapCellHistoryP.Init()
-        this.AssociatedAdvancedRTSGameLayer.Init(this.CurrentGeographicMapCellHistoryP, geographicMapCellPositionBasicArrayList)
+        this.AssociatedAdvancedRTSGameLayer.Init_Java(this.CurrentGeographicMapCellHistoryP, geographicMapCellPositionBasicArrayList)
         this.SetTrackingWaypoint(true)
         this.GetCompleteTimeDelayHelper().SetStartTimeTNT()
 }
 
 
 func (this *GDWaypointBehavior) CanInsertWaypoint(index int, rtsLayer ICollidableDestroyableDamageableLayer) bool {
+rtsLayer = JavaDesktopDynamic(rtsLayer)
+
         if this.TargetListP.Size() > 4 {
         } else if this.TargetListP.Contains(rtsLayer) {
         } else {
@@ -254,11 +285,17 @@ func (this *GDWaypointBehavior) CanInsertWaypoint(index int, rtsLayer ICollidabl
 
 // throws Exception
 func (this *GDWaypointBehavior) AddBuildingChase(allbinaryLayer IAllBinaryLayer, cellPosition IGeographicMapCellPosition) {
+allbinaryLayer = JavaDesktopDynamic(allbinaryLayer)
+
+cellPosition = JavaDesktopDynamic(cellPosition)
+
 }
 
 
 // throws Exception
 func (this *GDWaypointBehavior) MoveAwayFromBuilding(buildingLayer PathFindingLayerInterface) {
+buildingLayer = JavaDesktopDynamic(buildingLayer)
+
         var geographicMapCellPosition IGeographicMapCellPosition = this.AssociatedAdvancedRTSGameLayer.GetCurrentGeographicMapCellPosition(); _ = geographicMapCellPosition
         if geographicMapCellPosition == SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
             return
@@ -303,7 +340,7 @@ func (this *GDWaypointBehavior) GetMovementLogicAsString() string {
             stringBuffer.Append(" >= ")
             stringBuffer.Appendint(this.LongWeaponRange + this.CurrentTargetLayerInterfaceP.GetHalfHeight())
         }
-        return fmt.Sprint(stringBuffer)
+        return JavaDesktopString(stringBuffer)
 }
 
 
@@ -318,6 +355,8 @@ func (this *GDWaypointBehavior) SetMovingFromStopped(movingFromStopped bool) {
 
 
 func (this *GDWaypointBehavior) SetWaypointPathsList(waypointPathsList IBasicArrayList) {
+waypointPathsList = JavaDesktopDynamic(waypointPathsList)
+
         this.WaypointPathsListP = waypointPathsList
 }
 
@@ -348,6 +387,8 @@ func (this *GDWaypointBehavior) GetPossibleTargetList() IBasicArrayList {
 
 
 func (this *GDWaypointBehavior) SetLastPathGeographicMapCellPosition(lastPathGeographicMapCellPosition IGeographicMapCellPosition) {
+lastPathGeographicMapCellPosition = JavaDesktopDynamic(lastPathGeographicMapCellPosition)
+
         this.LastPathGeographicMapCellPosition = lastPathGeographicMapCellPosition
 }
 
@@ -358,6 +399,8 @@ func (this *GDWaypointBehavior) GetLastPathGeographicMapCellPosition() IGeograph
 
 
 func (this *GDWaypointBehavior) SetCurrentPathGeographicMapCellPosition(currentPathGeographicMapCellPosition IGeographicMapCellPosition) {
+currentPathGeographicMapCellPosition = JavaDesktopDynamic(currentPathGeographicMapCellPosition)
+
         this.AssociatedAdvancedRTSGameLayer.GetWaypointLogHelper().SetCurrentPathGeographicMapCellPosition(this.AssociatedAdvancedRTSGameLayer, this.CurrentPathGeographicMapCellPosition, currentPathGeographicMapCellPosition)
         this.CurrentPathGeographicMapCellPosition = currentPathGeographicMapCellPosition
 }
@@ -385,6 +428,8 @@ func (this *GDWaypointBehavior) GetTargetList() IBasicArrayList {
 
 // throws Exception
 func (this *GDWaypointBehavior) SetCurrentTargetLayerInterface(currentTargetLayerInterface ICollidableDestroyableDamageableLayer) {
+currentTargetLayerInterface = JavaDesktopDynamic(currentTargetLayerInterface)
+
         this.CurrentTargetLayerInterfaceP = currentTargetLayerInterface
         if this.CurrentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer_GetNullInstance() {
             this.CurrentTargetGeographicMapCellPosition = (func() PathFindingLayerInterface { value := any(this.CurrentTargetLayerInterfaceP); if value == nil { var zero PathFindingLayerInterface; return zero }; return value.(PathFindingLayerInterface) }()).GetCurrentGeographicMapCellPosition()
@@ -423,3 +468,14 @@ func (this *GDWaypointBehavior) SetTrackingWaypoint(trackingWaypoint bool) {
         this.TrackingWaypoint = trackingWaypoint
 }
 
+
+var GDWaypointBehavior_classInit JavaClassInit
+func GDWaypointBehavior_EnsureInitialized() {
+GDWaypointBehavior_classInit.Ensure(func() {
+GDWaypointBehavior_DEFAULT = NewImmutableBasicArrayList("DefaultAndImmutable", 0)
+})
+}
+func GDWaypointBehavior_DEFAULT_Access() *IBasicArrayList { GDWaypointBehavior_EnsureInitialized(); return &GDWaypointBehavior_DEFAULT }
+
+func (this *GDWaypointBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDWaypointBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

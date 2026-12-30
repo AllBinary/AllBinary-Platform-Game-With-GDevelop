@@ -18,8 +18,8 @@
 <xsl:variable name="node17119" select="number(substring(generate-id($conditions[1]),2)) - 65536"/>
 <xsl:variable name="node18820" select="number(substring(generate-id($events[32]),2)) - 65536"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/><xsl:call-template name="fragment31"/><xsl:call-template name="fragment32"/><xsl:call-template name="fragment33"/><xsl:call-template name="fragment34"/><xsl:call-template name="fragment35"/><xsl:call-template name="fragment36"/><xsl:call-template name="fragment37"/><xsl:call-template name="fragment38"/><xsl:call-template name="fragment39"/><xsl:call-template name="fragment40"/><xsl:call-template name="fragment41"/><xsl:call-template name="fragment42"/></xsl:when>
-<xsl:when test="$index=1"><xsl:call-template name="fragment43"/><xsl:call-template name="fragment44"/><xsl:call-template name="fragment45"/></xsl:when>
+<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/><xsl:call-template name="fragment31"/><xsl:call-template name="fragment32"/><xsl:call-template name="fragment33"/><xsl:call-template name="fragment34"/><xsl:call-template name="fragment35"/><xsl:call-template name="fragment36"/><xsl:call-template name="fragment37"/><xsl:call-template name="fragment38"/><xsl:call-template name="fragment39"/><xsl:call-template name="fragment40"/><xsl:call-template name="fragment41"/><xsl:call-template name="fragment42"/><xsl:call-template name="fragment43"/><xsl:call-template name="fragment44"/><xsl:call-template name="fragment45"/></xsl:when>
+<xsl:when test="$index=1"><xsl:call-template name="fragment46"/><xsl:call-template name="fragment47"/><xsl:call-template name="fragment48"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDLayoutConditionGDNodes</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -84,7 +84,7 @@ type GD0SpecialAnimationConditionGDNodes struct {
     Resources *GD0SpecialAnimationGDResources
 }
 
-var GD0SpecialAnimationConditionGDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0SpecialAnimationConditionGDNodes_Instance any 
 
 func (this *GD0SpecialAnimationConditionGDNodes) initFields() {
     this.NullUtil = NullUtil_GetInstance()
@@ -114,16 +114,23 @@ func (this *GD0SpecialAnimationConditionGDNodes) initFields() {
 
 
 func GD0SpecialAnimationConditionGDNodes_GetInstance() *GD0SpecialAnimationConditionGDNodes {
-        if GD0SpecialAnimationConditionGDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0SpecialAnimationConditionGDNodes_Instance = NewGD0SpecialAnimationConditionGDNodes()
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+        if (*GD0SpecialAnimationConditionGDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0SpecialAnimationConditionGDNodes_Instance_Access()) = NewGD0SpecialAnimationConditionGDNodes()
         }
-        return func() *GD0SpecialAnimationConditionGDNodes { value := any(GD0SpecialAnimationConditionGDNodes_Instance); if value == nil { var zero *GD0SpecialAnimationConditionGDNodes; return zero }; return value.(*GD0SpecialAnimationConditionGDNodes) }()
+        return func() *GD0SpecialAnimationConditionGDNodes { value := any((*GD0SpecialAnimationConditionGDNodes_Instance_Access())); if value == nil { var zero *GD0SpecialAnimationConditionGDNodes; return zero }; return value.(*GD0SpecialAnimationConditionGDNodes) }()
 }
 
 
 func NewGD0SpecialAnimationConditionGDNodes() *GD0SpecialAnimationConditionGDNodes {
-    this := &amp;GD0SpecialAnimationConditionGDNodes{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD0SpecialAnimationConditionGDNodes)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes(javaObject, javaObject) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes(this *GD0SpecialAnimationConditionGDNodes, javaSelf any) *GD0SpecialAnimationConditionGDNodes {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -139,268 +146,268 @@ func NewGD0SpecialAnimationConditionGDNodes() *GD0SpecialAnimationConditionGDNod
             var scaleTouchButtons float32 = 1.0; _ = scaleTouchButtons
             var NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text> IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous1(this, NewGDNode(</xsl:text><xsl:value-of select="$node17119"/><xsl:text>)); _ = NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>] != nil {
-                panic(errors.New(fmt.Sprint("</xsl:text><xsl:value-of select="$node17119"/><xsl:text>")))
+                panic(errors.New(JavaDesktopString("</xsl:text><xsl:value-of select="$node17119"/><xsl:text>")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>] = NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>
             var NODE_17961 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous2(this, NewGDNode(17961)); _ = NODE_17961
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_17961] != nil {
-                panic(errors.New(fmt.Sprint("17961")))
+                panic(errors.New(JavaDesktopString("17961")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_17961] = NODE_17961
             var NODE_17981 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous3(this, NewGDNode(17981)); _ = NODE_17981
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_17981] != nil {
-                panic(errors.New(fmt.Sprint("17981")))
+                panic(errors.New(JavaDesktopString("17981")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_17981] = NODE_17981
             var NODE_18246 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous4(this, NewGDNode(18246)); _ = NODE_18246
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18246] != nil {
-                panic(errors.New(fmt.Sprint("18246")))
+                panic(errors.New(JavaDesktopString("18246")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18246] = NODE_18246
             var NODE_18306 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous5(this, NewGDNode(18306)); _ = NODE_18306
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18306] != nil {
-                panic(errors.New(fmt.Sprint("18306")))
+                panic(errors.New(JavaDesktopString("18306")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18306] = NODE_18306
             var NODE_18380 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous6(this, NewGDNode(18380)); _ = NODE_18380
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18380] != nil {
-                panic(errors.New(fmt.Sprint("18380")))
+                panic(errors.New(JavaDesktopString("18380")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18380] = NODE_18380
             var NODE_18461 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous7(this, NewGDNode(18461)); _ = NODE_18461
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18461] != nil {
-                panic(errors.New(fmt.Sprint("18461")))
+                panic(errors.New(JavaDesktopString("18461")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18461] = NODE_18461
             var NODE_18463 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous8(this, NewGDNode(18463)); _ = NODE_18463
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18463] != nil {
-                panic(errors.New(fmt.Sprint("18463")))
+                panic(errors.New(JavaDesktopString("18463")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18463] = NODE_18463
             var NODE_18481 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous9(this, NewGDNode(18481)); _ = NODE_18481
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18481] != nil {
-                panic(errors.New(fmt.Sprint("18481")))
+                panic(errors.New(JavaDesktopString("18481")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18481] = NODE_18481
             var NODE_18615 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous10(this, NewGDNode(18615)); _ = NODE_18615
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18615] != nil {
-                panic(errors.New(fmt.Sprint("18615")))
+                panic(errors.New(JavaDesktopString("18615")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18615] = NODE_18615
             var NODE_18617 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous11(this, NewGDNode(18617)); _ = NODE_18617
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18617] != nil {
-                panic(errors.New(fmt.Sprint("18617")))
+                panic(errors.New(JavaDesktopString("18617")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18617] = NODE_18617
             var NODE_18635 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous12(this, NewGDNode(18635)); _ = NODE_18635
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18635] != nil {
-                panic(errors.New(fmt.Sprint("18635")))
+                panic(errors.New(JavaDesktopString("18635")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18635] = NODE_18635
             var NODE_18775 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous13(this, NewGDNode(18775)); _ = NODE_18775
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18775] != nil {
-                panic(errors.New(fmt.Sprint("18775")))
+                panic(errors.New(JavaDesktopString("18775")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18775] = NODE_18775
             var NODE_18777 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous14(this, NewGDNode(18777)); _ = NODE_18777
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18777] != nil {
-                panic(errors.New(fmt.Sprint("18777")))
+                panic(errors.New(JavaDesktopString("18777")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18777] = NODE_18777
             var NODE_18795 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous15(this, NewGDNode(18795)); _ = NODE_18795
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18795] != nil {
-                panic(errors.New(fmt.Sprint("18795")))
+                panic(errors.New(JavaDesktopString("18795")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_18795] = NODE_18795
             var NODE_18975 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous16(this, NewGDNode(18975)); _ = NODE_18975
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_18975] != nil {
-                panic(errors.New(fmt.Sprint("18975")))
-            }
-            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18975] = NODE_18975
-            var NODE_19034 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous17(this, NewGDNode(19034)); _ = NODE_19034
-            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19034] != nil {
-                panic(errors.New(fmt.Sprint("19034")))
-            }
-            this.GameGlobals.NodeArray[this.GameGlobals.NODE_19034] = NODE_19034
-            var NODE_19077 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous18(this, NewGDNode(19077)); _ = NODE_19077
+                panic(errors.New(JavaDesktopString("18975")))
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment1">
-<xsl:text>            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19077] != nil {
-                panic(errors.New(fmt.Sprint("19077")))
+<xsl:text>            }
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_18975] = NODE_18975
+            var NODE_19034 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous17(this, NewGDNode(19034)); _ = NODE_19034
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19034] != nil {
+                panic(errors.New(JavaDesktopString("19034")))
+            }
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_19034] = NODE_19034
+            var NODE_19077 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous18(this, NewGDNode(19077)); _ = NODE_19077
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19077] != nil {
+                panic(errors.New(JavaDesktopString("19077")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19077] = NODE_19077
             var NODE_19171 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous19(this, NewGDNode(19171)); _ = NODE_19171
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19171] != nil {
-                panic(errors.New(fmt.Sprint("19171")))
+                panic(errors.New(JavaDesktopString("19171")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19171] = NODE_19171
             var NODE_19241 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous20(this, NewGDNode(19241)); _ = NODE_19241
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19241] != nil {
-                panic(errors.New(fmt.Sprint("19241")))
+                panic(errors.New(JavaDesktopString("19241")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19241] = NODE_19241
             var NODE_19301 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous21(this, NewGDNode(19301)); _ = NODE_19301
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19301] != nil {
-                panic(errors.New(fmt.Sprint("19301")))
+                panic(errors.New(JavaDesktopString("19301")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19301] = NODE_19301
             var NODE_19361 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous22(this, NewGDNode(19361)); _ = NODE_19361
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19361] != nil {
-                panic(errors.New(fmt.Sprint("19361")))
+                panic(errors.New(JavaDesktopString("19361")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19361] = NODE_19361
             var NODE_19421 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous23(this, NewGDNode(19421)); _ = NODE_19421
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19421] != nil {
-                panic(errors.New(fmt.Sprint("19421")))
+                panic(errors.New(JavaDesktopString("19421")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19421] = NODE_19421
             var NODE_19481 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous24(this, NewGDNode(19481)); _ = NODE_19481
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19481] != nil {
-                panic(errors.New(fmt.Sprint("19481")))
+                panic(errors.New(JavaDesktopString("19481")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19481] = NODE_19481
             var NODE_19564 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous25(this, NewGDNode(19564)); _ = NODE_19564
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19564] != nil {
-                panic(errors.New(fmt.Sprint("19564")))
+                panic(errors.New(JavaDesktopString("19564")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19564] = NODE_19564
             var NODE_19657 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous26(this, NewGDNode(19657)); _ = NODE_19657
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19657] != nil {
-                panic(errors.New(fmt.Sprint("19657")))
+                panic(errors.New(JavaDesktopString("19657")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19657] = NODE_19657
             this.GdNodes.RunnableList.Add(this.GameGlobals.NodeArray[this.GameGlobals.NODE_19657])
             var NODE_19681 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous28(this, NewGDNode(19681)); _ = NODE_19681
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19681] != nil {
-                panic(errors.New(fmt.Sprint("19681")))
+                panic(errors.New(JavaDesktopString("19681")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19681] = NODE_19681
             var NODE_19724 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous29(this, NewGDNode(19724)); _ = NODE_19724
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19724] != nil {
-                panic(errors.New(fmt.Sprint("19724")))
+                panic(errors.New(JavaDesktopString("19724")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19724] = NODE_19724
             this.GdNodes.RunnableList.Add(this.GameGlobals.NodeArray[this.GameGlobals.NODE_19724])
             var NODE_19748 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous31(this, NewGDNode(19748)); _ = NODE_19748
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19748] != nil {
-                panic(errors.New(fmt.Sprint("19748")))
+                panic(errors.New(JavaDesktopString("19748")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19748] = NODE_19748
             var NODE_19791 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous32(this, NewGDNode(19791)); _ = NODE_19791
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19791] != nil {
-                panic(errors.New(fmt.Sprint("19791")))
+                panic(errors.New(JavaDesktopString("19791")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19791] = NODE_19791
             this.GdNodes.RunnableList.Add(this.GameGlobals.NodeArray[this.GameGlobals.NODE_19791])
             var NODE_19815 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous34(this, NewGDNode(19815)); _ = NODE_19815
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19815] != nil {
-                panic(errors.New(fmt.Sprint("19815")))
+                panic(errors.New(JavaDesktopString("19815")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19815] = NODE_19815
             var NODE_19911 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous35(this, NewGDNode(19911)); _ = NODE_19911
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19911] != nil {
-                panic(errors.New(fmt.Sprint("19911")))
+                panic(errors.New(JavaDesktopString("19911")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19911] = NODE_19911
             var NODE_19930 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous38(this, NewGDNode(19930)); _ = NODE_19930
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19930] != nil {
-                panic(errors.New(fmt.Sprint("19930")))
+                panic(errors.New(JavaDesktopString("19930")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19930] = NODE_19930
             var NODE_19973 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous39(this, NewGDNode(19973)); _ = NODE_19973
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19973] != nil {
-                panic(errors.New(fmt.Sprint("19973")))
+                panic(errors.New(JavaDesktopString("19973")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19973] = NODE_19973
             var NODE_19992 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous42(this, NewGDNode(19992)); _ = NODE_19992
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_19992] != nil {
-                panic(errors.New(fmt.Sprint("19992")))
+                panic(errors.New(JavaDesktopString("19992")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_19992] = NODE_19992
             var NODE_20035 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous43(this, NewGDNode(20035)); _ = NODE_20035
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20035] != nil {
-                panic(errors.New(fmt.Sprint("20035")))
+                panic(errors.New(JavaDesktopString("20035")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20035] = NODE_20035
             var NODE_20054 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous46(this, NewGDNode(20054)); _ = NODE_20054
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20054] != nil {
-                panic(errors.New(fmt.Sprint("20054")))
+                panic(errors.New(JavaDesktopString("20054")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20054] = NODE_20054
             var NODE_20149 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous47(this, NewGDNode(20149)); _ = NODE_20149
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20149] != nil {
-                panic(errors.New(fmt.Sprint("20149")))
+                panic(errors.New(JavaDesktopString("20149")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20149] = NODE_20149
             var NODE_20263 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous48(this, NewGDNode(20263)); _ = NODE_20263
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20263] != nil {
-                panic(errors.New(fmt.Sprint("20263")))
+                panic(errors.New(JavaDesktopString("20263")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20263] = NODE_20263
             var NODE_20359 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous49(this, NewGDNode(20359)); _ = NODE_20359
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20359] != nil {
-                panic(errors.New(fmt.Sprint("20359")))
+                panic(errors.New(JavaDesktopString("20359")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20359] = NODE_20359
             var NODE_20460 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous50(this, NewGDNode(20460)); _ = NODE_20460
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20460] != nil {
-                panic(errors.New(fmt.Sprint("20460")))
+                panic(errors.New(JavaDesktopString("20460")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20460] = NODE_20460
             var NODE_20548 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous51(this, NewGDNode(20548)); _ = NODE_20548
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20548] != nil {
-                panic(errors.New(fmt.Sprint("20548")))
+                panic(errors.New(JavaDesktopString("20548")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20548] = NODE_20548
             var NODE_20608 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous52(this, NewGDNode(20608)); _ = NODE_20608
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20608] != nil {
-                panic(errors.New(fmt.Sprint("20608")))
+                panic(errors.New(JavaDesktopString("20608")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20608] = NODE_20608
             var NODE_20727 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous53(this, NewGDNode(20727)); _ = NODE_20727
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20727] != nil {
-                panic(errors.New(fmt.Sprint("20727")))
+                panic(errors.New(JavaDesktopString("20727")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20727] = NODE_20727
             var NODE_20749 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous54(this, NewGDNode(20749)); _ = NODE_20749
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20749] != nil {
-                panic(errors.New(fmt.Sprint("20749")))
+                panic(errors.New(JavaDesktopString("20749")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_20749] = NODE_20749
             var NODE_20833 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous55(this, NewGDNode(20833)); _ = NODE_20833
-            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20833] != nil {
-                panic(errors.New(fmt.Sprint("20833")))
-            }
-            this.GameGlobals.NodeArray[this.GameGlobals.NODE_20833] = NODE_20833
-            var NODE_20882 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous56(this, NewGDNode(20882)); _ = NODE_20882
-            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20882] != nil {
-                panic(errors.New(fmt.Sprint("20882")))
-            }
-            this.GameGlobals.NodeArray[this.GameGlobals.NODE_20882] = NODE_20882
-            var NODE_21019 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous57(this, NewGDNode(21019)); _ = NODE_21019
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment2">
-<xsl:text>            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_21019] != nil {
-                panic(errors.New(fmt.Sprint("21019")))
+<xsl:text>            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20833] != nil {
+                panic(errors.New(JavaDesktopString("20833")))
+            }
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_20833] = NODE_20833
+            var NODE_20882 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous56(this, NewGDNode(20882)); _ = NODE_20882
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_20882] != nil {
+                panic(errors.New(JavaDesktopString("20882")))
+            }
+            this.GameGlobals.NodeArray[this.GameGlobals.NODE_20882] = NODE_20882
+            var NODE_21019 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous57(this, NewGDNode(21019)); _ = NODE_21019
+            if this.GameGlobals.NodeArray[this.GameGlobals.NODE_21019] != nil {
+                panic(errors.New(JavaDesktopString("21019")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_21019] = NODE_21019
             var NODE_21177 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous58(this, NewGDNode(21177)); _ = NODE_21177
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_21177] != nil {
-                panic(errors.New(fmt.Sprint("21177")))
+                panic(errors.New(JavaDesktopString("21177")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_21177] = NODE_21177
             var NODE_21179 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous59(this, NewGDNode(21179)); _ = NODE_21179
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_21179] != nil {
-                panic(errors.New(fmt.Sprint("21179")))
+                panic(errors.New(JavaDesktopString("21179")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_21179] = NODE_21179
             var NODE_21198 IGDNode = NewGD0SpecialAnimationConditionGDNodes_Anonymous60(this, NewGDNode(21198)); _ = NODE_21198
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_21198] != nil {
-                panic(errors.New(fmt.Sprint("21198")))
+                panic(errors.New(JavaDesktopString("21198")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_21198] = NODE_21198
             this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.CONSTRUCTOR)
@@ -420,8 +427,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous1 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous1(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous1 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous1{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous1)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous1(this *GD0SpecialAnimationConditionGDNodes_Anonymous1, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous1 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gameGlobalsFactory = GameGlobalsFactory_GetInstance()
     this.jfield_CONDITION_AS_STRING_</xsl:text><xsl:value-of select="$node17119"/><xsl:text> = "Condition nodeId=N82655 - </xsl:text><xsl:value-of select="$node17119"/><xsl:text> type=DepartScene parameters=,"
@@ -482,6 +495,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous1(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous1) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gameGlobalsFactory := jself.jfield_gameGlobalsFactory
@@ -493,6 +508,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous1(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous1) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gameGlobalsFactory := jself.jfield_gameGlobalsFactory
@@ -513,8 +530,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous2 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous2(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous2 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous2{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous2)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous2(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous2(this *GD0SpecialAnimationConditionGDNodes_Anonymous2, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous2 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -547,7 +570,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous2(outer *GD0SpecialAnimatio
             // throws Exception
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous2) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
                 this := jself.Outer
-                _ = this
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>                _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
@@ -579,11 +606,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous2(outer *GD0SpecialAnimatio
                                 e := Java_ToError(recovered)
                                 _ = e
                         jself.LogUtil.Put(jself.CommonStrings.EXCEPTION_LABEL + jfield_CONDITION_AS_STRING_17961, jself, jself.CommonStrings.PROCESS, e)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>                            }
+                            }
                         }()
                         if jfield_globals.Invader1Count &lt; 9 {
                             tryControl1, tryResult1 = 1, true; return
@@ -596,6 +619,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous2(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous2) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -611,6 +636,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous2(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous2) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -635,8 +662,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous3 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous3(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous3 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous3{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous3)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous3(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous3(this *GD0SpecialAnimationConditionGDNodes_Anonymous3, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous3 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -714,6 +747,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous3(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous3) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -729,6 +764,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous3(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous3) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -755,8 +792,18 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous4 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous4(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous4 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous4{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous4)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous4(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous4(this *GD0SpecialAnimationConditionGDNodes_Anonymous4, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous4 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -814,11 +861,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous4(outer *GD0SpecialAnimatio
             }
 
             // throws Exception
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>            func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous4) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
+            func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous4) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
                 this := jself.Outer
                 _ = this
                 jfield_gameTickTimeDelayHelper := jself.jfield_gameTickTimeDelayHelper
@@ -871,6 +914,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous4(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous4) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gameTickTimeDelayHelper := jself.jfield_gameTickTimeDelayHelper
@@ -890,6 +935,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous4(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous4) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gameTickTimeDelayHelper := jself.jfield_gameTickTimeDelayHelper
@@ -920,8 +967,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous5 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous5(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous5 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous5{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous5)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous5(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous5(this *GD0SpecialAnimationConditionGDNodes_Anonymous5, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous5 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -965,7 +1018,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous5(outer *GD0SpecialAnimatio
                 jfield_gameTickTimeDelayHelper := jself.jfield_gameTickTimeDelayHelper
                 _ = jfield_gameTickTimeDelayHelper
                 jfield_gdUtil := jself.jfield_gdUtil
-                _ = jfield_gdUtil
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>                _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
                 _ = jfield_gameGlobals
                 jfield_gdExtensionGDNodes := jself.jfield_gdExtensionGDNodes
@@ -1027,15 +1084,13 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous5(outer *GD0SpecialAnimatio
                         return
                     }(); tryControl1 == 1 {
                         return tryResult1
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>                    }
+                    }
                     return true
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous5) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gameTickTimeDelayHelper := jself.jfield_gameTickTimeDelayHelper
@@ -1055,6 +1110,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous5(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous5) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gameTickTimeDelayHelper := jself.jfield_gameTickTimeDelayHelper
@@ -1086,8 +1143,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous6 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous6(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous6 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous6{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous6)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous6(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous6(this *GD0SpecialAnimationConditionGDNodes_Anonymous6, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous6 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -1165,7 +1228,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous6(outer *GD0SpecialAnimatio
                 _ = jfield_resources
                 jfield_EVENT_AS_STRING_18375 := jself.jfield_EVENT_AS_STRING_18375
                 _ = jfield_EVENT_AS_STRING_18375
-                jfield_CONDITION_AS_STRING_18380 := jself.jfield_CONDITION_AS_STRING_18380
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>                jfield_CONDITION_AS_STRING_18380 := jself.jfield_CONDITION_AS_STRING_18380
                 _ = jfield_CONDITION_AS_STRING_18380
                     jself.GDNode.ProcessGDStats(gameLayerArray)
                     if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
@@ -1185,6 +1252,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous6(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous6) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gameTickTimeDelayHelper := jself.jfield_gameTickTimeDelayHelper
@@ -1206,6 +1275,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous6(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous6) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gameTickTimeDelayHelper := jself.jfield_gameTickTimeDelayHelper
@@ -1236,16 +1307,18 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous7 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous7(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous7 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous7{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous7)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous7(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous7(this *GD0SpecialAnimationConditionGDNodes_Anonymous7, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous7 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>    this.jfield_globals = GD0SpecialAnimationGlobals_GetInstance()
+    this.jfield_globals = GD0SpecialAnimationGlobals_GetInstance()
     this.jfield_CONDITION_AS_STRING_18461 = "Condition nodeId=N83997 - 18461 type=BuiltinCommonInstructions::And parameters="
     return this
 }
@@ -1373,13 +1446,19 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous7(outer *GD0SpecialAnimatio
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
                 jfield_CONDITION_AS_STRING_18461 := jself.jfield_CONDITION_AS_STRING_18461
-                _ = jfield_CONDITION_AS_STRING_18461
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>                _ = jfield_CONDITION_AS_STRING_18461
                     jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_18506].ProcessGD(jfield_gameGlobals.TempGameLayerArray)
                     jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_18528].ProcessGD(gameLayerArray)
                     jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_18506].ProcessEnd()
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous7) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -1395,6 +1474,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous7(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous7) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -1419,8 +1500,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous8 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous8(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous8 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous8{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous8)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous8(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous8(this *GD0SpecialAnimationConditionGDNodes_Anonymous8, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous8 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -1461,11 +1548,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous8(outer *GD0SpecialAnimatio
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
                 jfield_CONDITION_AS_STRING_18463 := jself.jfield_CONDITION_AS_STRING_18463
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>                _ = jfield_CONDITION_AS_STRING_18463
+                _ = jfield_CONDITION_AS_STRING_18463
                     jself.GDNode.ProcessMotionStats(motionGestureEvent)
                     return jself.Process()
             }
@@ -1492,7 +1575,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous8(outer *GD0SpecialAnimatio
                             }
                         }()
                         var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-                        var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
+                        var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
                         if jfield_globals.BombCount &lt; jfield_gdUtil.Variable(jfield_globals.BOMB_MAX).(int) {
                             tryControl1, tryResult1 = 1, true; return
                         }
@@ -1504,6 +1587,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous8(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous8) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -1519,6 +1604,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous8(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous8) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -1543,8 +1630,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous9 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous9(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous9 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous9{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous9)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous9(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous9(this *GD0SpecialAnimationConditionGDNodes_Anonymous9, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous9 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -1572,7 +1665,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous9(outer *GD0SpecialAnimatio
                     }
                     jself.GDNode.ProcessStatsE()
                     return false
-            }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>            }
 
             // throws Exception
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous9) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
@@ -1612,7 +1709,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous9(outer *GD0SpecialAnimatio
                             }
                         }()
                         var Invader1GDGameLayer IGDGameLayer = gameLayerArray[4]; _ = Invader1GDGameLayer
-                        var Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = Invader1
+                        var gdLocal_Invader1 *Invader1 = func() *Invader1 { value := any(Invader1GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader1; return zero }; return value.(*Invader1) }(); _ = gdLocal_Invader1
                         if jfield_globals.RandomValue &lt; jfield_gdUtil.Variable(jfield_globals.BombFrequency).(int) {
                             tryControl1, tryResult1 = 1, true; return
                         }
@@ -1624,6 +1721,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous9(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous9) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -1639,6 +1738,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous9(outer *GD0SpecialAnimatio
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous9) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -1663,8 +1764,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous10 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous10(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous10 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous10{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous10)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous10(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous10(this *GD0SpecialAnimationConditionGDNodes_Anonymous10, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous10 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -1680,11 +1787,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous10(outer *GD0SpecialAnimati
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>                _ = jfield_gameGlobals
+                _ = jfield_gameGlobals
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
                 jfield_CONDITION_AS_STRING_18615 := jself.jfield_CONDITION_AS_STRING_18615
@@ -1781,7 +1884,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous10(outer *GD0SpecialAnimati
                 jfield_gameGlobals := jself.jfield_gameGlobals
                 _ = jfield_gameGlobals
                 jfield_globals := jself.jfield_globals
-                _ = jfield_globals
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>                _ = jfield_globals
                 jfield_CONDITION_AS_STRING_18615 := jself.jfield_CONDITION_AS_STRING_18615
                 _ = jfield_CONDITION_AS_STRING_18615
                     jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_18660].ProcessCreate()
@@ -1807,6 +1914,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous10(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous10) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -1822,6 +1931,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous10(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous10) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -1846,8 +1957,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous11 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous11(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous11 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous11{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous11)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous11(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous11(this *GD0SpecialAnimationConditionGDNodes_Anonymous11, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous11 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -1900,11 +2017,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous11(outer *GD0SpecialAnimati
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>                _ = jfield_gameGlobals
+                _ = jfield_gameGlobals
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
                 jfield_CONDITION_AS_STRING_18617 := jself.jfield_CONDITION_AS_STRING_18617
@@ -1919,7 +2032,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous11(outer *GD0SpecialAnimati
                             }
                         }()
                         var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-                        var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
+                        var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
                         if jfield_globals.BombCount &lt; jfield_gdUtil.Variable(jfield_globals.BOMB_MAX).(int) {
                             tryControl1, tryResult1 = 1, true; return
                         }
@@ -1931,6 +2044,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous11(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous11) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -1946,6 +2061,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous11(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous11) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -1970,14 +2087,24 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous12 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous12(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous12 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous12{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous12)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous12(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous12(this *GD0SpecialAnimationConditionGDNodes_Anonymous12, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous12 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
     this.jfield_globals = GD0SpecialAnimationGlobals_GetInstance()
     this.jfield_CONDITION_AS_STRING_18635 = "Condition nodeId=N84171 - 18635 type=VarScene parameters=randomValue,&lt;,this.gdUtil.Variable(this.globals.bombFrequency),: "
-    return this
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    return this
 }
 
             // throws Exception
@@ -2039,7 +2166,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous12(outer *GD0SpecialAnimati
                             }
                         }()
                         var Invader2GDGameLayer IGDGameLayer = gameLayerArray[5]; _ = Invader2GDGameLayer
-                        var Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = Invader2
+                        var gdLocal_Invader2 *Invader2 = func() *Invader2 { value := any(Invader2GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader2; return zero }; return value.(*Invader2) }(); _ = gdLocal_Invader2
                         if jfield_globals.RandomValue &lt; jfield_gdUtil.Variable(jfield_globals.BombFrequency).(int) {
                             tryControl1, tryResult1 = 1, true; return
                         }
@@ -2051,6 +2178,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous12(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous12) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2066,6 +2195,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous12(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous12) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2090,8 +2221,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous13 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous13(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous13 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous13{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous13)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous13(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous13(this *GD0SpecialAnimationConditionGDNodes_Anonymous13, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous13 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -2117,11 +2254,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous13(outer *GD0SpecialAnimati
                     if !jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_18777].Process() {
                         result = false
                     }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>                    if !jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_18795].Process() {
+                    if !jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_18795].Process() {
                         result = false
                     }
                     if result {
@@ -2191,7 +2324,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous13(outer *GD0SpecialAnimati
                 jfield_gameGlobals := jself.jfield_gameGlobals
                 _ = jfield_gameGlobals
                 jfield_globals := jself.jfield_globals
-                _ = jfield_globals
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>                _ = jfield_globals
                 jfield_CONDITION_AS_STRING_18775 := jself.jfield_CONDITION_AS_STRING_18775
                 _ = jfield_CONDITION_AS_STRING_18775
                     jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_</xsl:text><xsl:value-of select="$node18820"/><xsl:text>].ProcessCreate()
@@ -2237,6 +2374,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous13(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous13) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2252,6 +2391,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous13(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous13) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2276,8 +2417,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous14 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous14(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous14 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous14{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous14)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous14(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous14(this *GD0SpecialAnimationConditionGDNodes_Anonymous14, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous14 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -2328,11 +2475,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous14(outer *GD0SpecialAnimati
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>                _ = jfield_gdUtil
+                _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
                 _ = jfield_gameGlobals
                 jfield_globals := jself.jfield_globals
@@ -2349,7 +2492,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous14(outer *GD0SpecialAnimati
                             }
                         }()
                         var Invader3GDGameLayer IGDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
-                        var Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
+                        var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
                         if jfield_globals.BombCount &lt; jfield_gdUtil.Variable(jfield_globals.BOMB_MAX).(int) {
                             tryControl1, tryResult1 = 1, true; return
                         }
@@ -2361,6 +2504,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous14(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous14) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2376,12 +2521,18 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous14(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous14) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
-                _ = jfield_gameGlobals
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>                _ = jfield_gameGlobals
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
                 jfield_CONDITION_AS_STRING_18777 := jself.jfield_CONDITION_AS_STRING_18777
@@ -2400,8 +2551,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous15 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous15(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous15 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous15{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous15)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous15(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous15(this *GD0SpecialAnimationConditionGDNodes_Anonymous15, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous15 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -2469,7 +2626,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous15(outer *GD0SpecialAnimati
                             }
                         }()
                         var Invader3GDGameLayer IGDGameLayer = gameLayerArray[6]; _ = Invader3GDGameLayer
-                        var Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = Invader3
+                        var gdLocal_Invader3 *Invader3 = func() *Invader3 { value := any(Invader3GDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Invader3; return zero }; return value.(*Invader3) }(); _ = gdLocal_Invader3
                         if jfield_globals.RandomValue &lt; jfield_gdUtil.Variable(jfield_globals.BombFrequency).(int) {
                             tryControl1, tryResult1 = 1, true; return
                         }
@@ -2481,6 +2638,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous15(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous15) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2496,6 +2655,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous15(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous15) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2521,8 +2682,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous16 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous16(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous16 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous16{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous16)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous16(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous16(this *GD0SpecialAnimationConditionGDNodes_Anonymous16, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous16 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -2545,11 +2712,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous16(outer *GD0SpecialAnimati
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
                 jfield_CONDITION_AS_STRING_18975 := jself.jfield_CONDITION_AS_STRING_18975
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>                _ = jfield_CONDITION_AS_STRING_18975
+                _ = jfield_CONDITION_AS_STRING_18975
                     jself.GDNode.ProcessStats()
                     jself.GDNode.ProcessStatsE()
                     return false
@@ -2585,7 +2748,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous16(outer *GD0SpecialAnimati
                 _ = jfield_gdExtensionGDNodes
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
-                jfield_CONDITION_AS_STRING_18975 := jself.jfield_CONDITION_AS_STRING_18975
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>                jfield_CONDITION_AS_STRING_18975 := jself.jfield_CONDITION_AS_STRING_18975
                 _ = jfield_CONDITION_AS_STRING_18975
                     jself.GDNode.ProcessGDStats(gameLayerArray)
                     if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
@@ -2597,7 +2764,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous16(outer *GD0SpecialAnimati
                             }
                         }()
                         var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
-                        var Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = Enemy
+                        var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
                         if EnemyGDGameLayer.GetXP() &lt; 60 {
                             tryControl1, tryResult1 = 1, true; return
                         }
@@ -2609,6 +2776,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous16(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous16) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2626,6 +2795,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous16(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous16) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2652,8 +2823,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous17 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous17(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous17 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous17{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous17)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous17(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous17(this *GD0SpecialAnimationConditionGDNodes_Anonymous17, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous17 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -2721,7 +2898,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous17(outer *GD0SpecialAnimati
                             }
                         }()
                         var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
-                        var Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = Enemy
+                        var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
                         if float64(jfield_globals.DelayNominator) &gt; 0.1 {
                             tryControl1, tryResult1 = 1, true; return
                         }
@@ -2733,6 +2910,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous17(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous17) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2748,6 +2927,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous17(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous17) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2759,11 +2940,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous17(outer *GD0SpecialAnimati
                 jfield_CONDITION_AS_STRING_19034 := jself.jfield_CONDITION_AS_STRING_19034
                 _ = jfield_CONDITION_AS_STRING_19034
                     panic(errors.New(fmt.Sprint()))
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>            }
+            }
 
 // Java anonymous class body: new GDNode() { ... }
 type GD0SpecialAnimationConditionGDNodes_Anonymous18 struct {
@@ -2777,9 +2954,19 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous18 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous18(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous18 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous18{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous18)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous18(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous18(this *GD0SpecialAnimationConditionGDNodes_Anonymous18, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous18 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
-    this.Outer = outer
+this.GDNode.JavaDesktopSetSelf(javaSelf)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>    this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
     this.jfield_gdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
@@ -2849,7 +3036,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous18(outer *GD0SpecialAnimati
                             }
                         }()
                         var EnemyGDGameLayer IGDGameLayer = gameLayerArray[0]; _ = EnemyGDGameLayer
-                        var Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = Enemy
+                        var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
                         if EnemyGDGameLayer.GetXP() &gt; jfield_gdUtil.SceneWindowWidth() {
                             tryControl1, tryResult1 = 1, true; return
                         }
@@ -2861,6 +3048,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous18(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous18) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2878,6 +3067,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous18(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous18) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -2904,8 +3095,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous19 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous19(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous19 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous19{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous19)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous19(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous19(this *GD0SpecialAnimationConditionGDNodes_Anonymous19, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous19 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -2957,14 +3154,14 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous19(outer *GD0SpecialAnimati
                                 index++
                             }
                             if initialSize2 &gt; gdGameLayerList2.Size() {
+                                index2--
+                            }
+                            index2++
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment14">
-<xsl:text>                                index2--
-                            }
-                            index2++
-                        }
+<xsl:template name="fragment15">
+<xsl:text>                        }
                     }
                     jself.GDNode.ProcessStatsE()
                     return result
@@ -3064,7 +3261,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous19(outer *GD0SpecialAnimati
                                 tryControl1, tryResult1 = 1, false; return
                             }
                             var EnemyGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(EnemyGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = EnemyGDGameLayer
-                            var Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = Enemy
+                            var gdLocal_Enemy IGD0GDObjectsFactory_Enemy = func() IGD0GDObjectsFactory_Enemy { value := any(EnemyGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero IGD0GDObjectsFactory_Enemy; return zero }; return value.(IGD0GDObjectsFactory_Enemy) }(); _ = gdLocal_Enemy
                             if BaseGDGameLayer25.GetCollidableInferface().IsCollision(BaseGDGameLayer25, EnemyGDGameLayer) {
                                 if BaseGDGameLayer25.IsDestroyed() {
                                     jself.LogUtil.PutF(jfield_CONDITION_AS_STRING_19171 + " GD Collision not allowed is already destroyed", jself, jself.CommonStrings.PROCESS)
@@ -3083,6 +3280,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous19(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous19) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -3098,6 +3297,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous19(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous19) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -3122,14 +3323,24 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous20 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous20(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous20 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous20{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous20)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous20(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous20(this *GD0SpecialAnimationConditionGDNodes_Anonymous20, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous20 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
     this.jfield_globals = GD0SpecialAnimationGlobals_GetInstance()
     this.jfield_CONDITION_AS_STRING_19241 = "Condition nodeId=N84777 - 19241 type=VarScene parameters=enemyCount,&lt;,3,: "
-    return this
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>    return this
 }
 
             // throws Exception
@@ -3141,11 +3352,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous20(outer *GD0SpecialAnimati
                 jfield_gameGlobals := jself.jfield_gameGlobals
                 _ = jfield_gameGlobals
                 jfield_globals := jself.jfield_globals
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>                _ = jfield_globals
+                _ = jfield_globals
                 jfield_CONDITION_AS_STRING_19241 := jself.jfield_CONDITION_AS_STRING_19241
                 _ = jfield_CONDITION_AS_STRING_19241
                     jself.GDNode.ProcessStats()
@@ -3205,6 +3412,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous20(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous20) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -3220,6 +3429,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous20(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous20) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -3244,8 +3455,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous21 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous21(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous21 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous21{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous21)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous21(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous21(this *GD0SpecialAnimationConditionGDNodes_Anonymous21, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous21 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -3323,6 +3540,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous21(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous21) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -3338,6 +3557,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous21(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous21) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -3348,7 +3569,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous21(outer *GD0SpecialAnimati
                 _ = jfield_globals
                 jfield_CONDITION_AS_STRING_19301 := jself.jfield_CONDITION_AS_STRING_19301
                 _ = jfield_CONDITION_AS_STRING_19301
-                    panic(errors.New(fmt.Sprint()))
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>                    panic(errors.New(fmt.Sprint()))
             }
 
 // Java anonymous class body: new GDNode() { ... }
@@ -3362,8 +3587,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous22 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous22(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous22 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous22{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous22)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous22(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous22(this *GD0SpecialAnimationConditionGDNodes_Anonymous22, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous22 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -3374,11 +3605,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous22(outer *GD0SpecialAnimati
 
             // throws Exception
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous22) Process() bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>                this := jself.Outer
+                this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
@@ -3445,6 +3672,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous22(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous22) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -3460,6 +3689,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous22(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous22) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -3484,8 +3715,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous23 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous23(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous23 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous23{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous23)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous23(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous23(this *GD0SpecialAnimationConditionGDNodes_Anonymous23, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous23 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -3563,6 +3800,12 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous23(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous23) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -3578,6 +3821,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous23(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous23) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -3602,16 +3847,18 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous24 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous24(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous24 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous24{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous24)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous24(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous24(this *GD0SpecialAnimationConditionGDNodes_Anonymous24, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous24 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>    this.jfield_globals = GD0SpecialAnimationGlobals_GetInstance()
+    this.jfield_globals = GD0SpecialAnimationGlobals_GetInstance()
     this.jfield_CONDITION_AS_STRING_19481 = "Condition nodeId=N85017 - 19481 type=VarScene parameters=enemyCount,&lt;,23,: "
     return this
 }
@@ -3685,6 +3932,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous24(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous24) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -3700,6 +3949,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous24(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous24) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -3726,8 +3977,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous25 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous25(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous25 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous25{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous25)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous25(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous25(this *GD0SpecialAnimationConditionGDNodes_Anonymous25, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous25 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_touchMotionGestureFactory = TouchMotionGestureFactory_GetInstance()
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -3768,7 +4025,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous25(outer *GD0SpecialAnimati
 
             // throws Exception
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous25) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
-                this := jself.Outer
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>                this := jself.Outer
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
                 _ = jfield_touchMotionGestureFactory
@@ -3816,11 +4077,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous25(outer *GD0SpecialAnimati
                 _ = jfield_gameGlobals
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment18">
-<xsl:text>                jfield_CONDITION_AS_STRING_19564 := jself.jfield_CONDITION_AS_STRING_19564
+                jfield_CONDITION_AS_STRING_19564 := jself.jfield_CONDITION_AS_STRING_19564
                 _ = jfield_CONDITION_AS_STRING_19564
                 jfield_released := jself.jfield_released
                 _ = jfield_released
@@ -3879,6 +4136,8 @@ func (this *GD0SpecialAnimationConditionGDNodes_Anonymous25) ProcessReleased(arg
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous25) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
@@ -3898,6 +4157,8 @@ func (this *GD0SpecialAnimationConditionGDNodes_Anonymous25) ProcessReleased(arg
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous25) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
@@ -3929,8 +4190,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous26 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous26(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous26 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous26{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous26)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous26(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous26(this *GD0SpecialAnimationConditionGDNodes_Anonymous26, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous26 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_touchMotionGestureFactory = TouchMotionGestureFactory_GetInstance()
     this.jfield_rectangleCollisionUtil = RectangleCollisionUtil_GetInstance()
@@ -3938,7 +4205,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous26(outer *GD0SpecialAnimati
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
     this.jfield_globals = GD0SpecialAnimationGlobals_GetInstance()
     this.jfield_CONDITION_AS_STRING_19657 = "Condition nodeId=N85193 - 19657 type=SourisSurObjet parameters=Left,,yes,,"
-    this.jfield_runnable = NewGD0SpecialAnimationConditionGDNodes_Anonymous27(this, NewABRunnable())
+    this.jfield_runnable = NewGD0SpecialAnimationConditionGDNodes_Anonymous27(outer, NewABRunnable())
     return this
 }
 
@@ -3961,7 +4228,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous26(outer *GD0SpecialAnimati
                 jfield_runnable := jself.jfield_runnable
                 _ = jfield_runnable
                     jself.GDNode.ProcessStats()
-                    jself.CurrentRunnable = jfield_runnable
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>                    jself.CurrentRunnable = jfield_runnable
                     return true
             }
 
@@ -4022,11 +4293,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous26(outer *GD0SpecialAnimati
                 _ = jfield_runnable
                     jself.GDNode.ProcessReleasedStats()
                     if jself.CurrentRunnable != NullRunnable_GetInstance() {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>                        jself.CurrentRunnable = NullRunnable_GetInstance()
+                        jself.CurrentRunnable = NullRunnable_GetInstance()
                         jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_19676].ProcessReleased()
                     } else {
                     }
@@ -4079,6 +4346,8 @@ func (this *GD0SpecialAnimationConditionGDNodes_Anonymous26) ProcessReleased(arg
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous26) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
@@ -4100,6 +4369,8 @@ func (this *GD0SpecialAnimationConditionGDNodes_Anonymous26) ProcessReleased(arg
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous26) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
@@ -4132,7 +4403,12 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous27 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous27(outer *GD0SpecialAnimationConditionGDNodes, base *ABRunnable) *GD0SpecialAnimationConditionGDNodes_Anonymous27 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous27{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous27)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous27(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous27(this *GD0SpecialAnimationConditionGDNodes_Anonymous27, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *ABRunnable) *GD0SpecialAnimationConditionGDNodes_Anonymous27 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.ABRunnable = *base
     this.Outer = outer
     this.jfield_globals = GD0SpecialAnimationGlobals_GetInstance()
@@ -4165,7 +4441,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous27(outer *GD0SpecialAnimati
                                     e := Java_ToError(recovered)
                                     _ = e
                             jfield_logUtil.Put(jfield_commonStrings.EXCEPTION_LABEL + "Runnable", jself, jfield_commonStrings.RUN, e)
-                                }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>                                }
                             }()
                             jfield_gdNodeStatsFactory.Push(0, 19657)
                             jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_19676].Process()
@@ -4188,8 +4468,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous28 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous28(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous28 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous28{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous28)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous28(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous28(this *GD0SpecialAnimationConditionGDNodes_Anonymous28, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous28 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -4245,11 +4531,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous28(outer *GD0SpecialAnimati
                     jself.GDNode.ProcessMotionStats(motionGestureEvent)
                     return jself.Process()
             }
-</xsl:text>
-</xsl:template>
 
-<xsl:template name="fragment20">
-<xsl:text>
             // throws Exception
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous28) ProcessGD(gameLayerArray []IGDGameLayer) bool {
                 this := jself.Outer
@@ -4284,6 +4566,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous28(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous28) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -4301,6 +4585,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous28(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous28) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -4330,8 +4616,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous29 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous29(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous29 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous29{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous29)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous29(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous29(this *GD0SpecialAnimationConditionGDNodes_Anonymous29, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous29 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_touchMotionGestureFactory = TouchMotionGestureFactory_GetInstance()
     this.jfield_rectangleCollisionUtil = RectangleCollisionUtil_GetInstance()
@@ -4339,7 +4631,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous29(outer *GD0SpecialAnimati
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
     this.jfield_globals = GD0SpecialAnimationGlobals_GetInstance()
     this.jfield_CONDITION_AS_STRING_19724 = "Condition nodeId=N85260 - 19724 type=SourisSurObjet parameters=Right,,yes,,"
-    this.jfield_runnable = NewGD0SpecialAnimationConditionGDNodes_Anonymous30(this, NewABRunnable())
+    this.jfield_runnable = NewGD0SpecialAnimationConditionGDNodes_Anonymous30(outer, NewABRunnable())
     return this
 }
 
@@ -4368,7 +4660,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous29(outer *GD0SpecialAnimati
 
             // throws Exception
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous29) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
-                this := jself.Outer
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>                this := jself.Outer
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
                 _ = jfield_touchMotionGestureFactory
@@ -4459,11 +4755,7 @@ func (this *GD0SpecialAnimationConditionGDNodes_Anonymous29) ProcessReleased(arg
                 jfield_runnable := jself.jfield_runnable
                 _ = jfield_runnable
                     jself.GDNode.ProcessGDStats(gameLayerArray)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment21">
-<xsl:text>                    if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
+                    if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
                         defer func() {
                             if recovered := recover(); recovered != nil {
                                 e := Java_ToError(recovered)
@@ -4480,6 +4772,8 @@ func (this *GD0SpecialAnimationConditionGDNodes_Anonymous29) ProcessReleased(arg
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous29) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
@@ -4501,6 +4795,8 @@ func (this *GD0SpecialAnimationConditionGDNodes_Anonymous29) ProcessReleased(arg
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous29) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
@@ -4533,7 +4829,12 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous30 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous30(outer *GD0SpecialAnimationConditionGDNodes, base *ABRunnable) *GD0SpecialAnimationConditionGDNodes_Anonymous30 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous30{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous30)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous30(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous30(this *GD0SpecialAnimationConditionGDNodes_Anonymous30, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *ABRunnable) *GD0SpecialAnimationConditionGDNodes_Anonymous30 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.ABRunnable = *base
     this.Outer = outer
     this.jfield_globals = GD0SpecialAnimationGlobals_GetInstance()
@@ -4571,7 +4872,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous30(outer *GD0SpecialAnimati
                             jfield_gdNodeStatsFactory.Push(0, 19724)
                             jfield_gameGlobals.NodeArray[jfield_gameGlobals.NODE_19743].Process()
                             jfield_gdNodeStatsFactory.Push(1, 19724)
-                            return
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>                            return
                         }(); tryControl1 == 1 {
                             return
                         }
@@ -4589,8 +4894,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous31 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous31(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous31 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous31{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous31)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous31(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous31(this *GD0SpecialAnimationConditionGDNodes_Anonymous31, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous31 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -4678,13 +4989,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous31(outer *GD0SpecialAnimati
                         return tryResult1
                     }
                     return false
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment22">
-<xsl:text>            }
+            }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous31) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -4702,6 +5011,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous31(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous31) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -4731,8 +5042,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous32 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous32(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous32 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous32{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous32)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous32(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous32(this *GD0SpecialAnimationConditionGDNodes_Anonymous32, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous32 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_touchMotionGestureFactory = TouchMotionGestureFactory_GetInstance()
     this.jfield_rectangleCollisionUtil = RectangleCollisionUtil_GetInstance()
@@ -4740,7 +5057,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous32(outer *GD0SpecialAnimati
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
     this.jfield_globals = GD0SpecialAnimationGlobals_GetInstance()
     this.jfield_CONDITION_AS_STRING_19791 = "Condition nodeId=N85327 - 19791 type=SourisSurObjet parameters=Fire,,yes,,"
-    this.jfield_runnable = NewGD0SpecialAnimationConditionGDNodes_Anonymous33(this, NewABRunnable())
+    this.jfield_runnable = NewGD0SpecialAnimationConditionGDNodes_Anonymous33(outer, NewABRunnable())
     return this
 }
 
@@ -4773,7 +5090,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous32(outer *GD0SpecialAnimati
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
                 _ = jfield_touchMotionGestureFactory
-                jfield_rectangleCollisionUtil := jself.jfield_rectangleCollisionUtil
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>                jfield_rectangleCollisionUtil := jself.jfield_rectangleCollisionUtil
                 _ = jfield_rectangleCollisionUtil
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
@@ -4877,6 +5198,8 @@ func (this *GD0SpecialAnimationConditionGDNodes_Anonymous32) ProcessReleased(arg
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous32) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
@@ -4891,17 +5214,15 @@ func (this *GD0SpecialAnimationConditionGDNodes_Anonymous32) ProcessReleased(arg
                 _ = jfield_globals
                 jfield_CONDITION_AS_STRING_19791 := jself.jfield_CONDITION_AS_STRING_19791
                 _ = jfield_CONDITION_AS_STRING_19791
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>                jfield_runnable := jself.jfield_runnable
+                jfield_runnable := jself.jfield_runnable
                 _ = jfield_runnable
                     var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
                     jself.ProcessGDObject(gdObject, x, y)
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous32) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
@@ -4934,7 +5255,12 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous33 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous33(outer *GD0SpecialAnimationConditionGDNodes, base *ABRunnable) *GD0SpecialAnimationConditionGDNodes_Anonymous33 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous33{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous33)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous33(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous33(this *GD0SpecialAnimationConditionGDNodes_Anonymous33, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *ABRunnable) *GD0SpecialAnimationConditionGDNodes_Anonymous33 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.ABRunnable = *base
     this.Outer = outer
     this.jfield_globals = GD0SpecialAnimationGlobals_GetInstance()
@@ -4977,7 +5303,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous33(outer *GD0SpecialAnimati
                             return
                         }
                 }
+</xsl:text>
+</xsl:template>
 
+<xsl:template name="fragment25">
+<xsl:text>
 // Java anonymous class body: new GDNode() { ... }
 type GD0SpecialAnimationConditionGDNodes_Anonymous34 struct {
     GDNode
@@ -4990,8 +5320,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous34 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous34(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous34 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous34{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous34)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous34(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous34(this *GD0SpecialAnimationConditionGDNodes_Anonymous34, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous34 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_groupLayerManagerListener = GroupLayerManagerListener_GetInstance()
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -5094,6 +5430,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous34(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous34) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_groupLayerManagerListener := jself.jfield_groupLayerManagerListener
@@ -5111,15 +5449,13 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous34(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous34) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_groupLayerManagerListener := jself.jfield_groupLayerManagerListener
                 _ = jfield_groupLayerManagerListener
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment24">
-<xsl:text>                jfield_gdUtil := jself.jfield_gdUtil
+                jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
                 _ = jfield_gameGlobals
@@ -5141,8 +5477,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous35 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous35(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous35 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous35{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous35)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous35(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous35(this *GD0SpecialAnimationConditionGDNodes_Anonymous35, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous35 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -5178,7 +5520,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous35(outer *GD0SpecialAnimati
 
             // throws Exception
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous35) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
-                this := jself.Outer
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment26">
+<xsl:text>                this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
@@ -5222,6 +5568,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous35(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous35) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5237,6 +5585,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous35(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous35) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5261,8 +5611,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous36 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous36(outer *GD0SpecialAnimationConditionGDNodes, base *GDRGameInputProcessor) *GD0SpecialAnimationConditionGDNodes_Anonymous36 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous36{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous36)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous36(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous36(this *GD0SpecialAnimationConditionGDNodes_Anonymous36, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDRGameInputProcessor) *GD0SpecialAnimationConditionGDNodes_Anonymous36 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDRGameInputProcessor = *base
+this.GDRGameInputProcessor.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -5273,6 +5629,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous36(outer *GD0SpecialAnimati
 
                     // throws Exception
                     func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous36) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                         this := jself.Outer
                         _ = this
                         jfield_gdUtil := jself.jfield_gdUtil
@@ -5289,6 +5647,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous36(outer *GD0SpecialAnimati
 
                     // throws Exception
                     func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous36) ProcessReleasedEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                         this := jself.Outer
                         _ = this
                         jfield_gdUtil := jself.jfield_gdUtil
@@ -5313,7 +5673,12 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous37 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous37(outer *GD0SpecialAnimationConditionGDNodes, base *GameInputProcessor) *GD0SpecialAnimationConditionGDNodes_Anonymous37 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous37{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous37)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous37(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous37(this *GD0SpecialAnimationConditionGDNodes_Anonymous37, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GameInputProcessor) *GD0SpecialAnimationConditionGDNodes_Anonymous37 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GameInputProcessor = *base
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -5324,6 +5689,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous37(outer *GD0SpecialAnimati
 
                             // throws Exception
                             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous37) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                                 this := jself.Outer
                                 _ = this
                                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5333,13 +5700,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous37(outer *GD0SpecialAnimati
                                 jfield_hasPressed := jself.jfield_hasPressed
                                 _ = jfield_hasPressed
                             }
-</xsl:text>
-</xsl:template>
 
-<xsl:template name="fragment25">
-<xsl:text>
                             // throws Exception
                             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous37) ProcessReleasedEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                                 this := jself.Outer
                                 _ = this
                                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5352,6 +5717,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous37(outer *GD0SpecialAnimati
 
                             // throws Exception
                             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous37) Process(allbinaryLayerManager IAllBinaryLayerManager, keyAsInteger int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                                 this := jself.Outer
                                 _ = this
                                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5364,9 +5731,15 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous37(outer *GD0SpecialAnimati
 
                             // throws Exception
                             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous37) ProcessReleased(allbinaryLayerManager IAllBinaryLayerManager, keyAsInteger int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                                 this := jself.Outer
                                 _ = this
-                                jfield_gdUtil := jself.jfield_gdUtil
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment27">
+<xsl:text>                                jfield_gdUtil := jself.jfield_gdUtil
                                 _ = jfield_gdUtil
                                 jfield_gameGlobals := jself.jfield_gameGlobals
                                 _ = jfield_gameGlobals
@@ -5386,8 +5759,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous38 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous38(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous38 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous38{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous38)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous38(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous38(this *GD0SpecialAnimationConditionGDNodes_Anonymous38, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous38 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -5478,6 +5857,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous38(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous38) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5495,6 +5876,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous38(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous38) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5521,8 +5904,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous39 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous39(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous39 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous39{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous39)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous39(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous39(this *GD0SpecialAnimationConditionGDNodes_Anonymous39, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous39 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -5546,11 +5935,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous39(outer *GD0SpecialAnimati
                     jself.GDNode.ProcessStats()
                     jself.LogUtil.PutF(jfield_CONDITION_AS_STRING_19973, jself, jself.CommonStrings.PROCESS)
                     jfield_globals.InputProcessorArray[Canvas_RIGHT] = NewGD0SpecialAnimationConditionGDNodes_Anonymous40(this, NewGDRGameInputProcessor())
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment26">
-<xsl:text>                    var size int = InputFactory_GetInstance().MAX; _ = size
+                    var size int = InputFactory_GetInstance().MAX; _ = size
                     for index := int(0); index &lt; size; index++ {
                         if index != Canvas_RIGHT {
                             jfield_globals.UnmappedInputProcessorArray[index] = NewGD0SpecialAnimationConditionGDNodes_Anonymous41(this, NewGameInputProcessor())
@@ -5563,7 +5948,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous39(outer *GD0SpecialAnimati
             // throws Exception
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous39) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
                 this := jself.Outer
-                _ = this
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment28">
+<xsl:text>                _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
@@ -5606,6 +5995,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous39(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous39) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5621,6 +6012,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous39(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous39) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5645,8 +6038,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous40 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous40(outer *GD0SpecialAnimationConditionGDNodes, base *GDRGameInputProcessor) *GD0SpecialAnimationConditionGDNodes_Anonymous40 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous40{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous40)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous40(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous40(this *GD0SpecialAnimationConditionGDNodes_Anonymous40, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDRGameInputProcessor) *GD0SpecialAnimationConditionGDNodes_Anonymous40 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDRGameInputProcessor = *base
+this.GDRGameInputProcessor.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -5657,6 +6056,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous40(outer *GD0SpecialAnimati
 
                     // throws Exception
                     func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous40) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                         this := jself.Outer
                         _ = this
                         jfield_gdUtil := jself.jfield_gdUtil
@@ -5673,6 +6074,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous40(outer *GD0SpecialAnimati
 
                     // throws Exception
                     func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous40) ProcessReleasedEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                         this := jself.Outer
                         _ = this
                         jfield_gdUtil := jself.jfield_gdUtil
@@ -5697,7 +6100,12 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous41 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous41(outer *GD0SpecialAnimationConditionGDNodes, base *GameInputProcessor) *GD0SpecialAnimationConditionGDNodes_Anonymous41 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous41{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous41)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous41(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous41(this *GD0SpecialAnimationConditionGDNodes_Anonymous41, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GameInputProcessor) *GD0SpecialAnimationConditionGDNodes_Anonymous41 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GameInputProcessor = *base
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -5708,6 +6116,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous41(outer *GD0SpecialAnimati
 
                             // throws Exception
                             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous41) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                                 this := jself.Outer
                                 _ = this
                                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5720,6 +6130,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous41(outer *GD0SpecialAnimati
 
                             // throws Exception
                             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous41) ProcessReleasedEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                                 this := jself.Outer
                                 _ = this
                                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5732,6 +6144,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous41(outer *GD0SpecialAnimati
 
                             // throws Exception
                             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous41) Process(allbinaryLayerManager IAllBinaryLayerManager, keyAsInteger int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                                 this := jself.Outer
                                 _ = this
                                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5744,10 +6158,16 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous41(outer *GD0SpecialAnimati
 
                             // throws Exception
                             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous41) ProcessReleased(allbinaryLayerManager IAllBinaryLayerManager, keyAsInteger int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                                 this := jself.Outer
                                 _ = this
                                 jfield_gdUtil := jself.jfield_gdUtil
-                                _ = jfield_gdUtil
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment29">
+<xsl:text>                                _ = jfield_gdUtil
                                 jfield_gameGlobals := jself.jfield_gameGlobals
                                 _ = jfield_gameGlobals
                                 jfield_hasPressed := jself.jfield_hasPressed
@@ -5759,19 +6179,21 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous42 struct {
     GDNode
     Outer *GD0SpecialAnimationConditionGDNodes
     jfield_gdUtil *GDUtil
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment27">
-<xsl:text>    jfield_gameGlobals *GDGameGlobals
+    jfield_gameGlobals *GDGameGlobals
     jfield_gdExtensionGDNodes *GDExtensionGDNodes
     jfield_globals *GD0SpecialAnimationGlobals
     jfield_CONDITION_AS_STRING_19992 string
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous42(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous42 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous42{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous42)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous42(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous42(this *GD0SpecialAnimationConditionGDNodes_Anonymous42, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous42 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -5862,6 +6284,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous42(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous42) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5879,6 +6303,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous42(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous42) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -5905,8 +6331,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous43 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous43(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous43 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous43{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous43)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous43(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous43(this *GD0SpecialAnimationConditionGDNodes_Anonymous43, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous43 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -5943,7 +6375,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous43(outer *GD0SpecialAnimati
             // throws Exception
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous43) ProcessMotion(motionGestureEvent *MotionGestureEvent, lastMotionGestureInput *MotionGestureInput) bool {
                 this := jself.Outer
-                _ = this
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment30">
+<xsl:text>                _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
@@ -5973,11 +6409,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous43(outer *GD0SpecialAnimati
                         defer func() {
                             if recovered := recover(); recovered != nil {
                                 e := Java_ToError(recovered)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment28">
-<xsl:text>                                _ = e
+                                _ = e
                         jself.LogUtil.Put(jself.CommonStrings.EXCEPTION_LABEL + jfield_CONDITION_AS_STRING_20035, jself, jself.CommonStrings.PROCESS, e)
                             }
                         }()
@@ -5990,6 +6422,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous43(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous43) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -6005,6 +6439,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous43(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous43) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -6029,8 +6465,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous44 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous44(outer *GD0SpecialAnimationConditionGDNodes, base *GDRGameInputProcessor) *GD0SpecialAnimationConditionGDNodes_Anonymous44 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous44{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous44)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous44(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous44(this *GD0SpecialAnimationConditionGDNodes_Anonymous44, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDRGameInputProcessor) *GD0SpecialAnimationConditionGDNodes_Anonymous44 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDRGameInputProcessor = *base
+this.GDRGameInputProcessor.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -6041,6 +6483,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous44(outer *GD0SpecialAnimati
 
                     // throws Exception
                     func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous44) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                         this := jself.Outer
                         _ = this
                         jfield_gdUtil := jself.jfield_gdUtil
@@ -6057,6 +6501,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous44(outer *GD0SpecialAnimati
 
                     // throws Exception
                     func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous44) ProcessReleasedEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                         this := jself.Outer
                         _ = this
                         jfield_gdUtil := jself.jfield_gdUtil
@@ -6081,7 +6527,12 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous45 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous45(outer *GD0SpecialAnimationConditionGDNodes, base *GameInputProcessor) *GD0SpecialAnimationConditionGDNodes_Anonymous45 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous45{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous45)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous45(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous45(this *GD0SpecialAnimationConditionGDNodes_Anonymous45, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GameInputProcessor) *GD0SpecialAnimationConditionGDNodes_Anonymous45 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GameInputProcessor = *base
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -6092,6 +6543,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous45(outer *GD0SpecialAnimati
 
                             // throws Exception
                             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous45) ProcessEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                                 this := jself.Outer
                                 _ = this
                                 jfield_gdUtil := jself.jfield_gdUtil
@@ -6104,6 +6557,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous45(outer *GD0SpecialAnimati
 
                             // throws Exception
                             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous45) ProcessReleasedEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                                 this := jself.Outer
                                 _ = this
                                 jfield_gdUtil := jself.jfield_gdUtil
@@ -6116,6 +6571,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous45(outer *GD0SpecialAnimati
 
                             // throws Exception
                             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous45) Process(allbinaryLayerManager IAllBinaryLayerManager, keyAsInteger int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                                 this := jself.Outer
                                 _ = this
                                 jfield_gdUtil := jself.jfield_gdUtil
@@ -6128,10 +6585,16 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous45(outer *GD0SpecialAnimati
 
                             // throws Exception
                             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous45) ProcessReleased(allbinaryLayerManager IAllBinaryLayerManager, keyAsInteger int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                                 this := jself.Outer
                                 _ = this
                                 jfield_gdUtil := jself.jfield_gdUtil
-                                _ = jfield_gdUtil
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment31">
+<xsl:text>                                _ = jfield_gdUtil
                                 jfield_gameGlobals := jself.jfield_gameGlobals
                                 _ = jfield_gameGlobals
                                 jfield_hasPressed := jself.jfield_hasPressed
@@ -6150,8 +6613,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous46 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous46(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous46 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous46{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous46)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous46(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous46(this *GD0SpecialAnimationConditionGDNodes_Anonymous46, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous46 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_groupLayerManagerListener = GroupLayerManagerListener_GetInstance()
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -6189,11 +6658,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous46(outer *GD0SpecialAnimati
                 _ = jfield_groupLayerManagerListener
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment29">
-<xsl:text>                jfield_gameGlobals := jself.jfield_gameGlobals
+                jfield_gameGlobals := jself.jfield_gameGlobals
                 _ = jfield_gameGlobals
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
@@ -6258,6 +6723,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous46(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous46) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_groupLayerManagerListener := jself.jfield_groupLayerManagerListener
@@ -6275,6 +6742,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous46(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous46) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_groupLayerManagerListener := jself.jfield_groupLayerManagerListener
@@ -6301,8 +6770,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous47 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous47(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous47 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous47{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous47)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous47(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous47(this *GD0SpecialAnimationConditionGDNodes_Anonymous47, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous47 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -6329,7 +6804,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous47(outer *GD0SpecialAnimati
                     var EnemySize3 int = jfield_globals.EnemyGDGameLayerListOfList.Size(); _ = EnemySize3
                     for EnemyIndex3 := int(0); EnemyIndex3 &lt; EnemySize3; EnemyIndex3++ {
                         var gdGameLayerList IBasicArrayList = (func() IBasicArrayList { value := any(jfield_globals.EnemyGDGameLayerListOfList.Get(EnemyIndex3)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()); _ = gdGameLayerList
-                        var index2 int = 0; _ = index2
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment32">
+<xsl:text>                        var index2 int = 0; _ = index2
                         for index2 &lt; gdGameLayerList2.Size() {
                             var initialSize2 int = gdGameLayerList2.Size(); _ = initialSize2
                             var gameLayer2 IGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList2.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gameLayer2
@@ -6382,11 +6861,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous47(outer *GD0SpecialAnimati
                     for EnemyIndex3 := int(0); EnemyIndex3 &lt; EnemySize3; EnemyIndex3++ {
                         var gdGameLayerList IBasicArrayList = (func() IBasicArrayList { value := any(jfield_globals.EnemyGDGameLayerListOfList.Get(EnemyIndex3)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }()); _ = gdGameLayerList
                         var gameLayer2 IGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList2.Get(index3)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gameLayer2
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment30">
-<xsl:text>                        var index int = 0; _ = index
+                        var index int = 0; _ = index
                         for index &lt; gdGameLayerList.Size() {
                             var initialSize int = gdGameLayerList.Size(); _ = initialSize
                             var gameLayer IGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gameLayer
@@ -6453,7 +6928,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous47(outer *GD0SpecialAnimati
                             tryControl1, tryResult1 = 1, false; return
                         }
                         var BulletGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(BulletGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BulletGDGameLayer
-                        var Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = Bullet
+                        var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
                         var sizeG25 int = jfield_globals.EnemyGDGameLayerListOfList.Size(); _ = sizeG25
                         for indexG25 := int(0); indexG25 &lt; sizeG25; indexG25++ {
                             var EnemyGDGameLayerList25 IBasicArrayList = func() IBasicArrayList { value := any(jfield_globals.EnemyGDGameLayerListOfList.Get(indexG25)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = EnemyGDGameLayerList25
@@ -6480,6 +6955,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous47(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous47) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -6489,12 +6966,18 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous47(outer *GD0SpecialAnimati
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
                 jfield_CONDITION_AS_STRING_20149 := jself.jfield_CONDITION_AS_STRING_20149
-                _ = jfield_CONDITION_AS_STRING_20149
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment33">
+<xsl:text>                _ = jfield_CONDITION_AS_STRING_20149
                     var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
                     jself.ProcessGDObject(gdObject, x, y)
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous47) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -6519,8 +7002,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous48 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous48(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous48 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous48{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous48)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous48(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous48(this *GD0SpecialAnimationConditionGDNodes_Anonymous48, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous48 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -6556,11 +7045,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous48(outer *GD0SpecialAnimati
                             if gameLayer2.GetCollidableInferface().IsCollision(gameLayer2, gameLayer) {
                                 if gameLayer2.IsDestroyed() {
                                     jself.LogUtil.PutF(jfield_CONDITION_AS_STRING_20263 + " Collision not allowed is already destroyed", jself, jself.CommonStrings.PROCESS)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment31">
-<xsl:text>                                    return result
+                                    return result
                                 }
                                 jfield_gameGlobals.TempGameLayerArray[0] = gameLayer2
                                 jfield_gameGlobals.TempGameLayerArray[1] = gameLayer
@@ -6665,9 +7150,13 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous48(outer *GD0SpecialAnimati
                             tryControl1, tryResult1 = 1, false; return
                         }
                         var BulletGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(BulletGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BulletGDGameLayer
-                        var Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = Bullet
+                        var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
                         var BombGDGameLayerList IBasicArrayList = jfield_globals.BombGDGameLayerList; _ = BombGDGameLayerList
-                        if BombGDGameLayerList.Size() == 0 {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment34">
+<xsl:text>                        if BombGDGameLayerList.Size() == 0 {
                             tryControl1, tryResult1 = 1, false; return
                         }
                         var BombGDGameLayer25 IGDGameLayer = func() IGDGameLayer { value := any(BombGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BombGDGameLayer25
@@ -6689,6 +7178,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous48(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous48) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -6704,6 +7195,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous48(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous48) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -6728,8 +7221,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous49 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous49(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous49 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous49{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous49)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous49(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous49(this *GD0SpecialAnimationConditionGDNodes_Anonymous49, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous49 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -6749,11 +7248,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous49(outer *GD0SpecialAnimati
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
                 jfield_CONDITION_AS_STRING_20359 := jself.jfield_CONDITION_AS_STRING_20359
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment32">
-<xsl:text>                _ = jfield_CONDITION_AS_STRING_20359
+                _ = jfield_CONDITION_AS_STRING_20359
                     jself.GDNode.ProcessStats()
                     var result bool = false; _ = result
                     var gdGameLayerList2 IBasicArrayList = jfield_globals.BulletGDGameLayerList; _ = gdGameLayerList2
@@ -6849,7 +7344,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous49(outer *GD0SpecialAnimati
             }
 
             // throws Exception
-            func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous49) ProcessGD(gameLayerArray []IGDGameLayer) bool {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment35">
+<xsl:text>            func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous49) ProcessGD(gameLayerArray []IGDGameLayer) bool {
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -6874,7 +7373,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous49(outer *GD0SpecialAnimati
                             tryControl1, tryResult1 = 1, false; return
                         }
                         var BulletGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(BulletGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BulletGDGameLayer
-                        var Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = Bullet
+                        var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
                         var BaseGDGameLayerList IBasicArrayList = jfield_globals.BaseGDGameLayerList; _ = BaseGDGameLayerList
                         if BaseGDGameLayerList.Size() == 0 {
                             tryControl1, tryResult1 = 1, false; return
@@ -6898,6 +7397,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous49(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous49) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -6913,6 +7414,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous49(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous49) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -6922,11 +7425,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous49(outer *GD0SpecialAnimati
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
                 jfield_CONDITION_AS_STRING_20359 := jself.jfield_CONDITION_AS_STRING_20359
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment33">
-<xsl:text>                _ = jfield_CONDITION_AS_STRING_20359
+                _ = jfield_CONDITION_AS_STRING_20359
                     panic(errors.New(fmt.Sprint()))
             }
 
@@ -6942,8 +7441,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous50 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous50(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous50 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous50{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous50)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous50(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous50(this *GD0SpecialAnimationConditionGDNodes_Anonymous50, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous50 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -7014,8 +7519,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous50(outer *GD0SpecialAnimati
                             }
                         }()
                         var BulletGDGameLayer IGDGameLayer = gameLayerArray[9]; _ = BulletGDGameLayer
-                        var Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = Bullet
-                        if BulletGDGameLayer.GetYP() &lt; -Bullet.HeightValue(nil) {
+                        var gdLocal_Bullet *GD0GDObjectsFactory_Bullet = func() *GD0GDObjectsFactory_Bullet { value := any(BulletGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *GD0GDObjectsFactory_Bullet; return zero }; return value.(*GD0GDObjectsFactory_Bullet) }(); _ = gdLocal_Bullet
+                        if BulletGDGameLayer.GetYP() &lt; -gdLocal_Bullet.HeightValue(nil) {
                             tryControl1, tryResult1 = 1, true; return
                         }
                         return
@@ -7026,13 +7531,19 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous50(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous50) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
                 _ = jfield_gameGlobals
-                jfield_gdExtensionGDNodes := jself.jfield_gdExtensionGDNodes
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment36">
+<xsl:text>                jfield_gdExtensionGDNodes := jself.jfield_gdExtensionGDNodes
                 _ = jfield_gdExtensionGDNodes
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
@@ -7043,6 +7554,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous50(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous50) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -7070,8 +7583,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous51 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous51(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous51 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous51{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous51)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous51(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous51(this *GD0SpecialAnimationConditionGDNodes_Anonymous51, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous51 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -7140,13 +7659,9 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous51(outer *GD0SpecialAnimati
                                 _ = e
                         jself.LogUtil.Put(jself.CommonStrings.EXCEPTION_LABEL + jfield_CONDITION_AS_STRING_20548, jself, jself.CommonStrings.PROCESS, e)
                             }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment34">
-<xsl:text>                        }()
+                        }()
                         var BombGDGameLayer IGDGameLayer = gameLayerArray[16]; _ = BombGDGameLayer
-                        var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
+                        var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
                         if BombGDGameLayer.GetYP() &gt; jfield_gdUtil.SceneWindowHeight() {
                             tryControl1, tryResult1 = 1, true; return
                         }
@@ -7158,6 +7673,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous51(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous51) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -7175,6 +7692,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous51(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous51) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -7201,8 +7720,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous52 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous52(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous52 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous52{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous52)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous52(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous52(this *GD0SpecialAnimationConditionGDNodes_Anonymous52, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous52 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -7230,7 +7755,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous52(outer *GD0SpecialAnimati
                     var index2 int = 0; _ = index2
                     for index2 &lt; gdGameLayerList2.Size() {
                         var initialSize2 int = gdGameLayerList2.Size(); _ = initialSize2
-                        var gameLayer2 IGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList2.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gameLayer2
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment37">
+<xsl:text>                        var gameLayer2 IGDGameLayer = func() IGDGameLayer { value := any(gdGameLayerList2.Get(index2)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gameLayer2
                         var index int = 0; _ = index
                         for index &lt; gdGameLayerList.Size() {
                             var initialSize int = gdGameLayerList.Size(); _ = initialSize
@@ -7336,18 +7865,14 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous52(outer *GD0SpecialAnimati
                                 e := Java_ToError(recovered)
                                 _ = e
                         jself.LogUtil.Put(jself.CommonStrings.EXCEPTION_LABEL + jfield_CONDITION_AS_STRING_20608, jself, jself.CommonStrings.PROCESS, e)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment35">
-<xsl:text>                            }
+                            }
                         }()
                         var BombGDGameLayerList IBasicArrayList = jfield_globals.BombGDGameLayerList; _ = BombGDGameLayerList
                         if BombGDGameLayerList.Size() == 0 {
                             tryControl1, tryResult1 = 1, false; return
                         }
                         var BombGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(BombGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = BombGDGameLayer
-                        var Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = Bomb
+                        var gdLocal_Bomb *Bomb = func() *Bomb { value := any(BombGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Bomb; return zero }; return value.(*Bomb) }(); _ = gdLocal_Bomb
                         var BaseGDGameLayerList IBasicArrayList = jfield_globals.BaseGDGameLayerList; _ = BaseGDGameLayerList
                         if BaseGDGameLayerList.Size() == 0 {
                             tryControl1, tryResult1 = 1, false; return
@@ -7371,6 +7896,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous52(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous52) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -7386,6 +7913,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous52(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous52) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -7410,11 +7939,21 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous53 struct {
     jfield_resources *GD0SpecialAnimationGDResources
     jfield_EVENT_AS_STRING_20722 string
     jfield_CONDITION_AS_STRING_20727 string
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment38">
+<xsl:text>}
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous53(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous53 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous53{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous53)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous53(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous53(this *GD0SpecialAnimationConditionGDNodes_Anonymous53, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous53 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory_GetInstance()
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -7512,6 +8051,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous53(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous53) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gameTickTimeDelayHelper := jself.jfield_gameTickTimeDelayHelper
@@ -7533,14 +8074,12 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous53(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous53) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gameTickTimeDelayHelper := jself.jfield_gameTickTimeDelayHelper
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment36">
-<xsl:text>                _ = jfield_gameTickTimeDelayHelper
+                _ = jfield_gameTickTimeDelayHelper
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
@@ -7568,8 +8107,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous54 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous54(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous54 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous54{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous54)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous54(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous54(this *GD0SpecialAnimationConditionGDNodes_Anonymous54, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous54 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_groupLayerManagerListener = GroupLayerManagerListener_GetInstance()
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -7606,7 +8151,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous54(outer *GD0SpecialAnimati
                 jfield_groupLayerManagerListener := jself.jfield_groupLayerManagerListener
                 _ = jfield_groupLayerManagerListener
                 jfield_gdUtil := jself.jfield_gdUtil
-                _ = jfield_gdUtil
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment39">
+<xsl:text>                _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
                 _ = jfield_gameGlobals
                 jfield_globals := jself.jfield_globals
@@ -7672,6 +8221,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous54(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous54) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_groupLayerManagerListener := jself.jfield_groupLayerManagerListener
@@ -7689,6 +8240,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous54(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous54) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_groupLayerManagerListener := jself.jfield_groupLayerManagerListener
@@ -7712,8 +8265,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous55 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous55(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous55 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous55{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous55)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous55(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous55(this *GD0SpecialAnimationConditionGDNodes_Anonymous55, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous55 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_CONDITION_AS_STRING_20833 = "Condition nodeId=N86369 - 20833 type=SoundStopped parameters=,5,"
     return this
@@ -7760,13 +8319,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous55(outer *GD0SpecialAnimati
                         return tryResult1
                     }
                     return true
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment37">
-<xsl:text>            }
+            }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous55) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_CONDITION_AS_STRING_20833 := jself.jfield_CONDITION_AS_STRING_20833
@@ -7776,6 +8333,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous55(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous55) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_CONDITION_AS_STRING_20833 := jself.jfield_CONDITION_AS_STRING_20833
@@ -7794,8 +8353,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous56 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous56(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous56 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous56{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous56)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous56(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous56(this *GD0SpecialAnimationConditionGDNodes_Anonymous56, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous56 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -7812,7 +8377,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous56(outer *GD0SpecialAnimati
                 _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
                 _ = jfield_gameGlobals
-                jfield_globals := jself.jfield_globals
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment40">
+<xsl:text>                jfield_globals := jself.jfield_globals
                 _ = jfield_globals
                 jfield_CONDITION_AS_STRING_20882 := jself.jfield_CONDITION_AS_STRING_20882
                 _ = jfield_CONDITION_AS_STRING_20882
@@ -7942,11 +8511,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous56(outer *GD0SpecialAnimati
                             tryControl1, tryResult1 = 1, false; return
                         }
                         var UFOGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(UFOGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = UFOGDGameLayer
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment38">
-<xsl:text>                        var UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = UFO
+                        var gdLocal_UFO *UFO = func() *UFO { value := any(UFOGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *UFO; return zero }; return value.(*UFO) }(); _ = gdLocal_UFO
                         if BulletGDGameLayer25.GetCollidableInferface().IsCollision(BulletGDGameLayer25, UFOGDGameLayer) {
                             if BulletGDGameLayer25.IsDestroyed() {
                                 jself.LogUtil.PutF(jfield_CONDITION_AS_STRING_20882 + " GD Collision not allowed is already destroyed", jself, jself.CommonStrings.PROCESS)
@@ -7964,6 +8529,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous56(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous56) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -7979,11 +8546,17 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous56(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous56) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
-                jfield_gameGlobals := jself.jfield_gameGlobals
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment41">
+<xsl:text>                jfield_gameGlobals := jself.jfield_gameGlobals
                 _ = jfield_gameGlobals
                 jfield_globals := jself.jfield_globals
                 _ = jfield_globals
@@ -8004,8 +8577,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous57 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous57(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous57 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous57{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous57)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous57(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous57(this *GD0SpecialAnimationConditionGDNodes_Anonymous57, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous57 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_groupLayerManagerListener = GroupLayerManagerListener_GetInstance()
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -8108,6 +8687,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous57(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous57) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_groupLayerManagerListener := jself.jfield_groupLayerManagerListener
@@ -8125,6 +8706,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous57(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous57) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_groupLayerManagerListener := jself.jfield_groupLayerManagerListener
@@ -8151,8 +8734,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous58 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous58(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous58 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous58{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous58)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous58(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous58(this *GD0SpecialAnimationConditionGDNodes_Anonymous58, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous58 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -8163,11 +8752,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous58(outer *GD0SpecialAnimati
 
             // throws Exception
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous58) Process() bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment39">
-<xsl:text>                this := jself.Outer
+                this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
@@ -8191,7 +8776,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous58(outer *GD0SpecialAnimati
                     }
                     if result {
                         jself.ProcessSub()
-                        return result
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment42">
+<xsl:text>                        return result
                     }
                     return result
             }
@@ -8290,6 +8879,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous58(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous58) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -8305,6 +8896,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous58(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous58) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -8329,8 +8922,14 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous59 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous59(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous59 {
-    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous59{}
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous59)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous59(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous59(this *GD0SpecialAnimationConditionGDNodes_Anonymous59, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous59 {
+GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -8368,11 +8967,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous59(outer *GD0SpecialAnimati
                                 if gameLayer2.GetCollidableInferface().IsCollision(gameLayer2, gameLayer) {
                                     if gameLayer2.IsDestroyed() {
                                         jself.LogUtil.PutF(jfield_CONDITION_AS_STRING_21179 + " Collision not allowed is already destroyed", jself, jself.CommonStrings.PROCESS)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment40">
-<xsl:text>                                        return result
+                                        return result
                                     }
                                     jfield_gameGlobals.TempGameLayerArray[0] = gameLayer2
                                     jfield_gameGlobals.TempGameLayerArray[1] = gameLayer
@@ -8380,7 +8975,11 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous59(outer *GD0SpecialAnimati
                                     jfield_gameGlobals.TempGameLayerArray[25] = gameLayer
                                     result = true
                                 }
-                                if initialSize &gt; gdGameLayerList.Size() {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment43">
+<xsl:text>                                if initialSize &gt; gdGameLayerList.Size() {
                                     index--
                                 }
                                 index++
@@ -8481,7 +9080,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous59(outer *GD0SpecialAnimati
                             tryControl1, tryResult1 = 1, false; return
                         }
                         var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
-                        var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
+                        var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
                         var sizeG25 int = jfield_globals.EnemyGDGameLayerListOfList.Size(); _ = sizeG25
                         for indexG25 := int(0); indexG25 &lt; sizeG25; indexG25++ {
                             var EnemyGDGameLayerList25 IBasicArrayList = func() IBasicArrayList { value := any(jfield_globals.EnemyGDGameLayerListOfList.Get(indexG25)); if value == nil { var zero IBasicArrayList; return zero }; return value.(IBasicArrayList) }(); _ = EnemyGDGameLayerList25
@@ -8508,6 +9107,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous59(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous59) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -8523,6 +9124,8 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous59(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous59) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -8547,12 +9150,18 @@ type GD0SpecialAnimationConditionGDNodes_Anonymous60 struct {
 }
 
 func NewGD0SpecialAnimationConditionGDNodes_Anonymous60(outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous60 {
+javaObject := new(GD0SpecialAnimationConditionGDNodes_Anonymous60)
+ return JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous60(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationConditionGDNodes_Anonymous60(this *GD0SpecialAnimationConditionGDNodes_Anonymous60, javaSelf any, outer *GD0SpecialAnimationConditionGDNodes, base *GDNode) *GD0SpecialAnimationConditionGDNodes_Anonymous60 {
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment41">
-<xsl:text>    this := &amp;GD0SpecialAnimationConditionGDNodes_Anonymous60{}
+<xsl:template name="fragment44">
+<xsl:text>GD0SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -8693,7 +9302,7 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous60(outer *GD0SpecialAnimati
                             tryControl1, tryResult1 = 1, false; return
                         }
                         var ShipGDGameLayer IGDGameLayer = func() IGDGameLayer { value := any(ShipGDGameLayerList.Get(0)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ShipGDGameLayer
-                        var Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = Ship
+                        var gdLocal_Ship *Ship = func() *Ship { value := any(ShipGDGameLayer.GDGameLayer_().GdObject); if value == nil { var zero *Ship; return zero }; return value.(*Ship) }(); _ = gdLocal_Ship
                         var BombGDGameLayerList IBasicArrayList = jfield_globals.BombGDGameLayerList; _ = BombGDGameLayerList
                         if BombGDGameLayerList.Size() == 0 {
                             tryControl1, tryResult1 = 1, false; return
@@ -8717,25 +9326,29 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous60(outer *GD0SpecialAnimati
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous60) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
                 _ = jfield_gdUtil
                 jfield_gameGlobals := jself.jfield_gameGlobals
                 _ = jfield_gameGlobals
-                jfield_globals := jself.jfield_globals
-                _ = jfield_globals
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment42">
-<xsl:text>                jfield_CONDITION_AS_STRING_21198 := jself.jfield_CONDITION_AS_STRING_21198
+<xsl:template name="fragment45">
+<xsl:text>                jfield_globals := jself.jfield_globals
+                _ = jfield_globals
+                jfield_CONDITION_AS_STRING_21198 := jself.jfield_CONDITION_AS_STRING_21198
                 _ = jfield_CONDITION_AS_STRING_21198
                     var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
                     jself.ProcessGDObject(gdObject, x, y)
             }
 
             func (jself *GD0SpecialAnimationConditionGDNodes_Anonymous60) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -8749,10 +9362,18 @@ func NewGD0SpecialAnimationConditionGDNodes_Anonymous60(outer *GD0SpecialAnimati
                     panic(errors.New(fmt.Sprint()))
             }
 
+
+var GD0SpecialAnimationConditionGDNodes_classInit JavaClassInit
+func GD0SpecialAnimationConditionGDNodes_EnsureInitialized() {
+GD0SpecialAnimationConditionGDNodes_classInit.Ensure(func() {
+GD0SpecialAnimationConditionGDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0SpecialAnimationConditionGDNodes_Instance_Access() *any { GD0SpecialAnimationConditionGDNodes_EnsureInitialized(); return &amp;GD0SpecialAnimationConditionGDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment43">
+<xsl:template name="fragment46">
 <xsl:text>/*
  *objectsGroupsAsString=,
  */
@@ -8814,7 +9435,7 @@ type GD1SpecialAnimationConditionGDNodes struct {
     Resources *GD1SpecialAnimationGDResources
 }
 
-var GD1SpecialAnimationConditionGDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1SpecialAnimationConditionGDNodes_Instance any 
 
 func (this *GD1SpecialAnimationConditionGDNodes) initFields() {
     this.NullUtil = NullUtil_GetInstance()
@@ -8844,16 +9465,23 @@ func (this *GD1SpecialAnimationConditionGDNodes) initFields() {
 
 
 func GD1SpecialAnimationConditionGDNodes_GetInstance() *GD1SpecialAnimationConditionGDNodes {
-        if GD1SpecialAnimationConditionGDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1SpecialAnimationConditionGDNodes_Instance = NewGD1SpecialAnimationConditionGDNodes()
+GD1SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+        if (*GD1SpecialAnimationConditionGDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1SpecialAnimationConditionGDNodes_Instance_Access()) = NewGD1SpecialAnimationConditionGDNodes()
         }
-        return func() *GD1SpecialAnimationConditionGDNodes { value := any(GD1SpecialAnimationConditionGDNodes_Instance); if value == nil { var zero *GD1SpecialAnimationConditionGDNodes; return zero }; return value.(*GD1SpecialAnimationConditionGDNodes) }()
+        return func() *GD1SpecialAnimationConditionGDNodes { value := any((*GD1SpecialAnimationConditionGDNodes_Instance_Access())); if value == nil { var zero *GD1SpecialAnimationConditionGDNodes; return zero }; return value.(*GD1SpecialAnimationConditionGDNodes) }()
 }
 
 
 func NewGD1SpecialAnimationConditionGDNodes() *GD1SpecialAnimationConditionGDNodes {
-    this := &amp;GD1SpecialAnimationConditionGDNodes{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD1SpecialAnimationConditionGDNodes)
+ return JavaInit_NewGD1SpecialAnimationConditionGDNodes(javaObject, javaObject) }
+func JavaInit_NewGD1SpecialAnimationConditionGDNodes(this *GD1SpecialAnimationConditionGDNodes, javaSelf any) *GD1SpecialAnimationConditionGDNodes {
+GD1SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -8869,17 +9497,17 @@ func NewGD1SpecialAnimationConditionGDNodes() *GD1SpecialAnimationConditionGDNod
             var scaleTouchButtons float32 = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0); _ = scaleTouchButtons
             var NODE_22255 IGDNode = NewGD1SpecialAnimationConditionGDNodes_Anonymous1(this, NewGDNode(22255)); _ = NODE_22255
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22255] != nil {
-                panic(errors.New(fmt.Sprint("22255")))
+                panic(errors.New(JavaDesktopString("22255")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_22255] = NODE_22255
             var NODE_22392 IGDNode = NewGD1SpecialAnimationConditionGDNodes_Anonymous2(this, NewGDNode(22392)); _ = NODE_22392
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22392] != nil {
-                panic(errors.New(fmt.Sprint("22392")))
+                panic(errors.New(JavaDesktopString("22392")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_22392] = NODE_22392
             var NODE_22429 IGDNode = NewGD1SpecialAnimationConditionGDNodes_Anonymous3(this, NewGDNode(22429)); _ = NODE_22429
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_22429] != nil {
-                panic(errors.New(fmt.Sprint("22429")))
+                panic(errors.New(JavaDesktopString("22429")))
             }
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_22429] = NODE_22429
             this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.CONSTRUCTOR)
@@ -8899,8 +9527,14 @@ type GD1SpecialAnimationConditionGDNodes_Anonymous1 struct {
 }
 
 func NewGD1SpecialAnimationConditionGDNodes_Anonymous1(outer *GD1SpecialAnimationConditionGDNodes, base *GDNode) *GD1SpecialAnimationConditionGDNodes_Anonymous1 {
-    this := &amp;GD1SpecialAnimationConditionGDNodes_Anonymous1{}
+javaObject := new(GD1SpecialAnimationConditionGDNodes_Anonymous1)
+ return JavaInit_NewGD1SpecialAnimationConditionGDNodes_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD1SpecialAnimationConditionGDNodes_Anonymous1(this *GD1SpecialAnimationConditionGDNodes_Anonymous1, javaSelf any, outer *GD1SpecialAnimationConditionGDNodes, base *GDNode) *GD1SpecialAnimationConditionGDNodes_Anonymous1 {
+GD1SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gameGlobalsFactory = GameGlobalsFactory_GetInstance()
     this.jfield_CONDITION_AS_STRING_22255 = "Condition nodeId=N87791 - 22255 type=DepartScene parameters=,"
@@ -8961,6 +9595,8 @@ func NewGD1SpecialAnimationConditionGDNodes_Anonymous1(outer *GD1SpecialAnimatio
             }
 
             func (jself *GD1SpecialAnimationConditionGDNodes_Anonymous1) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gameGlobalsFactory := jself.jfield_gameGlobalsFactory
@@ -8972,6 +9608,12 @@ func NewGD1SpecialAnimationConditionGDNodes_Anonymous1(outer *GD1SpecialAnimatio
             }
 
             func (jself *GD1SpecialAnimationConditionGDNodes_Anonymous1) ProcessGDObject(gdObject IGDObject, x int, y int) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment47">
+<xsl:text>gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gameGlobalsFactory := jself.jfield_gameGlobalsFactory
@@ -8994,12 +9636,14 @@ type GD1SpecialAnimationConditionGDNodes_Anonymous2 struct {
 }
 
 func NewGD1SpecialAnimationConditionGDNodes_Anonymous2(outer *GD1SpecialAnimationConditionGDNodes, base *GDNode) *GD1SpecialAnimationConditionGDNodes_Anonymous2 {
-</xsl:text>
-</xsl:template>
+javaObject := new(GD1SpecialAnimationConditionGDNodes_Anonymous2)
+ return JavaInit_NewGD1SpecialAnimationConditionGDNodes_Anonymous2(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD1SpecialAnimationConditionGDNodes_Anonymous2(this *GD1SpecialAnimationConditionGDNodes_Anonymous2, javaSelf any, outer *GD1SpecialAnimationConditionGDNodes, base *GDNode) *GD1SpecialAnimationConditionGDNodes_Anonymous2 {
+GD1SpecialAnimationConditionGDNodes_EnsureInitialized()
 
-<xsl:template name="fragment44">
-<xsl:text>    this := &amp;GD1SpecialAnimationConditionGDNodes_Anonymous2{}
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_touchMotionGestureFactory = TouchMotionGestureFactory_GetInstance()
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -9126,6 +9770,8 @@ func (this *GD1SpecialAnimationConditionGDNodes_Anonymous2) ProcessReleased(args
             }
 
             func (jself *GD1SpecialAnimationConditionGDNodes_Anonymous2) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
@@ -9145,6 +9791,8 @@ func (this *GD1SpecialAnimationConditionGDNodes_Anonymous2) ProcessReleased(args
             }
 
             func (jself *GD1SpecialAnimationConditionGDNodes_Anonymous2) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_touchMotionGestureFactory := jself.jfield_touchMotionGestureFactory
@@ -9173,14 +9821,24 @@ type GD1SpecialAnimationConditionGDNodes_Anonymous3 struct {
 }
 
 func NewGD1SpecialAnimationConditionGDNodes_Anonymous3(outer *GD1SpecialAnimationConditionGDNodes, base *GDNode) *GD1SpecialAnimationConditionGDNodes_Anonymous3 {
-    this := &amp;GD1SpecialAnimationConditionGDNodes_Anonymous3{}
+javaObject := new(GD1SpecialAnimationConditionGDNodes_Anonymous3)
+ return JavaInit_NewGD1SpecialAnimationConditionGDNodes_Anonymous3(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD1SpecialAnimationConditionGDNodes_Anonymous3(this *GD1SpecialAnimationConditionGDNodes_Anonymous3, javaSelf any, outer *GD1SpecialAnimationConditionGDNodes, base *GDNode) *GD1SpecialAnimationConditionGDNodes_Anonymous3 {
+GD1SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
     this.jfield_globals = GD1SpecialAnimationGlobals_GetInstance()
     this.jfield_CONDITION_AS_STRING_22429 = "Condition nodeId=N87965 - 22429 type=AnyKeyPressed parameters=,"
-    return this
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment48">
+<xsl:text>    return this
 }
 
             // throws Exception
@@ -9217,11 +9875,7 @@ func NewGD1SpecialAnimationConditionGDNodes_Anonymous3(outer *GD1SpecialAnimatio
                     jself.GDNode.ProcessMotionStats(motionGestureEvent)
                     return jself.Process()
             }
-</xsl:text>
-</xsl:template>
 
-<xsl:template name="fragment45">
-<xsl:text>
             // throws Exception
             func (jself *GD1SpecialAnimationConditionGDNodes_Anonymous3) ProcessGD(gameLayerArray []IGDGameLayer) bool {
                 this := jself.Outer
@@ -9252,6 +9906,8 @@ func NewGD1SpecialAnimationConditionGDNodes_Anonymous3(outer *GD1SpecialAnimatio
             }
 
             func (jself *GD1SpecialAnimationConditionGDNodes_Anonymous3) ProcessGDGameLayer(gameLayer IGDGameLayer, x int, y int) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -9267,6 +9923,8 @@ func NewGD1SpecialAnimationConditionGDNodes_Anonymous3(outer *GD1SpecialAnimatio
             }
 
             func (jself *GD1SpecialAnimationConditionGDNodes_Anonymous3) ProcessGDObject(gdObject IGDObject, x int, y int) {
+gdObject = JavaDesktopDynamic(gdObject)
+
                 this := jself.Outer
                 _ = this
                 jfield_gdUtil := jself.jfield_gdUtil
@@ -9290,8 +9948,14 @@ type GD1SpecialAnimationConditionGDNodes_Anonymous4 struct {
 }
 
 func NewGD1SpecialAnimationConditionGDNodes_Anonymous4(outer *GD1SpecialAnimationConditionGDNodes, base *GDRGameInputProcessor) *GD1SpecialAnimationConditionGDNodes_Anonymous4 {
-    this := &amp;GD1SpecialAnimationConditionGDNodes_Anonymous4{}
+javaObject := new(GD1SpecialAnimationConditionGDNodes_Anonymous4)
+ return JavaInit_NewGD1SpecialAnimationConditionGDNodes_Anonymous4(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD1SpecialAnimationConditionGDNodes_Anonymous4(this *GD1SpecialAnimationConditionGDNodes_Anonymous4, javaSelf any, outer *GD1SpecialAnimationConditionGDNodes, base *GDRGameInputProcessor) *GD1SpecialAnimationConditionGDNodes_Anonymous4 {
+GD1SpecialAnimationConditionGDNodes_EnsureInitialized()
+
+    
     this.GDRGameInputProcessor = *base
+this.GDRGameInputProcessor.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -9301,6 +9965,8 @@ func NewGD1SpecialAnimationConditionGDNodes_Anonymous4(outer *GD1SpecialAnimatio
 
                     // throws Exception
                     func (jself *GD1SpecialAnimationConditionGDNodes_Anonymous4) Process(allbinaryLayerManager IAllBinaryLayerManager, keyAsInteger int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                         this := jself.Outer
                         _ = this
                         jfield_gdUtil := jself.jfield_gdUtil
@@ -9315,6 +9981,8 @@ func NewGD1SpecialAnimationConditionGDNodes_Anonymous4(outer *GD1SpecialAnimatio
 
                     // throws Exception
                     func (jself *GD1SpecialAnimationConditionGDNodes_Anonymous4) ProcessReleased(allbinaryLayerManager IAllBinaryLayerManager, keyAsInteger int) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
                         this := jself.Outer
                         _ = this
                         jfield_gdUtil := jself.jfield_gdUtil
@@ -9327,6 +9995,14 @@ func NewGD1SpecialAnimationConditionGDNodes_Anonymous4(outer *GD1SpecialAnimatio
                             jself.ReleasedGameInputProcessor.ProcessReleased(allbinaryLayerManager, keyAsInteger)
                     }
 
+
+var GD1SpecialAnimationConditionGDNodes_classInit JavaClassInit
+func GD1SpecialAnimationConditionGDNodes_EnsureInitialized() {
+GD1SpecialAnimationConditionGDNodes_classInit.Ensure(func() {
+GD1SpecialAnimationConditionGDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1SpecialAnimationConditionGDNodes_Instance_Access() *any { GD1SpecialAnimationConditionGDNodes_EnsureInitialized(); return &amp;GD1SpecialAnimationConditionGDNodes_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

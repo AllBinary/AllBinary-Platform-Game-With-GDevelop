@@ -36,7 +36,7 @@ type GDPlatformMotion struct {
     Ladders *ArrayList
 }
 
-var GDPlatformMotion_WHOLE_OBJECT []int = make([]int, 0)
+var GDPlatformMotion_WHOLE_OBJECT []int 
 
 func (this *GDPlatformMotion) initFields() {
     this.Bodies = NewJavaTypedMap[IGDGameLayer, *GDPlatformMotion_Body]()
@@ -46,13 +46,20 @@ func (this *GDPlatformMotion) initFields() {
 }
 
 func NewGDPlatformMotion() *GDPlatformMotion {
-    this := &GDPlatformMotion{}
+javaObject := new(GDPlatformMotion)
+ return JavaInit_NewGDPlatformMotion(javaObject, javaObject) }
+func JavaInit_NewGDPlatformMotion(this *GDPlatformMotion, javaSelf any) *GDPlatformMotion {
+GDPlatformMotion_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *GDPlatformMotion) Body(layer IGDGameLayer) *GDPlatformMotion_Body {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Bodies.ContainsKey(layer) {
             this.Bodies.Put(layer, NewGDPlatformMotion_Body())
         }
@@ -75,6 +82,8 @@ func (this *GDPlatformMotion) BeginFrame() {
 
 
 func (this *GDPlatformMotion) AddLadders_1(platforms IBasicArrayList) {
+platforms = JavaDesktopDynamic(platforms)
+
         this.Ladders.Add(platforms)
 }
 
@@ -95,6 +104,8 @@ func (this *GDPlatformMotion) AddLadders(args ...any) {
 
 
 func (this *GDPlatformMotion) AddLadders_2(platforms IBasicArrayList, rectangles []int) {
+platforms = JavaDesktopDynamic(platforms)
+
         this.AddLadders(platforms)
         this.Bounds.Put(platforms, rectangles)
 }
@@ -102,6 +113,8 @@ func (this *GDPlatformMotion) AddLadders_2(platforms IBasicArrayList, rectangles
 
 // throws Exception
 func (this *GDPlatformMotion) AddJumpThroughTiles(platforms IBasicArrayList, rectangles []int) {
+platforms = JavaDesktopDynamic(platforms)
+
         this.AddSurfaces(platforms, rectangles)
         for i := int(0); i < platforms.Size(); i++ {
             this.JumpThrough(func() IGDGameLayer { value := any(platforms.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(), true)
@@ -110,19 +123,46 @@ func (this *GDPlatformMotion) AddJumpThroughTiles(platforms IBasicArrayList, rec
 
 
 func (this *GDPlatformMotion) OnLadder(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Body(layer).Climbing
 }
 
 
 // throws Exception
 func (this *GDPlatformMotion) NearLadder(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         var mid int = layer.GetXP() + layer.GDGameLayer_().GdObject.GDObject_().Width / 2; _ = mid
-        /* Otherwise - statement - ForEachStmt */
+        for list := range Java_DesktopRange[IBasicArrayList](this.Ladders) { _ = list;
+            for i := int(0); i < list.Size(); i++ {
+                var ladder IGDGameLayer = func() IGDGameLayer { value := any(list.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = ladder
+                if ladder.IsDestroyed() {
+                    continue
+                }
+                if this.Bounds.ContainsKey(list) {
+                    var rectangles []int = Java_CollectionValue[[]int](this.Bounds.Get(list)); _ = rectangles
+                    for r := int(0); r < len(rectangles); r += 4 {
+                        var left int = ladder.GetXP() + rectangles[r]; _ = left
+                        var top int = ladder.GetYP() + rectangles[r + 1]; _ = top
+                        if mid >= left && mid < left + rectangles[r + 2] && layer.GetY2() > top && layer.GetYP() < top + rectangles[r + 3] {
+                            return true
+                        }
+                    }
+                    continue
+                }
+                if mid >= ladder.GetXP() && mid < ladder.GetX2() && layer.GetY2() > ladder.GetYP() && layer.GetYP() < ladder.GetY2() {
+                    return true
+                }
+            }
+        }
         return false
 }
 
 
 func (this *GDPlatformMotion) AddSurfaces_1(platforms IBasicArrayList) {
+platforms = JavaDesktopDynamic(platforms)
+
         this.Surfaces.Add(platforms)
 }
 
@@ -143,44 +183,73 @@ func (this *GDPlatformMotion) AddSurfaces(args ...any) {
 
 
 func (this *GDPlatformMotion) Contains(target IGDGameLayer, x int, y int) bool {
-        /* Otherwise - statement - ForEachStmt */
+target = JavaDesktopDynamic(target)
+
+        for list := range Java_DesktopRange[IBasicArrayList](this.Bounds.KeySet()) { _ = list;
+            if !list.Contains(target) {
+                continue
+            }
+            var rectangles []int = Java_CollectionValue[[]int](this.Bounds.Get(list)); _ = rectangles
+            for r := int(0); r < len(rectangles); r += 4 {
+                var left int = target.GetXP() + rectangles[r]; _ = left
+                var top int = target.GetYP() + rectangles[r + 1]; _ = top
+                if x >= left && x < left + rectangles[r + 2] && y >= top && y < top + rectangles[r + 3] {
+                    return true
+                }
+            }
+            return false
+        }
         return x >= target.GetXP() && x < target.GetX2() && y >= target.GetYP() && y < target.GetY2()
 }
 
 
 func (this *GDPlatformMotion) AddSurfaces_2(platforms IBasicArrayList, rectangles []int) {
+platforms = JavaDesktopDynamic(platforms)
+
         this.AddSurfaces(platforms)
         this.Bounds.Put(platforms, rectangles)
 }
 
 
 func (this *GDPlatformMotion) Falling(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Body(layer).Vy > 0.0
 }
 
 
 func (this *GDPlatformMotion) Grounded(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Body(layer).Grounded
 }
 
 
 func (this *GDPlatformMotion) MarkFootOrigin(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         this.Body(layer).FootOrigin = true
 }
 
 
 func (this *GDPlatformMotion) CanJump(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         return !body.Paused && (body.CanJump || body.RemainingMillis > 0)
 }
 
 
 func (this *GDPlatformMotion) AllowJump(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         this.Body(layer).CanJump = true
 }
 
 
 func (this *GDPlatformMotion) JumpSpeed_1(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         return this.Body(layer).JumpSpeed
 }
 
@@ -201,6 +270,8 @@ func (this *GDPlatformMotion) JumpSpeed(args ...any) any {
 
 // throws Exception
 func (this *GDPlatformMotion) ConfigureEvaluator(characters IBasicArrayList, gravity float64, maxFall float64, maxSpeed float64, sustain float64, height float64) {
+characters = JavaDesktopDynamic(characters)
+
         for index := int(0); index < characters.Size(); index++ {
             var layer IGDGameLayer = func() IGDGameLayer { value := any(characters.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
             var body *GDPlatformMotion_Body = this.Body(layer); _ = body
@@ -218,6 +289,8 @@ func (this *GDPlatformMotion) ConfigureEvaluator(characters IBasicArrayList, gra
 
 
 func (this *GDPlatformMotion) Gravity_1(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         return this.Body(layer).Gravity
 }
 
@@ -237,6 +310,8 @@ func (this *GDPlatformMotion) Gravity(args ...any) any {
 
 
 func (this *GDPlatformMotion) MaxFall_1(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         return this.Body(layer).MaxFall
 }
 
@@ -256,6 +331,8 @@ func (this *GDPlatformMotion) MaxFall(args ...any) any {
 
 
 func (this *GDPlatformMotion) Sustain_1(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         return this.Body(layer).SustainDuration
 }
 
@@ -275,6 +352,8 @@ func (this *GDPlatformMotion) Sustain(args ...any) any {
 
 
 func (this *GDPlatformMotion) Gravity_2(layer IGDGameLayer, value float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         body.Gravity = max(0.0, value)
         body.CustomGravity = true
@@ -282,6 +361,8 @@ func (this *GDPlatformMotion) Gravity_2(layer IGDGameLayer, value float64) {
 
 
 func (this *GDPlatformMotion) MaxFall_2(layer IGDGameLayer, value float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         body.MaxFall = max(0.0, value)
         body.CustomMaxFall = true
@@ -289,6 +370,8 @@ func (this *GDPlatformMotion) MaxFall_2(layer IGDGameLayer, value float64) {
 
 
 func (this *GDPlatformMotion) Sustain_2(layer IGDGameLayer, value float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         body.SustainDuration = max(0.0, value)
         body.CustomSustain = true
@@ -296,12 +379,16 @@ func (this *GDPlatformMotion) Sustain_2(layer IGDGameLayer, value float64) {
 
 
 func (this *GDPlatformMotion) JumpHeight(layer IGDGameLayer, height float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         this.JumpSpeed(layer, GDPlatformerTrajectory_SpeedForHeight(height, body.SustainDuration, body.Gravity, body.MaxFall))
 }
 
 
 func (this *GDPlatformMotion) DrawJump(layer IGDGameLayer, painter *GDPrimitiveDrawing) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         var frequency int = 30; _ = frequency
         var samples int = 3 * frequency; _ = samples
@@ -313,13 +400,15 @@ func (this *GDPlatformMotion) DrawJump(layer IGDGameLayer, painter *GDPrimitiveD
             var time float64 = float64(index) / float64(frequency); _ = time
             x[index] = int(int64(math.Floor(float64(speed * time) + 0.5)))
             held[index] = int(int64(math.Floor(float64(GDPlatformerTrajectory_JumpY(time, body.SustainDuration, body.JumpSpeed, body.Gravity, body.MaxFall)) + 0.5)))
-            released[index] = int(int64(math.Floor(float64(GDPlatformerTrajectory_JumpY(time, 0, body.JumpSpeed, body.Gravity, body.MaxFall)) + 0.5)))
+            released[index] = int(int64(math.Floor(float64(GDPlatformerTrajectory_JumpY(time, 0.0, body.JumpSpeed, body.Gravity, body.MaxFall)) + 0.5)))
         }
         painter.DrawBand(x, held, released)
 }
 
 
 func (this *GDPlatformMotion) EvaluateJump(layer IGDGameLayer, property string, value float64, sustain float64) float64 {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         var speed float64 = body.JumpSpeed; _ = speed
         if (property == "JumpY") {
@@ -334,6 +423,8 @@ func (this *GDPlatformMotion) EvaluateJump(layer IGDGameLayer, property string, 
 
 
 func (this *GDPlatformMotion) JumpSpeed_2(layer IGDGameLayer, value float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         body.JumpSpeed = max(0.0, value)
         body.CustomJumpSpeed = true
@@ -341,6 +432,8 @@ func (this *GDPlatformMotion) JumpSpeed_2(layer IGDGameLayer, value float64) {
 
 
 func (this *GDPlatformMotion) CoyoteTime(layer IGDGameLayer, seconds float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         if body.InitialStep {
             body.CanJump = false
@@ -350,11 +443,15 @@ func (this *GDPlatformMotion) CoyoteTime(layer IGDGameLayer, seconds float64) {
 
 
 func (this *GDPlatformMotion) CanCoyoteJump(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Body(layer).RemainingMillis > 0
 }
 
 
 func (this *GDPlatformMotion) Jumping(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return !this.OnLadder(layer) && this.Body(layer).Vy < 0.0
 }
 
@@ -365,54 +462,74 @@ func (this *GDPlatformMotion) HasBodies() bool {
 
 
 func (this *GDPlatformMotion) UsesLayerBounds(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Bodies.ContainsKey(layer) && this.Body(layer).MaxSpeed > 0.0
 }
 
 
 func (this *GDPlatformMotion) HorizontalSpeed(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         return this.Body(layer).Vx
 }
 
 
 func (this *GDPlatformMotion) Moving(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         return body.Vx != 0.0 || body.Vy != 0.0 || body.Move != 0
 }
 
 
 func (this *GDPlatformMotion) MovingEvenALittle(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         return body.Vx != 0.0 || body.Vy != 0.0
 }
 
 
 func (this *GDPlatformMotion) SetMaximumSpeed(layer IGDGameLayer, value float64) {
+layer = JavaDesktopDynamic(layer)
+
         this.Body(layer).SpeedLimit = max(0.0, value)
 }
 
 
 func (this *GDPlatformMotion) MaximumSpeed(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         return func() float64 { if body.SpeedLimit >= 0.0 { return body.SpeedLimit }; return body.MaxSpeed }()
 }
 
 
 func (this *GDPlatformMotion) IgnoreControls(layer IGDGameLayer, ignore bool) {
+layer = JavaDesktopDynamic(layer)
+
         this.Body(layer).IgnoreControls = ignore
 }
 
 
 func (this *GDPlatformMotion) JumpThrough(layer IGDGameLayer, jumpThrough bool) {
+layer = JavaDesktopDynamic(layer)
+
         this.Body(layer).JumpThrough = jumpThrough
 }
 
 
 func (this *GDPlatformMotion) Active(layer IGDGameLayer, active bool) {
+layer = JavaDesktopDynamic(layer)
+
         this.Body(layer).Paused = !active
 }
 
 
 func (this *GDPlatformMotion) ConfigureDive(layer IGDGameLayer, speed float64, gravity float64, limit float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         body.DiveSpeed = speed
         body.DiveGravity = gravity
@@ -421,6 +538,8 @@ func (this *GDPlatformMotion) ConfigureDive(layer IGDGameLayer, speed float64, g
 
 
 func (this *GDPlatformMotion) ConfigureDash(layer IGDGameLayer, initial float64, acceleration float64, maximum float64, gravity float64, minimumTime float64, maximumTime float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         body.DashInitial = initial
         body.DashAcceleration = acceleration
@@ -432,11 +551,15 @@ func (this *GDPlatformMotion) ConfigureDash(layer IGDGameLayer, initial float64,
 
 
 func (this *GDPlatformMotion) Dash(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         this.Body(layer).DashHeld = true
 }
 
 
 func (this *GDPlatformMotion) Dive(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         if !body.Paused && !body.Grounded && !body.Diving && body.Vy != 0.0 {
             body.RequestDive = true
@@ -445,6 +568,8 @@ func (this *GDPlatformMotion) Dive(layer IGDGameLayer) {
 
 
 func (this *GDPlatformMotion) SetJumpSustain(layer IGDGameLayer, seconds float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         if !body.CustomSustain {
             body.SustainDuration = max(0.0, seconds)
@@ -453,11 +578,15 @@ func (this *GDPlatformMotion) SetJumpSustain(layer IGDGameLayer, seconds float64
 
 
 func (this *GDPlatformMotion) MapControls(layer IGDGameLayer, up string, left string, down string, right string, jump string) {
+layer = JavaDesktopDynamic(layer)
+
         this.Body(layer).Controls = []string{up, left, down, right, jump}
 }
 
 
 func (this *GDPlatformMotion) RemappedControls(layer IGDGameLayer, state *GDInstructionState, defaults bool) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         if len(body.Controls) == 0 {
             if defaults {
@@ -488,6 +617,8 @@ func (this *GDPlatformMotion) RemappedControls(layer IGDGameLayer, state *GDInst
 
 
 func (this *GDPlatformMotion) DefaultControls(layer IGDGameLayer, state *GDInstructionState) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         if body.IgnoreControls || body.Paused {
             return
@@ -514,6 +645,12 @@ func (this *GDPlatformMotion) DefaultControls(layer IGDGameLayer, state *GDInstr
 
 
 func (this *GDPlatformMotion) TouchControls(layer IGDGameLayer, state *GDInstructionState, mapper string, sticks IBasicArrayList, buttons IBasicArrayList) {
+sticks = JavaDesktopDynamic(sticks)
+
+buttons = JavaDesktopDynamic(buttons)
+
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         if body.Paused || !state.Enabled(layer, mapper) {
             body.TouchJumpHeld = false
@@ -547,6 +684,8 @@ func (this *GDPlatformMotion) TouchControls(layer IGDGameLayer, state *GDInstruc
 
 
 func (this *GDPlatformMotion) Control(layer IGDGameLayer, command string) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDPlatformMotion_Body = this.Body(layer); _ = body
         if strings.EqualFold("Jump", command) {
             body.Jump = true
@@ -572,6 +711,8 @@ func (this *GDPlatformMotion) Control(layer IGDGameLayer, command string) {
 
 // throws Exception
 func (this *GDPlatformMotion) Step(layer IGDGameLayer, elapsed int64, gravity float64, maxFall float64, jump float64, maxSpeed float64, acceleration float64, deceleration float64) {
+layer = JavaDesktopDynamic(layer)
+
         if elapsed <= 0 || layer.IsDestroyed() {
             return
         }
@@ -590,7 +731,7 @@ func (this *GDPlatformMotion) Step(layer IGDGameLayer, elapsed int64, gravity fl
         }
         body.MaxSpeed = maxSpeed
         var limit float64 = this.MaximumSpeed(layer); _ = limit
-        var seconds float64 = min(elapsed, 100) / 1000.0; _ = seconds
+        var seconds float64 = float64(min(elapsed, 100)) / 1000.0; _ = seconds
         if body.RemainingMillis > 0 {
             body.RemainingMillis = max(0, body.RemainingMillis - elapsed)
         }
@@ -635,11 +776,11 @@ func (this *GDPlatformMotion) Step(layer IGDGameLayer, elapsed int64, gravity fl
         body.DashHeld = false
         if body.Dashing {
             body.DashTime += seconds
-            body.Vx = body.Facing * min(body.DashMax, max(body.Vx, -(body.Vx)) + body.DashAcceleration * seconds)
+            body.Vx = float64(body.Facing) * min(body.DashMax, max(body.Vx, -(body.Vx)) + body.DashAcceleration * seconds)
         } else if body.Move != 0 {
-            body.Vx = max(-limit, min(limit, body.Vx + Java_Signum(body.Move) * acceleration * seconds))
+            body.Vx = max(-limit, min(limit, body.Vx + Java_Signum(float64(body.Move)) * acceleration * seconds))
         } else {
-            body.Vx = Java_Signum(body.Vx) * max(0.0, max(body.Vx, -(body.Vx)) - deceleration * seconds)
+            body.Vx = Java_Signum(float64(body.Vx)) * max(0.0, max(body.Vx, -(body.Vx)) - deceleration * seconds)
         }
         body.Move = 0
         if body.RequestDive && body.DiveLimit > 0.0 {
@@ -684,7 +825,47 @@ func (this *GDPlatformMotion) Step(layer IGDGameLayer, elapsed int64, gravity fl
         var height int = layer.GetY2() - layer.GetYP(); _ = height
         var wasGrounded bool = body.Grounded; _ = wasGrounded
         body.Grounded = false
-        /* Otherwise - statement - ForEachStmt */
+        for platforms := range Java_DesktopRange[IBasicArrayList](this.Surfaces) { _ = platforms;
+            var fixed []int = Java_CollectionValue[[]int](this.Bounds.GetOrDefault(platforms, (*GDPlatformMotion_WHOLE_OBJECT_Access()))); _ = fixed
+            for i := int(0); i < platforms.Size(); i++ {
+                var platform IGDGameLayer = func() IGDGameLayer { value := any(platforms.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = platform
+                if platform == layer || platform.IsDestroyed() {
+                    continue
+                }
+                var field bool = platform.GDGameLayer_().Field != (*GDMarchingField_EMPTY_Access()); _ = field
+                var grid bool = platform.GDGameLayer_().Grid != (*GDMutableGrid_EMPTY_Access()); _ = grid
+                var rectangles []int = func() []int { if field { return platform.GDGameLayer_().Field.Hitboxes() }; return func() []int { if grid { return platform.GDGameLayer_().Grid.Bounds }; return fixed }() }(); _ = rectangles
+                var whole bool = len(rectangles) == 0; _ = whole
+                if (field || grid) && whole {
+                    continue
+                }
+                for r := int(0); r < max(4, len(rectangles)); r += 4 {
+                    var left int = (func() int { if field { return 0 }; return platform.GetXP() }()) + (func() int { if whole { return 0 }; return rectangles[r] }()); _ = left
+                    var right int = func() int { if whole { return platform.GetX2() }; return left + rectangles[r + 2] }(); _ = right
+                    if x >= right || layer.GetX2() + dx <= left {
+                        continue
+                    }
+                    var top int = (func() int { if field { return 0 }; return platform.GetYP() }()) + (func() int { if whole { return 0 }; return rectangles[r + 1] }()); _ = top
+                    var bottom int = func() int { if whole { return platform.GetY2() }; return top + rectangles[r + 3] }(); _ = bottom
+                    var footAtTop bool = body.InitialStep && body.FootOrigin && layer.GetYP() == top; _ = footAtTop
+                    var startsOnFloor bool = (body.InitialStep || grid) && !this.Body(platform).JumpThrough && (footAtTop || layer.GetYP() + height / 2 <= top) && layer.GetY2() > top; _ = startsOnFloor
+                    if body.Vy >= 0.0 && (layer.GetY2() <= top || startsOnFloor) && y + height >= top {
+                        y = top - height
+                        body.FlightSpeed = 0.0
+                        body.Grounded = true
+                        body.Diving = false
+                        body.CanJump = true
+                        body.Vy = 0.0
+                        body.RemainderY = 0.0
+                    } else if !this.Body(platform).JumpThrough && body.Vy < 0.0 && layer.GetYP() >= bottom && y <= bottom {
+                        y = bottom
+                        body.FlightSpeed = 0.0
+                        body.Vy = 0.0
+                        body.RemainderY = 0.0
+                    }
+                }
+            }
+        }
         if body.Grounded {
             body.RemainingMillis = 0
         } else if wasGrounded && !takingOff && body.GraceMillis >= 0 {
@@ -808,8 +989,21 @@ func (this *GDPlatformMotion_Body) initFields() {
 }
 
 func NewGDPlatformMotion_Body() *GDPlatformMotion_Body {
-    this := &GDPlatformMotion_Body{}
+javaObject := new(GDPlatformMotion_Body)
+ return JavaInit_NewGDPlatformMotion_Body(javaObject, javaObject) }
+func JavaInit_NewGDPlatformMotion_Body(this *GDPlatformMotion_Body, javaSelf any) *GDPlatformMotion_Body {
+GDPlatformMotion_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var GDPlatformMotion_classInit JavaClassInit
+func GDPlatformMotion_EnsureInitialized() {
+GDPlatformMotion_classInit.Ensure(func() {
+GDPlatformMotion_WHOLE_OBJECT = make([]int, 0)
+})
+}
+func GDPlatformMotion_WHOLE_OBJECT_Access() *[]int { GDPlatformMotion_EnsureInitialized(); return &GDPlatformMotion_WHOLE_OBJECT }

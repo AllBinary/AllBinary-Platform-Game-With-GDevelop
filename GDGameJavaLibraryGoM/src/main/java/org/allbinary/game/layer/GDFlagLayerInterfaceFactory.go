@@ -40,7 +40,7 @@ type GDFlagLayerInterfaceFactory struct {
 
 // Implements LayerInterfaceFactoryInterface
 
-var GDFlagLayerInterfaceFactory_Instance *GDFlagLayerInterfaceFactory = NewGDFlagLayerInterfaceFactory()
+var GDFlagLayerInterfaceFactory_Instance *GDFlagLayerInterfaceFactory 
 var GDFlagLayerInterfaceFactory_NAME string = "GDFlagLayerInterfaceFactory"
 
 func (this *GDFlagLayerInterfaceFactory) initFields() {
@@ -50,12 +50,19 @@ func (this *GDFlagLayerInterfaceFactory) initFields() {
 
 
 func GDFlagLayerInterfaceFactory_GetInstance() *GDFlagLayerInterfaceFactory {
-        return GDFlagLayerInterfaceFactory_Instance
+GDFlagLayerInterfaceFactory_EnsureInitialized()
+
+        return (*GDFlagLayerInterfaceFactory_Instance_Access())
 }
 
 
 func NewGDFlagLayerInterfaceFactory() *GDFlagLayerInterfaceFactory {
-    this := &GDFlagLayerInterfaceFactory{}
+javaObject := new(GDFlagLayerInterfaceFactory)
+ return JavaInit_NewGDFlagLayerInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewGDFlagLayerInterfaceFactory(this *GDFlagLayerInterfaceFactory, javaSelf any) *GDFlagLayerInterfaceFactory {
+GDFlagLayerInterfaceFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -79,3 +86,11 @@ func (this *GDFlagLayerInterfaceFactory) GetNextInstance(hashtable *ABHashtable[
         return layer
 }
 
+
+var GDFlagLayerInterfaceFactory_classInit JavaClassInit
+func GDFlagLayerInterfaceFactory_EnsureInitialized() {
+GDFlagLayerInterfaceFactory_classInit.Ensure(func() {
+GDFlagLayerInterfaceFactory_Instance = NewGDFlagLayerInterfaceFactory()
+})
+}
+func GDFlagLayerInterfaceFactory_Instance_Access() **GDFlagLayerInterfaceFactory { GDFlagLayerInterfaceFactory_EnsureInitialized(); return &GDFlagLayerInterfaceFactory_Instance }

@@ -127,8 +127,23 @@ func (this *GDGamePhase1Canvas) initFields() {
 
 
 func NewGDGamePhase1Canvas(abeClientInformation AbeClientInformationInterface, commandListener CommandListener, allBinaryGameLayerManager IAllBinaryGameLayerManager) *GDGamePhase1Canvas {
-    this := &amp;GDGamePhase1Canvas{}
-        this.CombatGameCanvas = *NewCombatGameCanvas(commandListener, allBinaryGameLayerManager, NoHighScoresFactory_GetInstance(), NewGDGameStaticInitializerFactory(), false)
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+commandListener = JavaDesktopDynamic(commandListener)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+javaObject := new(GDGamePhase1Canvas)
+ return JavaInit_NewGDGamePhase1Canvas(javaObject, javaObject, abeClientInformation, commandListener, allBinaryGameLayerManager) }
+func JavaInit_NewGDGamePhase1Canvas(this *GDGamePhase1Canvas, javaSelf any, abeClientInformation AbeClientInformationInterface, commandListener CommandListener, allBinaryGameLayerManager IAllBinaryGameLayerManager) *GDGamePhase1Canvas {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+commandListener = JavaDesktopDynamic(commandListener)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+    
+        JavaInit_NewCombatGameCanvas(&amp;this.CombatGameCanvas, javaSelf, commandListener, allBinaryGameLayerManager, NoHighScoresFactory_GetInstance(), NewGDGameStaticInitializerFactory(), false)
         this.initFields()
         this.GdResources.CurrentLayoutRequiredTotal = 0
         this.AbeClientInformation = abeClientInformation
@@ -203,6 +218,8 @@ func (this *GDGamePhase1Canvas) UpdateTouch() {
 // throws Exception
 // synchronized
 func (this *GDGamePhase1Canvas) InitConfigurable(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -217,7 +234,7 @@ func (this *GDGamePhase1Canvas) InitConfigurable(abeClientInformation AbeClientI
                 AllBinaryVibration_Init()
                 this.CombatGameCanvas.InitConfigurablePortion(this.Portion)
                 ChangedGameFeatureListener_GetInstance().SetChanged(false)
-                if !this.IsRunning() {
+                if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
                     tryControl1 = 1; return
                 }
             } else {
@@ -242,11 +259,11 @@ func (this *GDGamePhase1Canvas) ThreadInit() {
             }()
             var portion int = 60; _ = portion
             this.CombatGameCanvas.InitApp(this.AbeClientInformation)
-            if !this.IsRunning() {
+            if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
                 tryControl1 = 1; return
             }
             if !this.IsInitialized() {
-                if !this.IsRunning() {
+                if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
                     tryControl1 = 1; return
                 }
                 var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
@@ -273,7 +290,11 @@ func (this *GDGamePhase1Canvas) ThreadInit() {
             FullScreenUtil_GetInstance().InitOnRun(this, this.GetCustomCommandListener())
             return
         }(); tryControl1 == 1 {
-            return
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>            return
         }
 }
 
@@ -292,18 +313,14 @@ func (this *GDGamePhase1Canvas) BuildGame_Java(isProgress bool) {
         }
         PrimaryPlayerQueueFactory_GetInstance().Clear()
         SecondaryPlayerQueueFactory_GetInstance().Clear()
-        if !this.IsRunning() {
+        if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
             return
         }
         progressCanvas.AddNormalPortion(this.Portion, "Building Game Level")
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>        var layerManager IAllBinaryGameLayerManager = this.GetLayerManager(); _ = layerManager
+        var layerManager IAllBinaryGameLayerManager = this.GetLayerManager(); _ = layerManager
         NewGDGamePhase1LevelBuilder(layerManager).Build()
         progressCanvas.AddNormalPortion(this.Portion, "Set Background")
-        if !this.IsRunning() {
+        if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
             return
         }
         progressCanvas.AddNormalPortion(this.Portion, "Ending Custom Build")
@@ -330,6 +347,8 @@ func (this *GDGamePhase1Canvas) SetGameState(gameState *GameState) {
 
 
 func (this *GDGamePhase1Canvas) Draw_Java(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.Clear(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GameLayerManager.GetForegroundBasicColor())
         this.TileLayerPaintable.Paint(graphics)
@@ -365,6 +384,8 @@ func (this *GDGamePhase1Canvas) ProcessPlayingGame() {
 
 
 func (this *GDGamePhase1Canvas) NextSong(nextSongSound ISound, leftVolume int, rightVolume int) {
+nextSongSound = JavaDesktopDynamic(nextSongSound)
+
         this.MusicManager.NextSong(nextSongSound, leftVolume, rightVolume)
 }
 
@@ -395,6 +416,8 @@ func (this *GDGamePhase1Canvas) HandleRawKey(keyCode int, deviceId int, repeated
 
 
 func (this *GDGamePhase1Canvas) AddKeyInputListener(playerGameInput IPlayerGameInput) {
+playerGameInput = JavaDesktopDynamic(playerGameInput)
+
         this.CombatGameCanvas.AddKeyInputListener(playerGameInput)
         this.DownKeyEventHandler.GetInstanceForPlayer(playerGameInput.GetPlayerInputId()).AddListenerSingleThreaded(playerGameInput)
         this.UpKeyEventHandler.GetInstanceForPlayer(playerGameInput.GetPlayerInputId()).AddListenerSingleThreaded(playerGameInput)
@@ -406,6 +429,8 @@ func (this *GDGamePhase1Canvas) RemoveAllGameKeyInputListenersOnBuild() {
 
 
 func (this *GDGamePhase1Canvas) RemoveKeyInputListener(playerGameInput IPlayerGameInput) {
+playerGameInput = JavaDesktopDynamic(playerGameInput)
+
         this.CombatGameCanvas.RemoveKeyInputListener(playerGameInput)
         this.DownKeyEventHandler.RemoveListener(playerGameInput)
         this.UpKeyEventHandler.RemoveListener(playerGameInput)
@@ -468,7 +493,10 @@ type GDGamePhase1Canvas_Anonymous1 struct {
 }
 
 func NewGDGamePhase1Canvas_Anonymous1(outer *GDGamePhase1Canvas, base *Paintable) *GDGamePhase1Canvas_Anonymous1 {
-    this := &amp;GDGamePhase1Canvas_Anonymous1{}
+javaObject := new(GDGamePhase1Canvas_Anonymous1)
+ return JavaInit_NewGDGamePhase1Canvas_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewGDGamePhase1Canvas_Anonymous1(this *GDGamePhase1Canvas_Anonymous1, javaSelf any, outer *GDGamePhase1Canvas, base *Paintable) *GDGamePhase1Canvas_Anonymous1 {
+    
     this.Paintable = *base
     this.Outer = outer
     this.jfield_specialAnimation = GD0SpecialAnimation_GetInstance()
@@ -476,6 +504,8 @@ func NewGDGamePhase1Canvas_Anonymous1(outer *GDGamePhase1Canvas, base *Paintable
 }
 
         func (jself *GDGamePhase1Canvas_Anonymous1) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
             this := jself.Outer
             _ = this
             jfield_specialAnimation := jself.jfield_specialAnimation
@@ -484,6 +514,8 @@ func NewGDGamePhase1Canvas_Anonymous1(outer *GDGamePhase1Canvas, base *Paintable
         }
 
         func (jself *GDGamePhase1Canvas_Anonymous1) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
             this := jself.Outer
             _ = this
             jfield_specialAnimation := jself.jfield_specialAnimation
@@ -601,8 +633,23 @@ func (this *GDGameTitleCanvas) initFields() {
 
 
 func NewGDGameTitleCanvas(abeClientInformation AbeClientInformationInterface, commandListener CommandListener, allBinaryGameLayerManager IAllBinaryGameLayerManager) *GDGameTitleCanvas {
-    this := &amp;GDGameTitleCanvas{}
-        this.CombatGameCanvas = *NewCombatGameCanvas(commandListener, allBinaryGameLayerManager, NoHighScoresFactory_GetInstance(), NewGDGameStaticInitializerFactory(), false)
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+commandListener = JavaDesktopDynamic(commandListener)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+javaObject := new(GDGameTitleCanvas)
+ return JavaInit_NewGDGameTitleCanvas(javaObject, javaObject, abeClientInformation, commandListener, allBinaryGameLayerManager) }
+func JavaInit_NewGDGameTitleCanvas(this *GDGameTitleCanvas, javaSelf any, abeClientInformation AbeClientInformationInterface, commandListener CommandListener, allBinaryGameLayerManager IAllBinaryGameLayerManager) *GDGameTitleCanvas {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+commandListener = JavaDesktopDynamic(commandListener)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+    
+        JavaInit_NewCombatGameCanvas(&amp;this.CombatGameCanvas, javaSelf, commandListener, allBinaryGameLayerManager, NoHighScoresFactory_GetInstance(), NewGDGameStaticInitializerFactory(), false)
         this.initFields()
         this.ImageCache.InitProgress()
         var resourceStringArray []string = this.GdResources.ResourceStringArray; _ = resourceStringArray
@@ -679,6 +726,8 @@ func (this *GDGameTitleCanvas) UpdateTouch() {
 // throws Exception
 // synchronized
 func (this *GDGameTitleCanvas) InitConfigurable(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -693,7 +742,7 @@ func (this *GDGameTitleCanvas) InitConfigurable(abeClientInformation AbeClientIn
                 AllBinaryVibration_Init()
                 this.CombatGameCanvas.InitConfigurablePortion(this.Portion)
                 ChangedGameFeatureListener_GetInstance().SetChanged(false)
-                if !this.IsRunning() {
+                if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
                     tryControl1 = 1; return
                 }
             } else {
@@ -718,11 +767,11 @@ func (this *GDGameTitleCanvas) ThreadInit() {
             }()
             var portion int = 60; _ = portion
             this.CombatGameCanvas.InitApp(this.AbeClientInformation)
-            if !this.IsRunning() {
+            if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
                 tryControl1 = 1; return
             }
             if !this.IsInitialized() {
-                if !this.IsRunning() {
+                if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
                     tryControl1 = 1; return
                 }
                 var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
@@ -746,7 +795,11 @@ func (this *GDGameTitleCanvas) ThreadInit() {
             }
             this.AddPlayerGameInput(this.GdGameInputProcessor.GetPlayerGameInput())
             this.BuildGame_Java(false)
-            return
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>            return
         }(); tryControl1 == 1 {
             return
         }
@@ -767,18 +820,14 @@ func (this *GDGameTitleCanvas) BuildGame_Java(isProgress bool) {
         }
         PrimaryPlayerQueueFactory_GetInstance().Clear()
         SecondaryPlayerQueueFactory_GetInstance().Clear()
-        if !this.IsRunning() {
+        if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
             return
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>        }
+        }
         progressCanvas.AddNormalPortion(this.Portion, "Building Game Level")
         var layerManager IAllBinaryGameLayerManager = this.GetLayerManager(); _ = layerManager
         NewGDGameTitleLevelBuilder(layerManager).Build()
         progressCanvas.AddNormalPortion(this.Portion, "Set Background")
-        if !this.IsRunning() {
+        if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
             return
         }
         progressCanvas.AddNormalPortion(this.Portion, "Ending Custom Build")
@@ -805,6 +854,8 @@ func (this *GDGameTitleCanvas) SetGameState(gameState *GameState) {
 
 
 func (this *GDGameTitleCanvas) Draw_Java(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.Clear(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GameLayerManager.GetForegroundBasicColor())
         this.TileLayerPaintable.Paint(graphics)
@@ -840,6 +891,8 @@ func (this *GDGameTitleCanvas) ProcessPlayingGame() {
 
 
 func (this *GDGameTitleCanvas) NextSong(nextSongSound ISound, leftVolume int, rightVolume int) {
+nextSongSound = JavaDesktopDynamic(nextSongSound)
+
         this.MusicManager.NextSong(nextSongSound, leftVolume, rightVolume)
 }
 
@@ -870,6 +923,8 @@ func (this *GDGameTitleCanvas) HandleRawKey(keyCode int, deviceId int, repeated 
 
 
 func (this *GDGameTitleCanvas) AddKeyInputListener(playerGameInput IPlayerGameInput) {
+playerGameInput = JavaDesktopDynamic(playerGameInput)
+
         this.CombatGameCanvas.AddKeyInputListener(playerGameInput)
         this.DownKeyEventHandler.GetInstanceForPlayer(playerGameInput.GetPlayerInputId()).AddListenerSingleThreaded(playerGameInput)
         this.UpKeyEventHandler.GetInstanceForPlayer(playerGameInput.GetPlayerInputId()).AddListenerSingleThreaded(playerGameInput)
@@ -877,6 +932,8 @@ func (this *GDGameTitleCanvas) AddKeyInputListener(playerGameInput IPlayerGameIn
 
 
 func (this *GDGameTitleCanvas) RemoveKeyInputListener(playerGameInput IPlayerGameInput) {
+playerGameInput = JavaDesktopDynamic(playerGameInput)
+
         this.CombatGameCanvas.RemoveKeyInputListener(playerGameInput)
         this.DownKeyEventHandler.RemoveListener(playerGameInput)
         this.UpKeyEventHandler.RemoveListener(playerGameInput)
@@ -939,7 +996,10 @@ type GDGameTitleCanvas_Anonymous1 struct {
 }
 
 func NewGDGameTitleCanvas_Anonymous1(outer *GDGameTitleCanvas, base *Paintable) *GDGameTitleCanvas_Anonymous1 {
-    this := &amp;GDGameTitleCanvas_Anonymous1{}
+javaObject := new(GDGameTitleCanvas_Anonymous1)
+ return JavaInit_NewGDGameTitleCanvas_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewGDGameTitleCanvas_Anonymous1(this *GDGameTitleCanvas_Anonymous1, javaSelf any, outer *GDGameTitleCanvas, base *Paintable) *GDGameTitleCanvas_Anonymous1 {
+    
     this.Paintable = *base
     this.Outer = outer
     this.jfield_specialAnimation = GD1SpecialAnimation_GetInstance()
@@ -947,6 +1007,8 @@ func NewGDGameTitleCanvas_Anonymous1(outer *GDGameTitleCanvas, base *Paintable) 
 }
 
         func (jself *GDGameTitleCanvas_Anonymous1) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
             this := jself.Outer
             _ = this
             jfield_specialAnimation := jself.jfield_specialAnimation
@@ -955,6 +1017,8 @@ func NewGDGameTitleCanvas_Anonymous1(outer *GDGameTitleCanvas, base *Paintable) 
         }
 
         func (jself *GDGameTitleCanvas_Anonymous1) PaintThreed(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
             this := jself.Outer
             _ = this
             jfield_specialAnimation := jself.jfield_specialAnimation

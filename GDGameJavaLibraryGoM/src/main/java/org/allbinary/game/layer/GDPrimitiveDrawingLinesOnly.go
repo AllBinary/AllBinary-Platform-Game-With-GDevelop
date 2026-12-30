@@ -63,8 +63,11 @@ func (this *GDPrimitiveDrawingLinesOnly) initFields() {
 }
 
 func NewGDPrimitiveDrawingLinesOnly() *GDPrimitiveDrawingLinesOnly {
-    this := &GDPrimitiveDrawingLinesOnly{}
-    this.Animation = *NewAnimation()
+javaObject := new(GDPrimitiveDrawingLinesOnly)
+ return JavaInit_NewGDPrimitiveDrawingLinesOnly(javaObject, javaObject) }
+func JavaInit_NewGDPrimitiveDrawingLinesOnly(this *GDPrimitiveDrawingLinesOnly, javaSelf any) *GDPrimitiveDrawingLinesOnly {
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     this.initFields()
     return this
 }
@@ -91,6 +94,8 @@ func (this *GDPrimitiveDrawingLinesOnly) AddLineV2(x int, y int, x2 int, y2 int,
 
 
 func (this *GDPrimitiveDrawingLinesOnly) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.ColorAnimation.PaintXY(graphics, x, y)
         var size int = this.PointList.Size(); _ = size
         var point IGPoint; _ = point
@@ -104,5 +109,7 @@ func (this *GDPrimitiveDrawingLinesOnly) PaintXY(graphics IGraphics, x int, y in
 
 
 func (this *GDPrimitiveDrawingLinesOnly) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 

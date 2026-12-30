@@ -45,19 +45,34 @@ var _ = unicode.IsDigit
 type GDInitialVariables struct {
 }
 
-var GDInitialVariables_Instance *GDInitialVariables = NewGDInitialVariables()
+var GDInitialVariables_Instance *GDInitialVariables 
 
 func NewGDInitialVariables() *GDInitialVariables {
-    this := &GDInitialVariables{}
+javaObject := new(GDInitialVariables)
+ return JavaInit_NewGDInitialVariables(javaObject, javaObject) }
+func JavaInit_NewGDInitialVariables(this *GDInitialVariables, javaSelf any) *GDInitialVariables {
+GDInitialVariables_EnsureInitialized()
+
+    
     return this
 }
 
 
 func GDInitialVariables_GetInstance() *GDInitialVariables {
-        return GDInitialVariables_Instance
+GDInitialVariables_EnsureInitialized()
+
+        return (*GDInitialVariables_Instance_Access())
 }
 
 
 func (this *GDInitialVariables) Reset() {
 }
 
+
+var GDInitialVariables_classInit JavaClassInit
+func GDInitialVariables_EnsureInitialized() {
+GDInitialVariables_classInit.Ensure(func() {
+GDInitialVariables_Instance = NewGDInitialVariables()
+})
+}
+func GDInitialVariables_Instance_Access() **GDInitialVariables { GDInitialVariables_EnsureInitialized(); return &GDInitialVariables_Instance }

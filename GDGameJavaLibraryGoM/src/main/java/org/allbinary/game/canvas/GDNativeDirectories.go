@@ -64,8 +64,11 @@ func GDNativeDirectories_InstallConfigured() {
 
 
 func NewGDNativeDirectories(root *File) *GDNativeDirectories {
-    this := &GDNativeDirectories{}
-    this.GDDirectories = *NewGDDirectories()
+javaObject := new(GDNativeDirectories)
+ return JavaInit_NewGDNativeDirectories(javaObject, javaObject, root) }
+func JavaInit_NewGDNativeDirectories(this *GDNativeDirectories, javaSelf any, root *File) *GDNativeDirectories {
+    
+    JavaInit_NewGDDirectories(&this.GDDirectories, javaSelf)
     this.initFields()
         var approved *File = GDNativeDirectories_Existing(root); _ = approved
         this.Desktop = GDNativeDirectories_Existing(NewFile(approved, "Desktop"))
@@ -77,7 +80,7 @@ func NewGDNativeDirectories(root *File) *GDNativeDirectories {
 // throws IOException
 func GDNativeDirectories_Existing(directory *File) *File {
         if !directory.IsAbsolute() || directory.GetParentFile() == nil || !AbFileSystem_GetInstance().IsDirectory(directory.GetPath()) || !Java_Equals(directory, directory.GetCanonicalFile()) {
-            panic(errors.New(fmt.Sprint("Expected an existing, canonical directory")))
+            panic(errors.New(JavaDesktopString("Expected an existing, canonical directory")))
         }
         return directory
 }
@@ -104,11 +107,11 @@ func GDNativeDirectories_ValidLeaf(name string) bool {
             }
         }
         var dot int = strings.Index(name, string('.')); _ = dot
-        var base string = (func() string { if dot < 0 { return name }; return name[0:dot] }()).Trim(); _ = base
+        var base string = strings.TrimSpace((func() string { if dot < 0 { return name }; return name[0:dot] }())); _ = base
         if (len(base) == 0) || strings.EqualFold(base, "con") || strings.EqualFold(base, "prn") || strings.EqualFold(base, "aux") || strings.EqualFold(base, "nul") {
             return false
         }
-        return len(base) != 4 || !unicode.IsDigit(rune(base[3])) || (!base.RegionMatches(true, 0, "com", 0, 3) && !base.RegionMatches(true, 0, "lpt", 0, 3))
+        return len(base) != 4 || !unicode.IsDigit(rune(base[3])) || (!String_RegionMatches(base, true, 0, "com", 0, 3) && !String_RegionMatches(base, true, 0, "lpt", 0, 3))
 }
 
 
@@ -129,7 +132,7 @@ func (this *GDNativeDirectories) MakeDirectory(path string) bool {
             } else {
                 tryControl1, tryResult1 = 1, false; return
             }
-            var leaf string = path[parent.GetPath().Length() + 1:]; _ = leaf
+            var leaf string = path[len(parent.GetPath()) + 1:]; _ = leaf
             if !GDNativeDirectories_ValidLeaf(leaf) {
                 tryControl1, tryResult1 = 1, false; return
             }

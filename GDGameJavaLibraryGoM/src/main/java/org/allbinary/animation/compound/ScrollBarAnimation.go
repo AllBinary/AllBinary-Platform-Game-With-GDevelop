@@ -65,8 +65,15 @@ func (this *ScrollBarAnimation) initFields() {
 
 
 func NewScrollBarAnimation(animationInterfaceArray []IIndexedAnimation, width int, height int, animationBehavior IAnimationBehavior) *ScrollBarAnimation {
-    this := &ScrollBarAnimation{}
-        this.IndexedAnimation = *NewIndexedAnimation(animationBehavior)
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(ScrollBarAnimation)
+ return JavaInit_NewScrollBarAnimation(javaObject, javaObject, animationInterfaceArray, width, height, animationBehavior) }
+func JavaInit_NewScrollBarAnimation(this *ScrollBarAnimation, javaSelf any, animationInterfaceArray []IIndexedAnimation, width int, height int, animationBehavior IAnimationBehavior) *ScrollBarAnimation {
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
+        JavaInit_NewIndexedAnimation(&this.IndexedAnimation, javaSelf, animationBehavior)
         this.initFields()
         this.AnimationInterfaceArray = animationInterfaceArray
         this.Dy = this.AnimationInterfaceArray[3].GetDy()
@@ -128,6 +135,8 @@ func (this *ScrollBarAnimation) NextFrame() {
 
 
 func (this *ScrollBarAnimation) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var size int = len(this.AnimationInterfaceArray); _ = size
         for index := int(0); index < size; index++ {
             this.AnimationInterfaceArray[index].PaintXY(graphics, x, y)
@@ -136,6 +145,8 @@ func (this *ScrollBarAnimation) PaintXY(graphics IGraphics, x int, y int) {
 
 
 func (this *ScrollBarAnimation) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var size int = len(this.AnimationInterfaceArray); _ = size
         for index := int(0); index < size; index++ {
             this.AnimationInterfaceArray[index].PaintThreedXYZ(graphics, x, y, z)

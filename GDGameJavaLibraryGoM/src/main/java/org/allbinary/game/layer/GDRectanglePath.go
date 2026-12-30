@@ -43,7 +43,7 @@ type GDRectanglePath struct {
     Clockwise bool
 }
 
-var GDRectanglePath_EMPTY *GDRectanglePath = NewGDRectanglePath()
+var GDRectanglePath_EMPTY *GDRectanglePath 
 
 func (this *GDRectanglePath) initFields() {
     
@@ -64,25 +64,44 @@ func (this *GDRectanglePath) initFields() {
 
 // Java overloads of new GDRectanglePath
 func NewGDRectanglePath(args ...any) *GDRectanglePath {
+javaObject := new(GDRectanglePath)
+ return JavaInit_NewGDRectanglePath(javaObject, javaObject, args...) }
+func JavaInit_NewGDRectanglePath(this *GDRectanglePath, javaSelf any, args ...any) *GDRectanglePath {
+GDRectanglePath_EnsureInitialized()
+
     for pass := 0; pass < 2; pass++ {
         if len(args) == 0 {
-            return NewGDRectanglePath_1()
+            return JavaInit_NewGDRectanglePath_1(this, javaSelf)
         }
         if len(args) == 8 && Java_IsArg[IGDGameLayer](args[0], pass) && Java_IsArg[float64](args[1], pass) && Java_IsArg[float64](args[2], pass) && Java_IsArg[float64](args[3], pass) && Java_IsArg[float64](args[4], pass) && Java_IsArg[bool](args[5], pass) && Java_IsArg[string](args[6], pass) && Java_IsArg[string](args[7], pass) {
-            return NewGDRectanglePath_2(Java_Arg[IGDGameLayer](args[0]), Java_Arg[float64](args[1]), Java_Arg[float64](args[2]), Java_Arg[float64](args[3]), Java_Arg[float64](args[4]), Java_Arg[bool](args[5]), Java_Arg[string](args[6]), Java_Arg[string](args[7]))
+            return JavaInit_NewGDRectanglePath_2(this, javaSelf, Java_Arg[IGDGameLayer](args[0]), Java_Arg[float64](args[1]), Java_Arg[float64](args[2]), Java_Arg[float64](args[3]), Java_Arg[float64](args[4]), Java_Arg[bool](args[5]), Java_Arg[string](args[6]), Java_Arg[string](args[7]))
         }
     }
     panic("No Java overload of new GDRectanglePath for the arguments")
 }
 func NewGDRectanglePath_1() *GDRectanglePath {
-    this := &GDRectanglePath{}
+javaObject := new(GDRectanglePath)
+ return JavaInit_NewGDRectanglePath_1(javaObject, javaObject) }
+func JavaInit_NewGDRectanglePath_1(this *GDRectanglePath, javaSelf any) *GDRectanglePath {
+GDRectanglePath_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func NewGDRectanglePath_2(layer IGDGameLayer, width float64, height float64, horizontal float64, vertical float64, clockwise bool, corner string, easing string) *GDRectanglePath {
-    this := &GDRectanglePath{}
+layer = JavaDesktopDynamic(layer)
+
+javaObject := new(GDRectanglePath)
+ return JavaInit_NewGDRectanglePath_2(javaObject, javaObject, layer, width, height, horizontal, vertical, clockwise, corner, easing) }
+func JavaInit_NewGDRectanglePath_2(this *GDRectanglePath, javaSelf any, layer IGDGameLayer, width float64, height float64, horizontal float64, vertical float64, clockwise bool, corner string, easing string) *GDRectanglePath {
+layer = JavaDesktopDynamic(layer)
+
+GDRectanglePath_EnsureInitialized()
+
+    
     this.initFields()
         this.PreviousX = layer.GetXP()
         this.PreviousY = layer.GetYP()
@@ -170,7 +189,7 @@ func (this *GDRectanglePath) Matches(condition string) bool {
             case "IsOnLeft":
                 return edge == 3
             default:
-                panic(errors.New(fmt.Sprint(condition)))
+                panic(errors.New(JavaDesktopString(condition)))
         }
     panic("unreachable")
 }
@@ -199,7 +218,7 @@ func (this *GDRectanglePath) Value(property string) float64 {
             case "CurrentTime":
                 return this.Progress * this.Duration()
             default:
-                panic(errors.New(fmt.Sprint(property)))
+                panic(errors.New(JavaDesktopString(property)))
         }
     panic("unreachable")
 }
@@ -231,7 +250,7 @@ func (this *GDRectanglePath) Set(property string, value float64) {
                 this.Vertical = max(0.001, value)
                 break
             default:
-                panic(errors.New(fmt.Sprint(property)))
+                panic(errors.New(JavaDesktopString(property)))
         }
 }
 
@@ -254,7 +273,9 @@ func (this *GDRectanglePath) Ease(t float64) float64 {
 
 // throws Exception
 func (this *GDRectanglePath) Step(layer IGDGameLayer, millis int64) {
-        if Java_SameObject(this, GDRectanglePath_EMPTY) {
+layer = JavaDesktopDynamic(layer)
+
+        if Java_SameObject(this, (*GDRectanglePath_EMPTY_Access())) {
             return
         }
         var dx int = layer.GetXP() - this.PreviousX; _ = dx
@@ -296,3 +317,11 @@ func (this *GDRectanglePath) Step(layer IGDGameLayer, millis int64) {
         this.Progress -= math.Floor(float64(this.Progress))
 }
 
+
+var GDRectanglePath_classInit JavaClassInit
+func GDRectanglePath_EnsureInitialized() {
+GDRectanglePath_classInit.Ensure(func() {
+GDRectanglePath_EMPTY = NewGDRectanglePath()
+})
+}
+func GDRectanglePath_EMPTY_Access() **GDRectanglePath { GDRectanglePath_EnsureInitialized(); return &GDRectanglePath_EMPTY }

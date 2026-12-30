@@ -46,18 +46,33 @@ type GDGameHelpPaintable struct {
     HelpPaintable
 }
 
-var GDGameHelpPaintable_SINGLETON IHelpPaintable = NewGDGameHelpPaintable()
+var GDGameHelpPaintable_SINGLETON IHelpPaintable 
 
 
 func GDGameHelpPaintable_GetInstance() IHelpPaintable {
-        return GDGameHelpPaintable_SINGLETON
+GDGameHelpPaintable_EnsureInitialized()
+
+        return (*GDGameHelpPaintable_SINGLETON_Access())
 }
 
 
 func NewGDGameHelpPaintable() *GDGameHelpPaintable {
-    this := &GDGameHelpPaintable{}
-        this.HelpPaintable = *NewHelpPaintable("Help Screen", BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().RED)
+javaObject := new(GDGameHelpPaintable)
+ return JavaInit_NewGDGameHelpPaintable(javaObject, javaObject) }
+func JavaInit_NewGDGameHelpPaintable(this *GDGameHelpPaintable, javaSelf any) *GDGameHelpPaintable {
+GDGameHelpPaintable_EnsureInitialized()
+
+    
+        JavaInit_NewHelpPaintable(&this.HelpPaintable, javaSelf, "Help Screen", BasicColorFactory_GetInstance().BLACK, BasicColorFactory_GetInstance().RED)
         this.SetInputInfoP([]string{"Line 1", "Line 2"})
     return this
 }
 
+
+var GDGameHelpPaintable_classInit JavaClassInit
+func GDGameHelpPaintable_EnsureInitialized() {
+GDGameHelpPaintable_classInit.Ensure(func() {
+GDGameHelpPaintable_SINGLETON = NewGDGameHelpPaintable()
+})
+}
+func GDGameHelpPaintable_SINGLETON_Access() *IHelpPaintable { GDGameHelpPaintable_EnsureInitialized(); return &GDGameHelpPaintable_SINGLETON }

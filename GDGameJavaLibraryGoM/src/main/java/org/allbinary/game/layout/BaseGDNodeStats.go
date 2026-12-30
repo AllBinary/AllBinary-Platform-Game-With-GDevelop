@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type BaseGDNodeStats struct {
+javaDesktopSelf any
+
 }
 
 // The Java class BaseGDNodeStats has subclasses so its variables are this interface
@@ -59,7 +61,12 @@ func (this *BaseGDNodeStats) BaseGDNodeStats_() *BaseGDNodeStats {
 
 
 func NewBaseGDNodeStats() *BaseGDNodeStats {
-    this := &BaseGDNodeStats{}
+javaObject := new(BaseGDNodeStats)
+ return JavaInit_NewBaseGDNodeStats(javaObject, javaObject) }
+func JavaInit_NewBaseGDNodeStats(this *BaseGDNodeStats, javaSelf any) *BaseGDNodeStats {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
@@ -75,3 +82,6 @@ func (this *BaseGDNodeStats) Push(index int, name int) {
 func (this *BaseGDNodeStats) Log(stringBuilder *StringMaker, anyType any) {
 }
 
+
+func (this *BaseGDNodeStats) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *BaseGDNodeStats) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

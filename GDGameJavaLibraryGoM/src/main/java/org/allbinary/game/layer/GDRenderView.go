@@ -38,7 +38,7 @@ type GDRenderView struct {
     Excluded string
 }
 
-var GDRenderView_EMPTY *GDRenderView = NewGDRenderView()
+var GDRenderView_EMPTY *GDRenderView 
 
 func (this *GDRenderView) initFields() {
     this.Layers = AllBinaryGameLayerManager_GetNullInstance()
@@ -50,13 +50,20 @@ func (this *GDRenderView) initFields() {
 }
 
 func NewGDRenderView() *GDRenderView {
-    this := &GDRenderView{}
+javaObject := new(GDRenderView)
+ return JavaInit_NewGDRenderView(javaObject, javaObject) }
+func JavaInit_NewGDRenderView(this *GDRenderView, javaSelf any) *GDRenderView {
+GDRenderView_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *GDRenderView) Capture(layers IAllBinaryGameLayerManager, left int, top int, width int, height int, excluded string) {
+layers = JavaDesktopDynamic(layers)
+
         this.Layers = layers
         this.Left = left
         this.Top = top
@@ -68,6 +75,8 @@ func (this *GDRenderView) Capture(layers IAllBinaryGameLayerManager, left int, t
 
 // throws Exception
 func (this *GDRenderView) Paint(graphics IGraphics, x int, y int, width int, height int) bool {
+graphics = JavaDesktopDynamic(graphics)
+
         if this.Width <= 0 || this.Height <= 0 || width <= 0 || height <= 0 {
             return false
         }
@@ -97,7 +106,7 @@ func (this *GDRenderView) Paint(graphics IGraphics, x int, y int, width int, hei
                     continue
                 }
                 var item IGDGameLayer = func() IGDGameLayer { value := any(this.Layers.GetLayerAt(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = item
-                if !item.IsVisible() || item.IsDestroyed() || item.GDGameLayer_().RenderView != GDRenderView_EMPTY || (this.Excluded == item.GDGameLayer_().GdObject.GDObject_().Name) {
+                if !item.IsVisible() || item.IsDestroyed() || item.GDGameLayer_().RenderView != (*GDRenderView_EMPTY_Access()) || (this.Excluded == item.GDGameLayer_().GdObject.GDObject_().Name) {
                     continue
                 }
                 item.PaintView(graphics, this.Left, this.Top, true)
@@ -109,3 +118,11 @@ func (this *GDRenderView) Paint(graphics IGraphics, x int, y int, width int, hei
         return true
 }
 
+
+var GDRenderView_classInit JavaClassInit
+func GDRenderView_EnsureInitialized() {
+GDRenderView_classInit.Ensure(func() {
+GDRenderView_EMPTY = NewGDRenderView()
+})
+}
+func GDRenderView_EMPTY_Access() **GDRenderView { GDRenderView_EnsureInitialized(); return &GDRenderView_EMPTY }

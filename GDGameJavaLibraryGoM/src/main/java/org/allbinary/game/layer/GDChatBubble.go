@@ -46,7 +46,7 @@ type GDChatBubble struct {
     Heading []int
 }
 
-var GDChatBubble_NONE *GDChatBubble = NewGDChatBubble("255;255;255", "")
+var GDChatBubble_NONE *GDChatBubble 
 
 func (this *GDChatBubble) initFields() {
     
@@ -67,7 +67,12 @@ func (this *GDChatBubble) initFields() {
 
 
 func NewGDChatBubble(background string, tag string) *GDChatBubble {
-    this := &GDChatBubble{}
+javaObject := new(GDChatBubble)
+ return JavaInit_NewGDChatBubble(javaObject, javaObject, background, tag) }
+func JavaInit_NewGDChatBubble(this *GDChatBubble, javaSelf any, background string, tag string) *GDChatBubble {
+GDChatBubble_EnsureInitialized()
+
+    
     this.initFields()
         this.Background = GDRichText_Rgb(background)
         this.Tag = func() int { if (len(tag) == 0) { return this.Background }; return GDRichText_Rgb(tag) }()
@@ -81,12 +86,14 @@ func (this *GDChatBubble) Update(x int, y int, message string, title string) {
         this.Title = title
         if !(this.Message == message) {
             this.Message = message
-            this.Lines = strings.Split(message, )
+            this.Lines = strings.SplitN(message, "\n", -1)
         }
 }
 
 
 func (this *GDChatBubble) NameLayer(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if len(this.NameLayers) == 0 || this.NameLayers[0] != layer {
             this.NameLayers = []IGDGameLayer{layer}
         }
@@ -94,6 +101,10 @@ func (this *GDChatBubble) NameLayer(layer IGDGameLayer) {
 
 
 func (this *GDChatBubble) Paint(graphics IGraphics, layer IGDGameLayer) {
+graphics = JavaDesktopDynamic(graphics)
+
+layer = JavaDesktopDynamic(layer)
+
         this.Style.Size = func() int { if len(this.Lines) > 4 { return 16 }; return 20 }()
         this.Style.Color = 0
         var w int = max(100, layer.GDGameLayer_().GdObject.GDObject_().Width + 48); _ = w
@@ -137,10 +148,14 @@ func (this *GDChatBubble) Paint(graphics IGraphics, layer IGDGameLayer) {
 
 
 func (this *GDChatBubble) Fallback(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         var font IFont = graphics.GetFont(); _ = font
         var row int = font.GetHeight(); _ = row
         var longest int = font.StringWidth(this.Title); _ = longest
-        /* Otherwise - statement - ForEachStmt */
+        for line := range Java_DesktopRange[string](this.Lines) { _ = line;
+            longest = max(longest, font.StringWidth(line))
+        }
         var left int = this.X - 32; _ = left
         var top int = this.Y - 24 - this.Height; _ = top
         var previous int = graphics.GetColor(); _ = previous
@@ -162,3 +177,11 @@ func (this *GDChatBubble) Fallback(graphics IGraphics) {
         graphics.SetColor(previous)
 }
 
+
+var GDChatBubble_classInit JavaClassInit
+func GDChatBubble_EnsureInitialized() {
+GDChatBubble_classInit.Ensure(func() {
+GDChatBubble_NONE = NewGDChatBubble("255;255;255", "")
+})
+}
+func GDChatBubble_NONE_Access() **GDChatBubble { GDChatBubble_EnsureInitialized(); return &GDChatBubble_NONE }

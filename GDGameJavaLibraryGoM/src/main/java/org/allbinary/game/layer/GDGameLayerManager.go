@@ -61,8 +61,11 @@ func (this *GDGameLayerManager) initFields() {
 
 
 func NewGDGameLayerManager(backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor, gameInfo *GameInfo) *GDGameLayerManager {
-    this := &GDGameLayerManager{}
-        this.AllBinaryGameLayerManager = *NewAllBinaryGameLayerManager(backgroundBasicColor, foregroundBasicColor, gameInfo)
+javaObject := new(GDGameLayerManager)
+ return JavaInit_NewGDGameLayerManager(javaObject, javaObject, backgroundBasicColor, foregroundBasicColor, gameInfo) }
+func JavaInit_NewGDGameLayerManager(this *GDGameLayerManager, javaSelf any, backgroundBasicColor *BasicColor, foregroundBasicColor *BasicColor, gameInfo *GameInfo) *GDGameLayerManager {
+    
+        JavaInit_NewAllBinaryGameLayerManager(&this.AllBinaryGameLayerManager, javaSelf, backgroundBasicColor, foregroundBasicColor, gameInfo)
         this.initFields()
     return this
 }
@@ -70,6 +73,8 @@ func NewGDGameLayerManager(backgroundBasicColor *BasicColor, foregroundBasicColo
 
 // throws Exception
 func (this *GDGameLayerManager) Remove(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
         if layerInterface == nil {
             this.LogUtil.PutF("Remove: null", this, "remove")
             return
@@ -85,7 +90,7 @@ func (this *GDGameLayerManager) GetGeographicMapInterface() []IBasicGeographicMa
 
 func (this *GDGameLayerManager) SetGeographicMapInterface(geographicMapInterfaceArray []IBasicGeographicMap) {
         var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-        this.LogUtil.PutF(commonStrings.START + fmt.Sprint(this), this, commonStrings.PROCESS)
+        this.LogUtil.PutF(commonStrings.START + JavaDesktopString(this), this, commonStrings.PROCESS)
         this.GeographicMapInterfaceArray = geographicMapInterfaceArray
         this.GeographicMapCellTypeArrayField = make([]IGeographicMapCellType, len(this.GeographicMapInterfaceArray))
         var geographicMapEventHandler *GeographicMapEventHandler = GeographicMapEventHandler_GetInstance(); _ = geographicMapEventHandler

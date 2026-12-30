@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDObject struct {
+javaDesktopSelf any
+
     LogUtil *LogUtil
     NoDecimalTrigTable *NoDecimalTrigTable
     InitialVariables *GDInitialVariables
@@ -160,10 +162,10 @@ func (this *GDObject) GDObject_() *GDObject {
     return this
 }
 
-var GDObject_NO_SHARED_FRAME []*GDWorldImage = make([]*GDWorldImage, 0)
-var GDObject_NO_TURRETS []*GDTurret = make([]*GDTurret, 0)
-var GDObject_NO_PARTS [][]float64 = make([][]float64, 0)
-var GDObject_NO_ANIMATION_PARTS [][][]float64 = make([][][]float64, 0)
+var GDObject_NO_SHARED_FRAME []*GDWorldImage 
+var GDObject_NO_TURRETS []*GDTurret 
+var GDObject_NO_PARTS [][]float64 
+var GDObject_NO_ANIMATION_PARTS [][][]float64 
 
 func (this *GDObject) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -180,7 +182,7 @@ func (this *GDObject) initFields() {
     
     
     this.GdLayerName = ""
-    this.SharedFrame = GDObject_NO_SHARED_FRAME
+    this.SharedFrame = (*GDObject_NO_SHARED_FRAME_Access())
     
     
     
@@ -193,8 +195,8 @@ func (this *GDObject) initFields() {
     
     
     
-    this.Video = GDVideoTimeline_EMPTY
-    this.Turrets = GDObject_NO_TURRETS
+    this.Video = (*GDVideoTimeline_EMPTY_Access())
+    this.Turrets = (*GDObject_NO_TURRETS_Access())
     this.TimeScale = 1.0
     
     this.Opacity = 255.0
@@ -209,8 +211,8 @@ func (this *GDObject) initFields() {
     this.ForceAngle = 0
     
     
-    this.CenteredParts = GDObject_NO_PARTS
-    this.AnimationParts = GDObject_NO_ANIMATION_PARTS
+    this.CenteredParts = (*GDObject_NO_PARTS_Access())
+    this.AnimationParts = (*GDObject_NO_ANIMATION_PARTS_Access())
     
     
     
@@ -229,8 +231,12 @@ func (this *GDObject) ConfigureTurret(name string, minimum float64, maximum floa
 
 
 func (this *GDObject) Turret(name string) *GDTurret {
-        /* Otherwise - statement - ForEachStmt */
-        panic(errors.New(fmt.Sprint("Unknown turret " + name)))
+        for turret := range Java_DesktopRange[*GDTurret](this.Turrets) { _ = turret;
+            if (turret.Name == name) {
+                return turret
+            }
+        }
+        panic(errors.New(JavaDesktopString("Unknown turret " + name)))
 }
 
 
@@ -240,7 +246,14 @@ func (this *GDObject) ConfigureClip(frames int, strip int, rate float64, loop bo
 
 
 func NewGDObject(width int, height int, name string, type_ string) *GDObject {
-    this := &GDObject{}
+javaObject := new(GDObject)
+ return JavaInit_NewGDObject(javaObject, javaObject, width, height, name, type_) }
+func JavaInit_NewGDObject(this *GDObject, javaSelf any, width int, height int, name string, type_ string) *GDObject {
+this.javaDesktopSelf = javaSelf
+
+GDObject_EnsureInitialized()
+
+    
     this.initFields()
         this.Name = name
         this.Type = type_
@@ -342,7 +355,7 @@ func (this *GDObject) AnimationFrameCount() int {
 
 
 func (this *GDObject) SetAnimationByIndex(index int) bool {
-        return this.SetAnimation(this.GetAnimationFromIndex(index))
+        return JavaDesktopDynamic[IGDObject](this).SetAnimation(JavaDesktopDynamic[IGDObject](this).GetAnimationFromIndex(index))
 }
 
 
@@ -362,11 +375,15 @@ func (this *GDObject) SetAnimation(animationName string) bool {
 
 
 func (this *GDObject) WidthValue(graphicsCanBeNull IGraphics) int {
+graphicsCanBeNull = JavaDesktopDynamic(graphicsCanBeNull)
+
         return this.Width
 }
 
 
 func (this *GDObject) HeightValue(graphicsCanBeNull IGraphics) int {
+graphicsCanBeNull = JavaDesktopDynamic(graphicsCanBeNull)
+
         return this.Height
 }
 
@@ -448,6 +465,8 @@ func (this *GDObject) Y() int {
 
 
 func (this *GDObject) AngleToObject(other IGDObject) int {
+other = JavaDesktopDynamic(other)
+
         return this.AngleToPosition(other.CenterX(), other.CenterY())
 }
 
@@ -513,6 +532,8 @@ func (this *GDObject) CollisionParts() [][]float64 {
 
 
 func (this *GDObject) IntersectsCenteredParts(box IGDObject) bool {
+box = JavaDesktopDynamic(box)
+
         if this.ScaleX == 0.0 || this.ScaleY == 0.0 {
             return false
         }
@@ -520,7 +541,32 @@ func (this *GDObject) IntersectsCenteredParts(box IGDObject) bool {
         var cy float64 = (float64(box.Y()) + float64(box.GDObject_().Height) * 0.5 - box.GDObject_().BoxOriginY * float64(max(box.GDObject_().ScaleY, -(box.GDObject_().ScaleY))) - float64(this.Y())) / float64(this.ScaleY); _ = cy
         var halfWidth float64 = max(float64(box.GDObject_().Width) * 0.5 / float64(this.ScaleX), -(float64(box.GDObject_().Width) * 0.5 / float64(this.ScaleX))); _ = halfWidth
         var halfHeight float64 = max(float64(box.GDObject_().Height) * 0.5 / float64(this.ScaleY), -(float64(box.GDObject_().Height) * 0.5 / float64(this.ScaleY))); _ = halfHeight
-        /* Otherwise - statement - ForEachStmt */
+        for vertices := range Java_DesktopRange[[]float64](this.CollisionParts()) { _ = vertices;
+            var separated bool = false; _ = separated
+            for edge := int(-4); edge < len(vertices); edge += 2 {
+                var next int = func() int { if edge + 2 == len(vertices) { return 0 }; return edge + 2 }(); _ = next
+                var nx float64 = func() float64 { if edge < 0 { return float64((func() int { if edge == -4 { return 1 }; return 0 }())) }; return vertices[next + 1] - vertices[edge + 1] }(); _ = nx
+                var ny float64 = func() float64 { if edge < 0 { return float64((func() int { if edge == -2 { return 1 }; return 0 }())) }; return vertices[edge] - vertices[next] }(); _ = ny
+                if nx == 0.0 && ny == 0.0 {
+                    continue
+                }
+                var radius float64 = halfWidth * max(nx, -(nx)) + halfHeight * max(ny, -(ny)); _ = radius
+                var min_ float64 = float64(Double_POSITIVE_INFINITY); _ = min_
+                var max_ float64 = float64(Double_NEGATIVE_INFINITY); _ = max_
+                for point := int(0); point < len(vertices); point += 2 {
+                    var distance float64 = (vertices[point] - cx) * nx + (vertices[point + 1] - cy) * ny; _ = distance
+                    min_ = min(min_, distance)
+                    max_ = max(max_, distance)
+                }
+                if min_ > radius || max_ < -radius {
+                    separated = true
+                    break
+                }
+            }
+            if !separated {
+                return true
+            }
+        }
         return false
 }
 
@@ -558,6 +604,8 @@ func (this *GDObject) Y2() int {
 
 
 func (this *GDObject) PointX(point IGPoint) int {
+point = JavaDesktopDynamic(point)
+
         var adjustedAngle int = int(this.AngleP); _ = adjustedAngle
         for adjustedAngle > 359 {
             adjustedAngle -= 360
@@ -571,6 +619,8 @@ func (this *GDObject) PointX(point IGPoint) int {
 
 
 func (this *GDObject) PointY(point IGPoint) int {
+point = JavaDesktopDynamic(point)
+
         var adjustedAngle int = int(this.AngleP); _ = adjustedAngle
         for adjustedAngle > 359 {
             adjustedAngle -= 360
@@ -610,6 +660,8 @@ func (this *GDObject) SetAngle(args ...any) {
 
 
 func (this *GDObject) SetAngle_2(angle int16, gameLayer IGDGameLayer) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
         this.UpdateSinceSetAngle = false
         var adjustedAngle int16 = angle; _ = adjustedAngle
         for int(adjustedAngle) > 359 {
@@ -625,6 +677,8 @@ func (this *GDObject) SetAngle_2(angle int16, gameLayer IGDGameLayer) {
 
 
 func (this *GDObject) Angle_1(gameLayer IGDGameLayer) int16 {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
         return this.AngleP
 }
 
@@ -713,7 +767,7 @@ func (this *GDObject) ToShortString() string {
         var positionStrings *PositionStrings = PositionStrings_GetInstance(); _ = positionStrings
         var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
         var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-        return fmt.Sprint(stringBuilder.Append(gdObjectStrings.GDOBJECT).Append(CommonSeps_GetInstance().COLON).Append(this.Name).Append(commonSeps.SPACE).Append(positionStrings.X_LABEL).Appendint(this.XP).Append(positionStrings.Y_LABEL).Appendint(this.YP).Append(commonLabels.WIDTH_LABEL).Appendint(this.Width).Append(commonLabels.HEIGHT_LABEL).Appendint(this.Height))
+        return JavaDesktopString(stringBuilder.Append(gdObjectStrings.GDOBJECT).Append(CommonSeps_GetInstance().COLON).Append(this.Name).Append(commonSeps.SPACE).Append(positionStrings.X_LABEL).Appendint(this.XP).Append(positionStrings.Y_LABEL).Appendint(this.YP).Append(commonLabels.WIDTH_LABEL).Appendint(this.Width).Append(commonLabels.HEIGHT_LABEL).Appendint(this.Height))
 }
 
 
@@ -724,10 +778,27 @@ func (this *GDObject) ToString() string {
         var commonLabels *CommonLabels = CommonLabels_GetInstance(); _ = commonLabels
         var gdObjectStrings *GDObjectStrings = GDObjectStrings_GetInstance(); _ = gdObjectStrings
         var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-        return fmt.Sprint(stringBuilder.Append(gdObjectStrings.GDOBJECT).Append(CommonSeps_GetInstance().COLON).Append(this.Name).Appendint(this.HashCode()).Append(commonSeps.SPACE).Append(positionStrings.X_LABEL).Appendint(this.XP).Append(positionStrings.Y_LABEL).Appendint(this.YP).Append(commonSeps.SPACE).Append(positionStrings.Z_LABEL).Appendint(this.ZOrder).Append(commonSeps.SPACE).Append(commonLabels.WIDTH_LABEL).Appendint(this.Width).Append(commonSeps.SPACE).Append(commonLabels.HEIGHT_LABEL).Appendint(this.Height).Append(commonSeps.SPACE).Append(commonLabels.WIDTH_LABEL).Appendint(this.HalfWidth).Append(commonSeps.SPACE).Append(commonLabels.HEIGHT_LABEL).Appendint(this.HalfHeight).Append(commonSeps.SPACE).Append(graphicsStrings.ANIMATION).Appendint(this.Animation).Append(commonSeps.SPACE).Append(graphicsStrings.ANGLE).Append(commonSeps.COLON).Appendint(int(this.AngleP)).Append(commonSeps.SPACE).Append(graphicsStrings.MOVEMENT_ANGLE).Append(commonSeps.COLON).Appendint(this.Movement_angle).Append(commonSeps.SPACE).Append(graphicsStrings.ROTATION).Append(commonSeps.COLON).Appendfloat(this.RotationP).Append(commonSeps.SPACE).Append(graphicsStrings.OPACITY).Append(commonSeps.COLON).Appendfloat(this.Opacity))
+        return JavaDesktopString(stringBuilder.Append(gdObjectStrings.GDOBJECT).Append(CommonSeps_GetInstance().COLON).Append(this.Name).Appendint(Java_HashCode(this)).Append(commonSeps.SPACE).Append(positionStrings.X_LABEL).Appendint(this.XP).Append(positionStrings.Y_LABEL).Appendint(this.YP).Append(commonSeps.SPACE).Append(positionStrings.Z_LABEL).Appendint(this.ZOrder).Append(commonSeps.SPACE).Append(commonLabels.WIDTH_LABEL).Appendint(this.Width).Append(commonSeps.SPACE).Append(commonLabels.HEIGHT_LABEL).Appendint(this.Height).Append(commonSeps.SPACE).Append(commonLabels.WIDTH_LABEL).Appendint(this.HalfWidth).Append(commonSeps.SPACE).Append(commonLabels.HEIGHT_LABEL).Appendint(this.HalfHeight).Append(commonSeps.SPACE).Append(graphicsStrings.ANIMATION).Appendint(this.Animation).Append(commonSeps.SPACE).Append(graphicsStrings.ANGLE).Append(commonSeps.COLON).Appendint(int(this.AngleP)).Append(commonSeps.SPACE).Append(graphicsStrings.MOVEMENT_ANGLE).Append(commonSeps.COLON).Appendint(this.Movement_angle).Append(commonSeps.SPACE).Append(graphicsStrings.ROTATION).Append(commonSeps.COLON).Appendfloat(this.RotationP).Append(commonSeps.SPACE).Append(graphicsStrings.OPACITY).Append(commonSeps.COLON).Appendfloat(this.Opacity))
 }
 
 func (this *GDObject) String() string {
     return this.ToString()
 }
 
+
+var GDObject_classInit JavaClassInit
+func GDObject_EnsureInitialized() {
+GDObject_classInit.Ensure(func() {
+GDObject_NO_SHARED_FRAME = make([]*GDWorldImage, 0)
+GDObject_NO_TURRETS = make([]*GDTurret, 0)
+GDObject_NO_PARTS = make([][]float64, 0)
+GDObject_NO_ANIMATION_PARTS = make([][][]float64, 0)
+})
+}
+func GDObject_NO_SHARED_FRAME_Access() *[]*GDWorldImage { GDObject_EnsureInitialized(); return &GDObject_NO_SHARED_FRAME }
+func GDObject_NO_TURRETS_Access() *[]*GDTurret { GDObject_EnsureInitialized(); return &GDObject_NO_TURRETS }
+func GDObject_NO_PARTS_Access() *[][]float64 { GDObject_EnsureInitialized(); return &GDObject_NO_PARTS }
+func GDObject_NO_ANIMATION_PARTS_Access() *[][][]float64 { GDObject_EnsureInitialized(); return &GDObject_NO_ANIMATION_PARTS }
+
+func (this *GDObject) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDObject) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

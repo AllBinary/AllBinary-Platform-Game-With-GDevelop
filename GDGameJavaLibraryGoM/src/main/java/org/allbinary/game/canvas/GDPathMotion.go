@@ -45,12 +45,12 @@ type GDPathMotion struct {
     NavigationObstacles string
 }
 
-var GDPathMotion_GRID Navigation = NewGDPathMotion_Anonymous1()
-var GDPathMotion_Factory NavigationFactory = NewGDPathMotion_Anonymous2()
-var GDPathMotion_EMPTY *GDPathMotion = NewGDPathMotion()
+var GDPathMotion_GRID Navigation 
+var GDPathMotion_Factory NavigationFactory 
+var GDPathMotion_EMPTY *GDPathMotion 
 
 func (this *GDPathMotion) initFields() {
-    this.Provider = GDPathMotion_GRID
+    this.Provider = (*GDPathMotion_GRID_Access())
     this.ObstaclesField = NewArrayList()
     this.SpeedLimits = NewJavaTypedMap[IGDGameLayer, float64]()
     this.Grids = NewJavaTypedMap[IGDGameLayer, []int]()
@@ -66,36 +66,55 @@ func (this *GDPathMotion) initFields() {
 }
 
 func NewGDPathMotion() *GDPathMotion {
-    this := &GDPathMotion{}
+javaObject := new(GDPathMotion)
+ return JavaInit_NewGDPathMotion(javaObject, javaObject) }
+func JavaInit_NewGDPathMotion(this *GDPathMotion, javaSelf any) *GDPathMotion {
+GDPathMotion_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDPathMotion_RegisterNavigation(factory NavigationFactory) {
-        GDPathMotion_Factory = factory
+factory = JavaDesktopDynamic(factory)
+
+GDPathMotion_EnsureInitialized()
+
+        (*GDPathMotion_Factory_Access()) = factory
 }
 
 
 func (this *GDPathMotion) MovingAround(layer IGDGameLayer, angle float64, tolerance float64) bool {
+layer = JavaDesktopDynamic(layer)
+
         var route *Route = Java_CollectionValue[*Route](this.Routes.Get(layer)); _ = route
         return route != nil && route.Speed > 0.0 && max(math.Remainder(float64(route.Heading - angle), float64(360)), -(math.Remainder(float64(route.Heading - angle), float64(360)))) <= tolerance
 }
 
 
 func (this *GDPathMotion) Speed(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         var route *Route = Java_CollectionValue[*Route](this.Routes.Get(layer)); _ = route
         return func() float64 { if route == nil { return 0.0 }; return route.Speed }()
 }
 
 
 func (this *GDPathMotion) Found(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         var route *Route = Java_CollectionValue[*Route](this.Routes.Get(layer)); _ = route
         return route != nil && !route.Pending && !route.FailedRefresh && !route.Points.IsEmpty()
 }
 
 
 func (this *GDPathMotion) Paint(layer IGDGameLayer, graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
+layer = JavaDesktopDynamic(layer)
+
         var route *Route = Java_CollectionValue[*Route](this.Routes.Get(layer)); _ = route
         if route == nil || route.Pending {
             return
@@ -118,16 +137,22 @@ func (this *GDPathMotion) Paint(layer IGDGameLayer, graphics IGraphics, x int, y
 
 
 func (this *GDPathMotion) Limit(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         return this.SpeedLimits.GetOrDefault(layer, 0.0)
 }
 
 
 func (this *GDPathMotion) SetSpeedLimit(layer IGDGameLayer, limit float64) {
+layer = JavaDesktopDynamic(layer)
+
         this.SpeedLimits.Put(layer, max(0.0, limit))
 }
 
 
 func (this *GDPathMotion) ContainsObstacle(obstacle IGDGameLayer) bool {
+obstacle = JavaDesktopDynamic(obstacle)
+
         return !(len(this.NavigationCells) == 0) && strings.Contains(this.NavigationObstacles, "|" + obstacle.GDGameLayer_().GdObject.GDObject_().Name + "|")
 }
 
@@ -143,9 +168,9 @@ func (this *GDPathMotion) SetNavigation(cells string, x int, y int, width int, h
             return
         }
         if len(cells) != width * height || cellWidth < 1 || cellHeight < 1 {
-            panic(errors.New(fmt.Sprint("Invalid scene navigation dimensions")))
+            panic(errors.New(JavaDesktopString("Invalid scene navigation dimensions")))
         }
-        this.Provider = GDPathMotion_Factory.Bake(cells, width, height)
+        this.Provider = (*GDPathMotion_Factory_Access()).Bake(cells, width, height)
         this.NavigationCells = cells
         this.NavigationObstacles = obstacles
         this.OriginX = x
@@ -158,6 +183,8 @@ func (this *GDPathMotion) SetNavigation(cells string, x int, y int, width int, h
 
 
 func (this *GDPathMotion) DistanceSquared(layer IGDGameLayer) int {
+layer = JavaDesktopDynamic(layer)
+
         var route *Route = Java_CollectionValue[*Route](this.Routes.Get(layer)); _ = route
         if route == nil {
             return 0
@@ -169,19 +196,25 @@ func (this *GDPathMotion) DistanceSquared(layer IGDGameLayer) int {
 
 
 func (this *GDPathMotion) Moving(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Found(layer) && this.Speed(layer) > 0.0
 }
 
 
 func (this *GDPathMotion) Reached(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return !this.Routes.ContainsKey(layer)
 }
 
 
 // throws Exception
 func (this *GDPathMotion) StepNavigation(layer IGDGameLayer, state *GDInstructionState, behavior string, elapsed int64, speed float64, acceleration float64, rotate bool, rotation float64, offset float64, prefix string, directions int, directionOffset float64) {
+layer = JavaDesktopDynamic(layer)
+
         if !state.Enabled(layer, behavior) {
-            this.Routes.Remove(layer)
+            this.Routes.Hashtable.Remove(layer)
             return
         }
         var width int = max(1, this.CellWidth); _ = width
@@ -193,7 +226,7 @@ func (this *GDPathMotion) StepNavigation(layer IGDGameLayer, state *GDInstructio
         var route *Route = Java_CollectionValue[*Route](this.Routes.Get(layer)); _ = route
         var angle float64 = route.Heading - directionOffset; _ = angle
         var direction int = Java_FloorMod(int(int64(math.Floor(float64(angle * float64(directions) / 360.0) + 0.5))), directions); _ = direction
-        var animation string = layer.GDGameLayer_().GdObject.GetAnimation(prefix + fmt.Sprint(direction)); _ = animation
+        var animation string = layer.GDGameLayer_().GdObject.GetAnimation(prefix + JavaDesktopString(direction)); _ = animation
         if layer.GDGameLayer_().GdObject.SetAnimation(animation) {
             layer.ResetAnimation()
         }
@@ -201,7 +234,7 @@ func (this *GDPathMotion) StepNavigation(layer IGDGameLayer, state *GDInstructio
 
 
 func (this *GDPathMotion) Clear() {
-        this.Provider = GDPathMotion_GRID
+        this.Provider = (*GDPathMotion_GRID_Access())
         this.NavigationCells = ""
         this.ObstaclesField.Clear()
         this.SpeedLimits.Clear()
@@ -216,19 +249,23 @@ func (this *GDPathMotion) BeginFrame() {
 
 
 func (this *GDPathMotion) Obstacles(objects IBasicArrayList, blocked bool, cost float64) {
-        this.ObstaclesField.Add(NewGDPathMotion_Obstacle(objects, func() any { if blocked { return -1 }; return max(1.0, cost) }()))
+objects = JavaDesktopDynamic(objects)
+
+        this.ObstaclesField.Add(NewGDPathMotion_Obstacle(objects, func() float64 { if blocked { return float64(-1) }; return max(1.0, cost) }()))
 }
 
 
 // throws Exception
 func (this *GDPathMotion) Destination(layer IGDGameLayer, x int, y int) {
+layer = JavaDesktopDynamic(layer)
+
         var previous *Route = Java_CollectionValue[*Route](this.Routes.Get(layer)); _ = previous
         if previous != nil && previous.TargetX == x && previous.TargetY == y {
             previous.FailedRefresh = false
             return
         }
         var route *Route = NewRoute(layer.GDGameLayer_().GdObject, x, y); _ = route
-        if previous != nil && int64(math.Floor(float64(previous.X) + 0.5)) == layer.GDGameLayer_().GdObject.X() && int64(math.Floor(float64(previous.Y) + 0.5)) == layer.GDGameLayer_().GdObject.Y() {
+        if previous != nil && int64(math.Floor(float64(previous.X) + 0.5)) == int64(layer.GDGameLayer_().GdObject.X()) && int64(math.Floor(float64(previous.Y) + 0.5)) == int64(layer.GDGameLayer_().GdObject.Y()) {
             route.X = previous.X
             route.Y = previous.Y
             route.Speed = previous.Speed
@@ -239,7 +276,7 @@ func (this *GDPathMotion) Destination(layer IGDGameLayer, x int, y int) {
         var grid []int = Java_CollectionValue[[]int](this.Grids.Get(layer)); _ = grid
         if grid != nil {
             this.Plan(route, layer, grid[0], grid[1], grid[2] != 0, grid[3], grid[4], grid[5])
-            if route.Points.IsEmpty() && previous != nil && previous.Next < previous.Points.Size() && int64(math.Floor(float64(previous.X) + 0.5)) == layer.GDGameLayer_().GdObject.X() && int64(math.Floor(float64(previous.Y) + 0.5)) == layer.GDGameLayer_().GdObject.Y() {
+            if route.Points.IsEmpty() && previous != nil && previous.Next < previous.Points.Size() && int64(math.Floor(float64(previous.X) + 0.5)) == int64(layer.GDGameLayer_().GdObject.X()) && int64(math.Floor(float64(previous.Y) + 0.5)) == int64(layer.GDGameLayer_().GdObject.Y()) {
                 previous.FailedRefresh = true
                 this.Routes.Put(layer, previous)
             }
@@ -267,16 +304,32 @@ func (this *GDPathMotion) Cost(x int, y int, borderX int, borderY int) float64 {
             return float64(func() int { if rune(this.NavigationCells[row * this.Columns + col]) == '1' { return -1 }; return 1 }())
         }
         var rate float64 = 1.0; _ = rate
-        /* Otherwise - statement - ForEachStmt */
+        for set := range Java_DesktopRange[*GDPathMotion_Obstacle](this.ObstaclesField) { _ = set;
+            for i := int(0); i < set.Objects.Size(); i++ {
+                var obstacle IGDGameLayer = func() IGDGameLayer { value := any(set.Objects.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = obstacle
+                if obstacle.IsDestroyed() {
+                    continue
+                }
+                var obj IGDObject = obstacle.GDGameLayer_().GdObject; _ = obj
+                if x >= obj.X() - borderX && x < obj.X() + obj.GDObject_().Width + borderX && y >= obj.Y() - borderY && y < obj.Y() + obj.GDObject_().Height + borderY {
+                    if set.Cost < 0.0 {
+                        return float64(-1)
+                    }
+                    rate = max(rate, set.Cost)
+                }
+            }
+        }
         return rate
 }
 
 
 // throws Exception
 func (this *GDPathMotion) Plan(route *Route, layer IGDGameLayer, width int, height int, diagonal bool, border int, offsetX int, offsetY int) {
+layer = JavaDesktopDynamic(layer)
+
         route.Pending = false
         var obj IGDObject = layer.GDGameLayer_().GdObject; _ = obj
-        if this.Provider != GDPathMotion_GRID {
+        if this.Provider != (*GDPathMotion_GRID_Access()) {
             this.FindRoute(obj.X(), obj.Y(), route.TargetX, route.TargetY, route.Points)
             return
         }
@@ -305,10 +358,10 @@ func (this *GDPathMotion) Plan(route *Route, layer IGDGameLayer, width int, heig
         var costs []float64 = make([]float64, size); _ = costs
         var parent []int = make([]int, size); _ = parent
         var visited []bool = make([]bool, size); _ = visited
-        var queue IPriorityQueue = NewPriorityQueue(); _ = queue
-        queue.Add(NewGDPathMotion_Node(start, 0))
+        var queue IPriorityQueue = Java_NewNaturalQueue[*GDPathMotion_Node](); _ = queue
+        queue.Add(NewGDPathMotion_Node(start, 0.0))
         for !queue.IsEmpty() {
-            var id int = int(queue.Remove().Id); _ = id
+            var id int = Java_CollectionValue[*GDPathMotion_Node](queue.Remove()).Id; _ = id
             if visited[id] {
                 continue
             }
@@ -352,7 +405,7 @@ func (this *GDPathMotion) Plan(route *Route, layer IGDGameLayer, width int, heig
                 route.Points.Add([]int{offsetX + (v % cols + left) * width + width / 2 - halfWidth, offsetY + (v / cols + top) * height + height / 2 - halfHeight})
             }
         }
-        Collections_Reverse(route.Points)
+        Java_ReverseList(route.Points)
 }
 
 
@@ -361,7 +414,7 @@ func (this *GDPathMotion) FindRoute(x int, y int, tx int, ty int, points *ArrayL
         if !this.Traversable(x, y) || !this.Traversable(tx, ty) {
             return
         }
-        var path []float32 = this.Provider.FindPath(Java_FloorDiv(x - this.OriginX, this.CellWidth) + 0.5, Java_FloorDiv(y - this.OriginY, this.CellHeight) + 0.5, Java_FloorDiv(tx - this.OriginX, this.CellWidth) + 0.5, Java_FloorDiv(ty - this.OriginY, this.CellHeight) + 0.5); _ = path
+        var path []float32 = this.Provider.FindPath(float32(Java_FloorDiv(x - this.OriginX, this.CellWidth)) + 0.5, float32(Java_FloorDiv(y - this.OriginY, this.CellHeight)) + 0.5, float32(Java_FloorDiv(tx - this.OriginX, this.CellWidth)) + 0.5, float32(Java_FloorDiv(ty - this.OriginY, this.CellHeight)) + 0.5); _ = path
         if len(path) == 0 {
             return
         }
@@ -374,6 +427,8 @@ func (this *GDPathMotion) FindRoute(x int, y int, tx int, ty int, points *ArrayL
 
 // throws Exception
 func (this *GDPathMotion) Step(layer IGDGameLayer, milliseconds int64, cellWidth int, cellHeight int, diagonal bool, speed float64, acceleration float64, rotate bool, rotationSpeed float64, offset float64, border int, offsetX int, offsetY int) {
+layer = JavaDesktopDynamic(layer)
+
         var route *Route = Java_CollectionValue[*Route](this.Routes.Get(layer)); _ = route
         if !this.Grids.ContainsKey(layer) {
             this.Grids.Put(layer, []int{max(1, cellWidth), max(1, cellHeight), func() int { if diagonal { return 1 }; return 0 }(), border, offsetX, offsetY})
@@ -420,7 +475,7 @@ func (this *GDPathMotion) Step(layer IGDGameLayer, milliseconds int64, cellWidth
             layer.UpdatePosition()
         }
         if route.Next >= route.Points.Size() {
-            this.Routes.Remove(layer)
+            this.Routes.Hashtable.Remove(layer)
         }
 }
 
@@ -429,7 +484,12 @@ type GDPathMotion_Anonymous1 struct {
 }
 
 func NewGDPathMotion_Anonymous1() *GDPathMotion_Anonymous1 {
-    this := &GDPathMotion_Anonymous1{}
+javaObject := new(GDPathMotion_Anonymous1)
+ return JavaInit_NewGDPathMotion_Anonymous1(javaObject, javaObject) }
+func JavaInit_NewGDPathMotion_Anonymous1(this *GDPathMotion_Anonymous1, javaSelf any) *GDPathMotion_Anonymous1 {
+GDPathMotion_EnsureInitialized()
+
+    
     return this
 }
 
@@ -442,12 +502,17 @@ type GDPathMotion_Anonymous2 struct {
 }
 
 func NewGDPathMotion_Anonymous2() *GDPathMotion_Anonymous2 {
-    this := &GDPathMotion_Anonymous2{}
+javaObject := new(GDPathMotion_Anonymous2)
+ return JavaInit_NewGDPathMotion_Anonymous2(javaObject, javaObject) }
+func JavaInit_NewGDPathMotion_Anonymous2(this *GDPathMotion_Anonymous2, javaSelf any) *GDPathMotion_Anonymous2 {
+GDPathMotion_EnsureInitialized()
+
+    
     return this
 }
 
     func (this *GDPathMotion_Anonymous2) Bake(cells string, columns int, rows int) Navigation {
-            return GDPathMotion_GRID
+            return (*GDPathMotion_GRID_Access())
     }
 
 // Optional mesh providers work in grid units and return XYZ triples with both endpoints. 
@@ -474,7 +539,16 @@ func (this *GDPathMotion_Obstacle) initFields() {
     
 
     func NewGDPathMotion_Obstacle(objects IBasicArrayList, cost float64) *GDPathMotion_Obstacle {
-        this := &GDPathMotion_Obstacle{}
+objects = JavaDesktopDynamic(objects)
+
+javaObject := new(GDPathMotion_Obstacle)
+ return JavaInit_NewGDPathMotion_Obstacle(javaObject, javaObject, objects, cost) }
+func JavaInit_NewGDPathMotion_Obstacle(this *GDPathMotion_Obstacle, javaSelf any, objects IBasicArrayList, cost float64) *GDPathMotion_Obstacle {
+objects = JavaDesktopDynamic(objects)
+
+GDPathMotion_EnsureInitialized()
+
+        
         this.initFields()
             this.Objects = objects
             this.Cost = cost
@@ -496,7 +570,12 @@ func (this *GDPathMotion_Node) initFields() {
     
 
     func NewGDPathMotion_Node(id int, score float64) *GDPathMotion_Node {
-        this := &GDPathMotion_Node{}
+javaObject := new(GDPathMotion_Node)
+ return JavaInit_NewGDPathMotion_Node(javaObject, javaObject, id, score) }
+func JavaInit_NewGDPathMotion_Node(this *GDPathMotion_Node, javaSelf any, id int, score float64) *GDPathMotion_Node {
+GDPathMotion_EnsureInitialized()
+
+        
         this.initFields()
             this.Id = id
             this.Score = score
@@ -539,7 +618,14 @@ func (this *Route) initFields() {
     
 
     func NewRoute(anyType IGDObject, x int, y int) *Route {
-        this := &Route{}
+anyType = JavaDesktopDynamic(anyType)
+
+javaObject := new(Route)
+ return JavaInit_NewRoute(javaObject, javaObject, anyType, x, y) }
+func JavaInit_NewRoute(this *Route, javaSelf any, anyType IGDObject, x int, y int) *Route {
+anyType = JavaDesktopDynamic(anyType)
+
+        
         this.initFields()
             this.X = float64(anyType.X())
             this.Y = float64(anyType.Y())
@@ -549,3 +635,15 @@ func (this *Route) initFields() {
         return this
     }
 
+
+var GDPathMotion_classInit JavaClassInit
+func GDPathMotion_EnsureInitialized() {
+GDPathMotion_classInit.Ensure(func() {
+GDPathMotion_GRID = NewGDPathMotion_Anonymous1()
+GDPathMotion_Factory = NewGDPathMotion_Anonymous2()
+GDPathMotion_EMPTY = NewGDPathMotion()
+})
+}
+func GDPathMotion_GRID_Access() *Navigation { GDPathMotion_EnsureInitialized(); return &GDPathMotion_GRID }
+func GDPathMotion_Factory_Access() *NavigationFactory { GDPathMotion_EnsureInitialized(); return &GDPathMotion_Factory }
+func GDPathMotion_EMPTY_Access() **GDPathMotion { GDPathMotion_EnsureInitialized(); return &GDPathMotion_EMPTY }

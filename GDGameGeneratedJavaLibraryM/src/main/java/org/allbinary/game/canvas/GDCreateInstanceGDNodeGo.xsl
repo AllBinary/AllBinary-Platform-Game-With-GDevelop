@@ -80,7 +80,7 @@ type GD0Game0CreateInstance struct {
     GdObjectsFactory *GD0GDObjectsFactory
 }
 
-var GD0Game0CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Game0CreateInstance_Instance any 
 
 func (this *GD0Game0CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -96,15 +96,22 @@ func (this *GD0Game0CreateInstance) initFields() {
 
 
 func GD0Game0CreateInstance_GetInstance() *GD0Game0CreateInstance {
-        if GD0Game0CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Game0CreateInstance_Instance = NewGD0Game0CreateInstance()
+GD0Game0CreateInstance_EnsureInitialized()
+
+        if (*GD0Game0CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Game0CreateInstance_Instance_Access()) = NewGD0Game0CreateInstance()
         }
-        return func() *GD0Game0CreateInstance { value := any(GD0Game0CreateInstance_Instance); if value == nil { var zero *GD0Game0CreateInstance; return zero }; return value.(*GD0Game0CreateInstance) }()
+        return func() *GD0Game0CreateInstance { value := any((*GD0Game0CreateInstance_Instance_Access())); if value == nil { var zero *GD0Game0CreateInstance; return zero }; return value.(*GD0Game0CreateInstance) }()
 }
 
 
 func NewGD0Game0CreateInstance() *GD0Game0CreateInstance {
-    this := &amp;GD0Game0CreateInstance{}
+javaObject := new(GD0Game0CreateInstance)
+ return JavaInit_NewGD0Game0CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD0Game0CreateInstance(this *GD0Game0CreateInstance, javaSelf any) *GD0Game0CreateInstance {
+GD0Game0CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -141,7 +148,7 @@ func (this *GD0Game0CreateInstance) Init(imageResources *GD0SpecialAnimationImag
                 Ship.CustomScale = customScale
                 var index int = this.Globals.ShipGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var ShipGDGameLayer IGDGameLayer = resources.ShipGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.SHIP_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Ship, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = ShipGDGameLayer
+                var ShipGDGameLayer IGDGameLayer = resources.ShipGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.SHIP_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Ship, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = ShipGDGameLayer
                 ShipGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.ShipGDGameLayerList.Add(ShipGDGameLayer)
                 this.Globals.ShipGDInstanceGDGameLayerList.Add(ShipGDGameLayer)
@@ -154,6 +161,14 @@ func (this *GD0Game0CreateInstance) Init(imageResources *GD0SpecialAnimationImag
         }
 }
 
+
+var GD0Game0CreateInstance_classInit JavaClassInit
+func GD0Game0CreateInstance_EnsureInitialized() {
+GD0Game0CreateInstance_classInit.Ensure(func() {
+GD0Game0CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Game0CreateInstance_Instance_Access() *any { GD0Game0CreateInstance_EnsureInitialized(); return &amp;GD0Game0CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -204,7 +219,7 @@ type GD0Game1CreateInstance struct {
     GdObjectsFactory *GD0GDObjectsFactory
 }
 
-var GD0Game1CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Game1CreateInstance_Instance any 
 
 func (this *GD0Game1CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -220,15 +235,22 @@ func (this *GD0Game1CreateInstance) initFields() {
 
 
 func GD0Game1CreateInstance_GetInstance() *GD0Game1CreateInstance {
-        if GD0Game1CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Game1CreateInstance_Instance = NewGD0Game1CreateInstance()
+GD0Game1CreateInstance_EnsureInitialized()
+
+        if (*GD0Game1CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Game1CreateInstance_Instance_Access()) = NewGD0Game1CreateInstance()
         }
-        return func() *GD0Game1CreateInstance { value := any(GD0Game1CreateInstance_Instance); if value == nil { var zero *GD0Game1CreateInstance; return zero }; return value.(*GD0Game1CreateInstance) }()
+        return func() *GD0Game1CreateInstance { value := any((*GD0Game1CreateInstance_Instance_Access())); if value == nil { var zero *GD0Game1CreateInstance; return zero }; return value.(*GD0Game1CreateInstance) }()
 }
 
 
 func NewGD0Game1CreateInstance() *GD0Game1CreateInstance {
-    this := &amp;GD0Game1CreateInstance{}
+javaObject := new(GD0Game1CreateInstance)
+ return JavaInit_NewGD0Game1CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD0Game1CreateInstance(this *GD0Game1CreateInstance, javaSelf any) *GD0Game1CreateInstance {
+GD0Game1CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -265,7 +287,7 @@ func (this *GD0Game1CreateInstance) Init(imageResources *GD0SpecialAnimationImag
                 Left.CustomScale = customScale
                 var index int = this.Globals.LeftGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var LeftGDGameLayer IGDGameLayer = resources.LeftGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.LEFT_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Left, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = LeftGDGameLayer
+                var LeftGDGameLayer IGDGameLayer = resources.LeftGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.LEFT_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Left, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = LeftGDGameLayer
                 LeftGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.LeftGDGameLayerList.Add(LeftGDGameLayer)
                 this.Globals.LeftGDInstanceGDGameLayerList.Add(LeftGDGameLayer)
@@ -278,6 +300,14 @@ func (this *GD0Game1CreateInstance) Init(imageResources *GD0SpecialAnimationImag
         }
 }
 
+
+var GD0Game1CreateInstance_classInit JavaClassInit
+func GD0Game1CreateInstance_EnsureInitialized() {
+GD0Game1CreateInstance_classInit.Ensure(func() {
+GD0Game1CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Game1CreateInstance_Instance_Access() *any { GD0Game1CreateInstance_EnsureInitialized(); return &amp;GD0Game1CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -328,7 +358,7 @@ type GD0Game2CreateInstance struct {
     GdObjectsFactory *GD0GDObjectsFactory
 }
 
-var GD0Game2CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Game2CreateInstance_Instance any 
 
 func (this *GD0Game2CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -344,15 +374,22 @@ func (this *GD0Game2CreateInstance) initFields() {
 
 
 func GD0Game2CreateInstance_GetInstance() *GD0Game2CreateInstance {
-        if GD0Game2CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Game2CreateInstance_Instance = NewGD0Game2CreateInstance()
+GD0Game2CreateInstance_EnsureInitialized()
+
+        if (*GD0Game2CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Game2CreateInstance_Instance_Access()) = NewGD0Game2CreateInstance()
         }
-        return func() *GD0Game2CreateInstance { value := any(GD0Game2CreateInstance_Instance); if value == nil { var zero *GD0Game2CreateInstance; return zero }; return value.(*GD0Game2CreateInstance) }()
+        return func() *GD0Game2CreateInstance { value := any((*GD0Game2CreateInstance_Instance_Access())); if value == nil { var zero *GD0Game2CreateInstance; return zero }; return value.(*GD0Game2CreateInstance) }()
 }
 
 
 func NewGD0Game2CreateInstance() *GD0Game2CreateInstance {
-    this := &amp;GD0Game2CreateInstance{}
+javaObject := new(GD0Game2CreateInstance)
+ return JavaInit_NewGD0Game2CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD0Game2CreateInstance(this *GD0Game2CreateInstance, javaSelf any) *GD0Game2CreateInstance {
+GD0Game2CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -389,7 +426,7 @@ func (this *GD0Game2CreateInstance) Init(imageResources *GD0SpecialAnimationImag
                 Right.CustomScale = customScale
                 var index int = this.Globals.RightGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var RightGDGameLayer IGDGameLayer = resources.RightGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.RIGHT_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Right, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = RightGDGameLayer
+                var RightGDGameLayer IGDGameLayer = resources.RightGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.RIGHT_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Right, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = RightGDGameLayer
                 RightGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.RightGDGameLayerList.Add(RightGDGameLayer)
                 this.Globals.RightGDInstanceGDGameLayerList.Add(RightGDGameLayer)
@@ -402,6 +439,14 @@ func (this *GD0Game2CreateInstance) Init(imageResources *GD0SpecialAnimationImag
         }
 }
 
+
+var GD0Game2CreateInstance_classInit JavaClassInit
+func GD0Game2CreateInstance_EnsureInitialized() {
+GD0Game2CreateInstance_classInit.Ensure(func() {
+GD0Game2CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Game2CreateInstance_Instance_Access() *any { GD0Game2CreateInstance_EnsureInitialized(); return &amp;GD0Game2CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -452,7 +497,7 @@ type GD0Game3CreateInstance struct {
     GdObjectsFactory *GD0GDObjectsFactory
 }
 
-var GD0Game3CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Game3CreateInstance_Instance any 
 
 func (this *GD0Game3CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -468,15 +513,22 @@ func (this *GD0Game3CreateInstance) initFields() {
 
 
 func GD0Game3CreateInstance_GetInstance() *GD0Game3CreateInstance {
-        if GD0Game3CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Game3CreateInstance_Instance = NewGD0Game3CreateInstance()
+GD0Game3CreateInstance_EnsureInitialized()
+
+        if (*GD0Game3CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Game3CreateInstance_Instance_Access()) = NewGD0Game3CreateInstance()
         }
-        return func() *GD0Game3CreateInstance { value := any(GD0Game3CreateInstance_Instance); if value == nil { var zero *GD0Game3CreateInstance; return zero }; return value.(*GD0Game3CreateInstance) }()
+        return func() *GD0Game3CreateInstance { value := any((*GD0Game3CreateInstance_Instance_Access())); if value == nil { var zero *GD0Game3CreateInstance; return zero }; return value.(*GD0Game3CreateInstance) }()
 }
 
 
 func NewGD0Game3CreateInstance() *GD0Game3CreateInstance {
-    this := &amp;GD0Game3CreateInstance{}
+javaObject := new(GD0Game3CreateInstance)
+ return JavaInit_NewGD0Game3CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD0Game3CreateInstance(this *GD0Game3CreateInstance, javaSelf any) *GD0Game3CreateInstance {
+GD0Game3CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -513,7 +565,7 @@ func (this *GD0Game3CreateInstance) Init(imageResources *GD0SpecialAnimationImag
                 Fire.CustomScale = customScale
                 var index int = this.Globals.FireGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var FireGDGameLayer IGDGameLayer = resources.FireGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.FIRE_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Fire, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = FireGDGameLayer
+                var FireGDGameLayer IGDGameLayer = resources.FireGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.FIRE_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Fire, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = FireGDGameLayer
                 FireGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.FireGDGameLayerList.Add(FireGDGameLayer)
                 this.Globals.FireGDInstanceGDGameLayerList.Add(FireGDGameLayer)
@@ -526,6 +578,14 @@ func (this *GD0Game3CreateInstance) Init(imageResources *GD0SpecialAnimationImag
         }
 }
 
+
+var GD0Game3CreateInstance_classInit JavaClassInit
+func GD0Game3CreateInstance_EnsureInitialized() {
+GD0Game3CreateInstance_classInit.Ensure(func() {
+GD0Game3CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Game3CreateInstance_Instance_Access() *any { GD0Game3CreateInstance_EnsureInitialized(); return &amp;GD0Game3CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -576,7 +636,7 @@ type GD0Game4CreateInstance struct {
     GdObjectsFactory *GD0GDObjectsFactory
 }
 
-var GD0Game4CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Game4CreateInstance_Instance any 
 
 func (this *GD0Game4CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -592,15 +652,22 @@ func (this *GD0Game4CreateInstance) initFields() {
 
 
 func GD0Game4CreateInstance_GetInstance() *GD0Game4CreateInstance {
-        if GD0Game4CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Game4CreateInstance_Instance = NewGD0Game4CreateInstance()
+GD0Game4CreateInstance_EnsureInitialized()
+
+        if (*GD0Game4CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Game4CreateInstance_Instance_Access()) = NewGD0Game4CreateInstance()
         }
-        return func() *GD0Game4CreateInstance { value := any(GD0Game4CreateInstance_Instance); if value == nil { var zero *GD0Game4CreateInstance; return zero }; return value.(*GD0Game4CreateInstance) }()
+        return func() *GD0Game4CreateInstance { value := any((*GD0Game4CreateInstance_Instance_Access())); if value == nil { var zero *GD0Game4CreateInstance; return zero }; return value.(*GD0Game4CreateInstance) }()
 }
 
 
 func NewGD0Game4CreateInstance() *GD0Game4CreateInstance {
-    this := &amp;GD0Game4CreateInstance{}
+javaObject := new(GD0Game4CreateInstance)
+ return JavaInit_NewGD0Game4CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD0Game4CreateInstance(this *GD0Game4CreateInstance, javaSelf any) *GD0Game4CreateInstance {
+GD0Game4CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -637,7 +704,7 @@ func (this *GD0Game4CreateInstance) Init(imageResources *GD0SpecialAnimationImag
                 Count.CustomScale = customScale
                 var index int = this.Globals.CountGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var CountGDGameLayer IGDGameLayer = resources.CountGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.COUNT_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Count, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = CountGDGameLayer
+                var CountGDGameLayer IGDGameLayer = resources.CountGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.COUNT_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Count, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = CountGDGameLayer
                 CountGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.CountGDGameLayerList.Add(CountGDGameLayer)
                 this.Globals.CountGDInstanceGDGameLayerList.Add(CountGDGameLayer)
@@ -650,6 +717,14 @@ func (this *GD0Game4CreateInstance) Init(imageResources *GD0SpecialAnimationImag
         }
 }
 
+
+var GD0Game4CreateInstance_classInit JavaClassInit
+func GD0Game4CreateInstance_EnsureInitialized() {
+GD0Game4CreateInstance_classInit.Ensure(func() {
+GD0Game4CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Game4CreateInstance_Instance_Access() *any { GD0Game4CreateInstance_EnsureInitialized(); return &amp;GD0Game4CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -700,7 +775,7 @@ type GD0Game5CreateInstance struct {
     GdObjectsFactory *GD0GDObjectsFactory
 }
 
-var GD0Game5CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Game5CreateInstance_Instance any 
 
 func (this *GD0Game5CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -716,15 +791,22 @@ func (this *GD0Game5CreateInstance) initFields() {
 
 
 func GD0Game5CreateInstance_GetInstance() *GD0Game5CreateInstance {
-        if GD0Game5CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Game5CreateInstance_Instance = NewGD0Game5CreateInstance()
+GD0Game5CreateInstance_EnsureInitialized()
+
+        if (*GD0Game5CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Game5CreateInstance_Instance_Access()) = NewGD0Game5CreateInstance()
         }
-        return func() *GD0Game5CreateInstance { value := any(GD0Game5CreateInstance_Instance); if value == nil { var zero *GD0Game5CreateInstance; return zero }; return value.(*GD0Game5CreateInstance) }()
+        return func() *GD0Game5CreateInstance { value := any((*GD0Game5CreateInstance_Instance_Access())); if value == nil { var zero *GD0Game5CreateInstance; return zero }; return value.(*GD0Game5CreateInstance) }()
 }
 
 
 func NewGD0Game5CreateInstance() *GD0Game5CreateInstance {
-    this := &amp;GD0Game5CreateInstance{}
+javaObject := new(GD0Game5CreateInstance)
+ return JavaInit_NewGD0Game5CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD0Game5CreateInstance(this *GD0Game5CreateInstance, javaSelf any) *GD0Game5CreateInstance {
+GD0Game5CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -761,7 +843,7 @@ func (this *GD0Game5CreateInstance) Init(imageResources *GD0SpecialAnimationImag
                 ScoreNUM.CustomScale = customScale
                 var index int = this.Globals.ScoreNUMGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var ScoreNUMGDGameLayer IGDGameLayer = resources.ScoreNUMGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.SCORENUM_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), ScoreNUM, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = ScoreNUMGDGameLayer
+                var ScoreNUMGDGameLayer IGDGameLayer = resources.ScoreNUMGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.SCORENUM_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), ScoreNUM, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = ScoreNUMGDGameLayer
                 ScoreNUMGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.ScoreNUMGDGameLayerList.Add(ScoreNUMGDGameLayer)
                 this.Globals.ScoreNUMGDInstanceGDGameLayerList.Add(ScoreNUMGDGameLayer)
@@ -774,6 +856,14 @@ func (this *GD0Game5CreateInstance) Init(imageResources *GD0SpecialAnimationImag
         }
 }
 
+
+var GD0Game5CreateInstance_classInit JavaClassInit
+func GD0Game5CreateInstance_EnsureInitialized() {
+GD0Game5CreateInstance_classInit.Ensure(func() {
+GD0Game5CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Game5CreateInstance_Instance_Access() *any { GD0Game5CreateInstance_EnsureInitialized(); return &amp;GD0Game5CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -824,7 +914,7 @@ type GD0Game6CreateInstance struct {
     GdObjectsFactory *GD0GDObjectsFactory
 }
 
-var GD0Game6CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Game6CreateInstance_Instance any 
 
 func (this *GD0Game6CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -840,15 +930,22 @@ func (this *GD0Game6CreateInstance) initFields() {
 
 
 func GD0Game6CreateInstance_GetInstance() *GD0Game6CreateInstance {
-        if GD0Game6CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Game6CreateInstance_Instance = NewGD0Game6CreateInstance()
+GD0Game6CreateInstance_EnsureInitialized()
+
+        if (*GD0Game6CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Game6CreateInstance_Instance_Access()) = NewGD0Game6CreateInstance()
         }
-        return func() *GD0Game6CreateInstance { value := any(GD0Game6CreateInstance_Instance); if value == nil { var zero *GD0Game6CreateInstance; return zero }; return value.(*GD0Game6CreateInstance) }()
+        return func() *GD0Game6CreateInstance { value := any((*GD0Game6CreateInstance_Instance_Access())); if value == nil { var zero *GD0Game6CreateInstance; return zero }; return value.(*GD0Game6CreateInstance) }()
 }
 
 
 func NewGD0Game6CreateInstance() *GD0Game6CreateInstance {
-    this := &amp;GD0Game6CreateInstance{}
+javaObject := new(GD0Game6CreateInstance)
+ return JavaInit_NewGD0Game6CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD0Game6CreateInstance(this *GD0Game6CreateInstance, javaSelf any) *GD0Game6CreateInstance {
+GD0Game6CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -885,7 +982,7 @@ func (this *GD0Game6CreateInstance) Init(imageResources *GD0SpecialAnimationImag
                 ScoreTEXT.CustomScale = customScale
                 var index int = this.Globals.ScoreTEXTGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var ScoreTEXTGDGameLayer IGDGameLayer = resources.ScoreTEXTGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.SCORETEXT_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), ScoreTEXT, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = ScoreTEXTGDGameLayer
+                var ScoreTEXTGDGameLayer IGDGameLayer = resources.ScoreTEXTGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.SCORETEXT_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), ScoreTEXT, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = ScoreTEXTGDGameLayer
                 ScoreTEXTGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.ScoreTEXTGDGameLayerList.Add(ScoreTEXTGDGameLayer)
                 this.Globals.ScoreTEXTGDInstanceGDGameLayerList.Add(ScoreTEXTGDGameLayer)
@@ -898,6 +995,14 @@ func (this *GD0Game6CreateInstance) Init(imageResources *GD0SpecialAnimationImag
         }
 }
 
+
+var GD0Game6CreateInstance_classInit JavaClassInit
+func GD0Game6CreateInstance_EnsureInitialized() {
+GD0Game6CreateInstance_classInit.Ensure(func() {
+GD0Game6CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Game6CreateInstance_Instance_Access() *any { GD0Game6CreateInstance_EnsureInitialized(); return &amp;GD0Game6CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -948,7 +1053,7 @@ type GD0Game7CreateInstance struct {
     GdObjectsFactory *GD0GDObjectsFactory
 }
 
-var GD0Game7CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Game7CreateInstance_Instance any 
 
 func (this *GD0Game7CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -964,15 +1069,22 @@ func (this *GD0Game7CreateInstance) initFields() {
 
 
 func GD0Game7CreateInstance_GetInstance() *GD0Game7CreateInstance {
-        if GD0Game7CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Game7CreateInstance_Instance = NewGD0Game7CreateInstance()
+GD0Game7CreateInstance_EnsureInitialized()
+
+        if (*GD0Game7CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Game7CreateInstance_Instance_Access()) = NewGD0Game7CreateInstance()
         }
-        return func() *GD0Game7CreateInstance { value := any(GD0Game7CreateInstance_Instance); if value == nil { var zero *GD0Game7CreateInstance; return zero }; return value.(*GD0Game7CreateInstance) }()
+        return func() *GD0Game7CreateInstance { value := any((*GD0Game7CreateInstance_Instance_Access())); if value == nil { var zero *GD0Game7CreateInstance; return zero }; return value.(*GD0Game7CreateInstance) }()
 }
 
 
 func NewGD0Game7CreateInstance() *GD0Game7CreateInstance {
-    this := &amp;GD0Game7CreateInstance{}
+javaObject := new(GD0Game7CreateInstance)
+ return JavaInit_NewGD0Game7CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD0Game7CreateInstance(this *GD0Game7CreateInstance, javaSelf any) *GD0Game7CreateInstance {
+GD0Game7CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -1009,7 +1121,7 @@ func (this *GD0Game7CreateInstance) Init(imageResources *GD0SpecialAnimationImag
                 BombTextNUM.CustomScale = customScale
                 var index int = this.Globals.BombTextNUMGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var BombTextNUMGDGameLayer IGDGameLayer = resources.BombTextNUMGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BOMBTEXTNUM_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), BombTextNUM, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = BombTextNUMGDGameLayer
+                var BombTextNUMGDGameLayer IGDGameLayer = resources.BombTextNUMGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.BOMBTEXTNUM_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), BombTextNUM, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = BombTextNUMGDGameLayer
                 BombTextNUMGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.BombTextNUMGDGameLayerList.Add(BombTextNUMGDGameLayer)
                 this.Globals.BombTextNUMGDInstanceGDGameLayerList.Add(BombTextNUMGDGameLayer)
@@ -1022,6 +1134,14 @@ func (this *GD0Game7CreateInstance) Init(imageResources *GD0SpecialAnimationImag
         }
 }
 
+
+var GD0Game7CreateInstance_classInit JavaClassInit
+func GD0Game7CreateInstance_EnsureInitialized() {
+GD0Game7CreateInstance_classInit.Ensure(func() {
+GD0Game7CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Game7CreateInstance_Instance_Access() *any { GD0Game7CreateInstance_EnsureInitialized(); return &amp;GD0Game7CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -1072,7 +1192,7 @@ type GD0Game8CreateInstance struct {
     GdObjectsFactory *GD0GDObjectsFactory
 }
 
-var GD0Game8CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Game8CreateInstance_Instance any 
 
 func (this *GD0Game8CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -1088,15 +1208,22 @@ func (this *GD0Game8CreateInstance) initFields() {
 
 
 func GD0Game8CreateInstance_GetInstance() *GD0Game8CreateInstance {
-        if GD0Game8CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Game8CreateInstance_Instance = NewGD0Game8CreateInstance()
+GD0Game8CreateInstance_EnsureInitialized()
+
+        if (*GD0Game8CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Game8CreateInstance_Instance_Access()) = NewGD0Game8CreateInstance()
         }
-        return func() *GD0Game8CreateInstance { value := any(GD0Game8CreateInstance_Instance); if value == nil { var zero *GD0Game8CreateInstance; return zero }; return value.(*GD0Game8CreateInstance) }()
+        return func() *GD0Game8CreateInstance { value := any((*GD0Game8CreateInstance_Instance_Access())); if value == nil { var zero *GD0Game8CreateInstance; return zero }; return value.(*GD0Game8CreateInstance) }()
 }
 
 
 func NewGD0Game8CreateInstance() *GD0Game8CreateInstance {
-    this := &amp;GD0Game8CreateInstance{}
+javaObject := new(GD0Game8CreateInstance)
+ return JavaInit_NewGD0Game8CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD0Game8CreateInstance(this *GD0Game8CreateInstance, javaSelf any) *GD0Game8CreateInstance {
+GD0Game8CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -1133,7 +1260,7 @@ func (this *GD0Game8CreateInstance) Init(imageResources *GD0SpecialAnimationImag
                 Background.CustomScale = customScale
                 var index int = this.Globals.BackgroundGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var BackgroundGDGameLayer IGDGameLayer = resources.BackgroundGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BACKGROUND_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Background, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = BackgroundGDGameLayer
+                var BackgroundGDGameLayer IGDGameLayer = resources.BackgroundGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.BACKGROUND_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Background, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = BackgroundGDGameLayer
                 BackgroundGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.BackgroundGDGameLayerList.Add(BackgroundGDGameLayer)
                 this.Globals.BackgroundGDInstanceGDGameLayerList.Add(BackgroundGDGameLayer)
@@ -1146,6 +1273,14 @@ func (this *GD0Game8CreateInstance) Init(imageResources *GD0SpecialAnimationImag
         }
 }
 
+
+var GD0Game8CreateInstance_classInit JavaClassInit
+func GD0Game8CreateInstance_EnsureInitialized() {
+GD0Game8CreateInstance_classInit.Ensure(func() {
+GD0Game8CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Game8CreateInstance_Instance_Access() *any { GD0Game8CreateInstance_EnsureInitialized(); return &amp;GD0Game8CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -1196,7 +1331,7 @@ type GD1Game0CreateInstance struct {
     GdObjectsFactory *GD1GDObjectsFactory
 }
 
-var GD1Game0CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1Game0CreateInstance_Instance any 
 
 func (this *GD1Game0CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -1212,15 +1347,22 @@ func (this *GD1Game0CreateInstance) initFields() {
 
 
 func GD1Game0CreateInstance_GetInstance() *GD1Game0CreateInstance {
-        if GD1Game0CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1Game0CreateInstance_Instance = NewGD1Game0CreateInstance()
+GD1Game0CreateInstance_EnsureInitialized()
+
+        if (*GD1Game0CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1Game0CreateInstance_Instance_Access()) = NewGD1Game0CreateInstance()
         }
-        return func() *GD1Game0CreateInstance { value := any(GD1Game0CreateInstance_Instance); if value == nil { var zero *GD1Game0CreateInstance; return zero }; return value.(*GD1Game0CreateInstance) }()
+        return func() *GD1Game0CreateInstance { value := any((*GD1Game0CreateInstance_Instance_Access())); if value == nil { var zero *GD1Game0CreateInstance; return zero }; return value.(*GD1Game0CreateInstance) }()
 }
 
 
 func NewGD1Game0CreateInstance() *GD1Game0CreateInstance {
-    this := &amp;GD1Game0CreateInstance{}
+javaObject := new(GD1Game0CreateInstance)
+ return JavaInit_NewGD1Game0CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD1Game0CreateInstance(this *GD1Game0CreateInstance, javaSelf any) *GD1Game0CreateInstance {
+GD1Game0CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -1257,7 +1399,7 @@ func (this *GD1Game0CreateInstance) Init(imageResources *GD1SpecialAnimationImag
                 Title.CustomScale = customScale
                 var index int = this.Globals.TitleGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var TitleGDGameLayer IGDGameLayer = resources.TitleGDGameLayerFactory.Create(1, fmt.Sprint(stringBuilder.Append(this.Globals.TITLE_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Title, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = TitleGDGameLayer
+                var TitleGDGameLayer IGDGameLayer = resources.TitleGDGameLayerFactory.Create(1, JavaDesktopString(stringBuilder.Append(this.Globals.TITLE_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Title, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = TitleGDGameLayer
                 TitleGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.TitleGDGameLayerList.Add(TitleGDGameLayer)
                 this.Globals.TitleGDInstanceGDGameLayerList.Add(TitleGDGameLayer)
@@ -1270,6 +1412,14 @@ func (this *GD1Game0CreateInstance) Init(imageResources *GD1SpecialAnimationImag
         }
 }
 
+
+var GD1Game0CreateInstance_classInit JavaClassInit
+func GD1Game0CreateInstance_EnsureInitialized() {
+GD1Game0CreateInstance_classInit.Ensure(func() {
+GD1Game0CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1Game0CreateInstance_Instance_Access() *any { GD1Game0CreateInstance_EnsureInitialized(); return &amp;GD1Game0CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -1320,7 +1470,7 @@ type GD1Game1CreateInstance struct {
     GdObjectsFactory *GD1GDObjectsFactory
 }
 
-var GD1Game1CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1Game1CreateInstance_Instance any 
 
 func (this *GD1Game1CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -1336,15 +1486,22 @@ func (this *GD1Game1CreateInstance) initFields() {
 
 
 func GD1Game1CreateInstance_GetInstance() *GD1Game1CreateInstance {
-        if GD1Game1CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1Game1CreateInstance_Instance = NewGD1Game1CreateInstance()
+GD1Game1CreateInstance_EnsureInitialized()
+
+        if (*GD1Game1CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1Game1CreateInstance_Instance_Access()) = NewGD1Game1CreateInstance()
         }
-        return func() *GD1Game1CreateInstance { value := any(GD1Game1CreateInstance_Instance); if value == nil { var zero *GD1Game1CreateInstance; return zero }; return value.(*GD1Game1CreateInstance) }()
+        return func() *GD1Game1CreateInstance { value := any((*GD1Game1CreateInstance_Instance_Access())); if value == nil { var zero *GD1Game1CreateInstance; return zero }; return value.(*GD1Game1CreateInstance) }()
 }
 
 
 func NewGD1Game1CreateInstance() *GD1Game1CreateInstance {
-    this := &amp;GD1Game1CreateInstance{}
+javaObject := new(GD1Game1CreateInstance)
+ return JavaInit_NewGD1Game1CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD1Game1CreateInstance(this *GD1Game1CreateInstance, javaSelf any) *GD1Game1CreateInstance {
+GD1Game1CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -1381,7 +1538,7 @@ func (this *GD1Game1CreateInstance) Init(imageResources *GD1SpecialAnimationImag
                 Instruction2.CustomScale = customScale
                 var index int = this.Globals.Instruction2GDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var Instruction2GDGameLayer IGDGameLayer = resources.Instruction2GDGameLayerFactory.Create(1, fmt.Sprint(stringBuilder.Append(this.Globals.INSTRUCTION2_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Instruction2, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = Instruction2GDGameLayer
+                var Instruction2GDGameLayer IGDGameLayer = resources.Instruction2GDGameLayerFactory.Create(1, JavaDesktopString(stringBuilder.Append(this.Globals.INSTRUCTION2_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Instruction2, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = Instruction2GDGameLayer
                 Instruction2GDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.Instruction2GDGameLayerList.Add(Instruction2GDGameLayer)
                 this.Globals.Instruction2GDInstanceGDGameLayerList.Add(Instruction2GDGameLayer)
@@ -1394,6 +1551,14 @@ func (this *GD1Game1CreateInstance) Init(imageResources *GD1SpecialAnimationImag
         }
 }
 
+
+var GD1Game1CreateInstance_classInit JavaClassInit
+func GD1Game1CreateInstance_EnsureInitialized() {
+GD1Game1CreateInstance_classInit.Ensure(func() {
+GD1Game1CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1Game1CreateInstance_Instance_Access() *any { GD1Game1CreateInstance_EnsureInitialized(); return &amp;GD1Game1CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -1444,7 +1609,7 @@ type GD1Game2CreateInstance struct {
     GdObjectsFactory *GD1GDObjectsFactory
 }
 
-var GD1Game2CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1Game2CreateInstance_Instance any 
 
 func (this *GD1Game2CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -1460,15 +1625,22 @@ func (this *GD1Game2CreateInstance) initFields() {
 
 
 func GD1Game2CreateInstance_GetInstance() *GD1Game2CreateInstance {
-        if GD1Game2CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1Game2CreateInstance_Instance = NewGD1Game2CreateInstance()
+GD1Game2CreateInstance_EnsureInitialized()
+
+        if (*GD1Game2CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1Game2CreateInstance_Instance_Access()) = NewGD1Game2CreateInstance()
         }
-        return func() *GD1Game2CreateInstance { value := any(GD1Game2CreateInstance_Instance); if value == nil { var zero *GD1Game2CreateInstance; return zero }; return value.(*GD1Game2CreateInstance) }()
+        return func() *GD1Game2CreateInstance { value := any((*GD1Game2CreateInstance_Instance_Access())); if value == nil { var zero *GD1Game2CreateInstance; return zero }; return value.(*GD1Game2CreateInstance) }()
 }
 
 
 func NewGD1Game2CreateInstance() *GD1Game2CreateInstance {
-    this := &amp;GD1Game2CreateInstance{}
+javaObject := new(GD1Game2CreateInstance)
+ return JavaInit_NewGD1Game2CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD1Game2CreateInstance(this *GD1Game2CreateInstance, javaSelf any) *GD1Game2CreateInstance {
+GD1Game2CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -1505,7 +1677,7 @@ func (this *GD1Game2CreateInstance) Init(imageResources *GD1SpecialAnimationImag
                 Background.CustomScale = customScale
                 var index int = this.Globals.BackgroundGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var BackgroundGDGameLayer IGDGameLayer = resources.BackgroundGDGameLayerFactory.Create(1, fmt.Sprint(stringBuilder.Append(this.Globals.BACKGROUND_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Background, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = BackgroundGDGameLayer
+                var BackgroundGDGameLayer IGDGameLayer = resources.BackgroundGDGameLayerFactory.Create(1, JavaDesktopString(stringBuilder.Append(this.Globals.BACKGROUND_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Background, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = BackgroundGDGameLayer
                 BackgroundGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.BackgroundGDGameLayerList.Add(BackgroundGDGameLayer)
                 this.Globals.BackgroundGDInstanceGDGameLayerList.Add(BackgroundGDGameLayer)
@@ -1518,6 +1690,14 @@ func (this *GD1Game2CreateInstance) Init(imageResources *GD1SpecialAnimationImag
         }
 }
 
+
+var GD1Game2CreateInstance_classInit JavaClassInit
+func GD1Game2CreateInstance_EnsureInitialized() {
+GD1Game2CreateInstance_classInit.Ensure(func() {
+GD1Game2CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1Game2CreateInstance_Instance_Access() *any { GD1Game2CreateInstance_EnsureInitialized(); return &amp;GD1Game2CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -1568,7 +1748,7 @@ type GD1Game3CreateInstance struct {
     GdObjectsFactory *GD1GDObjectsFactory
 }
 
-var GD1Game3CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1Game3CreateInstance_Instance any 
 
 func (this *GD1Game3CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -1584,15 +1764,22 @@ func (this *GD1Game3CreateInstance) initFields() {
 
 
 func GD1Game3CreateInstance_GetInstance() *GD1Game3CreateInstance {
-        if GD1Game3CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1Game3CreateInstance_Instance = NewGD1Game3CreateInstance()
+GD1Game3CreateInstance_EnsureInitialized()
+
+        if (*GD1Game3CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1Game3CreateInstance_Instance_Access()) = NewGD1Game3CreateInstance()
         }
-        return func() *GD1Game3CreateInstance { value := any(GD1Game3CreateInstance_Instance); if value == nil { var zero *GD1Game3CreateInstance; return zero }; return value.(*GD1Game3CreateInstance) }()
+        return func() *GD1Game3CreateInstance { value := any((*GD1Game3CreateInstance_Instance_Access())); if value == nil { var zero *GD1Game3CreateInstance; return zero }; return value.(*GD1Game3CreateInstance) }()
 }
 
 
 func NewGD1Game3CreateInstance() *GD1Game3CreateInstance {
-    this := &amp;GD1Game3CreateInstance{}
+javaObject := new(GD1Game3CreateInstance)
+ return JavaInit_NewGD1Game3CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD1Game3CreateInstance(this *GD1Game3CreateInstance, javaSelf any) *GD1Game3CreateInstance {
+GD1Game3CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -1629,7 +1816,7 @@ func (this *GD1Game3CreateInstance) Init(imageResources *GD1SpecialAnimationImag
                 Instruction1.CustomScale = customScale
                 var index int = this.Globals.Instruction1GDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var Instruction1GDGameLayer IGDGameLayer = resources.Instruction1GDGameLayerFactory.Create(1, fmt.Sprint(stringBuilder.Append(this.Globals.INSTRUCTION1_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Instruction1, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = Instruction1GDGameLayer
+                var Instruction1GDGameLayer IGDGameLayer = resources.Instruction1GDGameLayerFactory.Create(1, JavaDesktopString(stringBuilder.Append(this.Globals.INSTRUCTION1_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Instruction1, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = Instruction1GDGameLayer
                 Instruction1GDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.Instruction1GDGameLayerList.Add(Instruction1GDGameLayer)
                 this.Globals.Instruction1GDInstanceGDGameLayerList.Add(Instruction1GDGameLayer)
@@ -1642,6 +1829,14 @@ func (this *GD1Game3CreateInstance) Init(imageResources *GD1SpecialAnimationImag
         }
 }
 
+
+var GD1Game3CreateInstance_classInit JavaClassInit
+func GD1Game3CreateInstance_EnsureInitialized() {
+GD1Game3CreateInstance_classInit.Ensure(func() {
+GD1Game3CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1Game3CreateInstance_Instance_Access() *any { GD1Game3CreateInstance_EnsureInitialized(); return &amp;GD1Game3CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -1692,7 +1887,7 @@ type GD1Game4CreateInstance struct {
     GdObjectsFactory *GD1GDObjectsFactory
 }
 
-var GD1Game4CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1Game4CreateInstance_Instance any 
 
 func (this *GD1Game4CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -1708,15 +1903,22 @@ func (this *GD1Game4CreateInstance) initFields() {
 
 
 func GD1Game4CreateInstance_GetInstance() *GD1Game4CreateInstance {
-        if GD1Game4CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1Game4CreateInstance_Instance = NewGD1Game4CreateInstance()
+GD1Game4CreateInstance_EnsureInitialized()
+
+        if (*GD1Game4CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1Game4CreateInstance_Instance_Access()) = NewGD1Game4CreateInstance()
         }
-        return func() *GD1Game4CreateInstance { value := any(GD1Game4CreateInstance_Instance); if value == nil { var zero *GD1Game4CreateInstance; return zero }; return value.(*GD1Game4CreateInstance) }()
+        return func() *GD1Game4CreateInstance { value := any((*GD1Game4CreateInstance_Instance_Access())); if value == nil { var zero *GD1Game4CreateInstance; return zero }; return value.(*GD1Game4CreateInstance) }()
 }
 
 
 func NewGD1Game4CreateInstance() *GD1Game4CreateInstance {
-    this := &amp;GD1Game4CreateInstance{}
+javaObject := new(GD1Game4CreateInstance)
+ return JavaInit_NewGD1Game4CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD1Game4CreateInstance(this *GD1Game4CreateInstance, javaSelf any) *GD1Game4CreateInstance {
+GD1Game4CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -1753,7 +1955,7 @@ func (this *GD1Game4CreateInstance) Init(imageResources *GD1SpecialAnimationImag
                 Instruction1b.CustomScale = customScale
                 var index int = this.Globals.Instruction1bGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var Instruction1bGDGameLayer IGDGameLayer = resources.Instruction1bGDGameLayerFactory.Create(1, fmt.Sprint(stringBuilder.Append(this.Globals.INSTRUCTION1B_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Instruction1b, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = Instruction1bGDGameLayer
+                var Instruction1bGDGameLayer IGDGameLayer = resources.Instruction1bGDGameLayerFactory.Create(1, JavaDesktopString(stringBuilder.Append(this.Globals.INSTRUCTION1B_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Instruction1b, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = Instruction1bGDGameLayer
                 Instruction1bGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.Instruction1bGDGameLayerList.Add(Instruction1bGDGameLayer)
                 this.Globals.Instruction1bGDInstanceGDGameLayerList.Add(Instruction1bGDGameLayer)
@@ -1766,6 +1968,14 @@ func (this *GD1Game4CreateInstance) Init(imageResources *GD1SpecialAnimationImag
         }
 }
 
+
+var GD1Game4CreateInstance_classInit JavaClassInit
+func GD1Game4CreateInstance_EnsureInitialized() {
+GD1Game4CreateInstance_classInit.Ensure(func() {
+GD1Game4CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1Game4CreateInstance_Instance_Access() *any { GD1Game4CreateInstance_EnsureInitialized(); return &amp;GD1Game4CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

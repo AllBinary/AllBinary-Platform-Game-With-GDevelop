@@ -64,7 +64,10 @@ func (this *GDTurret) initFields() {
 
 
 func NewGDTurret(name string, minimum float64, maximum float64, speedMax float64, acceleration float64, deceleration float64, rotate bool) *GDTurret {
-    this := &GDTurret{}
+javaObject := new(GDTurret)
+ return JavaInit_NewGDTurret(javaObject, javaObject, name, minimum, maximum, speedMax, acceleration, deceleration, rotate) }
+func JavaInit_NewGDTurret(this *GDTurret, javaSelf any, name string, minimum float64, maximum float64, speedMax float64, acceleration float64, deceleration float64, rotate bool) *GDTurret {
+    
     this.initFields()
         this.Name = name
         this.Minimum = minimum
@@ -96,6 +99,8 @@ func (this *GDTurret) Limit(value float64) float64 {
 
 
 func (this *GDTurret) Target(anyType IGDObject, x float64, y float64) float64 {
+anyType = JavaDesktopDynamic(anyType)
+
         var direction float64 = (float64(math.Atan2(float64(y - float64(anyType.Y())), float64(x - float64(anyType.X())))) * 180 / math.Pi); _ = direction
         return this.Origin + GDTurret_Degrees(direction - this.Origin)
 }
@@ -122,6 +127,8 @@ func (this *GDTurret) MoveCounterClockwise() {
 
 
 func (this *GDTurret) MoveToward(anyType IGDObject, x float64, y float64, margin float64) {
+anyType = JavaDesktopDynamic(anyType)
+
         var target float64 = this.Target(anyType, x, y); _ = target
         if this.Minimum < this.Maximum {
             if this.AngleField > target + margin {
@@ -142,11 +149,15 @@ func (this *GDTurret) MoveToward(anyType IGDObject, x float64, y float64, margin
 
 
 func (this *GDTurret) AimToward(layer IGDGameLayer, x float64, y float64) {
+layer = JavaDesktopDynamic(layer)
+
         this.Aim(layer, this.Target(layer.GDGameLayer_().GdObject, x, y))
 }
 
 
 func (this *GDTurret) Aim(layer IGDGameLayer, value float64) {
+layer = JavaDesktopDynamic(layer)
+
         this.AngleField = this.Limit(value)
         if this.Rotate {
             layer.GDGameLayer_().GdObject.SetAngle(int16(this.AngleField), layer)
@@ -155,6 +166,8 @@ func (this *GDTurret) Aim(layer IGDGameLayer, value float64) {
 
 
 func (this *GDTurret) Step(layer IGDGameLayer, elapsedMillis int64) {
+layer = JavaDesktopDynamic(layer)
+
         var seconds float64 = float64(elapsedMillis) / 1000.0; _ = seconds
         if this.Clockwise == this.CounterClockwise {
             if this.Speed > 0.0 {

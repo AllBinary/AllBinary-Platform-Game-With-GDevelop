@@ -47,7 +47,10 @@ func (this *GDPositionTweens) initFields() {
 }
 
 func NewGDPositionTweens() *GDPositionTweens {
-    this := &GDPositionTweens{}
+javaObject := new(GDPositionTweens)
+ return JavaInit_NewGDPositionTweens(javaObject, javaObject) }
+func JavaInit_NewGDPositionTweens(this *GDPositionTweens, javaSelf any) *GDPositionTweens {
+    
     this.initFields()
     return this
 }
@@ -93,7 +96,7 @@ func GDPositionTweens_Eased(t float64, easing string) float64 {
 func (this *GDPositionTweens) StartCamera(state *GDInstructionState, name string, layer string, x float64, y float64, easing string, duration int64) {
         { // synchronized (this.LockObject)
             for i := int(this.CameraTransitions.Size() - 1); i >= 0; i-- {
-                var prior *CameraTransition = Java_CollectionValue[*CameraTransition](this.CameraTransitions.Get(i)); _ = prior
+                var prior *CameraTransition = func() *CameraTransition { value := any(this.CameraTransitions.Get(i)); if value == nil { var zero *CameraTransition; return zero }; return value.(*CameraTransition) }(); _ = prior
                 if (prior.Name == name) || (prior.Layer == layer) {
                     this.CameraTransitions.Remove(i)
                 }
@@ -108,9 +111,11 @@ func (this *GDPositionTweens) StartCamera(state *GDInstructionState, name string
 
 // throws Exception
 func (this *GDPositionTweens) StartSceneVariable(scene IGDSceneGlobals, variables *GDInstructionVariables, name string, path string, target float64, easing string, start int64, duration int64) {
+scene = JavaDesktopDynamic(scene)
+
         { // synchronized (this.LockObject)
             for index := int(this.SceneTransitions.Size() - 1); index >= 0; index-- {
-                if Java_Equals(this.SceneTransitions.Get(index).Name, name) {
+                if (Java_CollectionValue[*SceneTransition](this.SceneTransitions.Get(index)).Name == name) {
                     this.SceneTransitions.Remove(index)
                 }
             }
@@ -124,15 +129,19 @@ func (this *GDPositionTweens) StartSceneVariable(scene IGDSceneGlobals, variable
 
 // throws Exception
 func (this *GDPositionTweens) StartVariable(layer IGDGameLayer, name string, path string, variables *GDInstructionVariables, target float64, easing string, start int64, duration int64, destroy bool) {
+layer = JavaDesktopDynamic(layer)
+
         this.Schedule(NewVariableTransition(layer, name, path, variables, target, easing, start, duration, destroy))
 }
 
 
 // throws Exception
 func (this *GDPositionTweens) Stop(layer IGDGameLayer, name string, finish bool) {
+layer = JavaDesktopDynamic(layer)
+
         { // synchronized (this.LockObject)
             for index := int(this.Active.Size() - 1); index >= 0; index-- {
-                var item ITransition = Java_CollectionValue[ITransition](this.Active.Get(index)); _ = item
+                var item ITransition = func() ITransition { value := any(this.Active.Get(index)); if value == nil { var zero ITransition; return zero }; return value.(ITransition) }(); _ = item
                 if item.Transition_().Layer == layer && (item.Transition_().Name == name) {
                     this.Active.Remove(index)
                     if finish && item.Update(item.Transition_().Start + item.Transition_().Duration) {
@@ -155,6 +164,8 @@ func (this *GDPositionTweens) Clear() {
 
 
 func (this *GDPositionTweens) Finished(layer IGDGameLayer, name string) bool {
+layer = JavaDesktopDynamic(layer)
+
         { // synchronized (this.LockObject)
             return this.Completed.ContainsKey(layer.GDGameLayer_().GdObject) && this.Completed.Get(layer.GDGameLayer_().GdObject).Contains(name)
         }
@@ -164,8 +175,10 @@ func (this *GDPositionTweens) Finished(layer IGDGameLayer, name string) bool {
 
 // throws Exception
 func (this *GDPositionTweens) Complete(transition ITransition) {
+transition = JavaDesktopDynamic(transition)
+
         if transition.Transition_().Layer.GDGameLayer_().GdObject != transition.Transition_().Owner || transition.Transition_().Layer.IsDestroyed() {
-            this.Completed.Remove(transition.Transition_().Owner)
+            this.Completed.Hashtable.Remove(transition.Transition_().Owner)
             return
         }
         if !this.Completed.ContainsKey(transition.Transition_().Layer.GDGameLayer_().GdObject) {
@@ -176,8 +189,14 @@ func (this *GDPositionTweens) Complete(transition ITransition) {
 
 
 func (this *GDPositionTweens) Progress(layer IGDGameLayer, name string, now int64) float64 {
+layer = JavaDesktopDynamic(layer)
+
         { // synchronized (this.LockObject)
-            /* Otherwise - statement - ForEachStmt */
+            for item := range Java_DesktopRange[ITransition](this.Active) { _ = item;
+                if item.Transition_().Layer == layer && item.Transition_().Owner == layer.GDGameLayer_().GdObject && (item.Transition_().Name == name) {
+                    return item.Progress(now)
+                }
+            }
             return func() float64 { if this.Finished(layer, name) { return 1.0 }; return 0.0 }()
         }
     panic("unreachable")
@@ -185,8 +204,14 @@ func (this *GDPositionTweens) Progress(layer IGDGameLayer, name string, now int6
 
 
 func (this *GDPositionTweens) Playing(layer IGDGameLayer, name string) bool {
+layer = JavaDesktopDynamic(layer)
+
         { // synchronized (this.LockObject)
-            /* Otherwise - statement - ForEachStmt */
+            for item := range Java_DesktopRange[ITransition](this.Active) { _ = item;
+                if item.Transition_().Layer == layer && item.Transition_().Owner == layer.GDGameLayer_().GdObject && (item.Transition_().Name == name) {
+                    return true
+                }
+            }
             return false
         }
     panic("unreachable")
@@ -195,12 +220,16 @@ func (this *GDPositionTweens) Playing(layer IGDGameLayer, name string) bool {
 
 // throws Exception
 func (this *GDPositionTweens) Start(layer IGDGameLayer, name string, horizontal bool, target float64, easing string, now int64, duration int64, destroy bool) {
+layer = JavaDesktopDynamic(layer)
+
         this.Schedule(NewTransition(layer, name, horizontal, target, easing, now, duration, destroy))
 }
 
 
 // throws Exception
 func (this *GDPositionTweens) StartSize(layer IGDGameLayer, name string, width bool, target float64, easing string, now int64, duration int64, destroy bool) {
+layer = JavaDesktopDynamic(layer)
+
         var item ITransition = NewTransition(layer, name, width, target, easing, now, duration, destroy); _ = item
         item.Transition_().Resizing = true
         item.Transition_().InitialSize = func() int { if width { return layer.GDGameLayer_().GdObject.GDObject_().Width }; return layer.GDGameLayer_().GdObject.GDObject_().Height }()
@@ -211,17 +240,21 @@ func (this *GDPositionTweens) StartSize(layer IGDGameLayer, name string, width b
 
 // throws Exception
 func (this *GDPositionTweens) StartOpacity(layer IGDGameLayer, name string, target float64, easing string, now int64, duration int64, destroy bool) {
-        var transition ITransition = NewTransition(layer, name, true, layer.GetXP(), easing, now, duration, destroy); _ = transition
+layer = JavaDesktopDynamic(layer)
+
+        var transition ITransition = NewTransition(layer, name, true, float64(layer.GetXP()), easing, now, duration, destroy); _ = transition
         transition.Transition_().Alpha = true
         transition.Transition_().InitialOpacity = layer.GDGameLayer_().GdObject.GDObject_().Opacity
-        transition.Transition_().Distance = max(0, min(255.0, target)) - transition.Transition_().InitialOpacity
+        transition.Transition_().Distance = max(0.0, min(255.0, target)) - float64(transition.Transition_().InitialOpacity)
         this.Schedule(transition)
 }
 
 
 // throws Exception
 func (this *GDPositionTweens) StartScale(layer IGDGameLayer, name string, x float64, y float64, easing string, now int64, duration int64, destroy bool) {
-        var transition ITransition = NewTransition(layer, name, true, layer.GetXP(), easing, now, duration, destroy); _ = transition
+layer = JavaDesktopDynamic(layer)
+
+        var transition ITransition = NewTransition(layer, name, true, float64(layer.GetXP()), easing, now, duration, destroy); _ = transition
         transition.Transition_().Scaling = true
         transition.Transition_().InitialScaleX = layer.GDGameLayer_().GdObject.GDObject_().ScaleX
         transition.Transition_().InitialScaleY = layer.GDGameLayer_().GdObject.GDObject_().ScaleY
@@ -234,7 +267,9 @@ func (this *GDPositionTweens) StartScale(layer IGDGameLayer, name string, x floa
 
 // throws Exception
 func (this *GDPositionTweens) StartAngle(layer IGDGameLayer, name string, target float64, easing string, now int64, duration int64, destroy bool) {
-        var transition ITransition = NewTransition(layer, name, true, layer.GetXP(), easing, now, duration, destroy); _ = transition
+layer = JavaDesktopDynamic(layer)
+
+        var transition ITransition = NewTransition(layer, name, true, float64(layer.GetXP()), easing, now, duration, destroy); _ = transition
         transition.Transition_().Angular = true
         transition.Transition_().InitialAngle = int(layer.GDGameLayer_().GdObject.Angle())
         transition.Transition_().Distance = target - float64(transition.Transition_().InitialAngle)
@@ -244,6 +279,8 @@ func (this *GDPositionTweens) StartAngle(layer IGDGameLayer, name string, target
 
 // throws Exception
 func (this *GDPositionTweens) StartPosition(layer IGDGameLayer, name string, x float64, y float64, easing string, now int64, duration int64, destroy bool) {
+layer = JavaDesktopDynamic(layer)
+
         var transition ITransition = NewTransition(layer, name, true, x, easing, now, duration, destroy); _ = transition
         transition.Transition_().OtherDistance = y - float64(layer.GetYP())
         this.Schedule(transition)
@@ -252,9 +289,11 @@ func (this *GDPositionTweens) StartPosition(layer IGDGameLayer, name string, x f
 
 // throws Exception
 func (this *GDPositionTweens) Schedule(next ITransition) {
+next = JavaDesktopDynamic(next)
+
         { // synchronized (this.LockObject)
             for index := int(this.Active.Size() - 1); index >= 0; index-- {
-                var item ITransition = Java_CollectionValue[ITransition](this.Active.Get(index)); _ = item
+                var item ITransition = func() ITransition { value := any(this.Active.Get(index)); if value == nil { var zero ITransition; return zero }; return value.(ITransition) }(); _ = item
                 if item.Transition_().Layer == next.Transition_().Layer && (item.Transition_().Name == next.Transition_().Name) {
                     this.Active.Remove(index)
                 }
@@ -275,17 +314,17 @@ func (this *GDPositionTweens) Schedule(next ITransition) {
 func (this *GDPositionTweens) Update(now int64) {
         { // synchronized (this.LockObject)
             for index := int(this.CameraTransitions.Size() - 1); index >= 0; index-- {
-                if this.CameraTransitions.Get(index).Update(now) {
+                if Java_CollectionValue[*CameraTransition](this.CameraTransitions.Get(index)).Update(now) {
                     this.CameraTransitions.Remove(index)
                 }
             }
             for index := int(this.SceneTransitions.Size() - 1); index >= 0; index-- {
-                if this.SceneTransitions.Get(index).Update(now) {
+                if Java_CollectionValue[*SceneTransition](this.SceneTransitions.Get(index)).Update(now) {
                     this.SceneTransitions.Remove(index)
                 }
             }
             for index := int(this.Active.Size() - 1); index >= 0; index-- {
-                var transition ITransition = Java_CollectionValue[ITransition](this.Active.Get(index)); _ = transition
+                var transition ITransition = func() ITransition { value := any(this.Active.Get(index)); if value == nil { var zero ITransition; return zero }; return value.(ITransition) }(); _ = transition
                 if transition.Update(now) {
                     this.Active.Remove(index)
                     this.Complete(transition)
@@ -323,7 +362,10 @@ func (this *CameraTransition) initFields() {
     
 
     func NewCameraTransition(state *GDInstructionState, name string, layer string, x float64, y float64, easing string, duration int64) *CameraTransition {
-        this := &CameraTransition{}
+javaObject := new(CameraTransition)
+ return JavaInit_NewCameraTransition(javaObject, javaObject, state, name, layer, x, y, easing, duration) }
+func JavaInit_NewCameraTransition(this *CameraTransition, javaSelf any, state *GDInstructionState, name string, layer string, x float64, y float64, easing string, duration int64) *CameraTransition {
+        
         this.initFields()
             this.State = state
             this.Name = name
@@ -340,7 +382,7 @@ func (this *CameraTransition) initFields() {
     
 
     func (this *CameraTransition) Update(now int64) bool {
-            var t float64 = func() float64 { if this.Duration <= 0 { return 1 }; return max(0, min(1.0, float64((now - this.Start)) / float64(this.Duration))) }(); _ = t
+            var t float64 = func() float64 { if this.Duration <= 0 { return 1.0 }; return max(0.0, min(1.0, float64((now - this.Start)) / float64(this.Duration))) }(); _ = t
             var progress float64 = func() float64 { if t >= 1.0 { return 1.0 }; return GDPositionTweens_Eased(t, this.Easing) }(); _ = progress
             this.State.CenterWorldView(this.Layer, int(int64(math.Floor(float64(float64(this.FromX) + (this.ToX - float64(this.FromX)) * progress) + 0.5))), int(int64(math.Floor(float64(float64(this.FromY) + (this.ToY - float64(this.FromY)) * progress) + 0.5))))
             return t >= 1.0
@@ -373,7 +415,14 @@ func (this *SceneTransition) initFields() {
     
 
     func NewSceneTransition(scene IGDSceneGlobals, variables *GDInstructionVariables, name string, path string, target float64, easing string, start int64, duration int64) *SceneTransition {
-        this := &SceneTransition{}
+scene = JavaDesktopDynamic(scene)
+
+javaObject := new(SceneTransition)
+ return JavaInit_NewSceneTransition(javaObject, javaObject, scene, variables, name, path, target, easing, start, duration) }
+func JavaInit_NewSceneTransition(this *SceneTransition, javaSelf any, scene IGDSceneGlobals, variables *GDInstructionVariables, name string, path string, target float64, easing string, start int64, duration int64) *SceneTransition {
+scene = JavaDesktopDynamic(scene)
+
+        
         this.initFields()
             this.Scene = scene
             this.Variables = variables
@@ -391,13 +440,15 @@ func (this *SceneTransition) initFields() {
 
     // throws Exception
     func (this *SceneTransition) Update(now int64) bool {
-            var t float64 = func() float64 { if this.Duration <= 0 { return 1 }; return min(1, max(0.0, float64((now - this.Start)) / float64(this.Duration))) }(); _ = t
+            var t float64 = func() float64 { if this.Duration <= 0 { return 1.0 }; return min(1.0, max(0.0, float64((now - this.Start)) / float64(this.Duration))) }(); _ = t
             var value float64 = func() float64 { if t >= 1.0 { return this.Target }; return this.Initial + (this.Target - this.Initial) * GDPositionTweens_Eased(t, this.Easing) }(); _ = value
             this.Variables.Set(this.Scene, this.Path, value)
             return t >= 1.0
     }
 
 type Transition struct {
+javaDesktopSelf any
+
     Layer IGDGameLayer
     Owner IGDObject
     Name string
@@ -460,7 +511,16 @@ func (this *Transition) initFields() {
     
 
     func NewTransition(layer IGDGameLayer, name string, horizontal bool, target float64, easing string, start int64, duration int64, destroy bool) *Transition {
-        this := &Transition{}
+layer = JavaDesktopDynamic(layer)
+
+javaObject := new(Transition)
+ return JavaInit_NewTransition(javaObject, javaObject, layer, name, horizontal, target, easing, start, duration, destroy) }
+func JavaInit_NewTransition(this *Transition, javaSelf any, layer IGDGameLayer, name string, horizontal bool, target float64, easing string, start int64, duration int64, destroy bool) *Transition {
+this.javaDesktopSelf = javaSelf
+
+layer = JavaDesktopDynamic(layer)
+
+        
         this.initFields()
             this.Layer = layer
             this.Owner = layer.GDGameLayer_().GdObject
@@ -476,7 +536,7 @@ func (this *Transition) initFields() {
     
 
     func (this *Transition) Progress(now int64) float64 {
-            return func() float64 { if this.Duration <= 0 { return 1.0 }; return max(0, min(1.0, float64((now - this.Start)) / float64(this.Duration))) }()
+            return func() float64 { if this.Duration <= 0 { return 1.0 }; return max(0.0, min(1.0, float64((now - this.Start)) / float64(this.Duration))) }()
     }
     
 
@@ -486,7 +546,7 @@ func (this *Transition) initFields() {
                 return true
             }
             var t float64 = this.Progress(now); _ = t
-            this.Apply(GDPositionTweens_Eased(t, this.Easing))
+            JavaDesktopDynamic[ITransition](this).Apply(GDPositionTweens_Eased(t, this.Easing))
             if t >= 1.0 && this.Destroy {
                 this.Layer.SetDestroyed(true)
             }
@@ -541,8 +601,15 @@ func (this *VariableTransition) initFields() {
     
 
     func NewVariableTransition(layer IGDGameLayer, name string, path string, variables *GDInstructionVariables, target float64, easing string, start int64, duration int64, destroy bool) *VariableTransition {
-        this := &VariableTransition{}
-            this.Transition = *NewTransition(layer, name, true, layer.GetXP(), easing, start, duration, destroy)
+layer = JavaDesktopDynamic(layer)
+
+javaObject := new(VariableTransition)
+ return JavaInit_NewVariableTransition(javaObject, javaObject, layer, name, path, variables, target, easing, start, duration, destroy) }
+func JavaInit_NewVariableTransition(this *VariableTransition, javaSelf any, layer IGDGameLayer, name string, path string, variables *GDInstructionVariables, target float64, easing string, start int64, duration int64, destroy bool) *VariableTransition {
+layer = JavaDesktopDynamic(layer)
+
+        
+            JavaInit_NewTransition(&this.Transition, javaSelf, layer, name, true, float64(layer.GetXP()), easing, start, duration, destroy)
             this.initFields()
             this.Variables = variables
             this.Path = path
@@ -558,3 +625,6 @@ func (this *VariableTransition) initFields() {
             this.Variables.Set(this.Owner, this.Path, func() float64 { if progress == 1.0 { return this.Target }; return this.Initial + (this.Target - this.Initial) * progress }())
     }
 
+
+func (this *Transition) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *Transition) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

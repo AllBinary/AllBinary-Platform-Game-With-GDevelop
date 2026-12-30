@@ -47,7 +47,10 @@ func (this *GDVoiceRecognition) initFields() {
 }
 
 func NewGDVoiceRecognition() *GDVoiceRecognition {
-    this := &GDVoiceRecognition{}
+javaObject := new(GDVoiceRecognition)
+ return JavaInit_NewGDVoiceRecognition(javaObject, javaObject) }
+func JavaInit_NewGDVoiceRecognition(this *GDVoiceRecognition, javaSelf any) *GDVoiceRecognition {
+    
     this.initFields()
     return this
 }

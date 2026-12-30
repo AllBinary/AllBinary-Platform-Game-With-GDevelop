@@ -36,7 +36,10 @@ var GDAbsorbus_REFERENCE_DIAMETER float32 = 124
 
 
 func NewGDAbsorbus() *GDAbsorbus {
-    this := &GDAbsorbus{}
+javaObject := new(GDAbsorbus)
+ return JavaInit_NewGDAbsorbus(javaObject, javaObject) }
+func JavaInit_NewGDAbsorbus(this *GDAbsorbus, javaSelf any) *GDAbsorbus {
+    
     return this
 }
 
@@ -45,8 +48,12 @@ func GDAbsorbus_Selected(candidates *ArrayList, picked []IGDGameLayer, slot int,
         if slot >= 0 && slot < len(picked) && candidates.Contains(picked[slot]) {
             return picked[slot]
         }
-        /* Otherwise - statement - ForEachStmt */
-        return candidates.Get(func() int { if newest { return candidates.Size() - 1 }; return 0 }())
+        for candidate := range Java_DesktopRange[IGDGameLayer](picked) { _ = candidate;
+            if candidate != nil && candidates.Contains(candidate) {
+                return candidate
+            }
+        }
+        return Java_CollectionValue[IGDGameLayer](candidates.Get(func() int { if newest { return candidates.Size() - 1 }; return 0 }()))
 }
 
 
@@ -67,7 +74,12 @@ func GDAbsorbus_Execute(data *GDInstruction, action string, picked []IGDGameLaye
         }
         if remove {
             var attached bool = false; _ = attached
-            /* Otherwise - statement - ForEachStmt */
+            for image := range Java_DesktopRange[IGDGameLayer](targets) { _ = image;
+                if !image.IsDestroyed() && data.State.Attached(image, first) {
+                    image.SetDestroyed(true)
+                    attached = true
+                }
+            }
             if attached {
                 first.SetDestroyed(true)
             }
@@ -116,6 +128,8 @@ func GDAbsorbus_Execute(data *GDInstruction, action string, picked []IGDGameLaye
 
 // throws Exception
 func GDAbsorbus_Center(layer IGDGameLayer, x int, y int) {
+layer = JavaDesktopDynamic(layer)
+
         layer.SetPosition(layer.GetXP() + x - layer.GDGameLayer_().GdObject.CenterX(), layer.GetYP() + y - layer.GDGameLayer_().GdObject.CenterY(), layer.GetZP())
         layer.UpdateGDObject(0)
 }
@@ -123,6 +137,8 @@ func GDAbsorbus_Center(layer IGDGameLayer, x int, y int) {
 
 // throws Exception
 func GDAbsorbus_Resize(physics *GDPhysicsWorld, layer IGDGameLayer, size int) {
+layer = JavaDesktopDynamic(layer)
+
         var anyType IGDObject = layer.GDGameLayer_().GdObject; _ = anyType
         var x int = anyType.CenterX(); _ = x
         var y int = anyType.CenterY(); _ = y

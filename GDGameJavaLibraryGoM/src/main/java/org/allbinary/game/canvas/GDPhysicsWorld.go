@@ -49,7 +49,7 @@ type GDPhysicsWorld struct {
 
 func (this *GDPhysicsWorld) initFields() {
     this.Pool = NewGDPhysicsPool()
-    this.World = World_WithPool(Vec2_Of(0, 9.8), this.Pool)
+    this.World = World_WithPool(Vec2_Of(0.0, 9.8), this.Pool)
     this.Fixed = this.World.CreateBody(NewBodyDef())
     this.Bodies = NewJavaTypedMap[IGDGameLayer, *GDPhysicsWorld_Entry]()
     this.ContactQueries = NewArrayList()
@@ -65,13 +65,18 @@ func (this *GDPhysicsWorld) initFields() {
 }
 
 func NewGDPhysicsWorld() *GDPhysicsWorld {
-    this := &GDPhysicsWorld{}
+javaObject := new(GDPhysicsWorld)
+ return JavaInit_NewGDPhysicsWorld(javaObject, javaObject) }
+func JavaInit_NewGDPhysicsWorld(this *GDPhysicsWorld, javaSelf any) *GDPhysicsWorld {
+    
     this.initFields()
     return this
 }
 
 
 func (this *GDPhysicsWorld) FollowCamera(name string, layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         this.CameraTargets.Put(name, layer)
 }
 
@@ -104,7 +109,9 @@ func (this *GDPhysicsWorld) TimeScale_2(rate float64) {
 
 func (this *GDPhysicsWorld) Gravity(x float64, y float64) {
         this.World.SetGravity(Vec2_Of(float32(x), float32(y)))
-        /* Otherwise - statement - ForEachStmt */
+        for entry := range Java_DesktopRange[*GDPhysicsWorld_Entry](this.Bodies.Values()) { _ = entry;
+            entry.Body.SetAwake(true)
+        }
 }
 
 
@@ -114,6 +121,8 @@ func (this *GDPhysicsWorld) Ready() bool {
 
 
 func (this *GDPhysicsWorld) RestorePlacement(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Bodies.ContainsKey(layer) {
             return
         }
@@ -124,7 +133,7 @@ func (this *GDPhysicsWorld) RestorePlacement(layer IGDGameLayer) {
         entry.Angle = anyType.Angle()
         entry.Body.SetTransform(this.Center(anyType), float32((float64(entry.Angle) * math.Pi / 180)))
         entry.Body.SetLinearVelocity(NewVec2())
-        entry.Body.SetAngularVelocity(0)
+        entry.Body.SetAngularVelocity(0.0)
         entry.Body.SetAwake(true)
 }
 
@@ -142,9 +151,11 @@ func (this *GDPhysicsWorld) Begin(scale float64, gravityX float64, gravityY floa
 
 // throws Exception
 func (this *GDPhysicsWorld) Bind(layers IBasicArrayList, name string, bodyType string, shape string, width float64, height float64, offsetX float64, offsetY float64, density float64, friction float64, restitution float64, gravityScale float64, linearDamping float64, angularDamping float64, fixedRotation bool, bullet bool, canSleep bool, category int, mask int, draggable bool, button string, force float64, frequency float64, damping float64) {
+layers = JavaDesktopDynamic(layers)
+
         if !this.Templates.ContainsKey(name) {
             var config *GDPhysicsWorld_Config = NewGDPhysicsWorld_Config(); _ = config
-            config.Body.Type = func() *BodyType { if ("Static" == bodyType) { return BodyType_STATIC }; return func() *BodyType { if ("Kinematic" == bodyType) { return BodyType_KINEMATIC }; return BodyType_DYNAMIC }() }()
+            config.Body.Type = func() *BodyType { if ("Static" == bodyType) { return (*BodyType_STATIC_Access()) }; return func() *BodyType { if ("Kinematic" == bodyType) { return (*BodyType_KINEMATIC_Access()) }; return (*BodyType_DYNAMIC_Access()) }() }()
             config.Body.Bullet = bullet
             config.Body.FixedRotation = fixedRotation
             config.Body.AllowSleep = canSleep
@@ -197,11 +208,15 @@ func (this *GDPhysicsWorld) Anchor(anyType string, point string, x float64, y fl
 
 
 func (this *GDPhysicsWorld) HasAnchor(layer IGDGameLayer, name string) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Bodies.ContainsKey(layer) && (this.Bodies.Get(layer).Config.Anchors.ContainsKey(name) || strings.EqualFold("Centre", name) || strings.EqualFold("Center", name))
 }
 
 
 func (this *GDPhysicsWorld) AnchorValue(layer IGDGameLayer, name string, horizontal bool) float64 {
+layer = JavaDesktopDynamic(layer)
+
         var entry *GDPhysicsWorld_Entry = Java_CollectionValue[*GDPhysicsWorld_Entry](this.Bodies.Get(layer)); _ = entry
         var anyType IGDObject = layer.GDGameLayer_().GdObject; _ = anyType
         if !entry.Config.Anchors.ContainsKey(name) {
@@ -220,17 +235,21 @@ func (this *GDPhysicsWorld) Point(x float64, y float64) *Vec2 {
 
 
 func (this *GDPhysicsWorld) Center(anyType IGDObject) *Vec2 {
+anyType = JavaDesktopDynamic(anyType)
+
         return this.Point(float64(anyType.X()) + float64(anyType.GDObject_().Width) * 0.5, float64(anyType.Y()) + float64(anyType.GDObject_().Height) * 0.5)
 }
 
 
 func (this *GDPhysicsWorld) Attach(layer IGDGameLayer, name string) *GDPhysicsWorld_Entry {
+layer = JavaDesktopDynamic(layer)
+
         if this.Bodies.ContainsKey(layer) {
             return this.Bodies.Get(layer)
         }
         var config *GDPhysicsWorld_Config = Java_CollectionValue[*GDPhysicsWorld_Config](this.Templates.Get(name)); _ = config
         if config == nil {
-            panic(errors.New(fmt.Sprint("Missing Physics2 definition " + name)))
+            panic(errors.New(JavaDesktopString("Missing Physics2 definition " + name)))
         }
         var anyType IGDObject = layer.GDGameLayer_().GdObject; _ = anyType
         config.Body.Position.Set(this.Center(anyType))
@@ -240,13 +259,13 @@ func (this *GDPhysicsWorld) Attach(layer IGDGameLayer, name string) *GDPhysicsWo
             var circle *CircleShape = NewCircleShape(); _ = circle
             circle.M_p.Set(this.Point(config.OffsetX, config.OffsetY))
             var radius float64 = func() float64 { if config.Width > 0.0 { return config.Width }; return float64((anyType.GDObject_().Width + anyType.GDObject_().Height)) * 0.25 }(); _ = radius
-            circle.M_radius = float32((max(0.1, radius) / this.Scale))
+            circle.M_radius = float32((max(0.1, radius) / float64(this.Scale)))
             config.Fixture.Shape = circle
         } else {
             var rectangle *PolygonShape = NewPolygonShape(); _ = rectangle
             var w float64 = func() float64 { if config.Width > 0.0 { return config.Width }; return float64(anyType.GDObject_().Width) }(); _ = w
             var h float64 = func() float64 { if config.Height > 0.0 { return config.Height }; return float64(anyType.GDObject_().Height) }(); _ = h
-            rectangle.SetAsOrientedBox(float32((max(0.1, w) * 0.5 / this.Scale)), float32((max(0.1, h) * 0.5 / this.Scale)), this.Point(config.OffsetX, config.OffsetY), 0)
+            rectangle.SetAsOrientedBox(float32((max(0.1, w) * 0.5 / float64(this.Scale))), float32((max(0.1, h) * 0.5 / float64(this.Scale))), this.Point(config.OffsetX, config.OffsetY), 0.0)
             config.Fixture.Shape = rectangle
         }
         body.CreateFixture(config.Fixture)
@@ -259,6 +278,10 @@ func (this *GDPhysicsWorld) Attach(layer IGDGameLayer, name string) *GDPhysicsWo
 
 // throws Exception
 func (this *GDPhysicsWorld) Connect(type_ string, first IGDGameLayer, second IGDGameLayer, data *GDInstruction) int {
+first = JavaDesktopDynamic(first)
+
+second = JavaDesktopDynamic(second)
+
         if first == second {
             return 0
         }
@@ -297,18 +320,22 @@ func (this *GDPhysicsWorld) Gear(data *GDInstruction) int {
 
 
 func (this *GDPhysicsWorld) Sleeping(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Bodies.ContainsKey(layer) && !this.Body(layer).IsAwake()
 }
 
 
 func (this *GDPhysicsWorld) FirstJointBody(layer IGDGameLayer, id int) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Joints.ContainsKey(id) && this.Bodies.ContainsKey(layer) && this.Joints.Get(id).GetBodyA() == this.Body(layer)
 }
 
 
 // throws Exception
 func (this *GDPhysicsWorld) ChangeGravityY(data *GDInstruction) {
-        this.Gravity(float64(this.World.GetGravity().X), data.SpeedValue(this.World.GetGravity().Y, 2))
+        this.Gravity(float64(this.World.GetGravity().X), data.SpeedValue(float64(this.World.GetGravity().Y), 2))
 }
 
 
@@ -402,6 +429,8 @@ func (this *GDPhysicsWorld) AdjustJoint(type_ string, data *GDInstruction) {
 
 
 func (this *GDPhysicsWorld) Add(joint IJoint) int {
+joint = JavaDesktopDynamic(joint)
+
         var id int = Java_PreIncrement(&this.Sequence); _ = id
         this.Joints.Put(id, joint)
         joint.GetBodyB().SetAwake(true)
@@ -410,6 +439,8 @@ func (this *GDPhysicsWorld) Add(joint IJoint) int {
 
 
 func (this *GDPhysicsWorld) Mouse(layer IGDGameLayer, x float64, y float64, force float64, frequency float64, damping float64) int {
+layer = JavaDesktopDynamic(layer)
+
         var joint *MouseJointDef = NewMouseJointDef(); _ = joint
         joint.BodyA = this.Fixed
         joint.BodyB = this.Attach(layer, layer.GDGameLayer_().GdObject.GDObject_().Name).Body
@@ -438,6 +469,8 @@ func (this *GDPhysicsWorld) Remove(id int) {
 
 
 func (this *GDPhysicsWorld) Pivot(layer IGDGameLayer, x float64, y float64, limit bool, reference float64, lower float64, upper float64, motor bool, speed float64, torque float64) int {
+layer = JavaDesktopDynamic(layer)
+
         var joint *RevoluteJointDef = NewRevoluteJointDef(); _ = joint
         joint.Initialize(this.Fixed, this.Attach(layer, layer.GDGameLayer_().GdObject.GDObject_().Name).Body, this.Point(x, y))
         joint.ReferenceAngle = float32((float64(reference) * math.Pi / 180))
@@ -462,25 +495,33 @@ func (this *GDPhysicsWorld) ReactionForce(id int) float64 {
 
 
 func (this *GDPhysicsWorld) Body(layer IGDGameLayer) *Body {
+layer = JavaDesktopDynamic(layer)
+
         return this.Attach(layer, layer.GDGameLayer_().GdObject.GDObject_().Name).Body
 }
 
 
 func (this *GDPhysicsWorld) Stationary(layer IGDGameLayer) bool {
-        return this.Body(layer).GetType() == BodyType_STATIC
+layer = JavaDesktopDynamic(layer)
+
+        return this.Body(layer).GetType() == (*BodyType_STATIC_Access())
 }
 
 
 func (this *GDPhysicsWorld) StationaryMode(layer IGDGameLayer) {
-        this.Body(layer).SetType(BodyType_STATIC)
+layer = JavaDesktopDynamic(layer)
+
+        this.Body(layer).SetType((*BodyType_STATIC_Access()))
 }
 
 
 func (this *GDPhysicsWorld) FixedRotation(layer IGDGameLayer, fixed bool) {
+layer = JavaDesktopDynamic(layer)
+
         var body *Body = this.Body(layer); _ = body
         if body.IsFixedRotation() != fixed {
             if fixed {
-                body.SetAngularVelocity(0)
+                body.SetAngularVelocity(0.0)
             }
             body.SetFixedRotation(fixed)
             body.SetAwake(true)
@@ -489,13 +530,15 @@ func (this *GDPhysicsWorld) FixedRotation(layer IGDGameLayer, fixed bool) {
 
 
 func (this *GDPhysicsWorld) ResizeCircle(layer IGDGameLayer, diameter int) {
+layer = JavaDesktopDynamic(layer)
+
         var entry *GDPhysicsWorld_Entry = Java_CollectionValue[*GDPhysicsWorld_Entry](this.Bodies.Get(layer)); _ = entry
         if entry == nil || !entry.Config.Circle {
             return
         }
         var circle *CircleShape = NewCircleShape(); _ = circle
         circle.M_p.Set(this.Point(entry.Config.OffsetX, entry.Config.OffsetY))
-        circle.M_radius = float32((max(0.1, float64(diameter) * 0.5) / this.Scale))
+        circle.M_radius = float32((max(0.1, float64(diameter) * 0.5) / float64(this.Scale)))
         entry.Config.Fixture.Shape = circle
         entry.Body.DestroyFixture(entry.Body.GetFixtureList())
         entry.Body.CreateFixture(entry.Config.Fixture)
@@ -504,6 +547,8 @@ func (this *GDPhysicsWorld) ResizeCircle(layer IGDGameLayer, diameter int) {
 
 
 func (this *GDPhysicsWorld) Velocity_1(layer IGDGameLayer, velocityX bool) float64 {
+layer = JavaDesktopDynamic(layer)
+
         var v *Vec2 = this.Body(layer).GetLinearVelocity(); _ = v
         return float64((func() float32 { if velocityX { return v.X }; return v.Y }()) * this.Scale)
 }
@@ -524,6 +569,8 @@ func (this *GDPhysicsWorld) Velocity(args ...any) any {
 
 
 func (this *GDPhysicsWorld) Velocity_2(layer IGDGameLayer, x float64, y float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *Body = this.Body(layer); _ = body
         body.SetLinearVelocity(this.Point(x, y))
         body.SetAwake(true)
@@ -531,6 +578,8 @@ func (this *GDPhysicsWorld) Velocity_2(layer IGDGameLayer, x float64, y float64)
 
 
 func (this *GDPhysicsWorld) Damping_1(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         return float64(this.Body(layer).GetLinearDamping())
 }
 
@@ -550,21 +599,29 @@ func (this *GDPhysicsWorld) Damping(args ...any) any {
 
 
 func (this *GDPhysicsWorld) Damping_2(layer IGDGameLayer, value float64) {
+layer = JavaDesktopDynamic(layer)
+
         this.Body(layer).SetLinearDamping(float32(max(0.0, value)))
 }
 
 
 func (this *GDPhysicsWorld) Torque(layer IGDGameLayer, value float64) {
+layer = JavaDesktopDynamic(layer)
+
         this.Body(layer).ApplyTorque(float32(value))
 }
 
 
 func (this *GDPhysicsWorld) Dragging(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Bodies.ContainsKey(layer) && this.Bodies.Get(layer).DragId > 0
 }
 
 
 func (this *GDPhysicsWorld) Release(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if this.Dragging(layer) {
             var entry *GDPhysicsWorld_Entry = Java_CollectionValue[*GDPhysicsWorld_Entry](this.Bodies.Get(layer)); _ = entry
             this.Remove(entry.DragId)
@@ -574,6 +631,8 @@ func (this *GDPhysicsWorld) Release(layer IGDGameLayer) {
 
 
 func (this *GDPhysicsWorld) DragButton(layer IGDGameLayer, name string) {
+layer = JavaDesktopDynamic(layer)
+
         if this.Bodies.ContainsKey(layer) {
             this.Bodies.Get(layer).Config.Button = name
         }
@@ -581,6 +640,8 @@ func (this *GDPhysicsWorld) DragButton(layer IGDGameLayer, name string) {
 
 
 func (this *GDPhysicsWorld) DragSetting(layer IGDGameLayer, property string, value float64) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Bodies.ContainsKey(layer) {
             return
         }
@@ -598,6 +659,8 @@ func (this *GDPhysicsWorld) DragSetting(layer IGDGameLayer, property string, val
 
 
 func (this *GDPhysicsWorld) Mass(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Bodies.ContainsKey(layer) && !this.Templates.ContainsKey(layer.GDGameLayer_().GdObject.GDObject_().Name) {
             return 0.0
         }
@@ -608,6 +671,8 @@ func (this *GDPhysicsWorld) Mass(layer IGDGameLayer) float64 {
 
 
 func (this *GDPhysicsWorld) MassCenter(layer IGDGameLayer, horizontal bool) float64 {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Bodies.ContainsKey(layer) && !this.Templates.ContainsKey(layer.GDGameLayer_().GdObject.GDObject_().Name) {
             return float64(func() int { if horizontal { return layer.GDGameLayer_().GdObject.CenterX() }; return layer.GDGameLayer_().GdObject.CenterY() }())
         }
@@ -617,6 +682,8 @@ func (this *GDPhysicsWorld) MassCenter(layer IGDGameLayer, horizontal bool) floa
 
 
 func (this *GDPhysicsWorld) ImpulseToward(layer IGDGameLayer, magnitude float64, x float64, y float64, px float64, py float64) {
+layer = JavaDesktopDynamic(layer)
+
         var position *Vec2 = this.Body(layer).GetPosition(); _ = position
         var angle float64 = math.Atan2(float64(y / float64(this.Scale) - float64(position.Y)), float64(x / float64(this.Scale) - float64(position.X))); _ = angle
         this.ImpulseAt(layer, magnitude * math.Cos(float64(angle)), magnitude * math.Sin(float64(angle)), px, py)
@@ -624,21 +691,29 @@ func (this *GDPhysicsWorld) ImpulseToward(layer IGDGameLayer, magnitude float64,
 
 
 func (this *GDPhysicsWorld) ImpulseAt(layer IGDGameLayer, x float64, y float64, px float64, py float64) {
+layer = JavaDesktopDynamic(layer)
+
         this.Body(layer).ApplyLinearImpulse(Vec2_Of(float32(x), float32(y)), this.Point(px, py))
 }
 
 
 func (this *GDPhysicsWorld) ForceAt(layer IGDGameLayer, x float64, y float64, px float64, py float64) {
+layer = JavaDesktopDynamic(layer)
+
         this.Body(layer).ApplyForce(Vec2_Of(float32(x), float32(y)), this.Point(px, py))
 }
 
 
 func (this *GDPhysicsWorld) Dynamic(layer IGDGameLayer) {
-        this.Attach(layer, layer.GDGameLayer_().GdObject.GDObject_().Name).Body.SetType(BodyType_DYNAMIC)
+layer = JavaDesktopDynamic(layer)
+
+        this.Attach(layer, layer.GDGameLayer_().GdObject.GDObject_().Name).Body.SetType((*BodyType_DYNAMIC_Access()))
 }
 
 
 func (this *GDPhysicsWorld) Force(layer IGDGameLayer, strength float64, x float64, y float64, px float64, py float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *Body = this.Attach(layer, layer.GDGameLayer_().GdObject.GDObject_().Name).Body; _ = body
         var direction *Vec2 = this.Point(x, y).Sub(body.GetPosition()); _ = direction
         if direction.Normalize() > 0.0 {
@@ -648,7 +723,13 @@ func (this *GDPhysicsWorld) Force(layer IGDGameLayer, strength float64, x float6
 
 
 func (this *GDPhysicsWorld) Touching_1(layer IGDGameLayer, others *ArrayList, started bool) bool {
-        /* Otherwise - statement - ForEachStmt */
+layer = JavaDesktopDynamic(layer)
+
+        for other := range Java_DesktopRange[IGDGameLayer](others) { _ = other;
+            if this.Touching(layer, other, started) {
+                return true
+            }
+        }
         return false
 }
 
@@ -667,6 +748,10 @@ func (this *GDPhysicsWorld) Touching(args ...any) bool {
 
 
 func (this *GDPhysicsWorld) Touching_2(layer IGDGameLayer, other IGDGameLayer, started bool) bool {
+layer = JavaDesktopDynamic(layer)
+
+other = JavaDesktopDynamic(other)
+
         if !this.Bodies.ContainsKey(layer) {
             return false
         }
@@ -735,7 +820,7 @@ func (this *GDPhysicsWorld) Step(state *GDInstructionState, elapsed int64) {
             }
             if entry.DragId == 0 && state.TouchStarted && state.PointerDown(config.Button) {
                 entry.DragPointer = state.PhysicsPress(layer)
-                if entry.DragPointer != GDInstructionState_NO_PHYSICS_POINTER {
+                if entry.DragPointer != (*GDInstructionState_NO_PHYSICS_POINTER_Access()) {
                     entry.DragId = this.Mouse(layer, state.PhysicsPointer(layer, entry.DragPointer, true, true), state.PhysicsPointer(layer, entry.DragPointer, true, false), config.Force, config.Frequency, config.Damping)
                 }
             }
@@ -755,22 +840,51 @@ func (this *GDPhysicsWorld) Step(state *GDInstructionState, elapsed int64) {
             this.World.ClearForces()
             return
         }
-        var seconds float32 = float32((min(100, elapsed) * this.Rate / 1000)); _ = seconds
-        /* Otherwise - statement - ForEachStmt */
+        var seconds float32 = float32((float64(min(100, elapsed)) * this.Rate / 1000.0)); _ = seconds
+        for entry := range Java_DesktopRange[*GDPhysicsWorld_Entry](this.ContactQueries) { _ = entry;
+            entry.Contacts.Begin(entry.Body)
+        }
         var steps int = min(60, max(1, int(math.Ceil(float64(seconds * 60.0))))); _ = steps
         for frameIndex := int(0); frameIndex < steps; frameIndex++ {
             if !this.Drives.IsEmpty() {
-                /* Otherwise - statement - ForEachStmt */
+                for joint := range Java_DesktopRange[IJoint](this.Drives.KeySet()) { _ = joint;
+                    this.Drives.Get(joint).Step(joint, seconds / float32(steps))
+                }
             }
             if seconds > 0.0 {
                 this.InverseStep = float32(steps) / seconds
             }
             this.Pool.Step(this.World, seconds / float32(steps), 8, 4)
-            /* Otherwise - statement - ForEachStmt */
+            for entry := range Java_DesktopRange[*GDPhysicsWorld_Entry](this.ContactQueries) { _ = entry;
+                entry.Contacts.Sample(entry.Body)
+            }
         }
         this.World.ClearForces()
-        /* Otherwise - statement - ForEachStmt */
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](this.Bodies.KeySet()) { _ = layer;
+            var entry *GDPhysicsWorld_Entry = Java_CollectionValue[*GDPhysicsWorld_Entry](this.Bodies.Get(layer)); _ = entry
+            if !entry.Body.IsActive() || entry.Body.GetType() == (*BodyType_STATIC_Access()) {
+                continue
+            }
+            var anyType IGDObject = layer.GDGameLayer_().GdObject; _ = anyType
+            var position *Vec2 = entry.Body.GetPosition(); _ = position
+            entry.X = int(math.Floor(float64(position.X * this.Scale - float32(anyType.GDObject_().Width) * 0.5) + 0.5))
+            entry.Y = int(math.Floor(float64(position.Y * this.Scale - float32(anyType.GDObject_().Height) * 0.5) + 0.5))
+            entry.Angle = int16(int64(math.Floor(float64(float64(math.Mod(float64((float64(entry.Body.GetAngle()) * 180 / math.Pi)), float64(360)))) + 0.5)))
+            layer.SetPosition(entry.X, entry.Y, layer.GetZP())
+            if int(entry.Angle) != int(anyType.Angle()) {
+                anyType.SetAngle(entry.Angle, layer)
+            }
+            layer.UpdateGDObject(elapsed)
+            entry.Angle = anyType.Angle()
+        }
+        for camera := range Java_DesktopRange[string](this.CameraTargets.KeySet()) { _ = camera;
+            var target IGDGameLayer = Java_CollectionValue[IGDGameLayer](this.CameraTargets.Get(camera)); _ = target
+            if this.Bodies.ContainsKey(target) && !target.IsDestroyed() {
+                var focus IGDObject = target.GDGameLayer_().GdObject; _ = focus
+                var util *GDUtil = GDUtil_GetInstance(); _ = util
+                state.CenterWorldView(camera, focus.X() + focus.GDObject_().Width / 2 - util.SceneWindowWidth() / 2, focus.Y() + focus.GDObject_().Height / 2 - util.SceneWindowHeight() / 2)
+            }
+        }
         this.CameraTargets.Clear()
 }
 
@@ -810,7 +924,10 @@ func (this *GDPhysicsWorld_Config) initFields() {
 }
 
 func NewGDPhysicsWorld_Config() *GDPhysicsWorld_Config {
-    this := &GDPhysicsWorld_Config{}
+javaObject := new(GDPhysicsWorld_Config)
+ return JavaInit_NewGDPhysicsWorld_Config(javaObject, javaObject) }
+func JavaInit_NewGDPhysicsWorld_Config(this *GDPhysicsWorld_Config, javaSelf any) *GDPhysicsWorld_Config {
+    
     this.initFields()
     return this
 }
@@ -837,14 +954,21 @@ func (this *GDPhysicsWorld_Entry) initFields() {
         
         
         
-        this.DragPointer = GDInstructionState_NO_PHYSICS_POINTER
+        this.DragPointer = (*GDInstructionState_NO_PHYSICS_POINTER_Access())
         
         this.Contacts = NewGDPhysicsContacts()
 }
     
 
     func NewGDPhysicsWorld_Entry(body *Body, config *GDPhysicsWorld_Config, anyType IGDObject) *GDPhysicsWorld_Entry {
-        this := &GDPhysicsWorld_Entry{}
+anyType = JavaDesktopDynamic(anyType)
+
+javaObject := new(GDPhysicsWorld_Entry)
+ return JavaInit_NewGDPhysicsWorld_Entry(javaObject, javaObject, body, config, anyType) }
+func JavaInit_NewGDPhysicsWorld_Entry(this *GDPhysicsWorld_Entry, javaSelf any, body *Body, config *GDPhysicsWorld_Config, anyType IGDObject) *GDPhysicsWorld_Entry {
+anyType = JavaDesktopDynamic(anyType)
+
+        
         this.initFields()
             this.Body = body
             this.Config = config
@@ -874,18 +998,23 @@ func (this *Drive) initFields() {
     
 
     func NewDrive(data *GDInstruction, scale float32) *Drive {
-        this := &Drive{}
+javaObject := new(Drive)
+ return JavaInit_NewDrive(javaObject, javaObject, data, scale) }
+func JavaInit_NewDrive(this *Drive, javaSelf any, data *GDInstruction, scale float32) *Drive {
+        
         this.initFields()
             this.Offset = Vec2_Of(float32(data.N(3)) / scale, float32(data.N(4)) / scale)
             this.Angle = float32((float64(data.N(5)) * math.Pi / 180))
             this.Force = float32(max(0.0, data.N(6)))
             this.Torque = float32(max(0.0, data.N(7)))
-            this.Correction = func() float32 { if len(data.P(8)) == 0 { return 0.3 }; return float32(max(0, min(1.0, data.N(8)))) }()
+            this.Correction = func() float32 { if len(data.P(8)) == 0 { return 0.3 }; return float32(max(0.0, min(1.0, data.N(8)))) }()
         return this
     }
     
 
     func (this *Drive) Step(joint IJoint, dt float32) {
+joint = JavaDesktopDynamic(joint)
+
             var a *Body = joint.GetBodyA(); _ = a
             var b *Body = joint.GetBodyB(); _ = b
             var target *Vec2 = a.GetWorldPoint(this.Offset); _ = target

@@ -49,7 +49,10 @@ func (this *GDPhysicsPool) initFields() {
 }
 
 func NewGDPhysicsPool() *GDPhysicsPool {
-    this := &GDPhysicsPool{}
+javaObject := new(GDPhysicsPool)
+ return JavaInit_NewGDPhysicsPool(javaObject, javaObject) }
+func JavaInit_NewGDPhysicsPool(this *GDPhysicsPool, javaSelf any) *GDPhysicsPool {
+    
     this.initFields()
     return this
 }
@@ -72,13 +75,13 @@ func (this *GDPhysicsPool) PopRot() *Rot {
         if this.Rotations == this.RotationStack.Size() {
             this.RotationStack.Add(NewRot())
         }
-        return this.RotationStack.Get(Java_PostIncrement(&this.Rotations))
+        return func() *Rot { value := any(this.RotationStack.Get(Java_PostIncrement(&this.Rotations))); if value == nil { var zero *Rot; return zero }; return value.(*Rot) }()
 }
 
 
 func (this *GDPhysicsPool) PushRot(count int) {
         if count < 0 || count > this.Rotations {
-            panic(errors.New(fmt.Sprint("Rotation pool underflow")))
+            panic(errors.New(JavaDesktopString("Rotation pool underflow")))
         }
         this.Rotations -= count
 }
@@ -88,7 +91,7 @@ func (this *GDPhysicsPool) PopVec2() *Vec2 {
         if this.Vectors == this.VectorStack.Size() {
             this.VectorStack.Add(NewVec2())
         }
-        return this.VectorStack.Get(Java_PostIncrement(&this.Vectors))
+        return func() *Vec2 { value := any(this.VectorStack.Get(Java_PostIncrement(&this.Vectors))); if value == nil { var zero *Vec2; return zero }; return value.(*Vec2) }()
 }
 
 
@@ -103,7 +106,7 @@ func (this *GDPhysicsPool) PopVec2Array(count int) []*Vec2 {
 
 func (this *GDPhysicsPool) PushVec2(count int) {
         if count < 0 || count > this.Vectors {
-            panic(errors.New(fmt.Sprint("Vector pool underflow")))
+            panic(errors.New(JavaDesktopString("Vector pool underflow")))
         }
         this.Vectors -= count
 }

@@ -16,8 +16,8 @@
 <xsl:param name="GD_DURATION"/>
 <xsl:param name="GD_FILE_NAME"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/></xsl:when>
-<xsl:when test="$index=1"><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/></xsl:when>
+<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/></xsl:when>
+<xsl:when test="$index=1"><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDLayoutGDResources</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -146,7 +146,7 @@ type GD0SpecialAnimationGDResources struct {
     BaseGDGameLayerFactory IGDGameLayerFactory
 }
 
-var GD0SpecialAnimationGDResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0SpecialAnimationGDResources_Instance any 
 
 func (this *GD0SpecialAnimationGDResources) initFields() {
     this.PointFactory = PointFactory_GetInstance()
@@ -220,42 +220,51 @@ func (this *GD0SpecialAnimationGDResources) initFields() {
     
     
     
-    this.Invader1GDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.Invader2GDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.Invader3GDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.ShipGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.BackgroundGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.BulletGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.LeftGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.RightGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.FireGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.ScoreTEXTGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.ScoreNUMGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.UFOGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.BombGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.CountGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.BombTextNUMGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.BaseGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
+    this.Invader1GDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.Invader2GDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.Invader3GDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.ShipGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.BackgroundGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.BulletGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.LeftGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.RightGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.FireGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.ScoreTEXTGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.ScoreNUMGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.UFOGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.BombGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.CountGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.BombTextNUMGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.BaseGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
 }
 
 
 // throws Exception
 func GD0SpecialAnimationGDResources_GetInstanceOrCreate() *GD0SpecialAnimationGDResources {
-        if GD0SpecialAnimationGDResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0SpecialAnimationGDResources_Instance = NewGD0SpecialAnimationGDResources()
+GD0SpecialAnimationGDResources_EnsureInitialized()
+
+        if (*GD0SpecialAnimationGDResources_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0SpecialAnimationGDResources_Instance_Access()) = NewGD0SpecialAnimationGDResources()
         }
-        return func() *GD0SpecialAnimationGDResources { value := any(GD0SpecialAnimationGDResources_Instance); if value == nil { var zero *GD0SpecialAnimationGDResources; return zero }; return value.(*GD0SpecialAnimationGDResources) }()
+        return func() *GD0SpecialAnimationGDResources { value := any((*GD0SpecialAnimationGDResources_Instance_Access())); if value == nil { var zero *GD0SpecialAnimationGDResources; return zero }; return value.(*GD0SpecialAnimationGDResources) }()
 }
 
 
 func GD0SpecialAnimationGDResources_GetInstance() *GD0SpecialAnimationGDResources {
-        return func() *GD0SpecialAnimationGDResources { value := any(GD0SpecialAnimationGDResources_Instance); if value == nil { var zero *GD0SpecialAnimationGDResources; return zero }; return value.(*GD0SpecialAnimationGDResources) }()
+GD0SpecialAnimationGDResources_EnsureInitialized()
+
+        return func() *GD0SpecialAnimationGDResources { value := any((*GD0SpecialAnimationGDResources_Instance_Access())); if value == nil { var zero *GD0SpecialAnimationGDResources; return zero }; return value.(*GD0SpecialAnimationGDResources) }()
 }
 
 
 func NewGD0SpecialAnimationGDResources() *GD0SpecialAnimationGDResources {
-    this := &amp;GD0SpecialAnimationGDResources{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD0SpecialAnimationGDResources)
+ return JavaInit_NewGD0SpecialAnimationGDResources(javaObject, javaObject) }
+func JavaInit_NewGD0SpecialAnimationGDResources(this *GD0SpecialAnimationGDResources, javaSelf any) *GD0SpecialAnimationGDResources {
+GD0SpecialAnimationGDResources_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         var scale float32 = GDConfig_GetInstance().GetScaleThreed(GD0LayoutUtil_GetInstance().Scale); _ = scale
@@ -264,13 +273,13 @@ func NewGD0SpecialAnimationGDResources() *GD0SpecialAnimationGDResources {
         var basicColor *BasicColor; _ = basicColor
         var size int = 0; _ = size
         var animationInterfaceFactoryInterfaceComposite1 *AnimationInterfaceFactoryInterfaceComposite = func() *AnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.INVADER1_ANIMATION_NAME)); if value == nil { var zero *AnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*AnimationInterfaceFactoryInterfaceComposite) }(); _ = animationInterfaceFactoryInterfaceComposite1
-        this.Invader1AnimationInterfaceFactoryInterfaceArray = func() []AnimationInterfaceFactoryInterface { value := any(animationInterfaceFactoryInterfaceComposite1.GetAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []AnimationInterfaceFactoryInterface; return zero }; return value.([]AnimationInterfaceFactoryInterface) }()
-        var baseAnimationInterfaceFactoryInterfaceComposite1 *BaseAnimationInterfaceFactoryInterfaceComposite = (func() *BaseAnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.INVADER1_PROCEDURAL_ANIMATION_NAME)); if value == nil { var zero *BaseAnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*BaseAnimationInterfaceFactoryInterfaceComposite) }()); _ = baseAnimationInterfaceFactoryInterfaceComposite1
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment1">
-<xsl:text>        this.Invader1ProceduralAnimationInterfaceFactoryInterfaceArray = func() []BasicAnimationInterfaceFactoryInterface { value := any(baseAnimationInterfaceFactoryInterfaceComposite1.GetBasicAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []BasicAnimationInterfaceFactoryInterface; return zero }; return value.([]BasicAnimationInterfaceFactoryInterface) }()
+<xsl:text>        this.Invader1AnimationInterfaceFactoryInterfaceArray = func() []AnimationInterfaceFactoryInterface { value := any(animationInterfaceFactoryInterfaceComposite1.GetAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []AnimationInterfaceFactoryInterface; return zero }; return value.([]AnimationInterfaceFactoryInterface) }()
+        var baseAnimationInterfaceFactoryInterfaceComposite1 *BaseAnimationInterfaceFactoryInterfaceComposite = (func() *BaseAnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.INVADER1_PROCEDURAL_ANIMATION_NAME)); if value == nil { var zero *BaseAnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*BaseAnimationInterfaceFactoryInterfaceComposite) }()); _ = baseAnimationInterfaceFactoryInterfaceComposite1
+        this.Invader1ProceduralAnimationInterfaceFactoryInterfaceArray = func() []BasicAnimationInterfaceFactoryInterface { value := any(baseAnimationInterfaceFactoryInterfaceComposite1.GetBasicAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []BasicAnimationInterfaceFactoryInterface; return zero }; return value.([]BasicAnimationInterfaceFactoryInterface) }()
         this.Invader1LayerInfo = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangle(this.SpecialAnimationResources.INVADER1_RECTANGLE_NAME)
         this.Invader1RectangleArrayOfArrays = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangleArrayOfArrays(this.SpecialAnimationResources.INVADER1_ANIMATION_NAME)
         var Invader1BehaviorList IBasicArrayList = NewBasicArrayListD(); _ = Invader1BehaviorList
@@ -301,13 +310,13 @@ func NewGD0SpecialAnimationGDResources() *GD0SpecialAnimationGDResources {
         this.ShipGDGameLayerFactory = NewGDCustomGameLayerFactory(NullAnimationFactory_GetFactoryInstance(), this.Globals.ShipGDGameLayerList, this.Globals.ShipGDGameLayerDestroyedList, []*Group{this.Globals.ShipGroupInterface}, ShipBehaviorList, this.ShipAnimationInterfaceFactoryInterfaceArray, this.ShipProceduralAnimationInterfaceFactoryInterfaceArray, this.ShipLayerInfo, this.ShipRectangleArrayOfArrays, GDRotationBehaviorFactory_GetInstance())
         var animationInterfaceFactoryInterfaceComposite5 *AnimationInterfaceFactoryInterfaceComposite = func() *AnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.BACKGROUND_ANIMATION_NAME)); if value == nil { var zero *AnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*AnimationInterfaceFactoryInterfaceComposite) }(); _ = animationInterfaceFactoryInterfaceComposite5
         this.BackgroundAnimationInterfaceFactoryInterfaceArray = func() []AnimationInterfaceFactoryInterface { value := any(animationInterfaceFactoryInterfaceComposite5.GetAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []AnimationInterfaceFactoryInterface; return zero }; return value.([]AnimationInterfaceFactoryInterface) }()
-        var baseAnimationInterfaceFactoryInterfaceComposite5 *BaseAnimationInterfaceFactoryInterfaceComposite = (func() *BaseAnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.BACKGROUND_PROCEDURAL_ANIMATION_NAME)); if value == nil { var zero *BaseAnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*BaseAnimationInterfaceFactoryInterfaceComposite) }()); _ = baseAnimationInterfaceFactoryInterfaceComposite5
-        this.BackgroundProceduralAnimationInterfaceFactoryInterfaceArray = func() []BasicAnimationInterfaceFactoryInterface { value := any(baseAnimationInterfaceFactoryInterfaceComposite5.GetBasicAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []BasicAnimationInterfaceFactoryInterface; return zero }; return value.([]BasicAnimationInterfaceFactoryInterface) }()
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment2">
-<xsl:text>        this.BackgroundLayerInfo = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangle(this.SpecialAnimationResources.BACKGROUND_RECTANGLE_NAME)
+<xsl:text>        var baseAnimationInterfaceFactoryInterfaceComposite5 *BaseAnimationInterfaceFactoryInterfaceComposite = (func() *BaseAnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.BACKGROUND_PROCEDURAL_ANIMATION_NAME)); if value == nil { var zero *BaseAnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*BaseAnimationInterfaceFactoryInterfaceComposite) }()); _ = baseAnimationInterfaceFactoryInterfaceComposite5
+        this.BackgroundProceduralAnimationInterfaceFactoryInterfaceArray = func() []BasicAnimationInterfaceFactoryInterface { value := any(baseAnimationInterfaceFactoryInterfaceComposite5.GetBasicAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []BasicAnimationInterfaceFactoryInterface; return zero }; return value.([]BasicAnimationInterfaceFactoryInterface) }()
+        this.BackgroundLayerInfo = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangle(this.SpecialAnimationResources.BACKGROUND_RECTANGLE_NAME)
         this.BackgroundRectangleArrayOfArrays = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangleArrayOfArrays(this.SpecialAnimationResources.BACKGROUND_ANIMATION_NAME)
         var BackgroundBehaviorList IBasicArrayList = NewBasicArrayListD(); _ = BackgroundBehaviorList
         this.BackgroundGDGameLayerFactory = NewGDCustomGameLayerFactory(NullAnimationFactory_GetFactoryInstance(), this.Globals.BackgroundGDGameLayerList, this.Globals.BackgroundGDGameLayerDestroyedList, []*Group{this.Globals.BackgroundGroupInterface}, BackgroundBehaviorList, this.BackgroundAnimationInterfaceFactoryInterfaceArray, this.BackgroundProceduralAnimationInterfaceFactoryInterfaceArray, this.BackgroundLayerInfo, this.BackgroundRectangleArrayOfArrays, GDRotationBehaviorFactory_GetInstance())
@@ -338,14 +347,14 @@ func NewGD0SpecialAnimationGDResources() *GD0SpecialAnimationGDResources {
         var animationInterfaceFactoryInterfaceComposite9 *AnimationInterfaceFactoryInterfaceComposite = func() *AnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.FIRE_ANIMATION_NAME)); if value == nil { var zero *AnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*AnimationInterfaceFactoryInterfaceComposite) }(); _ = animationInterfaceFactoryInterfaceComposite9
         this.FireAnimationInterfaceFactoryInterfaceArray = func() []AnimationInterfaceFactoryInterface { value := any(animationInterfaceFactoryInterfaceComposite9.GetAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []AnimationInterfaceFactoryInterface; return zero }; return value.([]AnimationInterfaceFactoryInterface) }()
         var baseAnimationInterfaceFactoryInterfaceComposite9 *BaseAnimationInterfaceFactoryInterfaceComposite = (func() *BaseAnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.FIRE_PROCEDURAL_ANIMATION_NAME)); if value == nil { var zero *BaseAnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*BaseAnimationInterfaceFactoryInterfaceComposite) }()); _ = baseAnimationInterfaceFactoryInterfaceComposite9
-        this.FireProceduralAnimationInterfaceFactoryInterfaceArray = func() []BasicAnimationInterfaceFactoryInterface { value := any(baseAnimationInterfaceFactoryInterfaceComposite9.GetBasicAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []BasicAnimationInterfaceFactoryInterface; return zero }; return value.([]BasicAnimationInterfaceFactoryInterface) }()
-        this.FireLayerInfo = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangle(this.SpecialAnimationResources.FIRE_RECTANGLE_NAME)
-        this.FireRectangleArrayOfArrays = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangleArrayOfArrays(this.SpecialAnimationResources.FIRE_ANIMATION_NAME)
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment3">
-<xsl:text>        var FireBehaviorList IBasicArrayList = NewBasicArrayListD(); _ = FireBehaviorList
+<xsl:text>        this.FireProceduralAnimationInterfaceFactoryInterfaceArray = func() []BasicAnimationInterfaceFactoryInterface { value := any(baseAnimationInterfaceFactoryInterfaceComposite9.GetBasicAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []BasicAnimationInterfaceFactoryInterface; return zero }; return value.([]BasicAnimationInterfaceFactoryInterface) }()
+        this.FireLayerInfo = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangle(this.SpecialAnimationResources.FIRE_RECTANGLE_NAME)
+        this.FireRectangleArrayOfArrays = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangleArrayOfArrays(this.SpecialAnimationResources.FIRE_ANIMATION_NAME)
+        var FireBehaviorList IBasicArrayList = NewBasicArrayListD(); _ = FireBehaviorList
         this.FireGDGameLayerFactory = NewGDCustomGameLayerFactory(NullAnimationFactory_GetFactoryInstance(), this.Globals.FireGDGameLayerList, this.Globals.FireGDGameLayerDestroyedList, []*Group{this.Globals.FireGroupInterface}, FireBehaviorList, this.FireAnimationInterfaceFactoryInterfaceArray, this.FireProceduralAnimationInterfaceFactoryInterfaceArray, this.FireLayerInfo, this.FireRectangleArrayOfArrays, GDRotationBehaviorFactory_GetInstance())
         var animationInterfaceFactoryInterfaceComposite10 *AnimationInterfaceFactoryInterfaceComposite = func() *AnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.SCORETEXT_ANIMATION_NAME)); if value == nil { var zero *AnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*AnimationInterfaceFactoryInterfaceComposite) }(); _ = animationInterfaceFactoryInterfaceComposite10
         this.ScoreTEXTAnimationInterfaceFactoryInterfaceArray = func() []AnimationInterfaceFactoryInterface { value := any(animationInterfaceFactoryInterfaceComposite10.GetAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []AnimationInterfaceFactoryInterface; return zero }; return value.([]AnimationInterfaceFactoryInterface) }()
@@ -383,13 +392,13 @@ func NewGD0SpecialAnimationGDResources() *GD0SpecialAnimationGDResources {
         this.UFORectangleArrayOfArrays = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangleArrayOfArrays(this.SpecialAnimationResources.UFO_ANIMATION_NAME)
         var UFOBehaviorList IBasicArrayList = NewBasicArrayListD(); _ = UFOBehaviorList
         this.UFOGDGameLayerFactory = NewGDCustomGameLayerFactory(NullAnimationFactory_GetFactoryInstance(), this.Globals.UFOGDGameLayerList, this.Globals.UFOGDGameLayerDestroyedList, []*Group{this.Globals.UFOGroupInterface}, UFOBehaviorList, this.UFOAnimationInterfaceFactoryInterfaceArray, this.UFOProceduralAnimationInterfaceFactoryInterfaceArray, this.UFOLayerInfo, this.UFORectangleArrayOfArrays, GDRotationBehaviorFactory_GetInstance())
-        var animationInterfaceFactoryInterfaceComposite13 *AnimationInterfaceFactoryInterfaceComposite = func() *AnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.BOMB_ANIMATION_NAME)); if value == nil { var zero *AnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*AnimationInterfaceFactoryInterfaceComposite) }(); _ = animationInterfaceFactoryInterfaceComposite13
-        this.BombAnimationInterfaceFactoryInterfaceArray = func() []AnimationInterfaceFactoryInterface { value := any(animationInterfaceFactoryInterfaceComposite13.GetAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []AnimationInterfaceFactoryInterface; return zero }; return value.([]AnimationInterfaceFactoryInterface) }()
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment4">
-<xsl:text>        var baseAnimationInterfaceFactoryInterfaceComposite13 *BaseAnimationInterfaceFactoryInterfaceComposite = (func() *BaseAnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.BOMB_PROCEDURAL_ANIMATION_NAME)); if value == nil { var zero *BaseAnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*BaseAnimationInterfaceFactoryInterfaceComposite) }()); _ = baseAnimationInterfaceFactoryInterfaceComposite13
+<xsl:text>        var animationInterfaceFactoryInterfaceComposite13 *AnimationInterfaceFactoryInterfaceComposite = func() *AnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.BOMB_ANIMATION_NAME)); if value == nil { var zero *AnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*AnimationInterfaceFactoryInterfaceComposite) }(); _ = animationInterfaceFactoryInterfaceComposite13
+        this.BombAnimationInterfaceFactoryInterfaceArray = func() []AnimationInterfaceFactoryInterface { value := any(animationInterfaceFactoryInterfaceComposite13.GetAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []AnimationInterfaceFactoryInterface; return zero }; return value.([]AnimationInterfaceFactoryInterface) }()
+        var baseAnimationInterfaceFactoryInterfaceComposite13 *BaseAnimationInterfaceFactoryInterfaceComposite = (func() *BaseAnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.BOMB_PROCEDURAL_ANIMATION_NAME)); if value == nil { var zero *BaseAnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*BaseAnimationInterfaceFactoryInterfaceComposite) }()); _ = baseAnimationInterfaceFactoryInterfaceComposite13
         this.BombProceduralAnimationInterfaceFactoryInterfaceArray = func() []BasicAnimationInterfaceFactoryInterface { value := any(baseAnimationInterfaceFactoryInterfaceComposite13.GetBasicAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []BasicAnimationInterfaceFactoryInterface; return zero }; return value.([]BasicAnimationInterfaceFactoryInterface) }()
         this.BombLayerInfo = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangle(this.SpecialAnimationResources.BOMB_RECTANGLE_NAME)
         this.BombRectangleArrayOfArrays = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangleArrayOfArrays(this.SpecialAnimationResources.BOMB_ANIMATION_NAME)
@@ -426,14 +435,14 @@ func NewGD0SpecialAnimationGDResources() *GD0SpecialAnimationGDResources {
         var animationInterfaceFactoryInterfaceComposite16 *AnimationInterfaceFactoryInterfaceComposite = func() *AnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.BASE_ANIMATION_NAME)); if value == nil { var zero *AnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*AnimationInterfaceFactoryInterfaceComposite) }(); _ = animationInterfaceFactoryInterfaceComposite16
         this.BaseAnimationInterfaceFactoryInterfaceArray = func() []AnimationInterfaceFactoryInterface { value := any(animationInterfaceFactoryInterfaceComposite16.GetAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []AnimationInterfaceFactoryInterface; return zero }; return value.([]AnimationInterfaceFactoryInterface) }()
         var baseAnimationInterfaceFactoryInterfaceComposite16 *BaseAnimationInterfaceFactoryInterfaceComposite = (func() *BaseAnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.BASE_PROCEDURAL_ANIMATION_NAME)); if value == nil { var zero *BaseAnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*BaseAnimationInterfaceFactoryInterfaceComposite) }()); _ = baseAnimationInterfaceFactoryInterfaceComposite16
-        this.BaseProceduralAnimationInterfaceFactoryInterfaceArray = func() []BasicAnimationInterfaceFactoryInterface { value := any(baseAnimationInterfaceFactoryInterfaceComposite16.GetBasicAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []BasicAnimationInterfaceFactoryInterface; return zero }; return value.([]BasicAnimationInterfaceFactoryInterface) }()
-        this.BaseLayerInfo = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangle(this.SpecialAnimationResources.BASE_RECTANGLE_NAME)
-        this.BaseRectangleArrayOfArrays = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangleArrayOfArrays(this.SpecialAnimationResources.BASE_ANIMATION_NAME)
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment5">
-<xsl:text>        var BaseBehaviorList IBasicArrayList = NewBasicArrayListD(); _ = BaseBehaviorList
+<xsl:text>        this.BaseProceduralAnimationInterfaceFactoryInterfaceArray = func() []BasicAnimationInterfaceFactoryInterface { value := any(baseAnimationInterfaceFactoryInterfaceComposite16.GetBasicAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []BasicAnimationInterfaceFactoryInterface; return zero }; return value.([]BasicAnimationInterfaceFactoryInterface) }()
+        this.BaseLayerInfo = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangle(this.SpecialAnimationResources.BASE_RECTANGLE_NAME)
+        this.BaseRectangleArrayOfArrays = this.AnimationInterfaceFactoryInterfaceFactory.GetRectangleArrayOfArrays(this.SpecialAnimationResources.BASE_ANIMATION_NAME)
+        var BaseBehaviorList IBasicArrayList = NewBasicArrayListD(); _ = BaseBehaviorList
         this.BaseGDGameLayerFactory = NewGDCustomGameLayerFactory(NullAnimationFactory_GetFactoryInstance(), this.Globals.BaseGDGameLayerList, this.Globals.BaseGDGameLayerDestroyedList, []*Group{this.Globals.BaseGroupInterface}, BaseBehaviorList, this.BaseAnimationInterfaceFactoryInterfaceArray, this.BaseProceduralAnimationInterfaceFactoryInterfaceArray, this.BaseLayerInfo, this.BaseRectangleArrayOfArrays, GDRotationBehaviorFactory_GetInstance())
         this.EnemyGDGameLayerFactoryList.Add(this.Invader1GDGameLayerFactory)
         this.EnemyGDGameLayerFactoryList.Add(this.Invader2GDGameLayerFactory)
@@ -452,8 +461,14 @@ type GD0SpecialAnimationGDResources_Anonymous1 struct {
 }
 
 func NewGD0SpecialAnimationGDResources_Anonymous1(outer *GD0SpecialAnimationGDResources, jcapture_scale float32, jcapture_ScoreTEXTCustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD0SpecialAnimationGDResources_Anonymous1 {
-    this := &amp;GD0SpecialAnimationGDResources_Anonymous1{}
+javaObject := new(GD0SpecialAnimationGDResources_Anonymous1)
+ return JavaInit_NewGD0SpecialAnimationGDResources_Anonymous1(javaObject, javaObject, outer, jcapture_scale, jcapture_ScoreTEXTCustomTextAnimationFactory, base) }
+func JavaInit_NewGD0SpecialAnimationGDResources_Anonymous1(this *GD0SpecialAnimationGDResources_Anonymous1, javaSelf any, outer *GD0SpecialAnimationGDResources, jcapture_scale float32, jcapture_ScoreTEXTCustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD0SpecialAnimationGDResources_Anonymous1 {
+GD0SpecialAnimationGDResources_EnsureInitialized()
+
+    
     this.GDCustomGameLayerFactory = *base
+this.GDCustomGameLayerFactory.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jcapture_scale = jcapture_scale
     this.jcapture_ScoreTEXTCustomTextAnimationFactory = jcapture_ScoreTEXTCustomTextAnimationFactory
@@ -462,6 +477,8 @@ func NewGD0SpecialAnimationGDResources_Anonymous1(outer *GD0SpecialAnimationGDRe
 }
 
         func (jself *GD0SpecialAnimationGDResources_Anonymous1) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -470,10 +487,10 @@ func NewGD0SpecialAnimationGDResources_Anonymous1(outer *GD0SpecialAnimationGDRe
             _ = scale
             ScoreTEXTCustomTextAnimationFactory := jself.jcapture_ScoreTEXTCustomTextAnimationFactory
             _ = ScoreTEXTCustomTextAnimationFactory
-                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
+                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(jself.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
                 gdObject.GDObject_().Width = int((float32(ScoreTEXTCustomTextAnimationFactory.GetWidth()) / scale))
                 gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
-                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
+                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((jself.LayerInfo.GetWidth())), int((jself.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
 
@@ -487,8 +504,14 @@ type GD0SpecialAnimationGDResources_Anonymous2 struct {
 }
 
 func NewGD0SpecialAnimationGDResources_Anonymous2(outer *GD0SpecialAnimationGDResources, jcapture_scale float32, jcapture_ScoreNUMCustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD0SpecialAnimationGDResources_Anonymous2 {
-    this := &amp;GD0SpecialAnimationGDResources_Anonymous2{}
+javaObject := new(GD0SpecialAnimationGDResources_Anonymous2)
+ return JavaInit_NewGD0SpecialAnimationGDResources_Anonymous2(javaObject, javaObject, outer, jcapture_scale, jcapture_ScoreNUMCustomTextAnimationFactory, base) }
+func JavaInit_NewGD0SpecialAnimationGDResources_Anonymous2(this *GD0SpecialAnimationGDResources_Anonymous2, javaSelf any, outer *GD0SpecialAnimationGDResources, jcapture_scale float32, jcapture_ScoreNUMCustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD0SpecialAnimationGDResources_Anonymous2 {
+GD0SpecialAnimationGDResources_EnsureInitialized()
+
+    
     this.GDCustomGameLayerFactory = *base
+this.GDCustomGameLayerFactory.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jcapture_scale = jcapture_scale
     this.jcapture_ScoreNUMCustomTextAnimationFactory = jcapture_ScoreNUMCustomTextAnimationFactory
@@ -497,6 +520,8 @@ func NewGD0SpecialAnimationGDResources_Anonymous2(outer *GD0SpecialAnimationGDRe
 }
 
         func (jself *GD0SpecialAnimationGDResources_Anonymous2) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -505,10 +530,10 @@ func NewGD0SpecialAnimationGDResources_Anonymous2(outer *GD0SpecialAnimationGDRe
             _ = scale
             ScoreNUMCustomTextAnimationFactory := jself.jcapture_ScoreNUMCustomTextAnimationFactory
             _ = ScoreNUMCustomTextAnimationFactory
-                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
+                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(jself.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
                 gdObject.GDObject_().Width = int((float32(ScoreNUMCustomTextAnimationFactory.GetWidth()) / scale))
                 gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
-                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
+                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((jself.LayerInfo.GetWidth())), int((jself.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
 
@@ -522,8 +547,14 @@ type GD0SpecialAnimationGDResources_Anonymous3 struct {
 }
 
 func NewGD0SpecialAnimationGDResources_Anonymous3(outer *GD0SpecialAnimationGDResources, jcapture_scale float32, jcapture_CountCustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD0SpecialAnimationGDResources_Anonymous3 {
-    this := &amp;GD0SpecialAnimationGDResources_Anonymous3{}
+javaObject := new(GD0SpecialAnimationGDResources_Anonymous3)
+ return JavaInit_NewGD0SpecialAnimationGDResources_Anonymous3(javaObject, javaObject, outer, jcapture_scale, jcapture_CountCustomTextAnimationFactory, base) }
+func JavaInit_NewGD0SpecialAnimationGDResources_Anonymous3(this *GD0SpecialAnimationGDResources_Anonymous3, javaSelf any, outer *GD0SpecialAnimationGDResources, jcapture_scale float32, jcapture_CountCustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD0SpecialAnimationGDResources_Anonymous3 {
+GD0SpecialAnimationGDResources_EnsureInitialized()
+
+    
     this.GDCustomGameLayerFactory = *base
+this.GDCustomGameLayerFactory.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jcapture_scale = jcapture_scale
     this.jcapture_CountCustomTextAnimationFactory = jcapture_CountCustomTextAnimationFactory
@@ -532,6 +563,8 @@ func NewGD0SpecialAnimationGDResources_Anonymous3(outer *GD0SpecialAnimationGDRe
 }
 
         func (jself *GD0SpecialAnimationGDResources_Anonymous3) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -540,10 +573,10 @@ func NewGD0SpecialAnimationGDResources_Anonymous3(outer *GD0SpecialAnimationGDRe
             _ = scale
             CountCustomTextAnimationFactory := jself.jcapture_CountCustomTextAnimationFactory
             _ = CountCustomTextAnimationFactory
-                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
+                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(jself.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
                 gdObject.GDObject_().Width = int((float32(CountCustomTextAnimationFactory.GetWidth()) / scale))
                 gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
-                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
+                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((jself.LayerInfo.GetWidth())), int((jself.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
 
@@ -557,8 +590,18 @@ type GD0SpecialAnimationGDResources_Anonymous4 struct {
 }
 
 func NewGD0SpecialAnimationGDResources_Anonymous4(outer *GD0SpecialAnimationGDResources, jcapture_scale float32, jcapture_BombTextNUMCustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD0SpecialAnimationGDResources_Anonymous4 {
-    this := &amp;GD0SpecialAnimationGDResources_Anonymous4{}
+javaObject := new(GD0SpecialAnimationGDResources_Anonymous4)
+ return JavaInit_NewGD0SpecialAnimationGDResources_Anonymous4(javaObject, javaObject, outer, jcapture_scale, jcapture_BombTextNUMCustomTextAnimationFactory, base) }
+func JavaInit_NewGD0SpecialAnimationGDResources_Anonymous4(this *GD0SpecialAnimationGDResources_Anonymous4, javaSelf any, outer *GD0SpecialAnimationGDResources, jcapture_scale float32, jcapture_BombTextNUMCustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD0SpecialAnimationGDResources_Anonymous4 {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>GD0SpecialAnimationGDResources_EnsureInitialized()
+
+    
     this.GDCustomGameLayerFactory = *base
+this.GDCustomGameLayerFactory.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jcapture_scale = jcapture_scale
     this.jcapture_BombTextNUMCustomTextAnimationFactory = jcapture_BombTextNUMCustomTextAnimationFactory
@@ -567,6 +610,8 @@ func NewGD0SpecialAnimationGDResources_Anonymous4(outer *GD0SpecialAnimationGDRe
 }
 
         func (jself *GD0SpecialAnimationGDResources_Anonymous4) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -575,17 +620,25 @@ func NewGD0SpecialAnimationGDResources_Anonymous4(outer *GD0SpecialAnimationGDRe
             _ = scale
             BombTextNUMCustomTextAnimationFactory := jself.jcapture_BombTextNUMCustomTextAnimationFactory
             _ = BombTextNUMCustomTextAnimationFactory
-                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
+                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(jself.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
                 gdObject.GDObject_().Width = int((float32(BombTextNUMCustomTextAnimationFactory.GetWidth()) / scale))
                 gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
-                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
+                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((jself.LayerInfo.GetWidth())), int((jself.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
 
+
+var GD0SpecialAnimationGDResources_classInit JavaClassInit
+func GD0SpecialAnimationGDResources_EnsureInitialized() {
+GD0SpecialAnimationGDResources_classInit.Ensure(func() {
+GD0SpecialAnimationGDResources_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0SpecialAnimationGDResources_Instance_Access() *any { GD0SpecialAnimationGDResources_EnsureInitialized(); return &amp;GD0SpecialAnimationGDResources_Instance }
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment6">
+<xsl:template name="fragment7">
 <xsl:text>/*
  *objectsGroupsAsString=,
  */
@@ -655,7 +708,7 @@ type GD1SpecialAnimationGDResources struct {
     Instruction1bGDGameLayerFactory IGDGameLayerFactory
 }
 
-var GD1SpecialAnimationGDResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1SpecialAnimationGDResources_Instance any 
 
 func (this *GD1SpecialAnimationGDResources) initFields() {
     this.PointFactory = PointFactory_GetInstance()
@@ -684,31 +737,40 @@ func (this *GD1SpecialAnimationGDResources) initFields() {
     
     
     
-    this.BackgroundGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.TitleGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.Instruction1GDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.Instruction2GDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
-    this.Instruction1bGDGameLayerFactory = NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY
+    this.BackgroundGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.TitleGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.Instruction1GDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.Instruction2GDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
+    this.Instruction1bGDGameLayerFactory = (*NullGDGameLayerFactory_NULL_GD_GAME_LAYER_FACTORY_Access())
 }
 
 
 // throws Exception
 func GD1SpecialAnimationGDResources_GetInstanceOrCreate() *GD1SpecialAnimationGDResources {
-        if GD1SpecialAnimationGDResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1SpecialAnimationGDResources_Instance = NewGD1SpecialAnimationGDResources()
+GD1SpecialAnimationGDResources_EnsureInitialized()
+
+        if (*GD1SpecialAnimationGDResources_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1SpecialAnimationGDResources_Instance_Access()) = NewGD1SpecialAnimationGDResources()
         }
-        return func() *GD1SpecialAnimationGDResources { value := any(GD1SpecialAnimationGDResources_Instance); if value == nil { var zero *GD1SpecialAnimationGDResources; return zero }; return value.(*GD1SpecialAnimationGDResources) }()
+        return func() *GD1SpecialAnimationGDResources { value := any((*GD1SpecialAnimationGDResources_Instance_Access())); if value == nil { var zero *GD1SpecialAnimationGDResources; return zero }; return value.(*GD1SpecialAnimationGDResources) }()
 }
 
 
 func GD1SpecialAnimationGDResources_GetInstance() *GD1SpecialAnimationGDResources {
-        return func() *GD1SpecialAnimationGDResources { value := any(GD1SpecialAnimationGDResources_Instance); if value == nil { var zero *GD1SpecialAnimationGDResources; return zero }; return value.(*GD1SpecialAnimationGDResources) }()
+GD1SpecialAnimationGDResources_EnsureInitialized()
+
+        return func() *GD1SpecialAnimationGDResources { value := any((*GD1SpecialAnimationGDResources_Instance_Access())); if value == nil { var zero *GD1SpecialAnimationGDResources; return zero }; return value.(*GD1SpecialAnimationGDResources) }()
 }
 
 
 func NewGD1SpecialAnimationGDResources() *GD1SpecialAnimationGDResources {
-    this := &amp;GD1SpecialAnimationGDResources{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD1SpecialAnimationGDResources)
+ return JavaInit_NewGD1SpecialAnimationGDResources(javaObject, javaObject) }
+func JavaInit_NewGD1SpecialAnimationGDResources(this *GD1SpecialAnimationGDResources, javaSelf any) *GD1SpecialAnimationGDResources {
+GD1SpecialAnimationGDResources_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         var scale float32 = GDConfig_GetInstance().GetScaleThreed(GD1LayoutUtil_GetInstance().Scale); _ = scale
@@ -734,15 +796,15 @@ func NewGD1SpecialAnimationGDResources() *GD1SpecialAnimationGDResources {
         colorAsInt = this.BasicColorUtil.GetARGB(255, 178, 0, 0)
         basicColor = this.SmallBasicColorCacheFactory.GetAndOrCreate(colorAsInt)
         var TitleCustomTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.TitleAnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = TitleCustomTextAnimationFactory
-        TitleCustomTextAnimationFactory.BasicColor = basicColor
-        this.TitleLayerInfo.SetWidth(int((float32(TitleCustomTextAnimationFactory.GetWidth()) / scale)))
-        this.TitleLayerInfo.SetHeight((TitleCustomTextAnimationFactory.GetHeight()))
-        this.TitleGDGameLayerFactory = NewGD1SpecialAnimationGDResources_Anonymous1(this, scale, TitleCustomTextAnimationFactory, NewGDCustomGameLayerFactory(NullAnimationFactory_GetFactoryInstance(), this.Globals.TitleGDGameLayerList, this.Globals.TitleGDGameLayerDestroyedList, []*Group{this.Globals.TitleGroupInterface}, TitleBehaviorList, this.TitleAnimationInterfaceFactoryInterfaceArray, this.TitleProceduralAnimationInterfaceFactoryInterfaceArray, this.TitleLayerInfo, this.TitleRectangleArrayOfArrays, GDAnimationBehaviorBaseFactory_GetInstance()))
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment7">
-<xsl:text>        var animationInterfaceFactoryInterfaceComposite3 *AnimationInterfaceFactoryInterfaceComposite = func() *AnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.INSTRUCTION1_ANIMATION_NAME)); if value == nil { var zero *AnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*AnimationInterfaceFactoryInterfaceComposite) }(); _ = animationInterfaceFactoryInterfaceComposite3
+<xsl:template name="fragment8">
+<xsl:text>        TitleCustomTextAnimationFactory.BasicColor = basicColor
+        this.TitleLayerInfo.SetWidth(int((float32(TitleCustomTextAnimationFactory.GetWidth()) / scale)))
+        this.TitleLayerInfo.SetHeight((TitleCustomTextAnimationFactory.GetHeight()))
+        this.TitleGDGameLayerFactory = NewGD1SpecialAnimationGDResources_Anonymous1(this, scale, TitleCustomTextAnimationFactory, NewGDCustomGameLayerFactory(NullAnimationFactory_GetFactoryInstance(), this.Globals.TitleGDGameLayerList, this.Globals.TitleGDGameLayerDestroyedList, []*Group{this.Globals.TitleGroupInterface}, TitleBehaviorList, this.TitleAnimationInterfaceFactoryInterfaceArray, this.TitleProceduralAnimationInterfaceFactoryInterfaceArray, this.TitleLayerInfo, this.TitleRectangleArrayOfArrays, GDAnimationBehaviorBaseFactory_GetInstance()))
+        var animationInterfaceFactoryInterfaceComposite3 *AnimationInterfaceFactoryInterfaceComposite = func() *AnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.INSTRUCTION1_ANIMATION_NAME)); if value == nil { var zero *AnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*AnimationInterfaceFactoryInterfaceComposite) }(); _ = animationInterfaceFactoryInterfaceComposite3
         this.Instruction1AnimationInterfaceFactoryInterfaceArray = func() []AnimationInterfaceFactoryInterface { value := any(animationInterfaceFactoryInterfaceComposite3.GetAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []AnimationInterfaceFactoryInterface; return zero }; return value.([]AnimationInterfaceFactoryInterface) }()
         var baseAnimationInterfaceFactoryInterfaceComposite3 *BaseAnimationInterfaceFactoryInterfaceComposite = (func() *BaseAnimationInterfaceFactoryInterfaceComposite { value := any(this.AnimationInterfaceFactoryInterfaceFactory.GetBasicAnimationInterfaceFactoryInstance(this.SpecialAnimationResources.INSTRUCTION1_PROCEDURAL_ANIMATION_NAME)); if value == nil { var zero *BaseAnimationInterfaceFactoryInterfaceComposite; return zero }; return value.(*BaseAnimationInterfaceFactoryInterfaceComposite) }()); _ = baseAnimationInterfaceFactoryInterfaceComposite3
         this.Instruction1ProceduralAnimationInterfaceFactoryInterfaceArray = func() []BasicAnimationInterfaceFactoryInterface { value := any(baseAnimationInterfaceFactoryInterfaceComposite3.GetBasicAnimationInterfaceFactoryInterfaceArray()); if value == nil { var zero []BasicAnimationInterfaceFactoryInterface; return zero }; return value.([]BasicAnimationInterfaceFactoryInterface) }()
@@ -781,14 +843,14 @@ func NewGD1SpecialAnimationGDResources() *GD1SpecialAnimationGDResources {
         basicColor = this.SmallBasicColorCacheFactory.GetAndOrCreate(colorAsInt)
         var Instruction1bCustomTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.Instruction1bAnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = Instruction1bCustomTextAnimationFactory
         Instruction1bCustomTextAnimationFactory.BasicColor = basicColor
-        this.Instruction1bLayerInfo.SetWidth(int((float32(Instruction1bCustomTextAnimationFactory.GetWidth()) / scale)))
-        this.Instruction1bLayerInfo.SetHeight((Instruction1bCustomTextAnimationFactory.GetHeight()))
-        this.Instruction1bGDGameLayerFactory = NewGD1SpecialAnimationGDResources_Anonymous4(this, scale, Instruction1bCustomTextAnimationFactory, NewGDCustomGameLayerFactory(NullAnimationFactory_GetFactoryInstance(), this.Globals.Instruction1bGDGameLayerList, this.Globals.Instruction1bGDGameLayerDestroyedList, []*Group{this.Globals.Instruction1bGroupInterface}, Instruction1bBehaviorList, this.Instruction1bAnimationInterfaceFactoryInterfaceArray, this.Instruction1bProceduralAnimationInterfaceFactoryInterfaceArray, this.Instruction1bLayerInfo, this.Instruction1bRectangleArrayOfArrays, GDAnimationBehaviorBaseFactory_GetInstance()))
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment8">
-<xsl:text>        this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.CONSTRUCTOR)
+<xsl:template name="fragment9">
+<xsl:text>        this.Instruction1bLayerInfo.SetWidth(int((float32(Instruction1bCustomTextAnimationFactory.GetWidth()) / scale)))
+        this.Instruction1bLayerInfo.SetHeight((Instruction1bCustomTextAnimationFactory.GetHeight()))
+        this.Instruction1bGDGameLayerFactory = NewGD1SpecialAnimationGDResources_Anonymous4(this, scale, Instruction1bCustomTextAnimationFactory, NewGDCustomGameLayerFactory(NullAnimationFactory_GetFactoryInstance(), this.Globals.Instruction1bGDGameLayerList, this.Globals.Instruction1bGDGameLayerDestroyedList, []*Group{this.Globals.Instruction1bGroupInterface}, Instruction1bBehaviorList, this.Instruction1bAnimationInterfaceFactoryInterfaceArray, this.Instruction1bProceduralAnimationInterfaceFactoryInterfaceArray, this.Instruction1bLayerInfo, this.Instruction1bRectangleArrayOfArrays, GDAnimationBehaviorBaseFactory_GetInstance()))
+        this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.CONSTRUCTOR)
     return this
 }
 
@@ -802,8 +864,14 @@ type GD1SpecialAnimationGDResources_Anonymous1 struct {
 }
 
 func NewGD1SpecialAnimationGDResources_Anonymous1(outer *GD1SpecialAnimationGDResources, jcapture_scale float32, jcapture_TitleCustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD1SpecialAnimationGDResources_Anonymous1 {
-    this := &amp;GD1SpecialAnimationGDResources_Anonymous1{}
+javaObject := new(GD1SpecialAnimationGDResources_Anonymous1)
+ return JavaInit_NewGD1SpecialAnimationGDResources_Anonymous1(javaObject, javaObject, outer, jcapture_scale, jcapture_TitleCustomTextAnimationFactory, base) }
+func JavaInit_NewGD1SpecialAnimationGDResources_Anonymous1(this *GD1SpecialAnimationGDResources_Anonymous1, javaSelf any, outer *GD1SpecialAnimationGDResources, jcapture_scale float32, jcapture_TitleCustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD1SpecialAnimationGDResources_Anonymous1 {
+GD1SpecialAnimationGDResources_EnsureInitialized()
+
+    
     this.GDCustomGameLayerFactory = *base
+this.GDCustomGameLayerFactory.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jcapture_scale = jcapture_scale
     this.jcapture_TitleCustomTextAnimationFactory = jcapture_TitleCustomTextAnimationFactory
@@ -812,6 +880,8 @@ func NewGD1SpecialAnimationGDResources_Anonymous1(outer *GD1SpecialAnimationGDRe
 }
 
         func (jself *GD1SpecialAnimationGDResources_Anonymous1) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -820,10 +890,10 @@ func NewGD1SpecialAnimationGDResources_Anonymous1(outer *GD1SpecialAnimationGDRe
             _ = scale
             TitleCustomTextAnimationFactory := jself.jcapture_TitleCustomTextAnimationFactory
             _ = TitleCustomTextAnimationFactory
-                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
+                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(jself.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
                 gdObject.GDObject_().Width = int((float32(TitleCustomTextAnimationFactory.GetWidth()) / scale))
                 gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
-                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
+                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((jself.LayerInfo.GetWidth())), int((jself.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
 
@@ -837,8 +907,14 @@ type GD1SpecialAnimationGDResources_Anonymous2 struct {
 }
 
 func NewGD1SpecialAnimationGDResources_Anonymous2(outer *GD1SpecialAnimationGDResources, jcapture_scale float32, jcapture_Instruction1CustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD1SpecialAnimationGDResources_Anonymous2 {
-    this := &amp;GD1SpecialAnimationGDResources_Anonymous2{}
+javaObject := new(GD1SpecialAnimationGDResources_Anonymous2)
+ return JavaInit_NewGD1SpecialAnimationGDResources_Anonymous2(javaObject, javaObject, outer, jcapture_scale, jcapture_Instruction1CustomTextAnimationFactory, base) }
+func JavaInit_NewGD1SpecialAnimationGDResources_Anonymous2(this *GD1SpecialAnimationGDResources_Anonymous2, javaSelf any, outer *GD1SpecialAnimationGDResources, jcapture_scale float32, jcapture_Instruction1CustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD1SpecialAnimationGDResources_Anonymous2 {
+GD1SpecialAnimationGDResources_EnsureInitialized()
+
+    
     this.GDCustomGameLayerFactory = *base
+this.GDCustomGameLayerFactory.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jcapture_scale = jcapture_scale
     this.jcapture_Instruction1CustomTextAnimationFactory = jcapture_Instruction1CustomTextAnimationFactory
@@ -847,6 +923,8 @@ func NewGD1SpecialAnimationGDResources_Anonymous2(outer *GD1SpecialAnimationGDRe
 }
 
         func (jself *GD1SpecialAnimationGDResources_Anonymous2) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -855,10 +933,10 @@ func NewGD1SpecialAnimationGDResources_Anonymous2(outer *GD1SpecialAnimationGDRe
             _ = scale
             Instruction1CustomTextAnimationFactory := jself.jcapture_Instruction1CustomTextAnimationFactory
             _ = Instruction1CustomTextAnimationFactory
-                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
+                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(jself.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
                 gdObject.GDObject_().Width = int((float32(Instruction1CustomTextAnimationFactory.GetWidth()) / scale))
                 gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
-                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
+                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((jself.LayerInfo.GetWidth())), int((jself.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
 
@@ -872,8 +950,14 @@ type GD1SpecialAnimationGDResources_Anonymous3 struct {
 }
 
 func NewGD1SpecialAnimationGDResources_Anonymous3(outer *GD1SpecialAnimationGDResources, jcapture_scale float32, jcapture_Instruction2CustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD1SpecialAnimationGDResources_Anonymous3 {
-    this := &amp;GD1SpecialAnimationGDResources_Anonymous3{}
+javaObject := new(GD1SpecialAnimationGDResources_Anonymous3)
+ return JavaInit_NewGD1SpecialAnimationGDResources_Anonymous3(javaObject, javaObject, outer, jcapture_scale, jcapture_Instruction2CustomTextAnimationFactory, base) }
+func JavaInit_NewGD1SpecialAnimationGDResources_Anonymous3(this *GD1SpecialAnimationGDResources_Anonymous3, javaSelf any, outer *GD1SpecialAnimationGDResources, jcapture_scale float32, jcapture_Instruction2CustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD1SpecialAnimationGDResources_Anonymous3 {
+GD1SpecialAnimationGDResources_EnsureInitialized()
+
+    
     this.GDCustomGameLayerFactory = *base
+this.GDCustomGameLayerFactory.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jcapture_scale = jcapture_scale
     this.jcapture_Instruction2CustomTextAnimationFactory = jcapture_Instruction2CustomTextAnimationFactory
@@ -882,6 +966,8 @@ func NewGD1SpecialAnimationGDResources_Anonymous3(outer *GD1SpecialAnimationGDRe
 }
 
         func (jself *GD1SpecialAnimationGDResources_Anonymous3) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -890,10 +976,10 @@ func NewGD1SpecialAnimationGDResources_Anonymous3(outer *GD1SpecialAnimationGDRe
             _ = scale
             Instruction2CustomTextAnimationFactory := jself.jcapture_Instruction2CustomTextAnimationFactory
             _ = Instruction2CustomTextAnimationFactory
-                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
+                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(jself.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
                 gdObject.GDObject_().Width = int((float32(Instruction2CustomTextAnimationFactory.GetWidth()) / scale))
                 gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
-                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
+                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((jself.LayerInfo.GetWidth())), int((jself.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
 
@@ -907,16 +993,28 @@ type GD1SpecialAnimationGDResources_Anonymous4 struct {
 }
 
 func NewGD1SpecialAnimationGDResources_Anonymous4(outer *GD1SpecialAnimationGDResources, jcapture_scale float32, jcapture_Instruction1bCustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD1SpecialAnimationGDResources_Anonymous4 {
-    this := &amp;GD1SpecialAnimationGDResources_Anonymous4{}
+javaObject := new(GD1SpecialAnimationGDResources_Anonymous4)
+ return JavaInit_NewGD1SpecialAnimationGDResources_Anonymous4(javaObject, javaObject, outer, jcapture_scale, jcapture_Instruction1bCustomTextAnimationFactory, base) }
+func JavaInit_NewGD1SpecialAnimationGDResources_Anonymous4(this *GD1SpecialAnimationGDResources_Anonymous4, javaSelf any, outer *GD1SpecialAnimationGDResources, jcapture_scale float32, jcapture_Instruction1bCustomTextAnimationFactory *CustomTextAnimationFactory, base *GDCustomGameLayerFactory) *GD1SpecialAnimationGDResources_Anonymous4 {
+GD1SpecialAnimationGDResources_EnsureInitialized()
+
+    
     this.GDCustomGameLayerFactory = *base
+this.GDCustomGameLayerFactory.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jcapture_scale = jcapture_scale
     this.jcapture_Instruction1bCustomTextAnimationFactory = jcapture_Instruction1bCustomTextAnimationFactory
-    this.jfield_pointFactory = PointFactory_GetInstance()
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    this.jfield_pointFactory = PointFactory_GetInstance()
     return this
 }
 
         func (jself *GD1SpecialAnimationGDResources_Anonymous4) Init(gdObject IGDObject, scaleX float32, scaleY float32) *Rectangle {
+gdObject = JavaDesktopDynamic(gdObject)
+
             this := jself.Outer
             _ = this
             jfield_pointFactory := jself.jfield_pointFactory
@@ -925,13 +1023,21 @@ func NewGD1SpecialAnimationGDResources_Anonymous4(outer *GD1SpecialAnimationGDRe
             _ = scale
             Instruction1bCustomTextAnimationFactory := jself.jcapture_Instruction1bCustomTextAnimationFactory
             _ = Instruction1bCustomTextAnimationFactory
-                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(this.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
+                var customTextAnimationFactory *CustomTextAnimationFactory = func() *CustomTextAnimationFactory { value := any(jself.AnimationInterfaceFactoryInterfaceArray[0]); if value == nil { var zero *CustomTextAnimationFactory; return zero }; return value.(*CustomTextAnimationFactory) }(); _ = customTextAnimationFactory
                 gdObject.GDObject_().Width = int((float32(Instruction1bCustomTextAnimationFactory.GetWidth()) / scale))
                 gdObject.GDObject_().Height = (customTextAnimationFactory.GetHeight())
-                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((this.LayerInfo.GetWidth())), int((this.LayerInfo.GetHeight()))); _ = rectangle
+                var rectangle *Rectangle = NewRectangle(jfield_pointFactory.ZERO_ZERO, int((jself.LayerInfo.GetWidth())), int((jself.LayerInfo.GetHeight()))); _ = rectangle
                 return rectangle
         }
 
+
+var GD1SpecialAnimationGDResources_classInit JavaClassInit
+func GD1SpecialAnimationGDResources_EnsureInitialized() {
+GD1SpecialAnimationGDResources_classInit.Ensure(func() {
+GD1SpecialAnimationGDResources_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1SpecialAnimationGDResources_Instance_Access() *any { GD1SpecialAnimationGDResources_EnsureInitialized(); return &amp;GD1SpecialAnimationGDResources_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

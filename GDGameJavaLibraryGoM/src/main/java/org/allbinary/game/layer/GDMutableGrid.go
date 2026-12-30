@@ -41,7 +41,7 @@ type GDMutableGrid struct {
     Bounds []int
 }
 
-var GDMutableGrid_EMPTY *GDMutableGrid = NewGDMutableGrid()
+var GDMutableGrid_EMPTY *GDMutableGrid 
 
 func (this *GDMutableGrid) initFields() {
     
@@ -60,25 +60,44 @@ func (this *GDMutableGrid) initFields() {
 
 // Java overloads of new GDMutableGrid
 func NewGDMutableGrid(args ...any) *GDMutableGrid {
+javaObject := new(GDMutableGrid)
+ return JavaInit_NewGDMutableGrid(javaObject, javaObject, args...) }
+func JavaInit_NewGDMutableGrid(this *GDMutableGrid, javaSelf any, args ...any) *GDMutableGrid {
+GDMutableGrid_EnsureInitialized()
+
     for pass := 0; pass < 2; pass++ {
         if len(args) == 0 {
-            return NewGDMutableGrid_1()
+            return JavaInit_NewGDMutableGrid_1(this, javaSelf)
         }
         if len(args) == 7 && Java_IsArg[IGDGameLayer](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[int](args[3], pass) && Java_IsArg[int](args[4], pass) && Java_IsArg[string](args[5], pass) && Java_IsArg[string](args[6], pass) {
-            return NewGDMutableGrid_2(Java_Arg[IGDGameLayer](args[0]), Java_Arg[string](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]), Java_Arg[string](args[5]), Java_Arg[string](args[6]))
+            return JavaInit_NewGDMutableGrid_2(this, javaSelf, Java_Arg[IGDGameLayer](args[0]), Java_Arg[string](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]), Java_Arg[string](args[5]), Java_Arg[string](args[6]))
         }
     }
     panic("No Java overload of new GDMutableGrid for the arguments")
 }
 func NewGDMutableGrid_1() *GDMutableGrid {
-    this := &GDMutableGrid{}
+javaObject := new(GDMutableGrid)
+ return JavaInit_NewGDMutableGrid_1(javaObject, javaObject) }
+func JavaInit_NewGDMutableGrid_1(this *GDMutableGrid, javaSelf any) *GDMutableGrid {
+GDMutableGrid_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func NewGDMutableGrid_2(map_ IGDGameLayer, resource string, columns int, rows int, size int, cells string, collision string) *GDMutableGrid {
-    this := &GDMutableGrid{}
+map_ = JavaDesktopDynamic(map_)
+
+javaObject := new(GDMutableGrid)
+ return JavaInit_NewGDMutableGrid_2(javaObject, javaObject, map_, resource, columns, rows, size, cells, collision) }
+func JavaInit_NewGDMutableGrid_2(this *GDMutableGrid, javaSelf any, map_ IGDGameLayer, resource string, columns int, rows int, size int, cells string, collision string) *GDMutableGrid {
+map_ = JavaDesktopDynamic(map_)
+
+GDMutableGrid_EnsureInitialized()
+
+    
     this.initFields()
         this.Columns = columns
         this.Rows = rows
@@ -88,11 +107,15 @@ func NewGDMutableGrid_2(map_ IGDGameLayer, resource string, columns int, rows in
         this.Source = make([]int, this.Stride * image.GetHeight())
         image.GetRGB(this.Source, 0, this.Stride, 0, 0, this.Stride, image.GetHeight())
         this.Solid = make([]bool, this.Stride / size * (image.GetHeight() / size))
-        /* Otherwise - statement - ForEachStmt */
+        for token := range Java_DesktopRange[string](strings.Split(collision, ",")) { _ = token;
+            if !(len(strings.TrimSpace(token)) == 0) {
+                this.Solid[Java_ParseInt(strings.TrimSpace(token))] = true
+            }
+        }
         this.Picture = make([]int, columns * rows * size * size)
         var tokens []string = strings.Split(cells, ","); _ = tokens
         if len(tokens) != columns * rows {
-            panic(errors.New(fmt.Sprint("Bad grid length")))
+            panic(errors.New(JavaDesktopString("Bad grid length")))
         }
         this.Ids = make([]int, len(tokens))
         for i := int(0); i < len(this.Ids); i++ {
@@ -121,6 +144,8 @@ func (this *GDMutableGrid) CopyCell(at int) {
 
 
 func (this *GDMutableGrid) Rebuild(map_ IGDGameLayer) {
+map_ = JavaDesktopDynamic(map_)
+
         map_.GDGameLayer_().WorldImage[0].SetFrame(this.Picture)
         var rectangles []int = make([]int, len(this.Ids) * 4); _ = rectangles
         var used int = 0; _ = used
@@ -148,6 +173,10 @@ func (this *GDMutableGrid) Rebuild(map_ IGDGameLayer) {
 
 
 func (this *GDMutableGrid) At(map_ IGDGameLayer, cursor IGDGameLayer) int {
+map_ = JavaDesktopDynamic(map_)
+
+cursor = JavaDesktopDynamic(cursor)
+
         var x int = cursor.GDGameLayer_().GdObject.CenterX() - map_.GDGameLayer_().GdObject.X(); _ = x
         var y int = cursor.GDGameLayer_().GdObject.CenterY() - map_.GDGameLayer_().GdObject.Y(); _ = y
         if x < 0 || y < 0 || x >= map_.GDGameLayer_().GdObject.GDObject_().Width || y >= map_.GDGameLayer_().GdObject.GDObject_().Height {
@@ -163,6 +192,8 @@ func (this *GDMutableGrid) Id(cell int) int {
 
 
 func (this *GDMutableGrid) Set(map_ IGDGameLayer, cell int, value int) {
+map_ = JavaDesktopDynamic(map_)
+
         if cell < 0 || cell >= len(this.Ids) || value < -1 || value >= len(this.Solid) || this.Ids[cell] == value {
             return
         }
@@ -174,6 +205,10 @@ func (this *GDMutableGrid) Set(map_ IGDGameLayer, cell int, value int) {
 
 // throws Exception
 func (this *GDMutableGrid) Snap(map_ IGDGameLayer, cursor IGDGameLayer, cell int) {
+map_ = JavaDesktopDynamic(map_)
+
+cursor = JavaDesktopDynamic(cursor)
+
         if cell < 0 {
             return
         }
@@ -183,3 +218,11 @@ func (this *GDMutableGrid) Snap(map_ IGDGameLayer, cursor IGDGameLayer, cell int
         cursor.UpdateGDObject(0)
 }
 
+
+var GDMutableGrid_classInit JavaClassInit
+func GDMutableGrid_EnsureInitialized() {
+GDMutableGrid_classInit.Ensure(func() {
+GDMutableGrid_EMPTY = NewGDMutableGrid()
+})
+}
+func GDMutableGrid_EMPTY_Access() **GDMutableGrid { GDMutableGrid_EnsureInitialized(); return &GDMutableGrid_EMPTY }

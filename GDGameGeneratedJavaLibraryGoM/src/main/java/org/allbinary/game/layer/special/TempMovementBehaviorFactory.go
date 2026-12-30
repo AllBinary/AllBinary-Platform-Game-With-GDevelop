@@ -46,20 +46,35 @@ type TempMovementBehaviorFactory struct {
     MovementBehavior ITempMovementBehavior
 }
 
-var TempMovementBehaviorFactory_Instance *TempMovementBehaviorFactory = NewTempMovementBehaviorFactory()
+var TempMovementBehaviorFactory_Instance *TempMovementBehaviorFactory 
 
 func (this *TempMovementBehaviorFactory) initFields() {
-    this.MovementBehavior = TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR
+    this.MovementBehavior = (*TempMovementBehavior_NULL_TEMP_MOVEMENT_BEHAVIOR_Access())
 }
 
 func NewTempMovementBehaviorFactory() *TempMovementBehaviorFactory {
-    this := &TempMovementBehaviorFactory{}
+javaObject := new(TempMovementBehaviorFactory)
+ return JavaInit_NewTempMovementBehaviorFactory(javaObject, javaObject) }
+func JavaInit_NewTempMovementBehaviorFactory(this *TempMovementBehaviorFactory, javaSelf any) *TempMovementBehaviorFactory {
+TempMovementBehaviorFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func TempMovementBehaviorFactory_GetInstance() *TempMovementBehaviorFactory {
-        return TempMovementBehaviorFactory_Instance
+TempMovementBehaviorFactory_EnsureInitialized()
+
+        return (*TempMovementBehaviorFactory_Instance_Access())
 }
 
+
+var TempMovementBehaviorFactory_classInit JavaClassInit
+func TempMovementBehaviorFactory_EnsureInitialized() {
+TempMovementBehaviorFactory_classInit.Ensure(func() {
+TempMovementBehaviorFactory_Instance = NewTempMovementBehaviorFactory()
+})
+}
+func TempMovementBehaviorFactory_Instance_Access() **TempMovementBehaviorFactory { TempMovementBehaviorFactory_EnsureInitialized(); return &TempMovementBehaviorFactory_Instance }

@@ -39,13 +39,18 @@ func (this *GDHedgehogMotion) initFields() {
 }
 
 func NewGDHedgehogMotion() *GDHedgehogMotion {
-    this := &GDHedgehogMotion{}
+javaObject := new(GDHedgehogMotion)
+ return JavaInit_NewGDHedgehogMotion(javaObject, javaObject) }
+func JavaInit_NewGDHedgehogMotion(this *GDHedgehogMotion, javaSelf any) *GDHedgehogMotion {
+    
     this.initFields()
     return this
 }
 
 
 func (this *GDHedgehogMotion) Body(layer IGDGameLayer) *GDHedgehogMotion_Body {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Bodies.ContainsKey(layer) {
             this.Bodies.Put(layer, NewGDHedgehogMotion_Body(layer))
         }
@@ -59,6 +64,8 @@ func (this *GDHedgehogMotion) Reset() {
 
 
 func (this *GDHedgehogMotion) Control(layer IGDGameLayer, control string) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDHedgehogMotion_Body = this.Body(layer); _ = body
         if ("Left" == control) {
             body.Left = true
@@ -77,6 +84,8 @@ func GDHedgehogMotion_Approach(value float64, target float64, change float64) fl
 
 // throws Exception
 func (this *GDHedgehogMotion) Step(layer IGDGameLayer, state *GDInstructionState, profile *GDHedgehogMotion_Profile, milliseconds int64, name string, controls bool, gravity float64, jump float64, maxSpeed float64, fallLimit float64, acceleration float64, airAcceleration float64, friction float64, braking float64, jumpReducer float64, originToFoot float64, sensor float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDHedgehogMotion_Body = this.Body(layer); _ = body
         var anyType IGDObject = layer.GDGameLayer_().GdObject; _ = anyType
         var foot float64 = float64(anyType.GDObject_().Height); _ = foot
@@ -85,7 +94,7 @@ func (this *GDHedgehogMotion) Step(layer IGDGameLayer, state *GDInstructionState
             body.Right = body.Right || (state.Held("Right"))
             body.Jump = body.Jump || (state.Held("Space"))
         }
-        if int64(math.Floor(float64(body.X) + 0.5)) != layer.GetXP() || int64(math.Floor(float64(body.Y) + 0.5)) != layer.GetYP() {
+        if int64(math.Floor(float64(body.X) + 0.5)) != int64(layer.GetXP()) || int64(math.Floor(float64(body.Y) + 0.5)) != int64(layer.GetYP()) {
             body.X = float64(layer.GetXP())
             body.Y = float64(layer.GetYP())
             body.Grounded = false
@@ -98,8 +107,8 @@ func (this *GDHedgehogMotion) Step(layer IGDGameLayer, state *GDInstructionState
         if !body.Jump && body.PreviousJump && body.Vy < -jump * jumpReducer {
             body.Vy = -jump * jumpReducer
         }
-        var steps int = max(1, int(math.Ceil(float64(min(100, milliseconds) / 8.0)))); _ = steps
-        var dt float64 = min(100, milliseconds) * 0.001 / steps; _ = dt
+        var steps int = max(1, int(math.Ceil(float64(float64(min(100, milliseconds)) / 8.0)))); _ = steps
+        var dt float64 = float64(min(100, milliseconds)) * 0.001 / float64(steps); _ = dt
         for i := int(0); i < steps; i++ {
             var bottom float64 = body.Y + foot; _ = bottom
             var rate float64 = func() float64 { if body.Grounded { return (func() float64 { if direction == 0 { return friction }; return (func() float64 { if body.Vx * float64(direction) < 0.0 { return braking }; return acceleration }()) }()) }; return airAcceleration }(); _ = rate
@@ -114,7 +123,7 @@ func (this *GDHedgehogMotion) Step(layer IGDGameLayer, state *GDInstructionState
             body.X += dx
             body.Vy = min(fallLimit, body.Vy + gravity * dt)
             var dy float64 = body.Vy * dt; _ = dy
-            var snap float64 = func() float64 { if body.Grounded { return max(3.0, max(dx, -(dx)) + 1.0) }; return 1 }(); _ = snap
+            var snap float64 = func() float64 { if body.Grounded { return max(3.0, max(dx, -(dx)) + 1.0) }; return 1.0 }(); _ = snap
             var surface float64 = profile.Support(body.X + sensor, bottom, snap, max(snap, dy)); _ = surface
             if body.Vy >= 0.0 && Double_IsFinite(surface) {
                 body.Y = surface - foot
@@ -171,7 +180,14 @@ func (this *GDHedgehogMotion_Body) initFields() {
     
 
     func NewGDHedgehogMotion_Body(layer IGDGameLayer) *GDHedgehogMotion_Body {
-        this := &GDHedgehogMotion_Body{}
+layer = JavaDesktopDynamic(layer)
+
+javaObject := new(GDHedgehogMotion_Body)
+ return JavaInit_NewGDHedgehogMotion_Body(javaObject, javaObject, layer) }
+func JavaInit_NewGDHedgehogMotion_Body(this *GDHedgehogMotion_Body, javaSelf any, layer IGDGameLayer) *GDHedgehogMotion_Body {
+layer = JavaDesktopDynamic(layer)
+
+        
         this.initFields()
             this.X = float64(layer.GetXP())
             this.Y = float64(layer.GetYP())
@@ -189,7 +205,10 @@ func (this *GDHedgehogMotion_Profile) initFields() {
     
 
     func NewGDHedgehogMotion_Profile(encoded string) *GDHedgehogMotion_Profile {
-        this := &GDHedgehogMotion_Profile{}
+javaObject := new(GDHedgehogMotion_Profile)
+ return JavaInit_NewGDHedgehogMotion_Profile(javaObject, javaObject, encoded) }
+func JavaInit_NewGDHedgehogMotion_Profile(this *GDHedgehogMotion_Profile, javaSelf any, encoded string) *GDHedgehogMotion_Profile {
+        
         this.initFields()
             var index int = 0; _ = index
             for index < len(encoded) {

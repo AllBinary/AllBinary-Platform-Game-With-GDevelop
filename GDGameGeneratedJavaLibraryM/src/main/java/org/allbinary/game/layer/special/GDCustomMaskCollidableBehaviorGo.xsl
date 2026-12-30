@@ -70,8 +70,11 @@ func (this *GDCustomMaskCollidableBehavior) initFields() {
 
 
 func NewGDCustomMaskCollidableBehavior(collidableBehavior *GDConditionWithGroupActions, collidable bool) *GDCustomMaskCollidableBehavior {
-    this := &amp;GDCustomMaskCollidableBehavior{}
-        this.CollidableBaseBehavior = *NewCollidableBaseBehavior(collidable)
+javaObject := new(GDCustomMaskCollidableBehavior)
+ return JavaInit_NewGDCustomMaskCollidableBehavior(javaObject, javaObject, collidableBehavior, collidable) }
+func JavaInit_NewGDCustomMaskCollidableBehavior(this *GDCustomMaskCollidableBehavior, javaSelf any, collidableBehavior *GDConditionWithGroupActions, collidable bool) *GDCustomMaskCollidableBehavior {
+    
+        JavaInit_NewCollidableBaseBehavior(&amp;this.CollidableBaseBehavior, javaSelf, collidable)
         this.initFields()
         this.ConditionWIthGroupActions = collidableBehavior
     return this
@@ -79,11 +82,15 @@ func NewGDCustomMaskCollidableBehavior(collidableBehavior *GDConditionWithGroupA
 
 
 func (this *GDCustomMaskCollidableBehavior) Update() {
-        panic(errors.New(fmt.Sprint(this.CommonStrings.NOT_IMPLEMENTED)))
+        panic(errors.New(JavaDesktopString(this.CommonStrings.NOT_IMPLEMENTED)))
 }
 
 
 func (this *GDCustomMaskCollidableBehavior) IsCollision(ownerLayer ICollidableCompositeLayer, collisionLayer ICollidableCompositeLayer) bool {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collisionLayer = JavaDesktopDynamic(collisionLayer)
+
         if ownerLayer == collisionLayer {
             return false
         }
@@ -112,6 +119,10 @@ func (this *GDCustomMaskCollidableBehavior) IsCollision(ownerLayer ICollidableCo
 
 
 func (this *GDCustomMaskCollidableBehavior) IsCollision2(ownerLayer ICollidableCompositeLayer, collisionLayer ICollidableCompositeLayer) bool {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collisionLayer = JavaDesktopDynamic(collisionLayer)
+
         if ownerLayer == collisionLayer {
             return false
         }
@@ -145,6 +156,10 @@ func (this *GDCustomMaskCollidableBehavior) IsCollision2(ownerLayer ICollidableC
 
 // throws Exception
 func (this *GDCustomMaskCollidableBehavior) Collide(ownerLayer ICollidableCompositeLayer, collisionLayer ICollidableCompositeLayer) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collisionLayer = JavaDesktopDynamic(collisionLayer)
+
         if (func() ICollidableDestroyableDamageableLayer { value := any(collisionLayer); if value == nil { var zero ICollidableDestroyableDamageableLayer; return zero }; return value.(ICollidableDestroyableDamageableLayer) }()).IsDestroyed() {
             return
         }
@@ -176,6 +191,10 @@ func (this *GDCustomMaskCollidableBehavior) Collide(ownerLayer ICollidableCompos
 
 
 func (this *GDCustomMaskCollidableBehavior) IsCollisionInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) bool {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+
         ForcedLogUtil_Log("No Longer Used", this)
         return false
 }
@@ -183,11 +202,23 @@ func (this *GDCustomMaskCollidableBehavior) IsCollisionInterface(ownerLayer ICol
 
 // throws Exception
 func (this *GDCustomMaskCollidableBehavior) CollideInterface(ownerLayer ICollidableCompositeLayer, collidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collidableInterfaceCompositeInterface = JavaDesktopDynamic(collidableInterfaceCompositeInterface)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>
         ForcedLogUtil_Log("No Longer Used", this)
 }
 
 
 func (this *GDCustomMaskCollidableBehavior) Paint(ownerLayer ICollidableCompositeLayer, graphics IGraphics) {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+graphics = JavaDesktopDynamic(graphics)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -199,11 +230,7 @@ func (this *GDCustomMaskCollidableBehavior) Paint(ownerLayer ICollidableComposit
             var customGameLayer *GDCustomGameLayer = func() *GDCustomGameLayer { value := any(ownerLayer); if value == nil { var zero *GDCustomGameLayer; return zero }; return value.(*GDCustomGameLayer) }(); _ = customGameLayer
             var frame int = customGameLayer.GetIndexedAnimationInterface().GetFrame(); _ = frame
             var ownerMaskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.GDObject_().Animation][frame]; _ = ownerMaskRectangle
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>            var ownerMaskPoint IGPoint = ownerMaskRectangle.GetPoint(); _ = ownerMaskPoint
+            var ownerMaskPoint IGPoint = ownerMaskRectangle.GetPoint(); _ = ownerMaskPoint
             var viewPosition IViewPositionBase = ownerLayer.GetViewPosition(); _ = viewPosition
             var viewX int = viewPosition.GetX(); _ = viewX
             var viewY int = viewPosition.GetY(); _ = viewY
@@ -217,6 +244,10 @@ func (this *GDCustomMaskCollidableBehavior) Paint(ownerLayer ICollidableComposit
 
 
 func (this *GDCustomMaskCollidableBehavior) ToString(ownerLayer ICollidableCompositeLayer, collisionLayer ICollidableCompositeLayer, stringBuilder *StringMaker) string {
+ownerLayer = JavaDesktopDynamic(ownerLayer)
+
+collisionLayer = JavaDesktopDynamic(collisionLayer)
+
         var size int = len(ownerLayer.GetGroupInterface()); _ = size
         for index := int(0); index &lt; size; index++ {
             stringBuilder.Append(this.StringUtil.ToString(ownerLayer.GetGroupInterface()[index]))
@@ -226,7 +257,7 @@ func (this *GDCustomMaskCollidableBehavior) ToString(ownerLayer ICollidableCompo
         for index := int(0); index &lt; size; index++ {
             stringBuilder.Append(this.StringUtil.ToString(collisionLayer.GetGroupInterface()[index]))
         }
-        return fmt.Sprint(stringBuilder)
+        return JavaDesktopString(stringBuilder)
 }
 
 </xsl:text>

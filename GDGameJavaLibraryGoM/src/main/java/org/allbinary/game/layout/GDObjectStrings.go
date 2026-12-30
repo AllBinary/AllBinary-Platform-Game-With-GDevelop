@@ -49,7 +49,7 @@ type GDObjectStrings struct {
     CALLING_GDNODE string
 }
 
-var GDObjectStrings_Instance *GDObjectStrings = NewGDObjectStrings()
+var GDObjectStrings_Instance *GDObjectStrings 
 
 func (this *GDObjectStrings) initFields() {
     this.GDOBJECT = "GDObject"
@@ -59,13 +59,28 @@ func (this *GDObjectStrings) initFields() {
 }
 
 func NewGDObjectStrings() *GDObjectStrings {
-    this := &GDObjectStrings{}
+javaObject := new(GDObjectStrings)
+ return JavaInit_NewGDObjectStrings(javaObject, javaObject) }
+func JavaInit_NewGDObjectStrings(this *GDObjectStrings, javaSelf any) *GDObjectStrings {
+GDObjectStrings_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDObjectStrings_GetInstance() *GDObjectStrings {
-        return GDObjectStrings_Instance
+GDObjectStrings_EnsureInitialized()
+
+        return (*GDObjectStrings_Instance_Access())
 }
 
+
+var GDObjectStrings_classInit JavaClassInit
+func GDObjectStrings_EnsureInitialized() {
+GDObjectStrings_classInit.Ensure(func() {
+GDObjectStrings_Instance = NewGDObjectStrings()
+})
+}
+func GDObjectStrings_Instance_Access() **GDObjectStrings { GDObjectStrings_EnsureInitialized(); return &GDObjectStrings_Instance }

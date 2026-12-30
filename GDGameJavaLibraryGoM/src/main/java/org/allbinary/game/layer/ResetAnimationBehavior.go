@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type ResetAnimationBehavior struct {
+javaDesktopSelf any
+
 }
 
 // The Java class ResetAnimationBehavior has subclasses so its variables are this interface
@@ -55,16 +57,25 @@ func (this *ResetAnimationBehavior) ResetAnimationBehavior_() *ResetAnimationBeh
     return this
 }
 
-var ResetAnimationBehavior_Instance IResetAnimationBehavior = NewResetAnimationBehavior()
+var ResetAnimationBehavior_Instance IResetAnimationBehavior 
 
 func NewResetAnimationBehavior() *ResetAnimationBehavior {
-    this := &ResetAnimationBehavior{}
+javaObject := new(ResetAnimationBehavior)
+ return JavaInit_NewResetAnimationBehavior(javaObject, javaObject) }
+func JavaInit_NewResetAnimationBehavior(this *ResetAnimationBehavior, javaSelf any) *ResetAnimationBehavior {
+this.javaDesktopSelf = javaSelf
+
+ResetAnimationBehavior_EnsureInitialized()
+
+    
     return this
 }
 
 
 func ResetAnimationBehavior_GetInstance() IResetAnimationBehavior {
-        return ResetAnimationBehavior_Instance
+ResetAnimationBehavior_EnsureInitialized()
+
+        return (*ResetAnimationBehavior_Instance_Access())
 }
 
 
@@ -72,3 +83,14 @@ func (this *ResetAnimationBehavior) ResetAnimation(indexedAnimationInterfaceArra
         indexedAnimationInterfaceArray[animationIndex].SetFrame(0)
 }
 
+
+var ResetAnimationBehavior_classInit JavaClassInit
+func ResetAnimationBehavior_EnsureInitialized() {
+ResetAnimationBehavior_classInit.Ensure(func() {
+ResetAnimationBehavior_Instance = NewResetAnimationBehavior()
+})
+}
+func ResetAnimationBehavior_Instance_Access() *IResetAnimationBehavior { ResetAnimationBehavior_EnsureInitialized(); return &ResetAnimationBehavior_Instance }
+
+func (this *ResetAnimationBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *ResetAnimationBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

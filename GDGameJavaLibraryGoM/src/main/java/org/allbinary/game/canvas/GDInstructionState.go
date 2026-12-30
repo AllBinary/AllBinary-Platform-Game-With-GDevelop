@@ -204,8 +204,8 @@ type GDInstructionState struct {
 }
 
 var GDInstructionState_RETURN_TWEEN string = "__CancellableDraggable"
-var GDInstructionState_OrientationSource *OrientationSource = NewOrientationSource()
-var GDInstructionState_NO_PHYSICS_POINTER int = Integer_MIN_VALUE
+var GDInstructionState_OrientationSource *OrientationSource 
+var GDInstructionState_NO_PHYSICS_POINTER int 
 
 func (this *GDInstructionState) initFields() {
     this.Dialogue = NewGDDialogueTree()
@@ -382,7 +382,12 @@ func (this *GDInstructionState) initFields() {
 }
 
 func NewGDInstructionState() *GDInstructionState {
-    this := &GDInstructionState{}
+javaObject := new(GDInstructionState)
+ return JavaInit_NewGDInstructionState(javaObject, javaObject) }
+func JavaInit_NewGDInstructionState(this *GDInstructionState, javaSelf any) *GDInstructionState {
+GDInstructionState_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -434,7 +439,7 @@ func (this *GDInstructionState) FirstMatch(event int, active bool) bool {
 
 func (this *GDInstructionState) BooleanArgument(values []any, numbers []int, index int) bool {
         if values != nil && index < len(values) && values[index] != nil {
-            var value string = fmt.Sprint(values[index]); _ = value
+            var value string = JavaDesktopString(values[index]); _ = value
             return strings.EqualFold(value, "true") || ("1" == value) || strings.EqualFold("yes", value)
         }
         return numbers != nil && index < len(numbers) && numbers[index] != 0
@@ -462,6 +467,10 @@ func (this *GDInstructionState) InitiallyHidden(name string) {
 
 
 func (this *GDInstructionState) Inside_1(layer IGDGameLayer, point IGPoint) bool {
+point = JavaDesktopDynamic(point)
+
+layer = JavaDesktopDynamic(layer)
+
         return this.Inside(layer, this.GroupCoordinate(layer, point.GetX(), true), this.GroupCoordinate(layer, point.GetY(), false))
 }
 
@@ -480,6 +489,8 @@ func (this *GDInstructionState) Inside(args ...any) bool {
 
 
 func (this *GDInstructionState) Inside_2(layer IGDGameLayer, x int, y int) bool {
+layer = JavaDesktopDynamic(layer)
+
         if !this.LayerVisible(layer.GDGameLayer_().GdObject.GDObject_().GdLayerName) {
             return false
         }
@@ -491,6 +502,8 @@ func (this *GDInstructionState) Inside_2(layer IGDGameLayer, x int, y int) bool 
 
 
 func (this *GDInstructionState) EnableBehavior(layer IGDGameLayer, behavior string, enabled bool) {
+layer = JavaDesktopDynamic(layer)
+
         if enabled {
             if this.DisabledBehaviors.ContainsKey(layer) {
                 this.DisabledBehaviors.Get(layer).Remove(behavior)
@@ -506,6 +519,8 @@ func (this *GDInstructionState) EnableBehavior(layer IGDGameLayer, behavior stri
 
 // throws Exception
 func (this *GDInstructionState) InitializeBombPlayer(layer IGDGameLayer, behavior string, id float64, capacity float64, range_ float64, bombKey string) {
+layer = JavaDesktopDynamic(layer)
+
         var prefix string = "__behavior." + behavior + "."; _ = prefix
         this.Variables.Set(layer.GDGameLayer_().GdObject, prefix + "Id", id)
         this.Variables.Set(layer.GDGameLayer_().GdObject, prefix + "InitialBombCapacity", capacity)
@@ -520,18 +535,22 @@ func (this *GDInstructionState) InitializeBombPlayer(layer IGDGameLayer, behavio
 
 
 func (this *GDInstructionState) Enabled(layer IGDGameLayer, behavior string) bool {
+layer = JavaDesktopDynamic(layer)
+
         return !this.DisabledBehaviors.ContainsKey(layer) || !this.DisabledBehaviors.Get(layer).Contains(behavior)
 }
 
 
 // throws Exception
 func (this *GDInstructionState) Stack(owner IGDGameLayer) *ArrayList {
+owner = JavaDesktopDynamic(owner)
+
         if !this.Stacks.ContainsKey(owner) {
             this.Stacks.Put(owner, NewArrayList())
         }
         var stack *ArrayList = Java_CollectionValue[*ArrayList](this.Stacks.Get(owner)); _ = stack
         for i := int(stack.Size() - 1); i >= 0; i-- {
-            if stack.Get(i).IsDestroyed() {
+            if Java_CollectionValue[IGDGameLayer](stack.Get(i)).IsDestroyed() {
                 stack.Remove(i)
             }
         }
@@ -540,6 +559,8 @@ func (this *GDInstructionState) Stack(owner IGDGameLayer) *ArrayList {
 
 
 func (this *GDInstructionState) ConfigureFlip(layer IGDGameLayer, front string, back string) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.FlipNames.ContainsKey(layer) {
             this.FlipNames.Put(layer, []string{front, back})
         }
@@ -547,12 +568,16 @@ func (this *GDInstructionState) ConfigureFlip(layer IGDGameLayer, front string, 
 
 
 func (this *GDInstructionState) Flipped(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.FlipNames.ContainsKey(layer) && Java_Equals(this.FlipNames.Get(layer)[1], layer.GDGameLayer_().GdObject.GetAnimationFromIndex(layer.GDGameLayer_().GdObject.GDObject_().Animation))
 }
 
 
 // throws Exception
 func (this *GDInstructionState) Flip(layer IGDGameLayer, back bool) {
+layer = JavaDesktopDynamic(layer)
+
         if this.FlipNames.ContainsKey(layer) {
             var name string = this.FlipNames.Get(layer)[func() int { if back { return 1 }; return 0 }()]; _ = name
             if layer.GDGameLayer_().GdObject.SetAnimation(layer.GDGameLayer_().GdObject.GetAnimation(name)) {
@@ -588,18 +613,22 @@ func (this *GDInstructionState) RegisterPoint(args ...any) {
 
 
 func (this *GDInstructionState) RegisterPoint_2(name string, animation int, point string, x int, y int, originX int, originY int) {
-        this.SpritePoints.Put(name + "/" + fmt.Sprint(animation) + "/" + point, []int{x, y, originX, originY})
+        this.SpritePoints.Put(name + "/" + JavaDesktopString(animation) + "/" + point, []int{x, y, originX, originY})
 }
 
 
 func (this *GDInstructionState) HasOffsetOrigin(anyType IGDObject, point string) bool {
-        var xy []int = Java_CollectionValue[[]int](this.SpritePoints.Get(anyType.GDObject_().Name + "/" + fmt.Sprint(anyType.GDObject_().Animation) + "/" + point)); _ = xy
+anyType = JavaDesktopDynamic(anyType)
+
+        var xy []int = Java_CollectionValue[[]int](this.SpritePoints.Get(anyType.GDObject_().Name + "/" + JavaDesktopString(anyType.GDObject_().Animation) + "/" + point)); _ = xy
         return xy != nil && (xy[2] != 0 || xy[3] != 0)
 }
 
 
 func (this *GDInstructionState) SpriteWorldPoint(anyType IGDObject, point string, horizontal bool) int {
-        var xy []int = Java_CollectionValue[[]int](this.SpritePoints.Get(anyType.GDObject_().Name + "/" + fmt.Sprint(anyType.GDObject_().Animation) + "/" + point)); _ = xy
+anyType = JavaDesktopDynamic(anyType)
+
+        var xy []int = Java_CollectionValue[[]int](this.SpritePoints.Get(anyType.GDObject_().Name + "/" + JavaDesktopString(anyType.GDObject_().Animation) + "/" + point)); _ = xy
         var base int = func() int { if horizontal { return anyType.X() }; return anyType.Y() }(); _ = base
         if xy == nil {
             return base
@@ -613,10 +642,12 @@ func (this *GDInstructionState) SpriteWorldPoint(anyType IGDObject, point string
 
 
 func (this *GDInstructionState) PointOffset(layer IGDGameLayer, point string, axis int, fallback int) int {
+layer = JavaDesktopDynamic(layer)
+
         if this.SpritePoints.IsEmpty() {
             return fallback
         }
-        var key string = layer.GDGameLayer_().GdObject.GDObject_().Name + "/" + fmt.Sprint(layer.GDGameLayer_().GdObject.GDObject_().Animation) + "/" + point; _ = key
+        var key string = layer.GDGameLayer_().GdObject.GDObject_().Name + "/" + JavaDesktopString(layer.GDGameLayer_().GdObject.GDObject_().Animation) + "/" + point; _ = key
         return func() int { if this.SpritePoints.ContainsKey(key) { return this.SpritePoints.Get(key)[axis] }; return fallback }()
 }
 
@@ -646,7 +677,11 @@ func (this *GDInstructionState) PressNumber() int64 {
 
 
 func (this *GDInstructionState) TouchBeganOnSide(left bool, width int) bool {
-        /* Otherwise - statement - ForEachStmt */
+        for id := range Java_DesktopRange[int](this.TouchStarts) { _ = id;
+            if this.PressedPoints.ContainsKey(id) && (this.PressedPoints.Get(id).GetX() < width / 2) == left {
+                return true
+            }
+        }
         return false
 }
 
@@ -663,6 +698,8 @@ func (this *GDInstructionState) RandomIndex() int {
 
 // throws Exception
 func (this *GDInstructionState) ChooseRandom(layers IBasicArrayList, visibility int) bool {
+layers = JavaDesktopDynamic(layers)
+
         var count int = 0; _ = count
         this.RandomIndexField = 0
         for index := int(0); index < layers.Size(); index++ {
@@ -680,6 +717,8 @@ func (this *GDInstructionState) ChooseRandom(layers IBasicArrayList, visibility 
 
 
 func (this *GDInstructionState) PressedCenter(objects IBasicArrayList, horizontal bool, fallback int) int {
+objects = JavaDesktopDynamic(objects)
+
         for index := int(0); index < objects.Size(); index++ {
             var layer IGDGameLayer = func() IGDGameLayer { value := any(objects.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
             if this.Pressing(layer) {
@@ -696,13 +735,15 @@ func (this *GDInstructionState) StartingSelectors() bool {
 
 
 func (this *GDInstructionState) UpdateSelector(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if this.SelectorStart < 0 {
             this.SelectorStart = this.FrameIndexField
         }
         layer.GDGameLayer_().Selector.Chosen = 0
         for index := int(0); index < this.ClickEnds.Size(); index++ {
             var point IGPoint = func() IGPoint { value := any(this.ClickEnds.Get(index)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }(); _ = point
-            if this.Inside(layer, func() IGPoint { value := any(this.ClickStarts.Get(index)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()) && this.Inside(layer, point) {
+            if this.Inside(layer, Java_CollectionValue[IGPoint](this.ClickStarts.Get(index))) && this.Inside(layer, point) {
                 layer.GDGameLayer_().Selector.Click(point.GetX() - layer.GetXP(), point.GetY() - layer.GetYP())
             }
         }
@@ -710,6 +751,8 @@ func (this *GDInstructionState) UpdateSelector(layer IGDGameLayer) {
 
 
 func (this *GDInstructionState) PressingAny(objects IBasicArrayList) bool {
+objects = JavaDesktopDynamic(objects)
+
         for i := int(0); i < objects.Size(); i++ {
             if this.Pressing(func() IGDGameLayer { value := any(objects.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }()) {
                 return true
@@ -726,6 +769,8 @@ func (this *GDInstructionState) HasPointerInput() bool {
 
 // throws Exception
 func (this *GDInstructionState) UpdateSwitch(layer IGDGameLayer, initial bool) {
+layer = JavaDesktopDynamic(layer)
+
         var value bool = Java_CollectionValue[bool](this.Switches.GetOrDefault(layer, initial)); _ = value
         this.PreviousSwitches.Put(layer, value)
         if !this.Switches.ContainsKey(layer) {
@@ -739,6 +784,8 @@ func (this *GDInstructionState) UpdateSwitch(layer IGDGameLayer, initial bool) {
 
 // throws Exception
 func (this *GDInstructionState) SetSwitch(layer IGDGameLayer, checked bool) {
+layer = JavaDesktopDynamic(layer)
+
         this.Switches.Put(layer, checked)
         if layer.GDGameLayer_().GdObject.SetAnimation(layer.GDGameLayer_().GdObject.GetAnimationFromIndex(func() int { if checked { return 1 }; return 0 }())) {
             layer.ResetAnimation()
@@ -747,22 +794,28 @@ func (this *GDInstructionState) SetSwitch(layer IGDGameLayer, checked bool) {
 
 
 func (this *GDInstructionState) Checked(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Switches.GetOrDefault(layer, false)
 }
 
 
 func (this *GDInstructionState) JustSwitched(layer IGDGameLayer, value bool) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Checked(layer) == value && this.PreviousSwitches.GetOrDefault(layer, false) != value
 }
 
 
 func (this *GDInstructionState) RegisterTouchStick(player int, identifier string, layers IBasicArrayList) {
-        this.TouchSticks.Put(fmt.Sprint(player) + ":" + identifier, layers)
+layers = JavaDesktopDynamic(layers)
+
+        this.TouchSticks.Put(JavaDesktopString(player) + ":" + identifier, layers)
 }
 
 
 func (this *GDInstructionState) TouchStick(player int, identifier string, angle bool) float64 {
-        var layers IBasicArrayList = Java_CollectionValue[IBasicArrayList](this.TouchSticks.Get(fmt.Sprint(player) + ":" + identifier)); _ = layers
+        var layers IBasicArrayList = Java_CollectionValue[IBasicArrayList](this.TouchSticks.Get(JavaDesktopString(player) + ":" + identifier)); _ = layers
         if layers == nil || layers.Size() == 0 {
             return 0.0
         }
@@ -777,19 +830,27 @@ func (this *GDInstructionState) TouchStick(player int, identifier string, angle 
 
 
 func (this *GDInstructionState) StickPosition(layer IGDGameLayer) IGPoint {
-        /* Otherwise - statement - ForEachStmt */
+layer = JavaDesktopDynamic(layer)
+
+        for id := range Java_DesktopRange[int](this.PressedPoints.KeySet()) { _ = id;
+            if this.Inside(layer, this.PressedPoints.Get(id)) && this.TouchPoints.ContainsKey(id) {
+                return this.TouchPoints.Get(id)
+            }
+        }
         return this.IdlePoint
 }
 
 
 func (this *GDInstructionState) Joystick(layer IGDGameLayer, angle bool) float64 {
+layer = JavaDesktopDynamic(layer)
+
         var point IGPoint = this.StickPosition(layer); _ = point
         if point == this.IdlePoint {
-            return func() float64 { if angle { return this.StickAngles.GetOrDefault(layer, 0.0) }; return 0 }()
+            return func() float64 { if angle { return this.StickAngles.GetOrDefault(layer, 0.0) }; return 0.0 }()
         }
         var x float64 = float64(point.GetX() - layer.GDGameLayer_().GdObject.CenterX()); _ = x
         var y float64 = float64(point.GetY() - layer.GDGameLayer_().GdObject.CenterY()); _ = y
-        var radius float64 = max(1, min(layer.GDGameLayer_().GdObject.GDObject_().Width, layer.GDGameLayer_().GdObject.GDObject_().Height) * 0.5); _ = radius
+        var radius float64 = max(1.0, float64(min(layer.GDGameLayer_().GdObject.GDObject_().Width, layer.GDGameLayer_().GdObject.GDObject_().Height)) * 0.5); _ = radius
         if x != 0.0 || y != 0.0 {
             this.StickAngles.Put(layer, (float64(math.Atan2(float64(y), float64(x))) * 180 / math.Pi))
         }
@@ -799,6 +860,8 @@ func (this *GDInstructionState) Joystick(layer IGDGameLayer, angle bool) float64
 
 // throws Exception
 func (this *GDInstructionState) ActivateJoystick(layer IGDGameLayer, pad *GDExtensionObjectList) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.JoystickPads.ContainsKey(layer) {
             this.JoystickPads.Put(layer, pad.Create(this, layer.GetXP(), layer.GetYP(), layer.GDGameLayer_().GdObject.GDObject_().GdLayerName))
         }
@@ -813,25 +876,50 @@ func (this *GDInstructionState) ActivateJoystick(layer IGDGameLayer, pad *GDExte
 
 
 func (this *GDInstructionState) PressingX(layer IGDGameLayer) int {
-        /* Otherwise - statement - ForEachStmt */
+layer = JavaDesktopDynamic(layer)
+
+        for id := range Java_DesktopRange[int](this.PressedPoints.KeySet()) { _ = id;
+            if this.Inside(layer, this.PressedPoints.Get(id)) && this.TouchPoints.ContainsKey(id) {
+                var point IGPoint = Java_CollectionValue[IGPoint](this.TouchPoints.Get(id)); _ = point
+                return layer.SliderCoordinate(point.GetX(), point.GetY(), true)
+            }
+        }
         return layer.GetXP()
 }
 
 
 func (this *GDInstructionState) PressedOutside(layer IGDGameLayer) bool {
-        /* Otherwise - statement - ForEachStmt */
+layer = JavaDesktopDynamic(layer)
+
+        for id := range Java_DesktopRange[int](this.PressedPoints.KeySet()) { _ = id;
+            if this.Inside(layer, this.PressedPoints.Get(id)) && this.TouchPoints.ContainsKey(id) && !this.Inside(layer, this.TouchPoints.Get(id)) {
+                return true
+            }
+        }
         return false
 }
 
 
 func (this *GDInstructionState) Pressing(layer IGDGameLayer) bool {
-        /* Otherwise - statement - ForEachStmt */
+layer = JavaDesktopDynamic(layer)
+
+        for id := range Java_DesktopRange[int](this.PressedPoints.KeySet()) { _ = id;
+            if this.Inside(layer, this.PressedPoints.Get(id)) && this.Inside(layer, this.TouchPoints.Get(id)) {
+                return true
+            }
+        }
         return false
 }
 
 
 func (this *GDInstructionState) OverPointer(layer IGDGameLayer, x int, y int) bool {
-        /* Otherwise - statement - ForEachStmt */
+layer = JavaDesktopDynamic(layer)
+
+        for point := range Java_DesktopRange[IGPoint](this.ClickEnds) { _ = point;
+            if this.Inside(layer, point) {
+                return true
+            }
+        }
         if !this.ClickEnds.IsEmpty() {
             return false
         }
@@ -840,10 +928,16 @@ func (this *GDInstructionState) OverPointer(layer IGDGameLayer, x int, y int) bo
 
 
 func (this *GDInstructionState) Hovered(layer IGDGameLayer, x int, y int) bool {
+layer = JavaDesktopDynamic(layer)
+
         if !this.LayerVisible(layer.GDGameLayer_().GdObject.GDObject_().GdLayerName) {
             return false
         }
-        /* Otherwise - statement - ForEachStmt */
+        for point := range Java_DesktopRange[IGPoint](this.TouchPoints.Values()) { _ = point;
+            if this.Inside(layer, point) {
+                return true
+            }
+        }
         if layer.HasPathOrigin() {
             return layer.PathContains(x, y)
         }
@@ -853,6 +947,8 @@ func (this *GDInstructionState) Hovered(layer IGDGameLayer, x int, y int) bool {
 
 // throws Exception
 func (this *GDInstructionState) ClickedIndex(layers IBasicArrayList) int {
+layers = JavaDesktopDynamic(layers)
+
         for i := int(0); i < layers.Size(); i++ {
             var layer IGDGameLayer = func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
             if !layer.IsDestroyed() && this.Clicked(layer) {
@@ -864,15 +960,23 @@ func (this *GDInstructionState) ClickedIndex(layers IBasicArrayList) int {
 
 
 func (this *GDInstructionState) UpdateInputFocus(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.ClickEnds.IsEmpty() {
             var last int = this.ClickEnds.Size() - 1; _ = last
-            var focused bool = layer.IsVisible() && layer.GDGameLayer_().SceneLayerVisible && this.Inside(layer, func() IGPoint { value := any(this.ClickStarts.Get(last)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()) && this.Inside(layer, func() IGPoint { value := any(this.ClickEnds.Get(last)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()); _ = focused
+            var focused bool = layer.IsVisible() && layer.GDGameLayer_().SceneLayerVisible && this.Inside(layer, Java_CollectionValue[IGPoint](this.ClickStarts.Get(last))) && this.Inside(layer, Java_CollectionValue[IGPoint](this.ClickEnds.Get(last))); _ = focused
             layer.GetDimensionalBehavior().GetAnimationBehavior().SetFocus(focused)
         }
 }
 
 
 func GDInstructionState_InsideChoice(layer IGDGameLayer, point IGPoint, bounds []int, start int) bool {
+point = JavaDesktopDynamic(point)
+
+layer = JavaDesktopDynamic(layer)
+
+GDInstructionState_EnsureInitialized()
+
         var x int = (point.GetX() - layer.GetXP()) * bounds[0]; _ = x
         var y int = (point.GetY() - layer.GetYP()) * bounds[1]; _ = y
         var width int = layer.GDGameLayer_().GdObject.GDObject_().Width; _ = width
@@ -882,6 +986,8 @@ func GDInstructionState_InsideChoice(layer IGDGameLayer, point IGPoint, bounds [
 
 
 func (this *GDInstructionState) DialogCoordinate(layer IGDGameLayer, horizontal bool) int {
+layer = JavaDesktopDynamic(layer)
+
         if this.ClickEnds.IsEmpty() {
             return -1
         }
@@ -896,12 +1002,14 @@ func (this *GDInstructionState) DialogCoordinate(layer IGDGameLayer, horizontal 
 
 
 func (this *GDInstructionState) TitleHit(layer IGDGameLayer, bounds []int) int {
+layer = JavaDesktopDynamic(layer)
+
         if !this.LayerVisible(layer.GDGameLayer_().GdObject.GDObject_().GdLayerName) {
             return -1
         }
         for i := int(0); i < this.ClickEnds.Size(); i++ {
             for start := int(2); start + 3 < len(bounds); start += 4 {
-                if GDInstructionState_InsideChoice(layer, func() IGPoint { value := any(this.ClickStarts.Get(i)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }(), bounds, start) && GDInstructionState_InsideChoice(layer, func() IGPoint { value := any(this.ClickEnds.Get(i)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }(), bounds, start) {
+                if GDInstructionState_InsideChoice(layer, Java_CollectionValue[IGPoint](this.ClickStarts.Get(i)), bounds, start) && GDInstructionState_InsideChoice(layer, Java_CollectionValue[IGPoint](this.ClickEnds.Get(i)), bounds, start) {
                     return (start - 2) / 4
                 }
             }
@@ -911,12 +1019,14 @@ func (this *GDInstructionState) TitleHit(layer IGDGameLayer, bounds []int) int {
 
 
 func (this *GDInstructionState) ChoiceClicked(layer IGDGameLayer, bounds []int) bool {
+layer = JavaDesktopDynamic(layer)
+
         if !this.LayerVisible(layer.GDGameLayer_().GdObject.GDObject_().GdLayerName) {
             return false
         }
         for i := int(0); i < this.ClickEnds.Size(); i++ {
             for start := int(2); start + 3 < len(bounds); start += 4 {
-                if GDInstructionState_InsideChoice(layer, func() IGPoint { value := any(this.ClickStarts.Get(i)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }(), bounds, start) && GDInstructionState_InsideChoice(layer, func() IGPoint { value := any(this.ClickEnds.Get(i)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }(), bounds, start) {
+                if GDInstructionState_InsideChoice(layer, Java_CollectionValue[IGPoint](this.ClickStarts.Get(i)), bounds, start) && GDInstructionState_InsideChoice(layer, Java_CollectionValue[IGPoint](this.ClickEnds.Get(i)), bounds, start) {
                     return true
                 }
             }
@@ -931,8 +1041,10 @@ func (this *GDInstructionState) HasDialogueClick() bool {
 
 
 func (this *GDInstructionState) Clicked(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         for i := int(0); i < this.ClickEnds.Size(); i++ {
-            if this.Inside(layer, func() IGPoint { value := any(this.ClickStarts.Get(i)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()) && this.Inside(layer, func() IGPoint { value := any(this.ClickEnds.Get(i)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }()) {
+            if this.Inside(layer, Java_CollectionValue[IGPoint](this.ClickStarts.Get(i))) && this.Inside(layer, Java_CollectionValue[IGPoint](this.ClickEnds.Get(i))) {
                 this.ClickedObject = layer.GDGameLayer_().GdObject.GDObject_().Name
                 return true
             }
@@ -942,6 +1054,8 @@ func (this *GDInstructionState) Clicked(layer IGDGameLayer) bool {
 
 
 func (this *GDInstructionState) GroupCoordinate(layer IGDGameLayer, pixel int, horizontal bool) int {
+layer = JavaDesktopDynamic(layer)
+
         var name string = layer.GDGameLayer_().GdObject.GDObject_().GdLayerName; _ = name
         if !this.GroupCamera || !this.FollowedViews.ContainsKey(name) {
             return pixel
@@ -954,12 +1068,31 @@ func (this *GDInstructionState) GroupCoordinate(layer IGDGameLayer, pixel int, h
 
 // throws Exception
 func (this *GDInstructionState) OverNamedObjects(scene IGDSceneGlobals, game IGDGlobals, name string, point IGPoint) bool {
+point = JavaDesktopDynamic(point)
+
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
         var members *ArrayList = NewArrayList(); _ = members
         this.Variables.Collect(scene, name, members)
         if members.IsEmpty() {
             this.Variables.Collect(game, name, members)
         }
-        /* Otherwise - statement - ForEachStmt */
+        for item := range Java_DesktopRange[IGDGameLayer](members) { _ = item;
+            if item.IsDestroyed() || !item.IsVisible() || !this.LayerVisible(item.GDGameLayer_().GdObject.GDObject_().GdLayerName) {
+                continue
+            }
+            var x int = this.GroupCoordinate(item, point.GetX(), true); _ = x
+            var y int = this.GroupCoordinate(item, point.GetY(), false); _ = y
+            if item.GDGameLayer_().ViewControl != (*GDViewControl_EMPTY_Access()) {
+                if item.GDGameLayer_().ViewControl.Contains(x - item.GetXP(), y - item.GetYP()) {
+                    return true
+                }
+            } else if x >= item.GetXP() && x < item.GetX2() && y >= item.GetYP() && y < item.GetY2() {
+                return true
+            }
+        }
         return false
 }
 
@@ -970,20 +1103,24 @@ func (this *GDInstructionState) UsesGroupCamera(layer string) bool {
 
 
 func (this *GDInstructionState) DragCancelled(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.CancelledDrags.Contains(layer)
 }
 
 
 // throws Exception
 func (this *GDInstructionState) CancelDrag(layer IGDGameLayer, duration int64, easing string) {
+layer = JavaDesktopDynamic(layer)
+
         var origin *DragOrigin = Java_CollectionValue[*DragOrigin](this.DragOrigins.Get(layer)); _ = origin
         if origin == nil || origin.AnyType != layer.GDGameLayer_().GdObject || layer.IsDestroyed() || this.Dragging(layer, origin.Behavior) || this.DragReturns.ContainsKey(layer) {
             return
         }
-        this.Tweens.StartPosition(layer, GDInstructionState_RETURN_TWEEN, origin.X, origin.Y, easing, this.SceneTime(), max(0, duration), false)
+        this.Tweens.StartPosition(layer, GDInstructionState_RETURN_TWEEN, float64(origin.X), float64(origin.Y), easing, this.SceneTime(), max(0, duration), false)
         this.EnableBehavior(layer, origin.Behavior, false)
         this.DragReturns.Put(layer, origin)
-        this.DragOrigins.Remove(layer)
+        this.DragOrigins.Hashtable.Remove(layer)
 }
 
 
@@ -1008,18 +1145,28 @@ func (this *GDInstructionState) FinishDragReturns() {
 
 
 func (this *GDInstructionState) Dragging(layer IGDGameLayer, behavior string) bool {
-        /* Otherwise - statement - ForEachStmt */
+layer = JavaDesktopDynamic(layer)
+
+        for drag := range Java_DesktopRange[*Drag](this.Drags.Values()) { _ = drag;
+            if drag.Layer == layer && (behavior == drag.Behavior) {
+                return true
+            }
+        }
         return false
 }
 
 
 func (this *GDInstructionState) Dropped(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.DroppedField.Contains(layer)
 }
 
 
 // throws Exception
 func (this *GDInstructionState) BeginDrag(id int, candidates IBasicArrayList, behavior string, originX float64, originY float64) {
+candidates = JavaDesktopDynamic(candidates)
+
         if !this.PressedPoints.ContainsKey(id) {
             return
         }
@@ -1035,7 +1182,11 @@ func (this *GDInstructionState) BeginDrag(id int, candidates IBasicArrayList, be
         if this.Drags.ContainsKey(id) && this.Drags.Get(id).Layer.GetZP() > layer.GetZP() {
             return
         }
-        /* Otherwise - statement - ForEachStmt */
+        for active := range Java_DesktopRange[*Drag](this.Drags.Values()) { _ = active;
+            if active.Layer == layer {
+                return
+            }
+        }
         this.DragOrigins.Put(layer, NewDragOrigin(layer, behavior))
         this.Drags.Put(id, NewDrag(layer, behavior, this.GroupCoordinate(layer, point.GetX(), true), this.GroupCoordinate(layer, point.GetY(), false)))
 }
@@ -1043,8 +1194,10 @@ func (this *GDInstructionState) BeginDrag(id int, candidates IBasicArrayList, be
 
 // throws Exception
 func (this *GDInstructionState) StartTouch(id int, point IGPoint) {
+point = JavaDesktopDynamic(point)
+
         this.RelativePointer.Pressed(id, point)
-        this.Drags.Remove(id)
+        this.Drags.Hashtable.Remove(id)
         this.PressedButton = GDPointer_GetInstance().LatestButton()
         if this.PressedButton == 1 {
             this.ControlInput(id, point, true, false)
@@ -1063,6 +1216,8 @@ func (this *GDInstructionState) StartTouch(id int, point IGPoint) {
 
 // throws Exception
 func (this *GDInstructionState) MoveTouch(id int, point IGPoint, ended bool) {
+point = JavaDesktopDynamic(point)
+
         this.ControlInput(id, point, false, ended)
         this.Swipe.Move(id, point, ended, this.SceneMillis, this.FrameIndexField)
         this.ObjectSwipe.Move(id, point, ended, this.SceneMillis, this.FrameIndexField)
@@ -1078,10 +1233,10 @@ func (this *GDInstructionState) MoveTouch(id int, point IGPoint, ended bool) {
                     this.DroppedField.Add(drag.Layer)
                 }
             } else {
-                this.Drags.Remove(id)
+                this.Drags.Hashtable.Remove(id)
             }
             if ended {
-                this.Drags.Remove(id)
+                this.Drags.Hashtable.Remove(id)
             }
         }
         this.RelativePointer.Moved(id, point, ended)
@@ -1091,7 +1246,7 @@ func (this *GDInstructionState) MoveTouch(id int, point IGPoint, ended bool) {
                 this.ClickStarts.Add(this.PressedPoints.Remove(id))
                 this.ClickEnds.Add(point)
             }
-            this.TouchPoints.Remove(id)
+            this.TouchPoints.Hashtable.Remove(id)
         } else if this.TouchPoints.ContainsKey(id) {
             this.TouchPoints.Put(id, point)
         }
@@ -1100,16 +1255,18 @@ func (this *GDInstructionState) MoveTouch(id int, point IGPoint, ended bool) {
 
 // throws Exception
 func (this *GDInstructionState) UpdateButton(layer IGDGameLayer, type_ string, asset string, idle string, focused string, pressed string, easeIn string, easeOut string, fadeIn int64, fadeOut int64, thickness int, outline string, x int, y int) {
+layer = JavaDesktopDynamic(layer)
+
         if !layer.GDGameLayer_().SceneLayerVisible || layer.IsDestroyed() {
             return
         }
-        if layer.GDGameLayer_().BitmapText != GDBitmapText_EMPTY && layer.GDGameLayer_().BitmapText.Width() > 0 && layer.GDGameLayer_().BitmapText.Height() > 0 && (layer.GDGameLayer_().GdObject.GDObject_().Width != layer.GDGameLayer_().BitmapText.Width() || layer.GDGameLayer_().GdObject.GDObject_().Height != layer.GDGameLayer_().BitmapText.Height() || layer.GetWidth() != layer.GDGameLayer_().BitmapText.Width() || layer.GetHeight() != layer.GDGameLayer_().BitmapText.Height()) {
+        if layer.GDGameLayer_().BitmapText != (*GDBitmapText_EMPTY_Access()) && layer.GDGameLayer_().BitmapText.Width() > 0 && layer.GDGameLayer_().BitmapText.Height() > 0 && (layer.GDGameLayer_().GdObject.GDObject_().Width != layer.GDGameLayer_().BitmapText.Width() || layer.GDGameLayer_().GdObject.GDObject_().Height != layer.GDGameLayer_().BitmapText.Height() || layer.GetWidth() != layer.GDGameLayer_().BitmapText.Width() || layer.GetHeight() != layer.GDGameLayer_().BitmapText.Height()) {
             layer.SetTextGeometry(layer.GDGameLayer_().BitmapText.Width(), layer.GDGameLayer_().BitmapText.Height())
         }
         var down bool = this.Pressing(layer); _ = down
         var over bool = !this.PressedOutside(layer) && this.Hovered(layer, x, y); _ = over
         var active bool = down || over; _ = active
-        if layer.GDGameLayer_().BitmapText != GDBitmapText_EMPTY {
+        if layer.GDGameLayer_().BitmapText != (*GDBitmapText_EMPTY_Access()) {
             var effect string = func() string { if down { return pressed }; return func() string { if over { return focused }; return idle }() }(); _ = effect
             if strings.HasSuffix(type_, "ButtonObjectEffects") {
                 layer.GDGameLayer_().BitmapText.ButtonOutline(func() int { if (len(effect) == 0) { return 0 }; return thickness }(), outline)
@@ -1118,7 +1275,7 @@ func (this *GDInstructionState) UpdateButton(layer IGDGameLayer, type_ string, a
             }
             return
         }
-        if layer.GDGameLayer_().ButtonEffect == GDButtonEffect_EMPTY {
+        if layer.GDGameLayer_().ButtonEffect == (*GDButtonEffect_EMPTY_Access()) {
             layer.GDGameLayer_().ButtonEffect = NewGDButtonEffect(type_, asset, thickness, outline)
         }
         layer.GDGameLayer_().ButtonEffect.Update(layer, func() string { if down { return "Pressed" }; return func() string { if over { return "Focused" }; return "Idle" }() }(), func() string { if down { return pressed }; return func() string { if over { return focused }; return idle }() }(), this.SceneTime(), func() string { if active { return easeIn }; return easeOut }(), func() int64 { if active { return fadeIn }; return fadeOut }())
@@ -1126,6 +1283,8 @@ func (this *GDInstructionState) UpdateButton(layer IGDGameLayer, type_ string, a
 
 
 func (this *GDInstructionState) Spawner(layer IGDGameLayer) *GDObjectSpawner {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Spawners.ContainsKey(layer) {
             this.Spawners.Put(layer, NewGDObjectSpawner())
         }
@@ -1135,10 +1294,12 @@ func (this *GDInstructionState) Spawner(layer IGDGameLayer) *GDObjectSpawner {
 
 // throws Exception
 func (this *GDInstructionState) StepLinkedPaths(layers IBasicArrayList, behavior string, elapsed int64, acceleration float64, maximum float64, rotate bool, rotationSpeed float64, offset float64) {
+layers = JavaDesktopDynamic(layers)
+
         for i := int(0); i < layers.Size(); i++ {
             var actor IGDGameLayer = func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = actor
             if actor.IsDestroyed() {
-                this.LinkMotion.Remove(actor)
+                this.LinkMotion.Hashtable.Remove(actor)
             } else if this.LinkMotion.ContainsKey(actor) && this.Enabled(actor, behavior) {
                 this.LinkMotion.Get(actor).Step(actor, this.LayerDelta(actor.GDGameLayer_().GdObject.GDObject_().GdLayerName, elapsed), acceleration, maximum, rotate, rotationSpeed, offset)
             }
@@ -1148,6 +1309,8 @@ func (this *GDInstructionState) StepLinkedPaths(layers IBasicArrayList, behavior
 
 // throws Exception
 func (this *GDInstructionState) StepTurrets(layers IBasicArrayList, name string, elapsed int64) {
+layers = JavaDesktopDynamic(layers)
+
         for i := int(0); i < layers.Size(); i++ {
             var layer IGDGameLayer = func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
             if !layer.IsDestroyed() && this.Enabled(layer, name) {
@@ -1159,6 +1322,8 @@ func (this *GDInstructionState) StepTurrets(layers IBasicArrayList, name string,
 
 // throws Exception
 func (this *GDInstructionState) UpdateAbilities(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         layer.GDGameLayer_().Abilities.Begin(this.SceneTime())
         if layer.IsDestroyed() || !layer.GDGameLayer_().SceneLayerVisible || !layer.IsVisible() {
             return
@@ -1181,16 +1346,23 @@ func (this *GDInstructionState) UpdateAbilities(layer IGDGameLayer) {
 
 // throws Exception
 func (this *GDInstructionState) UpdateScroll(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if !layer.GDGameLayer_().SceneLayerVisible || layer.IsDestroyed() {
             layer.GDGameLayer_().ScrollView.End()
             return
         }
         var x int = layer.GetXP(); _ = x
         var y int = layer.GetYP(); _ = y
-        /* Otherwise - statement - ForEachStmt */
+        for id := range Java_DesktopRange[int](this.PressedPoints.KeySet()) { _ = id;
+            var start IGPoint = Java_CollectionValue[IGPoint](this.PressedPoints.Get(id)); _ = start
+            if this.TouchPoints.ContainsKey(id) {
+                layer.GDGameLayer_().ScrollView.Drag(id, start.GetX() - x, start.GetY() - y, this.TouchPoints.Get(id).GetY() - y, false)
+            }
+        }
         for i := int(0); i < this.ClickStarts.Size(); i++ {
             var start IGPoint = func() IGPoint { value := any(this.ClickStarts.Get(i)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }(); _ = start
-            layer.GDGameLayer_().ScrollView.Drag(0, start.GetX() - x, start.GetY() - y, func() IGPoint { value := any(this.ClickEnds.Get(i)); if value == nil { var zero IGPoint; return zero }; return value.(IGPoint) }().GetY() - y, true)
+            layer.GDGameLayer_().ScrollView.Drag(0, start.GetX() - x, start.GetY() - y, Java_CollectionValue[IGPoint](this.ClickEnds.Get(i)).GetY() - y, true)
         }
         if this.PressedPoints.IsEmpty() {
             layer.GDGameLayer_().ScrollView.End()
@@ -1208,7 +1380,9 @@ func (this *GDInstructionState) PinchCenter(horizontal bool, layer string) float
             return 0.0
         }
         var sum float64 = 0.0; _ = sum
-        /* Otherwise - statement - ForEachStmt */
+        for point := range Java_DesktopRange[IGPoint](this.TouchPoints.Values()) { _ = point;
+            sum += float64(func() int { if horizontal { return point.GetX() }; return point.GetY() }())
+        }
         return sum / 2.0 + float64((func() int { if horizontal { return this.CameraLeft(layer) }; return this.CameraTop(layer) }()))
 }
 
@@ -1227,7 +1401,7 @@ func (this *GDInstructionState) StartedId(index int) int {
         if index < 0 || index >= this.TouchStarts.Size() {
             return -1
         }
-        return func() int { value := any(this.TouchStarts.Get(index)); if value == nil { var zero int; return zero }; return value.(int) }()
+        return Java_CollectionValue[int](this.TouchStarts.Get(index))
 }
 
 
@@ -1251,16 +1425,22 @@ func (this *GDInstructionState) TouchCoordinate(id int, horizontal bool) int {
 
 
 func (this *GDInstructionState) DraggingControl(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.ControlPointers.ContainsValue(layer)
 }
 
 
 func (this *GDInstructionState) HasViewControl(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.ViewControls.Contains(layer)
 }
 
 
 func (this *GDInstructionState) AddViewControl(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.ViewControls.Contains(layer) {
             this.ViewControls.Add(layer)
         }
@@ -1269,22 +1449,31 @@ func (this *GDInstructionState) AddViewControl(layer IGDGameLayer) {
 
 // throws Exception
 func (this *GDInstructionState) ControlInput(id int, point IGPoint, press bool, ended bool) {
+point = JavaDesktopDynamic(point)
+
         if press {
-            this.ControlPointers.Remove(id)
-            /* Otherwise - statement - ForEachStmt */
+            this.ControlPointers.Hashtable.Remove(id)
+            for control := range Java_DesktopRange[IGDGameLayer](this.ViewControls) { _ = control;
+                if control.IsVisible() && !control.IsDestroyed() && this.LayerVisible(control.GDGameLayer_().GdObject.GDObject_().GdLayerName) && control.GDGameLayer_().ViewControl.Contains(point.GetX() - control.GetXP(), point.GetY() - control.GetYP()) {
+                    this.ControlPointers.Put(id, control)
+                    break
+                }
+            }
         }
         if this.ControlPointers.ContainsKey(id) {
             var control IGDGameLayer = Java_CollectionValue[IGDGameLayer](this.ControlPointers.Get(id)); _ = control
             control.GDGameLayer_().ViewControl.Input(point.GetX() - control.GetXP(), press)
             this.SliderValues.Put(control, control.GDGameLayer_().ViewControl.Value())
             if ended {
-                this.ControlPointers.Remove(id)
+                this.ControlPointers.Hashtable.Remove(id)
             }
         }
 }
 
 
 func (this *GDInstructionState) AddStrokeSurface(layer IGDGameLayer, width int, height int, background int, color int) {
+layer = JavaDesktopDynamic(layer)
+
         if width <= 0 || height <= 0 {
             return
         }
@@ -1299,6 +1488,10 @@ func (this *GDInstructionState) AddStrokeSurface(layer IGDGameLayer, width int, 
 
 // throws Exception
 func (this *GDInstructionState) RenderStroke(source IGDGameLayer, target IGDGameLayer) bool {
+source = JavaDesktopDynamic(source)
+
+target = JavaDesktopDynamic(target)
+
         if source.GDGameLayer_().StrokeSurface.Width() == 0 || source == target {
             return false
         }
@@ -1316,7 +1509,9 @@ func (this *GDInstructionState) RenderStroke(source IGDGameLayer, target IGDGame
 
 
 func (this *GDInstructionState) ForgetStroke(layer IGDGameLayer) {
-        if layer.GDGameLayer_().StrokeSurface != GDStrokeSurface_EMPTY {
+layer = JavaDesktopDynamic(layer)
+
+        if layer.GDGameLayer_().StrokeSurface != (*GDStrokeSurface_EMPTY_Access()) {
             this.StrokeLayers.Remove(layer)
         }
 }
@@ -1328,7 +1523,7 @@ func (this *GDInstructionState) StrokePixel(x int, y int) int {
         var depth int = Integer_MIN_VALUE; _ = depth
         for i := int(this.StrokeLayers.Size() - 1); i >= 0; i-- {
             var layer IGDGameLayer = func() IGDGameLayer { value := any(this.StrokeLayers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
-            if layer.IsDestroyed() || layer.GDGameLayer_().StrokeSurface == GDStrokeSurface_EMPTY {
+            if layer.IsDestroyed() || layer.GDGameLayer_().StrokeSurface == (*GDStrokeSurface_EMPTY_Access()) {
                 this.StrokeLayers.Remove(i)
                 continue
             }
@@ -1365,24 +1560,24 @@ func (this *GDInstructionState) Channel_1(function string, x int, y int) int {
                 tryControl1, tryResult1 = 1, 0; return
                     }
                 }()
-                var device any = Class_ForName("org.microemu.device.DeviceFactory").GetMethod("getDevice").Invoke(nil); _ = device
-                var display any = reflect.TypeOf(device).GetMethod("getDeviceDisplay").Invoke(device); _ = display
-                frame = reflect.TypeOf(display).GetMethod("getDisplayImage").Invoke(display)
+                var device any = Java_DesktopMethod(Class_ForName("org.microemu.device.DeviceFactory"), "getDevice").Invoke(nil); _ = device
+                var display any = Java_DesktopMethod(reflect.TypeOf(device), "getDeviceDisplay").Invoke(device); _ = display
+                frame = Java_DesktopMethod(reflect.TypeOf(display), "getDisplayImage").Invoke(display)
                 return
             }(); tryControl1 == 1 {
                 return tryResult1
             }
-            var image any = reflect.TypeOf(frame).GetField("image").Get(frame); _ = image
-            var data any = reflect.TypeOf(image).GetMethod("getImageData").Invoke(image); _ = data
+            var image any = Java_ReadField(Java_DesktopField(reflect.TypeOf(frame), "image"), frame); _ = image
+            var data any = Java_DesktopMethod(reflect.TypeOf(image), "getImageData").Invoke(image); _ = data
             var type_ reflect.Type = reflect.TypeOf(data); _ = type_
-            if x < 0 || y < 0 || x >= Java_ClassGetField(type_, "width").GetInt(data) || y >= Java_ClassGetField(type_, "height").GetInt(data) {
+            if x < 0 || y < 0 || x >= Java_DesktopField(type_, "width").GetInt(data) || y >= Java_DesktopField(type_, "height").GetInt(data) {
                 return 0
             }
-            var pixel int = func() int { value := any(type_.GetMethod("getPixel", Integer_TYPE, Integer_TYPE).Invoke(data, x, y)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = pixel
-            var palette any = Java_ClassGetField(type_, "palette").Get(data); _ = palette
-            var rgb any = reflect.TypeOf(palette).GetMethod("getRGB", Integer_TYPE).Invoke(palette, pixel); _ = rgb
-            var alpha int = func() int { value := any(type_.GetMethod("getAlpha", Integer_TYPE, Integer_TYPE).Invoke(data, x, y)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = alpha
-            this.SampledColor = (alpha << 24) | (reflect.TypeOf(rgb).GetField("red").GetInt(rgb) << 16) | (reflect.TypeOf(rgb).GetField("green").GetInt(rgb) << 8) | reflect.TypeOf(rgb).GetField("blue").GetInt(rgb)
+            var pixel int = func() int { value := any(Java_DesktopMethod(type_, "getPixel", Integer_TYPE, Integer_TYPE).Invoke(data, x, y)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = pixel
+            var palette any = Java_ReadField(Java_DesktopField(type_, "palette"), data); _ = palette
+            var rgb any = Java_DesktopMethod(reflect.TypeOf(palette), "getRGB", Integer_TYPE).Invoke(palette, pixel); _ = rgb
+            var alpha int = func() int { value := any(Java_DesktopMethod(type_, "getAlpha", Integer_TYPE, Integer_TYPE).Invoke(data, x, y)); if value == nil { var zero int; return zero }; return value.(int) }(); _ = alpha
+            this.SampledColor = (alpha << 24) | (Java_DesktopField(reflect.TypeOf(rgb), "red").GetInt(rgb) << 16) | (Java_DesktopField(reflect.TypeOf(rgb), "green").GetInt(rgb) << 8) | Java_DesktopField(reflect.TypeOf(rgb), "blue").GetInt(rgb)
             this.SampledX = x
             this.SampledY = y
             this.Sampled = true
@@ -1407,6 +1602,8 @@ func (this *GDInstructionState) Channel(args ...any) any {
 
 
 func (this *GDInstructionState) AddFieldPath(layer IGDGameLayer, width float64, height float64, minimumLength float64) {
+layer = JavaDesktopDynamic(layer)
+
         this.FieldPaths.Put(layer, NewGDFieldPath(width, height, minimumLength))
 }
 
@@ -1432,7 +1629,7 @@ func (this *GDInstructionState) Noise2d(generator string, x float64, y float64) 
 func (this *GDInstructionState) SetViewRay(x float64, y float64, z float64, dx float64, dy float64, dz float64) {
         var length float64 = math.Sqrt(float64(dx * dx + dy * dy + dz * dz)); _ = length
         if !(length > 0.0) || !Double_IsFinite(length) {
-            panic(errors.New(fmt.Sprint("Invalid view direction")))
+            panic(errors.New(JavaDesktopString("Invalid view direction")))
         }
         this.RayX = x
         this.RayY = y
@@ -1483,7 +1680,7 @@ func (this *GDInstructionState) KeyboardOrientation(elapsed int64) {
         if spin != 0 || roll != 0 || pitch != 0 {
             this.OrientationAvailable = true
         }
-        this.Alpha = (this.Alpha + 360.0 + spin * min(100, elapsed) * 0.12) % 360
+        this.Alpha = float64(math.Mod(float64((this.Alpha + 360.0 + float64(int64(spin) * min(100, elapsed)) * 0.12)), float64(360)))
         this.Beta = float64(20 * pitch)
         this.Gamma = float64(20 * roll)
 }
@@ -1505,6 +1702,8 @@ func (this *GDInstructionState) OrientationGamma() float64 {
 
 
 func (this *GDInstructionState) ObjectTimer(layer IGDGameLayer, name string) *ObjectTimer {
+layer = JavaDesktopDynamic(layer)
+
         if !this.ObjectTimers.ContainsKey(layer.GDGameLayer_().GdObject) {
             this.ObjectTimers.Put(layer.GDGameLayer_().GdObject, NewJavaTypedMap[string, *ObjectTimer]())
         }
@@ -1517,6 +1716,8 @@ func (this *GDInstructionState) ObjectTimer(layer IGDGameLayer, name string) *Ob
 
 
 func (this *GDInstructionState) ResetObjectTimer(layer IGDGameLayer, name string) {
+layer = JavaDesktopDynamic(layer)
+
         var clock *ObjectTimer = this.ObjectTimer(layer, name); _ = clock
         clock.Start = this.SceneMillis
         if clock.PausedAt >= 0 {
@@ -1526,6 +1727,8 @@ func (this *GDInstructionState) ResetObjectTimer(layer IGDGameLayer, name string
 
 
 func (this *GDInstructionState) PauseObjectTimer(layer IGDGameLayer, name string, paused bool) {
+layer = JavaDesktopDynamic(layer)
+
         var clock *ObjectTimer = this.ObjectTimer(layer, name); _ = clock
         if paused && clock.PausedAt < 0 {
             clock.PausedAt = this.SceneMillis
@@ -1537,16 +1740,22 @@ func (this *GDInstructionState) PauseObjectTimer(layer IGDGameLayer, name string
 
 
 func (this *GDInstructionState) HasObjectTimer(layer IGDGameLayer, name string) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.ObjectTimers.ContainsKey(layer.GDGameLayer_().GdObject) && this.ObjectTimers.Get(layer.GDGameLayer_().GdObject).ContainsKey(name)
 }
 
 
 func (this *GDInstructionState) ObjectTimerPaused(layer IGDGameLayer, name string) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.HasObjectTimer(layer, name) && this.ObjectTimers.Get(layer.GDGameLayer_().GdObject).Get(name).PausedAt >= 0
 }
 
 
 func (this *GDInstructionState) ObjectTimerReached(layer IGDGameLayer, name string, seconds float64) bool {
+layer = JavaDesktopDynamic(layer)
+
         if !this.HasObjectTimer(layer, name) {
             this.ResetObjectTimer(layer, name)
             return false
@@ -1556,18 +1765,24 @@ func (this *GDInstructionState) ObjectTimerReached(layer IGDGameLayer, name stri
 
 
 func (this *GDInstructionState) ReadObjectTimer(layer IGDGameLayer, name string) float64 {
+layer = JavaDesktopDynamic(layer)
+
         return func() float64 { if this.HasObjectTimer(layer, name) { return this.ObjectSeconds(layer, name) }; return 0.0 }()
 }
 
 
 func (this *GDInstructionState) RemoveObjectTimer(layer IGDGameLayer, name string) {
+layer = JavaDesktopDynamic(layer)
+
         if this.ObjectTimers.ContainsKey(layer.GDGameLayer_().GdObject) {
-            this.ObjectTimers.Get(layer.GDGameLayer_().GdObject).Remove(name)
+            this.ObjectTimers.Get(layer.GDGameLayer_().GdObject).Hashtable.Remove(name)
         }
 }
 
 
 func (this *GDInstructionState) ObjectSeconds(layer IGDGameLayer, name string) float64 {
+layer = JavaDesktopDynamic(layer)
+
         return float64(this.ObjectTimer(layer, name).Elapsed(this.SceneMillis)) * 0.001
 }
 
@@ -1618,6 +1833,8 @@ func (this *GDInstructionState) AfterSeconds(args ...any) {
 
 
 func (this *GDInstructionState) AfterSeconds_2(seconds float64, action IGDNode) {
+action = JavaDesktopDynamic(action)
+
         this.AfterSeconds(seconds, NewGDInstructionState_Anonymous1(this, action))
 }
 
@@ -1630,20 +1847,22 @@ func (this *GDInstructionState) ResumeDueCalls() {
             }
             ready = NewArrayList()
             for i := int(0); i < this.Deferred.Size();  {
-                if func() *DeferredCall { value := any(this.Deferred.Get(i)); if value == nil { var zero *DeferredCall; return zero }; return value.(*DeferredCall) }().Due <= this.SceneMillis {
+                if Java_CollectionValue[*DeferredCall](this.Deferred.Get(i)).Due <= this.SceneMillis {
                     ready.Add(this.Deferred.Remove(i))
                 } else {
                     i++
                 }
             }
         }
-        /* Otherwise - statement - ForEachStmt */
+        for call := range Java_DesktopRange[*DeferredCall](ready) { _ = call;
+            call.Action.Run()
+        }
 }
 
 
 func (this *GDInstructionState) RemoveTimer(timer string) {
-        this.TimerStarts.Remove(timer)
-        this.PausedTimers.Remove(timer)
+        this.TimerStarts.Hashtable.Remove(timer)
+        this.PausedTimers.Hashtable.Remove(timer)
 }
 
 
@@ -1663,7 +1882,7 @@ func (this *GDInstructionState) PauseTimer(timer string, paused bool) {
 
 
 func (this *GDInstructionState) ResetTimer(timer string) {
-        this.PausedTimers.Remove(timer)
+        this.PausedTimers.Hashtable.Remove(timer)
         this.TimerStarts.Put(timer, this.SceneMillis)
 }
 
@@ -1679,7 +1898,7 @@ func (this *GDInstructionState) RepeatEvery(timer string, interval float64) bool
 
 
 func (this *GDInstructionState) TimerSeconds(timer string) float64 {
-        return (this.PausedTimers.GetOrDefault(timer, this.SceneMillis) - this.TimerStarts.GetOrDefault(timer, 0)) * 0.001
+        return float64((this.PausedTimers.GetOrDefault(timer, this.SceneMillis) - this.TimerStarts.GetOrDefault(timer, 0))) * 0.001
 }
 
 
@@ -1705,9 +1924,11 @@ func (this *GDInstructionState) FrameRate() float64 {
 
 // throws Exception
 func (this *GDInstructionState) ShowFrameRate(labels IBasicArrayList, prefix string, decimals int) {
+labels = JavaDesktopDynamic(labels)
+
         var factor float64 = math.Pow(float64(10), float64(max(0, decimals))); _ = factor
-        var rounded float64 = int64(math.Floor(float64(this.FramesPerSecond * factor) + 0.5)) / factor; _ = rounded
-        var value string = func() string { if decimals <= 0 { return fmt.Sprint(int64(rounded)) }; return fmt.Sprint(rounded) }(); _ = value
+        var rounded float64 = float64(int64(math.Floor(float64(this.FramesPerSecond * factor) + 0.5))) / factor; _ = rounded
+        var value string = func() string { if decimals <= 0 { return JavaDesktopString(int64(rounded)) }; return JavaDesktopString(rounded) }(); _ = value
         if decimals > 0 && strings.Index(value, string('.')) >= 0 {
             for len(value) - strings.Index(value, string('.')) - 1 < decimals {
                 value += "0"
@@ -1748,17 +1969,19 @@ func (this *GDInstructionState) BeginFrame(args ...any) int64 {
 
 func (this *GDInstructionState) BeginFrame_2(elapsed int64, minimumFPS int) int64 {
         this.FrameIndexField++
-        this.DialogueDelta = max(0, min(elapsed, 100)) / 1000.0
-        /* Otherwise - statement - ForEachStmt */
+        this.DialogueDelta = float64(max(0, min(elapsed, 100))) / 1000.0
+        for control := range Java_DesktopRange[IGDGameLayer](this.ViewControls) { _ = control;
+            control.GDGameLayer_().ViewControl.BeginFrame()
+        }
         this.Sampled = false
         this.LayerDeltas.Clear()
-        var bounded float64 = func() float64 { if minimumFPS > 0 { return min(float64(elapsed), 1000.0 / float64(minimumFPS)) }; return elapsed }(); _ = bounded
+        var bounded float64 = func() float64 { if minimumFPS > 0 { return min(float64(elapsed), 1000.0 / float64(minimumFPS)) }; return float64(elapsed) }(); _ = bounded
         var scaled float64 = bounded * this.TimeScale + this.SceneRemainder; _ = scaled
         var delta int64 = int64(scaled); _ = delta
         this.SceneRemainder = scaled - float64(delta)
         this.SceneMillis += delta
         this.Vibration.Advance(elapsed)
-        GDInstructionState_OrientationSource.Update(this, this.OrientationListening)
+        (*GDInstructionState_OrientationSource_Access()).Update(this, this.OrientationListening)
         this.KeyboardOrientation(elapsed)
         return delta
 }
@@ -1769,7 +1992,7 @@ func (this *GDInstructionState) LayerDelta(layer string, elapsed int64) int64 {
             return elapsed
         }
         if !this.LayerDeltas.ContainsKey(layer) {
-            var scaled float64 = elapsed * this.LayerTimeScale.Get(layer) + this.LayerRemainders.GetOrDefault(layer, 0.0); _ = scaled
+            var scaled float64 = float64(elapsed) * this.LayerTimeScale.Get(layer) + this.LayerRemainders.GetOrDefault(layer, 0.0); _ = scaled
             var delta int64 = int64(scaled); _ = delta
             this.LayerRemainders.Put(layer, scaled - float64(delta))
             this.LayerDeltas.Put(layer, delta)
@@ -1787,8 +2010,10 @@ func (this *GDInstructionState) Open() {
 
 
 func (this *GDInstructionState) Flash(layer IGDGameLayer, behavior string, kind string, period float64) *GDFlash {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Flashes.ContainsKey(layer) {
-            this.Flashes.Put(layer, NewHashMap())
+            this.Flashes.Put(layer, NewJavaTypedMap[string, *GDFlash]())
         }
         var group *JavaTypedMap[string, *GDFlash] = Java_CollectionValue[*JavaTypedMap[string, *GDFlash]](this.Flashes.Get(layer)); _ = group
         if !group.ContainsKey(behavior) {
@@ -1800,18 +2025,24 @@ func (this *GDInstructionState) Flash(layer IGDGameLayer, behavior string, kind 
 
 // throws Exception
 func (this *GDInstructionState) UpdateFlash(layer IGDGameLayer, behavior string, kind string, period float64, delta int64) {
+layer = JavaDesktopDynamic(layer)
+
         this.Flash(layer, behavior, kind, period).Step(layer, this, delta)
 }
 
 
 // throws Exception
 func (this *GDInstructionState) ChildKeys(scene IGDSceneGlobals, path string) []string {
+scene = JavaDesktopDynamic(scene)
+
         return this.Variables.ChildKeys(scene, path)
 }
 
 
 // throws Exception
 func (this *GDInstructionState) BindNestedChild(scene IGDSceneGlobals, path string, key string, keyVariable string, valueVariable string) bool {
+scene = JavaDesktopDynamic(scene)
+
         return this.BindChild(scene, this.Variables.Get(scene, path), key, keyVariable, valueVariable)
 }
 
@@ -1824,14 +2055,18 @@ func (this *GDInstructionState) StructureKeys(structure any, declared []string) 
 
 // throws Exception
 func (this *GDInstructionState) ChildCount(scene IGDSceneGlobals, name string) int {
+scene = JavaDesktopDynamic(scene)
+
         return this.Variables.Count(scene, name)
 }
 
 
 // throws Exception
 func (this *GDInstructionState) BindArrayChild(scene IGDSceneGlobals, name string, index int, keyVariable string, valueVariable string) bool {
+scene = JavaDesktopDynamic(scene)
+
         var children any = this.Variables.Get(scene, name); _ = children
-        var key string = fmt.Sprint(index); _ = key
+        var key string = JavaDesktopString(index); _ = key
         if !this.Variables.Has(children, key) {
             return false
         }
@@ -1847,6 +2082,8 @@ func (this *GDInstructionState) BindArrayChild(scene IGDSceneGlobals, name strin
 
 // throws Exception
 func (this *GDInstructionState) BindChild(scene IGDSceneGlobals, structure any, key string, keyVariable string, valueVariable string) bool {
+scene = JavaDesktopDynamic(scene)
+
         if !this.Variables.Has(structure, key) {
             return false
         }
@@ -1862,6 +2099,8 @@ func (this *GDInstructionState) HasPhysics() bool {
 
 
 func (this *GDInstructionState) JointConnector(marker IGDGameLayer) *GDJointConnector {
+marker = JavaDesktopDynamic(marker)
+
         if !this.JointConnectors.ContainsKey(marker) {
             this.JointConnectors.Put(marker, NewGDJointConnector())
         }
@@ -1871,6 +2110,12 @@ func (this *GDInstructionState) JointConnector(marker IGDGameLayer) *GDJointConn
 
 // throws Exception
 func (this *GDInstructionState) PlaceExternalLayout(scene IGDSceneGlobals, game IGDGlobals, layout IGDNode, x string, y string) {
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
+layout = JavaDesktopDynamic(layout)
+
         var priorX int = this.ExternalX; _ = priorX
         var priorY int = this.ExternalY; _ = priorY
         if tryControl1 := func() (tryControl1 int) {
@@ -1889,6 +2134,8 @@ func (this *GDInstructionState) PlaceExternalLayout(scene IGDSceneGlobals, game 
 
 
 func (this *GDInstructionState) OffsetExternalObject(anyType IGDObject) {
+anyType = JavaDesktopDynamic(anyType)
+
         anyType.SetX(anyType.X() + this.ExternalX)
         anyType.SetY(anyType.Y() + this.ExternalY)
 }
@@ -1898,11 +2145,15 @@ func (this *GDInstructionState) Physics() *GDPhysicsWorld {
         if this.Worlds.IsEmpty() {
             this.Worlds.Add(NewGDPhysicsWorld())
         }
-        return func() *GDPhysicsWorld { value := any(this.Worlds.Get(0)); if value == nil { var zero *GDPhysicsWorld; return zero }; return value.(*GDPhysicsWorld) }()
+        return Java_CollectionValue[*GDPhysicsWorld](this.Worlds.Get(0))
 }
 
 
 func (this *GDInstructionState) PhysicsCoordinate(layer IGDGameLayer, point IGPoint, horizontal bool) float64 {
+point = JavaDesktopDynamic(point)
+
+layer = JavaDesktopDynamic(layer)
+
         var pixel int = func() int { if horizontal { return point.GetX() }; return point.GetY() }(); _ = pixel
         var origin int = func() int { if horizontal { return layer.GDGameLayer_().ViewOriginX }; return layer.GDGameLayer_().ViewOriginY }(); _ = origin
         if layer.GDGameLayer_().ViewZoom == 1.0 {
@@ -1915,8 +2166,20 @@ func (this *GDInstructionState) PhysicsCoordinate(layer IGDGameLayer, point IGPo
 
 
 func (this *GDInstructionState) PhysicsPress(layer IGDGameLayer) int {
-        /* Otherwise - statement - ForEachStmt */
-        return GDInstructionState_NO_PHYSICS_POINTER
+layer = JavaDesktopDynamic(layer)
+
+        for id := range Java_DesktopRange[int](this.TouchStarts) { _ = id;
+            if !this.TouchPoints.ContainsKey(id) {
+                continue
+            }
+            var start IGPoint = Java_CollectionValue[IGPoint](this.PressedPoints.Get(id)); _ = start
+            var x int = int(int64(math.Floor(float64(this.PhysicsCoordinate(layer, start, true)) + 0.5))); _ = x
+            var y int = int(int64(math.Floor(float64(this.PhysicsCoordinate(layer, start, false)) + 0.5))); _ = y
+            if this.Inside(layer, x, y) {
+                return id
+            }
+        }
+        return (*GDInstructionState_NO_PHYSICS_POINTER_Access())
 }
 
 
@@ -1926,7 +2189,9 @@ func (this *GDInstructionState) PhysicsHeld(id int) bool {
 
 
 func (this *GDInstructionState) PhysicsPointer(layer IGDGameLayer, id int, start bool, horizontal bool) float64 {
-        return this.PhysicsCoordinate(layer, func() any { if start { return this.PressedPoints.Get(id) }; return this.TouchPoints.Get(id) }(), horizontal)
+layer = JavaDesktopDynamic(layer)
+
+        return this.PhysicsCoordinate(layer, func() IGPoint { if start { return this.PressedPoints.Get(id) }; return this.TouchPoints.Get(id) }(), horizontal)
 }
 
 
@@ -1937,7 +2202,9 @@ func (this *GDInstructionState) PointerReleased(button string) bool {
 
 
 func GDInstructionState_FollowAxis(current float64, desired float64, rate float64, elapsed int64) float64 {
-        var speed float64 = max(0, min(1.0, rate)); _ = speed
+GDInstructionState_EnsureInitialized()
+
+        var speed float64 = max(0.0, min(1.0, rate)); _ = speed
         return desired + (current - desired) * math.Pow(float64(1.0 - speed), float64(float64(elapsed) * 0.001))
 }
 
@@ -1953,12 +2220,14 @@ func (this *GDInstructionState) WorldImage(resource string) []*GDWorldImage {
 
 // throws Exception
 func (this *GDInstructionState) SpriteEffect(layer IGDGameLayer, resource string, name string, type_ string, size float64, color string) {
+layer = JavaDesktopDynamic(layer)
+
         var base []*GDWorldImage = this.WorldImage(resource); _ = base
         if !strings.EqualFold(this.Effects(layer).GetOrDefault(name, "false"), "true") {
             layer.GDGameLayer_().WorldImage = base
             return
         }
-        var key string = resource + "/" + type_ + "/" + fmt.Sprint(size) + "/" + color; _ = key
+        var key string = resource + "/" + type_ + "/" + JavaDesktopString(size) + "/" + color; _ = key
         if !this.WorldImages.ContainsKey(key) {
             this.WorldImages.Put(key, []*GDWorldImage{base[0].Filter(type_, int(int64(math.Floor(float64(size) + 0.5))), GDInstruction_TintColor(color))})
         }
@@ -1991,6 +2260,8 @@ func (this *GDInstructionState) ProjectedOrigin(layer string, horizontal bool) i
 
 // throws Exception
 func (this *GDInstructionState) Follow(layers IBasicArrayList, halfWidth int, halfHeight int, elapsed int64, horizontal bool, vertical bool, offsetX float64, offsetY float64, left float64, right float64, up float64, down float64) {
+layers = JavaDesktopDynamic(layers)
+
         if layers.Size() == 0 {
             return
         }
@@ -2155,7 +2426,10 @@ func (this *GDInstructionState) Reset() {
         this.HeldButtons.Clear()
         this.ControllerDown.Clear()
         this.SceneStarted = false
-        /* Otherwise - statement - ForEachStmt */
+        for layer := range Java_DesktopRange[IGDGameLayer](this.OriginalColors.KeySet()) { _ = layer;
+            layer.GDGameLayer_().GdObject.GDObject_().BasicColor = this.OriginalColors.Get(layer)
+            layer.SetBasicColor(layer.GDGameLayer_().GdObject.GDObject_().BasicColor)
+        }
         this.OriginalColors.Clear()
         this.EffectsField.Clear()
         this.CameraZooms.Clear()
@@ -2237,7 +2511,7 @@ func (this *GDInstructionState) LastPressedKey() string {
                 return tryResult1
             }
         }
-        return fmt.Sprint(rune(this.LastPressedCode))
+        return JavaDesktopString(rune(this.LastPressedCode))
 }
 
 
@@ -2261,7 +2535,7 @@ func (this *GDInstructionState) GamepadCount() int {
 
 
 func (this *GDInstructionState) ButtonHeld(player int, button string) bool {
-        return this.HeldButtons.ContainsKey(player) && (func() any { if (len(button) == 0) { return !this.HeldButtons.Get(player).IsEmpty() }; return this.HeldButtons.Get(player).Contains(button) }())
+        return this.HeldButtons.ContainsKey(player) && (func() bool { if (len(button) == 0) { return !this.HeldButtons.Get(player).IsEmpty() }; return this.HeldButtons.Get(player).Contains(button) }())
 }
 
 
@@ -2347,8 +2621,8 @@ func (this *GDInstructionState) GamepadStick(player int, controller string, righ
         }
         var axes []float32 = Java_CollectionValue[[]float32](this.StickPositions.Get(player)); _ = axes
         var index int = func() int { if right { return 2 }; return 0 }(); _ = index
-        axes[index] = max(-1, min(1.0, x))
-        axes[index + 1] = max(-1, min(1.0, y))
+        axes[index] = max(float32(-1), min(1.0, x))
+        axes[index + 1] = max(float32(-1), min(1.0, y))
 }
 
 
@@ -2383,22 +2657,22 @@ func (this *GDInstructionState) AxisValue(player int, stick string, direction st
 func (this *GDInstructionState) GamepadButton_2(player int, controller string, layout string, button string) {
         this.ControllerNames.Put(player, controller)
         if !this.ControllerButtons.ContainsKey(player) {
-            this.ControllerButtons.Put(player, NewHashMap())
+            this.ControllerButtons.Put(player, NewJavaTypedMap[string, string]())
         }
         this.ControllerButtons.Get(player).Put(layout, button)
 }
 
 
 func (this *GDInstructionState) DisconnectGamepad(player int) {
-        this.LastButtonIds.Remove(player)
-        this.ControllerDown.Remove(player)
-        this.ControllerPresses.Remove(player)
-        this.ControllerReleases.Remove(player)
-        this.HeldButtons.Remove(player)
+        this.LastButtonIds.Hashtable.Remove(player)
+        this.ControllerDown.Hashtable.Remove(player)
+        this.ControllerPresses.Hashtable.Remove(player)
+        this.ControllerReleases.Hashtable.Remove(player)
+        this.HeldButtons.Hashtable.Remove(player)
         this.ReleasedControllers.Remove(player)
-        this.StickPositions.Remove(player)
-        this.ControllerNames.Remove(player)
-        this.ControllerButtons.Remove(player)
+        this.StickPositions.Hashtable.Remove(player)
+        this.ControllerNames.Hashtable.Remove(player)
+        this.ControllerButtons.Hashtable.Remove(player)
 }
 
 
@@ -2416,6 +2690,8 @@ func (this *GDInstructionState) LastGamepadButton(player int, layout string) str
 
 
 func (this *GDInstructionState) UpdateTextEntries(entries IBasicArrayList) {
+entries = JavaDesktopDynamic(entries)
+
         for index := int(0); index < entries.Size(); index++ {
             var entry IGDGameLayer = func() IGDGameLayer { value := any(entries.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = entry
             if !entry.GDGameLayer_().TextEntryActive {
@@ -2423,7 +2699,13 @@ func (this *GDInstructionState) UpdateTextEntries(entries IBasicArrayList) {
                 entry.GDGameLayer_().TextEntryValue = ""
                 continue
             }
-            /* Otherwise - statement - ForEachStmt */
+            for code := range Java_DesktopRange[int](this.Pressed) { _ = code;
+                if code == 8 && !(len(entry.GDGameLayer_().TextEntryValue) == 0) {
+                    entry.GDGameLayer_().TextEntryValue = entry.GDGameLayer_().TextEntryValue[0:len(entry.GDGameLayer_().TextEntryValue) - 1]
+                } else if code >= 32 && code <= 126 {
+                    entry.GDGameLayer_().TextEntryValue += string(rune(code))
+                }
+            }
         }
 }
 
@@ -2527,13 +2809,36 @@ func (this *GDInstructionState) HasKey(keys IHashSet, name string) bool {
         if strings.EqualFold("Return", name) || strings.EqualFold("NumpadReturn", name) || strings.EqualFold("Fire", name) {
             return keys.Contains(Canvas_KEY_NUM0)
         }
-        /* Otherwise - statement - ForEachStmt */
+        for code := range Java_DesktopRange[int](keys) { _ = code;
+            if len(name) == 1 && unicode.ToLower(rune(int(code))) == unicode.ToLower(rune(name[0])) {
+                return true
+            }
+            if len(name) == 1 && code >= 32 && code <= 126 {
+                continue
+            }
+            if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
+                defer func() {
+                    if recovered := recover(); recovered != nil {
+                        unmapped := Java_ToError(recovered)
+                        _ = unmapped
+                    }
+                }()
+                if ABToGBUtil_GetInstance().AbCanvas != nil && strings.EqualFold(name, ABToGBUtil_GetInstance().AbCanvas.GetKeyName(code)) {
+                    tryControl1, tryResult1 = 1, true; return
+                }
+                return
+            }(); tryControl1 == 1 {
+                return tryResult1
+            }
+        }
         return false
 }
 
 
 // throws Exception
 func (this *GDInstructionState) BeginLinkedPress(scene IGDSceneGlobals, sourceName string, targetName string, pointerId int, slots []IGDGameLayer, sourceSlot int, targetSlot int) bool {
+scene = JavaDesktopDynamic(scene)
+
         if !this.PressedPoints.ContainsKey(pointerId) || !this.TouchPoints.ContainsKey(pointerId) {
             return false
         }
@@ -2546,7 +2851,17 @@ func (this *GDInstructionState) BeginLinkedPress(scene IGDSceneGlobals, sourceNa
             if source.IsDestroyed() || !source.IsVisible() || !source.GDGameLayer_().SceneLayerVisible || !this.Inside(source, this.PressedPoints.Get(pointerId)) || !this.Inside(source, this.TouchPoints.Get(pointerId)) {
                 continue
             }
-            /* Otherwise - statement - ForEachStmt */
+            for target := range Java_DesktopRange[IGDGameLayer](targets) { _ = target;
+                if target.IsDestroyed() || !(source.GDGameLayer_().LinkedGDGameLayerList.Contains(target) || target.GDGameLayer_().LinkedGDGameLayerList.Contains(source)) {
+                    continue
+                }
+                this.LinkedPresses.Push(NewLinkedPress(slots, sourceSlot, targetSlot, this.ReleasedGroups))
+                this.ReleasedGroups.Put(sourceName, source)
+                this.ReleasedGroups.Put(targetName, target)
+                slots[sourceSlot] = source
+                slots[targetSlot] = target
+                return true
+            }
             return false
         }
         return false
@@ -2564,16 +2879,28 @@ func (this *GDInstructionState) EndLinkedPress() {
 
 // throws Exception
 func (this *GDInstructionState) PickPressedGroup(scene IGDSceneGlobals, game IGDGlobals, group string, button string) bool {
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
         if !this.PointerDown(button) {
             return false
         }
-        /* Otherwise - statement - ForEachStmt */
+        for start := range Java_DesktopRange[IGPoint](this.PressedPoints.Values()) { _ = start;
+            if this.PickGroupAt(scene, game, group, start.GetX(), start.GetY()) {
+                return true
+            }
+        }
         return false
 }
 
 
 // throws Exception
 func (this *GDInstructionState) PickGroupAt(scene IGDSceneGlobals, game IGDGlobals, group string, x int, y int) bool {
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
         var objects *ArrayList = NewArrayList(); _ = objects
         this.Variables.Collect(scene, group, objects)
         if objects.IsEmpty() {
@@ -2596,7 +2923,7 @@ func (this *GDInstructionState) GroupPick(group string) IGDGameLayer {
 
 
 func (this *GDInstructionState) EndGroupPick(group string) {
-        this.ReleasedGroups.Remove(group)
+        this.ReleasedGroups.Hashtable.Remove(group)
 }
 
 
@@ -2615,6 +2942,8 @@ func (this *GDInstructionState) DeleteGroupPick(group string) bool {
 
 // throws Exception
 func (this *GDInstructionState) PickAt(layers IBasicArrayList, x int, y int) int {
+layers = JavaDesktopDynamic(layers)
+
         var rectangles *RectangleCollisionUtil = RectangleCollisionUtil_GetInstance(); _ = rectangles
         var selected int = -1; _ = selected
         var top int = Integer_MIN_VALUE; _ = top
@@ -2631,10 +2960,12 @@ func (this *GDInstructionState) PickAt(layers IBasicArrayList, x int, y int) int
 
 // throws Exception
 func (this *GDInstructionState) SelectedLayers(scene IGDSceneGlobals, name string, node int) []IGDGameLayer {
+scene = JavaDesktopDynamic(scene)
+
         var layers *ArrayList = NewArrayList(); _ = layers
         this.Variables.Collect(scene, name, layers)
         this.Picks(node).Restrict(layers)
-        return layers.ToArray(make([]IGDGameLayer, 0))
+        return Java_ToTypedArray(layers, make([]IGDGameLayer, 0))
 }
 
 
@@ -2647,16 +2978,24 @@ func (this *GDInstructionState) Picks(node int) *GDInstanceSelection {
 
 
 func (this *GDInstructionState) IsPicked(node int, layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Picks(node).Includes(layer)
 }
 
 
 // throws Exception
 func (this *GDInstructionState) PickedLayer(scene IGDSceneGlobals, name string, node int) IGDGameLayer {
+scene = JavaDesktopDynamic(scene)
+
         var candidates *ArrayList = NewArrayList(); _ = candidates
         this.Variables.Collect(scene, name, candidates)
-        /* Otherwise - statement - ForEachStmt */
-        panic(errors.New(fmt.Sprint("No selected instance of " + name)))
+        for layer := range Java_DesktopRange[IGDGameLayer](candidates) { _ = layer;
+            if this.IsPicked(node, layer) {
+                return layer
+            }
+        }
+        panic(errors.New(JavaDesktopString("No selected instance of " + name)))
 }
 
 
@@ -2664,7 +3003,9 @@ func (this *GDInstructionState) FinishFrame() {
         this.CancelledDrags.Clear()
         this.RelativePointer.FinishFrame()
         this.NearestByNode.Clear()
-        /* Otherwise - statement - ForEachStmt */
+        for selection := range Java_DesktopRange[*GDInstanceSelection](this.InstancePicks.Values()) { _ = selection;
+            selection.Reset()
+        }
         this.TouchStarted = false
         this.TouchStarts.Clear()
         this.TouchEnds.Clear()
@@ -2694,37 +3035,59 @@ func (this *GDInstructionState) EventNumber(key string) int {
 
 
 func (this *GDInstructionState) StructureNumber(array string, index string, key string) int {
-        var path string = array + "[" + fmt.Sprint(this.EventNumber(index)) + "]." + key; _ = path
+        var path string = array + "[" + JavaDesktopString(this.EventNumber(index)) + "]." + key; _ = path
         return int(Java_ParseDouble(this.StructureStrings.GetOrDefault(path, "0")))
 }
 
 
 // throws Exception
 func (this *GDInstructionState) ReadText(scene IGDSceneGlobals, game IGDGlobals, expression string) string {
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
         return NewGDInstructionOperands(scene, game).Text(expression)
 }
 
 
 // throws Exception
 func (this *GDInstructionState) ReadColor(scene IGDSceneGlobals, game IGDGlobals, expression string) int {
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
         return 0xff000000 | GDRichText_Rgb(this.ReadText(scene, game, expression))
 }
 
 
 // throws Exception
 func (this *GDInstructionState) ReadNumber(scene IGDSceneGlobals, game IGDGlobals, expression string) int {
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
         return int(this.ReadDecimal(scene, game, expression))
 }
 
 
 // throws Exception
 func (this *GDInstructionState) ReadDecimal(scene IGDSceneGlobals, game IGDGlobals, expression string) float64 {
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
         return NewGDInstructionOperands(scene, game).Number(expression)
 }
 
 
 // throws Exception
 func (this *GDInstructionState) RepeatExtensionCount(scene IGDSceneGlobals, game IGDGlobals, expression IGDNode, argument string) int {
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
+expression = JavaDesktopDynamic(expression)
+
         var operands IGDInstructionOperands = NewGDInstructionOperands(scene, game); _ = operands
         var args []any = func() []any { if (len(argument) == 0) { return make([]any, 1) }; return []any{"", operands.Number(argument)} }(); _ = args
         expression.ProcessExtensionParams(args, make([]int, len(args)), make([]int64, len(args)), make([]float32, len(args)))
@@ -2734,12 +3097,18 @@ func (this *GDInstructionState) RepeatExtensionCount(scene IGDSceneGlobals, game
 
 // throws Exception
 func (this *GDInstructionState) RepeatCount(scene IGDSceneGlobals, game IGDGlobals, expression string) int {
+scene = JavaDesktopDynamic(scene)
+
+game = JavaDesktopDynamic(game)
+
         return int(NewGDInstructionOperands(scene, game).Number(expression))
 }
 
 
 // throws Exception
 func (this *GDInstructionState) SineMotion(layers IBasicArrayList, behavior string, x float64, y float64, horizontal float64, vertical float64, speedX float64, speedY float64, phaseX float64, phaseY float64, elapsed int64) {
+layers = JavaDesktopDynamic(layers)
+
         for i := int(0); i < layers.Size(); i++ {
             var layer IGDGameLayer = func() IGDGameLayer { value := any(layers.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = layer
             if layer.IsDestroyed() || !this.Enabled(layer, behavior) {
@@ -2762,11 +3131,19 @@ func (this *GDInstructionState) SineMotion(layers IBasicArrayList, behavior stri
 
 // throws Exception
 func (this *GDInstructionState) Attached(child IGDGameLayer, base IGDGameLayer) bool {
+child = JavaDesktopDynamic(child)
+
+base = JavaDesktopDynamic(base)
+
         return this.Attachments.ContainsKey(child) && Java_SameArray(this.Attachments.Get(child).Base, base) && !base.IsDestroyed()
 }
 
 
 func (this *GDInstructionState) Stick_2(child IGDGameLayer, base IGDGameLayer) {
+child = JavaDesktopDynamic(child)
+
+base = JavaDesktopDynamic(base)
+
         if !Java_SameArray(child, base) {
             this.Attachments.Put(child, NewAttachment(child, base))
         }
@@ -2774,19 +3151,28 @@ func (this *GDInstructionState) Stick_2(child IGDGameLayer, base IGDGameLayer) {
 
 
 func (this *GDInstructionState) Unstick(child IGDGameLayer) {
-        this.Attachments.Remove(child)
+child = JavaDesktopDynamic(child)
+
+        this.Attachments.Hashtable.Remove(child)
 }
 
 
 // throws Exception
 func (this *GDInstructionState) UpdateAttachments() {
         if !this.Attachments.IsEmpty() {
-            /* Otherwise - statement - ForEachStmt */
+            for child := range Java_DesktopRange[IGDGameLayer](this.Attachments.KeySet()) { _ = child;
+                var attachment *Attachment = Java_CollectionValue[*Attachment](this.Attachments.Get(child)); _ = attachment
+                if !child.IsDestroyed() && !attachment.Base.IsDestroyed() {
+                    attachment.Apply(child)
+                }
+            }
         }
 }
 
 
 func (this *GDInstructionState) RegisterPlacementDepth(anyType IGDObject, logicalDepth int, zeroDefault bool) {
+anyType = JavaDesktopDynamic(anyType)
+
         var layer string = anyType.GDObject_().GdLayerName; _ = layer
         var offset int = anyType.GDObject_().ZOrder - logicalDepth; _ = offset
         anyType.GDObject_().PlacementDepthBase = offset
@@ -2810,6 +3196,8 @@ func (this *GDInstructionState) CreationDepth(layer string) int {
 
 // throws Exception
 func (this *GDInstructionState) SortByY(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         var depth int = layer.GDGameLayer_().GdObject.GDObject_().PlacementDepthBase + layer.GetYP(); _ = depth
         if depth != layer.GetZP() {
             layer.GDGameLayer_().GdObject.GDObject_().ZOrder = depth
@@ -2821,6 +3209,8 @@ func (this *GDInstructionState) SortByY(layer IGDGameLayer) {
 
 // throws Exception
 func (this *GDInstructionState) UpdateDepth(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.InitialDepthChecked {
             this.InitialDepthPending = true
         }
@@ -2852,10 +3242,12 @@ func (this *GDInstructionState) InitializeDepthOrder() {
 
 // throws Exception
 func (this *GDInstructionState) Update(scene IGDSceneGlobals) {
+scene = JavaDesktopDynamic(scene)
+
         if !this.Shadows.IsEmpty() {
             var trails Iterator = this.Shadows.Values().Iterator(); _ = trails
             for trails.HasNext() {
-                if trails.Next().Expired() {
+                if Java_CollectionValue[*GDShadowClones](trails.Next()).Expired() {
                     trails.Remove()
                 }
             }
@@ -2868,7 +3260,7 @@ func (this *GDInstructionState) Update(scene IGDSceneGlobals) {
         this.FinishDragReturns()
         var now int64 = time.Now().UnixMilli(); _ = now
         for i := int(this.Fades.Size() - 1); i >= 0; i-- {
-            if func() *Fade { value := any(this.Fades.Get(i)); if value == nil { var zero *Fade; return zero }; return value.(*Fade) }().Step(now) {
+            if Java_CollectionValue[*Fade](this.Fades.Get(i)).Step(now) {
                 this.Fades.Remove(i)
             }
         }
@@ -2876,7 +3268,9 @@ func (this *GDInstructionState) Update(scene IGDSceneGlobals) {
         for (func() *Response { response = Java_Arg[*Response](this.Responses.Poll()); return response }()) != nil {
             if response.Generation == this.Generation {
                 this.Variables.Set(scene, response.Destination, response.Body)
-                /* Otherwise - statement - ForEachStmt */
+                for action := range Java_DesktopRange[IGDNode](response.Continuation) { _ = action;
+                    action.Process()
+                }
             }
         }
 }
@@ -2884,6 +3278,8 @@ func (this *GDInstructionState) Update(scene IGDSceneGlobals) {
 
 // throws Exception
 func (this *GDInstructionState) Channel_2(game IGDGlobals, index int, action string, volume int, seconds float64) {
+game = JavaDesktopDynamic(game)
+
         if ("FadeMusicVolume" == action) || ("FadeSoundVolume" == action) {
             var channels *JavaTypedMap[int, *Channel] = func() *JavaTypedMap[int, *Channel] { if ("FadeSoundVolume" == action) { return game.GDGlobals_().SoundChannels }; return game.GDGlobals_().MusicChannels }(); _ = channels
             if !channels.ContainsKey(index) {
@@ -2902,7 +3298,7 @@ func (this *GDInstructionState) Channel_2(game IGDGlobals, index int, action str
             return
         }
         var music bool = ("PauseMusicChannel" == action) || ("ResumeMusicChannel" == action); _ = music
-        var sound *Channel = Java_CollectionValue[*Channel]((func() any { if music { return game.GDGlobals_().MusicChannels }; return game.GDGlobals_().SoundChannels }()).Get(index)); _ = sound
+        var sound *Channel = Java_CollectionValue[*Channel]((func() *JavaTypedMap[int, *Channel] { if music { return game.GDGlobals_().MusicChannels }; return game.GDGlobals_().SoundChannels }()).Get(index)); _ = sound
         if sound == nil {
             return
         }
@@ -2925,6 +3321,8 @@ func (this *GDInstructionState) Channel_2(game IGDGlobals, index int, action str
 
 
 func (this *GDInstructionState) Effects(layer IGDGameLayer) *JavaTypedMap[string, string] {
+layer = JavaDesktopDynamic(layer)
+
         if !this.EffectsField.ContainsKey(layer) {
             this.EffectsField.Put(layer, NewJavaTypedMap[string, string]())
         }
@@ -2934,6 +3332,8 @@ func (this *GDInstructionState) Effects(layer IGDGameLayer) *JavaTypedMap[string
 
 // throws Exception
 func (this *GDInstructionState) DeleteStorage(name string, client AbeClientInformationInterface) {
+client = JavaDesktopDynamic(client)
+
         var storageFile *JSONPersistance = NewJSONPersistance(name); _ = storageFile
         storageFile.LoadAll(client)
         storageFile.DeleteAll(client)
@@ -2942,12 +3342,14 @@ func (this *GDInstructionState) DeleteStorage(name string, client AbeClientInfor
 
 
 func (this *GDInstructionState) UnloadStorage(name string) {
-        this.Storage.Remove(name)
+        this.Storage.Hashtable.Remove(name)
 }
 
 
 // throws Exception
 func (this *GDInstructionState) StoreValue(name string, record *JSONObject, path string, value any, client AbeClientInformationInterface) {
+client = JavaDesktopDynamic(client)
+
         var parent *JSONObject = record; _ = parent
         var begin int = 0; _ = begin
         var slash int = strings.Index(path, string('/')); _ = slash
@@ -2969,7 +3371,7 @@ func (this *GDInstructionState) StoreValue(name string, record *JSONObject, path
             }
             parent.GetJSONObject(key).Put("value", value)
         }
-        NewJSONPersistance(name).Save(client, fmt.Sprint(record))
+        NewJSONPersistance(name).Save(client, JavaDesktopString(record))
         this.RefreshStorage(name, record)
 }
 
@@ -2983,6 +3385,8 @@ func (this *GDInstructionState) RefreshStorage(name string, record *JSONObject) 
 
 // throws Exception
 func (this *GDInstructionState) Load(name string, client AbeClientInformationInterface, cache bool) *JSONObject {
+client = JavaDesktopDynamic(client)
+
         if !cache && this.Storage.ContainsKey(name) {
             return this.Storage.Get(name)
         }
@@ -3011,7 +3415,16 @@ type GDInstructionState_Anonymous1 struct {
 }
 
 func NewGDInstructionState_Anonymous1(outer *GDInstructionState, jcapture_action IGDNode) *GDInstructionState_Anonymous1 {
-    this := &GDInstructionState_Anonymous1{}
+jcapture_action = JavaDesktopDynamic(jcapture_action)
+
+javaObject := new(GDInstructionState_Anonymous1)
+ return JavaInit_NewGDInstructionState_Anonymous1(javaObject, javaObject, outer, jcapture_action) }
+func JavaInit_NewGDInstructionState_Anonymous1(this *GDInstructionState_Anonymous1, javaSelf any, outer *GDInstructionState, jcapture_action IGDNode) *GDInstructionState_Anonymous1 {
+jcapture_action = JavaDesktopDynamic(jcapture_action)
+
+GDInstructionState_EnsureInitialized()
+
+    
     this.Outer = outer
     this.jcapture_action = jcapture_action
     return this
@@ -3027,7 +3440,7 @@ func NewGDInstructionState_Anonymous1(outer *GDInstructionState, jcapture_action
                         if recovered := recover(); recovered != nil {
                             failure := Java_ToError(recovered)
                             _ = failure
-                    panic(errors.New(fmt.Sprint(failure)))
+                    panic(errors.New(JavaDesktopString(failure)))
                         }
                     }()
                     action.Process()
@@ -3051,7 +3464,12 @@ type GDInstructionState_Anonymous2 struct {
 }
 
 func NewGDInstructionState_Anonymous2(outer *GDInstructionState, jcapture_token int, jcapture_url string, jcapture_body string, jcapture_method string, jcapture_contentType string, jcapture_result string, jcapture_error string, jcapture_continuation []IGDNode) *GDInstructionState_Anonymous2 {
-    this := &GDInstructionState_Anonymous2{}
+javaObject := new(GDInstructionState_Anonymous2)
+ return JavaInit_NewGDInstructionState_Anonymous2(javaObject, javaObject, outer, jcapture_token, jcapture_url, jcapture_body, jcapture_method, jcapture_contentType, jcapture_result, jcapture_error, jcapture_continuation) }
+func JavaInit_NewGDInstructionState_Anonymous2(this *GDInstructionState_Anonymous2, javaSelf any, outer *GDInstructionState, jcapture_token int, jcapture_url string, jcapture_body string, jcapture_method string, jcapture_contentType string, jcapture_result string, jcapture_error string, jcapture_continuation []IGDNode) *GDInstructionState_Anonymous2 {
+GDInstructionState_EnsureInitialized()
+
+    
     this.Outer = outer
     this.jcapture_token = jcapture_token
     this.jcapture_url = jcapture_url
@@ -3088,7 +3506,7 @@ func NewGDInstructionState_Anonymous2(outer *GDInstructionState, jcapture_token 
                         if recovered := recover(); recovered != nil {
                             problem := Java_ToError(recovered)
                             _ = problem
-                    this.Responses.Add(NewResponse(token, error_, fmt.Sprint(problem), continuation))
+                    this.Responses.Add(NewResponse(token, error_, JavaDesktopString(problem), continuation))
                         }
                     }()
                     var connection *HttpURLConnection = func() *HttpURLConnection { value := any(NewURL(url).OpenConnection()); if value == nil { var zero *HttpURLConnection; return zero }; return value.(*HttpURLConnection) }(); _ = connection
@@ -3170,13 +3588,18 @@ func (this *Swipe) initFields() {
 }
 
 func NewSwipe() *Swipe {
-    this := &Swipe{}
+javaObject := new(Swipe)
+ return JavaInit_NewSwipe(javaObject, javaObject) }
+func JavaInit_NewSwipe(this *Swipe, javaSelf any) *Swipe {
+    
     this.initFields()
     return this
 }
     
 
     func (this *Swipe) Begin(pointer int, point IGPoint, now int64) {
+point = JavaDesktopDynamic(point)
+
             if !this.Enabled || this.Active {
                 return
             }
@@ -3191,6 +3614,8 @@ func NewSwipe() *Swipe {
     
 
     func (this *Swipe) Move(pointer int, point IGPoint, ended bool, now int64, frame int64) {
+point = JavaDesktopDynamic(point)
+
             if !this.Active || pointer != this.Pointer {
                 return
             }
@@ -3208,7 +3633,7 @@ func NewSwipe() *Swipe {
             var dx int = this.LastX - this.X; _ = dx
             var dy int = this.LastY - this.Y; _ = dy
             var length float64 = math.Ceil(float64(math.Hypot(float64(dx), float64(dy)))); _ = length
-            switch strings.ReplaceAll(strings.ReplaceAll(expression[strings.LastIndex(expression, string(':')) + 1:], string("this.gdUtil."), string("")), string("()"), string("")) {
+            switch strings.ReplaceAll(strings.ReplaceAll(expression[strings.LastIndex(expression, string(':')) + 1:], "this.gdUtil.", ""), "()", "") {
                 case "StartPointX":
                     return float64(this.X)
                 case "StartPointY":
@@ -3230,7 +3655,7 @@ func NewSwipe() *Swipe {
                 case "Angle":
                     return (float64(math.Atan2(float64(dy), float64(dx))) * 180 / math.Pi)
                 default:
-                    panic(errors.New(fmt.Sprint(expression)))
+                    panic(errors.New(JavaDesktopString(expression)))
             }
         panic("unreachable")
     }
@@ -3245,7 +3670,7 @@ func NewSwipe() *Swipe {
     func (this *Swipe) Value(function string, now int64) float64 {
             var dx int = this.LastX - this.X; _ = dx
             var dy int = this.LastY - this.Y; _ = dy
-            switch strings.ReplaceAll(function[strings.LastIndex(function, string(':')) + 1:], string("this.gdUtil."), string("")) {
+            switch strings.ReplaceAll(function[strings.LastIndex(function, string(':')) + 1:], "this.gdUtil.", "") {
                 case "StartX":
                     return float64(this.X)
                 case "StartY":
@@ -3265,7 +3690,7 @@ func NewSwipe() *Swipe {
                 case "Duration":
                     return float64(((func() int64 { if this.Active { return now }; return this.End }()) - this.Start)) * 0.001
                 default:
-                    panic(errors.New(fmt.Sprint(function)))
+                    panic(errors.New(JavaDesktopString(function)))
             }
         panic("unreachable")
     }
@@ -3303,7 +3728,10 @@ func (this *Orbit) initFields() {
 }
 
 func NewOrbit() *Orbit {
-    this := &Orbit{}
+javaObject := new(Orbit)
+ return JavaInit_NewOrbit(javaObject, javaObject) }
+func JavaInit_NewOrbit(this *Orbit, javaSelf any) *Orbit {
+    
     this.initFields()
     return this
 }
@@ -3311,6 +3739,8 @@ func NewOrbit() *Orbit {
 
     // throws Exception
     func (this *Orbit) Animate(state *GDInstructionState, center IGDGameLayer, factory *GDExtensionObjectList, seconds float64) {
+center = JavaDesktopDynamic(center)
+
             var children *ArrayList = NewArrayList(); _ = children
             for index := int(0); index < factory.Instances.Size(); index++ {
                 var child IGDGameLayer = func() IGDGameLayer { value := any(factory.Instances.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = child
@@ -3324,7 +3754,7 @@ func NewOrbit() *Orbit {
                 var removed IGDGameLayer = Java_CollectionValue[IGDGameLayer](children.Remove(children.Size() - 1)); _ = removed
                 center.GDGameLayer_().LinkedGDGameLayerList.Remove(removed)
                 removed.GDGameLayer_().LinkedGDGameLayerList.Remove(center)
-                this.Offsets.Remove(removed)
+                this.Offsets.Hashtable.Remove(removed)
                 removed.SetDestroyed(true)
             }
             for children.Size() < count {
@@ -3339,7 +3769,7 @@ func NewOrbit() *Orbit {
                 if !this.Offsets.ContainsKey(child) || (changed && this.FillGap) {
                     this.Offsets.Put(child, 360.0 * float64((index + 1)) / float64(count))
                 }
-                var radians float64 = (float64(this.Angle + float64(this.Offsets.Get(child))) * math.Pi / 180); _ = radians
+                var radians float64 = (float64(this.Angle + this.Offsets.Get(child)) * math.Pi / 180); _ = radians
                 var x int = center.GetXP() + int(int64(math.Floor(float64(float64((center.GDGameLayer_().GdObject.GDObject_().Width - child.GDGameLayer_().GdObject.GDObject_().Width)) * 0.5 + this.RadiusX * math.Cos(float64(radians))) + 0.5))); _ = x
                 var y int = center.GetYP() + int(int64(math.Floor(float64(float64((center.GDGameLayer_().GdObject.GDObject_().Height - child.GDGameLayer_().GdObject.GDObject_().Height)) * 0.5 + this.RadiusY * math.Sin(float64(radians))) + 0.5))); _ = y
                 var z int = center.GetZP() + this.Depth; _ = z
@@ -3373,7 +3803,14 @@ func (this *Drag) initFields() {
     
 
     func NewDrag(layer IGDGameLayer, behavior string, x int, y int) *Drag {
-        this := &Drag{}
+layer = JavaDesktopDynamic(layer)
+
+javaObject := new(Drag)
+ return JavaInit_NewDrag(javaObject, javaObject, layer, behavior, x, y) }
+func JavaInit_NewDrag(this *Drag, javaSelf any, layer IGDGameLayer, behavior string, x int, y int) *Drag {
+layer = JavaDesktopDynamic(layer)
+
+        
         this.initFields()
             this.Layer = layer
             this.Behavior = behavior
@@ -3399,7 +3836,14 @@ func (this *DragOrigin) initFields() {
     
 
     func NewDragOrigin(layer IGDGameLayer, behavior string) *DragOrigin {
-        this := &DragOrigin{}
+layer = JavaDesktopDynamic(layer)
+
+javaObject := new(DragOrigin)
+ return JavaInit_NewDragOrigin(javaObject, javaObject, layer, behavior) }
+func JavaInit_NewDragOrigin(this *DragOrigin, javaSelf any, layer IGDGameLayer, behavior string) *DragOrigin {
+layer = JavaDesktopDynamic(layer)
+
+        
         this.initFields()
             this.AnyType = layer.GDGameLayer_().GdObject
             this.Behavior = behavior
@@ -3413,7 +3857,10 @@ type OrientationSource struct {
 
 
 func NewOrientationSource() *OrientationSource {
-    this := &OrientationSource{}
+javaObject := new(OrientationSource)
+ return JavaInit_NewOrientationSource(javaObject, javaObject) }
+func JavaInit_NewOrientationSource(this *OrientationSource, javaSelf any) *OrientationSource {
+    
     return this
 }
     
@@ -3434,7 +3881,10 @@ func (this *ObjectTimer) initFields() {
     
 
     func NewObjectTimer(now int64) *ObjectTimer {
-        this := &ObjectTimer{}
+javaObject := new(ObjectTimer)
+ return JavaInit_NewObjectTimer(javaObject, javaObject, now) }
+func JavaInit_NewObjectTimer(this *ObjectTimer, javaSelf any, now int64) *ObjectTimer {
+        
         this.initFields()
             this.Start = now
         return this
@@ -3458,7 +3908,10 @@ func (this *DeferredCall) initFields() {
     
 
     func NewDeferredCall(due int64, action Runnable) *DeferredCall {
-        this := &DeferredCall{}
+javaObject := new(DeferredCall)
+ return JavaInit_NewDeferredCall(javaObject, javaObject, due, action) }
+func JavaInit_NewDeferredCall(this *DeferredCall, javaSelf any, due int64, action Runnable) *DeferredCall {
+        
         this.initFields()
             this.Due = due
             this.Action = action
@@ -3486,14 +3939,17 @@ func (this *LinkedPress) initFields() {
     
 
     func NewLinkedPress(slots []IGDGameLayer, sourceSlot int, targetSlot int, picks *JavaTypedMap[string, IGDGameLayer]) *LinkedPress {
-        this := &LinkedPress{}
+javaObject := new(LinkedPress)
+ return JavaInit_NewLinkedPress(javaObject, javaObject, slots, sourceSlot, targetSlot, picks) }
+func JavaInit_NewLinkedPress(this *LinkedPress, javaSelf any, slots []IGDGameLayer, sourceSlot int, targetSlot int, picks *JavaTypedMap[string, IGDGameLayer]) *LinkedPress {
+        
         this.initFields()
             this.Slots = slots
             this.SourceSlot = sourceSlot
             this.TargetSlot = targetSlot
             this.PreviousSource = slots[sourceSlot]
             this.PreviousTarget = slots[targetSlot]
-            this.PreviousPicks = NewHashMap(picks)
+            this.PreviousPicks = NewJavaTypedMapCopy[string, IGDGameLayer](picks)
         return this
     }
 
@@ -3524,7 +3980,18 @@ func (this *Attachment) initFields() {
     
 
     func NewAttachment(child IGDGameLayer, base IGDGameLayer) *Attachment {
-        this := &Attachment{}
+child = JavaDesktopDynamic(child)
+
+base = JavaDesktopDynamic(base)
+
+javaObject := new(Attachment)
+ return JavaInit_NewAttachment(javaObject, javaObject, child, base) }
+func JavaInit_NewAttachment(this *Attachment, javaSelf any, child IGDGameLayer, base IGDGameLayer) *Attachment {
+child = JavaDesktopDynamic(child)
+
+base = JavaDesktopDynamic(base)
+
+        
         this.initFields()
             this.Base = base
             this.Start = int(base.GDGameLayer_().GdObject.Angle())
@@ -3541,6 +4008,8 @@ func (this *Attachment) initFields() {
 
     // throws Exception
     func (this *Attachment) Apply(child IGDGameLayer) {
+child = JavaDesktopDynamic(child)
+
             var angle int = int(this.Base.GDGameLayer_().GdObject.Angle()); _ = angle
             var radians float64 = (float64(angle - this.Start) * math.Pi / 180); _ = radians
             var cos float64 = math.Cos(float64(radians)); _ = cos
@@ -3584,7 +4053,10 @@ func (this *Fade) initFields() {
     
 
     func NewFade(channels *JavaTypedMap[int, *Channel], index int, target int, duration int64) *Fade {
-        this := &Fade{}
+javaObject := new(Fade)
+ return JavaInit_NewFade(javaObject, javaObject, channels, index, target, duration) }
+func JavaInit_NewFade(this *Fade, javaSelf any, channels *JavaTypedMap[int, *Channel], index int, target int, duration int64) *Fade {
+        
         this.initFields()
             this.Channels = channels
             this.Index = index
@@ -3600,7 +4072,7 @@ func (this *Fade) initFields() {
             if this.Channels.Get(this.Index) != this.Channel {
                 return true
             }
-            var ratio float64 = func() float64 { if this.Duration <= 0 { return 1 }; return min(1, max(0, now - this.Start) / float64(this.Duration)) }(); _ = ratio
+            var ratio float64 = func() float64 { if this.Duration <= 0 { return 1.0 }; return min(1.0, float64(max(0, now - this.Start)) / float64(this.Duration)) }(); _ = ratio
             var volume int = int(int64(math.Floor(float64(float64(this.Initial) + float64((this.Target - this.Initial)) * ratio) + 0.5))); _ = volume
             this.Channel.SetVolume(volume)
             this.Channel.VolumeFraction = 0.0
@@ -3624,7 +4096,10 @@ func (this *Response) initFields() {
     
 
     func NewResponse(generation int, destination string, body string, continuation []IGDNode) *Response {
-        this := &Response{}
+javaObject := new(Response)
+ return JavaInit_NewResponse(javaObject, javaObject, generation, destination, body, continuation) }
+func JavaInit_NewResponse(this *Response, javaSelf any, generation int, destination string, body string, continuation []IGDNode) *Response {
+        
         this.initFields()
             this.Continuation = continuation
             this.Generation = generation
@@ -3633,3 +4108,13 @@ func (this *Response) initFields() {
         return this
     }
 
+
+var GDInstructionState_classInit JavaClassInit
+func GDInstructionState_EnsureInitialized() {
+GDInstructionState_classInit.Ensure(func() {
+GDInstructionState_OrientationSource = NewOrientationSource()
+GDInstructionState_NO_PHYSICS_POINTER = Integer_MIN_VALUE
+})
+}
+func GDInstructionState_OrientationSource_Access() **OrientationSource { GDInstructionState_EnsureInitialized(); return &GDInstructionState_OrientationSource }
+func GDInstructionState_NO_PHYSICS_POINTER_Access() *int { GDInstructionState_EnsureInitialized(); return &GDInstructionState_NO_PHYSICS_POINTER }

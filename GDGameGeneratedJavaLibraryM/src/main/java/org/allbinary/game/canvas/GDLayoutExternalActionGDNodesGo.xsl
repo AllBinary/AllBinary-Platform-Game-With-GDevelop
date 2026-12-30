@@ -63,27 +63,34 @@ type GD0SpecialAnimationExternalActionGDNodes struct {
     AbeClientInformation AbeClientInformationInterface
 }
 
-var GD0SpecialAnimationExternalActionGDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0SpecialAnimationExternalActionGDNodes_Instance any 
 
 func (this *GD0SpecialAnimationExternalActionGDNodes) initFields() {
     this.GdUtil = GDUtil_GetInstance()
     this.GameGlobals = GDGameGlobals_GetInstance()
     this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
-    this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+    this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
 }
 
 
 func GD0SpecialAnimationExternalActionGDNodes_GetInstance() *GD0SpecialAnimationExternalActionGDNodes {
-        if GD0SpecialAnimationExternalActionGDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0SpecialAnimationExternalActionGDNodes_Instance = NewGD0SpecialAnimationExternalActionGDNodes()
+GD0SpecialAnimationExternalActionGDNodes_EnsureInitialized()
+
+        if (*GD0SpecialAnimationExternalActionGDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0SpecialAnimationExternalActionGDNodes_Instance_Access()) = NewGD0SpecialAnimationExternalActionGDNodes()
         }
-        return func() *GD0SpecialAnimationExternalActionGDNodes { value := any(GD0SpecialAnimationExternalActionGDNodes_Instance); if value == nil { var zero *GD0SpecialAnimationExternalActionGDNodes; return zero }; return value.(*GD0SpecialAnimationExternalActionGDNodes) }()
+        return func() *GD0SpecialAnimationExternalActionGDNodes { value := any((*GD0SpecialAnimationExternalActionGDNodes_Instance_Access())); if value == nil { var zero *GD0SpecialAnimationExternalActionGDNodes; return zero }; return value.(*GD0SpecialAnimationExternalActionGDNodes) }()
 }
 
 
 func NewGD0SpecialAnimationExternalActionGDNodes() *GD0SpecialAnimationExternalActionGDNodes {
-    this := &amp;GD0SpecialAnimationExternalActionGDNodes{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD0SpecialAnimationExternalActionGDNodes)
+ return JavaInit_NewGD0SpecialAnimationExternalActionGDNodes(javaObject, javaObject) }
+func JavaInit_NewGD0SpecialAnimationExternalActionGDNodes(this *GD0SpecialAnimationExternalActionGDNodes, javaSelf any) *GD0SpecialAnimationExternalActionGDNodes {
+GD0SpecialAnimationExternalActionGDNodes_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -105,6 +112,14 @@ func NewGD0SpecialAnimationExternalActionGDNodes() *GD0SpecialAnimationExternalA
     return this
 }
 
+
+var GD0SpecialAnimationExternalActionGDNodes_classInit JavaClassInit
+func GD0SpecialAnimationExternalActionGDNodes_EnsureInitialized() {
+GD0SpecialAnimationExternalActionGDNodes_classInit.Ensure(func() {
+GD0SpecialAnimationExternalActionGDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0SpecialAnimationExternalActionGDNodes_Instance_Access() *any { GD0SpecialAnimationExternalActionGDNodes_EnsureInitialized(); return &amp;GD0SpecialAnimationExternalActionGDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -151,27 +166,34 @@ type GD1SpecialAnimationExternalActionGDNodes struct {
     AbeClientInformation AbeClientInformationInterface
 }
 
-var GD1SpecialAnimationExternalActionGDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1SpecialAnimationExternalActionGDNodes_Instance any 
 
 func (this *GD1SpecialAnimationExternalActionGDNodes) initFields() {
     this.GdUtil = GDUtil_GetInstance()
     this.GameGlobals = GDGameGlobals_GetInstance()
     this.GdExtensionGDNodes = GDExtensionGDNodes_GetInstance()
-    this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+    this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
 }
 
 
 func GD1SpecialAnimationExternalActionGDNodes_GetInstance() *GD1SpecialAnimationExternalActionGDNodes {
-        if GD1SpecialAnimationExternalActionGDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1SpecialAnimationExternalActionGDNodes_Instance = NewGD1SpecialAnimationExternalActionGDNodes()
+GD1SpecialAnimationExternalActionGDNodes_EnsureInitialized()
+
+        if (*GD1SpecialAnimationExternalActionGDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1SpecialAnimationExternalActionGDNodes_Instance_Access()) = NewGD1SpecialAnimationExternalActionGDNodes()
         }
-        return func() *GD1SpecialAnimationExternalActionGDNodes { value := any(GD1SpecialAnimationExternalActionGDNodes_Instance); if value == nil { var zero *GD1SpecialAnimationExternalActionGDNodes; return zero }; return value.(*GD1SpecialAnimationExternalActionGDNodes) }()
+        return func() *GD1SpecialAnimationExternalActionGDNodes { value := any((*GD1SpecialAnimationExternalActionGDNodes_Instance_Access())); if value == nil { var zero *GD1SpecialAnimationExternalActionGDNodes; return zero }; return value.(*GD1SpecialAnimationExternalActionGDNodes) }()
 }
 
 
 func NewGD1SpecialAnimationExternalActionGDNodes() *GD1SpecialAnimationExternalActionGDNodes {
-    this := &amp;GD1SpecialAnimationExternalActionGDNodes{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD1SpecialAnimationExternalActionGDNodes)
+ return JavaInit_NewGD1SpecialAnimationExternalActionGDNodes(javaObject, javaObject) }
+func JavaInit_NewGD1SpecialAnimationExternalActionGDNodes(this *GD1SpecialAnimationExternalActionGDNodes, javaSelf any) *GD1SpecialAnimationExternalActionGDNodes {
+GD1SpecialAnimationExternalActionGDNodes_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -193,6 +215,14 @@ func NewGD1SpecialAnimationExternalActionGDNodes() *GD1SpecialAnimationExternalA
     return this
 }
 
+
+var GD1SpecialAnimationExternalActionGDNodes_classInit JavaClassInit
+func GD1SpecialAnimationExternalActionGDNodes_EnsureInitialized() {
+GD1SpecialAnimationExternalActionGDNodes_classInit.Ensure(func() {
+GD1SpecialAnimationExternalActionGDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1SpecialAnimationExternalActionGDNodes_Instance_Access() *any { GD1SpecialAnimationExternalActionGDNodes_EnsureInitialized(); return &amp;GD1SpecialAnimationExternalActionGDNodes_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

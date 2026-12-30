@@ -46,17 +46,24 @@ type OffsetBehavior struct {
     BaseOffsetBehavior
 }
 
-var OffsetBehavior_Instance *OffsetBehavior = NewOffsetBehavior()
+var OffsetBehavior_Instance *OffsetBehavior 
 
 func NewOffsetBehavior() *OffsetBehavior {
-    this := &OffsetBehavior{}
-    this.BaseOffsetBehavior = *NewBaseOffsetBehavior()
+javaObject := new(OffsetBehavior)
+ return JavaInit_NewOffsetBehavior(javaObject, javaObject) }
+func JavaInit_NewOffsetBehavior(this *OffsetBehavior, javaSelf any) *OffsetBehavior {
+OffsetBehavior_EnsureInitialized()
+
+    
+    JavaInit_NewBaseOffsetBehavior(&this.BaseOffsetBehavior, javaSelf)
     return this
 }
 
 
 func OffsetBehavior_GetInstance() *OffsetBehavior {
-        return OffsetBehavior_Instance
+OffsetBehavior_EnsureInitialized()
+
+        return (*OffsetBehavior_Instance_Access())
 }
 
 
@@ -69,3 +76,11 @@ func (this *OffsetBehavior) PointY(value int) int {
         return value
 }
 
+
+var OffsetBehavior_classInit JavaClassInit
+func OffsetBehavior_EnsureInitialized() {
+OffsetBehavior_classInit.Ensure(func() {
+OffsetBehavior_Instance = NewOffsetBehavior()
+})
+}
+func OffsetBehavior_Instance_Access() **OffsetBehavior { OffsetBehavior_EnsureInitialized(); return &OffsetBehavior_Instance }

@@ -868,7 +868,7 @@ type GDGameGlobals struct {
     LayerManagerEventListener ILayerManagerEventListener
 }
 
-var GDGameGlobals_Instance *GDGameGlobals = NewGDGameGlobals()
+var GDGameGlobals_Instance *GDGameGlobals 
 
 func (this *GDGameGlobals) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -892,12 +892,12 @@ func (this *GDGameGlobals) initFields() {
     this.PARAM_NODE_17166 = 12
     this.PARAM_NODE_17169 = 13
     this.PARAM_NODE_17172 = 14
+    this.NODE_</xsl:text><xsl:value-of select="$node17176"/><xsl:text> = 15
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment2">
-<xsl:text>    this.NODE_</xsl:text><xsl:value-of select="$node17176"/><xsl:text> = 15
-    this.PARAM_NODE_17184 = 16
+<xsl:text>    this.PARAM_NODE_17184 = 16
     this.PARAM_NODE_17187 = 17
     this.PARAM_NODE_17190 = 18
     this.NODE_</xsl:text><xsl:value-of select="$node17194"/><xsl:text> = 19
@@ -1202,14 +1202,14 @@ func (this *GDGameGlobals) initFields() {
     this.NODE_18909 = 318
     this.PARAM_NODE_18917 = 319
     this.PARAM_NODE_18919 = 320
+    this.PARAM_NODE_18922 = 321
+    this.PARAM_NODE_18925 = 322
+    this.PARAM_NODE_18928 = 323
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment3">
-<xsl:text>    this.PARAM_NODE_18922 = 321
-    this.PARAM_NODE_18925 = 322
-    this.PARAM_NODE_18928 = 323
-    this.PARAM_NODE_18931 = 324
+<xsl:text>    this.PARAM_NODE_18931 = 324
     this.NODE_18935 = 325
     this.NODE_18965 = 326
     this.NODE_18970 = 327
@@ -1548,14 +1548,14 @@ func (this *GDGameGlobals) initFields() {
     this.NODE_21072 = 660
     this.NODE_21095 = 661
     this.NODE_21100 = 662
+    this.PARAM_NODE_21108 = 663
+    this.PARAM_NODE_21111 = 664
+    this.PARAM_NODE_21114 = 665
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment4">
-<xsl:text>    this.PARAM_NODE_21108 = 663
-    this.PARAM_NODE_21111 = 664
-    this.PARAM_NODE_21114 = 665
-    this.NODE_</xsl:text><xsl:value-of select="$node21119"/><xsl:text> = 666
+<xsl:text>    this.NODE_</xsl:text><xsl:value-of select="$node21119"/><xsl:text> = 666
     this.NODE_21142 = 667
     this.NODE_21172 = 668
     this.NODE_21177 = 669
@@ -1615,7 +1615,7 @@ func (this *GDGameGlobals) initFields() {
     this.ChannelSoundArray = make([]IBasicArrayList, 16)
     this.SPRITE = "Sprite"
     this.TEXTOBJECT__TEXT = "TextObject::Text"
-    this.EventListenerInterfaceLastPoint = GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER
+    this.EventListenerInterfaceLastPoint = (*GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER_Access())
     this.ScoreLong = 0
     this.DifficultyNominator = 1000
     this.DefaultDenominator = 1000
@@ -1630,13 +1630,20 @@ func (this *GDGameGlobals) initFields() {
 
 
 func GDGameGlobals_GetInstance() *GDGameGlobals {
-        return GDGameGlobals_Instance
+GDGameGlobals_EnsureInitialized()
+
+        return (*GDGameGlobals_Instance_Access())
 }
 
 
 func NewGDGameGlobals() *GDGameGlobals {
-    this := &amp;GDGameGlobals{}
-    this.GDGlobals = *NewGDGlobals()
+javaObject := new(GDGameGlobals)
+ return JavaInit_NewGDGameGlobals(javaObject, javaObject) }
+func JavaInit_NewGDGameGlobals(this *GDGameGlobals, javaSelf any) *GDGameGlobals {
+GDGameGlobals_EnsureInitialized()
+
+    
+    JavaInit_NewGDGlobals(&amp;this.GDGlobals, javaSelf)
     this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         var size int = len(this.ChannelSoundArray); _ = size
@@ -1652,6 +1659,8 @@ func NewGDGameGlobals() *GDGameGlobals {
 
 
 func (this *GDGameGlobals) LayerManagerEventListenerRemove(layerInterface IAllBinaryLayer) {
+layerInterface = JavaDesktopDynamic(layerInterface)
+
 }
 
 
@@ -1676,9 +1685,12 @@ func (this *GlobalsLayerManagerEventListener) initFields() {
     
 
     func NewGlobalsLayerManagerEventListener(outer *GDGameGlobals, gdGameGlobals *GDGameGlobals) *GlobalsLayerManagerEventListener {
-        this := &amp;GlobalsLayerManagerEventListener{}
+javaObject := new(GlobalsLayerManagerEventListener)
+ return JavaInit_NewGlobalsLayerManagerEventListener(javaObject, javaObject, outer, gdGameGlobals) }
+func JavaInit_NewGlobalsLayerManagerEventListener(this *GlobalsLayerManagerEventListener, javaSelf any, outer *GDGameGlobals, gdGameGlobals *GDGameGlobals) *GlobalsLayerManagerEventListener {
+        
         this.Outer = outer
-        this.LayerManagerEventListener = *NewLayerManagerEventListener()
+        JavaInit_NewLayerManagerEventListener(&amp;this.LayerManagerEventListener, javaSelf)
         this.initFields()
             this.GdGameGlobals = gdGameGlobals
         return this
@@ -1691,6 +1703,14 @@ func (this *GlobalsLayerManagerEventListener) initFields() {
             this.GdGameGlobals.LayerManagerEventListenerRemove(layerInterface)
     }
 
+
+var GDGameGlobals_classInit JavaClassInit
+func GDGameGlobals_EnsureInitialized() {
+GDGameGlobals_classInit.Ensure(func() {
+GDGameGlobals_Instance = NewGDGameGlobals()
+})
+}
+func GDGameGlobals_Instance_Access() **GDGameGlobals { GDGameGlobals_EnsureInitialized(); return &amp;GDGameGlobals_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

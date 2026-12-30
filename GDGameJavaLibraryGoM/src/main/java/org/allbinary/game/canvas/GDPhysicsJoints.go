@@ -35,7 +35,10 @@ type GDPhysicsJoints struct {
 
 
 func NewGDPhysicsJoints() *GDPhysicsJoints {
-    this := &GDPhysicsJoints{}
+javaObject := new(GDPhysicsJoints)
+ return JavaInit_NewGDPhysicsJoints(javaObject, javaObject) }
+func JavaInit_NewGDPhysicsJoints(this *GDPhysicsJoints, javaSelf any) *GDPhysicsJoints {
+    
     return this
 }
 
@@ -73,7 +76,7 @@ func GDPhysicsJoints_Create(type_ string, a *Body, b *Body, data *GDInstruction,
             var distance *DistanceJointDef = NewDistanceJointDef(); _ = distance
             distance.Initialize(a, b, first, second)
             if data.N(7) > 0.0 {
-                distance.Length = int(float32(data.N(7)) / scale)
+                distance.Length = float32(data.N(7)) / scale
             }
             distance.FrequencyHz = float32(max(0.0, data.N(8)))
             distance.DampingRatio = func() float32 { if len(data.P(9)) == 0 { return 1.0 }; return float32(max(0.0, data.N(9))) }()
@@ -147,7 +150,7 @@ func GDPhysicsJoints_Create(type_ string, a *Body, b *Body, data *GDInstruction,
             friction.MaxTorque = float32(max(0.0, data.N(8)))
             result = friction
         } else {
-            panic(errors.New(fmt.Sprint(type_)))
+            panic(errors.New(JavaDesktopString(type_)))
         }
         result.JointDef_().BodyA = a
         result.JointDef_().BodyB = b

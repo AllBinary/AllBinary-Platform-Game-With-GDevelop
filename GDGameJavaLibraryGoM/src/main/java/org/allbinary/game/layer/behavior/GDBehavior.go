@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDBehavior struct {
+javaDesktopSelf any
+
 }
 
 // The Java class GDBehavior has subclasses so its variables are this interface
@@ -57,12 +59,24 @@ func (this *GDBehavior) GDBehavior_() *GDBehavior {
 
 
 func NewGDBehavior() *GDBehavior {
-    this := &GDBehavior{}
+javaObject := new(GDBehavior)
+ return JavaInit_NewGDBehavior(javaObject, javaObject) }
+func JavaInit_NewGDBehavior(this *GDBehavior, javaSelf any) *GDBehavior {
+this.javaDesktopSelf = javaSelf
+
+    
     return this
 }
 
 
 func (this *GDBehavior) Process(gameLayerList IBasicArrayList, index int, graphics IGraphics) bool {
+gameLayerList = JavaDesktopDynamic(gameLayerList)
+
+graphics = JavaDesktopDynamic(graphics)
+
         return false
 }
 
+
+func (this *GDBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

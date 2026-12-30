@@ -46,22 +46,33 @@ type PathFindingBehavior struct {
     GDBehavior
 }
 
-var PathFindingBehavior_Instance *PathFindingBehavior = NewPathFindingBehavior()
+var PathFindingBehavior_Instance *PathFindingBehavior 
 
 
 func PathFindingBehavior_GetInstance() *PathFindingBehavior {
-        return PathFindingBehavior_Instance
+PathFindingBehavior_EnsureInitialized()
+
+        return (*PathFindingBehavior_Instance_Access())
 }
 
 
 func NewPathFindingBehavior() *PathFindingBehavior {
-    this := &PathFindingBehavior{}
-    this.GDBehavior = *NewGDBehavior()
+javaObject := new(PathFindingBehavior)
+ return JavaInit_NewPathFindingBehavior(javaObject, javaObject) }
+func JavaInit_NewPathFindingBehavior(this *PathFindingBehavior, javaSelf any) *PathFindingBehavior {
+PathFindingBehavior_EnsureInitialized()
+
+    
+    JavaInit_NewGDBehavior(&this.GDBehavior, javaSelf)
     return this
 }
 
 
 func (this *PathFindingBehavior) Process(gameLayerList IBasicArrayList, index int, graphics IGraphics) bool {
+gameLayerList = JavaDesktopDynamic(gameLayerList)
+
+graphics = JavaDesktopDynamic(graphics)
+
         var gameLayer IGDGameLayer = func() IGDGameLayer { value := any(gameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gameLayer
         var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
         if gdObject == nil {
@@ -73,8 +84,20 @@ func (this *PathFindingBehavior) Process(gameLayerList IBasicArrayList, index in
 
 // throws Exception
 func (this *PathFindingBehavior) SetTarget(sourceGameLayer IGDGameLayer, targetGameLayer IGDGameLayer, x int, y int) {
+sourceGameLayer = JavaDesktopDynamic(sourceGameLayer)
+
+targetGameLayer = JavaDesktopDynamic(targetGameLayer)
+
         targetGameLayer.SetAllBinaryGameLayerManager(sourceGameLayer.GDGameLayer_().AllBinaryGameLayerManagerP)
         var pathFindingLayerInterface PathFindingLayerInterface = (func() PathFindingLayerInterface { value := any(sourceGameLayer); if value == nil { var zero PathFindingLayerInterface; return zero }; return value.(PathFindingLayerInterface) }()); _ = pathFindingLayerInterface
         pathFindingLayerInterface.SetTarget(func() PathFindingLayerInterface { value := any(targetGameLayer); if value == nil { var zero PathFindingLayerInterface; return zero }; return value.(PathFindingLayerInterface) }())
 }
 
+
+var PathFindingBehavior_classInit JavaClassInit
+func PathFindingBehavior_EnsureInitialized() {
+PathFindingBehavior_classInit.Ensure(func() {
+PathFindingBehavior_Instance = NewPathFindingBehavior()
+})
+}
+func PathFindingBehavior_Instance_Access() **PathFindingBehavior { PathFindingBehavior_EnsureInitialized(); return &PathFindingBehavior_Instance }

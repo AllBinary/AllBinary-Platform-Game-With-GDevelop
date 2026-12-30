@@ -61,7 +61,7 @@ type GD0GameMusicFactory struct {
     SoundList IBasicArrayList
 }
 
-var GD0GameMusicFactory_Instance *GD0GameMusicFactory = NewGD0GameMusicFactory()
+var GD0GameMusicFactory_Instance *GD0GameMusicFactory 
 
 func (this *GD0GameMusicFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -71,12 +71,19 @@ func (this *GD0GameMusicFactory) initFields() {
 
 
 func GD0GameMusicFactory_GetInstance() *GD0GameMusicFactory {
-        return GD0GameMusicFactory_Instance
+GD0GameMusicFactory_EnsureInitialized()
+
+        return (*GD0GameMusicFactory_Instance_Access())
 }
 
 
 func NewGD0GameMusicFactory() *GD0GameMusicFactory {
-    this := &amp;GD0GameMusicFactory{}
+javaObject := new(GD0GameMusicFactory)
+ return JavaInit_NewGD0GameMusicFactory(javaObject, javaObject) }
+func JavaInit_NewGD0GameMusicFactory(this *GD0GameMusicFactory, javaSelf any) *GD0GameMusicFactory {
+GD0GameMusicFactory_EnsureInitialized()
+
+    
     this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -94,6 +101,14 @@ func NewGD0GameMusicFactory() *GD0GameMusicFactory {
     return this
 }
 
+
+var GD0GameMusicFactory_classInit JavaClassInit
+func GD0GameMusicFactory_EnsureInitialized() {
+GD0GameMusicFactory_classInit.Ensure(func() {
+GD0GameMusicFactory_Instance = NewGD0GameMusicFactory()
+})
+}
+func GD0GameMusicFactory_Instance_Access() **GD0GameMusicFactory { GD0GameMusicFactory_EnsureInitialized(); return &amp;GD0GameMusicFactory_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -138,7 +153,7 @@ type GD1GameMusicFactory struct {
     SoundList IBasicArrayList
 }
 
-var GD1GameMusicFactory_Instance *GD1GameMusicFactory = NewGD1GameMusicFactory()
+var GD1GameMusicFactory_Instance *GD1GameMusicFactory 
 
 func (this *GD1GameMusicFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -148,12 +163,19 @@ func (this *GD1GameMusicFactory) initFields() {
 
 
 func GD1GameMusicFactory_GetInstance() *GD1GameMusicFactory {
-        return GD1GameMusicFactory_Instance
+GD1GameMusicFactory_EnsureInitialized()
+
+        return (*GD1GameMusicFactory_Instance_Access())
 }
 
 
 func NewGD1GameMusicFactory() *GD1GameMusicFactory {
-    this := &amp;GD1GameMusicFactory{}
+javaObject := new(GD1GameMusicFactory)
+ return JavaInit_NewGD1GameMusicFactory(javaObject, javaObject) }
+func JavaInit_NewGD1GameMusicFactory(this *GD1GameMusicFactory, javaSelf any) *GD1GameMusicFactory {
+GD1GameMusicFactory_EnsureInitialized()
+
+    
     this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -171,6 +193,14 @@ func NewGD1GameMusicFactory() *GD1GameMusicFactory {
     return this
 }
 
+
+var GD1GameMusicFactory_classInit JavaClassInit
+func GD1GameMusicFactory_EnsureInitialized() {
+GD1GameMusicFactory_classInit.Ensure(func() {
+GD1GameMusicFactory_Instance = NewGD1GameMusicFactory()
+})
+}
+func GD1GameMusicFactory_Instance_Access() **GD1GameMusicFactory { GD1GameMusicFactory_EnsureInitialized(); return &amp;GD1GameMusicFactory_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

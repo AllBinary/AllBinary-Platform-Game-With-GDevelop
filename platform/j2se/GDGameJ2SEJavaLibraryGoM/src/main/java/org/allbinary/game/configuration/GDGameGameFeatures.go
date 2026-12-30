@@ -55,7 +55,10 @@ func (this *GDGameGameFeatures) initFields() {
 
 
 func NewGDGameGameFeatures() *GDGameGameFeatures {
-    this := &GDGameGameFeatures{}
+javaObject := new(GDGameGameFeatures)
+ return JavaInit_NewGDGameGameFeatures(javaObject, javaObject) }
+func JavaInit_NewGDGameGameFeatures(this *GDGameGameFeatures, javaSelf any) *GDGameGameFeatures {
+    
     this.initFields()
     return this
 }

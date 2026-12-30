@@ -65,7 +65,7 @@ type GDGlobalsGDResources struct {
     AnimationInterfaceFactoryInterfaceFactory *GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory
 }
 
-var GDGlobalsGDResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GDGlobalsGDResources_Instance any 
 
 func (this *GDGlobalsGDResources) initFields() {
     this.BasicColorUtil = BasicColorUtil_GetInstance()
@@ -81,21 +81,30 @@ func (this *GDGlobalsGDResources) initFields() {
 
 // throws Exception
 func GDGlobalsGDResources_GetInstanceOrCreate() *GDGlobalsGDResources {
-        if GDGlobalsGDResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GDGlobalsGDResources_Instance = NewGDGlobalsGDResources()
+GDGlobalsGDResources_EnsureInitialized()
+
+        if (*GDGlobalsGDResources_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GDGlobalsGDResources_Instance_Access()) = NewGDGlobalsGDResources()
         }
-        return func() *GDGlobalsGDResources { value := any(GDGlobalsGDResources_Instance); if value == nil { var zero *GDGlobalsGDResources; return zero }; return value.(*GDGlobalsGDResources) }()
+        return func() *GDGlobalsGDResources { value := any((*GDGlobalsGDResources_Instance_Access())); if value == nil { var zero *GDGlobalsGDResources; return zero }; return value.(*GDGlobalsGDResources) }()
 }
 
 
 func GDGlobalsGDResources_GetInstance() *GDGlobalsGDResources {
-        return func() *GDGlobalsGDResources { value := any(GDGlobalsGDResources_Instance); if value == nil { var zero *GDGlobalsGDResources; return zero }; return value.(*GDGlobalsGDResources) }()
+GDGlobalsGDResources_EnsureInitialized()
+
+        return func() *GDGlobalsGDResources { value := any((*GDGlobalsGDResources_Instance_Access())); if value == nil { var zero *GDGlobalsGDResources; return zero }; return value.(*GDGlobalsGDResources) }()
 }
 
 
 func NewGDGlobalsGDResources() *GDGlobalsGDResources {
-    this := &amp;GDGlobalsGDResources{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GDGlobalsGDResources)
+ return JavaInit_NewGDGlobalsGDResources(javaObject, javaObject) }
+func JavaInit_NewGDGlobalsGDResources(this *GDGlobalsGDResources, javaSelf any) *GDGlobalsGDResources {
+GDGlobalsGDResources_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.CONSTRUCTOR)
         var features *Features = Features_GetInstance(); _ = features
@@ -113,6 +122,14 @@ func NewGDGlobalsGDResources() *GDGlobalsGDResources {
     return this
 }
 
+
+var GDGlobalsGDResources_classInit JavaClassInit
+func GDGlobalsGDResources_EnsureInitialized() {
+GDGlobalsGDResources_classInit.Ensure(func() {
+GDGlobalsGDResources_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GDGlobalsGDResources_Instance_Access() *any { GDGlobalsGDResources_EnsureInitialized(); return &amp;GDGlobalsGDResources_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

@@ -49,8 +49,15 @@ type GDGameMenuPaintable struct {
 
 
 func NewGDGameMenuPaintable(paintable IPaintable) *GDGameMenuPaintable {
-    this := &GDGameMenuPaintable{}
-        this.GameScrollMenuPaintable = *NewGameScrollMenuPaintable(NewMainGameDemoStatePaintable(OwnershipPaintable_GetInstance(), paintable), OwnershipPaintable_GetInstance(), GDGameHelpPaintable_GetInstance(), BasicColorFactory_GetInstance().YELLOW)
+paintable = JavaDesktopDynamic(paintable)
+
+javaObject := new(GDGameMenuPaintable)
+ return JavaInit_NewGDGameMenuPaintable(javaObject, javaObject, paintable) }
+func JavaInit_NewGDGameMenuPaintable(this *GDGameMenuPaintable, javaSelf any, paintable IPaintable) *GDGameMenuPaintable {
+paintable = JavaDesktopDynamic(paintable)
+
+    
+        JavaInit_NewGameScrollMenuPaintable(&this.GameScrollMenuPaintable, javaSelf, NewMainGameDemoStatePaintable(OwnershipPaintable_GetInstance(), paintable), OwnershipPaintable_GetInstance(), GDGameHelpPaintable_GetInstance(), BasicColorFactory_GetInstance().YELLOW)
     return this
 }
 

@@ -47,26 +47,35 @@ type GDSingleAnimationBehavior struct {
     ElapsedTime int64
 }
 
-var GDSingleAnimationBehavior_Instance *GDSingleAnimationBehavior = NewGDSingleAnimationBehavior()
+var GDSingleAnimationBehavior_Instance *GDSingleAnimationBehavior 
 
 func (this *GDSingleAnimationBehavior) initFields() {
     this.ElapsedTime = 0
 }
 
 func NewGDSingleAnimationBehavior() *GDSingleAnimationBehavior {
-    this := &GDSingleAnimationBehavior{}
-    this.GDAnimationBehaviorBase = *NewGDAnimationBehaviorBase()
+javaObject := new(GDSingleAnimationBehavior)
+ return JavaInit_NewGDSingleAnimationBehavior(javaObject, javaObject) }
+func JavaInit_NewGDSingleAnimationBehavior(this *GDSingleAnimationBehavior, javaSelf any) *GDSingleAnimationBehavior {
+GDSingleAnimationBehavior_EnsureInitialized()
+
+    
+    JavaInit_NewGDAnimationBehaviorBase(&this.GDAnimationBehaviorBase, javaSelf)
     this.initFields()
     return this
 }
 
 
 func GDSingleAnimationBehavior_GetInstance() *GDSingleAnimationBehavior {
-        return GDSingleAnimationBehavior_Instance
+GDSingleAnimationBehavior_EnsureInitialized()
+
+        return (*GDSingleAnimationBehavior_Instance_Access())
 }
 
 
 func (this *GDSingleAnimationBehavior) Animate(gdObject IGDObject, initIndexedAnimationInterfaceArray []IIndexedAnimation, timeDelta int64) {
+gdObject = JavaDesktopDynamic(gdObject)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -87,3 +96,11 @@ func (this *GDSingleAnimationBehavior) Animate(gdObject IGDObject, initIndexedAn
         }
 }
 
+
+var GDSingleAnimationBehavior_classInit JavaClassInit
+func GDSingleAnimationBehavior_EnsureInitialized() {
+GDSingleAnimationBehavior_classInit.Ensure(func() {
+GDSingleAnimationBehavior_Instance = NewGDSingleAnimationBehavior()
+})
+}
+func GDSingleAnimationBehavior_Instance_Access() **GDSingleAnimationBehavior { GDSingleAnimationBehavior_EnsureInitialized(); return &GDSingleAnimationBehavior_Instance }

@@ -54,8 +54,11 @@ func (this *PlacementAllBinaryJ2METiledLayer) initFields() {
 
 
 func NewPlacementAllBinaryJ2METiledLayer(dataId int, tiledLayer *TiledLayer, i_Map2DArray [][]int, debugColor int) *PlacementAllBinaryJ2METiledLayer {
-    this := &PlacementAllBinaryJ2METiledLayer{}
-        this.AllBinaryJ2METiledLayer = *NewAllBinaryJ2METiledLayer(dataId, tiledLayer, i_Map2DArray, debugColor)
+javaObject := new(PlacementAllBinaryJ2METiledLayer)
+ return JavaInit_NewPlacementAllBinaryJ2METiledLayer(javaObject, javaObject, dataId, tiledLayer, i_Map2DArray, debugColor) }
+func JavaInit_NewPlacementAllBinaryJ2METiledLayer(this *PlacementAllBinaryJ2METiledLayer, javaSelf any, dataId int, tiledLayer *TiledLayer, i_Map2DArray [][]int, debugColor int) *PlacementAllBinaryJ2METiledLayer {
+    
+        JavaInit_NewAllBinaryJ2METiledLayer(&this.AllBinaryJ2METiledLayer, javaSelf, dataId, tiledLayer, i_Map2DArray, debugColor)
         this.initFields()
     return this
 }
@@ -67,10 +70,14 @@ func (this *PlacementAllBinaryJ2METiledLayer) SetPosition(x int, y int, z int) {
 
 
 func (this *PlacementAllBinaryJ2METiledLayer) Paint(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.AllBinaryJ2METiledLayer.Paint(graphics)
 }
 
 
 func (this *PlacementAllBinaryJ2METiledLayer) PaintPlacementDebug(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 

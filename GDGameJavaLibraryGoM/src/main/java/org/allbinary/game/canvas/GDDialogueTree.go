@@ -53,7 +53,7 @@ type GDDialogueTree struct {
     WaitUntil int64
 }
 
-var GDDialogueTree_RESOURCES *JavaTypedMap[string, string] = NewJavaTypedMap[string, string]()
+var GDDialogueTree_RESOURCES *JavaTypedMap[string, string] 
 var GDDialogueTree_HEX string = "0123456789abcdef"
 
 func (this *GDDialogueTree) initFields() {
@@ -81,7 +81,12 @@ func (this *GDDialogueTree) initFields() {
 }
 
 func NewGDDialogueTree() *GDDialogueTree {
-    this := &GDDialogueTree{}
+javaObject := new(GDDialogueTree)
+ return JavaInit_NewGDDialogueTree(javaObject, javaObject) }
+func JavaInit_NewGDDialogueTree(this *GDDialogueTree, javaSelf any) *GDDialogueTree {
+GDDialogueTree_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -89,24 +94,40 @@ func NewGDDialogueTree() *GDDialogueTree {
 
 // throws IOException
 func GDDialogueTree_Register(name string, chunks []string) {
+GDDialogueTree_EnsureInitialized()
+
         var count int = 0; _ = count
-        /* Otherwise - statement - ForEachStmt */
+        for chunk := range Java_DesktopRange[string](chunks) { _ = chunk;
+            if (len(chunk) & 1) != 0 {
+                panic(errors.New(JavaDesktopString("Incomplete dialogue data")))
+            }
+            count += len(chunk) / 2
+        }
         var bytes []int8 = make([]int8, count); _ = bytes
         var index int = 0; _ = index
-        /* Otherwise - statement - ForEachStmt */
-        GDDialogueTree_RESOURCES.Put(name, NewString(bytes, "UTF-8"))
+        for chunk := range Java_DesktopRange[string](chunks) { _ = chunk;
+            for i := int(0); i < len(chunk); i += 2 {
+                var high int = strings.Index(GDDialogueTree_HEX, string(rune(chunk[i]))); _ = high
+                var low int = strings.Index(GDDialogueTree_HEX, string(rune(chunk[i + 1]))); _ = low
+                if high < 0 || low < 0 {
+                    panic(errors.New(JavaDesktopString("Invalid dialogue data")))
+                }
+                bytes[Java_PostIncrement(&index)] = int8(((high << 4) | low))
+            }
+        }
+        (*GDDialogueTree_RESOURCES_Access()).Put(name, NewString(bytes, "UTF-8"))
 }
 
 
 // throws Exception
 func (this *GDDialogueTree) Load(file string) {
         if (len(file) == 0) || strings.Contains(file, "..") || strings.Contains(file, ":") || strings.Contains(file, "/") || strings.Contains(file, "\\") {
-            panic(errors.New(fmt.Sprint("Expected a local dialogue resource")))
+            panic(errors.New(JavaDesktopString("Expected a local dialogue resource")))
         }
-        if !GDDialogueTree_RESOURCES.ContainsKey(file) {
-            panic(errors.New(fmt.Sprint("Missing dialogue file " + file)))
+        if !(*GDDialogueTree_RESOURCES_Access()).ContainsKey(file) {
+            panic(errors.New(JavaDesktopString("Missing dialogue file " + file)))
         }
-        this.Read(GDDialogueTree_RESOURCES.Get(file))
+        this.Read((*GDDialogueTree_RESOURCES_Access()).Get(file))
 }
 
 
@@ -117,7 +138,7 @@ func (this *GDDialogueTree) Read(data string) {
         this.Kind = ""
         for i := int(0); i < tree.Length(); i++ {
             var node *JSONObject = tree.GetJSONObject(i); _ = node
-            this.Branches.Put(node.GetString("title").Trim(), node.GetString("body"))
+            this.Branches.Put(strings.TrimSpace(node.GetString("title")), node.GetString("body"))
         }
 }
 
@@ -128,14 +149,14 @@ func (this *GDDialogueTree) Condition(text string) bool {
             return this.Condition(text[0:and]) && this.Condition(text[and + 5:])
         }
         var eq int = strings.Index(text, string("==")); _ = eq
-        var key string = strings.TrimSpace((func() string { if eq < 0 { return text }; return text[0:eq] }()).Replace("$", "")); _ = key
+        var key string = strings.TrimSpace(strings.ReplaceAll((func() string { if eq < 0 { return text }; return text[0:eq] }()), "$", "")); _ = key
         var expected bool = eq < 0 || strings.EqualFold("true", strings.TrimSpace(text[eq + 2:])); _ = expected
         return this.Flags.GetOrDefault(key, false) == expected
 }
 
 
 func (this *GDDialogueTree) Active() bool {
-        return this.Enabled.IsEmpty() || func() bool { value := any(this.Enabled.Get(this.Enabled.Size() - 1)); if value == nil { var zero bool; return zero }; return value.(bool) }()
+        return this.Enabled.IsEmpty() || Java_CollectionValue[bool](this.Enabled.Get(this.Enabled.Size() - 1))
 }
 
 
@@ -180,9 +201,9 @@ func (this *GDDialogueTree) Command(token string, frame int64) {
         } else if this.Active() {
             var separator int = strings.Index(arguments, string(" to ")); _ = separator
             if ("set" == name) && separator > 0 {
-                this.Flags.Put(strings.TrimSpace(strings.ReplaceAll(arguments[0:separator], string("$"), string(""))), fmt.Sprint(strings.TrimSpace(arguments[separator + 4:])))
+                this.Flags.Put(strings.TrimSpace(strings.ReplaceAll(arguments[0:separator], "$", "")), strings.EqualFold(strings.TrimSpace(arguments[separator + 4:]), "true"))
             } else if ("wait" == name) {
-                this.WaitUntil = time.Now().UnixMilli() + Java_ParseInt(arguments)
+                this.WaitUntil = time.Now().UnixMilli() + int64(Java_ParseInt(arguments))
             } else {
                 if this.Called != frame {
                     this.Commands.Clear()
@@ -212,7 +233,7 @@ func (this *GDDialogueTree) Next(frame int64) {
             }
             var option int = strings.Index(value, string("[[")); _ = option
             if option > 0 {
-                this.Lines.Add(this.Cursor, value[option:])
+                Java_ListAddAt(this.Lines, this.Cursor, value[option:])
                 value = strings.TrimSpace(value[0:option])
             }
             if strings.HasPrefix(value, "[[") && strings.Contains(value, "]]") {
@@ -224,7 +245,7 @@ func (this *GDDialogueTree) Next(frame int64) {
                     this.Destinations.Add(strings.TrimSpace(item[bar + 1:]))
                     value = strings.TrimSpace(value[close_ + 2:])
                 }
-                if this.Cursor < this.Lines.Size() && strings.HasPrefix(func() string { value := any(this.Lines.Get(this.Cursor)); if value == nil { var zero string; return zero }; return value.(string) }(), "[[") {
+                if this.Cursor < this.Lines.Size() && strings.HasPrefix(Java_CollectionValue[string](this.Lines.Get(this.Cursor)), "[[") {
                     continue
                 }
                 this.Kind = "options"
@@ -263,7 +284,7 @@ func (this *GDDialogueTree) OptionCount() int {
 
 
 func (this *GDDialogueTree) Option(index int) string {
-        return func() string { if index >= 0 && index < this.Choices.Size() { return func() string { value := any(this.Choices.Get(index)); if value == nil { var zero string; return zero }; return value.(string) }() }; return "" }()
+        return func() string { if index >= 0 && index < this.Choices.Size() { return Java_CollectionValue[string](this.Choices.Get(index)) }; return "" }()
 }
 
 
@@ -286,7 +307,7 @@ func (this *GDDialogueTree) Expression(function string, argument string) string 
                     if i > 0 {
                         Java_StringBuilderAppend(text, '\n')
                     }
-                    Java_StringBuilderAppend(Java_StringBuilderAppend(text, func() string { if i == this.Selected { return argument }; return " " }()), func() string { value := any(this.Choices.Get(i)); if value == nil { var zero string; return zero }; return value.(string) }())
+                    Java_StringBuilderAppend(Java_StringBuilderAppend(text, func() string { if i == this.Selected { return argument }; return " " }()), Java_CollectionValue[string](this.Choices.Get(i)))
                 }
                 return text.String()
             default:
@@ -310,8 +331,8 @@ func (this *GDDialogueTree) Select(index int, frame int64) {
 
 
 func (this *GDDialogueTree) RunDirectives(frame int64) {
-        for this.NextDirective < this.Offsets.Size() && func() int { value := any(this.Offsets.Get(this.NextDirective)); if value == nil { var zero int; return zero }; return value.(int) }() <= this.Visible {
-            this.Command(func() string { value := any(this.Directives.Get(Java_PostIncrement(&this.NextDirective))); if value == nil { var zero string; return zero }; return value.(string) }(), frame)
+        for this.NextDirective < this.Offsets.Size() && Java_CollectionValue[int](this.Offsets.Get(this.NextDirective)) <= this.Visible {
+            this.Command(Java_CollectionValue[string](this.Directives.Get(Java_PostIncrement(&this.NextDirective))), frame)
         }
 }
 
@@ -321,11 +342,15 @@ func (this *GDDialogueTree) SaveState() string {
         var data *JSONObject = NewJSONObject(); _ = data
         var variables *JSONObject = NewJSONObject(); _ = variables
         var seen *JSONObject = NewJSONObject(); _ = seen
-        /* Otherwise - statement - ForEachStmt */
-        /* Otherwise - statement - ForEachStmt */
+        for name := range Java_DesktopRange[string](this.Flags.KeySet()) { _ = name;
+            variables.Put(name, this.Flags.Get(name))
+        }
+        for name := range Java_DesktopRange[string](this.Visited) { _ = name;
+            seen.Put(name, true)
+        }
         data.Put("variables", variables)
         data.Put("visited", seen)
-        return fmt.Sprint(data)
+        return JavaDesktopString(data)
 }
 
 
@@ -339,8 +364,14 @@ func (this *GDDialogueTree) LoadState(value string) {
         var seen *JSONObject = data.GetJSONObject("visited"); _ = seen
         this.Flags.Clear()
         this.Visited.Clear()
-        /* Otherwise - statement - ForEachStmt */
-        /* Otherwise - statement - ForEachStmt */
+        for key := range Java_DesktopRange[any](Java_JSONObjectKeys(variables)) { _ = key;
+            this.Flags.Put(JavaDesktopString(key), strings.EqualFold(JavaDesktopString(variables.Get(JavaDesktopString(key))), "true"))
+        }
+        for key := range Java_DesktopRange[any](Java_JSONObjectKeys(seen)) { _ = key;
+            if strings.EqualFold(JavaDesktopString(seen.Get(JavaDesktopString(key))), "true") {
+                this.Visited.Add(JavaDesktopString(key))
+            }
+        }
 }
 
 
@@ -398,7 +429,7 @@ func (this *GDDialogueTree) Execute(instruction *GDInstruction, type_ string, fr
                 break
             case "ConfirmSelectOption":
                 if !this.Destinations.IsEmpty() {
-                    this.Start(func() string { value := any(this.Destinations.Get(this.Selected)); if value == nil { var zero string; return zero }; return value.(string) }(), frame)
+                    this.Start(Java_CollectionValue[string](this.Destinations.Get(this.Selected)), frame)
                 }
                 break
             case "HasSelectedOptionChanged":
@@ -406,7 +437,7 @@ func (this *GDDialogueTree) Execute(instruction *GDInstruction, type_ string, fr
             case "WasBranchVisited":
                 return this.Visited.Contains(instruction.Text(instruction.P(0)))
             case "SetBooleanVariable":
-                this.Flags.Put(instruction.Text(instruction.P(0)), fmt.Sprint(instruction.P(1)))
+                this.Flags.Put(instruction.Text(instruction.P(0)), strings.EqualFold(instruction.P(1), "true"))
                 break
             case "CompareDialogueStateBooleanVariable":
                 return this.Flags.GetOrDefault(instruction.Text(instruction.P(0)), false) == strings.EqualFold(instruction.P(1), "true")
@@ -417,7 +448,7 @@ func (this *GDDialogueTree) Execute(instruction *GDInstruction, type_ string, fr
                 var path string = instruction.P(0); _ = path
                 var owner any = instruction.Owner(path); _ = owner
                 if instruction.Variables.Has(owner, path) {
-                    this.LoadState(fmt.Sprint(instruction.Variables.Get(owner, path)))
+                    this.LoadState(JavaDesktopString(instruction.Variables.Get(owner, path)))
                 }
                 break
             case "ClearState":
@@ -430,3 +461,11 @@ func (this *GDDialogueTree) Execute(instruction *GDInstruction, type_ string, fr
         return true
 }
 
+
+var GDDialogueTree_classInit JavaClassInit
+func GDDialogueTree_EnsureInitialized() {
+GDDialogueTree_classInit.Ensure(func() {
+GDDialogueTree_RESOURCES = NewJavaTypedMap[string, string]()
+})
+}
+func GDDialogueTree_RESOURCES_Access() **JavaTypedMap[string, string] { GDDialogueTree_EnsureInitialized(); return &GDDialogueTree_RESOURCES }

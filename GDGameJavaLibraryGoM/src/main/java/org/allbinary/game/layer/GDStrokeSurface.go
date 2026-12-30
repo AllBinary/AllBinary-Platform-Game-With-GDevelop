@@ -40,7 +40,7 @@ type GDStrokeSurface struct {
     Color int
 }
 
-var GDStrokeSurface_EMPTY *GDStrokeSurface = NewGDStrokeSurface(0, 0)
+var GDStrokeSurface_EMPTY *GDStrokeSurface 
 
 func (this *GDStrokeSurface) initFields() {
     
@@ -55,7 +55,12 @@ func (this *GDStrokeSurface) initFields() {
 
 
 func NewGDStrokeSurface(width int, height int) *GDStrokeSurface {
-    this := &GDStrokeSurface{}
+javaObject := new(GDStrokeSurface)
+ return JavaInit_NewGDStrokeSurface(javaObject, javaObject, width, height) }
+func JavaInit_NewGDStrokeSurface(this *GDStrokeSurface, javaSelf any, width int, height int) *GDStrokeSurface {
+GDStrokeSurface_EnsureInitialized()
+
+    
     this.initFields()
         this.Stride = width
         this.Rows = height
@@ -87,7 +92,7 @@ func (this *GDStrokeSurface) Top() int {
 
 
 func (this *GDStrokeSurface) SetColor(rgb int) {
-        if !Java_SameObject(this, GDStrokeSurface_EMPTY) {
+        if !Java_SameObject(this, (*GDStrokeSurface_EMPTY_Access())) {
             this.Color = 0xff000000 | rgb
         }
 }
@@ -108,7 +113,7 @@ func (this *GDStrokeSurface) Clear() {
 
 
 func (this *GDStrokeSurface) Stroke(x1 float64, y1 float64, x2 float64, y2 float64, diameter float64) {
-        if diameter <= 0.0 || Java_SameObject(this, GDStrokeSurface_EMPTY) {
+        if diameter <= 0.0 || Java_SameObject(this, (*GDStrokeSurface_EMPTY_Access())) {
             return
         }
         var radius float64 = max(0.5, diameter / 2.0); _ = radius
@@ -146,7 +151,7 @@ func (this *GDStrokeSurface) Pixel(x int, y int) int {
 
 func (this *GDStrokeSurface) Snapshot() *GDStrokeSurface {
         if this.Width() == 0 {
-            return GDStrokeSurface_EMPTY
+            return (*GDStrokeSurface_EMPTY_Access())
         }
         var image *GDStrokeSurface = NewGDStrokeSurface(this.Width(), this.Height()); _ = image
         image.LeftField = 0
@@ -161,8 +166,18 @@ func (this *GDStrokeSurface) Snapshot() *GDStrokeSurface {
 
 
 func (this *GDStrokeSurface) Paint(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if this.Width() > 0 && this.Height() > 0 {
             graphics.DrawRGB(this.Pixels, this.TopField * this.Stride + this.LeftField, this.Stride, x + this.LeftField, y + this.TopField, this.Width(), this.Height(), true)
         }
 }
 
+
+var GDStrokeSurface_classInit JavaClassInit
+func GDStrokeSurface_EnsureInitialized() {
+GDStrokeSurface_classInit.Ensure(func() {
+GDStrokeSurface_EMPTY = NewGDStrokeSurface(0, 0)
+})
+}
+func GDStrokeSurface_EMPTY_Access() **GDStrokeSurface { GDStrokeSurface_EnsureInitialized(); return &GDStrokeSurface_EMPTY }

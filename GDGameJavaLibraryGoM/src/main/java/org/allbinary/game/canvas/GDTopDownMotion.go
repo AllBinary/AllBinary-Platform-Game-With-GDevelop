@@ -41,7 +41,10 @@ func (this *GDTopDownMotion) initFields() {
 }
 
 func NewGDTopDownMotion() *GDTopDownMotion {
-    this := &GDTopDownMotion{}
+javaObject := new(GDTopDownMotion)
+ return JavaInit_NewGDTopDownMotion(javaObject, javaObject) }
+func JavaInit_NewGDTopDownMotion(this *GDTopDownMotion, javaSelf any) *GDTopDownMotion {
+    
     this.initFields()
     return this
 }
@@ -54,6 +57,8 @@ func (this *GDTopDownMotion) Reset() {
 
 
 func (this *GDTopDownMotion) Grid(layer IGDGameLayer, cellSize int, offsetX int, offsetY int) {
+layer = JavaDesktopDynamic(layer)
+
         var motion *GDTopDownMotion_Motion = this.Motion(layer); _ = motion
         motion.CellSize = cellSize
         motion.OffsetX = offsetX
@@ -62,17 +67,23 @@ func (this *GDTopDownMotion) Grid(layer IGDGameLayer, cellSize int, offsetX int,
 
 
 func (this *GDTopDownMotion) UsesGrid(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         return this.Motions.ContainsKey(layer) && this.Motions.Get(layer).CellSize > 0
 }
 
 
 func (this *GDTopDownMotion) Velocity(layer IGDGameLayer, horizontal bool) float64 {
+layer = JavaDesktopDynamic(layer)
+
         var motion *GDTopDownMotion_Motion = this.Motion(layer); _ = motion
         return func() float64 { if horizontal { return motion.Vx }; return motion.Vy }()
 }
 
 
 func (this *GDTopDownMotion) Angle(layer IGDGameLayer) float64 {
+layer = JavaDesktopDynamic(layer)
+
         return this.Motion(layer).MovementAngle
 }
 
@@ -95,13 +106,15 @@ func GDTopDownMotion_ArrivalVelocity(distance int, limit float64, deceleration f
 
 // throws Exception
 func (this *GDTopDownMotion) AnimateDirection(layer IGDGameLayer, prefix string, directions int, offset float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDTopDownMotion_Motion = this.Motion(layer); _ = body
         if directions < 1 || !this.Moving(layer) {
             return
         }
         var degrees float64 = (float64(math.Atan2(float64(body.Vy), float64(body.Vx))) * 180 / math.Pi) - offset; _ = degrees
         var heading int = Java_FloorMod(int(int64(math.Floor(float64(degrees * float64(directions) / 360.0) + 0.5))), directions); _ = heading
-        var animation string = layer.GDGameLayer_().GdObject.GetAnimation(prefix + fmt.Sprint(heading)); _ = animation
+        var animation string = layer.GDGameLayer_().GdObject.GetAnimation(prefix + JavaDesktopString(heading)); _ = animation
         if layer.GDGameLayer_().GdObject.SetAnimation(animation) {
             layer.ResetAnimation()
         }
@@ -109,6 +122,8 @@ func (this *GDTopDownMotion) AnimateDirection(layer IGDGameLayer, prefix string,
 
 
 func (this *GDTopDownMotion) Active(layer IGDGameLayer, state *GDInstructionState, behavior string) bool {
+layer = JavaDesktopDynamic(layer)
+
         if state.Enabled(layer, behavior) {
             return true
         }
@@ -126,6 +141,8 @@ func (this *GDTopDownMotion) Active(layer IGDGameLayer, state *GDInstructionStat
 
 
 func (this *GDTopDownMotion) UsePixelIsometry(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         this.Motion(layer).PixelIsometric = true
 }
 
@@ -137,12 +154,31 @@ func (this *GDTopDownMotion) NeedsBounds() bool {
 
 func (this *GDTopDownMotion) RegisterBounds(name string, animation int, originX float64, originY float64, polygons [][]float64) {
         var rectangles *ArrayList = NewArrayList(); _ = rectangles
-        /* Otherwise - statement - ForEachStmt */
-        this.Bounds.Put(name + "/" + fmt.Sprint(animation), rectangles.ToArray(make([][]int, 0)))
+        for points := range Java_DesktopRange[[]float64](polygons) { _ = points;
+            if len(points) < 6 {
+                continue
+            }
+            var left float64 = points[0]; _ = left
+            var right float64 = left; _ = right
+            var top float64 = points[1]; _ = top
+            var bottom float64 = top; _ = bottom
+            for i := int(2); i < len(points); i += 2 {
+                left = min(left, points[i])
+                right = max(right, points[i])
+                top = min(top, points[i + 1])
+                bottom = max(bottom, points[i + 1])
+            }
+            if right > left && bottom > top {
+                rectangles.Add([]int{int(math.Floor(float64(left - originX))), int(math.Floor(float64(top - originY))), int(math.Ceil(float64(right - originX))), int(math.Ceil(float64(bottom - originY)))})
+            }
+        }
+        this.Bounds.Put(name + "/" + JavaDesktopString(animation), Java_ToTypedArray(rectangles, make([][]int, 0)))
 }
 
 
 func (this *GDTopDownMotion) Motion(layer IGDGameLayer) *GDTopDownMotion_Motion {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Motions.ContainsKey(layer) {
             this.Motions.Put(layer, NewGDTopDownMotion_Motion())
         }
@@ -151,6 +187,8 @@ func (this *GDTopDownMotion) Motion(layer IGDGameLayer) *GDTopDownMotion_Motion 
 
 
 func (this *GDTopDownMotion) MovingAround(layer IGDGameLayer, center float64, tolerance float64) bool {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Moving(layer) {
             return false
         }
@@ -161,12 +199,16 @@ func (this *GDTopDownMotion) MovingAround(layer IGDGameLayer, center float64, to
 
 
 func (this *GDTopDownMotion) Moving(layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDTopDownMotion_Motion = Java_CollectionValue[*GDTopDownMotion_Motion](this.Motions.Get(layer)); _ = body
         return body != nil && (body.Vx != 0.0 || body.Vy != 0.0)
 }
 
 
 func (this *GDTopDownMotion) RemappedControls(layer IGDGameLayer, state *GDInstructionState, behavior string, up string, left string, down string, right string) {
+layer = JavaDesktopDynamic(layer)
+
         if !state.Enabled(layer, behavior) {
             return
         }
@@ -186,6 +228,8 @@ func (this *GDTopDownMotion) RemappedControls(layer IGDGameLayer, state *GDInstr
 
 
 func (this *GDTopDownMotion) Control(layer IGDGameLayer, name string) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDTopDownMotion_Motion = this.Motion(layer); _ = body
         if strings.EqualFold("Left", name) {
             body.Controls |= 1
@@ -203,11 +247,17 @@ func (this *GDTopDownMotion) Control(layer IGDGameLayer, name string) {
 
 
 func (this *GDTopDownMotion) UseNavigationCollision(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         this.Motion(layer).NavigationCollision = true
 }
 
 
 func (this *GDTopDownMotion) Separate(layer IGDGameLayer, obstacle IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
+obstacle = JavaDesktopDynamic(obstacle)
+
         var body *GDTopDownMotion_Motion = this.Motion(layer); _ = body
         if !body.Barriers.Contains(obstacle) {
             body.Barriers.Add(obstacle)
@@ -217,16 +267,22 @@ func (this *GDTopDownMotion) Separate(layer IGDGameLayer, obstacle IGDGameLayer)
 
 
 func (this *GDTopDownMotion) PushOut(layer IGDGameLayer, obstacle IGDGameLayer, body *GDTopDownMotion_Motion) {
+layer = JavaDesktopDynamic(layer)
+
+obstacle = JavaDesktopDynamic(obstacle)
+
         var surfaces []int = obstacle.GDGameLayer_().TileSurfaces; _ = surfaces
-        if !Java_SameArray(surfaces, GDGameLayer_NO_TILE_SURFACES) {
+        if !Java_SameArray(surfaces, (*GDGameLayer_NO_TILE_SURFACES_Access())) {
             for i := int(0); i < len(surfaces); i += 4 {
                 this.SeparateRectangle(layer, body, obstacle.GetXP() + surfaces[i], obstacle.GetYP() + surfaces[i + 1], obstacle.GetXP() + surfaces[i + 2], obstacle.GetYP() + surfaces[i + 3])
             }
             return
         }
-        var key string = obstacle.GDGameLayer_().GdObject.GDObject_().Name + "/" + fmt.Sprint(obstacle.GDGameLayer_().GdObject.GDObject_().Animation); _ = key
+        var key string = obstacle.GDGameLayer_().GdObject.GDObject_().Name + "/" + JavaDesktopString(obstacle.GDGameLayer_().GdObject.GDObject_().Animation); _ = key
         if this.Bounds.ContainsKey(key) {
-            /* Otherwise - statement - ForEachStmt */
+            for rectangle := range Java_DesktopRange[[]int](this.Bounds.Get(key)) { _ = rectangle;
+                this.SeparateRectangle(layer, body, obstacle.GetXP() + rectangle[0], obstacle.GetYP() + rectangle[1], obstacle.GetXP() + rectangle[2], obstacle.GetYP() + rectangle[3])
+            }
         } else {
             this.SeparateRectangle(layer, body, obstacle.GetXP(), obstacle.GetYP(), obstacle.GetXP() + obstacle.GDGameLayer_().GdObject.GDObject_().Width, obstacle.GetYP() + obstacle.GDGameLayer_().GdObject.GDObject_().Height)
         }
@@ -234,12 +290,16 @@ func (this *GDTopDownMotion) PushOut(layer IGDGameLayer, obstacle IGDGameLayer, 
 
 
 func (this *GDTopDownMotion) SeparateRectangle(layer IGDGameLayer, body *GDTopDownMotion_Motion, minX int, minY int, maxX int, maxY int) {
+layer = JavaDesktopDynamic(layer)
+
         var x int = layer.GetXP(); _ = x
         var y int = layer.GetYP(); _ = y
-        var key string = layer.GDGameLayer_().GdObject.GDObject_().Name + "/" + fmt.Sprint(layer.GDGameLayer_().GdObject.GDObject_().Animation); _ = key
+        var key string = layer.GDGameLayer_().GdObject.GDObject_().Name + "/" + JavaDesktopString(layer.GDGameLayer_().GdObject.GDObject_().Animation); _ = key
         var shapes [][]int = Java_CollectionValue[[][]int](this.Bounds.Get(key)); _ = shapes
         if shapes != nil {
-            /* Otherwise - statement - ForEachStmt */
+            for shape := range Java_DesktopRange[[]int](shapes) { _ = shape;
+                this.ResolveOverlap(layer, body, layer.GetXP() + shape[2] - minX, maxX - layer.GetXP() - shape[0], layer.GetYP() + shape[3] - minY, maxY - layer.GetYP() - shape[1])
+            }
         } else {
             this.ResolveOverlap(layer, body, x + layer.GDGameLayer_().GdObject.GDObject_().Width - minX, maxX - x, y + layer.GDGameLayer_().GdObject.GDObject_().Height - minY, maxY - y)
         }
@@ -247,6 +307,8 @@ func (this *GDTopDownMotion) SeparateRectangle(layer IGDGameLayer, body *GDTopDo
 
 
 func (this *GDTopDownMotion) ResolveOverlap(layer IGDGameLayer, body *GDTopDownMotion_Motion, left int, right int, top int, bottom int) {
+layer = JavaDesktopDynamic(layer)
+
         var x int = layer.GetXP(); _ = x
         var y int = layer.GetYP(); _ = y
         if left <= 0 || right <= 0 || top <= 0 || bottom <= 0 {
@@ -266,11 +328,15 @@ func (this *GDTopDownMotion) ResolveOverlap(layer IGDGameLayer, body *GDTopDownM
 
 
 func (this *GDTopDownMotion) IgnoreDefaultControls(layer IGDGameLayer, ignore bool) {
+layer = JavaDesktopDynamic(layer)
+
         this.Motion(layer).DefaultControls = func() int { if ignore { return 0 }; return 1 }()
 }
 
 
 func (this *GDTopDownMotion) Setting(layer IGDGameLayer, speed bool, initial float64) float64 {
+layer = JavaDesktopDynamic(layer)
+
         var motion *GDTopDownMotion_Motion = this.Motion(layer); _ = motion
         var setting float64 = func() float64 { if speed { return motion.SpeedSetting }; return motion.DecelerationSetting }(); _ = setting
         return func() float64 { if setting < 0.0 { return initial }; return setting }()
@@ -278,6 +344,8 @@ func (this *GDTopDownMotion) Setting(layer IGDGameLayer, speed bool, initial flo
 
 
 func (this *GDTopDownMotion) Configure(layer IGDGameLayer, speed bool, value float64) {
+layer = JavaDesktopDynamic(layer)
+
         if speed {
             this.Motion(layer).SpeedSetting = max(0.0, value)
         } else {
@@ -288,11 +356,13 @@ func (this *GDTopDownMotion) Configure(layer IGDGameLayer, speed bool, value flo
 
 // throws Exception
 func (this *GDTopDownMotion) Step(layer IGDGameLayer, state *GDInstructionState, elapsed int64, initialControls bool, diagonals bool, defaultSpeed float64, acceleration float64, defaultDeceleration float64, rotate bool, turnRate float64, offset float64, movementOffset float64) {
+layer = JavaDesktopDynamic(layer)
+
         var body *GDTopDownMotion_Motion = this.Motion(layer); _ = body
         var speed float64 = func() float64 { if body.SpeedSetting < 0.0 { return defaultSpeed }; return body.SpeedSetting }(); _ = speed
         var defaults bool = func() bool { if body.DefaultControls < 0 { return initialControls }; return body.DefaultControls == 1 }(); _ = defaults
         var deceleration float64 = func() float64 { if body.DecelerationSetting < 0.0 { return defaultDeceleration }; return body.DecelerationSetting }(); _ = deceleration
-        var dt float64 = max(0, elapsed) * 0.001; _ = dt
+        var dt float64 = float64(max(0, elapsed)) * 0.001; _ = dt
         var keys int = body.Controls; _ = keys
         body.Controls = 0
         var x int = (func() int { if (keys & 2) != 0 || defaults && state.Held("Right") { return 1 }; return 0 }()) - (func() int { if (keys & 1) != 0 || defaults && state.Held("Left") { return 1 }; return 0 }()); _ = x
@@ -382,7 +452,11 @@ func (this *GDTopDownMotion) Step(layer IGDGameLayer, state *GDInstructionState,
         body.NavigationCollision = false
         layer.SetPosition(nextX, nextY, layer.GetZP())
         layer.UpdateGDObject(elapsed)
-        /* Otherwise - statement - ForEachStmt */
+        for barrier := range Java_DesktopRange[IGDGameLayer](body.Barriers) { _ = barrier;
+            if !barrier.IsDestroyed() {
+                this.PushOut(layer, barrier, body)
+            }
+        }
         body.Barriers.Clear()
 }
 
@@ -434,7 +508,10 @@ func (this *GDTopDownMotion_Motion) initFields() {
 }
 
 func NewGDTopDownMotion_Motion() *GDTopDownMotion_Motion {
-    this := &GDTopDownMotion_Motion{}
+javaObject := new(GDTopDownMotion_Motion)
+ return JavaInit_NewGDTopDownMotion_Motion(javaObject, javaObject) }
+func JavaInit_NewGDTopDownMotion_Motion(this *GDTopDownMotion_Motion, javaSelf any) *GDTopDownMotion_Motion {
+    
     this.initFields()
     return this
 }

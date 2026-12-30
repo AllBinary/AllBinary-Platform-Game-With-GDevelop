@@ -67,7 +67,7 @@ type GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/
     GdObjectsFactory *GD0GDObjectsFactory
 }
 
-var GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_Instance any 
 
 func (this *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -83,15 +83,22 @@ func (this *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_
 
 
 func GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_GetInstance() *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance {
-        if GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_Instance = NewGD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance()
+GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_EnsureInitialized()
+
+        if (*GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_Instance_Access()) = NewGD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance()
         }
-        return func() *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance { value := any(GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_Instance); if value == nil { var zero *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance; return zero }; return value.(*GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance) }()
+        return func() *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance { value := any((*GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_Instance_Access())); if value == nil { var zero *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance; return zero }; return value.(*GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance) }()
 }
 
 
 func NewGD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance() *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance {
-    this := &amp;GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance{}
+javaObject := new(GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance)
+ return JavaInit_NewGD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance(javaObject, javaObject) }
+func JavaInit_NewGD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance(this *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance, javaSelf any) *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance {
+GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -128,7 +135,7 @@ func (this *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_
                 Base.CustomScale = customScale
                 var index int = this.Globals.BaseGDGameLayerList.Size(); _ = index
                 var stringBuilder *StringMaker = NewStringMaker(); _ = stringBuilder
-                var BaseGDGameLayer IGDGameLayer = resources.BaseGDGameLayerFactory.Create(0, fmt.Sprint(stringBuilder.Append(this.Globals.BASE_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Base, scale, scale, GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS); _ = BaseGDGameLayer
+                var BaseGDGameLayer IGDGameLayer = resources.BaseGDGameLayerFactory.Create(0, JavaDesktopString(stringBuilder.Append(this.Globals.BASE_OBJECT_NAME).Append(CommonSeps_GetInstance().UNDERSCORE).Appendint(index)), Base, scale, scale, (*GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access())); _ = BaseGDGameLayer
                 BaseGDGameLayer.SetAllBinaryGameLayerManager(allBinaryGameLayerManager)
                 this.Globals.BaseGDGameLayerList.Add(BaseGDGameLayer)
                 this.Globals.BaseGDInstanceGDGameLayerList.Add(BaseGDGameLayer)
@@ -141,6 +148,14 @@ func (this *GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_
         }
 }
 
+
+var GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_classInit JavaClassInit
+func GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_EnsureInitialized() {
+GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_classInit.Ensure(func() {
+GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_Instance_Access() *any { GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_EnsureInitialized(); return &amp;GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><xsl:text>CreateInstance_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

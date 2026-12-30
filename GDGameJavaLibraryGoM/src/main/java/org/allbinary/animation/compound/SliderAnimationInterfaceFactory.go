@@ -58,8 +58,15 @@ func (this *SliderAnimationInterfaceFactory) initFields() {
 
 
 func NewSliderAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, width int, height int, animationBehaviorFactory IAnimationBehaviorFactory) *SliderAnimationInterfaceFactory {
-    this := &SliderAnimationInterfaceFactory{}
-        this.CompoundAnimationInterfaceFactory = *NewCompoundAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(SliderAnimationInterfaceFactory)
+ return JavaInit_NewSliderAnimationInterfaceFactory(javaObject, javaObject, basicAnimationInterfaceFactoryInterfaceArray, width, height, animationBehaviorFactory) }
+func JavaInit_NewSliderAnimationInterfaceFactory(this *SliderAnimationInterfaceFactory, javaSelf any, basicAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, width int, height int, animationBehaviorFactory IAnimationBehaviorFactory) *SliderAnimationInterfaceFactory {
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
+        JavaInit_NewCompoundAnimationInterfaceFactory(&this.CompoundAnimationInterfaceFactory, javaSelf, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
         this.initFields()
         this.Width = width
         this.Height = height

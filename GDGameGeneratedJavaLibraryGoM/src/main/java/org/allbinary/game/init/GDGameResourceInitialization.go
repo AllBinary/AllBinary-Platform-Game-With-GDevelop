@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDGameResourceInitialization struct {
+javaDesktopSelf any
+
     ResourceInitialization
 }
 
@@ -60,8 +62,13 @@ func (this *GDGameResourceInitialization) GDGameResourceInitialization_() *GDGam
 
 
 func NewGDGameResourceInitialization() *GDGameResourceInitialization {
-    this := &GDGameResourceInitialization{}
-    this.ResourceInitialization = *NewResourceInitialization()
+javaObject := new(GDGameResourceInitialization)
+ return JavaInit_NewGDGameResourceInitialization(javaObject, javaObject) }
+func JavaInit_NewGDGameResourceInitialization(this *GDGameResourceInitialization, javaSelf any) *GDGameResourceInitialization {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewResourceInitialization(&this.ResourceInitialization, javaSelf)
     return this
 }
 
@@ -71,3 +78,6 @@ func (this *GDGameResourceInitialization) Init() {
         this.ResourceInitialization.Init()
 }
 
+
+func (this *GDGameResourceInitialization) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDGameResourceInitialization) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

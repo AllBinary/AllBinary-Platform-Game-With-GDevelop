@@ -47,7 +47,10 @@ type NativeBareMain struct {
 
 
 func NewNativeBareMain() *NativeBareMain {
-    this := &NativeBareMain{}
+javaObject := new(NativeBareMain)
+ return JavaInit_NewNativeBareMain(javaObject, javaObject) }
+func JavaInit_NewNativeBareMain(this *NativeBareMain, javaSelf any) *NativeBareMain {
+    
     return this
 }
 

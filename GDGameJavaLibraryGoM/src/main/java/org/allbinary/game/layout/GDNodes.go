@@ -52,7 +52,10 @@ func (this *GDNodes) initFields() {
 }
 
 func NewGDNodes() *GDNodes {
-    this := &GDNodes{}
+javaObject := new(GDNodes)
+ return JavaInit_NewGDNodes(javaObject, javaObject) }
+func JavaInit_NewGDNodes(this *GDNodes, javaSelf any) *GDNodes {
+    
     this.initFields()
     return this
 }

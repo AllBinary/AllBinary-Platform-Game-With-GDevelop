@@ -47,7 +47,7 @@ type GDNodeUtil struct {
     GdNodesList IBasicArrayList
 }
 
-var GDNodeUtil_Instance *GDNodeUtil = NewGDNodeUtil()
+var GDNodeUtil_Instance *GDNodeUtil 
 
 func (this *GDNodeUtil) initFields() {
     this.NULL_GDNODE = NewGDNode(Integer_MIN_VALUE)
@@ -55,14 +55,21 @@ func (this *GDNodeUtil) initFields() {
 }
 
 func NewGDNodeUtil() *GDNodeUtil {
-    this := &GDNodeUtil{}
+javaObject := new(GDNodeUtil)
+ return JavaInit_NewGDNodeUtil(javaObject, javaObject) }
+func JavaInit_NewGDNodeUtil(this *GDNodeUtil, javaSelf any) *GDNodeUtil {
+GDNodeUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDNodeUtil_GetInstance() *GDNodeUtil {
-        return GDNodeUtil_Instance
+GDNodeUtil_EnsureInitialized()
+
+        return (*GDNodeUtil_Instance_Access())
 }
 
 
@@ -73,3 +80,11 @@ func (this *GDNodeUtil) GetOrCreateInstance(index int) *GDNodes {
         return func() *GDNodes { value := any(this.GdNodesList.Get(index)); if value == nil { var zero *GDNodes; return zero }; return value.(*GDNodes) }()
 }
 
+
+var GDNodeUtil_classInit JavaClassInit
+func GDNodeUtil_EnsureInitialized() {
+GDNodeUtil_classInit.Ensure(func() {
+GDNodeUtil_Instance = NewGDNodeUtil()
+})
+}
+func GDNodeUtil_Instance_Access() **GDNodeUtil { GDNodeUtil_EnsureInitialized(); return &GDNodeUtil_Instance }

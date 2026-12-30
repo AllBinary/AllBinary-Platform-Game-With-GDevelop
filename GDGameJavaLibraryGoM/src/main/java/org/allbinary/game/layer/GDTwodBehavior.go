@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDTwodBehavior struct {
+javaDesktopSelf any
+
     AnimationBehavior IGDAnimationBehaviorBase
     RotationRemainder float32
 }
@@ -68,7 +70,16 @@ func (this *GDTwodBehavior) initFields() {
 
 
 func NewGDTwodBehavior(animationBehavior IGDAnimationBehaviorBase) *GDTwodBehavior {
-    this := &GDTwodBehavior{}
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+javaObject := new(GDTwodBehavior)
+ return JavaInit_NewGDTwodBehavior(javaObject, javaObject, animationBehavior) }
+func JavaInit_NewGDTwodBehavior(this *GDTwodBehavior, javaSelf any, animationBehavior IGDAnimationBehaviorBase) *GDTwodBehavior {
+this.javaDesktopSelf = javaSelf
+
+animationBehavior = JavaDesktopDynamic(animationBehavior)
+
+    
     this.initFields()
         this.AnimationBehavior = animationBehavior
     return this
@@ -76,17 +87,27 @@ func NewGDTwodBehavior(animationBehavior IGDAnimationBehaviorBase) *GDTwodBehavi
 
 
 func (this *GDTwodBehavior) Process(gdObject IGDObject, rotationAnimation IRotationAnimation) {
+rotationAnimation = JavaDesktopDynamic(rotationAnimation)
+
+gdObject = JavaDesktopDynamic(gdObject)
+
 }
 
 
 // throws Exception
 func (this *GDTwodBehavior) Reset(gameLayer IGDGameLayer, gdObject IGDObject) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
+gdObject = JavaDesktopDynamic(gdObject)
+
         this.RotationRemainder = 0.0
         this.AnimationBehavior.Set(gameLayer, gdObject)
 }
 
 
 func (this *GDTwodBehavior) UpdateRotation(gameLayer IGDGameLayer, timeDelta int64) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
         var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
         var newPortion float32 = (gdObject.GDObject_().RotationP * float32(timeDelta) / 1000); _ = newPortion
         this.RotationRemainder = this.RotationRemainder + newPortion
@@ -112,3 +133,6 @@ func (this *GDTwodBehavior) GetAnimationBehavior() IGDAnimationBehaviorBase {
         return this.AnimationBehavior
 }
 
+
+func (this *GDTwodBehavior) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDTwodBehavior) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

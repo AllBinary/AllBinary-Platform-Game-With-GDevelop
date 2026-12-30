@@ -42,7 +42,7 @@ type GDCharacterSelector struct {
     InputFrame int64
 }
 
-var GDCharacterSelector_EMPTY *GDCharacterSelector = NewGDCharacterSelector(make([]string, 0), make([]int, 0), make([][]string, 0))
+var GDCharacterSelector_EMPTY *GDCharacterSelector 
 
 func (this *GDCharacterSelector) initFields() {
     this.Cards = NewArrayList()
@@ -59,7 +59,12 @@ func (this *GDCharacterSelector) initFields() {
 
 
 func NewGDCharacterSelector(labels []string, bounds []int, animations [][]string) *GDCharacterSelector {
-    this := &GDCharacterSelector{}
+javaObject := new(GDCharacterSelector)
+ return JavaInit_NewGDCharacterSelector(javaObject, javaObject, labels, bounds, animations) }
+func JavaInit_NewGDCharacterSelector(this *GDCharacterSelector, javaSelf any, labels []string, bounds []int, animations [][]string) *GDCharacterSelector {
+GDCharacterSelector_EnsureInitialized()
+
+    
     this.initFields()
         this.Labels = labels
         this.Bounds = bounds
@@ -81,7 +86,7 @@ func (this *GDCharacterSelector) Reset() {
 
 func (this *GDCharacterSelector) Find(id string) int {
         for index := int(0); index < this.Cards.Size(); index++ {
-            if (id == this.Cards.Get(index).Id) {
+            if (id == Java_CollectionValue[*GDCharacterSelector_Card](this.Cards.Get(index)).Id) {
                 return index
             }
         }
@@ -91,7 +96,15 @@ func (this *GDCharacterSelector) Find(id string) int {
 
 // throws Exception
 func (this *GDCharacterSelector) Add(state *GDInstructionState, card *GDCharacterSelector_Card) {
-        /* Otherwise - statement - ForEachStmt */
+        for frames := range Java_DesktopRange[[]string](this.Animations) { _ = frames;
+            if len(frames) > 1 && (frames[0] == card.Animation) {
+                card.Images = make([]*GDWorldImage, len(frames) - 1)
+                for i := int(1); i < len(frames); i++ {
+                    card.Images[i - 1] = state.WorldImage(frames[i])[0]
+                }
+                break
+            }
+        }
         var index int = this.Find(card.Id); _ = index
         if index < 0 {
             this.Cards.Add(card)
@@ -113,6 +126,8 @@ func (this *GDCharacterSelector) Confirm(card *GDCharacterSelector_Card, frame i
 
 
 func (this *GDCharacterSelector) Input(state *GDInstructionState, layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         var frame int64 = state.FrameIndex(); _ = frame
         if this.InputFrame == frame || this.Cards.IsEmpty() || !layer.IsVisible() {
             return
@@ -125,13 +140,15 @@ func (this *GDCharacterSelector) Input(state *GDInstructionState, layer IGDGameL
             this.FocusedField = (this.FocusedField + 1) % this.Cards.Size()
         }
         if hit == 2 || state.JustPressed("Return") || state.JustPressed("Space") || state.JustPressed("NumpadReturn") {
-            this.Confirm(this.Cards.Get(this.FocusedField), frame)
+            this.Confirm(Java_CollectionValue[*GDCharacterSelector_Card](this.Cards.Get(this.FocusedField)), frame)
         }
 }
 
 
 // throws Exception
 func (this *GDCharacterSelector) Process(data *GDInstruction, layer IGDGameLayer, operation string) bool {
+layer = JavaDesktopDynamic(layer)
+
         var frame int64 = data.State.FrameIndex(); _ = frame
         if ("WasItemSelected" == operation) || ("WasLockedItemChosen" == operation) {
             this.Input(data.State, layer)
@@ -187,11 +204,15 @@ func (this *GDCharacterSelector) LockedChoice() string {
 
 
 func (this *GDCharacterSelector) Focused() string {
-        return func() string { if this.Cards.IsEmpty() { return "" }; return this.Cards.Get(this.FocusedField).Id }()
+        return func() string { if this.Cards.IsEmpty() { return "" }; return Java_CollectionValue[*GDCharacterSelector_Card](this.Cards.Get(this.FocusedField)).Id }()
 }
 
 
 func GDCharacterSelector_Button(g IGraphics, bounds []int, index int, x int, y int, label string) {
+g = JavaDesktopDynamic(g)
+
+GDCharacterSelector_EnsureInitialized()
+
         var start int = 2 + index * 4; _ = start
         var left int = x + bounds[start]; _ = left
         var top int = y + bounds[start + 1]; _ = top
@@ -203,6 +224,8 @@ func GDCharacterSelector_Button(g IGraphics, bounds []int, index int, x int, y i
 
 
 func (this *GDCharacterSelector) Paint(g IGraphics, x int, y int) {
+g = JavaDesktopDynamic(g)
+
         if this.Cards.IsEmpty() {
             return
         }
@@ -229,7 +252,7 @@ func (this *GDCharacterSelector) Paint(g IGraphics, x int, y int) {
                 GDSettingsDialog_Box(g, mid - width / 2 - 3, top - 3, width + 6, height + 6, func() int { if delta == 0 { return 0xe9c064 }; return 0x344869 }())
                 GDSettingsDialog_Box(g, mid - width / 2, top, width, height, 0x223957)
                 if len(card.Images) > 0 {
-                    var image *GDWorldImage = card.Images[int(((time.Now().UnixMilli() / 120) % len(card.Images)))]; _ = image
+                    var image *GDWorldImage = card.Images[int(((time.Now().UnixMilli() / 120) % int64(len(card.Images))))]; _ = image
                     var size int = func() int { if delta == 0 { return 128 }; return 92 }(); _ = size
                     var imageWidth int = image.GetSource().GetWidth(); _ = imageWidth
                     var imageHeight int = image.GetSource().GetHeight(); _ = imageHeight
@@ -250,13 +273,13 @@ func (this *GDCharacterSelector) Paint(g IGraphics, x int, y int) {
                     GDSettingsDialog_Box(g, start, row - 5, (width - 100) * card.Stats[i] / 100, 10, 0x50d6bc)
                 }
                 if card.Locked || (this.SelectedField == card.Id) {
-                    GDSettingsDialog_Center(g, func() string { if card.Locked { return this.Labels[6] + " " + fmt.Sprint(card.Price) }; return this.Labels[5] }(), mid, top + height - 24)
+                    GDSettingsDialog_Center(g, func() string { if card.Locked { return this.Labels[6] + " " + JavaDesktopString(card.Price) }; return this.Labels[5] }(), mid, top + height - 24)
                 }
             }
             g.SetFont(Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_BOLD, 23))
             GDCharacterSelector_Button(g, this.Bounds, 0, x, y, "<")
             GDCharacterSelector_Button(g, this.Bounds, 1, x, y, ">")
-            GDCharacterSelector_Button(g, this.Bounds, 2, x, y, func() string { if this.Cards.Get(this.FocusedField).Locked { return this.Labels[6] }; return this.Labels[4] }())
+            GDCharacterSelector_Button(g, this.Bounds, 2, x, y, func() string { if Java_CollectionValue[*GDCharacterSelector_Card](this.Cards.Get(this.FocusedField)).Locked { return this.Labels[6] }; return this.Labels[4] }())
             return
         }(); tryControl1 == 1 {
             return
@@ -288,7 +311,12 @@ func (this *GDCharacterSelector_Card) initFields() {
     
 
     func NewGDCharacterSelector_Card(id string, name string, description string, animation string) *GDCharacterSelector_Card {
-        this := &GDCharacterSelector_Card{}
+javaObject := new(GDCharacterSelector_Card)
+ return JavaInit_NewGDCharacterSelector_Card(javaObject, javaObject, id, name, description, animation) }
+func JavaInit_NewGDCharacterSelector_Card(this *GDCharacterSelector_Card, javaSelf any, id string, name string, description string, animation string) *GDCharacterSelector_Card {
+GDCharacterSelector_EnsureInitialized()
+
+        
         this.initFields()
             this.Id = id
             this.Name = name
@@ -297,3 +325,11 @@ func (this *GDCharacterSelector_Card) initFields() {
         return this
     }
 
+
+var GDCharacterSelector_classInit JavaClassInit
+func GDCharacterSelector_EnsureInitialized() {
+GDCharacterSelector_classInit.Ensure(func() {
+GDCharacterSelector_EMPTY = NewGDCharacterSelector(make([]string, 0), make([]int, 0), make([][]string, 0))
+})
+}
+func GDCharacterSelector_EMPTY_Access() **GDCharacterSelector { GDCharacterSelector_EnsureInitialized(); return &GDCharacterSelector_EMPTY }

@@ -49,7 +49,7 @@ type GDShopDialog struct {
     FailureField string
 }
 
-var GDShopDialog_EMPTY *GDShopDialog = NewGDShopDialog("", false, false, make([]int, 0))
+var GDShopDialog_EMPTY *GDShopDialog 
 
 func (this *GDShopDialog) initFields() {
     this.Items = NewArrayList()
@@ -73,7 +73,12 @@ func (this *GDShopDialog) initFields() {
 
 
 func NewGDShopDialog(title string, counter bool, autoEquip bool, bounds []int) *GDShopDialog {
-    this := &GDShopDialog{}
+javaObject := new(GDShopDialog)
+ return JavaInit_NewGDShopDialog(javaObject, javaObject, title, counter, autoEquip, bounds) }
+func JavaInit_NewGDShopDialog(this *GDShopDialog, javaSelf any, title string, counter bool, autoEquip bool, bounds []int) *GDShopDialog {
+GDShopDialog_EnsureInitialized()
+
+    
     this.initFields()
         this.Title = title
         this.Counter = counter
@@ -182,6 +187,8 @@ func (this *GDShopDialog) Amount_2(total int) {
 
 
 func (this *GDShopDialog) Reset(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         this.Items.Clear()
         this.Groups.Clear()
         this.ById.Clear()
@@ -219,8 +226,16 @@ func (this *GDShopDialog) Equip(item *GDShopDialog_Item) {
 // throws Exception
 func (this *GDShopDialog) Save() string {
         var data *JSONObject = NewJSONObject(); _ = data
-        /* Otherwise - statement - ForEachStmt */
-        return fmt.Sprint(data)
+        for item := range Java_DesktopRange[*GDShopDialog_Item](this.Items) { _ = item;
+            if item.Level <= 0 {
+                continue
+            }
+            var state *JSONObject = NewJSONObject(); _ = state
+            state.Put("level", item.Level)
+            state.Put("equipped", (item.Id == this.Equipped(item.Category)))
+            data.Put(item.Id, state)
+        }
+        return JavaDesktopString(data)
 }
 
 
@@ -230,11 +245,22 @@ func (this *GDShopDialog) Load(saved string) {
             return
         }
         var data *JSONObject = NewJSONObject(saved); _ = data
-        /* Otherwise - statement - ForEachStmt */
+        for item := range Java_DesktopRange[*GDShopDialog_Item](this.Items) { _ = item;
+            if !data.Has(item.Id) {
+                continue
+            }
+            var fields *JSONObject = data.GetJSONObject(item.Id); _ = fields
+            item.Level = max(0, fields.GetInt("level"))
+            if fields.GetBoolean("equipped") {
+                this.Equip(item)
+            }
+        }
 }
 
 
 func (this *GDShopDialog) Open(layer IGDGameLayer, frame int64) {
+layer = JavaDesktopDynamic(layer)
+
         this.Page = 0
         this.Offset = 0
         this.BoughtField = ""
@@ -274,7 +300,7 @@ func (this *GDShopDialog) SpendTokens(item *GDShopDialog_Item) {
 
 
 func (this *GDShopDialog) Current(item *GDShopDialog_Item) bool {
-        return this.Groups.IsEmpty() || Java_Equals(this.Groups.Get(this.Page), item.Category)
+        return this.Groups.IsEmpty() || (Java_CollectionValue[string](this.Groups.Get(this.Page)) == item.Category)
 }
 
 
@@ -305,12 +331,18 @@ func (this *GDShopDialog) Top(index int) int {
 
 func (this *GDShopDialog) VisibleCount() int {
         var size int = 0; _ = size
-        /* Otherwise - statement - ForEachStmt */
+        for item := range Java_DesktopRange[*GDShopDialog_Item](this.Items) { _ = item;
+            if this.Current(item) {
+                size++
+            }
+        }
         return size
 }
 
 
 func (this *GDShopDialog) Input(state *GDInstructionState, layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         if this.Counter || this.Last == state.FrameIndex() {
             return
         }
@@ -353,11 +385,30 @@ func (this *GDShopDialog) Input(state *GDInstructionState, layer IGDGameLayer) {
             return
         }
         var available int = 0; _ = available
-        /* Otherwise - statement - ForEachStmt */
+        for item := range Java_DesktopRange[*GDShopDialog_Item](this.Items) { _ = item;
+            if !this.Current(item) {
+                continue
+            }
+            var index int = Java_PostIncrement(&available) - this.Offset; _ = index
+            if index < 0 {
+                continue
+            }
+            if index >= this.Capacity() {
+                break
+            }
+            var left int = this.Left(index); _ = left
+            var top int = this.Top(index); _ = top
+            if x >= left && x < left + this.Bounds[7] && y >= top && y < top + this.RowHeight() {
+                this.SpendTokens(item)
+                return
+            }
+        }
 }
 
 
 func (this *GDShopDialog) Glyph(g IGraphics, key string, x int, y int, size int) {
+g = JavaDesktopDynamic(g)
+
         if this.Icons.ContainsKey(key) {
             this.Icons.Get(key)[0].Draw(g, x, y, 0, size, size)
         }
@@ -365,13 +416,15 @@ func (this *GDShopDialog) Glyph(g IGraphics, key string, x int, y int, size int)
 
 
 func (this *GDShopDialog) PaintRow(g IGraphics, item *GDShopDialog_Item, left int, top int) {
+g = JavaDesktopDynamic(g)
+
         var w int = this.Bounds[7]; _ = w
         var h int = this.RowHeight(); _ = h
         GDSettingsDialog_Box(g, left, top, w, h, func() int { if item.Locked { return 0x503b54 }; return 0x283f5e }())
-        var state string = func() string { if item.Locked { return item.LockReason }; return func() string { if item.Maxed() { return (func() string { if (item.Id == this.Equipped(item.Category)) { return "Equipped" }; return func() string { if item.Equip { return "Equip" }; return "Owned" }() }()) }; return fmt.Sprint(item.Price()) + " " + item.Currency }() }(); _ = state
+        var state string = func() string { if item.Locked { return item.LockReason }; return func() string { if item.Maxed() { return (func() string { if (item.Id == this.Equipped(item.Category)) { return "Equipped" }; return func() string { if item.Equip { return "Equip" }; return "Owned" }() }()) }; return JavaDesktopString(item.Price()) + " " + item.Currency }() }(); _ = state
         if this.Columns() == 1 {
             this.Glyph(g, item.Icon, left + 14, top + (h - 54) / 2, 54)
-            GDSettingsDialog_Text(g, item.Title + fmt.Sprint((func() string { if item.Max > 1 { return "   " + fmt.Sprint(item.Level) + "/" + fmt.Sprint(item.Max) }; return "" }())), left + 86, top + h / 3, 0xffffff)
+            GDSettingsDialog_Text(g, item.Title + JavaDesktopString((func() string { if item.Max > 1 { return "   " + JavaDesktopString(item.Level) + "/" + JavaDesktopString(item.Max) }; return "" }())), left + 86, top + h / 3, 0xffffff)
             GDSettingsDialog_Text(g, item.Description, left + 86, top + 2 * h / 3, 0x99c4ef)
             GDSettingsDialog_Box(g, left + w - 177, top + 16, 158, h - 32, func() int { if item.Locked { return 0x7e4863 }; return 0x1b7260 }())
             GDSettingsDialog_Center(g, state, left + w - 98, top + h / 2)
@@ -386,6 +439,10 @@ func (this *GDShopDialog) PaintRow(g IGraphics, item *GDShopDialog_Item, left in
 
 
 func GDShopDialog_PaintNotice(g IGraphics, x int, y int, message string) {
+g = JavaDesktopDynamic(g)
+
+GDShopDialog_EnsureInitialized()
+
         var font IFont = g.GetFont(); _ = font
         var color int = g.GetColor(); _ = color
         if tryControl1 := func() (tryControl1 int) {
@@ -405,6 +462,8 @@ func GDShopDialog_PaintNotice(g IGraphics, x int, y int, message string) {
 
 
 func (this *GDShopDialog) Paint(g IGraphics, x int, y int) {
+g = JavaDesktopDynamic(g)
+
         var original IFont = g.GetFont(); _ = original
         var color int = g.GetColor(); _ = color
         var width int = this.Bounds[0]; _ = width
@@ -418,25 +477,37 @@ func (this *GDShopDialog) Paint(g IGraphics, x int, y int) {
             if this.Counter {
                 GDSettingsDialog_Box(g, x + 5, y + 5, width - 10, height - 10, 0x162944)
                 this.Glyph(g, this.Title, x + 13, y + 7, 32)
-                GDSettingsDialog_Text(g, fmt.Sprint(this.AmountField), x + 51, y + height / 2, 0xffffff)
+                GDSettingsDialog_Text(g, JavaDesktopString(this.AmountField), x + 51, y + height / 2, 0xffffff)
                 tryControl1 = 1; return
             }
             GDSettingsDialog_Box(g, x + 15, y + 15, width - 30, height - 30, 0x18263a)
             g.SetFont(Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_BOLD, 30))
             GDSettingsDialog_Text(g, this.Title, x + this.Bounds[5], y + 64, 0xffffff)
             g.SetFont(Font_GetFont(Font_FACE_SYSTEM, Font_STYLE_BOLD, 22))
-            GDSettingsDialog_Text(g, "Coins " + fmt.Sprint(this.Money("Coins").(int)) + "     Gems " + fmt.Sprint(this.Money("Gems").(int)), x + width / 2, y + 64, 0xfadb77)
+            GDSettingsDialog_Text(g, "Coins " + JavaDesktopString(this.Money("Coins").(int)) + "     Gems " + JavaDesktopString(this.Money("Gems").(int)), x + width / 2, y + 64, 0xfadb77)
             GDSettingsDialog_Box(g, x + this.Bounds[13], y + this.Bounds[14], this.Bounds[15], this.Bounds[16], 0x9b4564)
             GDSettingsDialog_Center(g, "X", x + this.Bounds[13] + this.Bounds[15] / 2, y + this.Bounds[14] + this.Bounds[16] / 2)
             if this.Groups.Size() > 1 {
                 for i := int(0); i < this.Groups.Size(); i++ {
                     var tab int = x + this.Bounds[9] + i * (this.Bounds[11] + this.Bounds[4]); _ = tab
                     GDSettingsDialog_Box(g, tab, y + this.Bounds[10], this.Bounds[11], this.Bounds[12], func() int { if this.Page == i { return 0x3574aa }; return 0x324763 }())
-                    GDSettingsDialog_Center(g, this.Groups.Get(i), tab + this.Bounds[11] / 2, y + this.Bounds[10] + this.Bounds[12] / 2)
+                    GDSettingsDialog_Center(g, Java_CollectionValue[string](this.Groups.Get(i)), tab + this.Bounds[11] / 2, y + this.Bounds[10] + this.Bounds[12] / 2)
                 }
             }
             var available int = 0; _ = available
-            /* Otherwise - statement - ForEachStmt */
+            for item := range Java_DesktopRange[*GDShopDialog_Item](this.Items) { _ = item;
+                if !this.Current(item) {
+                    continue
+                }
+                var index int = Java_PostIncrement(&available) - this.Offset; _ = index
+                if index < 0 {
+                    continue
+                }
+                if index >= this.Capacity() {
+                    break
+                }
+                this.PaintRow(g, item, x + this.Left(index), y + this.Top(index))
+            }
             var count int = this.VisibleCount(); _ = count
             if count > this.Capacity() {
                 var edge int = x + width - 61; _ = edge
@@ -444,7 +515,7 @@ func (this *GDShopDialog) Paint(g IGraphics, x int, y int) {
                 GDSettingsDialog_Center(g, "^", edge + 20, y + this.Bounds[6] + 25)
                 GDSettingsDialog_Box(g, edge, y + height - 89, 39, 50, 0x316eaf)
                 GDSettingsDialog_Center(g, "v", edge + 20, y + height - 64)
-                GDSettingsDialog_Text(g, fmt.Sprint((this.Offset + 1)) + " - " + fmt.Sprint(min(count, this.Offset + this.Capacity())) + " / " + fmt.Sprint(count), x + this.Bounds[5], y + 139, 0xb5deff)
+                GDSettingsDialog_Text(g, JavaDesktopString((this.Offset + 1)) + " - " + JavaDesktopString(min(count, this.Offset + this.Capacity())) + " / " + JavaDesktopString(count), x + this.Bounds[5], y + 139, 0xb5deff)
             }
             return
         }(); tryControl1 == 1 {
@@ -487,7 +558,12 @@ func (this *GDShopDialog_Item) initFields() {
     
 
     func NewGDShopDialog_Item(id string, title string, description string, price int, icon string, category string) *GDShopDialog_Item {
-        this := &GDShopDialog_Item{}
+javaObject := new(GDShopDialog_Item)
+ return JavaInit_NewGDShopDialog_Item(javaObject, javaObject, id, title, description, price, icon, category) }
+func JavaInit_NewGDShopDialog_Item(this *GDShopDialog_Item, javaSelf any, id string, title string, description string, price int, icon string, category string) *GDShopDialog_Item {
+GDShopDialog_EnsureInitialized()
+
+        
         this.initFields()
             this.Id = id
             this.Title = title
@@ -500,7 +576,7 @@ func (this *GDShopDialog_Item) initFields() {
     
 
     func (this *GDShopDialog_Item) Price() int {
-            return int(min(Integer_MAX_VALUE, int64(math.Floor(float64(float64(this.Base) * math.Pow(float64(this.Multiplier), float64(this.Level))) + 0.5))))
+            return int(min(int64(Integer_MAX_VALUE), int64(math.Floor(float64(float64(this.Base) * math.Pow(float64(this.Multiplier), float64(this.Level))) + 0.5))))
     }
     
 
@@ -508,3 +584,11 @@ func (this *GDShopDialog_Item) initFields() {
             return this.Max > 0 && this.Level >= this.Max
     }
 
+
+var GDShopDialog_classInit JavaClassInit
+func GDShopDialog_EnsureInitialized() {
+GDShopDialog_classInit.Ensure(func() {
+GDShopDialog_EMPTY = NewGDShopDialog("", false, false, make([]int, 0))
+})
+}
+func GDShopDialog_EMPTY_Access() **GDShopDialog { GDShopDialog_EnsureInitialized(); return &GDShopDialog_EMPTY }

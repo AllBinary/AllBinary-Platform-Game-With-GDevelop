@@ -51,13 +51,18 @@ type GDSliderAnimationBehavior struct {
 
 
 func NewGDSliderAnimationBehavior() *GDSliderAnimationBehavior {
-    this := &GDSliderAnimationBehavior{}
-    this.GDItemAnimationBehavior = *NewGDItemAnimationBehavior()
+javaObject := new(GDSliderAnimationBehavior)
+ return JavaInit_NewGDSliderAnimationBehavior(javaObject, javaObject) }
+func JavaInit_NewGDSliderAnimationBehavior(this *GDSliderAnimationBehavior, javaSelf any) *GDSliderAnimationBehavior {
+    
+    JavaInit_NewGDItemAnimationBehavior(&this.GDItemAnimationBehavior, javaSelf)
     return this
 }
 
 
 func (this *GDSliderAnimationBehavior) Init(gdObject IGDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
+gdObject = JavaDesktopDynamic(gdObject)
+
         panic(errors.New(fmt.Sprint()))
 }
 
@@ -71,10 +76,14 @@ func (this *GDSliderAnimationBehavior) SetValue(value int) {
 
 
 func (this *GDSliderAnimationBehavior) Add(gameLayer IGDGameLayer) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
 }
 
 
 func (this *GDSliderAnimationBehavior) ItemStateChanged(gameLayerAsItem IGDGameLayer) {
+gameLayerAsItem = JavaDesktopDynamic(gameLayerAsItem)
+
 }
 
 

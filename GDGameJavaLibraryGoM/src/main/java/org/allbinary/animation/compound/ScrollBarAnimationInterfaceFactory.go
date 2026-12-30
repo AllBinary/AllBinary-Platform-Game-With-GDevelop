@@ -58,8 +58,15 @@ func (this *ScrollBarAnimationInterfaceFactory) initFields() {
 
 
 func NewScrollBarAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, width int, height int, animationBehaviorFactory IAnimationBehaviorFactory) *ScrollBarAnimationInterfaceFactory {
-    this := &ScrollBarAnimationInterfaceFactory{}
-        this.CompoundAnimationInterfaceFactory = *NewCompoundAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+javaObject := new(ScrollBarAnimationInterfaceFactory)
+ return JavaInit_NewScrollBarAnimationInterfaceFactory(javaObject, javaObject, basicAnimationInterfaceFactoryInterfaceArray, width, height, animationBehaviorFactory) }
+func JavaInit_NewScrollBarAnimationInterfaceFactory(this *ScrollBarAnimationInterfaceFactory, javaSelf any, basicAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface, width int, height int, animationBehaviorFactory IAnimationBehaviorFactory) *ScrollBarAnimationInterfaceFactory {
+animationBehaviorFactory = JavaDesktopDynamic(animationBehaviorFactory)
+
+    
+        JavaInit_NewCompoundAnimationInterfaceFactory(&this.CompoundAnimationInterfaceFactory, javaSelf, basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory)
         this.initFields()
         this.Width = width
         this.Height = height

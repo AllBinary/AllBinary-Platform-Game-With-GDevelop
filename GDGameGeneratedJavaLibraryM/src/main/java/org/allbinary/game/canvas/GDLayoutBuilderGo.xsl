@@ -188,13 +188,16 @@ func (this *GD0SpecialAnimationBuilder) CreateGlobalsSpecialAnimationGDResources
 
 
 func NewGD0SpecialAnimationBuilder() *GD0SpecialAnimationBuilder {
-    this := &amp;GD0SpecialAnimationBuilder{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD0SpecialAnimationBuilder)
+ return JavaInit_NewGD0SpecialAnimationBuilder(javaObject, javaObject) }
+func JavaInit_NewGD0SpecialAnimationBuilder(this *GD0SpecialAnimationBuilder, javaSelf any) *GD0SpecialAnimationBuilder {
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         var scale float32 = GD0LayoutUtil_GetInstance().Scale; _ = scale
         var scaleLayout int = 1; _ = scaleLayout
         var scaleTouchButtons float32 = 1.0; _ = scaleTouchButtons
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(":GD0SpecialAnimationBuilder scale: ").Appendfloat(scale)), this, this.CommonStrings.CONSTRUCTOR)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.START).Append(":GD0SpecialAnimationBuilder scale: ").Appendfloat(scale)), this, this.CommonStrings.CONSTRUCTOR)
         this.Globals.EventListenerInterfaceLastPoint = NewGD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener(this)
         this.Globals.LastPointGDNode = NewGD0SpecialAnimationBuilder_Anonymous1(this, NewGDNode(-14489))
         this.Globals.MouseButtonGDNode_19564 = NewGD0SpecialAnimationBuilder_Anonymous2(this, NewGDNode(-19564))
@@ -245,7 +248,11 @@ func NewGD0SpecialAnimationBuilder() *GD0SpecialAnimationBuilder {
             return
         }(); tryControl1 == 1 {
             return this
-        }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>        }
         this.Build()
         this.LogUtil.PutF(this.CommonStrings.END, this, this.CommonStrings.CONSTRUCTOR)
     return this
@@ -254,11 +261,7 @@ func NewGD0SpecialAnimationBuilder() *GD0SpecialAnimationBuilder {
 
 func (this *GD0SpecialAnimationBuilder) Build() {
         if tryControl1 := func() (tryControl1 int) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>            defer func() {
+            defer func() {
                 if recovered := recover(); recovered != nil {
                     e := Java_ToError(recovered)
                     _ = e
@@ -305,8 +308,12 @@ type GD0SpecialAnimationBuilder_Anonymous1 struct {
 }
 
 func NewGD0SpecialAnimationBuilder_Anonymous1(outer *GD0SpecialAnimationBuilder, base *GDNode) *GD0SpecialAnimationBuilder_Anonymous1 {
-    this := &amp;GD0SpecialAnimationBuilder_Anonymous1{}
+javaObject := new(GD0SpecialAnimationBuilder_Anonymous1)
+ return JavaInit_NewGD0SpecialAnimationBuilder_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationBuilder_Anonymous1(this *GD0SpecialAnimationBuilder_Anonymous1, javaSelf any, outer *GD0SpecialAnimationBuilder, base *GDNode) *GD0SpecialAnimationBuilder_Anonymous1 {
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_touchMotionGestureFactory = TouchMotionGestureFactory_GetInstance()
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -336,8 +343,12 @@ type GD0SpecialAnimationBuilder_Anonymous2 struct {
 }
 
 func NewGD0SpecialAnimationBuilder_Anonymous2(outer *GD0SpecialAnimationBuilder, base *GDNode) *GD0SpecialAnimationBuilder_Anonymous2 {
-    this := &amp;GD0SpecialAnimationBuilder_Anonymous2{}
+javaObject := new(GD0SpecialAnimationBuilder_Anonymous2)
+ return JavaInit_NewGD0SpecialAnimationBuilder_Anonymous2(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0SpecialAnimationBuilder_Anonymous2(this *GD0SpecialAnimationBuilder_Anonymous2, javaSelf any, outer *GD0SpecialAnimationBuilder, base *GDNode) *GD0SpecialAnimationBuilder_Anonymous2 {
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -390,9 +401,12 @@ func (this *GD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener) init
 }
 
 func NewGD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener(outer *GD0SpecialAnimationBuilder) *GD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener {
-    this := &amp;GD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener{}
+javaObject := new(GD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener)
+ return JavaInit_NewGD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener(javaObject, javaObject, outer) }
+func JavaInit_NewGD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener(this *GD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener, javaSelf any, outer *GD0SpecialAnimationBuilder) *GD0SpecialAnimationBuilder_MouseBaseMotionGestureEventListener {
+    
     this.Outer = outer
-    this.GDMotionGestureEventListener = *NewGDMotionGestureEventListener()
+    JavaInit_NewGDMotionGestureEventListener(&amp;this.GDMotionGestureEventListener, javaSelf)
     this.initFields()
     return this
 }
@@ -595,13 +609,16 @@ func (this *GD1SpecialAnimationBuilder) CreateGlobalsSpecialAnimationGDResources
 
 
 func NewGD1SpecialAnimationBuilder() *GD1SpecialAnimationBuilder {
-    this := &amp;GD1SpecialAnimationBuilder{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD1SpecialAnimationBuilder)
+ return JavaInit_NewGD1SpecialAnimationBuilder(javaObject, javaObject) }
+func JavaInit_NewGD1SpecialAnimationBuilder(this *GD1SpecialAnimationBuilder, javaSelf any) *GD1SpecialAnimationBuilder {
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         var scale float32 = GD1LayoutUtil_GetInstance().Scale; _ = scale
         var scaleLayout int = 1; _ = scaleLayout
         var scaleTouchButtons float32 = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0); _ = scaleTouchButtons
-        this.LogUtil.PutF(fmt.Sprint(NewStringMaker().Append(this.CommonStrings.START).Append(":GD1SpecialAnimationBuilder scale: ").Appendfloat(scale)), this, this.CommonStrings.CONSTRUCTOR)
+        this.LogUtil.PutF(JavaDesktopString(NewStringMaker().Append(this.CommonStrings.START).Append(":GD1SpecialAnimationBuilder scale: ").Appendfloat(scale)), this, this.CommonStrings.CONSTRUCTOR)
         this.Globals.EventListenerInterfaceLastPoint = NewGD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener(this)
         this.Globals.LastPointGDNode = NewGD1SpecialAnimationBuilder_Anonymous1(this, NewGDNode(-21310))
         this.Globals.MouseButtonGDNode_22392 = NewGD1SpecialAnimationBuilder_Anonymous2(this, NewGDNode(-22392))
@@ -659,14 +676,14 @@ func (this *GD1SpecialAnimationBuilder) Build() {
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
-                    e := Java_ToError(recovered)
-                    _ = e
-            this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment3">
-<xsl:text>                }
+<xsl:text>                    e := Java_ToError(recovered)
+                    _ = e
+            this.LogUtil.Put(this.CommonStrings.EXCEPTION, this, this.CommonStrings.PROCESS, e)
+                }
             }()
             this.LogUtil.PutF(this.CommonStrings.START, this, this.CommonStrings.PROCESS)
             var scale float32 = GD1LayoutUtil_GetInstance().Scale; _ = scale
@@ -700,8 +717,12 @@ type GD1SpecialAnimationBuilder_Anonymous1 struct {
 }
 
 func NewGD1SpecialAnimationBuilder_Anonymous1(outer *GD1SpecialAnimationBuilder, base *GDNode) *GD1SpecialAnimationBuilder_Anonymous1 {
-    this := &amp;GD1SpecialAnimationBuilder_Anonymous1{}
+javaObject := new(GD1SpecialAnimationBuilder_Anonymous1)
+ return JavaInit_NewGD1SpecialAnimationBuilder_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD1SpecialAnimationBuilder_Anonymous1(this *GD1SpecialAnimationBuilder_Anonymous1, javaSelf any, outer *GD1SpecialAnimationBuilder, base *GDNode) *GD1SpecialAnimationBuilder_Anonymous1 {
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_touchMotionGestureFactory = TouchMotionGestureFactory_GetInstance()
     this.jfield_gdUtil = GDUtil_GetInstance()
@@ -731,8 +752,12 @@ type GD1SpecialAnimationBuilder_Anonymous2 struct {
 }
 
 func NewGD1SpecialAnimationBuilder_Anonymous2(outer *GD1SpecialAnimationBuilder, base *GDNode) *GD1SpecialAnimationBuilder_Anonymous2 {
-    this := &amp;GD1SpecialAnimationBuilder_Anonymous2{}
+javaObject := new(GD1SpecialAnimationBuilder_Anonymous2)
+ return JavaInit_NewGD1SpecialAnimationBuilder_Anonymous2(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD1SpecialAnimationBuilder_Anonymous2(this *GD1SpecialAnimationBuilder_Anonymous2, javaSelf any, outer *GD1SpecialAnimationBuilder, base *GDNode) *GD1SpecialAnimationBuilder_Anonymous2 {
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_gdUtil = GDUtil_GetInstance()
     this.jfield_gameGlobals = GDGameGlobals_GetInstance()
@@ -785,9 +810,12 @@ func (this *GD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener) init
 }
 
 func NewGD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener(outer *GD1SpecialAnimationBuilder) *GD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener {
-    this := &amp;GD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener{}
+javaObject := new(GD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener)
+ return JavaInit_NewGD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener(javaObject, javaObject, outer) }
+func JavaInit_NewGD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener(this *GD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener, javaSelf any, outer *GD1SpecialAnimationBuilder) *GD1SpecialAnimationBuilder_MouseBaseMotionGestureEventListener {
+    
     this.Outer = outer
-    this.GDMotionGestureEventListener = *NewGDMotionGestureEventListener()
+    JavaInit_NewGDMotionGestureEventListener(&amp;this.GDMotionGestureEventListener, javaSelf)
     this.initFields()
     return this
 }

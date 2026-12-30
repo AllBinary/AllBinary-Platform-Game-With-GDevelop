@@ -75,8 +75,11 @@ func (this *GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfac
 
 
 func NewGDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory() *GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
-    this := &amp;GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory{}
-        this.BaseResourceAnimationInterfaceFactoryInterfaceFactory = *NewBaseResourceAnimationInterfaceFactoryInterfaceFactory("Game Image Animations", StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable())
+javaObject := new(GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewGDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewGDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(this *GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory, javaSelf any) *GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
+    
+        JavaInit_NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(&amp;this.BaseResourceAnimationInterfaceFactoryInterfaceFactory, javaSelf, "Game Image Animations", StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable())
         this.initFields()
     return this
 }
@@ -90,6 +93,8 @@ func (this *GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfac
 
 // throws Exception
 func (this *GDGameGlobalGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_Java(imageCache IImageCache, level int) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         if this.IsInitialized() {
             return
         }

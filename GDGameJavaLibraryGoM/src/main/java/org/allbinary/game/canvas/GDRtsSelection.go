@@ -51,7 +51,10 @@ func (this *GDRtsSelection) initFields() {
 }
 
 func NewGDRtsSelection() *GDRtsSelection {
-    this := &GDRtsSelection{}
+javaObject := new(GDRtsSelection)
+ return JavaInit_NewGDRtsSelection(javaObject, javaObject) }
+func JavaInit_NewGDRtsSelection(this *GDRtsSelection, javaSelf any) *GDRtsSelection {
+    
     this.initFields()
     return this
 }
@@ -65,12 +68,16 @@ func (this *GDRtsSelection) Reset() {
 
 
 func (this *GDRtsSelection) Contains(unit IGDGameLayer, pending bool) bool {
-        return (func() any { if pending { return this.Preview }; return this.Selected }()).Contains(unit)
+unit = JavaDesktopDynamic(unit)
+
+        return (func() IHashSet { if pending { return this.Preview }; return this.Selected }()).Contains(unit)
 }
 
 
 // throws Exception
 func (this *GDRtsSelection) Update(state *GDInstructionState, units *ArrayList, painter IGDGameLayer, x int, y int, button string, add string, subtract string, color int) {
+painter = JavaDesktopDynamic(painter)
+
         painter.Control().BeginFrame()
         var pressed bool = state.PointerDown(button); _ = pressed
         if pressed && !this.Dragging {
@@ -95,10 +102,22 @@ func (this *GDRtsSelection) Update(state *GDInstructionState, units *ArrayList, 
             painter.Control().Rectangle(left, top, right, bottom, color)
         }
         this.Preview.Clear()
-        /* Otherwise - statement - ForEachStmt */
+        for unit := range Java_DesktopRange[IGDGameLayer](units) { _ = unit;
+            if unit.IsDestroyed() {
+                this.Selected.Remove(unit)
+                continue
+            }
+            var anyType IGDObject = unit.GDGameLayer_().GdObject; _ = anyType
+            var centerX int = anyType.CenterX() - unit.SpriteOriginX(); _ = centerX
+            var centerY int = anyType.CenterY() - unit.SpriteOriginY(); _ = centerY
+            var contains bool = func() bool { if box { return centerX >= left && centerX <= right && centerY >= top && centerY <= bottom }; return unit.PathContains(x, y) }(); _ = contains
+            if contains {
+                this.Preview.Add(unit)
+            }
+        }
         if !pressed {
             if this.Subtractive {
-                this.Selected.RemoveAll(this.Preview)
+                Java_CollectionRemoveAll(this.Selected, this.Preview)
             } else {
                 this.Selected.AddAll(this.Preview)
             }

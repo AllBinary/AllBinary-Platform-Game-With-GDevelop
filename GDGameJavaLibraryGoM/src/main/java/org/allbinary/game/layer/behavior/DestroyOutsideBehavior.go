@@ -53,55 +53,54 @@ func (this *DestroyOutsideBehavior) initFields() {
 }
 
 func NewDestroyOutsideBehavior() *DestroyOutsideBehavior {
-    this := &DestroyOutsideBehavior{}
-    this.GDBehavior = *NewGDBehavior()
+javaObject := new(DestroyOutsideBehavior)
+ return JavaInit_NewDestroyOutsideBehavior(javaObject, javaObject) }
+func JavaInit_NewDestroyOutsideBehavior(this *DestroyOutsideBehavior, javaSelf any) *DestroyOutsideBehavior {
+    
+    JavaInit_NewGDBehavior(&this.GDBehavior, javaSelf)
     this.initFields()
     return this
 }
 
 
-func (this *DestroyOutsideBehavior) Process_1(gameLayerList IBasicArrayList, index int, graphics IGraphics) bool {
-        return this.Process(gameLayerList, index, graphics, 0.0)
-}
+func (this *DestroyOutsideBehavior) Process(gameLayerList IBasicArrayList, index int, graphics IGraphics) bool {
+gameLayerList = JavaDesktopDynamic(gameLayerList)
 
-// Java overloads of DestroyOutsideBehavior.process
-func (this *DestroyOutsideBehavior) Process(args ...any) bool {
-    for pass := 0; pass < 2; pass++ {
-        if len(args) == 3 && Java_IsArg[IBasicArrayList](args[0], pass) && Java_IsArg[int](args[1], pass) && Java_IsArg[IGraphics](args[2], pass) {
-            return this.Process_1(Java_Arg[IBasicArrayList](args[0]), Java_Arg[int](args[1]), Java_Arg[IGraphics](args[2]))
-        }
-        if len(args) == 4 && Java_IsArg[IBasicArrayList](args[0], pass) && Java_IsArg[int](args[1], pass) && Java_IsArg[IGraphics](args[2], pass) && Java_IsArg[float64](args[3], pass) {
-            return this.Process_2(Java_Arg[IBasicArrayList](args[0]), Java_Arg[int](args[1]), Java_Arg[IGraphics](args[2]), Java_Arg[float64](args[3]))
-        }
-        if len(args) == 6 && Java_IsArg[IBasicArrayList](args[0], pass) && Java_IsArg[int](args[1], pass) && Java_IsArg[IGraphics](args[2], pass) && Java_IsArg[float64](args[3], pass) && Java_IsArg[int](args[4], pass) && Java_IsArg[int](args[5], pass) {
-            return this.Process_3(Java_Arg[IBasicArrayList](args[0]), Java_Arg[int](args[1]), Java_Arg[IGraphics](args[2]), Java_Arg[float64](args[3]), Java_Arg[int](args[4]), Java_Arg[int](args[5]))
-        }
-    }
-    panic("No Java overload of DestroyOutsideBehavior.process for the arguments")
+graphics = JavaDesktopDynamic(graphics)
+
+        return this.ProcessWith4Arguments(gameLayerList, index, graphics, 0.0)
 }
 
 
-func (this *DestroyOutsideBehavior) Process_2(gameLayerList IBasicArrayList, index int, graphics IGraphics, border float64) bool {
-        return this.Process(gameLayerList, index, graphics, border, this.SceneWindowWidth(), this.SceneWindowHeight())
+func (this *DestroyOutsideBehavior) ProcessWith4Arguments(gameLayerList IBasicArrayList, index int, graphics IGraphics, border float64) bool {
+gameLayerList = JavaDesktopDynamic(gameLayerList)
+
+graphics = JavaDesktopDynamic(graphics)
+
+        return this.ProcessWith6Arguments(gameLayerList, index, graphics, border, this.SceneWindowWidth(), this.SceneWindowHeight())
 }
 
 
-func (this *DestroyOutsideBehavior) Process_3(gameLayerList IBasicArrayList, index int, graphics IGraphics, border float64, sceneWidth int, sceneHeight int) bool {
+func (this *DestroyOutsideBehavior) ProcessWith6Arguments(gameLayerList IBasicArrayList, index int, graphics IGraphics, border float64, sceneWidth int, sceneHeight int) bool {
+gameLayerList = JavaDesktopDynamic(gameLayerList)
+
+graphics = JavaDesktopDynamic(graphics)
+
         var gameLayer IGDGameLayer = func() IGDGameLayer { value := any(gameLayerList.Get(index)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = gameLayer
         var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
         if gdObject == nil {
             return false
         }
-        if float64(gdObject.GDObject_().XP) > float64(sceneWidth + gdObject.Width(graphics)) + border {
+        if float64(gdObject.GDObject_().XP) > float64(sceneWidth + gdObject.WidthValue(graphics)) + border {
             return true
         }
-        if float64(gdObject.GDObject_().YP) > float64(sceneHeight + gdObject.Height(graphics)) + border {
+        if float64(gdObject.GDObject_().YP) > float64(sceneHeight + gdObject.HeightValue(graphics)) + border {
             return true
         }
-        if float64(gdObject.GDObject_().YP + gdObject.Height(graphics)) < -border {
+        if float64(gdObject.GDObject_().YP + gdObject.HeightValue(graphics)) < -border {
             return true
         }
-        if float64(gdObject.GDObject_().XP + gdObject.Width(graphics)) < -border {
+        if float64(gdObject.GDObject_().XP + gdObject.WidthValue(graphics)) < -border {
             return true
         }
         return false

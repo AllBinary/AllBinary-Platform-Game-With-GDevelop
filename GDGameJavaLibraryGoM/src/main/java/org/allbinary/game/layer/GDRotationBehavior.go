@@ -55,14 +55,19 @@ func (this *GDRotationBehavior) initFields() {
 }
 
 func NewGDRotationBehavior() *GDRotationBehavior {
-    this := &GDRotationBehavior{}
-    this.GDAnimationBehaviorBase = *NewGDAnimationBehaviorBase()
+javaObject := new(GDRotationBehavior)
+ return JavaInit_NewGDRotationBehavior(javaObject, javaObject) }
+func JavaInit_NewGDRotationBehavior(this *GDRotationBehavior, javaSelf any) *GDRotationBehavior {
+    
+    JavaInit_NewGDAnimationBehaviorBase(&this.GDAnimationBehaviorBase, javaSelf)
     this.initFields()
     return this
 }
 
 
 func (this *GDRotationBehavior) Init(gdObject IGDObject, animationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface) []IIndexedAnimation {
+gdObject = JavaDesktopDynamic(gdObject)
+
         var size int = len(animationInterfaceFactoryInterfaceArray); _ = size
         var initIndexedAnimationInterfaceArray []IRotationAnimation = make([]IRotationAnimation, size); _ = initIndexedAnimationInterfaceArray
         for index := int(0); index < size; index++ {
@@ -72,8 +77,8 @@ func (this *GDRotationBehavior) Init(gdObject IGDObject, animationInterfaceFacto
                         e := Java_ToError(recovered)
                         _ = e
                 var commonStrings *CommonStrings = CommonStrings_GetInstance(); _ = commonStrings
-                this.LogUtil.Put(fmt.Sprint(NewStringMaker().Append(fmt.Sprint(animationInterfaceFactoryInterfaceArray[index])).Append(" index: ").Appendint(index)), this, commonStrings.CONSTRUCTOR, e)
-                this.LogUtil.Put(fmt.Sprint(gdObject), this, commonStrings.CONSTRUCTOR, e)
+                this.LogUtil.Put(JavaDesktopString(NewStringMaker().Append(JavaDesktopString(animationInterfaceFactoryInterfaceArray[index])).Append(" index: ").Appendint(index)), this, commonStrings.CONSTRUCTOR, e)
+                this.LogUtil.Put(JavaDesktopString(gdObject), this, commonStrings.CONSTRUCTOR, e)
                     }
                 }()
                 initIndexedAnimationInterfaceArray[index] = func() IRotationAnimation { value := any(animationInterfaceFactoryInterfaceArray[index].GetInstance(0)); if value == nil { var zero IRotationAnimation; return zero }; return value.(IRotationAnimation) }()
@@ -83,7 +88,7 @@ func (this *GDRotationBehavior) Init(gdObject IGDObject, animationInterfaceFacto
             }
         }
         this.RotationAnimationInterfaceArrayP = initIndexedAnimationInterfaceArray
-        return initIndexedAnimationInterfaceArray
+        return func() []IIndexedAnimation { src := initIndexedAnimationInterfaceArray; if src == nil { return nil }; dst := make([]IIndexedAnimation, len(src)); for i := range src { dst[i] = src[i] }; return dst }()
 }
 
 
@@ -99,6 +104,10 @@ func (this *GDRotationBehavior) GetRotationAnimationInterfaceArray() []IRotation
 
 // throws Exception
 func (this *GDRotationBehavior) Set(gameLayer IGDGameLayer, gdObject IGDObject) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
+gdObject = JavaDesktopDynamic(gdObject)
+
         var size int = len(this.RotationAnimationInterfaceArrayP); _ = size
         for index := int(0); index < size; index++ {
             this.RotationAnimationInterfaceArrayP[index].SetFrame(this.FrameUtil.GetFrameForAngle(int16(Java_Int(0)), 1))
@@ -107,6 +116,8 @@ func (this *GDRotationBehavior) Set(gameLayer IGDGameLayer, gdObject IGDObject) 
 
 
 func (this *GDRotationBehavior) SetRotation(gameLayer IGDGameLayer, angleAdjustment int16) {
+gameLayer = JavaDesktopDynamic(gameLayer)
+
         var gdObject IGDObject = gameLayer.GDGameLayer_().GdObject; _ = gdObject
         var rotationAnimation IRotationAnimation; _ = rotationAnimation
         rotationAnimation = this.RotationAnimationInterfaceArrayP[gdObject.GDObject_().Animation]
@@ -127,6 +138,8 @@ func (this *GDRotationBehavior) SetRotation(gameLayer IGDGameLayer, angleAdjustm
 
 
 func (this *GDRotationBehavior) ToString(gdObject IGDObject, stringBuffer *StringMaker) {
+gdObject = JavaDesktopDynamic(gdObject)
+
         var rotationAnimation IRotationAnimation = this.RotationAnimationInterfaceArrayP[gdObject.GDObject_().Animation]; _ = rotationAnimation
         stringBuffer.Append(GraphicsStrings_GetInstance().ANGLE).Appendint(int(rotationAnimation.GetAngleInfoP().GetAngle()))
 }

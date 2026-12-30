@@ -49,7 +49,7 @@ type GDTiledScene struct {
     Speed float64
 }
 
-var GDTiledScene_EMPTY *GDTiledScene = NewGDTiledScene()
+var GDTiledScene_EMPTY *GDTiledScene 
 
 func (this *GDTiledScene) initFields() {
     this.Maps = NewJavaTypedMap[string, *GDTiledScene_MapData]()
@@ -76,25 +76,40 @@ func (this *GDTiledScene) initFields() {
 
 // Java overloads of new GDTiledScene
 func NewGDTiledScene(args ...any) *GDTiledScene {
+javaObject := new(GDTiledScene)
+ return JavaInit_NewGDTiledScene(javaObject, javaObject, args...) }
+func JavaInit_NewGDTiledScene(this *GDTiledScene, javaSelf any, args ...any) *GDTiledScene {
+GDTiledScene_EnsureInitialized()
+
     for pass := 0; pass < 2; pass++ {
         if len(args) == 0 {
-            return NewGDTiledScene_1()
+            return JavaInit_NewGDTiledScene_1(this, javaSelf)
         }
         if len(args) == 5 && Java_IsArg[string](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[float64](args[3], pass) && Java_IsArg[float64](args[4], pass) {
-            return NewGDTiledScene_2(Java_Arg[string](args[0]), Java_Arg[string](args[1]), Java_Arg[int](args[2]), Java_Arg[float64](args[3]), Java_Arg[float64](args[4]))
+            return JavaInit_NewGDTiledScene_2(this, javaSelf, Java_Arg[string](args[0]), Java_Arg[string](args[1]), Java_Arg[int](args[2]), Java_Arg[float64](args[3]), Java_Arg[float64](args[4]))
         }
     }
     panic("No Java overload of new GDTiledScene for the arguments")
 }
 func NewGDTiledScene_1() *GDTiledScene {
-    this := &GDTiledScene{}
+javaObject := new(GDTiledScene)
+ return JavaInit_NewGDTiledScene_1(javaObject, javaObject) }
+func JavaInit_NewGDTiledScene_1(this *GDTiledScene, javaSelf any) *GDTiledScene {
+GDTiledScene_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func NewGDTiledScene_2(file string, mode string, index int, fps float64, speed float64) *GDTiledScene {
-    this := &GDTiledScene{}
+javaObject := new(GDTiledScene)
+ return JavaInit_NewGDTiledScene_2(javaObject, javaObject, file, mode, index, fps, speed) }
+func JavaInit_NewGDTiledScene_2(this *GDTiledScene, javaSelf any, file string, mode string, index int, fps float64, speed float64) *GDTiledScene {
+GDTiledScene_EnsureInitialized()
+
+    
     this.initFields()
         this.File = file
         this.Mode = mode
@@ -117,7 +132,7 @@ func (this *GDTiledScene) Add(file string, texture string, w int, h int, tileSiz
             this.Frame = make([]int, w * h)
         }
         if this.Width != w || this.Height != h {
-            panic(errors.New(fmt.Sprint("Inconsistent map size " + file)))
+            panic(errors.New(JavaDesktopString("Inconsistent map size " + file)))
         }
         this.Maps.Put(file, NewGDTiledScene_MapData(tileSize, animated, layers))
 }
@@ -126,7 +141,7 @@ func (this *GDTiledScene) Add(file string, texture string, w int, h int, tileSiz
 func (this *GDTiledScene) Update(image *GDWorldImage, milliseconds int64) {
         var map_ *GDTiledScene_MapData = Java_CollectionValue[*GDTiledScene_MapData](this.Maps.Get(this.File)); _ = map_
         if map_ == nil {
-            panic(errors.New(fmt.Sprint("Unknown Tiled map " + this.File)))
+            panic(errors.New(JavaDesktopString("Unknown Tiled map " + this.File)))
         }
         if map_.Animated && this.Speed > 0.0 && this.Fps > 0.0 {
             this.Elapsed += float64(milliseconds) * 0.001 * this.Fps * this.Speed
@@ -194,13 +209,18 @@ func (this *GDTiledScene_MapData) initFields() {
     
 
     func NewGDTiledScene_MapData(tileSize int, animated bool, layers []string) *GDTiledScene_MapData {
-        this := &GDTiledScene_MapData{}
+javaObject := new(GDTiledScene_MapData)
+ return JavaInit_NewGDTiledScene_MapData(javaObject, javaObject, tileSize, animated, layers) }
+func JavaInit_NewGDTiledScene_MapData(this *GDTiledScene_MapData, javaSelf any, tileSize int, animated bool, layers []string) *GDTiledScene_MapData {
+GDTiledScene_EnsureInitialized()
+
+        
         this.initFields()
             this.TileSize = tileSize
             this.Animated = animated
             this.Layers = make([][]int, len(layers))
             for i := int(0); i < len(layers); i++ {
-                var tokens []string = layers[i].Split(","); _ = tokens
+                var tokens []string = strings.Split(layers[i], ","); _ = tokens
                 this.Layers[i] = make([]int, len(tokens))
                 for k := int(0); k < len(tokens); k++ {
                     this.Layers[i][k] = Java_ParseInt(tokens[k])
@@ -209,3 +229,11 @@ func (this *GDTiledScene_MapData) initFields() {
         return this
     }
 
+
+var GDTiledScene_classInit JavaClassInit
+func GDTiledScene_EnsureInitialized() {
+GDTiledScene_classInit.Ensure(func() {
+GDTiledScene_EMPTY = NewGDTiledScene()
+})
+}
+func GDTiledScene_EMPTY_Access() **GDTiledScene { GDTiledScene_EnsureInitialized(); return &GDTiledScene_EMPTY }

@@ -53,8 +53,11 @@ func (this *GDGameWithSensorTouchButtonsBuilder) initFields() {
 }
 
 func NewGDGameWithSensorTouchButtonsBuilder() *GDGameWithSensorTouchButtonsBuilder {
-    this := &GDGameWithSensorTouchButtonsBuilder{}
-    this.BaseTouchInput = *NewBaseTouchInput()
+javaObject := new(GDGameWithSensorTouchButtonsBuilder)
+ return JavaInit_NewGDGameWithSensorTouchButtonsBuilder(javaObject, javaObject) }
+func JavaInit_NewGDGameWithSensorTouchButtonsBuilder(this *GDGameWithSensorTouchButtonsBuilder, javaSelf any) *GDGameWithSensorTouchButtonsBuilder {
+    
+    JavaInit_NewBaseTouchInput(&this.BaseTouchInput, javaSelf)
     this.initFields()
     return this
 }

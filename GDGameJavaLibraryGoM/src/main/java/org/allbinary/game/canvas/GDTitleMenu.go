@@ -43,7 +43,7 @@ type GDTitleMenu struct {
     InitialVisibility bool
 }
 
-var GDTitleMenu_EMPTY *GDTitleMenu = NewGDTitleMenu(false, false, make([]string, 0), make([]int, 0))
+var GDTitleMenu_EMPTY *GDTitleMenu 
 
 func (this *GDTitleMenu) initFields() {
     
@@ -61,7 +61,12 @@ func (this *GDTitleMenu) initFields() {
 
 
 func NewGDTitleMenu(horizontal bool, keyboard bool, names []string, bounds []int) *GDTitleMenu {
-    this := &GDTitleMenu{}
+javaObject := new(GDTitleMenu)
+ return JavaInit_NewGDTitleMenu(javaObject, javaObject, horizontal, keyboard, names, bounds) }
+func JavaInit_NewGDTitleMenu(this *GDTitleMenu, javaSelf any, horizontal bool, keyboard bool, names []string, bounds []int) *GDTitleMenu {
+GDTitleMenu_EnsureInitialized()
+
+    
     this.initFields()
         this.Horizontal = horizontal
         this.Keyboard = keyboard
@@ -100,6 +105,8 @@ func (this *GDTitleMenu) Enable(name string, enabled bool) {
 
 
 func (this *GDTitleMenu) Show(layer IGDGameLayer, visible bool) {
+layer = JavaDesktopDynamic(layer)
+
         if !this.Initialized {
             this.InitialVisibility = visible
             this.Initialized = true
@@ -115,6 +122,8 @@ func (this *GDTitleMenu) Show(layer IGDGameLayer, visible bool) {
 
 
 func (this *GDTitleMenu) Reset(layer IGDGameLayer) {
+layer = JavaDesktopDynamic(layer)
+
         this.LastFrame = int64(-1)
         for i := int(0); i < len(this.Disabled); i++ {
             this.Disabled[i] = false
@@ -124,6 +133,8 @@ func (this *GDTitleMenu) Reset(layer IGDGameLayer) {
 
 
 func (this *GDTitleMenu) Input(state *GDInstructionState, layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         if !layer.IsVisible() || len(this.Names) == 0 {
             return false
         }
@@ -153,6 +164,8 @@ func (this *GDTitleMenu) Input(state *GDInstructionState, layer IGDGameLayer) bo
 
 
 func (this *GDTitleMenu) Paint(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         for i := int(0); i < len(this.Names); i++ {
             var index int = 2 + 4 * i; _ = index
             var left int = x + this.Bounds[index]; _ = left
@@ -171,3 +184,11 @@ func (this *GDTitleMenu) Paint(graphics IGraphics, x int, y int) {
         }
 }
 
+
+var GDTitleMenu_classInit JavaClassInit
+func GDTitleMenu_EnsureInitialized() {
+GDTitleMenu_classInit.Ensure(func() {
+GDTitleMenu_EMPTY = NewGDTitleMenu(false, false, make([]string, 0), make([]int, 0))
+})
+}
+func GDTitleMenu_EMPTY_Access() **GDTitleMenu { GDTitleMenu_EnsureInitialized(); return &GDTitleMenu_EMPTY }

@@ -45,7 +45,7 @@ type GDAbilityBar struct {
     Time int64
 }
 
-var GDAbilityBar_EMPTY *GDAbilityBar = NewGDAbilityBar()
+var GDAbilityBar_EMPTY *GDAbilityBar 
 
 func (this *GDAbilityBar) initFields() {
     this.Slots = NewArrayList()
@@ -68,25 +68,40 @@ func (this *GDAbilityBar) initFields() {
 
 // Java overloads of new GDAbilityBar
 func NewGDAbilityBar(args ...any) *GDAbilityBar {
+javaObject := new(GDAbilityBar)
+ return JavaInit_NewGDAbilityBar(javaObject, javaObject, args...) }
+func JavaInit_NewGDAbilityBar(this *GDAbilityBar, javaSelf any, args ...any) *GDAbilityBar {
+GDAbilityBar_EnsureInitialized()
+
     for pass := 0; pass < 2; pass++ {
         if len(args) == 0 {
-            return NewGDAbilityBar_1()
+            return JavaInit_NewGDAbilityBar_1(this, javaSelf)
         }
         if len(args) == 10 && Java_IsArg[string](args[0], pass) && Java_IsArg[string](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[int](args[3], pass) && Java_IsArg[int](args[4], pass) && Java_IsArg[int](args[5], pass) && Java_IsArg[int](args[6], pass) && Java_IsArg[int](args[7], pass) && Java_IsArg[bool](args[8], pass) && Java_IsArg[bool](args[9], pass) {
-            return NewGDAbilityBar_2(Java_Arg[string](args[0]), Java_Arg[string](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]), Java_Arg[int](args[5]), Java_Arg[int](args[6]), Java_Arg[int](args[7]), Java_Arg[bool](args[8]), Java_Arg[bool](args[9]))
+            return JavaInit_NewGDAbilityBar_2(this, javaSelf, Java_Arg[string](args[0]), Java_Arg[string](args[1]), Java_Arg[int](args[2]), Java_Arg[int](args[3]), Java_Arg[int](args[4]), Java_Arg[int](args[5]), Java_Arg[int](args[6]), Java_Arg[int](args[7]), Java_Arg[bool](args[8]), Java_Arg[bool](args[9]))
         }
     }
     panic("No Java overload of new GDAbilityBar for the arguments")
 }
 func NewGDAbilityBar_1() *GDAbilityBar {
-    this := &GDAbilityBar{}
+javaObject := new(GDAbilityBar)
+ return JavaInit_NewGDAbilityBar_1(javaObject, javaObject) }
+func JavaInit_NewGDAbilityBar_1(this *GDAbilityBar, javaSelf any) *GDAbilityBar {
+GDAbilityBar_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func NewGDAbilityBar_2(atlas string, names string, width int, height int, x int, y int, size int, spacing int, vertical bool, keys bool) *GDAbilityBar {
-    this := &GDAbilityBar{}
+javaObject := new(GDAbilityBar)
+ return JavaInit_NewGDAbilityBar_2(javaObject, javaObject, atlas, names, width, height, x, y, size, spacing, vertical, keys) }
+func JavaInit_NewGDAbilityBar_2(this *GDAbilityBar, javaSelf any, atlas string, names string, width int, height int, x int, y int, size int, spacing int, vertical bool, keys bool) *GDAbilityBar {
+GDAbilityBar_EnsureInitialized()
+
+    
     this.initFields()
         this.Width = width
         this.Height = height
@@ -96,7 +111,9 @@ func NewGDAbilityBar_2(atlas string, names string, width int, height int, x int,
         this.StepX = func() int { if vertical { return 0 }; return size + spacing }()
         this.StepY = func() int { if vertical { return size + spacing }; return 0 }()
         this.UseKeys = keys
-        /* Otherwise - statement - ForEachStmt */
+        for icon := range Java_DesktopRange[string](strings.Split(names, ",")) { _ = icon;
+            this.Icons.Add(icon)
+        }
         var image IImage = GDWorldImage_Load(atlas); _ = image
         this.Stride = image.GetWidth()
         this.Pixels = make([]int, this.Stride * image.GetHeight())
@@ -106,24 +123,33 @@ func NewGDAbilityBar_2(atlas string, names string, width int, height int, x int,
 
 
 func (this *GDAbilityBar) Slot(id string) *GDAbilityBar_Slot {
-        /* Otherwise - statement - ForEachStmt */
-        panic(errors.New(fmt.Sprint("Unknown ability " + id)))
+        for slot := range Java_DesktopRange[*GDAbilityBar_Slot](this.Slots) { _ = slot;
+            if (slot.Id == id) {
+                return slot
+            }
+        }
+        panic(errors.New(JavaDesktopString("Unknown ability " + id)))
 }
 
 
 func (this *GDAbilityBar) Add(id string, name string, icon string, key string, seconds float64, maximum int) {
-        if Java_SameObject(this, GDAbilityBar_EMPTY) {
-            panic(errors.New(fmt.Sprint("Uninitialized ability bar")))
+        if Java_SameObject(this, (*GDAbilityBar_EMPTY_Access())) {
+            panic(errors.New(JavaDesktopString("Uninitialized ability bar")))
         }
         var found bool = false; _ = found
-        /* Otherwise - statement - ForEachStmt */
+        for existing := range Java_DesktopRange[*GDAbilityBar_Slot](this.Slots) { _ = existing;
+            if (existing.Id == id) {
+                found = true
+                break
+            }
+        }
         var slot *GDAbilityBar_Slot = func() *GDAbilityBar_Slot { if found { return this.Slot(id) }; return NewGDAbilityBar_Slot() }(); _ = slot
         slot.Id = id
         slot.Name = name
         slot.Key = key
         slot.Icon = this.Icons.IndexOf(icon)
         if slot.Icon < 0 {
-            panic(errors.New(fmt.Sprint("Missing ability icon " + icon)))
+            panic(errors.New(JavaDesktopString("Missing ability icon " + icon)))
         }
         slot.Interval = max(0, int64(math.Floor(float64(seconds * 1000.0) + 0.5)))
         slot.Maximum = max(0, maximum)
@@ -135,7 +161,9 @@ func (this *GDAbilityBar) Add(id string, name string, icon string, key string, s
 
 
 func (this *GDAbilityBar) Reset() {
-        /* Otherwise - statement - ForEachStmt */
+        for item := range Java_DesktopRange[*GDAbilityBar_Slot](this.Slots) { _ = item;
+            item.Reset()
+        }
 }
 
 
@@ -170,7 +198,7 @@ func (this *GDAbilityBar) Count() int {
 
 
 func (this *GDAbilityBar) Key(index int) string {
-        return this.Slots.Get(index).Key
+        return Java_CollectionValue[*GDAbilityBar_Slot](this.Slots.Get(index)).Key
 }
 
 
@@ -186,7 +214,9 @@ func (this *GDAbilityBar) Remaining(id string) int64 {
 
 func (this *GDAbilityBar) Begin(now int64) {
         this.Time = now
-        /* Otherwise - statement - ForEachStmt */
+        for item := range Java_DesktopRange[*GDAbilityBar_Slot](this.Slots) { _ = item;
+            item.Advance(now)
+        }
 }
 
 
@@ -214,12 +244,14 @@ func (this *GDAbilityBar) At(x int, y int) int {
 func (this *GDAbilityBar) Click(x1 int, y1 int, x2 int, y2 int) {
         var index int = this.At(x1, y1); _ = index
         if index >= 0 && index == this.At(x2, y2) {
-            this.Slots.Get(index).Trigger(this.Time)
+            Java_CollectionValue[*GDAbilityBar_Slot](this.Slots.Get(index)).Trigger(this.Time)
         }
 }
 
 
 func (this *GDAbilityBar) Draw(graphics IGraphics, index int, x int, y int, rows int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var start int = this.Size - rows; _ = start
         if rows > 0 {
             var offset int = (this.Height + index / 4 * this.Size + start) * this.Stride + index % 4 * this.Size; _ = offset
@@ -229,6 +261,8 @@ func (this *GDAbilityBar) Draw(graphics IGraphics, index int, x int, y int, rows
 
 
 func (this *GDAbilityBar) Label(graphics IGraphics, value string, kind int, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var first int = this.Height + this.Size * ((this.Icons.Size() + 6) / 4); _ = first
         for i := int(0); i < len(value); i++ {
             var glyph int = strings.Index("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ", string(unicode.ToUpper(rune(value[i])))); _ = glyph
@@ -242,6 +276,8 @@ func (this *GDAbilityBar) Label(graphics IGraphics, value string, kind int, x in
 
 
 func (this *GDAbilityBar) Paint(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.DrawRGB(this.Pixels, 0, this.Stride, x, y, this.Width, this.Height, true)
         for index := int(0); index < this.Slots.Size(); index++ {
             var slot *GDAbilityBar_Slot = Java_CollectionValue[*GDAbilityBar_Slot](this.Slots.Get(index)); _ = slot
@@ -257,13 +293,13 @@ func (this *GDAbilityBar) Paint(graphics IGraphics, x int, y int) {
             var remaining int64 = max(0, slot.Deadline - this.Time); _ = remaining
             if remaining > 0 && slot.Interval > 0 {
                 this.Draw(graphics, this.Icons.Size() + 2, left, top, int(min(int64(this.Size), remaining * int64(this.Size) / slot.Interval)))
-                this.Label(graphics, fmt.Sprint((remaining + 999) / 1000), 5, left + this.Size / 2 - 14, top + this.Size / 2 - 12)
+                this.Label(graphics, JavaDesktopString((remaining + 999) / 1000), 5, left + this.Size / 2 - 14, top + this.Size / 2 - 12)
             }
             if this.UseKeys {
                 this.Label(graphics, slot.Key, 0, left, top - 3)
             }
             if slot.Maximum > 0 {
-                this.Label(graphics, fmt.Sprint(slot.Charges), 4, left + this.Size - 29, top + this.Size - 31)
+                this.Label(graphics, JavaDesktopString(slot.Charges), 4, left + this.Size - 29, top + this.Size - 31)
             }
         }
 }
@@ -300,7 +336,12 @@ func (this *GDAbilityBar_Slot) initFields() {
 }
 
 func NewGDAbilityBar_Slot() *GDAbilityBar_Slot {
-    this := &GDAbilityBar_Slot{}
+javaObject := new(GDAbilityBar_Slot)
+ return JavaInit_NewGDAbilityBar_Slot(javaObject, javaObject) }
+func JavaInit_NewGDAbilityBar_Slot(this *GDAbilityBar_Slot, javaSelf any) *GDAbilityBar_Slot {
+GDAbilityBar_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -337,3 +378,11 @@ func NewGDAbilityBar_Slot() *GDAbilityBar_Slot {
             this.Triggered = true
     }
 
+
+var GDAbilityBar_classInit JavaClassInit
+func GDAbilityBar_EnsureInitialized() {
+GDAbilityBar_classInit.Ensure(func() {
+GDAbilityBar_EMPTY = NewGDAbilityBar()
+})
+}
+func GDAbilityBar_EMPTY_Access() **GDAbilityBar { GDAbilityBar_EnsureInitialized(); return &GDAbilityBar_EMPTY }

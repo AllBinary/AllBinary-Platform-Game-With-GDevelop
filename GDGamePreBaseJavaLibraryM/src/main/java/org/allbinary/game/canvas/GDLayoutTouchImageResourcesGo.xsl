@@ -64,7 +64,7 @@ type GD0SpecialAnimationTouchImageResources struct {
     AnimationInterfaceFactoryInterfaceFactory *GD0SpecialAnimationResources
 }
 
-var GD0SpecialAnimationTouchImageResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0SpecialAnimationTouchImageResources_Instance any 
 
 func (this *GD0SpecialAnimationTouchImageResources) initFields() {
     this.ImageCopyUtil = ImageCopyUtil_GetInstance()
@@ -77,21 +77,30 @@ func (this *GD0SpecialAnimationTouchImageResources) initFields() {
 
 // throws Exception
 func GD0SpecialAnimationTouchImageResources_GetInstanceOrCreate() *GD0SpecialAnimationTouchImageResources {
-        if GD0SpecialAnimationTouchImageResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0SpecialAnimationTouchImageResources_Instance = NewGD0SpecialAnimationTouchImageResources()
+GD0SpecialAnimationTouchImageResources_EnsureInitialized()
+
+        if (*GD0SpecialAnimationTouchImageResources_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0SpecialAnimationTouchImageResources_Instance_Access()) = NewGD0SpecialAnimationTouchImageResources()
         }
-        return func() *GD0SpecialAnimationTouchImageResources { value := any(GD0SpecialAnimationTouchImageResources_Instance); if value == nil { var zero *GD0SpecialAnimationTouchImageResources; return zero }; return value.(*GD0SpecialAnimationTouchImageResources) }()
+        return func() *GD0SpecialAnimationTouchImageResources { value := any((*GD0SpecialAnimationTouchImageResources_Instance_Access())); if value == nil { var zero *GD0SpecialAnimationTouchImageResources; return zero }; return value.(*GD0SpecialAnimationTouchImageResources) }()
 }
 
 
 func GD0SpecialAnimationTouchImageResources_GetInstance() *GD0SpecialAnimationTouchImageResources {
-        return func() *GD0SpecialAnimationTouchImageResources { value := any(GD0SpecialAnimationTouchImageResources_Instance); if value == nil { var zero *GD0SpecialAnimationTouchImageResources; return zero }; return value.(*GD0SpecialAnimationTouchImageResources) }()
+GD0SpecialAnimationTouchImageResources_EnsureInitialized()
+
+        return func() *GD0SpecialAnimationTouchImageResources { value := any((*GD0SpecialAnimationTouchImageResources_Instance_Access())); if value == nil { var zero *GD0SpecialAnimationTouchImageResources; return zero }; return value.(*GD0SpecialAnimationTouchImageResources) }()
 }
 
 
 func NewGD0SpecialAnimationTouchImageResources() *GD0SpecialAnimationTouchImageResources {
-    this := &amp;GD0SpecialAnimationTouchImageResources{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD0SpecialAnimationTouchImageResources)
+ return JavaInit_NewGD0SpecialAnimationTouchImageResources(javaObject, javaObject) }
+func JavaInit_NewGD0SpecialAnimationTouchImageResources(this *GD0SpecialAnimationTouchImageResources, javaSelf any) *GD0SpecialAnimationTouchImageResources {
+GD0SpecialAnimationTouchImageResources_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         var pointFactory *PointFactory = PointFactory_GetInstance(); _ = pointFactory
@@ -111,11 +120,19 @@ func (this *GD0SpecialAnimationTouchImageResources) ValidateSprites(name string,
         for index := int(0); index &lt; size; index++ {
             image = imageArray[index]
             if image.GetWidth() &gt; image.GetHeight() &amp;&amp; image.GetWidth() % image.GetHeight() != 0 {
-                this.LogUtil.Put(fmt.Sprint(NewStringMaker().Appendint(index).Append(name).Appendint(image.GetWidth()).Append(commonSeps.COLON).Appendint(image.GetHeight())), this, this.CommonStrings.PROCESS, errors.New(fmt.Sprint()))
+                this.LogUtil.Put(JavaDesktopString(NewStringMaker().Appendint(index).Append(name).Appendint(image.GetWidth()).Append(commonSeps.COLON).Appendint(image.GetHeight())), this, this.CommonStrings.PROCESS, errors.New(fmt.Sprint()))
             }
         }
 }
 
+
+var GD0SpecialAnimationTouchImageResources_classInit JavaClassInit
+func GD0SpecialAnimationTouchImageResources_EnsureInitialized() {
+GD0SpecialAnimationTouchImageResources_classInit.Ensure(func() {
+GD0SpecialAnimationTouchImageResources_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0SpecialAnimationTouchImageResources_Instance_Access() *any { GD0SpecialAnimationTouchImageResources_EnsureInitialized(); return &amp;GD0SpecialAnimationTouchImageResources_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -163,7 +180,7 @@ type GD1SpecialAnimationTouchImageResources struct {
     AnimationInterfaceFactoryInterfaceFactory *GD1SpecialAnimationResources
 }
 
-var GD1SpecialAnimationTouchImageResources_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1SpecialAnimationTouchImageResources_Instance any 
 
 func (this *GD1SpecialAnimationTouchImageResources) initFields() {
     this.ImageCopyUtil = ImageCopyUtil_GetInstance()
@@ -176,21 +193,30 @@ func (this *GD1SpecialAnimationTouchImageResources) initFields() {
 
 // throws Exception
 func GD1SpecialAnimationTouchImageResources_GetInstanceOrCreate() *GD1SpecialAnimationTouchImageResources {
-        if GD1SpecialAnimationTouchImageResources_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1SpecialAnimationTouchImageResources_Instance = NewGD1SpecialAnimationTouchImageResources()
+GD1SpecialAnimationTouchImageResources_EnsureInitialized()
+
+        if (*GD1SpecialAnimationTouchImageResources_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1SpecialAnimationTouchImageResources_Instance_Access()) = NewGD1SpecialAnimationTouchImageResources()
         }
-        return func() *GD1SpecialAnimationTouchImageResources { value := any(GD1SpecialAnimationTouchImageResources_Instance); if value == nil { var zero *GD1SpecialAnimationTouchImageResources; return zero }; return value.(*GD1SpecialAnimationTouchImageResources) }()
+        return func() *GD1SpecialAnimationTouchImageResources { value := any((*GD1SpecialAnimationTouchImageResources_Instance_Access())); if value == nil { var zero *GD1SpecialAnimationTouchImageResources; return zero }; return value.(*GD1SpecialAnimationTouchImageResources) }()
 }
 
 
 func GD1SpecialAnimationTouchImageResources_GetInstance() *GD1SpecialAnimationTouchImageResources {
-        return func() *GD1SpecialAnimationTouchImageResources { value := any(GD1SpecialAnimationTouchImageResources_Instance); if value == nil { var zero *GD1SpecialAnimationTouchImageResources; return zero }; return value.(*GD1SpecialAnimationTouchImageResources) }()
+GD1SpecialAnimationTouchImageResources_EnsureInitialized()
+
+        return func() *GD1SpecialAnimationTouchImageResources { value := any((*GD1SpecialAnimationTouchImageResources_Instance_Access())); if value == nil { var zero *GD1SpecialAnimationTouchImageResources; return zero }; return value.(*GD1SpecialAnimationTouchImageResources) }()
 }
 
 
 func NewGD1SpecialAnimationTouchImageResources() *GD1SpecialAnimationTouchImageResources {
-    this := &amp;GD1SpecialAnimationTouchImageResources{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GD1SpecialAnimationTouchImageResources)
+ return JavaInit_NewGD1SpecialAnimationTouchImageResources(javaObject, javaObject) }
+func JavaInit_NewGD1SpecialAnimationTouchImageResources(this *GD1SpecialAnimationTouchImageResources, javaSelf any) *GD1SpecialAnimationTouchImageResources {
+GD1SpecialAnimationTouchImageResources_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         this.LogUtil.PutF(this.CommonStrings.CONSTRUCTOR, this, this.CommonStrings.CONSTRUCTOR)
         var pointFactory *PointFactory = PointFactory_GetInstance(); _ = pointFactory
@@ -210,11 +236,19 @@ func (this *GD1SpecialAnimationTouchImageResources) ValidateSprites(name string,
         for index := int(0); index &lt; size; index++ {
             image = imageArray[index]
             if image.GetWidth() &gt; image.GetHeight() &amp;&amp; image.GetWidth() % image.GetHeight() != 0 {
-                this.LogUtil.Put(fmt.Sprint(NewStringMaker().Appendint(index).Append(name).Appendint(image.GetWidth()).Append(commonSeps.COLON).Appendint(image.GetHeight())), this, this.CommonStrings.PROCESS, errors.New(fmt.Sprint()))
+                this.LogUtil.Put(JavaDesktopString(NewStringMaker().Appendint(index).Append(name).Appendint(image.GetWidth()).Append(commonSeps.COLON).Appendint(image.GetHeight())), this, this.CommonStrings.PROCESS, errors.New(fmt.Sprint()))
             }
         }
 }
 
+
+var GD1SpecialAnimationTouchImageResources_classInit JavaClassInit
+func GD1SpecialAnimationTouchImageResources_EnsureInitialized() {
+GD1SpecialAnimationTouchImageResources_classInit.Ensure(func() {
+GD1SpecialAnimationTouchImageResources_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1SpecialAnimationTouchImageResources_Instance_Access() *any { GD1SpecialAnimationTouchImageResources_EnsureInitialized(); return &amp;GD1SpecialAnimationTouchImageResources_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

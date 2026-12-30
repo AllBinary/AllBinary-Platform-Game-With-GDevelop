@@ -46,21 +46,36 @@ type GDGameClientInformationInterfaceFactory struct {
     ClientInformationFactory
 }
 
-var GDGameClientInformationInterfaceFactory_Instance IClientInformationFactory = NewGDGameClientInformationInterfaceFactory()
+var GDGameClientInformationInterfaceFactory_Instance IClientInformationFactory 
 
 func NewGDGameClientInformationInterfaceFactory() *GDGameClientInformationInterfaceFactory {
-    this := &GDGameClientInformationInterfaceFactory{}
-    this.ClientInformationFactory = *NewClientInformationFactory()
+javaObject := new(GDGameClientInformationInterfaceFactory)
+ return JavaInit_NewGDGameClientInformationInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewGDGameClientInformationInterfaceFactory(this *GDGameClientInformationInterfaceFactory, javaSelf any) *GDGameClientInformationInterfaceFactory {
+GDGameClientInformationInterfaceFactory_EnsureInitialized()
+
+    
+    JavaInit_NewClientInformationFactory(&this.ClientInformationFactory, javaSelf)
     return this
 }
 
 
 func GDGameClientInformationInterfaceFactory_GetFactoryInstance() IClientInformationFactory {
-        return GDGameClientInformationInterfaceFactory_Instance
+GDGameClientInformationInterfaceFactory_EnsureInitialized()
+
+        return (*GDGameClientInformationInterfaceFactory_Instance_Access())
 }
 
 
 func (this *GDGameClientInformationInterfaceFactory) GetInstance() IClientInformation {
-        return GDGamePCClientInformation_Instance
+        return (*GDGamePCClientInformation_Instance_Access())
 }
 
+
+var GDGameClientInformationInterfaceFactory_classInit JavaClassInit
+func GDGameClientInformationInterfaceFactory_EnsureInitialized() {
+GDGameClientInformationInterfaceFactory_classInit.Ensure(func() {
+GDGameClientInformationInterfaceFactory_Instance = NewGDGameClientInformationInterfaceFactory()
+})
+}
+func GDGameClientInformationInterfaceFactory_Instance_Access() *IClientInformationFactory { GDGameClientInformationInterfaceFactory_EnsureInitialized(); return &GDGameClientInformationInterfaceFactory_Instance }

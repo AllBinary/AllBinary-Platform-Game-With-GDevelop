@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDMotionGestureEventListener struct {
+javaDesktopSelf any
+
     Initialized bool
 }
 
@@ -60,20 +62,29 @@ func (this *GDMotionGestureEventListener) GDMotionGestureEventListener_() *GDMot
     return this
 }
 
-var GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER IGDMotionGestureEventListener = NewGDMotionGestureEventListener()
+var GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER IGDMotionGestureEventListener 
 
 func (this *GDMotionGestureEventListener) initFields() {
     this.Initialized = false
 }
 
 func NewGDMotionGestureEventListener() *GDMotionGestureEventListener {
-    this := &GDMotionGestureEventListener{}
+javaObject := new(GDMotionGestureEventListener)
+ return JavaInit_NewGDMotionGestureEventListener(javaObject, javaObject) }
+func JavaInit_NewGDMotionGestureEventListener(this *GDMotionGestureEventListener, javaSelf any) *GDMotionGestureEventListener {
+this.javaDesktopSelf = javaSelf
+
+GDMotionGestureEventListener_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func (this *GDMotionGestureEventListener) OnEvent(eventObject IAllBinaryEventObject) {
+eventObject = JavaDesktopDynamic(eventObject)
+
 }
 
 
@@ -84,3 +95,14 @@ func (this *GDMotionGestureEventListener) OnMotionGestureEvent(motionGestureEven
 func (this *GDMotionGestureEventListener) OnScrolledMotionGestureEvent(motionGestureEvent *MotionGestureEvent) {
 }
 
+
+var GDMotionGestureEventListener_classInit JavaClassInit
+func GDMotionGestureEventListener_EnsureInitialized() {
+GDMotionGestureEventListener_classInit.Ensure(func() {
+GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER = NewGDMotionGestureEventListener()
+})
+}
+func GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER_Access() *IGDMotionGestureEventListener { GDMotionGestureEventListener_EnsureInitialized(); return &GDMotionGestureEventListener_NULL_GD_MOTION_GESTURE_EVENT_LISTENER }
+
+func (this *GDMotionGestureEventListener) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDMotionGestureEventListener) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

@@ -49,8 +49,11 @@ type GDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFac
 
 
 func NewGDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory() *GDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory {
-    this := &GDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory{}
-        this.GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory = *NewGDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory("Early OpenGL Image Animations")
+javaObject := new(GDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewGDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewGDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory(this *GDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory, javaSelf any) *GDGameEarlyResourcesOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory {
+    
+        JavaInit_NewGDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(&this.GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory, javaSelf, "Early OpenGL Image Animations")
     return this
 }
 

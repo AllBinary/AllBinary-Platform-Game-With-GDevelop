@@ -35,7 +35,10 @@ type GDPlatformerTrajectory struct {
 
 
 func NewGDPlatformerTrajectory() *GDPlatformerTrajectory {
-    this := &GDPlatformerTrajectory{}
+javaObject := new(GDPlatformerTrajectory)
+ return JavaInit_NewGDPlatformerTrajectory(javaObject, javaObject) }
+func JavaInit_NewGDPlatformerTrajectory(this *GDPlatformerTrajectory, javaSelf any) *GDPlatformerTrajectory {
+    
     return this
 }
 

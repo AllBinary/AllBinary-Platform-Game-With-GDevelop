@@ -74,8 +74,23 @@ func (this *GDGameGameCanvas) initFields() {
 
 
 func NewGDGameGameCanvas(abeClientInformation AbeClientInformationInterface, commandListener CommandListener, allBinaryGameLayerManager IAllBinaryGameLayerManager) *GDGameGameCanvas {
-    this := &GDGameGameCanvas{}
-        this.AllBinaryGameCanvas = *NewAllBinaryGameCanvas(commandListener, allBinaryGameLayerManager, NewBasicHighScoresFactory(abeClientInformation, GDGameSoftwareInfo_GetInstance()), NewGDGameStaticInitializerFactory(), false)
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+commandListener = JavaDesktopDynamic(commandListener)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+javaObject := new(GDGameGameCanvas)
+ return JavaInit_NewGDGameGameCanvas(javaObject, javaObject, abeClientInformation, commandListener, allBinaryGameLayerManager) }
+func JavaInit_NewGDGameGameCanvas(this *GDGameGameCanvas, javaSelf any, abeClientInformation AbeClientInformationInterface, commandListener CommandListener, allBinaryGameLayerManager IAllBinaryGameLayerManager) *GDGameGameCanvas {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
+commandListener = JavaDesktopDynamic(commandListener)
+
+allBinaryGameLayerManager = JavaDesktopDynamic(allBinaryGameLayerManager)
+
+    
+        JavaInit_NewAllBinaryGameCanvas(&this.AllBinaryGameCanvas, javaSelf, commandListener, allBinaryGameLayerManager, NewBasicHighScoresFactory(abeClientInformation, GDGameSoftwareInfo_GetInstance()), NewGDGameStaticInitializerFactory(), false)
         this.initFields()
         this.AbeClientInformation = abeClientInformation
     return this
@@ -113,6 +128,8 @@ func (this *GDGameGameCanvas) UpdateTouch() {
 // throws Exception
 // synchronized
 func (this *GDGameGameCanvas) InitConfigurable(abeClientInformation AbeClientInformationInterface) {
+abeClientInformation = JavaDesktopDynamic(abeClientInformation)
+
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
                 if recovered := recover(); recovered != nil {
@@ -128,7 +145,7 @@ func (this *GDGameGameCanvas) InitConfigurable(abeClientInformation AbeClientInf
                 GroupLayerManagerListener_GetInstance().Init(3)
                 AllBinaryVibration_Init()
                 ChangedGameFeatureListener_GetInstance().SetChanged(false)
-                if !this.IsRunning() {
+                if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
                     tryControl1 = 1; return
                 }
             } else {
@@ -153,11 +170,11 @@ func (this *GDGameGameCanvas) ThreadInit() {
             }()
             var portion int = 60; _ = portion
             this.AllBinaryGameCanvas.InitApp(this.AbeClientInformation)
-            if !this.IsRunning() {
+            if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
                 tryControl1 = 1; return
             }
             if !this.IsInitialized() {
-                if !this.IsRunning() {
+                if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
                     tryControl1 = 1; return
                 }
                 var progressCanvas IProgressCanvas = ProgressCanvasFactory_GetInstance(); _ = progressCanvas
@@ -203,12 +220,12 @@ func (this *GDGameGameCanvas) BuildGameInit(isProgress bool) {
         PrimaryPlayerQueueFactory_GetInstance().Clear()
         SecondaryPlayerQueueFactory_GetInstance().Clear()
         this.GameLayerManager.Cleanup()
-        if !this.IsRunning() {
+        if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
             return
         }
         progressCanvas.AddNormalPortion(this.Portion, "Building Game Level")
         progressCanvas.AddNormalPortion(this.Portion, "Set Background")
-        if !this.IsRunning() {
+        if !JavaDesktopDynamic[IRunnableCanvas](this).IsRunning() {
             return
         }
         this.GameLayerManager.Append(NewPlayerGameInputGameLayer(0))
@@ -236,6 +253,8 @@ func (this *GDGameGameCanvas) SetGameState(gameState *GameState) {
 
 
 func (this *GDGameGameCanvas) Draw_Java(graphics IGraphics) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.Clear(graphics)
         this.BasicSetColorUtil.SetBasicColorP(graphics, this.GameLayerManager.GetForegroundBasicColor())
         this.GameLayerManager.Paint(graphics, 0, 0)
@@ -245,8 +264,8 @@ func (this *GDGameGameCanvas) Draw_Java(graphics IGraphics) {
         this.TouchPaintable.Paint(graphics)
         this.ScreenCapture.SaveFrame()
         var halfHeight int = GameTickDisplayInfoSingleton_GetInstance().GetLastHalfHeight(); _ = halfHeight
-        graphics.DrawString(fmt.Sprint(this.GyroOrientationSensor), 0, halfHeight + 30 + 60, 0)
-        graphics.DrawString(fmt.Sprint(this.AccelerometerOrientationSensor), 0, halfHeight + 30 + 75, 0)
+        graphics.DrawString(JavaDesktopString(this.GyroOrientationSensor), 0, halfHeight + 30 + 60, 0)
+        graphics.DrawString(JavaDesktopString(this.AccelerometerOrientationSensor), 0, halfHeight + 30 + 75, 0)
         this.GetTouchPaintableP().Paint(graphics)
 }
 
@@ -269,9 +288,16 @@ type GDStartIntermissionPaintable struct {
     
 
     func NewGDStartIntermissionPaintable(outer *GDGameGameCanvas, combatGameCanvas IAllBinaryGameCanvas) *GDStartIntermissionPaintable {
-        this := &GDStartIntermissionPaintable{}
+combatGameCanvas = JavaDesktopDynamic(combatGameCanvas)
+
+javaObject := new(GDStartIntermissionPaintable)
+ return JavaInit_NewGDStartIntermissionPaintable(javaObject, javaObject, outer, combatGameCanvas) }
+func JavaInit_NewGDStartIntermissionPaintable(this *GDStartIntermissionPaintable, javaSelf any, outer *GDGameGameCanvas, combatGameCanvas IAllBinaryGameCanvas) *GDStartIntermissionPaintable {
+combatGameCanvas = JavaDesktopDynamic(combatGameCanvas)
+
+        
         this.Outer = outer
-            this.StartIntermissionPaintable = *NewStartIntermissionPaintable(combatGameCanvas, []string{StringUtil_GetInstance().EMPTY_STRING}, BasicColorFactory_GetInstance().RED, Font_GetDefaultFont())
+            JavaInit_NewStartIntermissionPaintable(&this.StartIntermissionPaintable, javaSelf, combatGameCanvas, []string{StringUtil_GetInstance().EMPTY_STRING}, BasicColorFactory_GetInstance().RED, Font_GetDefaultFont())
             this.LineYOffsetArray = []int{0}
         return this
     }

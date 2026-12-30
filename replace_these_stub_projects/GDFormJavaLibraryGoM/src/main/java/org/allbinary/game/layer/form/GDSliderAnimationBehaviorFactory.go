@@ -46,17 +46,24 @@ type GDSliderAnimationBehaviorFactory struct {
     GDAnimationBehaviorBaseFactory
 }
 
-var GDSliderAnimationBehaviorFactory_Instance *GDSliderAnimationBehaviorFactory = NewGDSliderAnimationBehaviorFactory()
+var GDSliderAnimationBehaviorFactory_Instance *GDSliderAnimationBehaviorFactory 
 
 func NewGDSliderAnimationBehaviorFactory() *GDSliderAnimationBehaviorFactory {
-    this := &GDSliderAnimationBehaviorFactory{}
-    this.GDAnimationBehaviorBaseFactory = *NewGDAnimationBehaviorBaseFactory()
+javaObject := new(GDSliderAnimationBehaviorFactory)
+ return JavaInit_NewGDSliderAnimationBehaviorFactory(javaObject, javaObject) }
+func JavaInit_NewGDSliderAnimationBehaviorFactory(this *GDSliderAnimationBehaviorFactory, javaSelf any) *GDSliderAnimationBehaviorFactory {
+GDSliderAnimationBehaviorFactory_EnsureInitialized()
+
+    
+    JavaInit_NewGDAnimationBehaviorBaseFactory(&this.GDAnimationBehaviorBaseFactory, javaSelf)
     return this
 }
 
 
 func GDSliderAnimationBehaviorFactory_GetInstance() *GDSliderAnimationBehaviorFactory {
-        return GDSliderAnimationBehaviorFactory_Instance
+GDSliderAnimationBehaviorFactory_EnsureInitialized()
+
+        return (*GDSliderAnimationBehaviorFactory_Instance_Access())
 }
 
 
@@ -64,3 +71,11 @@ func (this *GDSliderAnimationBehaviorFactory) Create() IGDAnimationBehaviorBase 
         return NewGDSliderAnimationBehavior()
 }
 
+
+var GDSliderAnimationBehaviorFactory_classInit JavaClassInit
+func GDSliderAnimationBehaviorFactory_EnsureInitialized() {
+GDSliderAnimationBehaviorFactory_classInit.Ensure(func() {
+GDSliderAnimationBehaviorFactory_Instance = NewGDSliderAnimationBehaviorFactory()
+})
+}
+func GDSliderAnimationBehaviorFactory_Instance_Access() **GDSliderAnimationBehaviorFactory { GDSliderAnimationBehaviorFactory_EnsureInitialized(); return &GDSliderAnimationBehaviorFactory_Instance }

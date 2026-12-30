@@ -47,7 +47,7 @@ type GDConditionWithGroupActions struct {
     ActionForGroupsList IBasicArrayList
 }
 
-var GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS *GDConditionWithGroupActions = NewGDConditionWithGroupActions()
+var GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS *GDConditionWithGroupActions 
 
 func (this *GDConditionWithGroupActions) initFields() {
     this.GroupWithActionsList = NewBasicArrayListD()
@@ -56,7 +56,12 @@ func (this *GDConditionWithGroupActions) initFields() {
 
 
 func NewGDConditionWithGroupActions() *GDConditionWithGroupActions {
-    this := &GDConditionWithGroupActions{}
+javaObject := new(GDConditionWithGroupActions)
+ return JavaInit_NewGDConditionWithGroupActions(javaObject, javaObject) }
+func JavaInit_NewGDConditionWithGroupActions(this *GDConditionWithGroupActions, javaSelf any) *GDConditionWithGroupActions {
+GDConditionWithGroupActions_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -68,7 +73,15 @@ func (this *GDConditionWithGroupActions) Append(stringBuilder *StringMaker) {
         stringBuilder.Appendint(size)
         stringBuilder.Append(CommonSeps_GetInstance().SPACE)
         for index := int(0); index < size; index++ {
-            stringBuilder.Append(fmt.Sprint(this.GroupWithActionsList.Get(index)))
+            stringBuilder.Append(JavaDesktopString(this.GroupWithActionsList.Get(index)))
         }
 }
 
+
+var GDConditionWithGroupActions_classInit JavaClassInit
+func GDConditionWithGroupActions_EnsureInitialized() {
+GDConditionWithGroupActions_classInit.Ensure(func() {
+GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS = NewGDConditionWithGroupActions()
+})
+}
+func GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS_Access() **GDConditionWithGroupActions { GDConditionWithGroupActions_EnsureInitialized(); return &GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS }

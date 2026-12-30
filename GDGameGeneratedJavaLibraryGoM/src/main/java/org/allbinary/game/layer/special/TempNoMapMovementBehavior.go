@@ -46,16 +46,31 @@ type TempNoMapMovementBehavior struct {
     TempMovementBehavior
 }
 
-var TempNoMapMovementBehavior_Instance *TempNoMapMovementBehavior = NewTempNoMapMovementBehavior()
+var TempNoMapMovementBehavior_Instance *TempNoMapMovementBehavior 
 
 func NewTempNoMapMovementBehavior() *TempNoMapMovementBehavior {
-    this := &TempNoMapMovementBehavior{}
-    this.TempMovementBehavior = *NewTempMovementBehavior()
+javaObject := new(TempNoMapMovementBehavior)
+ return JavaInit_NewTempNoMapMovementBehavior(javaObject, javaObject) }
+func JavaInit_NewTempNoMapMovementBehavior(this *TempNoMapMovementBehavior, javaSelf any) *TempNoMapMovementBehavior {
+TempNoMapMovementBehavior_EnsureInitialized()
+
+    
+    JavaInit_NewTempMovementBehavior(&this.TempMovementBehavior, javaSelf)
     return this
 }
 
 
 func TempNoMapMovementBehavior_GetInstance() *TempNoMapMovementBehavior {
-        return TempNoMapMovementBehavior_Instance
+TempNoMapMovementBehavior_EnsureInitialized()
+
+        return (*TempNoMapMovementBehavior_Instance_Access())
 }
 
+
+var TempNoMapMovementBehavior_classInit JavaClassInit
+func TempNoMapMovementBehavior_EnsureInitialized() {
+TempNoMapMovementBehavior_classInit.Ensure(func() {
+TempNoMapMovementBehavior_Instance = NewTempNoMapMovementBehavior()
+})
+}
+func TempNoMapMovementBehavior_Instance_Access() **TempNoMapMovementBehavior { TempNoMapMovementBehavior_EnsureInitialized(); return &TempNoMapMovementBehavior_Instance }

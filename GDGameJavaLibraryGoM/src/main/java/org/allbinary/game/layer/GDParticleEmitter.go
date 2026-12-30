@@ -100,7 +100,10 @@ func (this *GDParticleEmitter) initFields() {
 
 
 func NewGDParticleEmitter(capacity int, tank int, flow float64, autoDestroy bool, radius float64, fromAngle float64, toAngle float64, minForce float64, maxForce float64, minLife float64, maxLife float64, gravityX float64, gravityY float64, start []int, end []int, additive bool, line bool, width float64, height float64, initialSize float64, finalSize float64, resource string) *GDParticleEmitter {
-    this := &GDParticleEmitter{}
+javaObject := new(GDParticleEmitter)
+ return JavaInit_NewGDParticleEmitter(javaObject, javaObject, capacity, tank, flow, autoDestroy, radius, fromAngle, toAngle, minForce, maxForce, minLife, maxLife, gravityX, gravityY, start, end, additive, line, width, height, initialSize, finalSize, resource) }
+func JavaInit_NewGDParticleEmitter(this *GDParticleEmitter, javaSelf any, capacity int, tank int, flow float64, autoDestroy bool, radius float64, fromAngle float64, toAngle float64, minForce float64, maxForce float64, minLife float64, maxLife float64, gravityX float64, gravityY float64, start []int, end []int, additive bool, line bool, width float64, height float64, initialSize float64, finalSize float64, resource string) *GDParticleEmitter {
+    
     this.initFields()
         this.Particles = make([]*Particle, max(1, capacity))
         this.Flow = flow
@@ -214,6 +217,8 @@ func (this *GDParticleEmitter) Blend(index int, alpha int, red int, green int, b
 
 
 func (this *GDParticleEmitter) Paint(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if this.Count == 0 {
             return
         }
@@ -221,7 +226,7 @@ func (this *GDParticleEmitter) Paint(graphics IGraphics, x int, y int) {
         var top int = Integer_MAX_VALUE; _ = top
         var right int = Integer_MIN_VALUE; _ = right
         var bottom int = Integer_MIN_VALUE; _ = bottom
-        var pad int = 2 + int(math.Ceil(float64((this.Width + this.Height) * float64(max(this.InitialSize, this.InitialSize + this.SizeChange))))); _ = pad
+        var pad int = 2 + int(math.Ceil(float64((this.Width + this.Height) * max(this.InitialSize, this.InitialSize + this.SizeChange)))); _ = pad
         for i := int(0); i < this.Count; i++ {
             var p *Particle = this.Particles[i]; _ = p
             left = min(left, int(p.X) - pad)
@@ -257,9 +262,9 @@ func (this *GDParticleEmitter) Paint(graphics IGraphics, x int, y int) {
             var cy int = int(int64(math.Floor(float64(p.Y) + 0.5))) - top; _ = cy
             if this.Disk {
                 for dy := int(max(-w, -cy)); dy <= min(w, rows - 1 - cy); dy++ {
-                    var extent int = int(math.Sqrt(float64(float64(w) * float64(w) - dy * dy))); _ = extent
+                    var extent int = int(math.Sqrt(float64(float64(w) * float64(w) - float64(dy) * float64(dy)))); _ = extent
                     for dx := int(max(-extent, -cx)); dx <= min(extent, stride - 1 - cx); dx++ {
-                        this.Blend((float64(cy) + dy) * float64(stride) + float64(cx) + dx, alpha, red, green, blue)
+                        this.Blend((cy + dy) * stride + cx + dx, alpha, red, green, blue)
                     }
                 }
             } else if this.Line {
@@ -338,7 +343,10 @@ func (this *Particle) initFields() {
 }
 
 func NewParticle() *Particle {
-    this := &Particle{}
+javaObject := new(Particle)
+ return JavaInit_NewParticle(javaObject, javaObject) }
+func JavaInit_NewParticle(this *Particle, javaSelf any) *Particle {
+    
     this.initFields()
     return this
 }

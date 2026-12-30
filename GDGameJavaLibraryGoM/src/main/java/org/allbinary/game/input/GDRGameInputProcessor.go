@@ -43,6 +43,8 @@ var _ = time.Now
 var _ = unicode.IsDigit
 
 type GDRGameInputProcessor struct {
+javaDesktopSelf any
+
     GameInputProcessor
     ReleasedGameInputProcessor IGameInputProcessor
 }
@@ -53,8 +55,13 @@ func (this *GDRGameInputProcessor) initFields() {
 }
 
 func NewGDRGameInputProcessor() *GDRGameInputProcessor {
-    this := &GDRGameInputProcessor{}
-    this.GameInputProcessor = *NewGameInputProcessor()
+javaObject := new(GDRGameInputProcessor)
+ return JavaInit_NewGDRGameInputProcessor(javaObject, javaObject) }
+func JavaInit_NewGDRGameInputProcessor(this *GDRGameInputProcessor, javaSelf any) *GDRGameInputProcessor {
+this.javaDesktopSelf = javaSelf
+
+    
+    JavaInit_NewGameInputProcessor(&this.GameInputProcessor, javaSelf)
     this.initFields()
     return this
 }
@@ -62,5 +69,10 @@ func NewGDRGameInputProcessor() *GDRGameInputProcessor {
 
 // throws Exception
 func (this *GDRGameInputProcessor) ProcessReleasedEvent(allbinaryLayerManager IAllBinaryLayerManager, gameKeyEvent *GameKeyEvent) {
+allbinaryLayerManager = JavaDesktopDynamic(allbinaryLayerManager)
+
 }
 
+
+func (this *GDRGameInputProcessor) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDRGameInputProcessor) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

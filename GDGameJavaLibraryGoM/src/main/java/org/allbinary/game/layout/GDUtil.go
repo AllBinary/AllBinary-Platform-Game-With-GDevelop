@@ -57,7 +57,7 @@ type GDUtil struct {
     FStringMaker *StringMaker
 }
 
-var GDUtil_Instance *GDUtil = NewGDUtil()
+var GDUtil_Instance *GDUtil 
 
 func (this *GDUtil) initFields() {
     this.CommonSeps = CommonSeps_GetInstance()
@@ -75,14 +75,21 @@ func (this *GDUtil) initFields() {
 }
 
 func NewGDUtil() *GDUtil {
-    this := &GDUtil{}
+javaObject := new(GDUtil)
+ return JavaInit_NewGDUtil(javaObject, javaObject) }
+func JavaInit_NewGDUtil(this *GDUtil, javaSelf any) *GDUtil {
+GDUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDUtil_GetInstance() *GDUtil {
-        return GDUtil_Instance
+GDUtil_EnsureInitialized()
+
+        return (*GDUtil_Instance_Access())
 }
 
 
@@ -411,10 +418,10 @@ func (this *GDUtil) RandomWithStep_2(min_ int, max_ int, step int) int {
         if max_ <= min_ {
             return min_
         }
-        var stride int64 = max(1, step); _ = stride
+        var stride int64 = int64(max(1, step)); _ = stride
         var choices int64 = (int64(max_) - int64(min_)) / stride + 1; _ = choices
         if choices <= int64(Integer_MAX_VALUE) {
-            return int((min_ + this.Random(int(choices) - 1).(int) * stride))
+            return int((int64(min_) + int64(this.Random(int(choices) - 1).(int)) * stride))
         }
         return int((int64(min_) + int64((rand.Float64() * float64(choices))) * stride))
 }
@@ -516,7 +523,7 @@ func (this *GDUtil) VariableString(args ...any) any {
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
             return this.VariableString_1(Java_Arg[string](args[0]))
         }
-        if len(args) == 1 && Java_IsArg[any](args[0], pass) {
+        if len(args) == 1 && pass > 0 && Java_IsArg[any](args[0], pass) {
             return this.VariableString_2(Java_Arg[any](args[0]))
         }
         if len(args) == 1 && Java_IsArg[int](args[0], pass) {
@@ -528,7 +535,7 @@ func (this *GDUtil) VariableString(args ...any) any {
 
 
 func (this *GDUtil) VariableString_2(anyType any) string {
-        return fmt.Sprint(anyType)
+        return JavaDesktopString(anyType)
 }
 
 
@@ -600,7 +607,7 @@ func (this *GDUtil) GlobalVariable_4(value int) int {
 
 
 func (this *GDUtil) GlobalVariableString_1(value int) string {
-        return fmt.Sprint(value)
+        return JavaDesktopString(value)
 }
 
 // Java overloads of GDUtil.GlobalVariableString
@@ -621,7 +628,7 @@ func (this *GDUtil) GlobalVariableString(args ...any) string {
 
 
 func (this *GDUtil) GlobalVariableString_2(value int64) string {
-        return fmt.Sprint(value)
+        return JavaDesktopString(value)
 }
 
 
@@ -683,12 +690,12 @@ func (this *GDUtil) GlobalVarToJSON(args ...any) string {
 
 
 func (this *GDUtil) GlobalVarToJSON_2(value int) string {
-        return fmt.Sprint(value)
+        return JavaDesktopString(value)
 }
 
 
 func (this *GDUtil) GlobalVarToJSON_3(value int64) string {
-        return fmt.Sprint(value)
+        return JavaDesktopString(value)
 }
 
 
@@ -727,12 +734,12 @@ func (this *GDUtil) ToJSON_2(value string) string {
 
 
 func (this *GDUtil) ToJSON_3(value int) string {
-        return fmt.Sprint(value)
+        return JavaDesktopString(value)
 }
 
 
 func (this *GDUtil) ToJSON_4(value int64) string {
-        return fmt.Sprint(value)
+        return JavaDesktopString(value)
 }
 
 
@@ -928,6 +935,8 @@ func (this *GDUtil) CameraHeight_2(layer string, camera int) int {
 
 
 func (this *GDUtil) TimerElapsedTime(timeDelayHelper ITimeDelayHelper) int64 {
+timeDelayHelper = JavaDesktopDynamic(timeDelayHelper)
+
         return timeDelayHelper.GetElapsed(this.GlobalsGameTickTimeDelayHelper.LastStartTime) / 1000
 }
 
@@ -1181,21 +1190,21 @@ func (this *GDUtil) Time(field string) int64 {
             case "timestamp":
                 return now.GetTime()
             case "hour":
-                return now.GetHours()
+                return int64(now.GetHours())
             case "min":
-                return now.GetMinutes()
+                return int64(now.GetMinutes())
             case "sec":
-                return now.GetSeconds()
+                return int64(now.GetSeconds())
             case "mday":
-                return now.GetDate()
+                return int64(now.GetDate())
             case "mon":
-                return now.GetMonth()
+                return int64(now.GetMonth())
             case "year":
-                return now.GetYear()
+                return int64(now.GetYear())
             case "wday":
-                return now.GetDay()
+                return int64(now.GetDay())
             case "yday":
-                return (now.GetTime() - NewDate(now.GetYear(), 0, 0).GetTime()) / 86400000
+                return (now.GetTime() - Java_DesktopDate(now.GetYear(), 0, 0).GetTime()) / 86400000
             default:
                 return 0
         }
@@ -1330,7 +1339,7 @@ func (this *GDUtil) ToString(args ...any) string {
 
 func (this *GDUtil) ToString_2(value int) string {
         if this.Abs(value).(int) > 499 {
-            return fmt.Sprint(value)
+            return JavaDesktopString(value)
         } else {
             return this.SmallIntegerSingletonFactory.GetString(value)
         }
@@ -1339,12 +1348,12 @@ func (this *GDUtil) ToString_2(value int) string {
 
 
 func (this *GDUtil) ToString_3(value int64) string {
-        return fmt.Sprint(value)
+        return JavaDesktopString(value)
 }
 
 
 func (this *GDUtil) LargeNumberToString_1(value int64) string {
-        return fmt.Sprint(value)
+        return JavaDesktopString(value)
 }
 
 // Java overloads of GDUtil.LargeNumberToString
@@ -1362,13 +1371,13 @@ func (this *GDUtil) LargeNumberToString(args ...any) string {
 
 
 func (this *GDUtil) LargeNumberToString_2(value float32) string {
-        return fmt.Sprint(int64(value))
+        return JavaDesktopString(int64(value))
 }
 
 
 func (this *GDUtil) ToString_4(value float32) string {
         this.FStringMaker.Delete(0, this.FStringMaker.Length())
-        return fmt.Sprint(this.FStringMaker.Appendfloat(value))
+        return JavaDesktopString(this.FStringMaker.Appendfloat(value))
 }
 
 
@@ -1376,3 +1385,11 @@ func (this *GDUtil) ToNotString(value int) int {
         return value
 }
 
+
+var GDUtil_classInit JavaClassInit
+func GDUtil_EnsureInitialized() {
+GDUtil_classInit.Ensure(func() {
+GDUtil_Instance = NewGDUtil()
+})
+}
+func GDUtil_Instance_Access() **GDUtil { GDUtil_EnsureInitialized(); return &GDUtil_Instance }

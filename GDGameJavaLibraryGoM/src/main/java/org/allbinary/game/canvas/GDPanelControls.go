@@ -41,19 +41,24 @@ func (this *GDPanelControls) initFields() {
 }
 
 func NewGDPanelControls() *GDPanelControls {
-    this := &GDPanelControls{}
+javaObject := new(GDPanelControls)
+ return JavaInit_NewGDPanelControls(javaObject, javaObject) }
+func JavaInit_NewGDPanelControls(this *GDPanelControls, javaSelf any) *GDPanelControls {
+    
     this.initFields()
     return this
 }
 
 
 func (this *GDPanelControls) Update(state *GDInstructionState, sliders IBasicArrayList, min_ float64, max_ float64, step float64, initial float64) {
+sliders = JavaDesktopDynamic(sliders)
+
         for i := int(0); i < sliders.Size(); i++ {
             var slider IGDGameLayer = func() IGDGameLayer { value := any(sliders.Get(i)); if value == nil { var zero IGDGameLayer; return zero }; return value.(IGDGameLayer) }(); _ = slider
             if !this.Values.ContainsKey(slider) {
                 var range_ *Range = NewRange(min_, max_, step); _ = range_
                 this.Values.Put(slider, range_)
-                range_.Assign(slider, func() any { if this.Pending.ContainsKey(slider) { return this.Pending.Remove(slider) }; return initial }())
+                range_.Assign(slider, func() float64 { if this.Pending.ContainsKey(slider) { return this.Pending.Remove(slider) }; return initial }())
             }
             var range_ *Range = Java_CollectionValue[*Range](this.Values.Get(slider)); _ = range_
             if !state.Enabled(slider, "PanelSpriteSlider") {
@@ -74,6 +79,8 @@ func (this *GDPanelControls) Update(state *GDInstructionState, sliders IBasicArr
 
 
 func (this *GDPanelControls) Set(layer IGDGameLayer, value float64) {
+layer = JavaDesktopDynamic(layer)
+
         if this.Values.ContainsKey(layer) {
             this.Values.Get(layer).Assign(layer, value)
         } else {
@@ -83,7 +90,9 @@ func (this *GDPanelControls) Set(layer IGDGameLayer, value float64) {
 
 
 func (this *GDPanelControls) Get(layer IGDGameLayer) float64 {
-        return func() float64 { if this.Values.ContainsKey(layer) { return this.Values.Get(layer).Value }; return layer.Value() }()
+layer = JavaDesktopDynamic(layer)
+
+        return func() float64 { if this.Values.ContainsKey(layer) { return this.Values.Get(layer).Value }; return float64(layer.Value()) }()
 }
 
 
@@ -111,7 +120,10 @@ func (this *Range) initFields() {
     
 
     func NewRange(min_ float64, max_ float64, step float64) *Range {
-        this := &Range{}
+javaObject := new(Range)
+ return JavaInit_NewRange(javaObject, javaObject, min_, max_, step) }
+func JavaInit_NewRange(this *Range, javaSelf any, min_ float64, max_ float64, step float64) *Range {
+        
         this.initFields()
             this.Min = min_
             this.Max = max_
@@ -121,7 +133,9 @@ func (this *Range) initFields() {
     
 
     func (this *Range) Assign(layer IGDGameLayer, input float64) {
-            var normalized float64 = func() float64 { if this.Step > 0.0 { return this.Min + int64(math.Floor(float64((input - this.Min) / this.Step) + 0.5)) * this.Step }; return input }(); _ = normalized
+layer = JavaDesktopDynamic(layer)
+
+            var normalized float64 = func() float64 { if this.Step > 0.0 { return this.Min + float64(int64(math.Floor(float64((input - this.Min) / this.Step) + 0.5))) * this.Step }; return input }(); _ = normalized
             this.Value = max(this.Min, min(this.Max, normalized))
             this.Percent = func() int { if this.Max > this.Min { return int(int64(math.Floor(float64((this.Value - this.Min) * 100.0 / (this.Max - this.Min)) + 0.5))) }; return 0 }()
             layer.SetValue(this.Percent)

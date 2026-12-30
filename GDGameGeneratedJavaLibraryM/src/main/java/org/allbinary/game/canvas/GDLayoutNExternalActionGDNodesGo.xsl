@@ -83,7 +83,7 @@ type GD0ExternalAction0GDNodes struct {
     ScaleTouchButtons float32
 }
 
-var GD0ExternalAction0GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0ExternalAction0GDNodes_Instance any 
 
 func (this *GD0ExternalAction0GDNodes) initFields() {
     this.StringUtil = StringUtil_GetInstance()
@@ -105,26 +105,41 @@ func (this *GD0ExternalAction0GDNodes) initFields() {
     this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
     this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
     this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-    this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+    this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
     this.Scale = GD0LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = 1.0
 }
 
 func NewGD0ExternalAction0GDNodes() *GD0ExternalAction0GDNodes {
-    this := &amp;GD0ExternalAction0GDNodes{}
+javaObject := new(GD0ExternalAction0GDNodes)
+ return JavaInit_NewGD0ExternalAction0GDNodes(javaObject, javaObject) }
+func JavaInit_NewGD0ExternalAction0GDNodes(this *GD0ExternalAction0GDNodes, javaSelf any) *GD0ExternalAction0GDNodes {
+GD0ExternalAction0GDNodes_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GD0ExternalAction0GDNodes_GetInstance() *GD0ExternalAction0GDNodes {
-        if GD0ExternalAction0GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0ExternalAction0GDNodes_Instance = NewGD0ExternalAction0GDNodes()
+GD0ExternalAction0GDNodes_EnsureInitialized()
+
+        if (*GD0ExternalAction0GDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0ExternalAction0GDNodes_Instance_Access()) = NewGD0ExternalAction0GDNodes()
         }
-        return func() *GD0ExternalAction0GDNodes { value := any(GD0ExternalAction0GDNodes_Instance); if value == nil { var zero *GD0ExternalAction0GDNodes; return zero }; return value.(*GD0ExternalAction0GDNodes) }()
+        return func() *GD0ExternalAction0GDNodes { value := any((*GD0ExternalAction0GDNodes_Instance_Access())); if value == nil { var zero *GD0ExternalAction0GDNodes; return zero }; return value.(*GD0ExternalAction0GDNodes) }()
 }
 
+
+var GD0ExternalAction0GDNodes_classInit JavaClassInit
+func GD0ExternalAction0GDNodes_EnsureInitialized() {
+GD0ExternalAction0GDNodes_classInit.Ensure(func() {
+GD0ExternalAction0GDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0ExternalAction0GDNodes_Instance_Access() *any { GD0ExternalAction0GDNodes_EnsureInitialized(); return &amp;GD0ExternalAction0GDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -189,7 +204,7 @@ type GD0ExternalAction1GDNodes struct {
     ScaleTouchButtons float32
 }
 
-var GD0ExternalAction1GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0ExternalAction1GDNodes_Instance any 
 
 func (this *GD0ExternalAction1GDNodes) initFields() {
     this.StringUtil = StringUtil_GetInstance()
@@ -211,26 +226,41 @@ func (this *GD0ExternalAction1GDNodes) initFields() {
     this.GdObjectsFactory = GD0GDObjectsFactory_GetInstance()
     this.ImageResources = GD0SpecialAnimationImageResources_GetInstance()
     this.Resources = GD0SpecialAnimationGDResources_GetInstance()
-    this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+    this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
     this.Scale = GD0LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = 1.0
 }
 
 func NewGD0ExternalAction1GDNodes() *GD0ExternalAction1GDNodes {
-    this := &amp;GD0ExternalAction1GDNodes{}
+javaObject := new(GD0ExternalAction1GDNodes)
+ return JavaInit_NewGD0ExternalAction1GDNodes(javaObject, javaObject) }
+func JavaInit_NewGD0ExternalAction1GDNodes(this *GD0ExternalAction1GDNodes, javaSelf any) *GD0ExternalAction1GDNodes {
+GD0ExternalAction1GDNodes_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GD0ExternalAction1GDNodes_GetInstance() *GD0ExternalAction1GDNodes {
-        if GD0ExternalAction1GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0ExternalAction1GDNodes_Instance = NewGD0ExternalAction1GDNodes()
+GD0ExternalAction1GDNodes_EnsureInitialized()
+
+        if (*GD0ExternalAction1GDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0ExternalAction1GDNodes_Instance_Access()) = NewGD0ExternalAction1GDNodes()
         }
-        return func() *GD0ExternalAction1GDNodes { value := any(GD0ExternalAction1GDNodes_Instance); if value == nil { var zero *GD0ExternalAction1GDNodes; return zero }; return value.(*GD0ExternalAction1GDNodes) }()
+        return func() *GD0ExternalAction1GDNodes { value := any((*GD0ExternalAction1GDNodes_Instance_Access())); if value == nil { var zero *GD0ExternalAction1GDNodes; return zero }; return value.(*GD0ExternalAction1GDNodes) }()
 }
 
+
+var GD0ExternalAction1GDNodes_classInit JavaClassInit
+func GD0ExternalAction1GDNodes_EnsureInitialized() {
+GD0ExternalAction1GDNodes_classInit.Ensure(func() {
+GD0ExternalAction1GDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0ExternalAction1GDNodes_Instance_Access() *any { GD0ExternalAction1GDNodes_EnsureInitialized(); return &amp;GD0ExternalAction1GDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -295,7 +325,7 @@ type GD1ExternalAction0GDNodes struct {
     ScaleTouchButtons float32
 }
 
-var GD1ExternalAction0GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1ExternalAction0GDNodes_Instance any 
 
 func (this *GD1ExternalAction0GDNodes) initFields() {
     this.StringUtil = StringUtil_GetInstance()
@@ -317,26 +347,41 @@ func (this *GD1ExternalAction0GDNodes) initFields() {
     this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
     this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
     this.Resources = GD1SpecialAnimationGDResources_GetInstance()
-    this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+    this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
     this.Scale = GD1LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0)
 }
 
 func NewGD1ExternalAction0GDNodes() *GD1ExternalAction0GDNodes {
-    this := &amp;GD1ExternalAction0GDNodes{}
+javaObject := new(GD1ExternalAction0GDNodes)
+ return JavaInit_NewGD1ExternalAction0GDNodes(javaObject, javaObject) }
+func JavaInit_NewGD1ExternalAction0GDNodes(this *GD1ExternalAction0GDNodes, javaSelf any) *GD1ExternalAction0GDNodes {
+GD1ExternalAction0GDNodes_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GD1ExternalAction0GDNodes_GetInstance() *GD1ExternalAction0GDNodes {
-        if GD1ExternalAction0GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1ExternalAction0GDNodes_Instance = NewGD1ExternalAction0GDNodes()
+GD1ExternalAction0GDNodes_EnsureInitialized()
+
+        if (*GD1ExternalAction0GDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1ExternalAction0GDNodes_Instance_Access()) = NewGD1ExternalAction0GDNodes()
         }
-        return func() *GD1ExternalAction0GDNodes { value := any(GD1ExternalAction0GDNodes_Instance); if value == nil { var zero *GD1ExternalAction0GDNodes; return zero }; return value.(*GD1ExternalAction0GDNodes) }()
+        return func() *GD1ExternalAction0GDNodes { value := any((*GD1ExternalAction0GDNodes_Instance_Access())); if value == nil { var zero *GD1ExternalAction0GDNodes; return zero }; return value.(*GD1ExternalAction0GDNodes) }()
 }
 
+
+var GD1ExternalAction0GDNodes_classInit JavaClassInit
+func GD1ExternalAction0GDNodes_EnsureInitialized() {
+GD1ExternalAction0GDNodes_classInit.Ensure(func() {
+GD1ExternalAction0GDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1ExternalAction0GDNodes_Instance_Access() *any { GD1ExternalAction0GDNodes_EnsureInitialized(); return &amp;GD1ExternalAction0GDNodes_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -401,7 +446,7 @@ type GD1ExternalAction1GDNodes struct {
     ScaleTouchButtons float32
 }
 
-var GD1ExternalAction1GDNodes_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD1ExternalAction1GDNodes_Instance any 
 
 func (this *GD1ExternalAction1GDNodes) initFields() {
     this.StringUtil = StringUtil_GetInstance()
@@ -423,26 +468,41 @@ func (this *GD1ExternalAction1GDNodes) initFields() {
     this.GdObjectsFactory = GD1GDObjectsFactory_GetInstance()
     this.ImageResources = GD1SpecialAnimationImageResources_GetInstance()
     this.Resources = GD1SpecialAnimationGDResources_GetInstance()
-    this.AbeClientInformation = func() AbeClientInformationInterface { value := any(GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
+    this.AbeClientInformation = func() AbeClientInformationInterface { value := any((*GDGameSoftwareInfo_TEMP_HACK_CLIENT_INFORMATION_Access())); if value == nil { var zero AbeClientInformationInterface; return zero }; return value.(AbeClientInformationInterface) }()
     this.Scale = GD1LayoutUtil_GetInstance().Scale
     this.HalfScale = (this.Scale) / 2.0
     this.ScaleTouchButtons = GDConfig_GetInstance().GetGameScale(1.0, 1.0, 1.0)
 }
 
 func NewGD1ExternalAction1GDNodes() *GD1ExternalAction1GDNodes {
-    this := &amp;GD1ExternalAction1GDNodes{}
+javaObject := new(GD1ExternalAction1GDNodes)
+ return JavaInit_NewGD1ExternalAction1GDNodes(javaObject, javaObject) }
+func JavaInit_NewGD1ExternalAction1GDNodes(this *GD1ExternalAction1GDNodes, javaSelf any) *GD1ExternalAction1GDNodes {
+GD1ExternalAction1GDNodes_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GD1ExternalAction1GDNodes_GetInstance() *GD1ExternalAction1GDNodes {
-        if GD1ExternalAction1GDNodes_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD1ExternalAction1GDNodes_Instance = NewGD1ExternalAction1GDNodes()
+GD1ExternalAction1GDNodes_EnsureInitialized()
+
+        if (*GD1ExternalAction1GDNodes_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD1ExternalAction1GDNodes_Instance_Access()) = NewGD1ExternalAction1GDNodes()
         }
-        return func() *GD1ExternalAction1GDNodes { value := any(GD1ExternalAction1GDNodes_Instance); if value == nil { var zero *GD1ExternalAction1GDNodes; return zero }; return value.(*GD1ExternalAction1GDNodes) }()
+        return func() *GD1ExternalAction1GDNodes { value := any((*GD1ExternalAction1GDNodes_Instance_Access())); if value == nil { var zero *GD1ExternalAction1GDNodes; return zero }; return value.(*GD1ExternalAction1GDNodes) }()
 }
 
+
+var GD1ExternalAction1GDNodes_classInit JavaClassInit
+func GD1ExternalAction1GDNodes_EnsureInitialized() {
+GD1ExternalAction1GDNodes_classInit.Ensure(func() {
+GD1ExternalAction1GDNodes_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD1ExternalAction1GDNodes_Instance_Access() *any { GD1ExternalAction1GDNodes_EnsureInitialized(); return &amp;GD1ExternalAction1GDNodes_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

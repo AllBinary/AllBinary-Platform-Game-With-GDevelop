@@ -46,22 +46,41 @@ type DraggableBehavior struct {
     GDBehavior
 }
 
-var DraggableBehavior_Instance *DraggableBehavior = NewDraggableBehavior()
+var DraggableBehavior_Instance *DraggableBehavior 
 
 
 func DraggableBehavior_GetInstance() *DraggableBehavior {
-        return DraggableBehavior_Instance
+DraggableBehavior_EnsureInitialized()
+
+        return (*DraggableBehavior_Instance_Access())
 }
 
 
 func NewDraggableBehavior() *DraggableBehavior {
-    this := &DraggableBehavior{}
-    this.GDBehavior = *NewGDBehavior()
+javaObject := new(DraggableBehavior)
+ return JavaInit_NewDraggableBehavior(javaObject, javaObject) }
+func JavaInit_NewDraggableBehavior(this *DraggableBehavior, javaSelf any) *DraggableBehavior {
+DraggableBehavior_EnsureInitialized()
+
+    
+    JavaInit_NewGDBehavior(&this.GDBehavior, javaSelf)
     return this
 }
 
 
 func (this *DraggableBehavior) Process(gameLayerList IBasicArrayList, index int, graphics IGraphics) bool {
+gameLayerList = JavaDesktopDynamic(gameLayerList)
+
+graphics = JavaDesktopDynamic(graphics)
+
         return false
 }
 
+
+var DraggableBehavior_classInit JavaClassInit
+func DraggableBehavior_EnsureInitialized() {
+DraggableBehavior_classInit.Ensure(func() {
+DraggableBehavior_Instance = NewDraggableBehavior()
+})
+}
+func DraggableBehavior_Instance_Access() **DraggableBehavior { DraggableBehavior_EnsureInitialized(); return &DraggableBehavior_Instance }

@@ -61,7 +61,7 @@ type GDExtensionGDNodes struct {
     GdNodeStatsFactory IBaseGDNodeStats
 }
 
-var GDExtensionGDNodes_Instance *GDExtensionGDNodes = NewGDExtensionGDNodes()
+var GDExtensionGDNodes_Instance *GDExtensionGDNodes 
 
 func (this *GDExtensionGDNodes) initFields() {
     this.StringUtil = StringUtil_GetInstance()
@@ -74,13 +74,20 @@ func (this *GDExtensionGDNodes) initFields() {
 
 
 func GDExtensionGDNodes_GetInstance() *GDExtensionGDNodes {
-        return GDExtensionGDNodes_Instance
+GDExtensionGDNodes_EnsureInitialized()
+
+        return (*GDExtensionGDNodes_Instance_Access())
 }
 
 
 func NewGDExtensionGDNodes() *GDExtensionGDNodes {
-    this := &amp;GDExtensionGDNodes{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GDExtensionGDNodes)
+ return JavaInit_NewGDExtensionGDNodes(javaObject, javaObject) }
+func JavaInit_NewGDExtensionGDNodes(this *GDExtensionGDNodes, javaSelf any) *GDExtensionGDNodes {
+GDExtensionGDNodes_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
         this.initFields()
         if tryControl1 := func() (tryControl1 int) {
             defer func() {
@@ -140,6 +147,14 @@ func (this *GDExtensionGDNodes) GetArgumentAsNumber(value int) int {
         return value
 }
 
+
+var GDExtensionGDNodes_classInit JavaClassInit
+func GDExtensionGDNodes_EnsureInitialized() {
+GDExtensionGDNodes_classInit.Ensure(func() {
+GDExtensionGDNodes_Instance = NewGDExtensionGDNodes()
+})
+}
+func GDExtensionGDNodes_Instance_Access() **GDExtensionGDNodes { GDExtensionGDNodes_EnsureInitialized(); return &amp;GDExtensionGDNodes_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

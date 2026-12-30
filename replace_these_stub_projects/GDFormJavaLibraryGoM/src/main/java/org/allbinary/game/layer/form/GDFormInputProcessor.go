@@ -45,20 +45,29 @@ var _ = unicode.IsDigit
 type GDFormInputProcessor struct {
 }
 
-var GDFormInputProcessor_Instance *GDFormInputProcessor = NewGDFormInputProcessor()
+var GDFormInputProcessor_Instance *GDFormInputProcessor 
 
 func NewGDFormInputProcessor() *GDFormInputProcessor {
-    this := &GDFormInputProcessor{}
+javaObject := new(GDFormInputProcessor)
+ return JavaInit_NewGDFormInputProcessor(javaObject, javaObject) }
+func JavaInit_NewGDFormInputProcessor(this *GDFormInputProcessor, javaSelf any) *GDFormInputProcessor {
+GDFormInputProcessor_EnsureInitialized()
+
+    
     return this
 }
 
 
 func GDFormInputProcessor_GetInstance() *GDFormInputProcessor {
-        return GDFormInputProcessor_Instance
+GDFormInputProcessor_EnsureInitialized()
+
+        return (*GDFormInputProcessor_Instance_Access())
 }
 
 
 func (this *GDFormInputProcessor) Append(gdFormInput IGDFormInput) {
+gdFormInput = JavaDesktopDynamic(gdFormInput)
+
 }
 
 
@@ -73,3 +82,11 @@ func (this *GDFormInputProcessor) Close() {
 func (this *GDFormInputProcessor) Reset() {
 }
 
+
+var GDFormInputProcessor_classInit JavaClassInit
+func GDFormInputProcessor_EnsureInitialized() {
+GDFormInputProcessor_classInit.Ensure(func() {
+GDFormInputProcessor_Instance = NewGDFormInputProcessor()
+})
+}
+func GDFormInputProcessor_Instance_Access() **GDFormInputProcessor { GDFormInputProcessor_EnsureInitialized(); return &GDFormInputProcessor_Instance }

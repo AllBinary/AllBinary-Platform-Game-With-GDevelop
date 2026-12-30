@@ -52,7 +52,10 @@ func (this *GDSceneSave) initFields() {
 }
 
 func NewGDSceneSave() *GDSceneSave {
-    this := &GDSceneSave{}
+javaObject := new(GDSceneSave)
+ return JavaInit_NewGDSceneSave(javaObject, javaObject) }
+func JavaInit_NewGDSceneSave(this *GDSceneSave, javaSelf any) *GDSceneSave {
+    
     this.initFields()
     return this
 }
@@ -93,7 +96,19 @@ func (this *GDSceneSave) Allowed(variable string, profile string) bool {
 
 // throws Exception
 func (this *GDSceneSave) Variables(vars *GDInstructionVariables, scope any, names *ArrayList, profile string, data *JSONObject, save bool) {
-        /* Otherwise - statement - ForEachStmt */
+        for name := range Java_DesktopRange[string](names) { _ = name;
+            if !this.Allowed(name, profile) {
+                continue
+            }
+            if save {
+                var value any = vars.Get(scope, name); _ = value
+                if Java_IsNumber(value) || func() bool { _, ok := any(value).(string); return ok }() || func() bool { _, ok := any(value).(bool); return ok }() {
+                    data.Put(name, value)
+                }
+            } else if data.Has(name) {
+                vars.Set(scope, name, data.Get(name))
+            }
+        }
 }
 
 
@@ -149,6 +164,12 @@ func GDSceneSave_Restore(state *GDInstructionState, factory *GDExtensionObjectLi
 
 
 func (this *GDSceneSave) Run(state *GDInstructionState, scene IGDSceneGlobals, globals IGDGlobals, definition *Definition, slot string, profile string, save bool, client AbeClientInformationInterface) bool {
+client = JavaDesktopDynamic(client)
+
+scene = JavaDesktopDynamic(scene)
+
+globals = JavaDesktopDynamic(globals)
+
         var name string = "GDState_" + strings.ReplaceAll(strings.ReplaceAll(slot, string('/'), string('_')), string('\\'), string('_')); _ = name
         if tryControl1, tryResult1 := func() (tryControl1 int, tryResult1 bool) {
             defer func() {
@@ -174,7 +195,17 @@ func (this *GDSceneSave) Run(state *GDInstructionState, scene IGDSceneGlobals, g
             this.Variables(state.Variables, globals, definition.Globals, profile, data.GetJSONObject("globals"), save)
             this.Variables(state.Variables, scene, definition.Locals, profile, data.GetJSONObject("scene"), save)
             var sprites *JSONObject = data.GetJSONObject("sprites"); _ = sprites
-            /* Otherwise - statement - ForEachStmt */
+            for type_ := range Java_DesktopRange[string](definition.Types.KeySet()) { _ = type_;
+                if !definition.Profiles.Get(type_).Allows(profile) {
+                    continue
+                }
+                var factory *GDExtensionObjectList = Java_CollectionValue[*GDExtensionObjectList](definition.Types.Get(type_)); _ = factory
+                if save {
+                    sprites.Put(type_, GDSceneSave_Capture(factory))
+                } else if sprites.Has(type_) {
+                    GDSceneSave_Restore(state, factory, sprites.GetJSONArray(type_))
+                }
+            }
             if save {
                 state.StoreValue(name, NewJSONObject(), "snapshot", data, client)
                 this.LastSave = state.SceneTime()
@@ -208,7 +239,10 @@ func (this *Profiles) initFields() {
     
 
     func NewProfiles(standard bool, names string) *Profiles {
-        this := &Profiles{}
+javaObject := new(Profiles)
+ return JavaInit_NewProfiles(javaObject, javaObject, standard, names) }
+func JavaInit_NewProfiles(this *Profiles, javaSelf any, standard bool, names string) *Profiles {
+        
         this.initFields()
             this.Standard = standard
             this.Names = strings.Split(names, ",")
@@ -217,7 +251,20 @@ func (this *Profiles) initFields() {
     
 
     func (this *Profiles) Allows(profile string) bool {
-            /* Otherwise - statement - ForEachStmt */
+            for candidate := range Java_DesktopRange[string](strings.Split(profile, ",")) { _ = candidate;
+                var value string = strings.TrimSpace(candidate); _ = value
+                if ((len(value) == 0) || (GDSceneSave_DEFAULT == value)) && this.Standard {
+                    return true
+                }
+                if (len(value) == 0) {
+                    continue
+                }
+                for name := range Java_DesktopRange[string](this.Names) { _ = name;
+                    if (value == strings.TrimSpace(name)) {
+                        return true
+                    }
+                }
+            }
             return false
     }
 
@@ -237,7 +284,10 @@ func (this *Definition) initFields() {
 }
 
 func NewDefinition() *Definition {
-    this := &Definition{}
+javaObject := new(Definition)
+ return JavaInit_NewDefinition(javaObject, javaObject) }
+func JavaInit_NewDefinition(this *Definition, javaSelf any) *Definition {
+    
     this.initFields()
     return this
 }

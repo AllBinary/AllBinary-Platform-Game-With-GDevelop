@@ -50,7 +50,7 @@ type GDWorldImage struct {
     LastTint int
 }
 
-var GDWorldImage_Loader *Source = NewSource()
+var GDWorldImage_Loader *Source 
 
 func (this *GDWorldImage) initFields() {
     
@@ -77,7 +77,7 @@ func (this *GDWorldImage) initFields() {
 // synchronized
 func (this *GDWorldImage) SetFrame(pixels []int) {
         if len(pixels) != this.Width * this.Height {
-            panic(errors.New(fmt.Sprint("Incorrect frame dimensions")))
+            panic(errors.New(JavaDesktopString("Incorrect frame dimensions")))
         }
         if len(this.Original) != len(pixels) {
             this.Original = make([]int, len(pixels))
@@ -89,13 +89,17 @@ func (this *GDWorldImage) SetFrame(pixels []int) {
 
 
 func GDWorldImage_Install(loader *Source) {
-        GDWorldImage_Loader = loader
+GDWorldImage_EnsureInitialized()
+
+        (*GDWorldImage_Loader_Access()) = loader
 }
 
 
 // throws Exception
 func GDWorldImage_Load(resource string) IImage {
-        return GDWorldImage_Loader.Load(resource)
+GDWorldImage_EnsureInitialized()
+
+        return (*GDWorldImage_Loader_Access()).Load(resource)
 }
 
 
@@ -103,18 +107,28 @@ func GDWorldImage_Load(resource string) IImage {
 
 // Java overloads of new GDWorldImage
 func NewGDWorldImage(args ...any) *GDWorldImage {
+javaObject := new(GDWorldImage)
+ return JavaInit_NewGDWorldImage(javaObject, javaObject, args...) }
+func JavaInit_NewGDWorldImage(this *GDWorldImage, javaSelf any, args ...any) *GDWorldImage {
+GDWorldImage_EnsureInitialized()
+
     for pass := 0; pass < 2; pass++ {
         if len(args) == 1 && Java_IsArg[string](args[0], pass) {
-            return NewGDWorldImage_1(Java_Arg[string](args[0]))
+            return JavaInit_NewGDWorldImage_1(this, javaSelf, Java_Arg[string](args[0]))
         }
         if len(args) == 1 && Java_IsArg[IImage](args[0], pass) {
-            return NewGDWorldImage_2(Java_Arg[IImage](args[0]))
+            return JavaInit_NewGDWorldImage_2(this, javaSelf, Java_Arg[IImage](args[0]))
         }
     }
     panic("No Java overload of new GDWorldImage for the arguments")
 }
 func NewGDWorldImage_1(resource string) *GDWorldImage {
-    this := &GDWorldImage{}
+javaObject := new(GDWorldImage)
+ return JavaInit_NewGDWorldImage_1(javaObject, javaObject, resource) }
+func JavaInit_NewGDWorldImage_1(this *GDWorldImage, javaSelf any, resource string) *GDWorldImage {
+GDWorldImage_EnsureInitialized()
+
+    
     this.initFields()
         this.Source = GDWorldImage_Load(resource)
         this.Width = this.Source.GetWidth()
@@ -129,7 +143,16 @@ func (this *GDWorldImage) GetSource() IImage {
 
 
 func NewGDWorldImage_2(image IImage) *GDWorldImage {
-    this := &GDWorldImage{}
+image = JavaDesktopDynamic(image)
+
+javaObject := new(GDWorldImage)
+ return JavaInit_NewGDWorldImage_2(javaObject, javaObject, image) }
+func JavaInit_NewGDWorldImage_2(this *GDWorldImage, javaSelf any, image IImage) *GDWorldImage {
+image = JavaDesktopDynamic(image)
+
+GDWorldImage_EnsureInitialized()
+
+    
     this.initFields()
         this.Source = image
         this.Width = image.GetWidth()
@@ -175,6 +198,8 @@ func (this *GDWorldImage) Filter(type_ string, amount int, color int) *GDWorldIm
 
 
 func GDWorldImage_PanelCoordinate(position int, span int, sourceSpan int, start int, end int, tiled bool) int {
+GDWorldImage_EnsureInitialized()
+
         var first int = max(0, min(start, min(sourceSpan, span))); _ = first
         var last int = max(0, min(end, min(sourceSpan, span) - first)); _ = last
         if position < first {
@@ -192,6 +217,8 @@ func GDWorldImage_PanelCoordinate(position int, span int, sourceSpan int, start 
 
 
 func (this *GDWorldImage) Panel(graphics IGraphics, x int, y int, w int, h int, borders []int, tiled bool) {
+graphics = JavaDesktopDynamic(graphics)
+
         if w <= 0 || h <= 0 || int64(w) * int64(h) > 4194304 {
             return
         }
@@ -256,6 +283,8 @@ func (this *GDWorldImage) RepeatedTile() IImage {
 
 
 func (this *GDWorldImage) Tile(graphics IGraphics, x int, y int, w int, h int, offsetX int, offsetY int, opacity int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if opacity <= 0 {
             return
         }
@@ -286,6 +315,8 @@ func (this *GDWorldImage) Tile(graphics IGraphics, x int, y int, w int, h int, o
 
 
 func (this *GDWorldImage) Region(graphics IGraphics, x int, y int, maskX int, maskY int, maskWidth int, maskHeight int) {
+graphics = JavaDesktopDynamic(graphics)
+
         var left int = max(x, maskX); _ = left
         var top int = max(y, maskY); _ = top
         var right int = min(x + this.Width, maskX + maskWidth); _ = right
@@ -297,6 +328,8 @@ func (this *GDWorldImage) Region(graphics IGraphics, x int, y int, maskX int, ma
 
 
 func GDWorldImage_Tint(pixel int, tint int) int {
+GDWorldImage_EnsureInitialized()
+
         if tint == 0xffffffff {
             return pixel
         }
@@ -309,6 +342,8 @@ func GDWorldImage_Tint(pixel int, tint int) int {
 
 
 func (this *GDWorldImage) Draw_1(graphics IGraphics, x int, y int, angle int, w int, h int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.Draw(graphics, x, y, angle, w, h, 0xffffffff)
 }
 
@@ -330,6 +365,8 @@ func (this *GDWorldImage) Draw(args ...any) {
 
 // synchronized
 func (this *GDWorldImage) Draw_2(graphics IGraphics, x int, y int, angle int, w int, h int, tint int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if w <= 0 || h <= 0 {
             return
         }
@@ -387,7 +424,10 @@ type Source struct {
 
 
 func NewSource() *Source {
-    this := &Source{}
+javaObject := new(Source)
+ return JavaInit_NewSource(javaObject, javaObject) }
+func JavaInit_NewSource(this *Source, javaSelf any) *Source {
+    
     return this
 }
     
@@ -397,3 +437,11 @@ func NewSource() *Source {
             return Image_CreateImage("/" + resource)
     }
 
+
+var GDWorldImage_classInit JavaClassInit
+func GDWorldImage_EnsureInitialized() {
+GDWorldImage_classInit.Ensure(func() {
+GDWorldImage_Loader = NewSource()
+})
+}
+func GDWorldImage_Loader_Access() **Source { GDWorldImage_EnsureInitialized(); return &GDWorldImage_Loader }

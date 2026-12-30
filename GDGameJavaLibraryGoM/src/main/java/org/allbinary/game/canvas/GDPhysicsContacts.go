@@ -41,7 +41,10 @@ func (this *GDPhysicsContacts) initFields() {
 }
 
 func NewGDPhysicsContacts() *GDPhysicsContacts {
-    this := &GDPhysicsContacts{}
+javaObject := new(GDPhysicsContacts)
+ return JavaInit_NewGDPhysicsContacts(javaObject, javaObject) }
+func JavaInit_NewGDPhysicsContacts(this *GDPhysicsContacts, javaSelf any) *GDPhysicsContacts {
+    
     this.initFields()
     return this
 }

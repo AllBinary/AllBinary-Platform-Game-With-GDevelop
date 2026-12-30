@@ -67,7 +67,7 @@ type GD0Game0ExternalLinkLayoutGDNode struct {
     GdObjectsFactory *GD0GDObjectsFactory
 }
 
-var GD0Game0ExternalLinkLayoutGDNode_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Game0ExternalLinkLayoutGDNode_Instance any 
 
 func (this *GD0Game0ExternalLinkLayoutGDNode) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -83,15 +83,22 @@ func (this *GD0Game0ExternalLinkLayoutGDNode) initFields() {
 
 
 func GD0Game0ExternalLinkLayoutGDNode_GetInstance() *GD0Game0ExternalLinkLayoutGDNode {
-        if GD0Game0ExternalLinkLayoutGDNode_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Game0ExternalLinkLayoutGDNode_Instance = NewGD0Game0ExternalLinkLayoutGDNode()
+GD0Game0ExternalLinkLayoutGDNode_EnsureInitialized()
+
+        if (*GD0Game0ExternalLinkLayoutGDNode_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Game0ExternalLinkLayoutGDNode_Instance_Access()) = NewGD0Game0ExternalLinkLayoutGDNode()
         }
-        return func() *GD0Game0ExternalLinkLayoutGDNode { value := any(GD0Game0ExternalLinkLayoutGDNode_Instance); if value == nil { var zero *GD0Game0ExternalLinkLayoutGDNode; return zero }; return value.(*GD0Game0ExternalLinkLayoutGDNode) }()
+        return func() *GD0Game0ExternalLinkLayoutGDNode { value := any((*GD0Game0ExternalLinkLayoutGDNode_Instance_Access())); if value == nil { var zero *GD0Game0ExternalLinkLayoutGDNode; return zero }; return value.(*GD0Game0ExternalLinkLayoutGDNode) }()
 }
 
 
 func NewGD0Game0ExternalLinkLayoutGDNode() *GD0Game0ExternalLinkLayoutGDNode {
-    this := &amp;GD0Game0ExternalLinkLayoutGDNode{}
+javaObject := new(GD0Game0ExternalLinkLayoutGDNode)
+ return JavaInit_NewGD0Game0ExternalLinkLayoutGDNode(javaObject, javaObject) }
+func JavaInit_NewGD0Game0ExternalLinkLayoutGDNode(this *GD0Game0ExternalLinkLayoutGDNode, javaSelf any) *GD0Game0ExternalLinkLayoutGDNode {
+GD0Game0ExternalLinkLayoutGDNode_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -111,7 +118,7 @@ func (this *GD0Game0ExternalLinkLayoutGDNode) Init(imageResources *GD0SpecialAni
             var scaleLayout int = 1; _ = scaleLayout
             var scaleTouchButtons float32 = 1.0; _ = scaleTouchButtons
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_106] != nil {
-                panic(errors.New(fmt.Sprint("106")))
+                panic(errors.New(JavaDesktopString("106")))
             }
             var NODE_106 IGDNode = NewGD0Game0ExternalLinkLayoutGDNode_Anonymous1(this, NewGDNode(106)); _ = NODE_106
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_106] = NODE_106
@@ -133,8 +140,14 @@ type GD0Game0ExternalLinkLayoutGDNode_Anonymous1 struct {
 }
 
 func NewGD0Game0ExternalLinkLayoutGDNode_Anonymous1(outer *GD0Game0ExternalLinkLayoutGDNode, base *GDNode) *GD0Game0ExternalLinkLayoutGDNode_Anonymous1 {
-    this := &amp;GD0Game0ExternalLinkLayoutGDNode_Anonymous1{}
+javaObject := new(GD0Game0ExternalLinkLayoutGDNode_Anonymous1)
+ return JavaInit_NewGD0Game0ExternalLinkLayoutGDNode_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0Game0ExternalLinkLayoutGDNode_Anonymous1(this *GD0Game0ExternalLinkLayoutGDNode_Anonymous1, javaSelf any, outer *GD0Game0ExternalLinkLayoutGDNode, base *GDNode) *GD0Game0ExternalLinkLayoutGDNode_Anonymous1 {
+GD0Game0ExternalLinkLayoutGDNode_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_imageResources = GD0SpecialAnimationImageResources_GetInstance()
     this.jfield_resources = GD0SpecialAnimationGDResources_GetInstance()
@@ -200,18 +213,18 @@ func NewGD0Game0ExternalLinkLayoutGDNode_Anonymous1(outer *GD0Game0ExternalLinkL
                     GD0GameExternal44CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal45CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal46CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
-                    GD0GameExternal47CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>                    GD0GameExternal47CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal48CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal49CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal50CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal51CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal52CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal53CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>                    GD0GameExternal54CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
+                    GD0GameExternal54CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal55CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal56CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal57CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
@@ -302,18 +315,18 @@ func NewGD0Game0ExternalLinkLayoutGDNode_Anonymous1(outer *GD0Game0ExternalLinkL
                     GD0GameExternal142CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal143CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal144CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
-                    GD0GameExternal145CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>                    GD0GameExternal145CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal146CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal147CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal148CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal149CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal150CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal151CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>                    GD0GameExternal152CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
+                    GD0GameExternal152CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal153CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal154CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal155CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
@@ -380,6 +393,14 @@ func NewGD0Game0ExternalLinkLayoutGDNode_Anonymous1(outer *GD0Game0ExternalLinkL
                     return true
             }
 
+
+var GD0Game0ExternalLinkLayoutGDNode_classInit JavaClassInit
+func GD0Game0ExternalLinkLayoutGDNode_EnsureInitialized() {
+GD0Game0ExternalLinkLayoutGDNode_classInit.Ensure(func() {
+GD0Game0ExternalLinkLayoutGDNode_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Game0ExternalLinkLayoutGDNode_Instance_Access() *any { GD0Game0ExternalLinkLayoutGDNode_EnsureInitialized(); return &amp;GD0Game0ExternalLinkLayoutGDNode_Instance }
 </xsl:text>
 </xsl:template>
 
@@ -430,7 +451,7 @@ type GD0Game1ExternalLinkLayoutGDNode struct {
     GdObjectsFactory *GD0GDObjectsFactory
 }
 
-var GD0Game1ExternalLinkLayoutGDNode_Instance any = NullUtil_GetInstance().NULL_OBJECT
+var GD0Game1ExternalLinkLayoutGDNode_Instance any 
 
 func (this *GD0Game1ExternalLinkLayoutGDNode) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -446,15 +467,22 @@ func (this *GD0Game1ExternalLinkLayoutGDNode) initFields() {
 
 
 func GD0Game1ExternalLinkLayoutGDNode_GetInstance() *GD0Game1ExternalLinkLayoutGDNode {
-        if GD0Game1ExternalLinkLayoutGDNode_Instance == NullUtil_GetInstance().NULL_OBJECT {
-            GD0Game1ExternalLinkLayoutGDNode_Instance = NewGD0Game1ExternalLinkLayoutGDNode()
+GD0Game1ExternalLinkLayoutGDNode_EnsureInitialized()
+
+        if (*GD0Game1ExternalLinkLayoutGDNode_Instance_Access()) == NullUtil_GetInstance().NULL_OBJECT {
+            (*GD0Game1ExternalLinkLayoutGDNode_Instance_Access()) = NewGD0Game1ExternalLinkLayoutGDNode()
         }
-        return func() *GD0Game1ExternalLinkLayoutGDNode { value := any(GD0Game1ExternalLinkLayoutGDNode_Instance); if value == nil { var zero *GD0Game1ExternalLinkLayoutGDNode; return zero }; return value.(*GD0Game1ExternalLinkLayoutGDNode) }()
+        return func() *GD0Game1ExternalLinkLayoutGDNode { value := any((*GD0Game1ExternalLinkLayoutGDNode_Instance_Access())); if value == nil { var zero *GD0Game1ExternalLinkLayoutGDNode; return zero }; return value.(*GD0Game1ExternalLinkLayoutGDNode) }()
 }
 
 
 func NewGD0Game1ExternalLinkLayoutGDNode() *GD0Game1ExternalLinkLayoutGDNode {
-    this := &amp;GD0Game1ExternalLinkLayoutGDNode{}
+javaObject := new(GD0Game1ExternalLinkLayoutGDNode)
+ return JavaInit_NewGD0Game1ExternalLinkLayoutGDNode(javaObject, javaObject) }
+func JavaInit_NewGD0Game1ExternalLinkLayoutGDNode(this *GD0Game1ExternalLinkLayoutGDNode, javaSelf any) *GD0Game1ExternalLinkLayoutGDNode {
+GD0Game1ExternalLinkLayoutGDNode_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -474,7 +502,7 @@ func (this *GD0Game1ExternalLinkLayoutGDNode) Init(imageResources *GD0SpecialAni
             var scaleLayout int = 1; _ = scaleLayout
             var scaleTouchButtons float32 = 1.0; _ = scaleTouchButtons
             if this.GameGlobals.NodeArray[this.GameGlobals.NODE_7074] != nil {
-                panic(errors.New(fmt.Sprint("7074")))
+                panic(errors.New(JavaDesktopString("7074")))
             }
             var NODE_7074 IGDNode = NewGD0Game1ExternalLinkLayoutGDNode_Anonymous1(this, NewGDNode(7074)); _ = NODE_7074
             this.GameGlobals.NodeArray[this.GameGlobals.NODE_7074] = NODE_7074
@@ -496,8 +524,14 @@ type GD0Game1ExternalLinkLayoutGDNode_Anonymous1 struct {
 }
 
 func NewGD0Game1ExternalLinkLayoutGDNode_Anonymous1(outer *GD0Game1ExternalLinkLayoutGDNode, base *GDNode) *GD0Game1ExternalLinkLayoutGDNode_Anonymous1 {
-    this := &amp;GD0Game1ExternalLinkLayoutGDNode_Anonymous1{}
+javaObject := new(GD0Game1ExternalLinkLayoutGDNode_Anonymous1)
+ return JavaInit_NewGD0Game1ExternalLinkLayoutGDNode_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0Game1ExternalLinkLayoutGDNode_Anonymous1(this *GD0Game1ExternalLinkLayoutGDNode_Anonymous1, javaSelf any, outer *GD0Game1ExternalLinkLayoutGDNode, base *GDNode) *GD0Game1ExternalLinkLayoutGDNode_Anonymous1 {
+GD0Game1ExternalLinkLayoutGDNode_EnsureInitialized()
+
+    
     this.GDNode = *base
+this.GDNode.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     this.jfield_imageResources = GD0SpecialAnimationImageResources_GetInstance()
     this.jfield_resources = GD0SpecialAnimationGDResources_GetInstance()
@@ -563,18 +597,18 @@ func NewGD0Game1ExternalLinkLayoutGDNode_Anonymous1(outer *GD0Game1ExternalLinkL
                     GD0GameExternal44CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal45CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal46CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
-                    GD0GameExternal47CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>                    GD0GameExternal47CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal48CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal49CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal50CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal51CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal52CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal53CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>                    GD0GameExternal54CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
+                    GD0GameExternal54CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal55CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal56CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal57CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
@@ -665,18 +699,18 @@ func NewGD0Game1ExternalLinkLayoutGDNode_Anonymous1(outer *GD0Game1ExternalLinkL
                     GD0GameExternal142CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal143CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal144CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
-                    GD0GameExternal145CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>                    GD0GameExternal145CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal146CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal147CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal148CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal149CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal150CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal151CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>                    GD0GameExternal152CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
+                    GD0GameExternal152CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal153CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal154CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
                     GD0GameExternal155CreateInstance_GetInstance().Init(jfield_imageResources, jfield_resources)
@@ -743,6 +777,14 @@ func NewGD0Game1ExternalLinkLayoutGDNode_Anonymous1(outer *GD0Game1ExternalLinkL
                     return true
             }
 
+
+var GD0Game1ExternalLinkLayoutGDNode_classInit JavaClassInit
+func GD0Game1ExternalLinkLayoutGDNode_EnsureInitialized() {
+GD0Game1ExternalLinkLayoutGDNode_classInit.Ensure(func() {
+GD0Game1ExternalLinkLayoutGDNode_Instance = NullUtil_GetInstance().NULL_OBJECT
+})
+}
+func GD0Game1ExternalLinkLayoutGDNode_Instance_Access() *any { GD0Game1ExternalLinkLayoutGDNode_EnsureInitialized(); return &amp;GD0Game1ExternalLinkLayoutGDNode_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

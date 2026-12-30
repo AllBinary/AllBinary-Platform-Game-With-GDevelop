@@ -34,13 +34,18 @@ type GDSwtCameraProjection struct {
 
 
 func NewGDSwtCameraProjection() *GDSwtCameraProjection {
-    this := &GDSwtCameraProjection{}
-    this.GDCameraProjection = *NewGDCameraProjection()
+javaObject := new(GDSwtCameraProjection)
+ return JavaInit_NewGDSwtCameraProjection(javaObject, javaObject) }
+func JavaInit_NewGDSwtCameraProjection(this *GDSwtCameraProjection, javaSelf any) *GDSwtCameraProjection {
+    
+    JavaInit_NewGDCameraProjection(&this.GDCameraProjection, javaSelf)
     return this
 }
 
 
 func (this *GDSwtCameraProjection) ReadFrame(graphics IGraphics, pixels []int, width int, height int) bool {
+graphics = JavaDesktopDynamic(graphics)
+
         if !(func() bool { _, ok := any(graphics).(*SwtDisplayGraphics); return ok }()) {
             return false
         }
@@ -76,6 +81,8 @@ func (this *GDSwtCameraProjection) ReadFrame(graphics IGraphics, pixels []int, w
 
 
 func (this *GDSwtCameraProjection) Viewport(graphics IGraphics, x int, y int, scaleX float32, scaleY float32) bool {
+graphics = JavaDesktopDynamic(graphics)
+
         if !(func() bool { _, ok := any(graphics).(*SwtDisplayGraphics); return ok }()) {
             return false
         }
@@ -100,6 +107,8 @@ func (this *GDSwtCameraProjection) SupportsSliderRotation() bool {
 
 
 func (this *GDSwtCameraProjection) RotateSlider(graphics IGraphics, zoom float64, angle int, centerX int, centerY int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if !(func() bool { _, ok := any(graphics).(*SwtDisplayGraphics); return ok }()) {
             return
         }
@@ -129,6 +138,8 @@ func (this *GDSwtCameraProjection) SupportsWidthScale() bool {
 
 
 func (this *GDSwtCameraProjection) ScaleWidth(graphics IGraphics, widthScale float32, originX int) IGraphics {
+graphics = JavaDesktopDynamic(graphics)
+
         if !(func() bool { _, ok := any(graphics).(*SwtDisplayGraphics); return ok }()) {
             return graphics
         }
@@ -137,6 +148,8 @@ func (this *GDSwtCameraProjection) ScaleWidth(graphics IGraphics, widthScale flo
 
 
 func (this *GDSwtCameraProjection) Reflect(graphics IGraphics, zoom float64, y int, height int) {
+graphics = JavaDesktopDynamic(graphics)
+
         if !(func() bool { _, ok := any(graphics).(*SwtDisplayGraphics); return ok }()) {
             return
         }
@@ -157,6 +170,8 @@ func (this *GDSwtCameraProjection) Reflect(graphics IGraphics, zoom float64, y i
 
 
 func (this *GDSwtCameraProjection) Transform(graphics IGraphics, zoom float64) {
+graphics = JavaDesktopDynamic(graphics)
+
         if !(func() bool { _, ok := any(graphics).(*SwtDisplayGraphics); return ok }()) {
             return
         }
@@ -189,8 +204,11 @@ func (this *WidthGraphics) initFields() {
     
 
     func NewWidthGraphics(graphics *SwtDisplayGraphics, scale float32, origin int) *WidthGraphics {
-        this := &WidthGraphics{}
-            this.SwtDisplayGraphics = *NewSwtDisplayGraphics(graphics.G, graphics.GetImage())
+javaObject := new(WidthGraphics)
+ return JavaInit_NewWidthGraphics(javaObject, javaObject, graphics, scale, origin) }
+func JavaInit_NewWidthGraphics(this *WidthGraphics, javaSelf any, graphics *SwtDisplayGraphics, scale float32, origin int) *WidthGraphics {
+        
+            JavaInit_NewSwtDisplayGraphics(&this.SwtDisplayGraphics, javaSelf, graphics.G, graphics.GetImage())
             this.initFields()
             this.Scale = scale
             this.Origin = origin
@@ -199,6 +217,8 @@ func (this *WidthGraphics) initFields() {
     
 
     func (this *WidthGraphics) DrawImage(image IImage, x int, y int, anchor int) {
+image = JavaDesktopDynamic(image)
+
             var sourceWidth int = image.GetWidth(); _ = sourceWidth
             var height int = image.GetHeight(); _ = height
             var width int = int(math.Floor(float64(float32(sourceWidth) * this.Scale) + 0.5)); _ = width

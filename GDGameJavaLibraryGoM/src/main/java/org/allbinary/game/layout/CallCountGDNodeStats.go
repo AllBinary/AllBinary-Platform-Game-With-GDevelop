@@ -58,7 +58,10 @@ func (this *CallCountGDNodeStats) initFields() {
 }
 
 func NewCallCountGDNodeStats() *CallCountGDNodeStats {
-    this := &CallCountGDNodeStats{}
+javaObject := new(CallCountGDNodeStats)
+ return JavaInit_NewCallCountGDNodeStats(javaObject, javaObject) }
+func JavaInit_NewCallCountGDNodeStats(this *CallCountGDNodeStats, javaSelf any) *CallCountGDNodeStats {
+    
     this.initFields()
     return this
 }
@@ -96,7 +99,7 @@ func (this *CallCountGDNodeStats) Log(stringBuilder *StringMaker) {
         }
         stringBuilder.Append(commonSeps.NEW_LINE)
         if stringBuilder.Length() > len(this.TOTAL_CALLS) + 1 {
-            this.LogUtil.PutF(fmt.Sprint(stringBuilder), this, commonStrings.PROCESS)
+            this.LogUtil.PutF(JavaDesktopString(stringBuilder), this, commonStrings.PROCESS)
         }
 }
 

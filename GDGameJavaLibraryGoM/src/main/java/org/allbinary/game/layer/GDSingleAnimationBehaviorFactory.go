@@ -46,17 +46,24 @@ type GDSingleAnimationBehaviorFactory struct {
     GDAnimationBehaviorBaseFactory
 }
 
-var GDSingleAnimationBehaviorFactory_Instance *GDSingleAnimationBehaviorFactory = NewGDSingleAnimationBehaviorFactory()
+var GDSingleAnimationBehaviorFactory_Instance *GDSingleAnimationBehaviorFactory 
 
 func NewGDSingleAnimationBehaviorFactory() *GDSingleAnimationBehaviorFactory {
-    this := &GDSingleAnimationBehaviorFactory{}
-    this.GDAnimationBehaviorBaseFactory = *NewGDAnimationBehaviorBaseFactory()
+javaObject := new(GDSingleAnimationBehaviorFactory)
+ return JavaInit_NewGDSingleAnimationBehaviorFactory(javaObject, javaObject) }
+func JavaInit_NewGDSingleAnimationBehaviorFactory(this *GDSingleAnimationBehaviorFactory, javaSelf any) *GDSingleAnimationBehaviorFactory {
+GDSingleAnimationBehaviorFactory_EnsureInitialized()
+
+    
+    JavaInit_NewGDAnimationBehaviorBaseFactory(&this.GDAnimationBehaviorBaseFactory, javaSelf)
     return this
 }
 
 
 func GDSingleAnimationBehaviorFactory_GetInstance() IGDAnimationBehaviorBaseFactory {
-        return GDSingleAnimationBehaviorFactory_Instance
+GDSingleAnimationBehaviorFactory_EnsureInitialized()
+
+        return (*GDSingleAnimationBehaviorFactory_Instance_Access())
 }
 
 
@@ -64,3 +71,11 @@ func (this *GDSingleAnimationBehaviorFactory) Create() IGDAnimationBehaviorBase 
         return NewGDSingleAnimationBehavior()
 }
 
+
+var GDSingleAnimationBehaviorFactory_classInit JavaClassInit
+func GDSingleAnimationBehaviorFactory_EnsureInitialized() {
+GDSingleAnimationBehaviorFactory_classInit.Ensure(func() {
+GDSingleAnimationBehaviorFactory_Instance = NewGDSingleAnimationBehaviorFactory()
+})
+}
+func GDSingleAnimationBehaviorFactory_Instance_Access() **GDSingleAnimationBehaviorFactory { GDSingleAnimationBehaviorFactory_EnsureInitialized(); return &GDSingleAnimationBehaviorFactory_Instance }

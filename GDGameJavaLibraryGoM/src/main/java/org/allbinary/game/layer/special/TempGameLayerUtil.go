@@ -46,21 +46,28 @@ type TempGameLayerUtil struct {
     GameLayerArray []ICollidableCompositeLayer
 }
 
-var TempGameLayerUtil_Instance *TempGameLayerUtil = NewTempGameLayerUtil()
+var TempGameLayerUtil_Instance *TempGameLayerUtil 
 
 func (this *TempGameLayerUtil) initFields() {
     this.GameLayerArray = make([]ICollidableCompositeLayer, 5)
 }
 
 func NewTempGameLayerUtil() *TempGameLayerUtil {
-    this := &TempGameLayerUtil{}
+javaObject := new(TempGameLayerUtil)
+ return JavaInit_NewTempGameLayerUtil(javaObject, javaObject) }
+func JavaInit_NewTempGameLayerUtil(this *TempGameLayerUtil, javaSelf any) *TempGameLayerUtil {
+TempGameLayerUtil_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func TempGameLayerUtil_GetInstance() *TempGameLayerUtil {
-        return TempGameLayerUtil_Instance
+TempGameLayerUtil_EnsureInitialized()
+
+        return (*TempGameLayerUtil_Instance_Access())
 }
 
 
@@ -75,3 +82,11 @@ func (this *TempGameLayerUtil) Clear2() {
         this.Clear()
 }
 
+
+var TempGameLayerUtil_classInit JavaClassInit
+func TempGameLayerUtil_EnsureInitialized() {
+TempGameLayerUtil_classInit.Ensure(func() {
+TempGameLayerUtil_Instance = NewTempGameLayerUtil()
+})
+}
+func TempGameLayerUtil_Instance_Access() **TempGameLayerUtil { TempGameLayerUtil_EnsureInitialized(); return &TempGameLayerUtil_Instance }

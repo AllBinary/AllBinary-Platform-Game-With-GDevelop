@@ -46,21 +46,28 @@ type GDStructure struct {
     Size int
 }
 
-var GDStructure_Instance *GDStructure = NewGDStructure()
+var GDStructure_Instance *GDStructure 
 
 func (this *GDStructure) initFields() {
     this.Size = -1
 }
 
 func NewGDStructure() *GDStructure {
-    this := &GDStructure{}
+javaObject := new(GDStructure)
+ return JavaInit_NewGDStructure(javaObject, javaObject) }
+func JavaInit_NewGDStructure(this *GDStructure, javaSelf any) *GDStructure {
+GDStructure_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDStructure_GetInstance() *GDStructure {
-        return GDStructure_Instance
+GDStructure_EnsureInitialized()
+
+        return (*GDStructure_Instance_Access())
 }
 
 
@@ -73,3 +80,11 @@ func (this *GDStructure) ToJSONAsString() string {
         panic(errors.New(fmt.Sprint()))
 }
 
+
+var GDStructure_classInit JavaClassInit
+func GDStructure_EnsureInitialized() {
+GDStructure_classInit.Ensure(func() {
+GDStructure_Instance = NewGDStructure()
+})
+}
+func GDStructure_Instance_Access() **GDStructure { GDStructure_EnsureInitialized(); return &GDStructure_Instance }

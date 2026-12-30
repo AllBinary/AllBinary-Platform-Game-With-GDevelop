@@ -59,8 +59,11 @@ func (this *GDRectOnlyPrimitiveDrawing) initFields() {
 }
 
 func NewGDRectOnlyPrimitiveDrawing() *GDRectOnlyPrimitiveDrawing {
-    this := &GDRectOnlyPrimitiveDrawing{}
-    this.Animation = *NewAnimation()
+javaObject := new(GDRectOnlyPrimitiveDrawing)
+ return JavaInit_NewGDRectOnlyPrimitiveDrawing(javaObject, javaObject) }
+func JavaInit_NewGDRectOnlyPrimitiveDrawing(this *GDRectOnlyPrimitiveDrawing, javaSelf any) *GDRectOnlyPrimitiveDrawing {
+    
+    JavaInit_NewAnimation(&this.Animation, javaSelf)
     this.initFields()
     return this
 }
@@ -84,10 +87,14 @@ func (this *GDRectOnlyPrimitiveDrawing) AddFillRectangle(x int, y int, x2 int, y
 
 
 func (this *GDRectOnlyPrimitiveDrawing) PaintXY(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         this.RectangleFilledAnimation.PaintXY(graphics, this.X, this.Y)
 }
 
 
 func (this *GDRectOnlyPrimitiveDrawing) PaintThreedXYZ(graphics IGraphics, x int, y int, z int) {
+graphics = JavaDesktopDynamic(graphics)
+
 }
 

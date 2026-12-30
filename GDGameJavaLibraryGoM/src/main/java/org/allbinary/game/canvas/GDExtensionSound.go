@@ -36,8 +36,11 @@ type GDExtensionSound struct {
 
 
 func NewGDExtensionSound(fileName string) *GDExtensionSound {
-    this := &GDExtensionSound{}
-        this.CompositeSound = *NewCompositeSound("resource:/wav/" + fileName)
+javaObject := new(GDExtensionSound)
+ return JavaInit_NewGDExtensionSound(javaObject, javaObject, fileName) }
+func JavaInit_NewGDExtensionSound(this *GDExtensionSound, javaSelf any, fileName string) *GDExtensionSound {
+    
+        JavaInit_NewCompositeSound(&this.CompositeSound, javaSelf, "resource:/wav/" + fileName)
     return this
 }
 

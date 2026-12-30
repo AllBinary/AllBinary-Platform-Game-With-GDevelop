@@ -44,7 +44,7 @@ type GDWeaponHud struct {
     Duration float64
 }
 
-var GDWeaponHud_EMPTY *GDWeaponHud = NewGDWeaponHud(0, 0, false)
+var GDWeaponHud_EMPTY *GDWeaponHud 
 var GDWeaponHud_PANEL int = 0x142231
 var GDWeaponHud_TEXT int = 0xf3f6ff
 var GDWeaponHud_ACTIVE int = 0x52dcff
@@ -69,7 +69,12 @@ func (this *GDWeaponHud) initFields() {
 
 
 func NewGDWeaponHud(width int, height int, hotkeys bool) *GDWeaponHud {
-    this := &GDWeaponHud{}
+javaObject := new(GDWeaponHud)
+ return JavaInit_NewGDWeaponHud(javaObject, javaObject, width, height, hotkeys) }
+func JavaInit_NewGDWeaponHud(this *GDWeaponHud, javaSelf any, width int, height int, hotkeys bool) *GDWeaponHud {
+GDWeaponHud_EnsureInitialized()
+
+    
     this.initFields()
         this.Width = width
         this.Height = height
@@ -105,6 +110,8 @@ func (this *GDWeaponHud) SetSlot(index int, name string, magazine int, capacity 
 
 
 func GDWeaponHud_Ammo(slot *GDWeaponHud_Slot, magazine int, capacity int, reserve int) {
+GDWeaponHud_EnsureInitialized()
+
         slot.Capacity = max(1, capacity)
         slot.Magazine = min(slot.Capacity, magazine)
         slot.Reserve = reserve
@@ -112,7 +119,7 @@ func GDWeaponHud_Ammo(slot *GDWeaponHud_Slot, magazine int, capacity int, reserv
 
 
 func (this *GDWeaponHud) Select(index int, frame int64) {
-        if index < 1 || index > this.Slots.Size() || this.SelectedField == index || this.Slots.Get(index - 1).Locked {
+        if index < 1 || index > this.Slots.Size() || this.SelectedField == index || Java_CollectionValue[*GDWeaponHud_Slot](this.Slots.Get(index - 1)).Locked {
             return
         }
         this.SelectedField = index
@@ -126,6 +133,8 @@ func (this *GDWeaponHud) Selected() int {
 
 
 func (this *GDWeaponHud) Changed(state *GDInstructionState, layer IGDGameLayer) bool {
+layer = JavaDesktopDynamic(layer)
+
         var frame int64 = state.FrameIndex(); _ = frame
         if this.LastInput != frame && state.LayerVisible(layer.GDGameLayer_().GdObject.GDObject_().GdLayerName) {
             this.LastInput = frame
@@ -137,7 +146,7 @@ func (this *GDWeaponHud) Changed(state *GDInstructionState, layer IGDGameLayer) 
                     this.Select(this.SelectedField % this.Slots.Size() + 1, frame)
                 }
                 for i := int(1); i <= this.Slots.Size(); i++ {
-                    if state.JustPressed("Num" + fmt.Sprint(i)) {
+                    if state.JustPressed("Num" + JavaDesktopString(i)) {
                         this.Select(i, frame)
                     }
                 }
@@ -149,7 +158,7 @@ func (this *GDWeaponHud) Changed(state *GDInstructionState, layer IGDGameLayer) 
 
 func (this *GDWeaponHud) Ammo(magazine int, capacity int, reserve int) {
         if this.SelectedField > 0 {
-            GDWeaponHud_Ammo(this.Slots.Get(this.SelectedField - 1), magazine, capacity, reserve)
+            GDWeaponHud_Ammo(Java_CollectionValue[*GDWeaponHud_Slot](this.Slots.Get(this.SelectedField - 1)), magazine, capacity, reserve)
         }
 }
 
@@ -167,6 +176,8 @@ func (this *GDWeaponHud) Flash(now int64, empty bool) {
 
 
 func (this *GDWeaponHud) Paint(graphics IGraphics, x int, y int, now int64) {
+graphics = JavaDesktopDynamic(graphics)
+
         if this.SelectedField == 0 {
             return
         }
@@ -174,7 +185,7 @@ func (this *GDWeaponHud) Paint(graphics IGraphics, x int, y int, now int64) {
         var color int = graphics.GetColor(); _ = color
         var accent int = func() int { if now < this.FlashUntil { return this.FlashColor }; return func() int { if slot.Magazine >= 0 && slot.Magazine * 4 <= slot.Capacity { return GDWeaponHud_LOW }; return GDWeaponHud_ACTIVE }() }(); _ = accent
         GDSettingsDialog_Box(graphics, x, y, this.Width, this.Height, GDWeaponHud_PANEL)
-        var label string = func() string { if slot.Magazine < 0 { return "Unlimited" }; return fmt.Sprint(slot.Magazine) + " / " + fmt.Sprint((func() string { if slot.Reserve < 0 { return "Unlimited" }; return slot.Reserve }())) }(); _ = label
+        var label string = func() string { if slot.Magazine < 0 { return "Unlimited" }; return JavaDesktopString(slot.Magazine) + " / " + JavaDesktopString((func() string { if slot.Reserve < 0 { return "Unlimited" }; return JavaDesktopString(slot.Reserve) }())) }(); _ = label
         GDSettingsDialog_Text(graphics, slot.Name, x + 8, y + this.Height / 6, GDWeaponHud_TEXT)
         GDSettingsDialog_Text(graphics, label, x + 8, y + this.Height * 2 / 5, accent)
         var fill float64 = func() float64 { if this.Remaining > 0.0 && this.Duration > 0.0 { return max(0.0, 1.0 - this.Remaining / this.Duration) }; return func() float64 { if slot.Magazine < 0 { return 1.0 }; return float64(slot.Magazine) / float64(slot.Capacity) }() }(); _ = fill
@@ -187,7 +198,7 @@ func (this *GDWeaponHud) Paint(graphics IGraphics, x int, y int, now int64) {
             var w int = this.Bounds[at + 2]; _ = w
             var h int = this.Bounds[at + 3]; _ = h
             GDSettingsDialog_Box(graphics, left, top, w, h, func() int { if this.SelectedField == i + 1 { return accent }; return GDWeaponHud_DISABLED }())
-            GDSettingsDialog_Text(graphics, func() string { if this.Slots.Get(i).Locked { return "-" }; return fmt.Sprint(i + 1) }(), left + w / 2 - 4, top + h / 2, func() int { if this.SelectedField == i + 1 { return GDWeaponHud_PANEL }; return GDWeaponHud_TEXT }())
+            GDSettingsDialog_Text(graphics, func() string { if Java_CollectionValue[*GDWeaponHud_Slot](this.Slots.Get(i)).Locked { return "-" }; return JavaDesktopString(i + 1) }(), left + w / 2 - 4, top + h / 2, func() int { if this.SelectedField == i + 1 { return GDWeaponHud_PANEL }; return GDWeaponHud_TEXT }())
         }
         graphics.SetColor(color)
 }
@@ -210,8 +221,21 @@ func (this *GDWeaponHud_Slot) initFields() {
 }
 
 func NewGDWeaponHud_Slot() *GDWeaponHud_Slot {
-    this := &GDWeaponHud_Slot{}
+javaObject := new(GDWeaponHud_Slot)
+ return JavaInit_NewGDWeaponHud_Slot(javaObject, javaObject) }
+func JavaInit_NewGDWeaponHud_Slot(this *GDWeaponHud_Slot, javaSelf any) *GDWeaponHud_Slot {
+GDWeaponHud_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
+
+var GDWeaponHud_classInit JavaClassInit
+func GDWeaponHud_EnsureInitialized() {
+GDWeaponHud_classInit.Ensure(func() {
+GDWeaponHud_EMPTY = NewGDWeaponHud(0, 0, false)
+})
+}
+func GDWeaponHud_EMPTY_Access() **GDWeaponHud { GDWeaponHud_EnsureInitialized(); return &GDWeaponHud_EMPTY }

@@ -30,6 +30,8 @@ var _ = unicode.IsDigit
 
 // Host capability for the synchronous, single-directory GDevelop action. 
 type GDDirectories struct {
+javaDesktopSelf any
+
 }
 
 // The Java class GDDirectories has subclasses so its variables are this interface
@@ -46,21 +48,34 @@ func (this *GDDirectories) GDDirectories_() *GDDirectories {
 
 var GDDirectories_OK string = "ok"
 var GDDirectories_ERROR string = "error"
-var GDDirectories_Service IGDDirectories = NewGDDirectories()
+var GDDirectories_Service IGDDirectories 
 
 func NewGDDirectories() *GDDirectories {
-    this := &GDDirectories{}
+javaObject := new(GDDirectories)
+ return JavaInit_NewGDDirectories(javaObject, javaObject) }
+func JavaInit_NewGDDirectories(this *GDDirectories, javaSelf any) *GDDirectories {
+this.javaDesktopSelf = javaSelf
+
+GDDirectories_EnsureInitialized()
+
+    
     return this
 }
 
 
 func GDDirectories_Install(service IGDDirectories) {
-        GDDirectories_Service = service
+service = JavaDesktopDynamic(service)
+
+GDDirectories_EnsureInitialized()
+
+        (*GDDirectories_Service_Access()) = service
 }
 
 
 func GDDirectories_GetInstance() IGDDirectories {
-        return GDDirectories_Service
+GDDirectories_EnsureInitialized()
+
+        return (*GDDirectories_Service_Access())
 }
 
 
@@ -78,3 +93,14 @@ func (this *GDDirectories) MakeDirectory(path string) bool {
         return false
 }
 
+
+var GDDirectories_classInit JavaClassInit
+func GDDirectories_EnsureInitialized() {
+GDDirectories_classInit.Ensure(func() {
+GDDirectories_Service = NewGDDirectories()
+})
+}
+func GDDirectories_Service_Access() *IGDDirectories { GDDirectories_EnsureInitialized(); return &GDDirectories_Service }
+
+func (this *GDDirectories) JavaDesktopReceiver() any { if this==nil {return nil}; return this.javaDesktopSelf }
+func (this *GDDirectories) JavaDesktopSetSelf(self any) { this.javaDesktopSelf = self }

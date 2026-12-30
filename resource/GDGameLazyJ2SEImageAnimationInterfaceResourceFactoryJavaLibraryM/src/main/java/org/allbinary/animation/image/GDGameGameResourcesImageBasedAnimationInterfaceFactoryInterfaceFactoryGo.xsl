@@ -84,8 +84,11 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 
 func NewGD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory() *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
-    this := &amp;GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory{}
-        this.BaseResourceAnimationInterfaceFactoryInterfaceFactory = *NewBaseResourceAnimationInterfaceFactoryInterfaceFactory("Game Image Animations", StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable())
+javaObject := new(GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewGD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewGD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory, javaSelf any) *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
+    
+        JavaInit_NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(&amp;this.BaseResourceAnimationInterfaceFactoryInterfaceFactory, javaSelf, "Game Image Animations", StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable())
         this.initFields()
     return this
 }
@@ -99,6 +102,8 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_Java(imageCache IImageCache, level int) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         if this.IsInitialized() {
             return
         }
@@ -138,9 +143,11 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddInvader1SpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var Invader1ImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.INVADER1_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = Invader1ImageArray
         if Invader1ImageArray == nil {
-            panic(errors.New(fmt.Sprint("Invader1ImageArray was null (This happens 1 time during the initial loading)")))
+            panic(errors.New(JavaDesktopString("Invader1ImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("Invader1ImageArray found", this, this.CommonStrings.INIT)
         }
@@ -155,9 +162,11 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddInvader2SpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var Invader2ImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.INVADER2_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = Invader2ImageArray
         if Invader2ImageArray == nil {
-            panic(errors.New(fmt.Sprint("Invader2ImageArray was null (This happens 1 time during the initial loading)")))
+            panic(errors.New(JavaDesktopString("Invader2ImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("Invader2ImageArray found", this, this.CommonStrings.INIT)
         }
@@ -181,22 +190,24 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddInvader3SpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var Invader3ImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.INVADER3_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = Invader3ImageArray
         if Invader3ImageArray == nil {
-            panic(errors.New(fmt.Sprint("Invader3ImageArray was null (This happens 1 time during the initial loading)")))
+            panic(errors.New(JavaDesktopString("Invader3ImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("Invader3ImageArray found", this, this.CommonStrings.INIT)
         }
         var Invader3AnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewLazyImageRotationAnimationFactory(1, 2, NewAllBinaryJ2SEImageRotationAnimationFactory(Invader3ImageArray[0], Invader3ImageArray[0].GetWidth(), Invader3ImageArray[0].GetHeight(), this.AngleIncrement, NewIndexedAnimationBehaviorFactory(1, 1000), true))}; _ = Invader3AnimationInterfaceFactoryInterfaceArray
         var Invader3ProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = Invader3ProceduralAnimationInterfaceFactoryInterfaceArray
-        this.Add(this.SpecialAnimationResources.INVADER3_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(Invader3AnimationInterfaceFactoryInterfaceArray))
-        this.Add(this.SpecialAnimationResources.INVADER3_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(Invader3ProceduralAnimationInterfaceFactoryInterfaceArray))
-        var Invader3LayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), Invader3ImageArray[0].GetHeight(), Invader3ImageArray[0].GetHeight()); _ = Invader3LayerInfo
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment1">
-<xsl:text>        this.AddRectangle(this.SpecialAnimationResources.INVADER3_RECTANGLE_NAME, Invader3LayerInfo)
+<xsl:text>        this.Add(this.SpecialAnimationResources.INVADER3_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(Invader3AnimationInterfaceFactoryInterfaceArray))
+        this.Add(this.SpecialAnimationResources.INVADER3_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(Invader3ProceduralAnimationInterfaceFactoryInterfaceArray))
+        var Invader3LayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), Invader3ImageArray[0].GetHeight(), Invader3ImageArray[0].GetHeight()); _ = Invader3LayerInfo
+        this.AddRectangle(this.SpecialAnimationResources.INVADER3_RECTANGLE_NAME, Invader3LayerInfo)
         var rectangleArrayOfArrays [][]*Rectangle = func() [][]*Rectangle { array := make([][]*Rectangle, 1); for index := range array { array[index] = make([]*Rectangle, 360) }; return array }(); _ = rectangleArrayOfArrays
         var hackScale float32 = this.Scale; _ = hackScale
         var Invader31CollisionMask *Rectangle = NewRectangle(this.PointFactory.CreateXY(int((0.0 * hackScale)), int((0.0 * hackScale))), int((float32((48 - 0)) * hackScale)), int((float32((48 - 0)) * hackScale))); _ = Invader31CollisionMask
@@ -211,9 +222,11 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddShipSpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var ShipImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.SHIP_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = ShipImageArray
         if ShipImageArray == nil {
-            panic(errors.New(fmt.Sprint("ShipImageArray was null (This happens 1 time during the initial loading)")))
+            panic(errors.New(JavaDesktopString("ShipImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("ShipImageArray found", this, this.CommonStrings.INIT)
         }
@@ -228,9 +241,11 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddBackgroundSpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var BackgroundImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.BACKGROUND_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = BackgroundImageArray
         if BackgroundImageArray == nil {
-            panic(errors.New(fmt.Sprint("BackgroundImageArray was null (This happens 1 time during the initial loading)")))
+            panic(errors.New(JavaDesktopString("BackgroundImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("BackgroundImageArray found", this, this.CommonStrings.INIT)
         }
@@ -256,9 +271,11 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddBulletSpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var BulletImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.BULLET_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = BulletImageArray
         if BulletImageArray == nil {
-            panic(errors.New(fmt.Sprint("BulletImageArray was null (This happens 1 time during the initial loading)")))
+            panic(errors.New(JavaDesktopString("BulletImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("BulletImageArray found", this, this.CommonStrings.INIT)
         }
@@ -282,24 +299,26 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddLeftSpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var LeftImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.LEFT_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = LeftImageArray
         if LeftImageArray == nil {
-            panic(errors.New(fmt.Sprint("LeftImageArray was null (This happens 1 time during the initial loading)")))
+            panic(errors.New(JavaDesktopString("LeftImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("LeftImageArray found", this, this.CommonStrings.INIT)
         }
         var LeftAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewLazyImageRotationAnimationFactory(1, 6, NewAllBinaryJ2SEImageRotationAnimationFactory(LeftImageArray[0], LeftImageArray[0].GetWidth(), LeftImageArray[0].GetHeight(), this.AngleIncrement, NewIndexedAnimationBehaviorFactory(1, 1000), true))}; _ = LeftAnimationInterfaceFactoryInterfaceArray
         var LeftProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = LeftProceduralAnimationInterfaceFactoryInterfaceArray
-        this.Add(this.SpecialAnimationResources.LEFT_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(LeftAnimationInterfaceFactoryInterfaceArray))
-        this.Add(this.SpecialAnimationResources.LEFT_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(LeftProceduralAnimationInterfaceFactoryInterfaceArray))
-        var LeftLayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), 128, 128); _ = LeftLayerInfo
-        this.AddRectangle(this.SpecialAnimationResources.LEFT_RECTANGLE_NAME, LeftLayerInfo)
-        var rectangleArrayOfArrays [][]*Rectangle = func() [][]*Rectangle { array := make([][]*Rectangle, 1); for index := range array { array[index] = make([]*Rectangle, 360) }; return array }(); _ = rectangleArrayOfArrays
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment2">
-<xsl:text>        var autoScale float32 = 1.0; _ = autoScale
+<xsl:text>        this.Add(this.SpecialAnimationResources.LEFT_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(LeftAnimationInterfaceFactoryInterfaceArray))
+        this.Add(this.SpecialAnimationResources.LEFT_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(LeftProceduralAnimationInterfaceFactoryInterfaceArray))
+        var LeftLayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), 128, 128); _ = LeftLayerInfo
+        this.AddRectangle(this.SpecialAnimationResources.LEFT_RECTANGLE_NAME, LeftLayerInfo)
+        var rectangleArrayOfArrays [][]*Rectangle = func() [][]*Rectangle { array := make([][]*Rectangle, 1); for index := range array { array[index] = make([]*Rectangle, 360) }; return array }(); _ = rectangleArrayOfArrays
+        var autoScale float32 = 1.0; _ = autoScale
         var newX float32 = (float32(LeftLayerInfo.GetWidth()) * 1.44 - float32(LeftLayerInfo.GetWidth())) / 2.0; _ = newX
         var newY float32 = (float32(LeftLayerInfo.GetHeight()) * 1.44 - float32(LeftLayerInfo.GetHeight())) / 2.0; _ = newY
         var LeftRotationCollisionMask *Rectangle = NewRectangle(this.PointFactory.CreateXY(int((newX * 3.0 * autoScale)), int((newY * 3.0 * autoScale))), int((float32(LeftLayerInfo.GetWidth() * 3) * autoScale)), int((float32(LeftLayerInfo.GetHeight() * 3) * autoScale))); _ = LeftRotationCollisionMask
@@ -314,9 +333,11 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddRightSpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var RightImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.RIGHT_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = RightImageArray
         if RightImageArray == nil {
-            panic(errors.New(fmt.Sprint("RightImageArray was null (This happens 1 time during the initial loading)")))
+            panic(errors.New(JavaDesktopString("RightImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("RightImageArray found", this, this.CommonStrings.INIT)
         }
@@ -340,9 +361,11 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddFireSpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var FireImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.FIRE_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = FireImageArray
         if FireImageArray == nil {
-            panic(errors.New(fmt.Sprint("FireImageArray was null (This happens 1 time during the initial loading)")))
+            panic(errors.New(JavaDesktopString("FireImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("FireImageArray found", this, this.CommonStrings.INIT)
         }
@@ -368,6 +391,8 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddScoreTEXTTextObjectAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var ScoreTEXTTextAnimationSize int = (20 * 3 / 2); _ = ScoreTEXTTextAnimationSize
         var ScoreTEXTAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewCustomTextAnimationFactory("SCORE:", ScoreTEXTTextAnimationSize, AnimationBehaviorFactory_GetInstance())}; _ = ScoreTEXTAnimationInterfaceFactoryInterfaceArray
         var ScoreTEXTProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = ScoreTEXTProceduralAnimationInterfaceFactoryInterfaceArray
@@ -380,6 +405,8 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddScoreNUMTextObjectAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var ScoreNUMTextAnimationSize int = (20 * 3 / 2); _ = ScoreNUMTextAnimationSize
         var ScoreNUMAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewCustomTextAnimationFactory("00000", ScoreNUMTextAnimationSize, AnimationBehaviorFactory_GetInstance())}; _ = ScoreNUMAnimationInterfaceFactoryInterfaceArray
         var ScoreNUMProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = ScoreNUMProceduralAnimationInterfaceFactoryInterfaceArray
@@ -392,20 +419,22 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddUFOSpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var UFOImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.UFO_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = UFOImageArray
-        if UFOImageArray == nil {
-            panic(errors.New(fmt.Sprint("UFOImageArray was null (This happens 1 time during the initial loading)")))
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>        if UFOImageArray == nil {
+            panic(errors.New(JavaDesktopString("UFOImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("UFOImageArray found", this, this.CommonStrings.INIT)
         }
         var UFOAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewLazyImageRotationAnimationFactory(1, 11, NewAllBinaryJ2SEImageRotationAnimationFactory(UFOImageArray[0], UFOImageArray[0].GetWidth(), UFOImageArray[0].GetHeight(), this.AngleIncrement, NewIndexedAnimationBehaviorFactory(1, 1000), true))}; _ = UFOAnimationInterfaceFactoryInterfaceArray
         var UFOProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = UFOProceduralAnimationInterfaceFactoryInterfaceArray
         this.Add(this.SpecialAnimationResources.UFO_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(UFOAnimationInterfaceFactoryInterfaceArray))
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>        this.Add(this.SpecialAnimationResources.UFO_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(UFOProceduralAnimationInterfaceFactoryInterfaceArray))
+        this.Add(this.SpecialAnimationResources.UFO_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(UFOProceduralAnimationInterfaceFactoryInterfaceArray))
         var UFOLayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), UFOImageArray[0].GetHeight(), UFOImageArray[0].GetHeight()); _ = UFOLayerInfo
         this.AddRectangle(this.SpecialAnimationResources.UFO_RECTANGLE_NAME, UFOLayerInfo)
         var rectangleArrayOfArrays [][]*Rectangle = func() [][]*Rectangle { array := make([][]*Rectangle, 1); for index := range array { array[index] = make([]*Rectangle, 360) }; return array }(); _ = rectangleArrayOfArrays
@@ -422,9 +451,11 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddBombSpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var BombImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.BOMB_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = BombImageArray
         if BombImageArray == nil {
-            panic(errors.New(fmt.Sprint("BombImageArray was null (This happens 1 time during the initial loading)")))
+            panic(errors.New(JavaDesktopString("BombImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("BombImageArray found", this, this.CommonStrings.INIT)
         }
@@ -448,6 +479,8 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddCountTextObjectAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var CountTextAnimationSize int = (20 * 3 / 2); _ = CountTextAnimationSize
         var CountAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewCustomTextAnimationFactory("24", CountTextAnimationSize, AnimationBehaviorFactory_GetInstance())}; _ = CountAnimationInterfaceFactoryInterfaceArray
         var CountProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = CountProceduralAnimationInterfaceFactoryInterfaceArray
@@ -460,6 +493,8 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddBombTextNUMTextObjectAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var BombTextNUMTextAnimationSize int = (20 * 3 / 2); _ = BombTextNUMTextAnimationSize
         var BombTextNUMAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewCustomTextAnimationFactory("Text", BombTextNUMTextAnimationSize, AnimationBehaviorFactory_GetInstance())}; _ = BombTextNUMAnimationInterfaceFactoryInterfaceArray
         var BombTextNUMProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = BombTextNUMProceduralAnimationInterfaceFactoryInterfaceArray
@@ -472,9 +507,11 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddBaseSpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var BaseImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.BASE_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = BaseImageArray
         if BaseImageArray == nil {
-            panic(errors.New(fmt.Sprint("BaseImageArray was null (This happens 1 time during the initial loading)")))
+            panic(errors.New(JavaDesktopString("BaseImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("BaseImageArray found", this, this.CommonStrings.INIT)
         }
@@ -497,7 +534,11 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 
 func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) IsLoadingLevel(level int) bool {
-        if level == ResourceLoadingLevelFactory_GetInstance().LOAD_GAME.GetLevel() {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>        if level == ResourceLoadingLevelFactory_GetInstance().LOAD_GAME.GetLevel() {
             return true
         } else {
             return this.BaseResourceAnimationInterfaceFactoryInterfaceFactory.IsLoadingLevel(level)
@@ -525,15 +566,15 @@ func (this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 type GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1 struct {
     LazyImageRotationAnimationFactory
     Outer *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>}
+}
 
 func NewGD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1(outer *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory, base *LazyImageRotationAnimationFactory) *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1 {
-    this := &amp;GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1{}
+javaObject := new(GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1)
+ return JavaInit_NewGD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1(this *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1, javaSelf any, outer *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory, base *LazyImageRotationAnimationFactory) *GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1 {
+    
     this.LazyImageRotationAnimationFactory = *base
+this.LazyImageRotationAnimationFactory.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     return this
 }
@@ -617,8 +658,11 @@ func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 
 func NewGD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory() *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
-    this := &amp;GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory{}
-        this.BaseResourceAnimationInterfaceFactoryInterfaceFactory = *NewBaseResourceAnimationInterfaceFactoryInterfaceFactory("Game Image Animations", StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable())
+javaObject := new(GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory)
+ return JavaInit_NewGD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(javaObject, javaObject) }
+func JavaInit_NewGD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory(this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory, javaSelf any) *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory {
+    
+        JavaInit_NewBaseResourceAnimationInterfaceFactoryInterfaceFactory(&amp;this.BaseResourceAnimationInterfaceFactoryInterfaceFactory, javaSelf, "Game Image Animations", StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable(), StdUtil_GetInstance().CreateHashtable())
         this.initFields()
     return this
 }
@@ -632,6 +676,8 @@ func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) Init_Java(imageCache IImageCache, level int) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         if this.IsInitialized() {
             return
         }
@@ -660,9 +706,11 @@ func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddBackgroundSpriteAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var BackgroundImageArray []IImage = func() []IImage { value := any(imageCache.GetHashtableP().Get(this.SpecialAnimationResources.BACKGROUND_IMAGE_ARRAY_NAME)); if value == nil { var zero []IImage; return zero }; return value.([]IImage) }(); _ = BackgroundImageArray
         if BackgroundImageArray == nil {
-            panic(errors.New(fmt.Sprint("BackgroundImageArray was null (This happens 1 time during the initial loading)")))
+            panic(errors.New(JavaDesktopString("BackgroundImageArray was null (This happens 1 time during the initial loading)")))
         } else {
             this.LogUtil.PutF("BackgroundImageArray found", this, this.CommonStrings.INIT)
         }
@@ -686,6 +734,8 @@ func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddTitleTextObjectAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var TitleTextAnimationSize int = (34 * 3 / 2); _ = TitleTextAnimationSize
         var TitleAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewCustomTextAnimationFactory("Mini Space Invaders", TitleTextAnimationSize, AnimationBehaviorFactory_GetInstance())}; _ = TitleAnimationInterfaceFactoryInterfaceArray
         var TitleProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = TitleProceduralAnimationInterfaceFactoryInterfaceArray
@@ -698,6 +748,8 @@ func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddInstruction1TextObjectAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var Instruction1TextAnimationSize int = (20 * 3 / 2); _ = Instruction1TextAnimationSize
         var Instruction1AnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewCustomTextAnimationFactory("Desktop - Left, Right to move base, Ctrl or Space to Fire. ", Instruction1TextAnimationSize, AnimationBehaviorFactory_GetInstance())}; _ = Instruction1AnimationInterfaceFactoryInterfaceArray
         var Instruction1ProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = Instruction1ProceduralAnimationInterfaceFactoryInterfaceArray
@@ -710,22 +762,26 @@ func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFact
 
 // throws Exception
 func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddInstruction2TextObjectAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var Instruction2TextAnimationSize int = (28 * 3 / 2); _ = Instruction2TextAnimationSize
         var Instruction2AnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewCustomTextAnimationFactory("Touch or press any key to start.", Instruction2TextAnimationSize, AnimationBehaviorFactory_GetInstance())}; _ = Instruction2AnimationInterfaceFactoryInterfaceArray
         var Instruction2ProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = Instruction2ProceduralAnimationInterfaceFactoryInterfaceArray
-        this.Add(this.SpecialAnimationResources.INSTRUCTION2_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(Instruction2AnimationInterfaceFactoryInterfaceArray))
-        this.Add(this.SpecialAnimationResources.INSTRUCTION2_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(Instruction2ProceduralAnimationInterfaceFactoryInterfaceArray))
-        var Instruction2LayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), Instruction2TextAnimationSize * (12 - 1), Instruction2TextAnimationSize); _ = Instruction2LayerInfo
-        this.AddRectangle(this.SpecialAnimationResources.INSTRUCTION2_RECTANGLE_NAME, Instruction2LayerInfo)
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment6">
-<xsl:text>}
+<xsl:text>        this.Add(this.SpecialAnimationResources.INSTRUCTION2_ANIMATION_NAME, NewAnimationInterfaceFactoryInterfaceComposite(Instruction2AnimationInterfaceFactoryInterfaceArray))
+        this.Add(this.SpecialAnimationResources.INSTRUCTION2_PROCEDURAL_ANIMATION_NAME, NewBaseAnimationInterfaceFactoryInterfaceComposite(Instruction2ProceduralAnimationInterfaceFactoryInterfaceArray))
+        var Instruction2LayerInfo *Rectangle = NewRectangle(this.PointFactory.CreateXY(0, 0), Instruction2TextAnimationSize * (12 - 1), Instruction2TextAnimationSize); _ = Instruction2LayerInfo
+        this.AddRectangle(this.SpecialAnimationResources.INSTRUCTION2_RECTANGLE_NAME, Instruction2LayerInfo)
+}
 
 
 // throws Exception
 func (this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) AddInstruction1bTextObjectAnimations(imageCache IImageCache) {
+imageCache = JavaDesktopDynamic(imageCache)
+
         var Instruction1bTextAnimationSize int = (20 * 3 / 2); _ = Instruction1bTextAnimationSize
         var Instruction1bAnimationInterfaceFactoryInterfaceArray []AnimationInterfaceFactoryInterface = []AnimationInterfaceFactoryInterface{NewCustomTextAnimationFactory("Mobile - Use touch controls", Instruction1bTextAnimationSize, AnimationBehaviorFactory_GetInstance())}; _ = Instruction1bAnimationInterfaceFactoryInterfaceArray
         var Instruction1bProceduralAnimationInterfaceFactoryInterfaceArray []BasicAnimationInterfaceFactoryInterface = make([]BasicAnimationInterfaceFactoryInterface, 0); _ = Instruction1bProceduralAnimationInterfaceFactoryInterfaceArray
@@ -768,8 +824,12 @@ type GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Ano
 }
 
 func NewGD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1(outer *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory, base *LazyImageRotationAnimationFactory) *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1 {
-    this := &amp;GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1{}
+javaObject := new(GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1)
+ return JavaInit_NewGD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1(javaObject, javaObject, outer, base) }
+func JavaInit_NewGD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1(this *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1, javaSelf any, outer *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory, base *LazyImageRotationAnimationFactory) *GD1GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_Anonymous1 {
+    
     this.LazyImageRotationAnimationFactory = *base
+this.LazyImageRotationAnimationFactory.JavaDesktopSetSelf(javaSelf)
     this.Outer = outer
     return this
 }

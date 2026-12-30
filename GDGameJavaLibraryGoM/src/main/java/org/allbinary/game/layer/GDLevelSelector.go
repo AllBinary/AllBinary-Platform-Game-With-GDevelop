@@ -41,7 +41,7 @@ type GDLevelSelector struct {
     Page int
 }
 
-var GDLevelSelector_NONE *GDLevelSelector = NewGDLevelSelector()
+var GDLevelSelector_NONE *GDLevelSelector 
 
 func (this *GDLevelSelector) initFields() {
     
@@ -60,18 +60,28 @@ func (this *GDLevelSelector) initFields() {
 
 // Java overloads of new GDLevelSelector
 func NewGDLevelSelector(args ...any) *GDLevelSelector {
+javaObject := new(GDLevelSelector)
+ return JavaInit_NewGDLevelSelector(javaObject, javaObject, args...) }
+func JavaInit_NewGDLevelSelector(this *GDLevelSelector, javaSelf any, args ...any) *GDLevelSelector {
+GDLevelSelector_EnsureInitialized()
+
     for pass := 0; pass < 2; pass++ {
         if len(args) == 0 {
-            return NewGDLevelSelector_1()
+            return JavaInit_NewGDLevelSelector_1(this, javaSelf)
         }
         if len(args) == 5 && Java_IsArg[string](args[0], pass) && Java_IsArg[int](args[1], pass) && Java_IsArg[int](args[2], pass) && Java_IsArg[bool](args[3], pass) && Java_IsArg[[]int](args[4], pass) {
-            return NewGDLevelSelector_2(Java_Arg[string](args[0]), Java_Arg[int](args[1]), Java_Arg[int](args[2]), Java_Arg[bool](args[3]), Java_Arg[[]int](args[4]))
+            return JavaInit_NewGDLevelSelector_2(this, javaSelf, Java_Arg[string](args[0]), Java_Arg[int](args[1]), Java_Arg[int](args[2]), Java_Arg[bool](args[3]), Java_Arg[[]int](args[4]))
         }
     }
     panic("No Java overload of new GDLevelSelector for the arguments")
 }
 func NewGDLevelSelector_1() *GDLevelSelector {
-    this := &GDLevelSelector{}
+javaObject := new(GDLevelSelector)
+ return JavaInit_NewGDLevelSelector_1(javaObject, javaObject) }
+func JavaInit_NewGDLevelSelector_1(this *GDLevelSelector, javaSelf any) *GDLevelSelector {
+GDLevelSelector_EnsureInitialized()
+
+    
     this.initFields()
         this.Positions = make([]int, 0)
         this.Total = 0
@@ -83,7 +93,12 @@ func NewGDLevelSelector_1() *GDLevelSelector {
 
 
 func NewGDLevelSelector_2(resource string, count int, available int, showStars bool, positions []int) *GDLevelSelector {
-    this := &GDLevelSelector{}
+javaObject := new(GDLevelSelector)
+ return JavaInit_NewGDLevelSelector_2(javaObject, javaObject, resource, count, available, showStars, positions) }
+func JavaInit_NewGDLevelSelector_2(this *GDLevelSelector, javaSelf any, resource string, count int, available int, showStars bool, positions []int) *GDLevelSelector {
+GDLevelSelector_EnsureInitialized()
+
+    
     this.initFields()
         this.Positions = positions
         this.Total = count
@@ -133,11 +148,15 @@ func (this *GDLevelSelector) Click(x int, y int) {
 
 
 func (this *GDLevelSelector) Region(graphics IGraphics, index int, width int, height int, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         graphics.DrawRegion(this.Atlas[0], index % 10 * 96, index / 10 * 96, width, height, 0, x, y, Graphics_TOP | Graphics_LEFT)
 }
 
 
 func (this *GDLevelSelector) Paint(graphics IGraphics, x int, y int) {
+graphics = JavaDesktopDynamic(graphics)
+
         for i := int(0); i < this.Slots; i++ {
             var level int = this.Page * this.Slots + i + 1; _ = level
             if level > this.Total {
@@ -160,3 +179,11 @@ func (this *GDLevelSelector) Paint(graphics IGraphics, x int, y int) {
         }
 }
 
+
+var GDLevelSelector_classInit JavaClassInit
+func GDLevelSelector_EnsureInitialized() {
+GDLevelSelector_classInit.Ensure(func() {
+GDLevelSelector_NONE = NewGDLevelSelector()
+})
+}
+func GDLevelSelector_NONE_Access() **GDLevelSelector { GDLevelSelector_EnsureInitialized(); return &GDLevelSelector_NONE }

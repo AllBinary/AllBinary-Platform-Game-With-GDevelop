@@ -64,8 +64,11 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) initFields() {
 
 
 func NewGeographicMapTopViewMaskGameLayerBehavior(maxGravityActionIndex int, autoStepBlocks bool, offsetY int) *GeographicMapTopViewMaskGameLayerBehavior {
-    this := &GeographicMapTopViewMaskGameLayerBehavior{}
-        this.GeographicMapTopViewLayerBehavior = *NewGeographicMapTopViewLayerBehavior(maxGravityActionIndex)
+javaObject := new(GeographicMapTopViewMaskGameLayerBehavior)
+ return JavaInit_NewGeographicMapTopViewMaskGameLayerBehavior(javaObject, javaObject, maxGravityActionIndex, autoStepBlocks, offsetY) }
+func JavaInit_NewGeographicMapTopViewMaskGameLayerBehavior(this *GeographicMapTopViewMaskGameLayerBehavior, javaSelf any, maxGravityActionIndex int, autoStepBlocks bool, offsetY int) *GeographicMapTopViewMaskGameLayerBehavior {
+    
+        JavaInit_NewGeographicMapTopViewLayerBehavior(&this.GeographicMapTopViewLayerBehavior, javaSelf, maxGravityActionIndex)
         this.initFields()
         this.AutoStepBlocks = autoStepBlocks
     return this
@@ -74,6 +77,8 @@ func NewGeographicMapTopViewMaskGameLayerBehavior(maxGravityActionIndex int, aut
 
 // throws Exception
 func (this *GeographicMapTopViewMaskGameLayerBehavior) Gravity_Java(velocityProperties *VelocityProperties, geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition) {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
         if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
             this.GeographicMapBehavior.GetCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition)
             var hasSolidBlock bool = this.HasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray); _ = hasSolidBlock
@@ -89,6 +94,10 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) Gravity_Java(velocityProp
 
 // throws Exception
 func (this *GeographicMapTopViewMaskGameLayerBehavior) Get(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellPositionList IBasicArrayList, layer IAllBinaryLayer, x int, y int) IBasicArrayList {
+geographicMapCellPositionList = JavaDesktopDynamic(geographicMapCellPositionList)
+
+layer = JavaDesktopDynamic(layer)
+
         var customGameLayer *GDCustomGameLayer = func() *GDCustomGameLayer { value := any(layer); if value == nil { var zero *GDCustomGameLayer; return zero }; return value.(*GDCustomGameLayer) }(); _ = customGameLayer
         var frame int = customGameLayer.GetIndexedAnimationInterface().GetFrame(); _ = frame
         var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.GDObject_().Animation][frame]; _ = maskRectangle
@@ -106,6 +115,8 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) Get(geographicMapInterfac
 
 // throws Exception
 func (this *GeographicMapTopViewMaskGameLayerBehavior) GetLeftPosition(geographicMapInterfaceArray []IBasicGeographicMap, layer IAllBinaryLayer) IGeographicMapCellPosition {
+layer = JavaDesktopDynamic(layer)
+
         var customGameLayer *GDCustomGameLayer = func() *GDCustomGameLayer { value := any(layer); if value == nil { var zero *GDCustomGameLayer; return zero }; return value.(*GDCustomGameLayer) }(); _ = customGameLayer
         var frame int = customGameLayer.GetIndexedAnimationInterface().GetFrame(); _ = frame
         var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.GDObject_().Animation][frame]; _ = maskRectangle
@@ -121,6 +132,8 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) GetLeftPosition(geographi
 
 // throws Exception
 func (this *GeographicMapTopViewMaskGameLayerBehavior) GetRightPosition(geographicMapInterfaceArray []IBasicGeographicMap, layer IAllBinaryLayer) IGeographicMapCellPosition {
+layer = JavaDesktopDynamic(layer)
+
         var customGameLayer *GDCustomGameLayer = func() *GDCustomGameLayer { value := any(layer); if value == nil { var zero *GDCustomGameLayer; return zero }; return value.(*GDCustomGameLayer) }(); _ = customGameLayer
         var frame int = customGameLayer.GetIndexedAnimationInterface().GetFrame(); _ = frame
         var maskRectangle *Rectangle = customGameLayer.RectangleArrayOfArrays[customGameLayer.GdObject.GDObject_().Animation][frame]; _ = maskRectangle
@@ -136,6 +149,8 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) GetRightPosition(geograph
 
 // throws Exception
 func (this *GeographicMapTopViewMaskGameLayerBehavior) GetGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, velocityProperties *VelocityProperties, layer IAllBinaryLayer, x int, y int) IGeographicMapCellPosition {
+layer = JavaDesktopDynamic(layer)
+
         var geographicMapCellPositionList IBasicArrayList = this.UnsafeGeographicMapCellPositionList; _ = geographicMapCellPositionList
         this.Get(geographicMapInterfaceArray, geographicMapCellPositionList, layer, x, y)
         var geographicMapCellPosition IGeographicMapCellPosition = this.GetGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPositionList, velocityProperties, layer); _ = geographicMapCellPosition
@@ -149,6 +164,10 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) GetGeographicMapCellPosit
 
 // throws Exception
 func (this *GeographicMapTopViewMaskGameLayerBehavior) GetGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPositionList IBasicArrayList, velocityProperties *VelocityProperties, layer IAllBinaryLayer) IGeographicMapCellPosition {
+geographicMapCellPositionList = JavaDesktopDynamic(geographicMapCellPositionList)
+
+layer = JavaDesktopDynamic(layer)
+
         this.UnsafePossibleGeographicMapCellPositionList.Clear()
         if geographicMapCellPositionList.Size() > 0 {
             var size int = geographicMapCellPositionList.Size(); _ = size
@@ -177,6 +196,10 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) GetGeographicMapCellPosit
 
 // throws Exception
 func (this *GeographicMapTopViewMaskGameLayerBehavior) MoveAndLand(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, geographicMapCellPosition IGeographicMapCellPosition, velocityProperties *VelocityProperties, layer IAllBinaryLayer, x int, y int) {
+geographicMapCellPosition = JavaDesktopDynamic(geographicMapCellPosition)
+
+layer = JavaDesktopDynamic(layer)
+
         if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
             var topViewCharacterInterface TopViewCharacterInterface = (func() TopViewCharacterInterface { value := any(layer); if value == nil { var zero TopViewCharacterInterface; return zero }; return value.(TopViewCharacterInterface) }()); _ = topViewCharacterInterface
             topViewCharacterInterface.TerrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y)
@@ -187,6 +210,8 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) MoveAndLand(geographicMap
 
 // throws Exception
 func (this *GeographicMapTopViewMaskGameLayerBehavior) Move(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, velocityProperties *VelocityProperties, layer IAllBinaryLayer, x int, y int) bool {
+layer = JavaDesktopDynamic(layer)
+
         var geographicMapCellPosition IGeographicMapCellPosition = this.GetGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y); _ = geographicMapCellPosition
         this.MoveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y)
         if geographicMapCellPosition == SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
@@ -200,6 +225,8 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) Move(geographicMapInterfa
 
 // throws Exception
 func (this *GeographicMapTopViewMaskGameLayerBehavior) Left(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, velocityProperties *VelocityProperties, layer IAllBinaryLayer) {
+layer = JavaDesktopDynamic(layer)
+
         var geographicMapCellPosition IGeographicMapCellPosition = this.GetLeftPosition(geographicMapInterfaceArray, layer); _ = geographicMapCellPosition
         if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
             var possibleStepGeographicMapCellPosition IGeographicMapCellPosition = geographicMapInterfaceArray[0].GetGeographicMapCellPositionFactory().GetAt(geographicMapCellPosition.GetColumn(), geographicMapCellPosition.GetRow() - 1); _ = possibleStepGeographicMapCellPosition
@@ -221,6 +248,8 @@ func (this *GeographicMapTopViewMaskGameLayerBehavior) Left(geographicMapInterfa
 
 // throws Exception
 func (this *GeographicMapTopViewMaskGameLayerBehavior) Right(geographicMapInterfaceArray []IBasicGeographicMap, geographicMapCellTypeArray []IGeographicMapCellType, velocityProperties *VelocityProperties, layer IAllBinaryLayer) {
+layer = JavaDesktopDynamic(layer)
+
         var geographicMapCellPosition IGeographicMapCellPosition = this.GetRightPosition(geographicMapInterfaceArray, layer); _ = geographicMapCellPosition
         if geographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION {
             var possibleStepGeographicMapCellPosition IGeographicMapCellPosition = geographicMapInterfaceArray[0].GetGeographicMapCellPositionFactory().GetAt(geographicMapCellPosition.GetColumn(), geographicMapCellPosition.GetRow() - 1); _ = possibleStepGeographicMapCellPosition

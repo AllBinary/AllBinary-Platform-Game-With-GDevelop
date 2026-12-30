@@ -58,20 +58,35 @@ type GDGlobalSpecialAnimationResources struct {
     SpecialAnimation
 }
 
-var GDGlobalSpecialAnimationResources_Instance *GDGlobalSpecialAnimationResources = NewGDGlobalSpecialAnimationResources()
+var GDGlobalSpecialAnimationResources_Instance *GDGlobalSpecialAnimationResources 
 
 
 func GDGlobalSpecialAnimationResources_GetInstance() *GDGlobalSpecialAnimationResources {
-        return GDGlobalSpecialAnimationResources_Instance
+GDGlobalSpecialAnimationResources_EnsureInitialized()
+
+        return (*GDGlobalSpecialAnimationResources_Instance_Access())
 }
 
 
 func NewGDGlobalSpecialAnimationResources() *GDGlobalSpecialAnimationResources {
-    this := &amp;GDGlobalSpecialAnimationResources{}
-        this.SpecialAnimation = *NewSpecialAnimation(AnimationBehavior_GetInstance())
+javaObject := new(GDGlobalSpecialAnimationResources)
+ return JavaInit_NewGDGlobalSpecialAnimationResources(javaObject, javaObject) }
+func JavaInit_NewGDGlobalSpecialAnimationResources(this *GDGlobalSpecialAnimationResources, javaSelf any) *GDGlobalSpecialAnimationResources {
+GDGlobalSpecialAnimationResources_EnsureInitialized()
+
+    
+        JavaInit_NewSpecialAnimation(&amp;this.SpecialAnimation, javaSelf, AnimationBehavior_GetInstance())
     return this
 }
 
+
+var GDGlobalSpecialAnimationResources_classInit JavaClassInit
+func GDGlobalSpecialAnimationResources_EnsureInitialized() {
+GDGlobalSpecialAnimationResources_classInit.Ensure(func() {
+GDGlobalSpecialAnimationResources_Instance = NewGDGlobalSpecialAnimationResources()
+})
+}
+func GDGlobalSpecialAnimationResources_Instance_Access() **GDGlobalSpecialAnimationResources { GDGlobalSpecialAnimationResources_EnsureInitialized(); return &amp;GDGlobalSpecialAnimationResources_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

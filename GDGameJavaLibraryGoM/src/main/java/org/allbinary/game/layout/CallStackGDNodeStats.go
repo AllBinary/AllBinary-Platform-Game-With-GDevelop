@@ -58,7 +58,10 @@ func (this *CallStackGDNodeStats) initFields() {
 }
 
 func NewCallStackGDNodeStats() *CallStackGDNodeStats {
-    this := &CallStackGDNodeStats{}
+javaObject := new(CallStackGDNodeStats)
+ return JavaInit_NewCallStackGDNodeStats(javaObject, javaObject) }
+func JavaInit_NewCallStackGDNodeStats(this *CallStackGDNodeStats, javaSelf any) *CallStackGDNodeStats {
+    
     this.initFields()
     return this
 }
@@ -93,14 +96,14 @@ func (this *CallStackGDNodeStats) Log(stringBuilder *StringMaker, anyType any) {
                     stringBuilder.Appendint(int(this.CallStack[index][index2]))
                     stringBuilder.Append(commonSeps.SEMICOLON)
                     if stringBuilder.Length() > 256 {
-                        this.LogUtil.PutF(fmt.Sprint(stringBuilder), anyType, commonStrings.PROCESS)
+                        this.LogUtil.PutF(JavaDesktopString(stringBuilder), anyType, commonStrings.PROCESS)
                         stringBuilder.Delete(0, stringBuilder.Length())
                     }
                 }
             }
         }
         if stringBuilder.Length() > 0 {
-            this.LogUtil.PutF(fmt.Sprint(stringBuilder), anyType, commonStrings.PROCESS)
+            this.LogUtil.PutF(JavaDesktopString(stringBuilder), anyType, commonStrings.PROCESS)
         }
 }
 

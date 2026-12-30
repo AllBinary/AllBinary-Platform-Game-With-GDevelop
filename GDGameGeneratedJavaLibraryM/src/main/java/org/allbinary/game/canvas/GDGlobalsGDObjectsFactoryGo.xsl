@@ -62,7 +62,7 @@ type GDGlobalsGDObjectsFactory struct {
     GdExtensionGDNodes *GDExtensionGDNodes
 }
 
-var GDGlobalsGDObjectsFactory_Instance *GDGlobalsGDObjectsFactory = NewGDGlobalsGDObjectsFactory()
+var GDGlobalsGDObjectsFactory_Instance *GDGlobalsGDObjectsFactory 
 
 func (this *GDGlobalsGDObjectsFactory) initFields() {
     this.LogUtil = LogUtil_GetInstance()
@@ -75,17 +75,26 @@ func (this *GDGlobalsGDObjectsFactory) initFields() {
 
 
 func GDGlobalsGDObjectsFactory_GetInstanceOrCreate() *GDGlobalsGDObjectsFactory {
-        return GDGlobalsGDObjectsFactory_Instance
+GDGlobalsGDObjectsFactory_EnsureInitialized()
+
+        return (*GDGlobalsGDObjectsFactory_Instance_Access())
 }
 
 
 func GDGlobalsGDObjectsFactory_GetInstance() *GDGlobalsGDObjectsFactory {
-        return GDGlobalsGDObjectsFactory_Instance
+GDGlobalsGDObjectsFactory_EnsureInitialized()
+
+        return (*GDGlobalsGDObjectsFactory_Instance_Access())
 }
 
 
 func NewGDGlobalsGDObjectsFactory() *GDGlobalsGDObjectsFactory {
-    this := &amp;GDGlobalsGDObjectsFactory{}
+javaObject := new(GDGlobalsGDObjectsFactory)
+ return JavaInit_NewGDGlobalsGDObjectsFactory(javaObject, javaObject) }
+func JavaInit_NewGDGlobalsGDObjectsFactory(this *GDGlobalsGDObjectsFactory, javaSelf any) *GDGlobalsGDObjectsFactory {
+GDGlobalsGDObjectsFactory_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
@@ -106,9 +115,14 @@ func (this *GDGlobalsGDObjectsFactory_Enemy) initFields() {
     
 
     func NewGDGlobalsGDObjectsFactory_Enemy(outer *GDGlobalsGDObjectsFactory, width int, height int, name string, type_ string) *GDGlobalsGDObjectsFactory_Enemy {
-        this := &amp;GDGlobalsGDObjectsFactory_Enemy{}
+javaObject := new(GDGlobalsGDObjectsFactory_Enemy)
+ return JavaInit_NewGDGlobalsGDObjectsFactory_Enemy(javaObject, javaObject, outer, width, height, name, type_) }
+func JavaInit_NewGDGlobalsGDObjectsFactory_Enemy(this *GDGlobalsGDObjectsFactory_Enemy, javaSelf any, outer *GDGlobalsGDObjectsFactory, width int, height int, name string, type_ string) *GDGlobalsGDObjectsFactory_Enemy {
+GDGlobalsGDObjectsFactory_EnsureInitialized()
+
+        
         this.Outer = outer
-            this.GDObject = *NewGDObject(width, height, name, type_)
+            JavaInit_NewGDObject(&amp;this.GDObject, javaSelf, width, height, name, type_)
             this.initFields()
         return this
     }
@@ -118,6 +132,14 @@ func (this *GDGlobalsGDObjectsFactory_Enemy) initFields() {
             this.InitialVariables.Reset()
     }
 
+
+var GDGlobalsGDObjectsFactory_classInit JavaClassInit
+func GDGlobalsGDObjectsFactory_EnsureInitialized() {
+GDGlobalsGDObjectsFactory_classInit.Ensure(func() {
+GDGlobalsGDObjectsFactory_Instance = NewGDGlobalsGDObjectsFactory()
+})
+}
+func GDGlobalsGDObjectsFactory_Instance_Access() **GDGlobalsGDObjectsFactory { GDGlobalsGDObjectsFactory_EnsureInitialized(); return &amp;GDGlobalsGDObjectsFactory_Instance }
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

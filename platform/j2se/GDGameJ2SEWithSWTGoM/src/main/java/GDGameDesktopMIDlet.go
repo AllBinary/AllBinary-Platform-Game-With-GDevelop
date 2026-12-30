@@ -50,8 +50,11 @@ func (this *GDGameDesktopMIDlet) initFields() {
 
 
 func NewGDGameDesktopMIDlet() *GDGameDesktopMIDlet {
-    this := &GDGameDesktopMIDlet{}
-        this.GDGameMIDlet = *NewGDGameMIDlet(GDGameClientInformationInterfaceFactory_GetFactoryInstance())
+javaObject := new(GDGameDesktopMIDlet)
+ return JavaInit_NewGDGameDesktopMIDlet(javaObject, javaObject) }
+func JavaInit_NewGDGameDesktopMIDlet(this *GDGameDesktopMIDlet, javaSelf any) *GDGameDesktopMIDlet {
+    
+        JavaInit_NewGDGameMIDlet(&this.GDGameMIDlet, javaSelf, GDGameClientInformationInterfaceFactory_GetFactoryInstance())
         this.initFields()
         GDGameSoftwareInfo_SetTempClientInformation(GDGameClientInformationInterfaceFactory_GetFactoryInstance().GetInstance())
         var motionGesturesHandler *BasicMotionGesturesHandler = this.MotionRecognizer.GetMotionGestureRecognizer().GetMotionGesturesHandler(); _ = motionGesturesHandler

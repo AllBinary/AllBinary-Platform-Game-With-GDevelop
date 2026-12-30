@@ -47,22 +47,29 @@ type ResetRotationAnimationBehavior struct {
     FrameUtil *FrameUtil
 }
 
-var ResetRotationAnimationBehavior_Instance *ResetRotationAnimationBehavior = NewResetRotationAnimationBehavior()
+var ResetRotationAnimationBehavior_Instance *ResetRotationAnimationBehavior 
 
 func (this *ResetRotationAnimationBehavior) initFields() {
     this.FrameUtil = FrameUtil_GetInstance()
 }
 
 func NewResetRotationAnimationBehavior() *ResetRotationAnimationBehavior {
-    this := &ResetRotationAnimationBehavior{}
-    this.ResetAnimationBehavior = *NewResetAnimationBehavior()
+javaObject := new(ResetRotationAnimationBehavior)
+ return JavaInit_NewResetRotationAnimationBehavior(javaObject, javaObject) }
+func JavaInit_NewResetRotationAnimationBehavior(this *ResetRotationAnimationBehavior, javaSelf any) *ResetRotationAnimationBehavior {
+ResetRotationAnimationBehavior_EnsureInitialized()
+
+    
+    JavaInit_NewResetAnimationBehavior(&this.ResetAnimationBehavior, javaSelf)
     this.initFields()
     return this
 }
 
 
 func ResetRotationAnimationBehavior_GetInstance() *ResetRotationAnimationBehavior {
-        return ResetRotationAnimationBehavior_Instance
+ResetRotationAnimationBehavior_EnsureInitialized()
+
+        return (*ResetRotationAnimationBehavior_Instance_Access())
 }
 
 
@@ -70,3 +77,11 @@ func (this *ResetRotationAnimationBehavior) ResetAnimation(indexedAnimationInter
         indexedAnimationInterfaceArray[animationIndex].SetFrame(this.FrameUtil.GetFrameForAngle(int16(Java_Int(0)), 1))
 }
 
+
+var ResetRotationAnimationBehavior_classInit JavaClassInit
+func ResetRotationAnimationBehavior_EnsureInitialized() {
+ResetRotationAnimationBehavior_classInit.Ensure(func() {
+ResetRotationAnimationBehavior_Instance = NewResetRotationAnimationBehavior()
+})
+}
+func ResetRotationAnimationBehavior_Instance_Access() **ResetRotationAnimationBehavior { ResetRotationAnimationBehavior_EnsureInitialized(); return &ResetRotationAnimationBehavior_Instance }

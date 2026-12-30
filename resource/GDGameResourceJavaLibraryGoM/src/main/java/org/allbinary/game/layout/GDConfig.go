@@ -47,7 +47,7 @@ type GDConfig struct {
     ExactText bool
 }
 
-var GDConfig_Instance *GDConfig = NewGDConfig()
+var GDConfig_Instance *GDConfig 
 
 func (this *GDConfig) initFields() {
     
@@ -55,14 +55,21 @@ func (this *GDConfig) initFields() {
 }
 
 func NewGDConfig() *GDConfig {
-    this := &GDConfig{}
+javaObject := new(GDConfig)
+ return JavaInit_NewGDConfig(javaObject, javaObject) }
+func JavaInit_NewGDConfig(this *GDConfig, javaSelf any) *GDConfig {
+GDConfig_EnsureInitialized()
+
+    
     this.initFields()
     return this
 }
 
 
 func GDConfig_GetInstance() *GDConfig {
-        return GDConfig_Instance
+GDConfig_EnsureInitialized()
+
+        return (*GDConfig_Instance_Access())
 }
 
 
@@ -165,3 +172,11 @@ func (this *GDConfig) GetScaleThreed(layoutScale float32) float32 {
     panic("unreachable")
 }
 
+
+var GDConfig_classInit JavaClassInit
+func GDConfig_EnsureInitialized() {
+GDConfig_classInit.Ensure(func() {
+GDConfig_Instance = NewGDConfig()
+})
+}
+func GDConfig_Instance_Access() **GDConfig { GDConfig_EnsureInitialized(); return &GDConfig_Instance }
