@@ -236,7 +236,7 @@ f_GDNodes__m_process_0: ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDNode ; jsig I>I
@@ -345,7 +345,7 @@ f_GDNodes__m_clear_0: ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDNode ; jsig I>I

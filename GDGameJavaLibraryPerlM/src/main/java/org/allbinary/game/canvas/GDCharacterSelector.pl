@@ -124,7 +124,7 @@ sub process {
         }
         my $id = $data->text($data->p(1));
         if (("AddItem" eq ($operation // "\x{110000}"))) {
-            $self->add(do { my $jc = $data->{state}; $jc }, 'org::allbinary::game::canvas::Card'->new($id, $data->text($data->p(2)), $data->text($data->p(3)), $data->text($data->p(4))));
+            $self->add(do { my $jc = $data->{state}; $jc }, 'org::allbinary::game::canvas::GDCharacterSelector::Card'->new($id, $data->text($data->p(2)), $data->text($data->p(3)), $data->text($data->p(4))));
             return 1;
         }
         my $index = $self->find($id);
@@ -263,7 +263,7 @@ sub paint {
         }
 }
 {
-    package org::allbinary::game::canvas::Card;
+    package org::allbinary::game::canvas::GDCharacterSelector::Card;
     use strict;
     use warnings;
     use feature 'try';

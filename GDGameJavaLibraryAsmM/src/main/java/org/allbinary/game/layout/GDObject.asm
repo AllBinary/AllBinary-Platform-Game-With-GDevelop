@@ -5247,10 +5247,10 @@ f_GDObject__m_toString_0: ; jsig I>I
     add rsp, 16
     push rax
     push qword [rbp-24]
-    call f_jgetf_ANIMATION ; jsig I>I
+    call f_jgetf_ANIMATION__of_org_dallbinary_dgraphics_dGraphicsStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_append_1__hU ; jsig II>I
+    call f_jm_append_1__hS ; jsig II>I
     add rsp, 16
     push rax
     push qword [rbp+16]
@@ -5268,13 +5268,10 @@ f_GDObject__m_toString_0: ; jsig I>I
     add rsp, 16
     push rax
     push qword [rbp-24]
-    call f_jgetf_ANGLE ; jsig I>I
+    call f_jgetf_ANGLE__of_org_dallbinary_dgraphics_dGraphicsStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jr_strOfDouble ; jsig I>I
-    add rsp, 8
-    push rax
-    call f_jm_append_1 ; jsig II>I
+    call f_jm_append_1__hS ; jsig II>I
     add rsp, 16
     push rax
     push qword [rbp-16]
@@ -5299,10 +5296,10 @@ f_GDObject__m_toString_0: ; jsig I>I
     add rsp, 16
     push rax
     push qword [rbp-24]
-    call f_jgetf_MOVEMENT_ANGLE ; jsig I>I
+    call f_jgetf_MOVEMENT_ANGLE__of_org_dallbinary_dgraphics_dGraphicsStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_append_1__hU ; jsig II>I
+    call f_jm_append_1__hS ; jsig II>I
     add rsp, 16
     push rax
     push qword [rbp-16]
@@ -5327,10 +5324,10 @@ f_GDObject__m_toString_0: ; jsig I>I
     add rsp, 16
     push rax
     push qword [rbp-24]
-    call f_jgetf_ROTATION ; jsig I>I
+    call f_jgetf_ROTATION__of_org_dallbinary_dgraphics_dGraphicsStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_append_1__hU ; jsig II>I
+    call f_jm_append_1__hS ; jsig II>I
     add rsp, 16
     push rax
     push qword [rbp-16]
@@ -5355,10 +5352,10 @@ f_GDObject__m_toString_0: ; jsig I>I
     add rsp, 16
     push rax
     push qword [rbp-24]
-    call f_jgetf_OPACITY ; jsig I>I
+    call f_jgetf_OPACITY__of_org_dallbinary_dgraphics_dGraphicsStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_append_1__hU ; jsig II>I
+    call f_jm_append_1__hS ; jsig II>I
     add rsp, 16
     push rax
     push qword [rbp-16]

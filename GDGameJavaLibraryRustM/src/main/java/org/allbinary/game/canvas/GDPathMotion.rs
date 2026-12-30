@@ -549,7 +549,7 @@ impl Node {
         
 
         pub fn compareTo(&mut self, mut other: Option<Rc<RefCell<Node>>>) -> i32 {
-            return Double::compare(self.score.clone(), ({ let java_field = jcall!(other).score.clone(); java_field }).clone());
+            return crate::java::lang::Number::java_double_compare(self.score.clone(), ({ let java_field = jcall!(other).score.clone(); java_field }).clone());
         }
 }
 

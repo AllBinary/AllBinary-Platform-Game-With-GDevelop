@@ -31,7 +31,7 @@ sub new {
 sub body {
     my ($self, $layer) = @_;
         if (!($self->{bodies}->containsKey($layer))) {
-            $self->{bodies}->put($layer, 'org::allbinary::game::canvas::Body'->new());
+            $self->{bodies}->put($layer, 'org::allbinary::game::canvas::GDPlatformMotion::Body'->new());
         }
         return $self->{bodies}->get($layer);
 }
@@ -757,7 +757,7 @@ sub step {
         $layer->updateGDObject($elapsed);
 }
 {
-    package org::allbinary::game::canvas::Body;
+    package org::allbinary::game::canvas::GDPlatformMotion::Body;
     use strict;
     use warnings;
     use feature 'try';

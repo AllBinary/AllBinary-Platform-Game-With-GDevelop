@@ -622,7 +622,7 @@ f_PlayerInput__m_removeNonAIInputGameKeyEvents_0: ; jsig I>I
 .L5:
     push qword [rbp-16]
     push qword [rbp-24]
-    call f_jm_removeAt_1__hI ; jsig II>I
+    call f_jm_removeAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -735,7 +735,7 @@ f_PlayerInput__m_update_0: ; jsig I>I
     call f_jr_lmark ; jsig >I
     mov [rbp-72], rax
     push qword [rbp-16]
-    call f_jgetf_objectArray ; jsig I>I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-48]
@@ -782,7 +782,7 @@ f_PlayerInput__m_update_0: ; jsig I>I
 .L11:
     push qword [rbp-8]
     push qword [rbp-24]
-    call f_jgetf_objectArray ; jsig I>I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-88]
@@ -798,7 +798,7 @@ f_PlayerInput__m_update_0: ; jsig I>I
     jz .L12
     push qword [rbp-24]
     push qword [rbp-88]
-    call f_jm_removeAt_1__hI ; jsig II>I
+    call f_jm_removeAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I

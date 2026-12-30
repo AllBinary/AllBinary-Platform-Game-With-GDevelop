@@ -550,6 +550,7 @@ f_GDSoftJoystickAnimationBehavior__m_set_2__pOO__xGDGameLayer_GDObject: ; jsig I
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     call f_jm_setDx_1__hU ; jsig II>I
     add rsp, 16
@@ -586,6 +587,7 @@ f_GDSoftJoystickAnimationBehavior__m_set_2__pOO__xGDGameLayer_GDObject: ; jsig I
     mov rcx, rax
     pop rax
     sub rax, rcx
+    movsxd rax, eax
     push rax
     call f_jm_setDy_1__hU ; jsig II>I
     add rsp, 16

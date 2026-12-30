@@ -245,7 +245,7 @@ f_GDPanelControls__m_update_6__pOODDDD__xGDInstructionState_BasicArrayList_doubl
     mov [rbp-96], rax
     push qword [rbp-24]
     push qword [rbp-72]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

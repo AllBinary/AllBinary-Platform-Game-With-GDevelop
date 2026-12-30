@@ -393,7 +393,7 @@ impl crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCom
 impl crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn for GDCustomGameLayer {
     fn as_AllBinaryGameLayer(&amp;self) -&gt; &amp;crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer { &amp;self.base.base.base.base.base }
     fn as_AllBinaryGameLayer_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer { &amp;mut self.base.base.base.base.base }
-    fn r#move0(&amp;mut self) { crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer::r#move0(crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn::as_GDGameLayer_mut(self)) }
+    fn r#move(&amp;mut self) { crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer::r#move(crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn::as_GDGameLayer_mut(self)) }
     fn paintDebug(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn&gt;&gt;&gt;) { crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer::paintDebug(crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn::as_GDGameLayer_mut(self), p1) }
 </xsl:text>
 </xsl:template>

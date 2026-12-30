@@ -220,7 +220,7 @@ sub beginFrame {
 
 sub obstacles {
     my ($self, $objects, $blocked, $cost) = @_;
-        $self->{obstacles}->add('org::allbinary::game::canvas::Obstacle'->new($objects, ($blocked ? -1 : java::lang::Object::jfmax(1, $cost))));
+        $self->{obstacles}->add('org::allbinary::game::canvas::GDPathMotion::Obstacle'->new($objects, ($blocked ? -1 : java::lang::Object::jfmax(1, $cost))));
 }
 
 
@@ -232,7 +232,7 @@ sub destination {
             $previous->{failedRefresh} = 0;
             return;
         }
-        my $route = 'org::allbinary::game::canvas::Route'->new($layer->{gdObject}, $x, $y);
+        my $route = 'org::allbinary::game::canvas::GDPathMotion::Route'->new($layer->{gdObject}, $x, $y);
         if (defined($previous) && java::lang::Object::jround_long($previous->{x}) == $layer->{gdObject}->X() && java::lang::Object::jround_long($previous->{y}) == $layer->{gdObject}->Y()) {
             $route->{x} = $previous->{x};
             $route->{y} = $previous->{y};
@@ -329,7 +329,7 @@ sub plan {
         my $parent = [(0) x ($size)];
         my $visited = [(0) x ($size)];
         my $queue = 'java::util::PriorityQueue'->new();
-        $queue->add('org::allbinary::game::canvas::Node'->new($start, 0));
+        $queue->add('org::allbinary::game::canvas::GDPathMotion::Node'->new($start, 0));
         while (!($queue->isEmpty())) {
             my $id = $queue->remove()->{id};
             if ($visited->[$id]) {
@@ -362,7 +362,7 @@ sub plan {
                     }
                     $distances->[$next] = $d;
                     $parent->[$next] = $id;
-                    $queue->add('org::allbinary::game::canvas::Node'->new($next, $d + 'Math'->hypot(((((((((($tx - $x - $dx - $left) & 4294967295) ^ 2147483648) - 2147483648)) * $width) & 4294967295) ^ 2147483648) - 2147483648), ((((((((($ty - $y - $dy - $top) & 4294967295) ^ 2147483648) - 2147483648)) * $height) & 4294967295) ^ 2147483648) - 2147483648))));
+                    $queue->add('org::allbinary::game::canvas::GDPathMotion::Node'->new($next, $d + 'Math'->hypot(((((((((($tx - $x - $dx - $left) & 4294967295) ^ 2147483648) - 2147483648)) * $width) & 4294967295) ^ 2147483648) - 2147483648), ((((((((($ty - $y - $dy - $top) & 4294967295) ^ 2147483648) - 2147483648)) * $height) & 4294967295) ^ 2147483648) - 2147483648))));
                 }
             }
         }
@@ -486,7 +486,7 @@ sub step {
     }
 
 {
-    package org::allbinary::game::canvas::Obstacle;
+    package org::allbinary::game::canvas::GDPathMotion::Obstacle;
     use strict;
     use warnings;
     use feature 'try';
@@ -514,7 +514,7 @@ sub step {
     }
 
 {
-    package org::allbinary::game::canvas::Node;
+    package org::allbinary::game::canvas::GDPathMotion::Node;
     use strict;
     use warnings;
     use feature 'try';
@@ -548,7 +548,7 @@ sub step {
     }
 
 {
-    package org::allbinary::game::canvas::Route;
+    package org::allbinary::game::canvas::GDPathMotion::Route;
     use strict;
     use warnings;
     use feature 'try';

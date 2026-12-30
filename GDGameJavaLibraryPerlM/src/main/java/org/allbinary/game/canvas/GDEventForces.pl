@@ -26,7 +26,7 @@ sub new {
 
 sub setVelocity {
     my ($self, $layer, $x, $y) = @_;
-        my $motion = 'org::allbinary::game::canvas::Motion'->new();
+        my $motion = 'org::allbinary::game::canvas::GDEventForces::Motion'->new();
         $motion->{vx} = $x;
         $motion->{vy} = $y;
         $self->{motions}->put($layer->{gdObject}, $motion);
@@ -36,7 +36,7 @@ sub setVelocity {
 sub add {
     my ($self, $layer, $degrees, $speed) = @_;
         if (!($self->{motions}->containsKey($layer->{gdObject}))) {
-            $self->{motions}->put(do { my $jc = $layer->{gdObject}; $jc }, 'org::allbinary::game::canvas::Motion'->new());
+            $self->{motions}->put(do { my $jc = $layer->{gdObject}; $jc }, 'org::allbinary::game::canvas::GDEventForces::Motion'->new());
         }
         my $motion = $self->{motions}->get($layer->{gdObject});
         $motion->{vx} += cos((($degrees) * 3.14159265358979 / 180)) * $speed;
@@ -111,7 +111,7 @@ sub impulse {
             return;
         }
         if (!($self->{motions}->containsKey($layer->{gdObject}))) {
-            $self->{motions}->put(do { my $jc = $layer->{gdObject}; $jc }, 'org::allbinary::game::canvas::Motion'->new());
+            $self->{motions}->put(do { my $jc = $layer->{gdObject}; $jc }, 'org::allbinary::game::canvas::GDEventForces::Motion'->new());
         }
         my $motion = $self->{motions}->get($layer->{gdObject});
         my $distance = $speed * $elapsed / 1000.0;
@@ -163,7 +163,7 @@ sub impulseXY {
 sub moveBy {
     my ($self, $layer, $dx, $dy, $elapsed) = @_;
         if (!($self->{motions}->containsKey($layer->{gdObject}))) {
-            $self->{motions}->put(do { my $jc = $layer->{gdObject}; $jc }, 'org::allbinary::game::canvas::Motion'->new());
+            $self->{motions}->put(do { my $jc = $layer->{gdObject}; $jc }, 'org::allbinary::game::canvas::GDEventForces::Motion'->new());
         }
         $self->advance($layer, $self->{motions}->get($layer->{gdObject}), $dx, $dy, $elapsed);
 }
@@ -173,7 +173,7 @@ sub moveBy {
 sub rotate {
     my ($self, $layer, $degrees) = @_;
         if (!($self->{motions}->containsKey($layer->{gdObject}))) {
-            $self->{motions}->put(do { my $jc = $layer->{gdObject}; $jc }, 'org::allbinary::game::canvas::Motion'->new());
+            $self->{motions}->put(do { my $jc = $layer->{gdObject}; $jc }, 'org::allbinary::game::canvas::GDEventForces::Motion'->new());
         }
         my $motion = $self->{motions}->get($layer->{gdObject});
         $motion->{angleFraction} += $degrees;
@@ -220,7 +220,7 @@ sub reset {
         $self->{motions}->clear();
 }
 {
-    package org::allbinary::game::canvas::Motion;
+    package org::allbinary::game::canvas::GDEventForces::Motion;
     use strict;
     use warnings;
     use feature 'try';

@@ -1419,10 +1419,10 @@ f_GDGameMIDlet__m_commandAction_2__pOO__xCommand_Displayable: ; jsig III&gt;I
     push qword [rbp+32]
     call f_MidletStrings__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_jgetf_COMMAND_ACTION ; jsig I&gt;I
+    call f_jgetf_COMMAND_ACTION__of_org_dallbinary_dmidlet_dMidletStrings ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jm_putF_3__hSOU ; jsig IIII&gt;I
+    call f_jm_putF_3__hSOS ; jsig IIII&gt;I
     add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -1492,15 +1492,15 @@ f_GDGameMIDlet__m_commandAction_2__pOO__xCommand_Displayable: ; jsig III&gt;I
     push qword [rbp+32]
     call f_MidletStrings__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_jgetf_COMMAND_ACTION ; jsig I&gt;I
-    add rsp, 8
-    push rax
-    call f_jm_putF_3__hSOU ; jsig IIII&gt;I
+    call f_jgetf_COMMAND_ACTION__of_org_dallbinary_dmidlet_dMidletStrings ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment3">
-<xsl:text>    add rsp, 32
+<xsl:text>    add rsp, 8
+    push rax
+    call f_jm_putF_3__hSOS ; jsig IIII&gt;I
+    add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -1571,11 +1571,11 @@ f_GDGameMIDlet__m_commandAction_2__pOO__xCommand_Displayable: ; jsig III&gt;I
     push qword [rbp+32]
     call f_MidletStrings__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_jgetf_COMMAND_ACTION ; jsig I&gt;I
+    call f_jgetf_COMMAND_ACTION__of_org_dallbinary_dmidlet_dMidletStrings ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-40]
-    call f_jm_put_4__hUOUO ; jsig IIIII&gt;I
+    call f_jm_put_4__hUOSO ; jsig IIIII&gt;I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I

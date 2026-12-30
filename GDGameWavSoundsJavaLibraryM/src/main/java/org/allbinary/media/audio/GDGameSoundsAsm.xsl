@@ -443,7 +443,7 @@ f_GDGameSounds__m_init_0: ; jsig I&gt;I
     push qword [rbp-72]
     push qword [rbp-24]
     push qword [rbp-72]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_Sound ; jsig I&gt;I

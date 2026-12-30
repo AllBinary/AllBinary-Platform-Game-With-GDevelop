@@ -5185,7 +5185,7 @@ f_GDInstructionState__m_chooseRandom_2__pOI__xBasicArrayList_int: ; jsig III>I
     mov [rbp-72], rax
     push qword [rbp-16]
     push qword [rbp-48]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -5388,7 +5388,7 @@ f_GDInstructionState__m_pressedCenter_3__pOZI__xBasicArrayList_boolean_int: ; js
     mov [rbp-72], rax
     push qword [rbp-16]
     push qword [rbp-48]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -5794,7 +5794,7 @@ f_GDInstructionState__m_pressingAny_1__pO__xBasicArrayList: ; jsig II>I
     push qword [rbp+24]
     push qword [rbp-16]
     push qword [rbp-24]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -6424,7 +6424,7 @@ f_GDInstructionState__m_touchStick_3__pISZ: ; jsig IIII>I
     mov [rbp-80], rax
     push qword [rbp-40]
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -6506,7 +6506,7 @@ f_GDInstructionState__m_touchStick_3__pISZ: ; jsig IIII>I
     push qword [rbp+40]
     push qword [rbp-40]
     push 0
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -8307,7 +8307,7 @@ f_GDInstructionState__m_clickedIndex_1__pO__xBasicArrayList: ; jsig II>I
     mov [rbp-56], rax
     push qword [rbp-16]
     push qword [rbp-32]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -11017,7 +11017,7 @@ f_GDInstructionState__m_beginDrag_5__pIOSDD__xint_BasicArrayList_String_double_d
 .L6:
     push qword [rbp-24]
     push qword [rbp-64]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -12926,7 +12926,7 @@ f_GDInstructionState__m_stepLinkedPaths_8__pOSLDDZDD__xBasicArrayList_String_lon
     mov [rbp-112], rax
     push qword [rbp-16]
     push qword [rbp-88]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -13148,7 +13148,7 @@ f_GDInstructionState__m_stepTurrets_3__pOSL__xBasicArrayList_String_long: ; jsig
     mov [rbp-72], rax
     push qword [rbp-16]
     push qword [rbp-48]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -20147,7 +20147,7 @@ f_GDInstructionState__m_showFrameRate_3__pOSI__xBasicArrayList_String_int: ; jsi
     mov [rbp-112], rax
     push qword [rbp-16]
     push qword [rbp-88]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -23309,7 +23309,7 @@ f_GDInstructionState__m_follow_12__pOIILZZDDDDDD__xBasicArrayList_int_int_long_b
 .L2:
     push qword [rbp-16]
     push 0
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -29135,7 +29135,7 @@ f_GDInstructionState__m_updateTextEntries_1__pO__xBasicArrayList: ; jsig II>I
     mov [rbp-56], rax
     push qword [rbp-16]
     push qword [rbp-32]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -32247,7 +32247,7 @@ f_GDInstructionState__m_pickAt_3__pOII__xBasicArrayList_int_int: ; jsig IIII>I
     mov [rbp-96], rax
     push qword [rbp-16]
     push qword [rbp-72]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -33756,7 +33756,7 @@ f_GDInstructionState__m_sineMotion_11__pOSDDDDDDDDL__xBasicArrayList_String_doub
     mov [rbp-136], rax
     push qword [rbp-16]
     push qword [rbp-112]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -39124,7 +39124,7 @@ f_Orbit__m_animate_4__pOOOD__xGDInstructionState_GDGameLayer_GDExtensionObjectLi
     add rsp, 8
     push rax
     push qword [rbp-64]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

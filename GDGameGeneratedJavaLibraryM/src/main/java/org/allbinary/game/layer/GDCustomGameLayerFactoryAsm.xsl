@@ -481,7 +481,7 @@ f_GDCustomGameLayerFactory__m_create_6__pISODDO__xint_String_GDObject_float_floa
     add rsp, 8
     push rax
     push qword [rbp-64]
-    call f_jm_setWidth_1__hI ; jsig II&gt;I
+    call f_jm_setWidth_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
 </xsl:text>
@@ -503,7 +503,7 @@ f_GDCustomGameLayerFactory__m_create_6__pISODDO__xint_String_GDObject_float_floa
     add rsp, 8
     push rax
     push qword [rbp-72]
-    call f_jm_setHeight_1__hI ; jsig II&gt;I
+    call f_jm_setHeight_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -526,7 +526,7 @@ f_GDCustomGameLayerFactory__m_create_6__pISODDO__xint_String_GDObject_float_floa
     call f_GDCustomGameLayerFactory__uget_width ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jm_setWidth_1__hI ; jsig II&gt;I
+    call f_jm_setWidth_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -547,7 +547,7 @@ f_GDCustomGameLayerFactory__m_create_6__pISODDO__xint_String_GDObject_float_floa
     call f_GDCustomGameLayerFactory__uget_height ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jm_setHeight_1__hI ; jsig II&gt;I
+    call f_jm_setHeight_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -766,6 +766,12 @@ f_GDCustomGameLayerFactory__m_init_3__pODD__xGDObject_float_float: ; jsig IIII&g
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, [rbp-24]
     movq xmm0, rax
     movq xmm1, rcx
@@ -775,7 +781,9 @@ f_GDCustomGameLayerFactory__m_init_3__pODD__xGDObject_float_float: ; jsig IIII&g
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
+    push rax
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
     push rax
     push qword [rbp+40]
     call f_GDCustomGameLayerFactory__uget_layerInfo ; jsig I&gt;I
@@ -783,6 +791,12 @@ f_GDCustomGameLayerFactory__m_init_3__pODD__xGDObject_float_float: ; jsig IIII&g
     push rax
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, [rbp-32]
     movq xmm0, rax
     movq xmm1, rcx
@@ -792,7 +806,9 @@ f_GDCustomGameLayerFactory__m_init_3__pODD__xGDObject_float_float: ; jsig IIII&g
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
+    push rax
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_Rectangle__new_3 ; jsig III&gt;I
     add rsp, 24

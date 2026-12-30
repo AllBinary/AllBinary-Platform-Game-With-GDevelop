@@ -2171,7 +2171,7 @@ f_GDExtensionExpression__m_initializeBehavior_3__pOSA__xBasicArrayList_String_St
     mov [rbp-88], rax
     push qword [rbp-16]
     push qword [rbp-64]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -2391,7 +2391,7 @@ f_GDExtensionExpression__m_stepBehavior_3__pOSA__xBasicArrayList_String_StringAA
     mov [rbp-72], rax
     push qword [rbp-16]
     push qword [rbp-48]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -3604,7 +3604,7 @@ f_Frame__m_bind_2__pSO__xString_Any: ; jsig III>I
     push qword [rbp-48]
     push qword [rbp-64]
     push qword [rbp-72]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

@@ -22,7 +22,6 @@ from java.lang.JavaRuntimeStatic import java_divide
 from java.lang.JavaRuntimeStatic import java_str, java_float_str, java_double_str, java_idiv, java_ldiv, java_irem, java_fdiv, java_frem, java_d2i, java_d2l, java_string_hash, java_compare_to, java_box_same, java_box_hash, java_unbox, java_round
 from java.lang.JavaRuntimeStatic import java_index_of, java_trim, java_new_string, java_string_call, java_parse_int
 from java.lang.JavaRuntimeStatic import java_fmax, java_fmin
-from java.lang.JavaRuntimeStatic import JavaLambda
 
 
 class GDGlobals:
@@ -65,6 +64,10 @@ class GDGlobals:
     def _init_fields(self) -> None:
         from java.util.HashMap import HashMap
         from java.util.HashSet import HashSet
+        from org.allbinary.game.layout.GDNode import GDNode
+        from org.allbinary.util.BasicArrayList import BasicArrayList
+        from org.allbinary.media.audio.Sound import Sound
+        from org.allbinary.media.audio.PlayerComposite import PlayerComposite
         from org.allbinary.game.identification.GroupFactory import GroupFactory
         from org.allbinary.logic.NullUtil import NullUtil
         from org.allbinary.string.CommonStrings import CommonStrings
@@ -237,6 +240,19 @@ class GDGlobals:
                 list_.clear()
     
 
+    @staticmethod
+    def removeChannels(channels: HashMap[int, Channel], player: Player) -> None:
+        from java.util.HashMap import HashMap
+        from java.util.HashSet import HashSet
+        from javax.microedition.media.Player import Player
+        matching: HashSet[int] = HashSet()
+        for index in channels.keySet():
+            if channels.get(index).player is player:
+                matching.add(index)
+        for index in matching:
+            channels.remove(index)
+    
+
     # throws Exception
     def unloadAudio(self, sound: Sound) -> None:
         from javax.microedition.media.Player import Player
@@ -246,8 +262,8 @@ class GDGlobals:
         if sound.getPlayerP() is NoPlayer.NO_PLAYER:
             return
         player: Player = sound.getPlayerP()
-        self.soundChannels.values().removeIf(JavaLambda(lambda channel, player=player: channel.player is player))
-        self.musicChannels.values().removeIf(JavaLambda(lambda channel, player=player: channel.player is player))
+        GDGlobals.removeChannels(self.soundChannels, player)
+        GDGlobals.removeChannels(self.musicChannels, player)
         self.songVolumes.remove(player)
         player.stop()
         player.deallocate()

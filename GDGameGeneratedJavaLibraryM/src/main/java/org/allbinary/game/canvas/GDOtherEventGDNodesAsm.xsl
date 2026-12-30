@@ -6322,7 +6322,7 @@ f_GD</xsl:text><xsl:value-of select="$node17461"/><xsl:text>GDNode__m_processLis
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -7007,7 +7007,7 @@ f_GD</xsl:text><xsl:value-of select="$node17551"/><xsl:text>GDNode__m_processLis
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -7696,7 +7696,7 @@ f_GD17722GDNode__m_processList_1__pO__xBasicArrayList: ; jsig II&gt;I
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -8381,7 +8381,7 @@ f_GD17773GDNode__m_processList_1__pO__xBasicArrayList: ; jsig II&gt;I
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -8526,12 +8526,12 @@ section .text
 f_GD17801GDNode__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
-    sub rsp, 8
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment21">
-<xsl:text>    cmp qword [g_GD17801GDNode__sinit], 0
+<xsl:text>    sub rsp, 8
+    cmp qword [g_GD17801GDNode__sinit], 0
     jne .L1
     cmp qword [g_jexc], 0
     je .L0
@@ -10196,7 +10196,7 @@ f_GD17910GDNode__m_processList_1__pO__xBasicArrayList: ; jsig II&gt;I
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -13348,7 +13348,7 @@ f_GD18551GDNode__m_processList_1__pO__xBasicArrayList: ; jsig II&gt;I
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -15206,7 +15206,7 @@ f_GD18711GDNode__m_processList_1__pO__xBasicArrayList: ; jsig II&gt;I
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -26086,7 +26086,7 @@ f_GD20432GDNode__m_processList_1__pO__xBasicArrayList: ; jsig II&gt;I
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -26771,7 +26771,7 @@ f_GD20520GDNode__m_processList_1__pO__xBasicArrayList: ; jsig II&gt;I
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -36421,7 +36421,7 @@ f_GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode__m_processLis
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -37110,7 +37110,7 @@ f_GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode__m_processLis
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -38823,7 +38823,7 @@ f_GD17859GDNode__m_processList_1__pO__xBasicArrayList: ; jsig II&gt;I
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -39199,12 +39199,12 @@ f_GD17956GDNode__init_1: ; jsig II&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment88">
-<xsl:text>    jz .L2
+<xsl:text>    test rax, rax
+    jz .L2
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -39683,12 +39683,12 @@ f_GD17956GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     pop rbp
     ret
 f_GD17956GDNode__m_processReleased_0: ; jsig I&gt;I
-    push rbp
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment89">
-<xsl:text>    mov rbp, rsp
+<xsl:text>    push rbp
+    mov rbp, rsp
     sub rsp, 8
     cmp qword [g_jexc], 0
     je .L0
@@ -40150,12 +40150,12 @@ f_GD17979GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 16
     test rax, rax
     sete al
-    movzx eax, al
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment90">
-<xsl:text>    push rax
+<xsl:text>    movzx eax, al
+    push rax
     call f_jr_cond ; jsig II&gt;I
     add rsp, 16
     test rax, rax
@@ -45333,7 +45333,7 @@ f_GD18397GDNode__m_processList_1__pO__xBasicArrayList: ; jsig II&gt;I
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -46780,7 +46780,7 @@ f_GD18965GDNode__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-32]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_BasicArrayList ; jsig I&gt;I
@@ -46960,7 +46960,7 @@ f_GD18965GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     add rsp, 8
     push rax
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_BasicArrayList ; jsig I&gt;I
@@ -47077,7 +47077,7 @@ f_GD18965GDNode__m_processList_1__pO__xBasicArrayList: ; jsig II&gt;I
 
 <xsl:template name="fragment105">
 <xsl:text>    push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -65511,7 +65511,7 @@ f_GD20805GDNode__m_processList_1__pO__xBasicArrayList: ; jsig II&gt;I
     push rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -65779,12 +65779,12 @@ f_GD20828GDNode__initFields: ; jsig I&gt;I
     push qword [rbp+16]
     call f_GDGameGlobals__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_GD20828GDNode__uset_gameGlobals ; jsig II&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment145">
-<xsl:text>    add rsp, 16
+<xsl:text>    call f_GD20828GDNode__uset_gameGlobals ; jsig II&gt;I
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -66273,13 +66273,13 @@ f_GD20828GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     xor eax, eax
     jmp .ret
 .L0:
-    call f_jr_enter ; jsig &gt;I
-    mov [rbp-8], rax
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment146">
-<xsl:text>    mov rax, [rbp+16]
+<xsl:text>    call f_jr_enter ; jsig &gt;I
+    mov [rbp-8], rax
+    mov rax, [rbp+16]
     mov [rbp-16], rax
     push qword [rbp+24]
     push qword [rbp-16]
@@ -66741,14 +66741,14 @@ f_GD20877GDNode__new_1: ; jsig I&gt;I
     xor eax, eax
 .ret:
     mov rsp, rbp
-    pop rbp
-    ret
-f_GD20877GDNode__m_process_0: ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment147">
-<xsl:text>    push rbp
+<xsl:text>    pop rbp
+    ret
+f_GD20877GDNode__m_process_0: ; jsig I&gt;I
+    push rbp
     mov rbp, rsp
     sub rsp, 8
     cmp qword [g_jexc], 0
@@ -67173,15 +67173,15 @@ f_GD20877GDNode__m_processIndex_1__pI: ; jsig II&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L6
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment148">
-<xsl:text>    add rsp, 16
+<xsl:text>    jz .L6
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II&gt;I
+    add rsp, 16
     jmp .ret
 .L6:
     push qword [rbp+24]
@@ -67610,14 +67610,14 @@ f_GD20877GDNode__m_processGD_1__pA__xGDGameLayerA: ; jsig II&gt;I
     push qword [rbp-16]
     call f_jm_processGD_1__hA__xGDGameLayerA ; jsig II&gt;I
     add rsp, 16
-    push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
-    add rsp, 8
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment149">
-<xsl:text>    test rax, rax
+<xsl:text>    push qword [rbp-8]
+    call f_jr_st ; jsig I&gt;I
+    add rsp, 8
+    test rax, rax
     jz .L5
     push qword [rbp-8]
     push 0
@@ -68050,14 +68050,14 @@ f_GD21095GDNode__initFields: ; jsig I&gt;I
     push rax
     call f_GD21095GDNode__uset_gdExtensionGDNodes ; jsig II&gt;I
     add rsp, 16
-    push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
-    add rsp, 8
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment150">
-<xsl:text>    test rax, rax
+<xsl:text>    push qword [rbp-8]
+    call f_jr_st ; jsig I&gt;I
+    add rsp, 8
+    test rax, rax
     jz .L4
     push qword [rbp-8]
     push 0
@@ -68543,12 +68543,12 @@ f_GD21095GDNode__m_processReleased_0: ; jsig I&gt;I
 
 ; jclass GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode extends GDNode
 ; jfield GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode jouter nullUtil gdUtil gameGlobals gdExtensionGDNodes globals EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node21119"/><xsl:text>
-; jreflect GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode nullUtil:18:NullUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD0SpecialAnimationGlobals EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node21119"/><xsl:text>:18:String
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment151">
-<xsl:text>; jfref GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode jouter:GD0BuiltIn1GDNodes nullUtil:NullUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD0SpecialAnimationGlobals EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node21119"/><xsl:text>:String
+<xsl:text>; jreflect GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode nullUtil:18:NullUtil gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals gdExtensionGDNodes:18:GDExtensionGDNodes globals:18:GD0SpecialAnimationGlobals EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node21119"/><xsl:text>:18:String
+; jfref GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode jouter:GD0BuiltIn1GDNodes nullUtil:NullUtil gdUtil:GDUtil gameGlobals:GDGameGlobals gdExtensionGDNodes:GDExtensionGDNodes globals:GD0SpecialAnimationGlobals EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node21119"/><xsl:text>:String
 ; jouter GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode GD0BuiltIn1GDNodes
 section .data
 g_GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode__sinit: dq 0
@@ -68969,7 +68969,11 @@ f_GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode__m_processRel
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push qword [rbp+16]
-    call f_GDNode__m_processReleasedStats_0 ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment152">
+<xsl:text>    call f_GDNode__m_processReleasedStats_0 ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -68983,11 +68987,7 @@ f_GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode__m_processRel
     jmp .ret
 .L1:
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment152">
-<xsl:text>    push 1
+    push 1
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -69435,7 +69435,11 @@ f_GD21267GDNode__m_processIndex_1__pI: ; jsig II&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment153">
+<xsl:text>    test rax, rax
     jz .L3
     push qword [rbp-8]
     push 0
@@ -69453,11 +69457,7 @@ f_GD21267GDNode__m_processIndex_1__pI: ; jsig II&gt;I
     mov rsp, rbp
     pop rbp
     ret
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment153">
-<xsl:text>f_GD21267GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput: ; jsig III&gt;I
+f_GD21267GDNode__m_processMotion_2__pOO__xMotionGestureEvent_MotionGestureInput: ; jsig III&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 24

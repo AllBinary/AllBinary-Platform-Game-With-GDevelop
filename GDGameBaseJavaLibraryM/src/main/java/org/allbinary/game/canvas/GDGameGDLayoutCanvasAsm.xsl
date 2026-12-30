@@ -1201,7 +1201,7 @@ f_GDGamePhase1Canvas__m_initSpecialPaint_0: ; jsig I&gt;I
     push qword [rbp+16]
     call f_NullInitUpdatePaintable__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_jm_setStartIntermissionPaintable_1__hU ; jsig II&gt;I
+    call f_jm_setStartIntermissionPaintable_1__hO__xInitUpdatePaintable ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -1395,12 +1395,12 @@ f_GDGamePhase1Canvas__m_initConfigurable_1__pO__xAbeClientInformationInterface: 
     push qword [rbp+24]
     push qword [rbp+24]
     call f_GDGamePhase1Canvas__uget_portion ; jsig I&gt;I
-    add rsp, 8
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment3">
-<xsl:text>    push rax
+<xsl:text>    add rsp, 8
+    push rax
     call f_CombatGameCanvas__m_initConfigurablePortion_1__hI ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -1913,12 +1913,12 @@ f_GDGamePhase1Canvas__m_threadInit_0: ; jsig I&gt;I
     jmp .L1
 .L2:
     push qword [rbp-16]
-    call f_jr_lto ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment4">
-<xsl:text>    add rsp, 8
+<xsl:text>    call f_jr_lto ; jsig I&gt;I
+    add rsp, 8
     cmp qword [g_jexc], 0
     je .L37
     push jcid_Exception
@@ -2117,11 +2117,11 @@ f_GDGamePhase1Canvas__m_buildGame_1__pZ: ; jsig II&gt;I
     push rax
     call f_MyCommandsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_jgetf_SET_DISPLAYABLE ; jsig I&gt;I
+    call f_jgetf_SET_DISPLAYABLE__of_org_dallbinary_dgraphics_ddisplayable_dcommand_dMyCommandsFactory ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-24]
-    call f_jm_commandAction_2__hUO ; jsig III&gt;I
+    call f_jm_commandAction_2__hOO ; jsig III&gt;I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -2422,13 +2422,13 @@ f_GDGamePhase1Canvas__m_buildGame_1__pZ: ; jsig II&gt;I
 .L30:
     push qword [rbp+24]
     push qword [rbp+24]
-    call f_GDGamePhase1Canvas__uget_gameStateFactory ; jsig I&gt;I
-    add rsp, 8
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment5">
-<xsl:text>    push rax
+<xsl:text>    call f_GDGamePhase1Canvas__uget_gameStateFactory ; jsig I&gt;I
+    add rsp, 8
+    push rax
     call f_jgetf_PLAYING_GAME_STATE ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -2942,15 +2942,15 @@ f_GDGamePhase1Canvas__m_processPlayingGame_0: ; jsig I&gt;I
     mov [rbp-8], rax
     push qword [rbp+16]
     call f_GDGamePhase1Canvas__uget_gdNodeStatsFactory ; jsig I&gt;I
-    add rsp, 8
-    push rax
-    call f_jm_reset_0 ; jsig I&gt;I
-    add rsp, 8
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment6">
-<xsl:text>    push qword [rbp-8]
+<xsl:text>    add rsp, 8
+    push rax
+    call f_jm_reset_0 ; jsig I&gt;I
+    add rsp, 8
+    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -3287,10 +3287,10 @@ f_GDGamePhase1Canvas__m_addCommands_0: ; jsig I&gt;I
 .L8:
     push qword [rbp+16]
     push qword [rbp-32]
-    call f_jgetf_PAUSE_COMMAND ; jsig I&gt;I
+    call f_jgetf_PAUSE_COMMAND__of_org_dallbinary_dgraphics_ddisplayable_dcommand_dMyCommandsFactory ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jm_addCommand_1__hU ; jsig II&gt;I
+    call f_jm_addCommand_1__hO ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -3456,18 +3456,18 @@ f_GDGamePhase1Canvas__m_removeAllGameKeyInputListenersOnBuild_0: ; jsig I&gt;I
     jmp .ret
 .L0:
     call f_jr_enter ; jsig &gt;I
-    mov [rbp-8], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>    mov [rbp-8], rax
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>.ret:
+.ret:
     mov rsp, rbp
     pop rbp
     ret
@@ -3973,18 +3973,18 @@ f_GDGamePhase1Canvas_1__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L1:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>    jmp .ret
+    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -5356,7 +5356,7 @@ f_GDGameTitleCanvas__m_initSpecialPaint_0: ; jsig I&gt;I
     push qword [rbp+16]
     call f_NullInitUpdatePaintable__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_jm_setStartIntermissionPaintable_1__hU ; jsig II&gt;I
+    call f_jm_setStartIntermissionPaintable_1__hO__xInitUpdatePaintable ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5511,12 +5511,12 @@ f_GDGameTitleCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface: ;
     push qword [rbp-40]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-    push qword [rbp-8]
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment12">
-<xsl:text>    call f_jr_st ; jsig I&gt;I
+<xsl:text>    push qword [rbp-8]
+    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L3
@@ -6025,12 +6025,12 @@ f_GDGameTitleCanvas__m_threadInit_0: ; jsig I&gt;I
     call f_GDGameTitleCanvas__uget_gdGameInputProcessor ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jm_getPlayerGameInput_0 ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment13">
-<xsl:text>    add rsp, 8
+<xsl:text>    call f_jm_getPlayerGameInput_0 ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jm_addPlayerGameInput_1__hO ; jsig II&gt;I
     add rsp, 16
@@ -6256,11 +6256,11 @@ f_GDGameTitleCanvas__m_buildGame_1__pZ: ; jsig II&gt;I
     push rax
     call f_MyCommandsFactory__s_getInstance_0 ; jsig &gt;I
     push rax
-    call f_jgetf_SET_DISPLAYABLE ; jsig I&gt;I
+    call f_jgetf_SET_DISPLAYABLE__of_org_dallbinary_dgraphics_ddisplayable_dcommand_dMyCommandsFactory ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-24]
-    call f_jm_commandAction_2__hUO ; jsig III&gt;I
+    call f_jm_commandAction_2__hOO ; jsig III&gt;I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -6535,18 +6535,18 @@ f_GDGameTitleCanvas__m_buildGame_1__pZ: ; jsig II&gt;I
     add rsp, 8
     test rax, rax
     jz .L29
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L29:
     push qword [rbp+24]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment14">
-<xsl:text>    call f_jm_getEndLevelIntermissionInterface_0 ; jsig I&gt;I
+    call f_jm_getEndLevelIntermissionInterface_0 ; jsig I&gt;I
     add rsp, 8
     push rax
     push 0
@@ -7055,18 +7055,18 @@ f_GDGameTitleCanvas__m_processGame_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L8:
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>    jmp .ret
+    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -7426,10 +7426,10 @@ f_GDGameTitleCanvas__m_addCommands_0: ; jsig I&gt;I
 .L8:
     push qword [rbp+16]
     push qword [rbp-32]
-    call f_jgetf_PAUSE_COMMAND ; jsig I&gt;I
+    call f_jgetf_PAUSE_COMMAND__of_org_dallbinary_dgraphics_ddisplayable_dcommand_dMyCommandsFactory ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jm_addCommand_1__hU ; jsig II&gt;I
+    call f_jm_addCommand_1__hO ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -7567,7 +7567,11 @@ f_GDGameTitleCanvas__m_addKeyInputListener_1__pO__xPlayerGameInput: ; jsig II&gt
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>    test rax, rax
     jz .L3
     push qword [rbp-8]
     push 0
@@ -7578,11 +7582,7 @@ f_GDGameTitleCanvas__m_addKeyInputListener_1__pO__xPlayerGameInput: ; jsig II&gt
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:
@@ -8086,7 +8086,11 @@ f_GDGameTitleCanvas_1__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>    test rax, rax
     jz .L1
     push qword [rbp-8]
     push 0
@@ -8097,11 +8101,7 @@ f_GDGameTitleCanvas_1__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
     xor eax, eax
 .ret:

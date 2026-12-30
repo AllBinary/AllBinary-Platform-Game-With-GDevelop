@@ -598,7 +598,7 @@ f_GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><x
     call f_jgetf_BaseGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -625,7 +625,7 @@ f_GD0GameExternal</xsl:text><xsl:value-of select="$GD_CREATE_INSTANCE_INDEX"/><x
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I

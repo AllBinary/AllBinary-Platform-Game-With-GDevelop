@@ -6,7 +6,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use crate::Runnable;
 use super::*;
-// use crate::java::lang::reflect::Array::Array;
+use crate::java::lang::reflect::Array::Array;
 use crate::java::lang::reflect::Field::Field;
 // use crate::java::lang::reflect::Modifier::Modifier;
 use crate::org::allbinary::game::configuration::persistance::GDStructure::GDStructure;
@@ -925,7 +925,7 @@ impl GDInstruction {
                 while jcall!(java_iterator).hasNext() {
                     let mut field: Option<Rc<RefCell<Field>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
                 let mut key: String = jcall!(field).getName();
-                if ({ let java_value = ({ let java_value = ({ let java_value = !Modifier::isPublic({ let java_argument = jcall!(field).getModifiers(); java_argument }); java_value }) || (({ let java_argument = jcall!(field).getModifiers(); java_argument }) & 8 != 0); java_value }) || jcall!(field).isSynthetic(); java_value }) || (key.ends_with(&String::from("Index")) && { let java_receiver = self.variables.clone(); let java_arguments = (value.clone(), key[(0) as usize..((key.chars().count() as i32) - 5) as usize].to_string(),); let java_result = jcall!(java_receiver).has(java_arguments.0, java_arguments.1); java_result }) {
+                if ({ let java_value = ({ let java_value = ({ let java_value = !(({ let java_argument = jcall!(field).getModifiers(); java_argument }) & 1 != 0); java_value }) || (({ let java_argument = jcall!(field).getModifiers(); java_argument }) & 8 != 0); java_value }) || jcall!(field).isSynthetic(); java_value }) || (key.ends_with(&String::from("Index")) && { let java_receiver = self.variables.clone(); let java_arguments = (value.clone(), key[(0) as usize..((key.chars().count() as i32) - 5) as usize].to_string(),); let java_result = jcall!(java_receiver).has(java_arguments.0, java_arguments.1); java_result }) {
                     continue;
                 }
                 if ({ let java_value = !key.ends_with(&String::from("JSONObject")); java_value }) && !key.ends_with(&String::from("JSONArray")) {
@@ -5673,7 +5673,7 @@ impl GDInstruction {
                 {
                     let mut cards: Option<Rc<RefCell<ArrayList<crate::JavaObject>>>> = jcall!(self.state).stack(layer.clone());
                     for i in ((0) + 1..={ let java_bound = jcall!(cards).size() - 1; java_bound }).rev() {
-                        let mut otherIndex: i32 = (((rand::random::<f64>() * (((i + 1)) as f64))) as i32);
+                        let mut otherIndex: i32 = (((crate::java::lang::Number::java_random() * (((i + 1)) as f64))) as i32);
                         let mut card: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = { let java_object = (jcall!(cards).get(i.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>().cloned().expect("ClassCastException")) };
                         { let java_receiver = cards.clone(); let java_arguments = (i.clone(), { let java_argument = jcall!(cards).get(otherIndex.clone()); java_argument },); jcall!(java_receiver).set(java_arguments.0, java_arguments.1); };
                         jcall!(cards).set(otherIndex.clone(), card.clone());

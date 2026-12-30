@@ -675,7 +675,7 @@ f_GDGameWithSensorTouchButtonsBuilder__m_getList_0: ; jsig I>I
     push rax
     call f_CellPositionFactory__s_getInstance_0 ; jsig >I
     push rax
-    call f_jgetf_NONE ; jsig I>I
+    call f_jgetf_NONE__of_org_dallbinary_dgraphics_dCellPositionFactory ; jsig I>I
     add rsp, 8
     mov rcx, rax
     pop rax

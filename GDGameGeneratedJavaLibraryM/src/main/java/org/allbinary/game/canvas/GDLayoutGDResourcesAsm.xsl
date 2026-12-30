@@ -3280,6 +3280,12 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-296]
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, [rbp-16]
     movq xmm0, rax
     movq xmm1, rcx
@@ -3289,9 +3295,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
     push rax
-    call f_jm_setWidth_1__hI ; jsig II&gt;I
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
+    push rax
+    call f_jm_setWidth_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -3311,9 +3319,8 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-296]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
-    call f_jm_setHeight_1__hI ; jsig II&gt;I
+    call f_jm_setHeight_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -3560,18 +3567,18 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
 .L97:
     call f_BasicArrayListD__new_0 ; jsig &gt;I
     mov [rbp-320], rax
-    push qword [rbp-320]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    push qword [rbp-320]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>    jz .L98
+    jz .L98
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -3675,6 +3682,12 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-328]
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, [rbp-16]
     movq xmm0, rax
     movq xmm1, rcx
@@ -3684,9 +3697,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
     push rax
-    call f_jm_setWidth_1__hI ; jsig II&gt;I
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
+    push rax
+    call f_jm_setWidth_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -3706,9 +3721,8 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-328]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
-    call f_jm_setHeight_1__hI ; jsig II&gt;I
+    call f_jm_setHeight_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -3967,7 +3981,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>    jmp .ret
 .L112:
     push qword [rbp+16]
     call f_NullAnimationFactory__s_getFactoryInstance_0 ; jsig &gt;I
@@ -3977,11 +3995,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_UFOGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__uget_globals ; jsig I&gt;I
@@ -4341,18 +4355,18 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
 .L123:
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__uget_animationInterfaceFactoryInterfaceFactory ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__uget_specialAnimationResources ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_COUNT_PROCEDURAL_ANIMATION_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationResources ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jm_getBasicAnimationInterfaceFactoryInstance_1__hS ; jsig II&gt;I
     add rsp, 16
@@ -4564,6 +4578,12 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-408]
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, [rbp-16]
     movq xmm0, rax
     movq xmm1, rcx
@@ -4573,9 +4593,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
     push rax
-    call f_jm_setWidth_1__hI ; jsig II&gt;I
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
+    push rax
+    call f_jm_setWidth_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -4595,9 +4617,8 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-408]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
-    call f_jm_setHeight_1__hI ; jsig II&gt;I
+    call f_jm_setHeight_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -4743,7 +4764,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_BOMBTEXTNUM_PROCEDURAL_ANIMATION_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationResources ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    add rsp, 8
     push rax
     call f_jm_getBasicAnimationInterfaceFactoryInstance_1__hS ; jsig II&gt;I
     add rsp, 16
@@ -4758,11 +4783,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>    jz .L138
+    jz .L138
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -4959,6 +4980,12 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-440]
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, [rbp-16]
     movq xmm0, rax
     movq xmm1, rcx
@@ -4968,9 +4995,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
     push rax
-    call f_jm_setWidth_1__hI ; jsig II&gt;I
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
+    push rax
+    call f_jm_setWidth_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -4990,9 +5019,8 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-440]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
-    call f_jm_setHeight_1__hI ; jsig II&gt;I
+    call f_jm_setHeight_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5144,7 +5172,11 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 16
     push rax
     call f_jcast_BaseAnimationInterfaceFactoryInterfaceComposite ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>    add rsp, 8
     mov [rbp-456], rax
     push qword [rbp-456]
     call f_jr_lin ; jsig I&gt;I
@@ -5167,11 +5199,7 @@ f_GD0SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push rax
     call f_jcast_JArray ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment14">
-<xsl:text>    push rax
+    push rax
     call f_GD0SpecialAnimationGDResources__uset_BaseProceduralAnimationInterfaceFactoryInterfaceArray ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -5552,7 +5580,11 @@ f_GD0SpecialAnimationGDResources_1__new_13: ; jsig IIIIIIIIIIIII&gt;I
     push qword [rbp-16]
     push qword [rbp+96]
     call f_GD0SpecialAnimationGDResources_1__uset_c_scale ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>    add rsp, 16
     push qword [rbp-16]
     push qword [rbp+88]
     push qword [rbp+80]
@@ -5574,11 +5606,7 @@ f_GD0SpecialAnimationGDResources_1__new_13: ; jsig IIIIIIIIIIIII&gt;I
     add rsp, 16
     jmp .ret
 .L1:
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>    push qword [rbp-16]
+    push qword [rbp-16]
     call f_GD0SpecialAnimationGDResources_1__initFields ; jsig I&gt;I
     add rsp, 8
     cmp qword [g_jexc], 0
@@ -5648,6 +5676,12 @@ f_GD0SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     push rax
     push qword [rbp+40]
     call f_GD0SpecialAnimationGDResources_1__uget_c_scale ; jsig I&gt;I
@@ -5662,7 +5696,9 @@ f_GD0SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
+    push rax
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jsetf_width__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -5681,7 +5717,6 @@ f_GD0SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
     push qword [rbp-40]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_jsetf_height__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -5709,7 +5744,6 @@ f_GD0SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     push qword [rbp+40]
     call f_GD0SpecialAnimationGDResources_1__uget_layerInfo ; jsig I&gt;I
@@ -5717,7 +5751,6 @@ f_GD0SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_Rectangle__new_3 ; jsig III&gt;I
     add rsp, 24
@@ -5921,6 +5954,12 @@ f_GD0SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     push rax
     push qword [rbp+40]
     call f_GD0SpecialAnimationGDResources_2__uget_c_scale ; jsig I&gt;I
@@ -5935,7 +5974,9 @@ f_GD0SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
+    push rax
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jsetf_width__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -5954,7 +5995,6 @@ f_GD0SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
     push qword [rbp-40]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_jsetf_height__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -5982,7 +6022,6 @@ f_GD0SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     push qword [rbp+40]
     call f_GD0SpecialAnimationGDResources_2__uget_layerInfo ; jsig I&gt;I
@@ -5990,14 +6029,17 @@ f_GD0SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_Rectangle__new_3 ; jsig III&gt;I
     add rsp, 24
     mov [rbp-48], rax
     push qword [rbp-48]
     call f_jr_lin ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -6024,11 +6066,7 @@ f_GD0SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
 ; jfield GD0SpecialAnimationGDResources_3 jouter c_CountCustomTextAnimationFactory c_scale pointFactory
 ; jreflect GD0SpecialAnimationGDResources_3 pointFactory:18:PointFactory
 ; jfref GD0SpecialAnimationGDResources_3 jouter:GD0SpecialAnimationGDResources pointFactory:PointFactory
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>; jprim GD0SpecialAnimationGDResources_3 c_scale
+; jprim GD0SpecialAnimationGDResources_3 c_scale
 ; jfref GD0SpecialAnimationGDResources_3 c_CountCustomTextAnimationFactory:CustomTextAnimationFactory
 ; jouter GD0SpecialAnimationGDResources_3 GD0SpecialAnimationGDResources
 f_GD0SpecialAnimationGDResources_3__clinit: ; jsig &gt;I
@@ -6198,6 +6236,12 @@ f_GD0SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     push rax
     push qword [rbp+40]
     call f_GD0SpecialAnimationGDResources_3__uget_c_scale ; jsig I&gt;I
@@ -6212,7 +6256,9 @@ f_GD0SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
+    push rax
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jsetf_width__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -6231,7 +6277,6 @@ f_GD0SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
     push qword [rbp-40]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_jsetf_height__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -6259,7 +6304,6 @@ f_GD0SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     push qword [rbp+40]
     call f_GD0SpecialAnimationGDResources_3__uget_layerInfo ; jsig I&gt;I
@@ -6267,7 +6311,6 @@ f_GD0SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_Rectangle__new_3 ; jsig III&gt;I
     add rsp, 24
@@ -6437,7 +6480,11 @@ f_GD0SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
     mov [rbp-16], rax
     mov rax, [rbp+24]
     mov [rbp-24], rax
-    mov rax, [rbp+16]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>    mov rax, [rbp+16]
     mov [rbp-32], rax
     push qword [rbp+40]
     call f_GD0SpecialAnimationGDResources_4__uget_animationInterfaceFactoryInterfaceArray ; jsig I&gt;I
@@ -6470,11 +6517,13 @@ f_GD0SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
     add rsp, 8
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>    add rsp, 8
+    add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     push rax
     push qword [rbp+40]
     call f_GD0SpecialAnimationGDResources_4__uget_c_scale ; jsig I&gt;I
@@ -6489,7 +6538,9 @@ f_GD0SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
+    push rax
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jsetf_width__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -6508,7 +6559,6 @@ f_GD0SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
     push qword [rbp-40]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_jsetf_height__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -6536,7 +6586,6 @@ f_GD0SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     push qword [rbp+40]
     call f_GD0SpecialAnimationGDResources_4__uget_layerInfo ; jsig I&gt;I
@@ -6544,7 +6593,6 @@ f_GD0SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_Rectangle__new_3 ; jsig III&gt;I
     add rsp, 24
@@ -7624,6 +7672,12 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-104]
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, [rbp-16]
     movq xmm0, rax
     movq xmm1, rcx
@@ -7633,9 +7687,11 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
     push rax
-    call f_jm_setWidth_1__hI ; jsig II&gt;I
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
+    push rax
+    call f_jm_setWidth_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -7655,14 +7711,17 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-104]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
-    call f_jm_setHeight_1__hI ; jsig II&gt;I
+    call f_jm_setHeight_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>    test rax, rax
     jz .L26
     push qword [rbp-8]
     push 0
@@ -7671,11 +7730,7 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     jmp .ret
 .L26:
     push qword [rbp+16]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment21">
-<xsl:text>    push qword [rbp+16]
+    push qword [rbp+16]
     push qword [rbp-104]
     push qword [rbp-16]
     call f_NullAnimationFactory__s_getFactoryInstance_0 ; jsig &gt;I
@@ -8019,6 +8074,12 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-136]
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, [rbp-16]
     movq xmm0, rax
     movq xmm1, rcx
@@ -8028,9 +8089,11 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
     push rax
-    call f_jm_setWidth_1__hI ; jsig II&gt;I
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
+    push rax
+    call f_jm_setWidth_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -8050,9 +8113,8 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-136]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
-    call f_jm_setHeight_1__hI ; jsig II&gt;I
+    call f_jm_setHeight_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -8069,18 +8131,18 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp+16]
     push qword [rbp-136]
     push qword [rbp-16]
-    call f_NullAnimationFactory__s_getFactoryInstance_0 ; jsig &gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>    call f_NullAnimationFactory__s_getFactoryInstance_0 ; jsig &gt;I
     push rax
     push qword [rbp+16]
     call f_GD1SpecialAnimationGDResources__uget_globals ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_Instruction1GDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment22">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD1SpecialAnimationGDResources__uget_globals ; jsig I&gt;I
@@ -8414,6 +8476,12 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-168]
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, [rbp-16]
     movq xmm0, rax
     movq xmm1, rcx
@@ -8423,9 +8491,11 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
     push rax
-    call f_jm_setWidth_1__hI ; jsig II&gt;I
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
+    push rax
+    call f_jm_setWidth_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -8445,9 +8515,8 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-168]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
-    call f_jm_setHeight_1__hI ; jsig II&gt;I
+    call f_jm_setHeight_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -8468,7 +8537,11 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push rax
     push qword [rbp+16]
     call f_GD1SpecialAnimationGDResources__uget_globals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>    add rsp, 8
     push rax
     call f_jgetf_Instruction2GDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
@@ -8481,11 +8554,7 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push 1
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>    call f_jr_newArrayR ; jsig I&gt;I
+    call f_jr_newArrayR ; jsig I&gt;I
     add rsp, 8
     mov [rbp-176], rax
     push qword [rbp-176]
@@ -8809,6 +8878,12 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-200]
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, [rbp-16]
     movq xmm0, rax
     movq xmm1, rcx
@@ -8818,9 +8893,11 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
     push rax
-    call f_jm_setWidth_1__hI ; jsig II&gt;I
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
+    push rax
+    call f_jm_setWidth_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -8840,9 +8917,8 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     push qword [rbp-200]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
-    call f_jm_setHeight_1__hI ; jsig II&gt;I
+    call f_jm_setHeight_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -8866,7 +8942,11 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_Instruction1bGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp+16]
     call f_GD1SpecialAnimationGDResources__uget_globals ; jsig I&gt;I
@@ -8886,11 +8966,7 @@ f_GD1SpecialAnimationGDResources__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     call f_jgetf_Instruction1bGroupInterface__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment24">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jr_elementSet ; jsig III&gt;I
     add rsp, 24
@@ -9186,6 +9262,12 @@ f_GD1SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     push rax
     push qword [rbp+40]
     call f_GD1SpecialAnimationGDResources_1__uget_c_scale ; jsig I&gt;I
@@ -9200,7 +9282,9 @@ f_GD1SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
+    push rax
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jsetf_width__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -9219,7 +9303,6 @@ f_GD1SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
     push qword [rbp-40]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_jsetf_height__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -9247,7 +9330,6 @@ f_GD1SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     push qword [rbp+40]
     call f_GD1SpecialAnimationGDResources_1__uget_layerInfo ; jsig I&gt;I
@@ -9255,7 +9337,6 @@ f_GD1SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_Rectangle__new_3 ; jsig III&gt;I
     add rsp, 24
@@ -9289,7 +9370,11 @@ f_GD1SpecialAnimationGDResources_1__m_init_3__pODD__xGDObject_float_float: ; jsi
 ; jfield GD1SpecialAnimationGDResources_2 jouter c_Instruction1CustomTextAnimationFactory c_scale pointFactory
 ; jreflect GD1SpecialAnimationGDResources_2 pointFactory:18:PointFactory
 ; jfref GD1SpecialAnimationGDResources_2 jouter:GD1SpecialAnimationGDResources pointFactory:PointFactory
-; jprim GD1SpecialAnimationGDResources_2 c_scale
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment25">
+<xsl:text>; jprim GD1SpecialAnimationGDResources_2 c_scale
 ; jfref GD1SpecialAnimationGDResources_2 c_Instruction1CustomTextAnimationFactory:CustomTextAnimationFactory
 ; jouter GD1SpecialAnimationGDResources_2 GD1SpecialAnimationGDResources
 f_GD1SpecialAnimationGDResources_2__clinit: ; jsig &gt;I
@@ -9317,11 +9402,7 @@ f_GD1SpecialAnimationGDResources_2__initFields: ; jsig I&gt;I
     call f_PointFactory__s_getInstance_0 ; jsig &gt;I
     push rax
     call f_GD1SpecialAnimationGDResources_2__uset_pointFactory ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment25">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -9463,6 +9544,12 @@ f_GD1SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     push rax
     push qword [rbp+40]
     call f_GD1SpecialAnimationGDResources_2__uget_c_scale ; jsig I&gt;I
@@ -9477,7 +9564,9 @@ f_GD1SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
+    push rax
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jsetf_width__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -9496,7 +9585,6 @@ f_GD1SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
     push qword [rbp-40]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_jsetf_height__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -9524,7 +9612,6 @@ f_GD1SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     push qword [rbp+40]
     call f_GD1SpecialAnimationGDResources_2__uget_layerInfo ; jsig I&gt;I
@@ -9532,7 +9619,6 @@ f_GD1SpecialAnimationGDResources_2__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_Rectangle__new_3 ; jsig III&gt;I
     add rsp, 24
@@ -9732,10 +9818,20 @@ f_GD1SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
     push qword [rbp-16]
     push qword [rbp+40]
     call f_GD1SpecialAnimationGDResources_3__uget_c_Instruction2CustomTextAnimationFactory ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment26">
+<xsl:text>    add rsp, 8
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     push rax
     push qword [rbp+40]
     call f_GD1SpecialAnimationGDResources_3__uget_c_scale ; jsig I&gt;I
@@ -9750,7 +9846,9 @@ f_GD1SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
+    push rax
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jsetf_width__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -9769,12 +9867,7 @@ f_GD1SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
     push qword [rbp-40]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment26">
-<xsl:text>    push rax
+    push rax
     call f_jsetf_height__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -9801,7 +9894,6 @@ f_GD1SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     push qword [rbp+40]
     call f_GD1SpecialAnimationGDResources_3__uget_layerInfo ; jsig I&gt;I
@@ -9809,7 +9901,6 @@ f_GD1SpecialAnimationGDResources_3__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_Rectangle__new_3 ; jsig III&gt;I
     add rsp, 24
@@ -10013,6 +10104,12 @@ f_GD1SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     push rax
     push qword [rbp+40]
     call f_GD1SpecialAnimationGDResources_4__uget_c_scale ; jsig I&gt;I
@@ -10027,7 +10124,9 @@ f_GD1SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
+    push rax
+    call f_jr_d2i ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jsetf_width__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -10046,7 +10145,6 @@ f_GD1SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
     push qword [rbp-40]
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_jsetf_height__of_org_dallbinary_dgame_dlayout_dGDObject ; jsig II&gt;I
     add rsp, 16
@@ -10074,7 +10172,6 @@ f_GD1SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     push qword [rbp+40]
     call f_GD1SpecialAnimationGDResources_4__uget_layerInfo ; jsig I&gt;I
@@ -10082,7 +10179,6 @@ f_GD1SpecialAnimationGDResources_4__m_init_3__pODD__xGDObject_float_float: ; jsi
     push rax
     call f_jm_getHeight_0 ; jsig I&gt;I
     add rsp, 8
-    movsxd rax, eax
     push rax
     call f_Rectangle__new_3 ; jsig III&gt;I
     add rsp, 24

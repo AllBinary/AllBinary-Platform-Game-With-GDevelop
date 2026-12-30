@@ -80,7 +80,7 @@ sub clear {
 
 sub add {
     my ($self, $id, $title, $description, $icon, $rarity, $badge, $stat) = @_;
-        $self->{cards}->add('org::allbinary::game::canvas::Card'->new($id, $title, $description, $icon, $rarity, $badge, $stat));
+        $self->{cards}->add('org::allbinary::game::canvas::GDUpgradePicker::Card'->new($id, $title, $description, $icon, $rarity, $badge, $stat));
 }
 
 
@@ -275,7 +275,7 @@ sub paint {
         }
 }
 {
-    package org::allbinary::game::canvas::Card;
+    package org::allbinary::game::canvas::GDUpgradePicker::Card;
     use strict;
     use warnings;
     use feature 'try';

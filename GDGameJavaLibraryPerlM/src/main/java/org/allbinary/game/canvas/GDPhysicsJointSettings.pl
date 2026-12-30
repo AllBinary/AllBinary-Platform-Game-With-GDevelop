@@ -41,309 +41,205 @@ sub read {
     my ($class, $joints, $joint, $property, $scale, $inverseDt) = @_;
         if ((Scalar::Util::blessed($joint) && $joint->isa('org::jbox2d::dynamics::joints::DistanceJoint'))) {
             my $current = $joint;
-            for my $switch_value ($property) {
-                my $switch_start = 3;
-                    $switch_start = 0 if $switch_value eq "DistanceJointDampingRatio";
-                    $switch_start = 1 if $switch_value eq "DistanceJointFrequency";
-                    $switch_start = 2 if $switch_value eq "DistanceJointLength";
-                if ($switch_start <= 0) {
-                    return $current->getDampingRatio();
-                }
-                if ($switch_start <= 1) {
-                    return $current->getFrequency();
-                }
-                if ($switch_start <= 2) {
-                    return $current->getLength() * $scale;
-                }
-                if ($switch_start <= 3) {
-                    return 0.0;
-                }
+            if (("DistanceJointDampingRatio" eq ($property // "\x{110000}"))) {
+                return $current->getDampingRatio();
             }
+            if (("DistanceJointFrequency" eq ($property // "\x{110000}"))) {
+                return $current->getFrequency();
+            }
+            if (("DistanceJointLength" eq ($property // "\x{110000}"))) {
+                return $current->getLength() * $scale;
+            }
+            return 0.0;
         }
         if ((Scalar::Util::blessed($joint) && $joint->isa('org::jbox2d::dynamics::joints::RevoluteJoint'))) {
             my $current = $joint;
-            for my $switch_value ($property) {
-                my $switch_start = 10;
-                    $switch_start = 0 if $switch_value eq "RevoluteJointReferenceAngle";
-                    $switch_start = 1 if $switch_value eq "RevoluteJointAngle";
-                    $switch_start = 2 if $switch_value eq "RevoluteJointSpeed";
-                    $switch_start = 3 if $switch_value eq "RevoluteJointMinAngle";
-                    $switch_start = 4 if $switch_value eq "RevoluteJointMaxAngle";
-                    $switch_start = 5 if $switch_value eq "RevoluteJointMaxMotorTorque";
-                    $switch_start = 6 if $switch_value eq "RevoluteJointMotorTorque";
-                    $switch_start = 7 if $switch_value eq "RevoluteJointMotorSpeed";
-                    $switch_start = 8 if $switch_value eq "RevoluteJointMotorEnabled";
-                    $switch_start = 9 if $switch_value eq "RevoluteJointLimitsEnabled";
-                if ($switch_start <= 0) {
-                    return (($current->getReferenceAngle()) * 180 / 3.14159265358979);
-                }
-                if ($switch_start <= 1) {
-                    return (($current->getJointAngle()) * 180 / 3.14159265358979);
-                }
-                if ($switch_start <= 2) {
-                    return (($current->getJointSpeed()) * 180 / 3.14159265358979);
-                }
-                if ($switch_start <= 3) {
-                    return (($current->getLowerLimit()) * 180 / 3.14159265358979);
-                }
-                if ($switch_start <= 4) {
-                    return (($current->getUpperLimit()) * 180 / 3.14159265358979);
-                }
-                if ($switch_start <= 5) {
-                    return $current->getMaxMotorTorque();
-                }
-                if ($switch_start <= 6) {
-                    return $current->getMotorTorque($inverseDt);
-                }
-                if ($switch_start <= 7) {
-                    return (($current->getMotorSpeed()) * 180 / 3.14159265358979);
-                }
-                if ($switch_start <= 8) {
-                    return ($current->isMotorEnabled() ? 1 : 0);
-                }
-                if ($switch_start <= 9) {
-                    return ($current->isLimitEnabled() ? 1 : 0);
-                }
-                if ($switch_start <= 10) {
-                    return 0.0;
-                }
+            if (("RevoluteJointReferenceAngle" eq ($property // "\x{110000}"))) {
+                return (($current->getReferenceAngle()) * 180 / 3.14159265358979);
             }
+            if (("RevoluteJointAngle" eq ($property // "\x{110000}"))) {
+                return (($current->getJointAngle()) * 180 / 3.14159265358979);
+            }
+            if (("RevoluteJointSpeed" eq ($property // "\x{110000}"))) {
+                return (($current->getJointSpeed()) * 180 / 3.14159265358979);
+            }
+            if (("RevoluteJointMinAngle" eq ($property // "\x{110000}"))) {
+                return (($current->getLowerLimit()) * 180 / 3.14159265358979);
+            }
+            if (("RevoluteJointMaxAngle" eq ($property // "\x{110000}"))) {
+                return (($current->getUpperLimit()) * 180 / 3.14159265358979);
+            }
+            if (("RevoluteJointMaxMotorTorque" eq ($property // "\x{110000}"))) {
+                return $current->getMaxMotorTorque();
+            }
+            if (("RevoluteJointMotorTorque" eq ($property // "\x{110000}"))) {
+                return $current->getMotorTorque($inverseDt);
+            }
+            if (("RevoluteJointMotorSpeed" eq ($property // "\x{110000}"))) {
+                return (($current->getMotorSpeed()) * 180 / 3.14159265358979);
+            }
+            if (("RevoluteJointMotorEnabled" eq ($property // "\x{110000}"))) {
+                return ($current->isMotorEnabled() ? 1 : 0);
+            }
+            if (("RevoluteJointLimitsEnabled" eq ($property // "\x{110000}"))) {
+                return ($current->isLimitEnabled() ? 1 : 0);
+            }
+            return 0.0;
         }
         if ((Scalar::Util::blessed($joint) && $joint->isa('org::jbox2d::dynamics::joints::PrismaticJoint'))) {
             my $current = $joint;
-            for my $switch_value ($property) {
-                my $switch_start = 11;
-                    $switch_start = 0 if $switch_value eq "PrismaticJointAxisAngle";
-                    $switch_start = 1 if $switch_value eq "PrismaticJointSpeed";
-                    $switch_start = 2 if $switch_value eq "PrismaticJointTranslation";
-                    $switch_start = 3 if $switch_value eq "PrismaticJointReferenceAngle";
-                    $switch_start = 4 if $switch_value eq "PrismaticJointMinTranslation";
-                    $switch_start = 5 if $switch_value eq "PrismaticJointMaxTranslation";
-                    $switch_start = 6 if $switch_value eq "PrismaticJointMotorForce";
-                    $switch_start = 7 if $switch_value eq "PrismaticJointMotorSpeed";
-                    $switch_start = 8 if $switch_value eq "PrismaticJointMaxMotorForce";
-                    $switch_start = 9 if $switch_value eq "PrismaticJointMotorEnabled";
-                    $switch_start = 10 if $switch_value eq "PrismaticJointLimitsEnabled";
-                if ($switch_start <= 0) {
-                    return 'org::allbinary::game::canvas::GDPhysicsJointSettings'->axisAngle($current->getLocalAxisA());
-                }
-                if ($switch_start <= 1) {
-                    return $current->getJointSpeed() * $scale;
-                }
-                if ($switch_start <= 2) {
-                    return $current->getJointTranslation() * $scale;
-                }
-                if ($switch_start <= 3) {
-                    return (($current->getReferenceAngle()) * 180 / 3.14159265358979);
-                }
-                if ($switch_start <= 4) {
-                    return $current->getLowerLimit() * $scale;
-                }
-                if ($switch_start <= 5) {
-                    return $current->getUpperLimit() * $scale;
-                }
-                if ($switch_start <= 6) {
-                    return $current->getMotorForce($inverseDt);
-                }
-                if ($switch_start <= 7) {
-                    return $current->getMotorSpeed() * $scale;
-                }
-                if ($switch_start <= 8) {
-                    return $current->getMaxMotorForce();
-                }
-                if ($switch_start <= 9) {
-                    return ($current->isMotorEnabled() ? 1 : 0);
-                }
-                if ($switch_start <= 10) {
-                    return ($current->isLimitEnabled() ? 1 : 0);
-                }
-                if ($switch_start <= 11) {
-                    return 0.0;
-                }
+            if (("PrismaticJointAxisAngle" eq ($property // "\x{110000}"))) {
+                return 'org::allbinary::game::canvas::GDPhysicsJointSettings'->axisAngle($current->getLocalAxisA());
             }
+            if (("PrismaticJointSpeed" eq ($property // "\x{110000}"))) {
+                return $current->getJointSpeed() * $scale;
+            }
+            if (("PrismaticJointTranslation" eq ($property // "\x{110000}"))) {
+                return $current->getJointTranslation() * $scale;
+            }
+            if (("PrismaticJointReferenceAngle" eq ($property // "\x{110000}"))) {
+                return (($current->getReferenceAngle()) * 180 / 3.14159265358979);
+            }
+            if (("PrismaticJointMinTranslation" eq ($property // "\x{110000}"))) {
+                return $current->getLowerLimit() * $scale;
+            }
+            if (("PrismaticJointMaxTranslation" eq ($property // "\x{110000}"))) {
+                return $current->getUpperLimit() * $scale;
+            }
+            if (("PrismaticJointMotorForce" eq ($property // "\x{110000}"))) {
+                return $current->getMotorForce($inverseDt);
+            }
+            if (("PrismaticJointMotorSpeed" eq ($property // "\x{110000}"))) {
+                return $current->getMotorSpeed() * $scale;
+            }
+            if (("PrismaticJointMaxMotorForce" eq ($property // "\x{110000}"))) {
+                return $current->getMaxMotorForce();
+            }
+            if (("PrismaticJointMotorEnabled" eq ($property // "\x{110000}"))) {
+                return ($current->isMotorEnabled() ? 1 : 0);
+            }
+            if (("PrismaticJointLimitsEnabled" eq ($property // "\x{110000}"))) {
+                return ($current->isLimitEnabled() ? 1 : 0);
+            }
+            return 0.0;
         }
         if ((Scalar::Util::blessed($joint) && $joint->isa('org::jbox2d::dynamics::joints::PulleyJoint'))) {
             my $current = $joint;
-            for my $switch_value ($property) {
-                my $switch_start = 7;
-                    $switch_start = 0 if $switch_value eq "PulleyJointFirstLength";
-                    $switch_start = 1 if $switch_value eq "PulleyJointSecondLength";
-                    $switch_start = 2 if $switch_value eq "PulleyJointFirstGroundAnchorX";
-                    $switch_start = 3 if $switch_value eq "PulleyJointFirstGroundAnchorY";
-                    $switch_start = 4 if $switch_value eq "PulleyJointSecondGroundAnchorX";
-                    $switch_start = 5 if $switch_value eq "PulleyJointSecondGroundAnchorY";
-                    $switch_start = 6 if $switch_value eq "PulleyJointRatio";
-                if ($switch_start <= 0) {
-                    return $current->getLengthA() * $scale;
-                }
-                if ($switch_start <= 1) {
-                    return $current->getLengthB() * $scale;
-                }
-                if ($switch_start <= 2) {
-                    return $current->getGroundAnchorA()->{x} * $scale;
-                }
-                if ($switch_start <= 3) {
-                    return $current->getGroundAnchorA()->{y} * $scale;
-                }
-                if ($switch_start <= 4) {
-                    return $current->getGroundAnchorB()->{x} * $scale;
-                }
-                if ($switch_start <= 5) {
-                    return $current->getGroundAnchorB()->{y} * $scale;
-                }
-                if ($switch_start <= 6) {
-                    return $current->getRatio();
-                }
-                if ($switch_start <= 7) {
-                    return 0.0;
-                }
+            if (("PulleyJointFirstLength" eq ($property // "\x{110000}"))) {
+                return $current->getLengthA() * $scale;
             }
+            if (("PulleyJointSecondLength" eq ($property // "\x{110000}"))) {
+                return $current->getLengthB() * $scale;
+            }
+            if (("PulleyJointFirstGroundAnchorX" eq ($property // "\x{110000}"))) {
+                return $current->getGroundAnchorA()->{x} * $scale;
+            }
+            if (("PulleyJointFirstGroundAnchorY" eq ($property // "\x{110000}"))) {
+                return $current->getGroundAnchorA()->{y} * $scale;
+            }
+            if (("PulleyJointSecondGroundAnchorX" eq ($property // "\x{110000}"))) {
+                return $current->getGroundAnchorB()->{x} * $scale;
+            }
+            if (("PulleyJointSecondGroundAnchorY" eq ($property // "\x{110000}"))) {
+                return $current->getGroundAnchorB()->{y} * $scale;
+            }
+            if (("PulleyJointRatio" eq ($property // "\x{110000}"))) {
+                return $current->getRatio();
+            }
+            return 0.0;
         }
         if ((Scalar::Util::blessed($joint) && $joint->isa('org::jbox2d::dynamics::joints::GearJoint'))) {
             my $current = $joint;
-            for my $switch_value ($property) {
-                my $switch_start = 3;
-                    $switch_start = 0 if $switch_value eq "GearJointRatio";
-                    $switch_start = 1 if $switch_value eq "GearJointFirstJoint";
-                    $switch_start = 2 if $switch_value eq "GearJointSecondJoint";
-                if ($switch_start <= 0) {
-                    return $current->getRatio();
-                }
-                if ($switch_start <= 1) {
-                    return 'org::allbinary::game::canvas::GDPhysicsJointSettings'->id($joints, $current->getJoint1());
-                }
-                if ($switch_start <= 2) {
-                    return 'org::allbinary::game::canvas::GDPhysicsJointSettings'->id($joints, $current->getJoint2());
-                }
-                if ($switch_start <= 3) {
-                    return 0.0;
-                }
+            if (("GearJointRatio" eq ($property // "\x{110000}"))) {
+                return $current->getRatio();
             }
+            if (("GearJointFirstJoint" eq ($property // "\x{110000}"))) {
+                return 'org::allbinary::game::canvas::GDPhysicsJointSettings'->id($joints, $current->getJoint1());
+            }
+            if (("GearJointSecondJoint" eq ($property // "\x{110000}"))) {
+                return 'org::allbinary::game::canvas::GDPhysicsJointSettings'->id($joints, $current->getJoint2());
+            }
+            return 0.0;
         }
         if ((Scalar::Util::blessed($joint) && $joint->isa('org::jbox2d::dynamics::joints::MouseJoint'))) {
             my $current = $joint;
-            for my $switch_value ($property) {
-                my $switch_start = 5;
-                    $switch_start = 0 if $switch_value eq "MouseJointTargetX";
-                    $switch_start = 1 if $switch_value eq "MouseJointTargetY";
-                    $switch_start = 2 if $switch_value eq "MouseJointMaxForce";
-                    $switch_start = 3 if $switch_value eq "MouseJointFrequency";
-                    $switch_start = 4 if $switch_value eq "MouseJointDampingRatio";
-                if ($switch_start <= 0) {
-                    return $current->getTarget()->{x} * $scale;
-                }
-                if ($switch_start <= 1) {
-                    return $current->getTarget()->{y} * $scale;
-                }
-                if ($switch_start <= 2) {
-                    return $current->getMaxForce();
-                }
-                if ($switch_start <= 3) {
-                    return $current->getFrequency();
-                }
-                if ($switch_start <= 4) {
-                    return $current->getDampingRatio();
-                }
-                if ($switch_start <= 5) {
-                    return 0.0;
-                }
+            if (("MouseJointTargetX" eq ($property // "\x{110000}"))) {
+                return $current->getTarget()->{x} * $scale;
             }
+            if (("MouseJointTargetY" eq ($property // "\x{110000}"))) {
+                return $current->getTarget()->{y} * $scale;
+            }
+            if (("MouseJointMaxForce" eq ($property // "\x{110000}"))) {
+                return $current->getMaxForce();
+            }
+            if (("MouseJointFrequency" eq ($property // "\x{110000}"))) {
+                return $current->getFrequency();
+            }
+            if (("MouseJointDampingRatio" eq ($property // "\x{110000}"))) {
+                return $current->getDampingRatio();
+            }
+            return 0.0;
         }
         if ((Scalar::Util::blessed($joint) && $joint->isa('org::jbox2d::dynamics::joints::WheelJoint'))) {
             my $current = $joint;
-            for my $switch_value ($property) {
-                my $switch_start = 9;
-                    $switch_start = 0 if $switch_value eq "WheelJointAxisAngle";
-                    $switch_start = 1 if $switch_value eq "WheelJointTranslation";
-                    $switch_start = 2 if $switch_value eq "WheelJointSpeed";
-                    $switch_start = 3 if $switch_value eq "WheelJointMaxMotorTorque";
-                    $switch_start = 4 if $switch_value eq "WheelJointMotorTorque";
-                    $switch_start = 5 if $switch_value eq "WheelJointMotorSpeed";
-                    $switch_start = 6 if $switch_value eq "WheelJointFrequency";
-                    $switch_start = 7 if $switch_value eq "WheelJointDampingRatio";
-                    $switch_start = 8 if $switch_value eq "WheelJointMotorEnabled";
-                if ($switch_start <= 0) {
-                    return 'org::allbinary::game::canvas::GDPhysicsJointSettings'->axisAngle($current->getLocalAxisA());
-                }
-                if ($switch_start <= 1) {
-                    return $current->getJointTranslation() * $scale;
-                }
-                if ($switch_start <= 2) {
-                    return (($current->getJointSpeed()) * 180 / 3.14159265358979);
-                }
-                if ($switch_start <= 3) {
-                    return $current->getMaxMotorTorque();
-                }
-                if ($switch_start <= 4) {
-                    return $current->getMotorTorque($inverseDt);
-                }
-                if ($switch_start <= 5) {
-                    return (($current->getMotorSpeed()) * 180 / 3.14159265358979);
-                }
-                if ($switch_start <= 6) {
-                    return $current->getSpringFrequencyHz();
-                }
-                if ($switch_start <= 7) {
-                    return $current->getSpringDampingRatio();
-                }
-                if ($switch_start <= 8) {
-                    return ($current->isMotorEnabled() ? 1 : 0);
-                }
-                if ($switch_start <= 9) {
-                    return 0.0;
-                }
+            if (("WheelJointAxisAngle" eq ($property // "\x{110000}"))) {
+                return 'org::allbinary::game::canvas::GDPhysicsJointSettings'->axisAngle($current->getLocalAxisA());
             }
+            if (("WheelJointTranslation" eq ($property // "\x{110000}"))) {
+                return $current->getJointTranslation() * $scale;
+            }
+            if (("WheelJointSpeed" eq ($property // "\x{110000}"))) {
+                return (($current->getJointSpeed()) * 180 / 3.14159265358979);
+            }
+            if (("WheelJointMaxMotorTorque" eq ($property // "\x{110000}"))) {
+                return $current->getMaxMotorTorque();
+            }
+            if (("WheelJointMotorTorque" eq ($property // "\x{110000}"))) {
+                return $current->getMotorTorque($inverseDt);
+            }
+            if (("WheelJointMotorSpeed" eq ($property // "\x{110000}"))) {
+                return (($current->getMotorSpeed()) * 180 / 3.14159265358979);
+            }
+            if (("WheelJointFrequency" eq ($property // "\x{110000}"))) {
+                return $current->getSpringFrequencyHz();
+            }
+            if (("WheelJointDampingRatio" eq ($property // "\x{110000}"))) {
+                return $current->getSpringDampingRatio();
+            }
+            if (("WheelJointMotorEnabled" eq ($property // "\x{110000}"))) {
+                return ($current->isMotorEnabled() ? 1 : 0);
+            }
+            return 0.0;
         }
         if ((Scalar::Util::blessed($joint) && $joint->isa('org::jbox2d::dynamics::joints::FrictionJoint'))) {
             my $current = $joint;
-            for my $switch_value ($property) {
-                my $switch_start = 2;
-                    $switch_start = 0 if $switch_value eq "FrictionJointMaxForce";
-                    $switch_start = 1 if $switch_value eq "FrictionJointMaxTorque";
-                if ($switch_start <= 0) {
-                    return $current->getMaxForce();
-                }
-                if ($switch_start <= 1) {
-                    return $current->getMaxTorque();
-                }
-                if ($switch_start <= 2) {
-                    return 0.0;
-                }
+            if (("FrictionJointMaxForce" eq ($property // "\x{110000}"))) {
+                return $current->getMaxForce();
             }
+            if (("FrictionJointMaxTorque" eq ($property // "\x{110000}"))) {
+                return $current->getMaxTorque();
+            }
+            return 0.0;
         }
         if ((Scalar::Util::blessed($joint) && $joint->isa('org::jbox2d::dynamics::joints::RopeJoint'))) {
             my $current = $joint;
-            for my $switch_value ($property) {
-                my $switch_start = 1;
-                    $switch_start = 0 if $switch_value eq "RopeJointMaxLength";
-                if ($switch_start <= 0) {
-                    return $current->getMaxLength() * $scale;
-                }
-                if ($switch_start <= 1) {
-                    return 0.0;
-                }
+            if (("RopeJointMaxLength" eq ($property // "\x{110000}"))) {
+                return $current->getMaxLength() * $scale;
             }
+            return 0.0;
         }
         if ((Scalar::Util::blessed($joint) && $joint->isa('org::jbox2d::dynamics::joints::WeldJoint'))) {
             my $current = $joint;
-            for my $switch_value ($property) {
-                my $switch_start = 3;
-                    $switch_start = 0 if $switch_value eq "WeldJointReferenceAngle";
-                    $switch_start = 1 if $switch_value eq "WeldJointFrequency";
-                    $switch_start = 2 if $switch_value eq "WeldJointDampingRatio";
-                if ($switch_start <= 0) {
-                    return (($current->getReferenceAngle()) * 180 / 3.14159265358979);
-                }
-                if ($switch_start <= 1) {
-                    return $current->getFrequency();
-                }
-                if ($switch_start <= 2) {
-                    return $current->getDampingRatio();
-                }
-                if ($switch_start <= 3) {
-                    return 0.0;
-                }
+            if (("WeldJointReferenceAngle" eq ($property // "\x{110000}"))) {
+                return (($current->getReferenceAngle()) * 180 / 3.14159265358979);
             }
+            if (("WeldJointFrequency" eq ($property // "\x{110000}"))) {
+                return $current->getFrequency();
+            }
+            if (("WeldJointDampingRatio" eq ($property // "\x{110000}"))) {
+                return $current->getDampingRatio();
+            }
+            return 0.0;
         }
         return 0.0;
 }
@@ -351,7 +247,7 @@ sub read {
 
 sub update {
     my ($class, $joint, $property, $value, $scale) = @_;
-        if (!('Double'->isFinite($value))) {
+        if (($value != $value) || 'Double'->isInfinite($value)) {
             return;
         }
         my $v = $value;

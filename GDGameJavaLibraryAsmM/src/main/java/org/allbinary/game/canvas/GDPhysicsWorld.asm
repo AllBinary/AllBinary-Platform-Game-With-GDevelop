@@ -1680,7 +1680,7 @@ f_GDPhysicsWorld__m_bind_24__pOSSSDDDDDDDDDDZZZIIZSDDD__xBasicArrayList_String_S
     mov [rbp-240], rax
     push qword [rbp-16]
     push qword [rbp-216]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

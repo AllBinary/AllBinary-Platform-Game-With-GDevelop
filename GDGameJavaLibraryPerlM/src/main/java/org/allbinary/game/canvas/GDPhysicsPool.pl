@@ -58,7 +58,7 @@ sub pushRot {
 }
 
 
-sub popVec2_j0 {
+sub popVec2 {
     my ($self) = @_;
         if ((0 + $self->{vectors}) == $self->{vectorStack}->size()) {
             $self->{vectorStack}->add(($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->new());
@@ -67,20 +67,13 @@ sub popVec2_j0 {
 }
 
 
-sub popVec2_j1 {
+sub popVec2Array {
     my ($self, $count) = @_;
         my $values = [(undef) x ($count)];
         for (my $index = 0; $index < $count; $index++) {
             $values->[$index] = $self->popVec2();
         }
         return $values;
-}
-
-sub popVec2 {
-    my ($invocant, @arguments) = @_;
-    return popVec2_j0($invocant, @arguments) if scalar(@arguments) == 0;
-    return popVec2_j1($invocant, @arguments) if scalar(@arguments) == 1;
-    die "No method popVec2 takes " . scalar(@arguments) . " arguments";
 }
 
 
@@ -135,22 +128,15 @@ sub getChainPolyContactStack {
 }
 
 
-sub popVec3_j0 {
+sub popVec3 {
     my ($self) = @_;
         return $self->{pool}->popVec3();
 }
 
 
-sub popVec3_j1 {
+sub popVec3Array {
     my ($self, $count) = @_;
-        return $self->{pool}->popVec3($count);
-}
-
-sub popVec3 {
-    my ($invocant, @arguments) = @_;
-    return popVec3_j0($invocant, @arguments) if scalar(@arguments) == 0;
-    return popVec3_j1($invocant, @arguments) if scalar(@arguments) == 1;
-    die "No method popVec3 takes " . scalar(@arguments) . " arguments";
+        return $self->{pool}->popVec3Array($count);
 }
 
 
@@ -160,22 +146,15 @@ sub pushVec3 {
 }
 
 
-sub popMat22_j0 {
+sub popMat22 {
     my ($self) = @_;
         return $self->{pool}->popMat22();
 }
 
 
-sub popMat22_j1 {
+sub popMat22Array {
     my ($self, $count) = @_;
-        return $self->{pool}->popMat22($count);
-}
-
-sub popMat22 {
-    my ($invocant, @arguments) = @_;
-    return popMat22_j0($invocant, @arguments) if scalar(@arguments) == 0;
-    return popMat22_j1($invocant, @arguments) if scalar(@arguments) == 1;
-    die "No method popMat22 takes " . scalar(@arguments) . " arguments";
+        return $self->{pool}->popMat22Array($count);
 }
 
 
@@ -197,22 +176,15 @@ sub pushMat33 {
 }
 
 
-sub popAABB_j0 {
+sub popAABB {
     my ($self) = @_;
         return $self->{pool}->popAABB();
 }
 
 
-sub popAABB_j1 {
+sub popAABBArray {
     my ($self, $count) = @_;
-        return $self->{pool}->popAABB($count);
-}
-
-sub popAABB {
-    my ($invocant, @arguments) = @_;
-    return popAABB_j0($invocant, @arguments) if scalar(@arguments) == 0;
-    return popAABB_j1($invocant, @arguments) if scalar(@arguments) == 1;
-    die "No method popAABB takes " . scalar(@arguments) . " arguments";
+        return $self->{pool}->popAABBArray($count);
 }
 
 

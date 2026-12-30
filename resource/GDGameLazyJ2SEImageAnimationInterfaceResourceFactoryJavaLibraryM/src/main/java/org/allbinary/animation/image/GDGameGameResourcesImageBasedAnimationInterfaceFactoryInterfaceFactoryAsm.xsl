@@ -2799,7 +2799,13 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    mov rax, 4611686018427387904 ; 2.0
+    mov rax, 2
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, rax
     pop rax
     movq xmm0, rax
@@ -2868,7 +2874,13 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    mov rax, 4611686018427387904 ; 2.0
+    mov rax, 2
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, rax
     pop rax
     movq xmm0, rax
@@ -3066,7 +3078,11 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     push qword [rbp-88]
     call f_jr_aset ; jsig III&gt;I
     add rsp, 24
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -3078,11 +3094,7 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     jmp .ret
 .L24:
     jmp .L20
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>.L21:
+.L21:
     jmp .L16
 .L17:
     push qword [rbp+24]
@@ -3505,7 +3517,11 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     call f_jr_d2i ; jsig I&gt;I
     add rsp, 8
     push rax
-    mov rax, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    mov rax, 8
     sub rax, 0
     movsxd rax, eax
     cvtsi2sd xmm0, rax
@@ -3516,11 +3532,7 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     movq rax, xmm0
     mov rcx, [rbp-64]
     movq xmm0, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>    movq xmm1, rcx
+    movq xmm1, rcx
     mulsd xmm0, xmm1
     movq rax, xmm0
     movq xmm0, rax
@@ -3957,7 +3969,11 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     pop rax
     movq xmm0, rax
     movq xmm1, rcx
-    mulsd xmm0, xmm1
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>    mulsd xmm0, xmm1
     movq rax, xmm0
     movq xmm0, rax
     cvtsd2ss xmm0, xmm0
@@ -3967,11 +3983,7 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     push qword [rbp-48]
     call f_jm_getWidth_0 ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>    cvtsi2sd xmm0, rax
+    cvtsi2sd xmm0, rax
     movq rax, xmm0
     movq xmm0, rax
     cvtsd2ss xmm0, xmm0
@@ -3988,7 +4000,13 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    mov rax, 4611686018427387904 ; 2.0
+    mov rax, 2
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, rax
     pop rax
     movq xmm0, rax
@@ -4057,7 +4075,13 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    mov rax, 4611686018427387904 ; 2.0
+    mov rax, 2
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, rax
     pop rax
     movq xmm0, rax
@@ -4439,7 +4463,11 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     add rsp, 16
     push rax
     push 1
-    call f_AllBinaryJ2SEImageRotationAnimationFactory__new_6 ; jsig IIIIII&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>    call f_AllBinaryJ2SEImageRotationAnimationFactory__new_6 ; jsig IIIIII&gt;I
     add rsp, 48
     push rax
     call f_LazyImageRotationAnimationFactory__new_3 ; jsig III&gt;I
@@ -4454,11 +4482,7 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     test rax, rax
     jz .L6
     push qword [rbp-8]
@@ -4888,7 +4912,11 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     push qword [rbp+24]
     push qword [rbp+24]
     call f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__uget_commonStrings ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>    add rsp, 8
     push rax
     call f_jgetf_INIT ; jsig I&gt;I
     add rsp, 8
@@ -4909,11 +4937,7 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
 .L4:
     push 1
     call f_jr_newArrayR ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     mov [rbp-32], rax
     push qword [rbp-32]
     push 0
@@ -5159,7 +5183,13 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    mov rax, 4611686018427387904 ; 2.0
+    mov rax, 2
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, rax
     pop rax
     movq xmm0, rax
@@ -5228,7 +5258,13 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     push rax
-    mov rax, 4611686018427387904 ; 2.0
+    mov rax, 2
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, rax
     pop rax
     movq xmm0, rax
@@ -5365,7 +5401,11 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     push rax
     call f_jr_d2i ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>    push rax
     call f_Rectangle__new_3 ; jsig III&gt;I
     add rsp, 24
     mov [rbp-88], rax
@@ -5397,11 +5437,7 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
 .L18:
     mov qword [rbp-104], 0
     cmp qword [rbp-96], 1
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>    jl .L19
+    jl .L19
     jmp .L17
 .L19:
     xor eax, eax
@@ -5819,7 +5855,11 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     push 0
     push 0
     call f_jm_createXY_2__hII ; jsig III&gt;I
-    add rsp, 24
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    add rsp, 24
     push rax
     mov rax, 12
     sub rax, 1
@@ -5850,11 +5890,7 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     push qword [rbp+24]
     push qword [rbp+24]
     call f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__uget_specialAnimationResources ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_SCORENUM_RECTANGLE_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationResources ; jsig I&gt;I
     add rsp, 8
@@ -6259,7 +6295,11 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
     mov rcx, [rbp-64]
-    movq xmm0, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>    movq xmm0, rax
     movq xmm1, rcx
     mulsd xmm0, xmm1
     movq rax, xmm0
@@ -6294,11 +6334,7 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     add rsp, 8
     push rax
     call f_Rectangle__new_3 ; jsig III&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment14">
-<xsl:text>    add rsp, 24
+    add rsp, 24
     mov [rbp-72], rax
     push qword [rbp-72]
     call f_jr_lin ; jsig I&gt;I
@@ -6713,7 +6749,11 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L12:
     push qword [rbp+24]
@@ -6739,11 +6779,7 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     movq xmm1, rcx
     mulsd xmm0, xmm1
     movq rax, xmm0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>    movq xmm0, rax
+    movq xmm0, rax
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
@@ -7193,7 +7229,11 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     jmp .ret
 .L2:
     push 0
-    call f_jr_newArrayR ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>    call f_jr_newArrayR ; jsig I&gt;I
     add rsp, 8
     mov [rbp-40], rax
     push qword [rbp-40]
@@ -7217,11 +7257,7 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     push rax
     call f_jgetf_BOMBTEXTNUM_ANIMATION_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationResources ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>    push rax
+    push rax
     push qword [rbp-32]
     call f_AnimationInterfaceFactoryInterfaceComposite__new_1 ; jsig I&gt;I
     add rsp, 8
@@ -7608,7 +7644,11 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     add rsp, 8
     push rax
     call f_jgetf_BASE_RECTANGLE_NAME__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationResources ; jsig I&gt;I
-    add rsp, 8
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>    add rsp, 8
     push rax
     push qword [rbp-48]
     call f_jm_addRectangle_2__hSO__xString_Rectangle ; jsig III&gt;I
@@ -7640,11 +7680,7 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_add
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L12:
     push qword [rbp+24]
@@ -8100,7 +8136,11 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_1__new
     push qword [rbp-16]
     push qword [rbp+40]
     call f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_1__uset_jouter ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>    add rsp, 16
     push qword [rbp-16]
     push qword [rbp+32]
     push qword [rbp+24]
@@ -8127,11 +8167,7 @@ f_GD0GameGameResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory_1__new
     jmp .ret
 .L2:
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment18">
-<xsl:text>    push qword [rbp-16]
+    push qword [rbp-16]
     call f_jr_fret ; jsig II&gt;I
     add rsp, 16
     jmp .ret

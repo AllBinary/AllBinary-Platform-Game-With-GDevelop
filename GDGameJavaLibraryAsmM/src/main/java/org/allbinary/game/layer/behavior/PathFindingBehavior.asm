@@ -259,7 +259,7 @@ f_PathFindingBehavior__m_process_3__pOIO__xBasicArrayList_int_Graphics: ; jsig I
     mov [rbp-32], rax
     push qword [rbp-16]
     push qword [rbp-24]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

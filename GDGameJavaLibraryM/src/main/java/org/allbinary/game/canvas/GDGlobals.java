@@ -35,7 +35,7 @@ import org.allbinary.util.ArrayUtil;
  * @author User
  */
 public class GDGlobals {
-    private final HashMap<String, GDNode> extensionNodes = new HashMap<>();
+    private final HashMap<String, GDNode> extensionNodes = new HashMap<String, GDNode>();
 
     public void registerExtensionNode(final String name, final GDNode node) {
         if (node != null) { this.extensionNodes.put(name, node); }
@@ -46,7 +46,7 @@ public class GDGlobals {
         // Older generated projects expose the functions as public fields.
         return (GDNode)registry.getClass().getField(name).get(registry);
     }
-    final HashMap<String,String> implicitStructureStrings=new HashMap<>();
+    final HashMap<String,String> implicitStructureStrings=new HashMap<String,String>();
     public int selectedLeaderboardIndex;
     public String highScoresTitle = "";
     public String[] highScoresNameArray = new String[0];
@@ -90,7 +90,7 @@ public class GDGlobals {
     private double listenerY;
     private double listenerZ;
     // SceneJustBegins may position a channel before the first frame starts its sound.
-    private final HashMap<Integer,double[]> pendingSoundPositions = new HashMap<>();
+    private final HashMap<Integer,double[]> pendingSoundPositions = new HashMap<Integer,double[]>();
 
     public void positionSound(final int index, final double x, final double y, final double z) {
         final Channel sound = this.soundChannels.get(index);
@@ -121,7 +121,7 @@ public class GDGlobals {
     private int songShare = 100;
     private int soundShare = 100;
     //The volume that the game asked for with each song
-    private final HashMap<PlayerComposite, Integer> songVolumes = new HashMap<>();
+    private final HashMap<PlayerComposite, Integer> songVolumes = new HashMap<PlayerComposite, Integer>();
 
     public void setPlaybackVolume(final PlayerComposite player, final int requested) {
         final int share = this.songVolumes.containsKey(player) ? this.songShare : this.soundShare;
@@ -152,11 +152,11 @@ public class GDGlobals {
         for (final Channel channel : this.musicChannels.values()) { channel.setVolume(channel.volume); }
     }
 
-    final HashMap<Integer, Channel> soundChannels = new HashMap<>();
-    final HashMap<Integer, Channel> musicChannels = new HashMap<>();
+    final HashMap<Integer, Channel> soundChannels = new HashMap<Integer, Channel>();
+    final HashMap<Integer, Channel> musicChannels = new HashMap<Integer, Channel>();
 
-    private final HashSet<Sound> loadedSounds = new HashSet<>();
-    private final HashMap<String, Sound> extensionSounds = new HashMap<>();
+    private final HashSet<Sound> loadedSounds = new HashSet<Sound>();
+    private final HashMap<String, Sound> extensionSounds = new HashMap<String, Sound>();
 
     void playExtensionSound(final String name) throws Exception {
         this.playExtensionSound(name, 100);
@@ -187,7 +187,7 @@ public class GDGlobals {
     }
 
     public void unloadAllAudio(final BasicArrayList[] channels) throws Exception {
-        for (final Sound sound : new HashSet<>(this.loadedSounds)) {
+        for (final Sound sound : new HashSet<Sound>(this.loadedSounds)) {
             this.unloadAudio(sound);
         }
         this.musicChannels.clear();
@@ -199,14 +199,28 @@ public class GDGlobals {
         }
     }
 
+    private static void removeChannels(final HashMap<Integer, Channel> channels, final Player player) {
+        // Some converted map implementations expose values as a snapshot.
+        // Remove matching keys from the map itself after iteration.
+        final HashSet<Integer> matching = new HashSet<Integer>();
+        for (final Integer index : channels.keySet()) {
+            if (channels.get(index).player == player) {
+                matching.add(index);
+            }
+        }
+        for (final Integer index : matching) {
+            channels.remove(index);
+        }
+    }
+
     public void unloadAudio(final Sound sound) throws Exception {
         this.loadedSounds.remove(sound);
         if (sound.getPlayerP() == NoPlayer.NO_PLAYER) {
             return;
         }
         final Player player = sound.getPlayerP();
-        this.soundChannels.values().removeIf(channel -> channel.player == player);
-        this.musicChannels.values().removeIf(channel -> channel.player == player);
+        GDGlobals.removeChannels(this.soundChannels,player);
+        GDGlobals.removeChannels(this.musicChannels,player);
         this.songVolumes.remove(player);
         player.stop();
         player.deallocate();
@@ -238,7 +252,7 @@ public class GDGlobals {
         return state == Player.PREFETCHED || state == Player.CLOSED;
     }
 
-    private final HashMap<Integer,BasicArrayList> extraChannels = new HashMap<>();
+    private final HashMap<Integer,BasicArrayList> extraChannels = new HashMap<Integer,BasicArrayList>();
 
     public int channelIndex(final GDNode expression, final String argument) {
         final Object[] objects = {"",argument};

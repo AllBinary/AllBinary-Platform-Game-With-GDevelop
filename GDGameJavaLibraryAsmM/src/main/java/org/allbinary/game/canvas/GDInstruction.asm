@@ -4180,7 +4180,7 @@ f_GDInstruction__m_bubbleString_1__pI: ; jsig II>I
     add rsp, 8
     push rax
     push 0
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -24302,7 +24302,7 @@ f_GDInstruction__m_execute_2__pIA__xint_GDGameLayerA: ; jsig III>I
     add rsp, 8
     push rax
     push 0
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -51653,7 +51653,7 @@ f_GDInstruction__s_unlinkAll_1__pO: ; jsig I>I
     mov [rbp-72], rax
     push qword [rbp-32]
     push qword [rbp-48]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -55155,7 +55155,7 @@ f_GDInstruction__m_canReach_1__pA__xGDGameLayerA: ; jsig II>I
     mov [rbp-168], rax
     push qword [rbp-128]
     push qword [rbp-144]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

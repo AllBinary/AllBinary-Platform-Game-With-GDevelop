@@ -6,7 +6,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
 use crate::java::util::ArrayList::ArrayList;
-// use crate::java::util::LinkedHashMap::LinkedHashMap;
+use crate::java::util::LinkedHashMap::LinkedHashMap;
 use crate::javax::microedition::lcdui::Font::Font;
 use crate::javax::microedition::lcdui::Graphics::Graphics;
 use crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer;
@@ -104,7 +104,7 @@ impl GDQuestUI {
             while jcall!(java_iterator).hasNext() {
                 let mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
             if !match (&({ let java_field = jcall!(layer).as_GDGameLayer_mut().questPanel.clone(); java_field }), &Panel_EMPTY.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
-                accepted |= jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().questPanel.clone(); java_field })).process(data.clone(), layer.clone(), operation.clone());
+                accepted |= { let java_arguments = (data.clone(), layer.clone(), operation.clone(),); crate::org::allbinary::game::canvas::GDQuestUI::PanelDyn::process(jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().questPanel.clone(); java_field })), java_arguments.0, java_arguments.1, java_arguments.2) };
             }
             }
         }

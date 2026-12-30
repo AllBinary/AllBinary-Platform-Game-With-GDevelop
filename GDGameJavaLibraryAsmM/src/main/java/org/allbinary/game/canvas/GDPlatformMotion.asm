@@ -649,7 +649,7 @@ f_GDPlatformMotion__m_addJumpThroughTiles_2__pOA__xBasicArrayList_intA: ; jsig I
     push qword [rbp+32]
     push qword [rbp-16]
     push qword [rbp-32]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -877,7 +877,7 @@ f_GDPlatformMotion__m_nearLadder_1__pO__xGDGameLayer: ; jsig II>I
     mov [rbp-104], rax
     push qword [rbp-64]
     push qword [rbp-80]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -2031,7 +2031,7 @@ f_GDPlatformMotion__m_configureEvaluator_6__pODDDDD__xBasicArrayList_double_doub
     mov [rbp-96], rax
     push qword [rbp-16]
     push qword [rbp-72]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -5401,7 +5401,7 @@ f_GDPlatformMotion__m_touchControls_5__pOOSOO__xGDGameLayer_GDInstructionState_S
     mov [rbp-96], rax
     push qword [rbp-40]
     push qword [rbp-72]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -8389,7 +8389,7 @@ f_GDPlatformMotion__m_step_8__pOLDDDDDD__xGDGameLayer_long_double_double_double_
     mov [rbp-264], rax
     push qword [rbp-208]
     push qword [rbp-240]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

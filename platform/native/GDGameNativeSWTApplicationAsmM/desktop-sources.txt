@@ -180,7 +180,7 @@ workingasm/j2me/lib/TrigJ2MELibraryAsmM/src/main/java
 workingasm/j2me/media/graphics/animation/AnimationLibraryAsmM/src/main/java
 workingasm/j2me/media/graphics/layer/AllBinaryLayerJavaLibraryAsmM/src/main/java
 workingasm/j2me/games/GameJ2MELibraryAsmM/src/main/java
-workingasm/j2me/ProgressJ2MEJavaLibraryAsmM/src/main/java
+workingasm/j2me/ProgressLazyJ2MEJavaLibraryAsmM/src/main/java
 workingasm/j2me/logging/LoggingJ2MEAllAsmM/src/main/java
 workingasm/allbinary_src/hardware/PersonalComputerSystemJavaLibraryAsmM/src/main/java
 workingasm/allbinary_src/logging/LogConfigTypeGameClientJavaLibraryAsmM/src/main/java

@@ -33,7 +33,6 @@ use crate::org::allbinary::game::identification::GroupFactory::GroupFactory;
 use crate::org::allbinary::logic::NullUtil::NullUtil;
 use crate::org::allbinary::string::CommonStrings::CommonStrings;
 use crate::org::allbinary::util::ArrayUtil::ArrayUtil;
-// use crate::java::util::function::Predicate::Predicate;
 use crate::java::lang::Exception::*;
 use super::GDExtensionSound::GDExtensionSound;
 
@@ -318,6 +317,29 @@ impl GDGlobals {
     }
     
 
+    pub fn removeChannels(mut channels: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>, mut player: Option<Rc<RefCell<dyn Player>>>) {
+        let mut matching: Option<Rc<RefCell<HashSet<crate::JavaObject>>>> = HashSet::new();
+        {
+            let java_iterable = (jcall!(channels).keySet()).clone();
+            let java_iterator = jcall!(java_iterable).iterator();
+            while jcall!(java_iterator).hasNext() {
+                let mut index: Option<i32> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
+            if match (&({ let java_field = jcall!(jcall!(channels).get(crate::java_into_object((index.clone()).expect("NullPointerException")))).player.clone(); java_field }), &player) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                jcall!(matching).add(crate::java_into_object((index.clone()).expect("NullPointerException")));
+            }
+            }
+        }
+        {
+            let java_iterable = (matching).clone();
+            let java_iterator = jcall!(java_iterable).iterator();
+            while jcall!(java_iterator).hasNext() {
+                let mut index: Option<i32> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
+            jcall!(channels).remove(crate::java_into_object((index.clone()).expect("NullPointerException")));
+            }
+        }
+    }
+    
+
     // throws Exception
     pub fn unloadAudio(&mut self, mut sound: Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>) {
         jcall!(self.loadedSounds).remove(crate::java::lang::JavaSelf::java_box_reference(sound.clone()));
@@ -325,8 +347,8 @@ impl GDGlobals {
             return;
         }
         let mut player: Option<Rc<RefCell<dyn Player>>> = { let java_arguments = (); crate::org::allbinary::media::audio::SoundInterface::SoundInterface::getPlayerP(jcall!(sound)) };
-        jcall!(jcall!(self.soundChannels).values()).removeIf(GDGlobalsAnonymous2::new(self as *const Self as *mut Self, None, player.clone()));
-        jcall!(jcall!(self.musicChannels).values()).removeIf(GDGlobalsAnonymous1::new(self as *const Self as *mut Self, None, player.clone()));
+        GDGlobals::removeChannels(self.soundChannels.clone(), player.clone());
+        GDGlobals::removeChannels(self.musicChannels.clone(), player.clone());
         jcall!(self.songVolumes).remove(crate::java::lang::JavaSelf::java_box_reference(player.clone()));
         jcall!(player).stop();
         jcall!(player).deallocate();
@@ -566,86 +588,4 @@ impl Channel {
             Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), player, volume))))
         }
 }
-
-pub struct GDGlobalsAnonymous1 {
-    pub base: Predicate<Option<Rc<RefCell<Channel>>>>,
-    pub player: Option<Rc<RefCell<dyn Player>>>,
-    pub jouter: *mut GDGlobals,
-    pub jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>,
-}
-
-
-impl GDGlobalsAnonymous1 {
-        
-
-        pub fn new_struct(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>, mut player: Option<Rc<RefCell<dyn Player>>>) -> Self {
-            let mut this = Self {
-            base: Predicate::new_struct(),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            player: None,
-            };
-            this.player = player.clone();
-            this
-        }
-
-        pub fn new(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>, mut player: Option<Rc<RefCell<dyn Player>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), player))))
-        }
-        
-
-        pub fn test(&mut self, mut channel: Option<Rc<RefCell<Channel>>>) -> bool {
-            return match (&({ let java_field = jcall!(channel).player.clone(); java_field }), &self.player) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false };
-        }
-}
-impl std::ops::Deref for GDGlobalsAnonymous1 {
-    type Target = Predicate<Option<Rc<RefCell<Channel>>>>;
-    fn deref(&self) -> &Self::Target { &self.base }
-}
-impl std::ops::DerefMut for GDGlobalsAnonymous1 {
-    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
-}
-
-
-
-pub struct GDGlobalsAnonymous2 {
-    pub base: Predicate<Option<Rc<RefCell<Channel>>>>,
-    pub player: Option<Rc<RefCell<dyn Player>>>,
-    pub jouter: *mut GDGlobals,
-    pub jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>,
-}
-
-
-impl GDGlobalsAnonymous2 {
-        
-
-        pub fn new_struct(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>, mut player: Option<Rc<RefCell<dyn Player>>>) -> Self {
-            let mut this = Self {
-            base: Predicate::new_struct(),
-            jouter: jouter,
-            jouter_rc: jouter_rc.clone(),
-            player: None,
-            };
-            this.player = player.clone();
-            this
-        }
-
-        pub fn new(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>, mut player: Option<Rc<RefCell<dyn Player>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), player))))
-        }
-        
-
-        pub fn test(&mut self, mut channel: Option<Rc<RefCell<Channel>>>) -> bool {
-            return match (&({ let java_field = jcall!(channel).player.clone(); java_field }), &self.player) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false };
-        }
-}
-impl std::ops::Deref for GDGlobalsAnonymous2 {
-    type Target = Predicate<Option<Rc<RefCell<Channel>>>>;
-    fn deref(&self) -> &Self::Target { &self.base }
-}
-impl std::ops::DerefMut for GDGlobalsAnonymous2 {
-    fn deref_mut(&mut self) -> &mut Self::Target { &mut self.base }
-}
-
-
 

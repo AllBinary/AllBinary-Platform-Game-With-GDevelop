@@ -666,6 +666,7 @@ f_GDCustomMaskCollidableBehavior__m_isCollision_2__pOO__xCollidableCompositeLaye
     mov rcx, rax
     pop rax
     add rax, rcx
+    movsxd rax, eax
     push rax
     mov rax, [rbp-96]
     push rax
@@ -721,6 +722,7 @@ f_GDCustomMaskCollidableBehavior__m_isCollision_2__pOO__xCollidableCompositeLaye
     mov rcx, rax
     pop rax
     add rax, rcx
+    movsxd rax, eax
     push rax
     mov rax, [rbp-120]
     push rax
@@ -798,6 +800,7 @@ f_GDCustomMaskCollidableBehavior__m_isCollision_2__pOO__xCollidableCompositeLaye
     mov rcx, rax
     pop rax
     add rax, rcx
+    movsxd rax, eax
     push rax
     mov rax, [rbp-96]
     push rax
@@ -839,7 +842,7 @@ f_GDCustomMaskCollidableBehavior__m_isCollision_2__pOO__xCollidableCompositeLaye
     add rax, rcx
     movsxd rax, eax
     push rax
-    call f_jm_isCollision_8__hUUUUIIUI ; jsig IIIIIIIII&gt;I
+    call f_jm_isCollision_8__hUUUUIIII ; jsig IIIIIIIII&gt;I
     add rsp, 72
     push rax
     call f_jr_fretp ; jsig II&gt;I
@@ -1005,13 +1008,13 @@ f_GDCustomMaskCollidableBehavior__m_isCollision2_2__pOO__xCollidableCompositeLay
     call f_jr_aget ; jsig II&gt;I
     add rsp, 16
     mov [rbp-64], rax
-    push qword [rbp-64]
-    call f_jr_lin ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment2">
-<xsl:text>    add rsp, 8
+<xsl:text>    push qword [rbp-64]
+    call f_jr_lin ; jsig I&gt;I
+    add rsp, 8
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -1257,6 +1260,7 @@ f_GDCustomMaskCollidableBehavior__m_isCollision2_2__pOO__xCollidableCompositeLay
     mov rcx, rax
     pop rax
     add rax, rcx
+    movsxd rax, eax
     push rax
     mov rax, [rbp-96]
     push rax
@@ -1312,6 +1316,7 @@ f_GDCustomMaskCollidableBehavior__m_isCollision2_2__pOO__xCollidableCompositeLay
     mov rcx, rax
     pop rax
     add rax, rcx
+    movsxd rax, eax
     push rax
     mov rax, [rbp-120]
     push rax
@@ -1389,6 +1394,7 @@ f_GDCustomMaskCollidableBehavior__m_isCollision2_2__pOO__xCollidableCompositeLay
     mov rcx, rax
     pop rax
     add rax, rcx
+    movsxd rax, eax
     push rax
     mov rax, [rbp-96]
     push rax
@@ -1430,7 +1436,7 @@ f_GDCustomMaskCollidableBehavior__m_isCollision2_2__pOO__xCollidableCompositeLay
     add rax, rcx
     movsxd rax, eax
     push rax
-    call f_jm_isCollision_8__hUUUUIIUI ; jsig IIIIIIIII&gt;I
+    call f_jm_isCollision_8__hUUUUIIII ; jsig IIIIIIIII&gt;I
     add rsp, 72
     push rax
     call f_jr_fretp ; jsig II&gt;I
@@ -1547,13 +1553,13 @@ f_GDCustomMaskCollidableBehavior__m_collide_2__pOO__xCollidableCompositeLayer_Co
 .L6:
 .L5:
     push qword [rbp-8]
-    push qword [rbp+32]
-    call f_GDCustomMaskCollidableBehavior__uget_conditionWIthGroupActions ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment3">
-<xsl:text>    add rsp, 8
+<xsl:text>    push qword [rbp+32]
+    call f_GDCustomMaskCollidableBehavior__uget_conditionWIthGroupActions ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jgetf_groupWithActionsList__of_org_dallbinary_dgame_dlayer_dspecial_dGDConditionWithGroupActions ; jsig I&gt;I
     add rsp, 8
@@ -1681,7 +1687,7 @@ f_GDCustomMaskCollidableBehavior__m_collide_2__pOO__xCollidableCompositeLayer_Co
     add rsp, 8
     push rax
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDNode ; jsig I&gt;I
@@ -2042,16 +2048,16 @@ f_GDCustomMaskCollidableBehavior__m_paint_2__pOO__xCollidableCompositeLayer_Grap
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-    jz .L9
-    jmp .L2
-.L9:
-    push qword [rbp+32]
-    call f_GDCustomMaskCollidableBehavior__uget_basicColorUtil ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment4">
-<xsl:text>    add rsp, 8
+<xsl:text>    jz .L9
+    jmp .L2
+.L9:
+    push qword [rbp+32]
+    call f_GDCustomMaskCollidableBehavior__uget_basicColorUtil ; jsig I&gt;I
+    add rsp, 8
     push rax
     push qword [rbp-24]
     push qword [rbp+32]

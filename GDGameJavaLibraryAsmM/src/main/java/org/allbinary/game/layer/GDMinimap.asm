@@ -631,7 +631,7 @@ f_GDMinimap__m_focus_1__pO__xBasicArrayList: ; jsig II>I
 .L5:
     push qword [rbp-16]
     push 0
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -904,7 +904,7 @@ f_GDMinimap__m_mark_6__pOSSDZZ__xBasicArrayList_String_String_double_boolean_boo
     mov [rbp-120], rax
     push qword [rbp-16]
     push qword [rbp-96]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

@@ -15,7 +15,6 @@
 # package org.allbinary.game.canvas
 
 require "java/lang/Object"
-require "java/lang/JavaLambda"
 require "java/lang/JavaOverload"
 require "java/lang/JavaClass"
 require "java/lang/JavaArithmetic"
@@ -255,14 +254,27 @@ class GDGlobals
         @pendingSoundPositions.clear()
         @soundChannels.clear()
         @extraChannels.clear()
-        jfaN71936 = channels
-        jfiN71936 = 0
-        while jfiN71936 < jfaN71936.length
-            list = jfaN71936[jfiN71936]
-            jfiN71936 += 1
+        jfaN72074 = channels
+        jfiN72074 = 0
+        while jfiN72074 < jfaN72074.length
+            list = jfaN72074[jfiN72074]
+            jfiN72074 += 1
             if list != nil
                 list.clear()
             end
+        end
+    end
+    
+
+    def self.removeChannels(channels, player)
+        matching = ::Java::Util::HashSet.new()
+        (channels.keySet()).java_for_each do |index|
+            if channels.get(index).player == player
+                matching.add(index)
+            end
+        end
+        (matching).java_for_each do |index|
+            channels.remove(index)
         end
     end
     
@@ -274,12 +286,8 @@ class GDGlobals
             return
         end
         player = sound.getPlayerP()
-        @soundChannels.values().removeIf(::Java::Lang::JavaLambda.new(lambda do |channel|
-            channel.player == player
-        end))
-        @musicChannels.values().removeIf(::Java::Lang::JavaLambda.new(lambda do |channel|
-            channel.player == player
-        end))
+        GDGlobals.removeChannels(@soundChannels, player)
+        GDGlobals.removeChannels(@musicChannels, player)
         @songVolumes.remove(player)
         player.stop()
         player.deallocate()

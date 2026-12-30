@@ -2354,7 +2354,7 @@ f_GDEventForces__m_step_2__pOL__xBasicArrayList_long: ; jsig III>I
     mov [rbp-64], rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

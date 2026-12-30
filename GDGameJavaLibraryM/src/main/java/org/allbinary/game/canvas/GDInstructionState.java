@@ -2579,20 +2579,26 @@ public final class GDInstructionState {
                     try {
                         connection.setConnectTimeout(10000);
                         connection.setReadTimeout(15000);
-                        connection.setRequestMethod(method.isEmpty() ? "GET" : method);
-                        connection.setRequestProperty("Content-Type", contentType.isEmpty() ? "application/x-www-form-urlencoded" : contentType);
-                        if (!body.isEmpty() && !"GET".equalsIgnoreCase(connection.getRequestMethod())) {
+                        connection.setRequestMethod(method.length() == 0 ? "GET" : method);
+                        connection.setRequestProperty("Content-Type", contentType.length() == 0 ? "application/x-www-form-urlencoded" : contentType);
+                        if (body.length() != 0 && !"GET".equalsIgnoreCase(connection.getRequestMethod())) {
                             connection.setDoOutput(true);
-                            try (final OutputStream output = connection.getOutputStream()) {
+                            final OutputStream output = connection.getOutputStream();
+                            try {
                                 output.write(body.getBytes("UTF-8"));
+                            } finally {
+                                output.close();
                             }
                         }
-                        try (final InputStream input = connection.getInputStream()) {
+                        final InputStream input = connection.getInputStream();
+                        try {
                             final ByteArrayOutputStream data = new ByteArrayOutputStream();
                             final byte[] buffer = new byte[4096];
                             int length;
                             while ((length = input.read(buffer)) != -1) { data.write(buffer, 0, length); }
                             GDInstructionState.this.responses.add(new Response(token, result, data.toString("UTF-8"), continuation));
+                        } finally {
+                            input.close();
                         }
                     } finally {
                         connection.disconnect();

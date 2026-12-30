@@ -1015,7 +1015,7 @@ f_GDGameMotionGestureListener__m_released_1__pO__xMotionGestureEvent: ; jsig II>
     add rsp, 8
     push rax
     push qword [rbp-64]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_CollidableDestroyableDamageableLayer ; jsig I>I

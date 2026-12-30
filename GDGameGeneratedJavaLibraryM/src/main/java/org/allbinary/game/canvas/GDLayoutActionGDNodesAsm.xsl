@@ -511,7 +511,7 @@ f_GD0SpecialAnimationActionGDNodes__init_0: ; jsig I&gt;I
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jm_putF_3__hUOU ; jsig IIII&gt;I
+    call f_jm_putF_3__hUOS ; jsig IIII&gt;I
     add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -10334,7 +10334,7 @@ f_GD0SpecialAnimationActionGDNodes__init_0: ; jsig I&gt;I
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jm_putF_3__hUOU ; jsig IIII&gt;I
+    call f_jm_putF_3__hUOS ; jsig IIII&gt;I
     add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -10387,7 +10387,7 @@ f_GD0SpecialAnimationActionGDNodes__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-24]
-    call f_jm_put_4__hUOUO ; jsig IIIII&gt;I
+    call f_jm_put_4__hUOSO ; jsig IIIII&gt;I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -10804,7 +10804,7 @@ f_GD1SpecialAnimationActionGDNodes__init_0: ; jsig I&gt;I
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jm_putF_3__hUOU ; jsig IIII&gt;I
+    call f_jm_putF_3__hUOS ; jsig IIII&gt;I
     add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -11409,7 +11409,7 @@ f_GD1SpecialAnimationActionGDNodes__init_0: ; jsig I&gt;I
     call f_jgetf_CONSTRUCTOR ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jm_putF_3__hUOU ; jsig IIII&gt;I
+    call f_jm_putF_3__hUOS ; jsig IIII&gt;I
     add rsp, 32
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -11462,7 +11462,7 @@ f_GD1SpecialAnimationActionGDNodes__init_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-24]
-    call f_jm_put_4__hUOUO ; jsig IIIII&gt;I
+    call f_jm_put_4__hUOSO ; jsig IIIII&gt;I
     add rsp, 40
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I

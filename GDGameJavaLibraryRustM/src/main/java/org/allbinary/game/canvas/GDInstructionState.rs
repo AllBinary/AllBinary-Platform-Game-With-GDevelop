@@ -848,7 +848,7 @@ impl GDInstructionState {
                 continue;
             }
             count += 1;
-            if rand::random::<f64>() * ((count) as f64) < 1.0 {
+            if crate::java::lang::Number::java_random() * ((count) as f64) < 1.0 {
                 self.randomIndex = index.clone();
             }
         }
@@ -1675,10 +1675,10 @@ impl GDInstructionState {
             if ({ let java_value = x < 0 || y < 0 || x >= jcall!(crate::java::lang::reflect::Field::java_class_get_field(r#type, String::from("width"))).getInt(data.clone()); java_value }) || y >= jcall!(crate::java::lang::reflect::Field::java_class_get_field(r#type, String::from("height"))).getInt(data.clone()) {
                 return 0;
             }
-            let mut pixel: i32 = (jcall!({ let receiver = jcall!(r#type).getMethod(String::from("getPixel"), unsafe { Integer_TYPE.clone() }.clone(), unsafe { Integer_TYPE.clone() }.clone()); receiver }).invoke(data.clone(), x.clone(), y.clone())).clone() /* as Integer */;
+            let mut pixel: i32 = (jcall!({ let receiver = jcall!(r#type).getMethod(String::from("getPixel"), "int", "int"); receiver }).invoke(data.clone(), x.clone(), y.clone())).clone() /* as Integer */;
             let mut palette: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object({ let java_field: crate::JavaObject = panic!("{:?}", String::from("NoSuchFieldException: Java reflection (Class.getField) is not available in the Rust conversion")); java_field });
-            let mut rgb: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(jcall!({ let receiver = jcall!(std::any::type_name_of_val(&palette)).getMethod(String::from("getRGB"), unsafe { Integer_TYPE.clone() }.clone()); receiver }).invoke(palette.clone(), pixel.clone()));
-            let mut alpha: i32 = (jcall!({ let receiver = jcall!(r#type).getMethod(String::from("getAlpha"), unsafe { Integer_TYPE.clone() }.clone(), unsafe { Integer_TYPE.clone() }.clone()); receiver }).invoke(data.clone(), x.clone(), y.clone())).clone() /* as Integer */;
+            let mut rgb: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(jcall!({ let receiver = jcall!(std::any::type_name_of_val(&palette)).getMethod(String::from("getRGB"), "int"); receiver }).invoke(palette.clone(), pixel.clone()));
+            let mut alpha: i32 = (jcall!({ let receiver = jcall!(r#type).getMethod(String::from("getAlpha"), "int", "int"); receiver }).invoke(data.clone(), x.clone(), y.clone())).clone() /* as Integer */;
             self.sampledColor = { let java_value = ((alpha << 24) | (jcall!({ let receiver = jcall!(std::any::type_name_of_val(&rgb)).getField(String::from("red")); receiver }).getInt(rgb.clone()) << 16) | (jcall!({ let receiver = jcall!(std::any::type_name_of_val(&rgb)).getField(String::from("green")); receiver }).getInt(rgb.clone()) << 8) | jcall!({ let receiver = jcall!(std::any::type_name_of_val(&rgb)).getField(String::from("blue")); receiver }).getInt(rgb.clone())).clone(); java_value };
             self.sampledX = x.clone();
             self.sampledY = y.clone();
@@ -3170,7 +3170,7 @@ impl GDInstructionState {
         if !self.initialDepthChecked {
             self.initialDepthPending = true;
         }
-        jcall!(self.layerManager).update(layer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>));
+        { let java_arguments = (layer.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>),); crate::org::allbinary::layer::LayerManager::LayerManagerDyn::update(jcall!(self.layerManager), java_arguments.0) };
     }
     
 
@@ -3185,7 +3185,7 @@ impl GDInstructionState {
             if crate::java::lang::JavaSelf::java_interface_cast::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn, _>(&(jcall!(self.layerManager).getLayerAt(i.clone()))).is_some() {
                 let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>>> = (jcall!(self.layerManager).getLayerAt(i.clone())).clone().map(|reference| crate::java::lang::JavaSelf::java_self::<dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn>(reference.as_ref().as_ptr() as *mut () as usize).expect("ClassCastException: incompatible Java class"));
                 if ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(item)) }) > previous {
-                    jcall!(self.layerManager).update(item.clone());
+                    { let java_arguments = (item.clone(),); crate::org::allbinary::layer::LayerManager::LayerManagerDyn::update(jcall!(self.layerManager), java_arguments.0) };
                 } else {
                     previous = { let java_value = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(item)) }).clone(); java_value };
                 }

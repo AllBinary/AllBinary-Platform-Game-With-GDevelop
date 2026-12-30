@@ -933,7 +933,7 @@ f_GDInstructionVariables__m_get_2__pOS__xAny_String: ; jsig III>I
     jge .L28
     push qword [rbp-56]
     push qword [rbp-48]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     jmp .L29
 .L28:
@@ -4956,7 +4956,10 @@ f_GDInstructionVariables__m_resize_5__pOSIDZ__xAny_String_int_double_boolean: ; 
 .L12:
     push qword [rbp-80]
     push qword [rbp-32]
-    call f_jm_remove_1__hI ; jsig II>I
+    call f_Integer__s_valueOf_1 ; jsig I>I
+    add rsp, 8
+    push rax
+    call f_jm_remove_1__hO__xINT ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -5460,7 +5463,7 @@ f_GDInstructionVariables__m_collectList_2__pOO__xBasicArrayList_ArrayList: ; jsi
     mov [rbp-64], rax
     push qword [rbp-16]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     mov [rbp-72], rax
     push qword [rbp-72]

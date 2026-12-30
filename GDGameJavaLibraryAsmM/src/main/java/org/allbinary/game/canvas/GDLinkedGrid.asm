@@ -1877,7 +1877,7 @@ f_GDLinkedGrid__s_reach_3__pOIZ: ; jsig III>I
     mov [rbp-200], rax
     push qword [rbp-160]
     push qword [rbp-176]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -4371,7 +4371,7 @@ f_Motion__m_route_5__pOOOOS__xGDInstruction_GDGameLayer_ArrayList_ArrayList_Stri
     mov [rbp-152], rax
     push qword [rbp-112]
     push qword [rbp-128]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

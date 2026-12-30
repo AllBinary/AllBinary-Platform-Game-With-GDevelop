@@ -613,7 +613,7 @@ f_GDLightMap__m_addLight_6__pOIIIIS__xBasicArrayList_int_int_int_int_String: ; j
     mov [rbp-96], rax
     push qword [rbp-16]
     push qword [rbp-72]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -779,7 +779,7 @@ f_GDLightMap__m_addObstacle_4__pODDA__xBasicArrayList_double_double_doubleA: ; j
     push rax
     push qword [rbp-16]
     push qword [rbp-48]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

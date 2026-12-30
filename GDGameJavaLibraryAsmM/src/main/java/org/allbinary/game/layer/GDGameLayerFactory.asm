@@ -437,6 +437,12 @@ f_GDGameLayerFactory__m_create_6__pISODDO__xint_String_GDObject_float_float_GDCo
     push rax
     call f_jm_getWidth_0 ; jsig I>I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, [rbp-40]
     movq xmm0, rax
     movq xmm1, rcx
@@ -446,7 +452,9 @@ f_GDGameLayerFactory__m_create_6__pISODDO__xint_String_GDObject_float_float_GDCo
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
+    push rax
+    call f_jr_d2i ; jsig I>I
+    add rsp, 8
     push rax
     push qword [rbp+64]
     call f_GDGameLayerFactory__uget_layerInfo ; jsig I>I
@@ -454,6 +462,12 @@ f_GDGameLayerFactory__m_create_6__pISODDO__xint_String_GDObject_float_float_GDCo
     push rax
     call f_jm_getHeight_0 ; jsig I>I
     add rsp, 8
+    cvtsi2sd xmm0, rax
+    movq rax, xmm0
+    movq xmm0, rax
+    cvtsd2ss xmm0, xmm0
+    cvtss2sd xmm0, xmm0
+    movq rax, xmm0
     mov rcx, [rbp-48]
     movq xmm0, rax
     movq xmm1, rcx
@@ -463,7 +477,9 @@ f_GDGameLayerFactory__m_create_6__pISODDO__xint_String_GDObject_float_float_GDCo
     cvtsd2ss xmm0, xmm0
     cvtss2sd xmm0, xmm0
     movq rax, xmm0
-    movsxd rax, eax
+    push rax
+    call f_jr_d2i ; jsig I>I
+    add rsp, 8
     push rax
     call f_Rectangle__new_3 ; jsig III>I
     add rsp, 24

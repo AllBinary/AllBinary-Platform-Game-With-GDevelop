@@ -861,7 +861,7 @@ impl GDGameLayer {
     }
     
 
-    pub fn r#move0(&mut self) {
+    pub fn r#move(&mut self) {
         let mut velocityX: i64 = jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityXBasicDecimalP(jcall!(self.velocityInterface)) }).getUnscaled();
         let mut velocityY: i64 = jcall!({ let java_arguments = (); crate::org::allbinary::game::physics::velocity::BasicVelocityInterface::BasicVelocityInterface::getVelocityYBasicDecimalP(jcall!(self.velocityInterface)) }).getUnscaled();
         self.realX = self.realX + velocityX;
@@ -1761,7 +1761,7 @@ impl crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCom
 impl crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayerDyn for GDGameLayer {
     fn as_AllBinaryGameLayer(&self) -> &crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer { &self.base.base.base.base }
     fn as_AllBinaryGameLayer_mut(&mut self) -> &mut crate::org::allbinary::game::layer::AllBinaryGameLayer::AllBinaryGameLayer { &mut self.base.base.base.base }
-    fn r#move0(&mut self) { Self::r#move0(self) }
+    fn r#move(&mut self) { Self::r#move(self) }
     fn paintDebug(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>) { Self::paintDebug(self, graphics) }
 }
 impl crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn for GDGameLayer {
@@ -1843,7 +1843,7 @@ impl MoveProcessor {
 
         // throws Exception
         pub fn processt(&mut self, mut timeDelta: i64) {
-            jcall!(self.gameLayer).as_GDGameLayer_mut().r#move0();
+            jcall!(self.gameLayer).r#move();
         }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)
@@ -1903,7 +1903,7 @@ impl MoveAndUpdateProcessor {
 
         // throws Exception
         pub fn processt(&mut self, mut timeDelta: i64) {
-            jcall!(self.gameLayer).as_GDGameLayer_mut().r#move0();
+            jcall!(self.gameLayer).r#move();
             jcall!(self.gameLayer).updateGDObject(timeDelta.clone());
         }
 

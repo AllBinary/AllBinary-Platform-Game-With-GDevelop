@@ -5,7 +5,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 use super::*;
-// use crate::java::lang::reflect::Array::Array;
+use crate::java::lang::reflect::Array::Array;
 use crate::java::util::ArrayList::ArrayList;
 use crate::java::util::Arrays::Arrays;
 use crate::java::util::HashMap::HashMap;

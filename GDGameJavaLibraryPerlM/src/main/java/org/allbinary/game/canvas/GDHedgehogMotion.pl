@@ -27,7 +27,7 @@ sub new {
 sub body {
     my ($self, $layer) = @_;
         if (!($self->{bodies}->containsKey($layer))) {
-            $self->{bodies}->put($layer, 'org::allbinary::game::canvas::Body'->new($layer));
+            $self->{bodies}->put($layer, 'org::allbinary::game::canvas::GDHedgehogMotion::Body'->new($layer));
         }
         return $self->{bodies}->get($layer);
 }
@@ -126,7 +126,7 @@ sub step {
         $body->{jump} = 0;
 }
 {
-    package org::allbinary::game::canvas::Body;
+    package org::allbinary::game::canvas::GDHedgehogMotion::Body;
     use strict;
     use warnings;
     use feature 'try';

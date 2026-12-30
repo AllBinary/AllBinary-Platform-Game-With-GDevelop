@@ -289,7 +289,7 @@ public class GDPaths {
     public boolean isDesktopOnly() {
         final GDLanguageFactory factory = GDLanguageFactory.getInstance();
         return this.language == factory.CSHARP || this.language == factory.C || this.language == factory.CPP || this.language == factory.ANGELSCRIPT || this.language == factory.DART || this.language == factory.SCALA || this.language == factory.GROOVY || this.language == factory.CLOJURE || this.language == factory.D || this.language == factory.JULIA
-            || this.language == factory.ERLANG || this.language == factory.FSHARP || this.language == factory.GDSCRIPT
+            || this.language == factory.ERLANG || this.language == factory.ELIXIR || this.language == factory.FSHARP || this.language == factory.GDSCRIPT
             || this.language == factory.ODIN || this.language == factory.LUA || this.language == factory.LUAU || this.language == factory.WREN
             || this.language == factory.ZIG || this.language == factory.HASKELL || this.language == factory.JANET
             || this.language == factory.PYTHON || this.language == factory.RUBY || this.language == factory.PERL

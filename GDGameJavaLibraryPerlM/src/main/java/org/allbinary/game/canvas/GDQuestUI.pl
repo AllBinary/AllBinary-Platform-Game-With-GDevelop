@@ -44,7 +44,7 @@ sub reset {
 sub quantity {
     my ($self, $data, $inventory, $id, $count) = @_;
         if (!($self->{items}->containsKey($id))) {
-            $self->{items}->put($id, 'org::allbinary::game::canvas::Item'->new($id, 0));
+            $self->{items}->put($id, 'org::allbinary::game::canvas::GDQuestUI::Item'->new($id, 0));
         }
         my $total = List::Util::max(0, $count);
         $self->{items}->get($id)->{count} = $total;
@@ -56,7 +56,7 @@ sub quantity {
 sub process {
     my ($self, $data, $instruction) = @_;
         if (("InventoryUI::DefineItem" eq ($instruction // "\x{110000}"))) {
-            $self->{items}->put($data->text($data->p(1)), 'org::allbinary::game::canvas::Item'->new($data->text($data->p(2)), ("Consumable" eq ($data->text($data->p(5)) // "\x{110000}"))));
+            $self->{items}->put($data->text($data->p(1)), 'org::allbinary::game::canvas::GDQuestUI::Item'->new($data->text($data->p(2)), ("Consumable" eq ($data->text($data->p(5)) // "\x{110000}"))));
             return 1;
         }
         if (("Inventories::SetItemCount" eq ($instruction // "\x{110000}"))) {
@@ -89,7 +89,7 @@ sub process {
         return $accepted;
 }
 {
-    package org::allbinary::game::canvas::Task;
+    package org::allbinary::game::canvas::GDQuestUI::Task;
     use strict;
     use warnings;
     use feature 'try';
@@ -122,7 +122,7 @@ sub process {
     }
 
 {
-    package org::allbinary::game::canvas::Item;
+    package org::allbinary::game::canvas::GDQuestUI::Item;
     use strict;
     use warnings;
     use feature 'try';
@@ -337,7 +337,7 @@ sub process {
                 }
                 if ($switch_start <= 10) {
                     $mission = ($op eq "AddMission");
-                    $self->{tasks}->put($data->text($data->p(1)), 'org::allbinary::game::canvas::Task'->new($data->text($data->p(2)), java::lang::Object::jd2i($data->n(($mission ? 4 : 3))), ($mission ? java::lang::Object::jd2i($data->n(5)) : 0)));
+                    $self->{tasks}->put($data->text($data->p(1)), 'org::allbinary::game::canvas::GDQuestUI::Task'->new($data->text($data->p(2)), java::lang::Object::jd2i($data->n(($mission ? 4 : 3))), ($mission ? java::lang::Object::jd2i($data->n(5)) : 0)));
                     last;
                 }
                 if ($switch_start <= 11) {

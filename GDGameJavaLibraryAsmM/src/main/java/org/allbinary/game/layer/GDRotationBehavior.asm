@@ -782,13 +782,10 @@ f_GDRotationBehavior__m_toString_2__pOO__xGDObject_StringMaker: ; jsig III>I
     push qword [rbp-24]
     call f_GraphicsStrings__s_getInstance_0 ; jsig >I
     push rax
-    call f_jgetf_ANGLE ; jsig I>I
+    call f_jgetf_ANGLE__of_org_dallbinary_dgraphics_dGraphicsStrings ; jsig I>I
     add rsp, 8
     push rax
-    call f_jr_strOfDouble ; jsig I>I
-    add rsp, 8
-    push rax
-    call f_jm_append_1 ; jsig II>I
+    call f_jm_append_1__hS ; jsig II>I
     add rsp, 16
     push rax
     push qword [rbp-32]

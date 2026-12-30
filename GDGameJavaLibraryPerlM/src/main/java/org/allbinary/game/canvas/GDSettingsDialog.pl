@@ -67,7 +67,7 @@ sub add {
             }
         }
         my $shared = $state->{dialogs}->register($state, $self, $item);
-        $self->{rows}->add('org::allbinary::game::canvas::Row'->new($shared, $caption, $category));
+        $self->{rows}->add('org::allbinary::game::canvas::GDSettingsDialog::Row'->new($shared, $caption, $category));
         if (!($self->{categories}->contains($category))) {
             $self->{categories}->add($category);
         }
@@ -77,14 +77,14 @@ sub add {
 # throws Exception
 sub slider {
     my ($self, $state, $id, $label, $low, $high, $initial, $step, $suffix, $group) = @_;
-        $self->add($state, 'org::allbinary::game::canvas::Item'->new($org::allbinary::game::canvas::GDSettingsDialog::SLIDER, $id, $low, $high, $step, $initial, [(undef) x (0)], $suffix), $label, $group);
+        $self->add($state, 'org::allbinary::game::canvas::GDSettingsDialog::Item'->new($org::allbinary::game::canvas::GDSettingsDialog::SLIDER, $id, $low, $high, $step, $initial, [(undef) x (0)], $suffix), $label, $group);
 }
 
 
 # throws Exception
 sub toggle {
     my ($self, $state, $id, $label, $on, $group) = @_;
-        $self->add($state, 'org::allbinary::game::canvas::Item'->new($org::allbinary::game::canvas::GDSettingsDialog::TOGGLE, $id, 0, 1, 1, ($on ? 1 : 0), [(undef) x (0)], ""), $label, $group);
+        $self->add($state, 'org::allbinary::game::canvas::GDSettingsDialog::Item'->new($org::allbinary::game::canvas::GDSettingsDialog::TOGGLE, $id, 0, 1, 1, ($on ? 1 : 0), [(undef) x (0)], ""), $label, $group);
 }
 
 
@@ -92,7 +92,7 @@ sub toggle {
 sub choice {
     my ($self, $state, $id, $label, $values, $initial, $group) = @_;
         my $options = [split(",", $values)];
-        $self->add($state, 'org::allbinary::game::canvas::Item'->new($org::allbinary::game::canvas::GDSettingsDialog::CHOICE, $id, 0, ((((scalar(@{$options}) - 1) & 4294967295) ^ 2147483648) - 2147483648), 1, $initial, $options, ""), $label, $group);
+        $self->add($state, 'org::allbinary::game::canvas::GDSettingsDialog::Item'->new($org::allbinary::game::canvas::GDSettingsDialog::CHOICE, $id, 0, ((((scalar(@{$options}) - 1) & 4294967295) ^ 2147483648) - 2147483648), 1, $initial, $options, ""), $label, $group);
 }
 
 
@@ -538,7 +538,7 @@ sub paint {
     }
 
 {
-    package org::allbinary::game::canvas::Item;
+    package org::allbinary::game::canvas::GDSettingsDialog::Item;
     use strict;
     use warnings;
     use feature 'try';
@@ -600,7 +600,7 @@ sub paint {
     }
 
 {
-    package org::allbinary::game::canvas::Row;
+    package org::allbinary::game::canvas::GDSettingsDialog::Row;
     use strict;
     use warnings;
     use feature 'try';

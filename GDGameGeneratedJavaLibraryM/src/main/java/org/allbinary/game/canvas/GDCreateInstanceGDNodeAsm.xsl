@@ -611,7 +611,7 @@ f_GD0Game0CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jgetf_ShipGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -638,7 +638,7 @@ f_GD0Game0CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -1510,7 +1510,7 @@ f_GD0Game1CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jgetf_LeftGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -1537,7 +1537,7 @@ f_GD0Game1CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -2409,7 +2409,7 @@ f_GD0Game2CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jgetf_RightGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -2436,7 +2436,7 @@ f_GD0Game2CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -3308,7 +3308,7 @@ f_GD0Game3CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jgetf_FireGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -3335,7 +3335,7 @@ f_GD0Game3CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -4231,7 +4231,7 @@ f_GD0Game4CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jgetf_CountGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -4258,7 +4258,7 @@ f_GD0Game4CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -5130,7 +5130,7 @@ f_GD0Game5CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jgetf_ScoreNUMGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -5157,7 +5157,7 @@ f_GD0Game5CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -6053,7 +6053,7 @@ f_GD0Game6CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jgetf_ScoreTEXTGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -6080,7 +6080,7 @@ f_GD0Game6CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -6976,7 +6976,7 @@ f_GD0Game7CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jgetf_BombTextNUMGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -7003,7 +7003,7 @@ f_GD0Game7CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -7875,7 +7875,7 @@ f_GD0Game8CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     call f_jgetf_BackgroundGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -7902,7 +7902,7 @@ f_GD0Game8CreateInstance__m_init_2__pOO__xGD0SpecialAnimationImageResources_GD0S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -8790,7 +8790,7 @@ f_GD1Game0CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     call f_jgetf_TitleGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -8817,7 +8817,7 @@ f_GD1Game0CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -9729,7 +9729,7 @@ f_GD1Game1CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     call f_jgetf_Instruction2GDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -9756,7 +9756,7 @@ f_GD1Game1CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -10054,14 +10054,14 @@ f_GD1Game1CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
 .L25:
     cmp qword [g_jexc], 0
     je .L27
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment22">
-<xsl:text>    add rsp, 16
+<xsl:text>    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II&gt;I
+    add rsp, 16
     jmp .ret
 .L27:
     push qword [rbp-8]
@@ -10648,7 +10648,7 @@ f_GD1Game2CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     call f_jgetf_BackgroundGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -10675,7 +10675,7 @@ f_GD1Game2CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -11587,7 +11587,7 @@ f_GD1Game3CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     call f_jgetf_Instruction1GDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -11614,7 +11614,7 @@ f_GD1Game3CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -11912,14 +11912,14 @@ f_GD1Game3CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
 .L25:
     cmp qword [g_jexc], 0
     je .L27
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment27">
-<xsl:text>    add rsp, 16
+<xsl:text>    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II&gt;I
+    add rsp, 16
     jmp .ret
 .L27:
     push qword [rbp-8]
@@ -12530,7 +12530,7 @@ f_GD1Game4CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     call f_jgetf_Instruction1bGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD1SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     push rax
-    call f_jgetf_objectArray ; jsig I&gt;I
+    call f_jgetf_objectArray__of_org_dallbinary_dutil_dBasicArrayList ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp+32]
@@ -12557,7 +12557,7 @@ f_GD1Game4CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     add rsp, 8
     push rax
     push 1
-    call f_jm_ensureCapacity_1__hI ; jsig II&gt;I
+    call f_jm_ensureCapacity_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
@@ -12854,14 +12854,14 @@ f_GD1Game4CreateInstance__m_init_2__pOO__xGD1SpecialAnimationImageResources_GD1S
     add rsp, 8
 .L25:
     cmp qword [g_jexc], 0
-    je .L27
-    push qword [rbp-8]
-    push 0
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment30">
-<xsl:text>    call f_jr_fretp ; jsig II&gt;I
+<xsl:text>    je .L27
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L27:

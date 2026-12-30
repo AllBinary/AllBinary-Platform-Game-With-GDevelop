@@ -378,7 +378,7 @@ f_GD0SpecialAnimationImageResources__m_getEnemyWidth_1__pI: ; jsig II&gt;I
     add rsp, 8
     push rax
     push qword [rbp-16]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_JArray ; jsig I&gt;I
@@ -418,7 +418,7 @@ f_GD0SpecialAnimationImageResources__m_getEnemyHeight_1__pI: ; jsig II&gt;I
     add rsp, 8
     push rax
     push qword [rbp-16]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_JArray ; jsig I&gt;I

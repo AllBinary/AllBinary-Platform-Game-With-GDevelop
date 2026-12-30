@@ -172,7 +172,7 @@ f_GDPrimitiveDrawing__initFields: ; jsig I>I
     call f_jr_alen ; jsig I>I
     add rsp, 8
     push rax
-    call f_CircularIndexUtil__s_createInstance_1__hI ; jsig I>I
+    call f_CircularIndexUtil__s_createInstance_1__hI__xint ; jsig I>I
     add rsp, 8
     push rax
     call f_GDPrimitiveDrawing__uset_circularIndexUtil ; jsig II>I
@@ -725,7 +725,7 @@ f_GDPrimitiveDrawing__m_paintStrokes_5__pOOIII__xGraphics_BasicArrayList_int_int
     jge .L8
     push qword [rbp-24]
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jclass ; jsig I>I
@@ -752,7 +752,7 @@ f_GDPrimitiveDrawing__m_paintStrokes_5__pOOIII__xGraphics_BasicArrayList_int_int
     mov [rbp-104], rax
     push qword [rbp-24]
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDPrimitiveDrawing_Stroke ; jsig I>I
@@ -1320,7 +1320,7 @@ f_GDPrimitiveDrawing__m_paintStrokes_5__pOOIII__xGraphics_BasicArrayList_int_int
     mov [rbp-152], rax
     push qword [rbp-24]
     push qword [rbp-128]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDPrimitiveDrawing_Stroke ; jsig I>I
@@ -2426,7 +2426,7 @@ f_GDPrimitiveDrawing__m_addFillColor_1__pO__xBasicColor: ; jsig II>I
     sub rax, 1
     movsxd rax, eax
     push rax
-    call f_jm_removeAt_1__hI ; jsig II>I
+    call f_jm_removeAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_Animation ; jsig I>I
@@ -2715,7 +2715,7 @@ f_GDPrimitiveDrawing__m_addFillRectangle_4__pIIII: ; jsig IIIII>I
     sub rax, 1
     movsxd rax, eax
     push rax
-    call f_jm_removeAt_1__hI ; jsig II>I
+    call f_jm_removeAt_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_ARectangleFilledAnimation ; jsig I>I
@@ -2925,7 +2925,7 @@ f_GDPrimitiveDrawing__m_paintXY_3__pOII__xGraphics_int_int: ; jsig IIII>I
     push qword [rbp-8]
     push qword [rbp-40]
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jclass ; jsig I>I
@@ -2981,7 +2981,7 @@ f_GDPrimitiveDrawing__m_paintXY_3__pOII__xGraphics_int_int: ; jsig IIII>I
 .L9:
     push qword [rbp-40]
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_Animation ; jsig I>I
@@ -3088,7 +3088,7 @@ f_GDPrimitiveDrawing__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int: ; jsig I
     push rax
     push qword [rbp-48]
     push qword [rbp-80]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_Animation ; jsig I>I

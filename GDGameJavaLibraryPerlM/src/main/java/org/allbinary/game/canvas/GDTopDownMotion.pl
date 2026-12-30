@@ -152,7 +152,7 @@ sub registerBounds {
 sub motion {
     my ($self, $layer) = @_;
         if (!($self->{motions}->containsKey($layer))) {
-            $self->{motions}->put($layer, 'org::allbinary::game::canvas::Motion'->new());
+            $self->{motions}->put($layer, 'org::allbinary::game::canvas::GDTopDownMotion::Motion'->new());
         }
         return $self->{motions}->get($layer);
 }
@@ -416,7 +416,7 @@ sub step {
         $body->{barriers}->clear();
 }
 {
-    package org::allbinary::game::canvas::Motion;
+    package org::allbinary::game::canvas::GDTopDownMotion::Motion;
     use strict;
     use warnings;
     use feature 'try';

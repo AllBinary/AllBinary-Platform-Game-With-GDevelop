@@ -2249,7 +2249,7 @@ f_GDWaypointBehavior__m_getMovementLogicAsString_0: ; jsig I>I
     call f_jgetf_name ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_append_1__hU ; jsig II>I
+    call f_jm_append_1__hS ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I

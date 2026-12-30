@@ -2762,7 +2762,7 @@ f_GDWaypointBehavior2__m_processWaypoint_0: ; jsig I>I
     add rsp, 8
     push rax
     push 0
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_PathFindingLayerInterface ; jsig I>I
@@ -4065,7 +4065,7 @@ f_GDWaypointBehavior2__m_processTargetList_0: ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-24]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_PathFindingLayerInterface ; jsig I>I
@@ -5785,7 +5785,7 @@ f_GDWaypointBehavior2__m_isWaypointListEmptyOrOnlyTargets_0: ; jsig I>I
     mov [rbp-56], rax
     push qword [rbp-16]
     push qword [rbp-32]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_PathFindingLayerInterface ; jsig I>I
@@ -6781,7 +6781,7 @@ f_GDWaypointBehavior2_BuildingSteeringVisitor__m_visit_1__pO__xAny: ; jsig II>I
     add rsp, 8
     push rax
     push 0
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GeographicMapCellPosition ; jsig I>I

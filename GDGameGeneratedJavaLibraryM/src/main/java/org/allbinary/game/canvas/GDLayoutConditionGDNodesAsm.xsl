@@ -17837,7 +17837,7 @@ f_GD0SpecialAnimationConditionGDNodes_19__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_BasicArrayList ; jsig I&gt;I
@@ -17923,7 +17923,7 @@ f_GD0SpecialAnimationConditionGDNodes_19__m_process_0: ; jsig I&gt;I
 .L12:
     push qword [rbp-72]
     push qword [rbp-88]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -17988,7 +17988,7 @@ f_GD0SpecialAnimationConditionGDNodes_19__m_process_0: ; jsig I&gt;I
 .L17:
     push qword [rbp-80]
     push qword [rbp-128]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -18103,12 +18103,12 @@ f_GD0SpecialAnimationConditionGDNodes_19__m_process_0: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment40">
-<xsl:text>.L24:
+<xsl:text>    jmp .ret
+.L24:
     push qword [rbp+16]
     call f_GD0SpecialAnimationConditionGDNodes_19__uget_gameGlobals ; jsig I&gt;I
     add rsp, 8
@@ -18407,7 +18407,7 @@ f_GD0SpecialAnimationConditionGDNodes_19__m_processIndex_1__pI: ; jsig II&gt;I
     add rsp, 8
     push rax
     push qword [rbp-48]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_BasicArrayList ; jsig I&gt;I
@@ -18450,7 +18450,7 @@ f_GD0SpecialAnimationConditionGDNodes_19__m_processIndex_1__pI: ; jsig II&gt;I
 .L8:
     push qword [rbp-80]
     push qword [rbp-16]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -18515,7 +18515,7 @@ f_GD0SpecialAnimationConditionGDNodes_19__m_processIndex_1__pI: ; jsig II&gt;I
 .L13:
     push qword [rbp-88]
     push qword [rbp-104]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -18604,13 +18604,13 @@ f_GD0SpecialAnimationConditionGDNodes_19__m_processIndex_1__pI: ; jsig II&gt;I
     cmp qword [g_jexc], 0
     je .L19
     push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment41">
-<xsl:text>    add rsp, 16
+<xsl:text>    push 0
+    call f_jr_fretp ; jsig II&gt;I
+    add rsp, 16
     jmp .ret
 .L19:
 .L18:
@@ -18913,7 +18913,7 @@ f_GD0SpecialAnimationConditionGDNodes_19__m_processGD_1__pA__xGDGameLayerA: ; js
 .L6:
     push qword [rbp-48]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -18998,7 +18998,7 @@ f_GD0SpecialAnimationConditionGDNodes_19__m_processGD_1__pA__xGDGameLayerA: ; js
     add rsp, 8
     push rax
     push qword [rbp-88]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_BasicArrayList ; jsig I&gt;I
@@ -19049,7 +19049,7 @@ f_GD0SpecialAnimationConditionGDNodes_19__m_processGD_1__pA__xGDGameLayerA: ; js
 .L18:
     push qword [rbp-120]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -19100,14 +19100,14 @@ f_GD0SpecialAnimationConditionGDNodes_19__m_processGD_1__pA__xGDGameLayerA: ; js
     push qword [rbp-56]
     call f_jm_isDestroyed_0 ; jsig I&gt;I
     add rsp, 8
-    push rax
-    call f_jr_cond ; jsig II&gt;I
-    add rsp, 16
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment42">
-<xsl:text>    test rax, rax
+<xsl:text>    push rax
+    call f_jr_cond ; jsig II&gt;I
+    add rsp, 16
+    test rax, rax
     jz .L23
     push qword [rbp+24]
     call f_GD0SpecialAnimationConditionGDNodes_19__uget_logUtil ; jsig I&gt;I
@@ -19567,14 +19567,14 @@ f_GD0SpecialAnimationConditionGDNodes_20__m_process_0: ; jsig I&gt;I
     call f_GDNode__m_processStats_0 ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
-    add rsp, 8
-    test rax, rax
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment43">
-<xsl:text>    jz .L1
+<xsl:text>    call f_jr_st ; jsig I&gt;I
+    add rsp, 8
+    test rax, rax
+    jz .L1
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -20036,15 +20036,15 @@ f_GD0SpecialAnimationConditionGDNodes_21__initFields: ; jsig I&gt;I
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
-    jz .L4
-    push qword [rbp-8]
-    push 0
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment44">
-<xsl:text>    call f_jr_fretp ; jsig II&gt;I
+<xsl:text>    test rax, rax
+    jz .L4
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
 .L4:
@@ -23932,7 +23932,7 @@ f_GD0SpecialAnimationConditionGDNodes_26__m_processMotion_2__pOO__xMotionGesture
     add rsp, 8
     push rax
     push qword [rbp-64]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -25093,7 +25093,7 @@ f_GD0SpecialAnimationConditionGDNodes_28__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -25826,7 +25826,7 @@ f_GD0SpecialAnimationConditionGDNodes_29__m_processMotion_2__pOO__xMotionGesture
     add rsp, 8
     push rax
     push qword [rbp-64]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -26991,7 +26991,7 @@ f_GD0SpecialAnimationConditionGDNodes_31__m_process_0: ; jsig I&gt;I
 <xsl:text>    add rsp, 8
     push rax
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -27729,7 +27729,7 @@ f_GD0SpecialAnimationConditionGDNodes_32__m_processMotion_2__pOO__xMotionGesture
     add rsp, 8
     push rax
     push qword [rbp-64]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -30680,7 +30680,7 @@ f_GD0SpecialAnimationConditionGDNodes_38__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -30701,12 +30701,12 @@ f_GD0SpecialAnimationConditionGDNodes_38__m_process_0: ; jsig I&gt;I
 .L7:
     push qword [rbp-48]
     lea rax, [rbp-40]
-    push rax
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment67">
-<xsl:text>    push qword [rbp-24]
+<xsl:text>    push rax
+    push qword [rbp-24]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
     add rsp, 8
     push rax
@@ -31165,12 +31165,12 @@ f_GD0SpecialAnimationConditionGDNodes_39__new_2: ; jsig II&gt;I
     cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
-    jmp .ret
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment68">
-<xsl:text>.L0:
+<xsl:text>    jmp .ret
+.L0:
     call f_jr_enter ; jsig &gt;I
     mov [rbp-8], rax
     push jcid_GD0SpecialAnimationConditionGDNodes_39
@@ -32521,7 +32521,7 @@ f_GD0SpecialAnimationConditionGDNodes_42__m_process_0: ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -34962,7 +34962,7 @@ f_GD0SpecialAnimationConditionGDNodes_47__new_2: ; jsig II&gt;I
     add rsp, 8
     push rax
     push qword [rbp-48]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_BasicArrayList ; jsig I&gt;I
@@ -35027,7 +35027,7 @@ f_GD0SpecialAnimationConditionGDNodes_47__new_2: ; jsig II&gt;I
 .L12:
     push qword [rbp-24]
     push qword [rbp-88]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -35092,7 +35092,7 @@ f_GD0SpecialAnimationConditionGDNodes_47__new_2: ; jsig II&gt;I
 .L17:
     push qword [rbp-80]
     push qword [rbp-128]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -35355,12 +35355,12 @@ f_GD0SpecialAnimationConditionGDNodes_47__new_2: ; jsig II&gt;I
     test rax, rax
     jz .L34
     mov rax, [rbp-88]
-    sub rax, 1
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment77">
-<xsl:text>    movsxd rax, eax
+<xsl:text>    sub rax, 1
+    movsxd rax, eax
     mov [rbp-88], rax
     jmp .L35
 .L34:
@@ -35532,7 +35532,7 @@ f_GD0SpecialAnimationConditionGDNodes_47__m_processIndex_1__pI: ; jsig II&gt;I
     add rsp, 8
     push rax
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_BasicArrayList ; jsig I&gt;I
@@ -35554,7 +35554,7 @@ f_GD0SpecialAnimationConditionGDNodes_47__m_processIndex_1__pI: ; jsig II&gt;I
 .L8:
     push qword [rbp-32]
     push qword [rbp-16]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -35619,7 +35619,7 @@ f_GD0SpecialAnimationConditionGDNodes_47__m_processIndex_1__pI: ; jsig II&gt;I
 .L13:
     push qword [rbp-88]
     push qword [rbp-104]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -35849,13 +35849,13 @@ f_GD0SpecialAnimationConditionGDNodes_47__m_processIndex_1__pI: ; jsig II&gt;I
     add rax, 1
     movsxd rax, eax
     mov [rbp-104], rax
-    push qword [rbp-120]
-    call f_jr_lto ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment78">
-<xsl:text>    add rsp, 8
+<xsl:text>    push qword [rbp-120]
+    call f_jr_lto ; jsig I&gt;I
+    add rsp, 8
     jmp .L10
 .L11:
     push qword [rbp-112]
@@ -36017,7 +36017,7 @@ f_GD0SpecialAnimationConditionGDNodes_47__m_processGD_1__pA__xGDGameLayerA: ; js
 .L6:
     push qword [rbp-48]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -36102,7 +36102,7 @@ f_GD0SpecialAnimationConditionGDNodes_47__m_processGD_1__pA__xGDGameLayerA: ; js
     add rsp, 8
     push rax
     push qword [rbp-88]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_BasicArrayList ; jsig I&gt;I
@@ -36153,7 +36153,7 @@ f_GD0SpecialAnimationConditionGDNodes_47__m_processGD_1__pA__xGDGameLayerA: ; js
 .L18:
     push qword [rbp-120]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -36344,13 +36344,13 @@ f_GD0SpecialAnimationConditionGDNodes_47__m_processGD_1__pA__xGDGameLayerA: ; js
     add rsp, 16
     push rax
     push qword [rbp+24]
-    push qword [rbp+24]
-    call f_GD0SpecialAnimationConditionGDNodes_47__uget_commonStrings ; jsig I&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment79">
-<xsl:text>    add rsp, 8
+<xsl:text>    push qword [rbp+24]
+    call f_GD0SpecialAnimationConditionGDNodes_47__uget_commonStrings ; jsig I&gt;I
+    add rsp, 8
     push rax
     call f_jgetf_PROCESS ; jsig I&gt;I
     add rsp, 8
@@ -36771,7 +36771,7 @@ f_GD0SpecialAnimationConditionGDNodes_48__m_process_0: ; jsig I&gt;I
 .L7:
     push qword [rbp-24]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -36803,18 +36803,18 @@ f_GD0SpecialAnimationConditionGDNodes_48__m_process_0: ; jsig I&gt;I
     mov rax, [rbp-80]
     push rax
     push qword [rbp-32]
-    call f_jm_size_0 ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment80">
+<xsl:text>    call f_jm_size_0 ; jsig I&gt;I
     add rsp, 8
     mov rcx, rax
     pop rax
     cmp rax, rcx
     setl al
     movzx eax, al
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment80">
-<xsl:text>    push rax
+    push rax
     call f_jr_cond ; jsig II&gt;I
     add rsp, 16
     test rax, rax
@@ -36840,7 +36840,7 @@ f_GD0SpecialAnimationConditionGDNodes_48__m_process_0: ; jsig I&gt;I
 .L12:
     push qword [rbp-32]
     push qword [rbp-80]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -37235,7 +37235,7 @@ f_GD0SpecialAnimationConditionGDNodes_48__m_processIndex_1__pI: ; jsig II&gt;I
 .L3:
     push qword [rbp-32]
     push qword [rbp-16]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -37300,25 +37300,25 @@ f_GD0SpecialAnimationConditionGDNodes_48__m_processIndex_1__pI: ; jsig II&gt;I
 .L8:
     push qword [rbp-40]
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
     add rsp, 8
     mov [rbp-88], rax
     push qword [rbp-88]
-    call f_jr_lin ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment81">
+<xsl:text>    call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     mov [rbp-96], rax
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment81">
-<xsl:text>    jz .L9
+    jz .L9
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -37690,7 +37690,7 @@ f_GD0SpecialAnimationConditionGDNodes_48__m_processGD_1__pA__xGDGameLayerA: ; js
 .L6:
     push qword [rbp-48]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -37775,7 +37775,7 @@ f_GD0SpecialAnimationConditionGDNodes_48__m_processGD_1__pA__xGDGameLayerA: ; js
 .L13:
     push qword [rbp-72]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -37802,7 +37802,11 @@ f_GD0SpecialAnimationConditionGDNodes_48__m_processGD_1__pA__xGDGameLayerA: ; js
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
     push qword [rbp-8]
-    call f_jr_st ; jsig I&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment82">
+<xsl:text>    call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
     jz .L16
@@ -37811,11 +37815,7 @@ f_GD0SpecialAnimationConditionGDNodes_48__m_processGD_1__pA__xGDGameLayerA: ; js
     push qword [rbp-8]
     push qword [rbp-80]
     call f_jm_getCollidableInferface_0 ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment82">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push qword [rbp-80]
     push qword [rbp-56]
@@ -38266,16 +38266,16 @@ f_GD0SpecialAnimationConditionGDNodes_49__new_2: ; jsig II&gt;I
     add rsp, 16
     jmp .ret
     xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-; jstr ca7dc9e7796497fe403f 43 32 67 111 108 108 105 115 105 111 110 32 110 111 116 32 97 108 108 111 119 101 100 32 105 115 32 97 108 114 101 97 100 121 32 100 101 115 116 114 111 121 101 100
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment83">
-<xsl:text>f_GD0SpecialAnimationConditionGDNodes_49__m_process_0: ; jsig I&gt;I
+<xsl:text>.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
+; jstr ca7dc9e7796497fe403f 43 32 67 111 108 108 105 115 105 111 110 32 110 111 116 32 97 108 108 111 119 101 100 32 105 115 32 97 108 114 101 97 100 121 32 100 101 115 116 114 111 121 101 100
+f_GD0SpecialAnimationConditionGDNodes_49__m_process_0: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 120
@@ -38389,7 +38389,7 @@ f_GD0SpecialAnimationConditionGDNodes_49__new_2: ; jsig II&gt;I
 .L7:
     push qword [rbp-24]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -38454,7 +38454,7 @@ f_GD0SpecialAnimationConditionGDNodes_49__new_2: ; jsig II&gt;I
 .L12:
     push qword [rbp-32]
     push qword [rbp-80]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -38773,15 +38773,15 @@ f_GD0SpecialAnimationConditionGDNodes_49__new_2: ; jsig II&gt;I
     xor eax, eax
 .ret:
     mov rsp, rbp
-    pop rbp
-    ret
-; jstr ca7dc9e7796497fe403f 43 32 67 111 108 108 105 115 105 111 110 32 110 111 116 32 97 108 108 111 119 101 100 32 105 115 32 97 108 114 101 97 100 121 32 100 101 115 116 114 111 121 101 100
-f_GD0SpecialAnimationConditionGDNodes_49__m_processIndex_1__pI: ; jsig II&gt;I
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment84">
-<xsl:text>    push rbp
+<xsl:text>    pop rbp
+    ret
+; jstr ca7dc9e7796497fe403f 43 32 67 111 108 108 105 115 105 111 110 32 110 111 116 32 97 108 108 111 119 101 100 32 105 115 32 97 108 114 101 97 100 121 32 100 101 115 116 114 111 121 101 100
+f_GD0SpecialAnimationConditionGDNodes_49__m_processIndex_1__pI: ; jsig II&gt;I
+    push rbp
     mov rbp, rsp
     sub rsp, 96
     cmp qword [g_jexc], 0
@@ -38853,7 +38853,7 @@ f_GD0SpecialAnimationConditionGDNodes_49__m_processIndex_1__pI: ; jsig II&gt;I
 .L3:
     push qword [rbp-32]
     push qword [rbp-16]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -38918,7 +38918,7 @@ f_GD0SpecialAnimationConditionGDNodes_49__m_processIndex_1__pI: ; jsig II&gt;I
 .L8:
     push qword [rbp-40]
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -39255,7 +39255,11 @@ f_GD0SpecialAnimationConditionGDNodes_49__m_processGD_1__pA__xGDGameLayerA: ; js
     push qword [rbp+24]
     call f_GD0SpecialAnimationConditionGDNodes_49__uget_globals ; jsig I&gt;I
     add rsp, 8
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment85">
+<xsl:text>    push rax
     call f_jgetf_BulletGDGameLayerList__of_org_dallbinary_dgame_dcanvas_dGD0SpecialAnimationGlobals ; jsig I&gt;I
     add rsp, 8
     mov [rbp-48], rax
@@ -39265,11 +39269,7 @@ f_GD0SpecialAnimationConditionGDNodes_49__m_processGD_1__pA__xGDGameLayerA: ; js
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment85">
-<xsl:text>    test rax, rax
+    test rax, rax
     jz .L3
     jmp .L2
 .L3:
@@ -39308,7 +39308,7 @@ f_GD0SpecialAnimationConditionGDNodes_49__m_processGD_1__pA__xGDGameLayerA: ; js
 .L6:
     push qword [rbp-48]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -39393,7 +39393,7 @@ f_GD0SpecialAnimationConditionGDNodes_49__m_processGD_1__pA__xGDGameLayerA: ; js
 .L13:
     push qword [rbp-72]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -39737,18 +39737,18 @@ f_GD0SpecialAnimationConditionGDNodes_50__clinit: ; jsig &gt;I
     push rbp
     mov rbp, rsp
     xor eax, eax
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment86">
+<xsl:text>    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
     pop rbp
     ret
 ; jstr b4186c98e0f437e30e29 83 67 111 110 100 105 116 105 111 110 32 110 111 100 101 73 100 61 78 56 53 57 57 54 32 45 32 50 48 52 54 48 32 116 121 112 101 61 80 111 115 89 32 112 97 114 97 109 101 116 101 114 115 61 66 117 108 108 101 116 44 60 44 45 66 117 108 108 101 116 46 72 101 105 103 104 116 40 110 117 108 108 41 44
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment86">
-<xsl:text>f_GD0SpecialAnimationConditionGDNodes_50__initFields: ; jsig I&gt;I
+f_GD0SpecialAnimationConditionGDNodes_50__initFields: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 8
@@ -40224,7 +40224,11 @@ f_GD0SpecialAnimationConditionGDNodes_50__m_processGDGameLayer_3__pOII__xGDGameL
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment87">
+<xsl:text>    test rax, rax
     jz .L1
     push qword [rbp-8]
     push 0
@@ -40242,11 +40246,7 @@ f_GD0SpecialAnimationConditionGDNodes_50__m_processGDGameLayer_3__pOII__xGDGameL
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment87">
-<xsl:text>    jz .L2
+    jz .L2
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -40694,7 +40694,11 @@ f_GD0SpecialAnimationConditionGDNodes_51__m_processGD_1__pA__xGDGameLayerA: ; js
     test rax, rax
     jz .L10
     call f_jr_excTake ; jsig &gt;I
-    mov [rbp-32], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment88">
+<xsl:text>    mov [rbp-32], rax
     push qword [rbp-32]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
@@ -40707,11 +40711,7 @@ f_GD0SpecialAnimationConditionGDNodes_51__m_processGD_1__pA__xGDGameLayerA: ; js
     push rax
     push qword [rbp+24]
     call f_GD0SpecialAnimationConditionGDNodes_51__uget_commonStrings ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment88">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_EXCEPTION_LABEL ; jsig I&gt;I
     add rsp, 8
@@ -41146,8 +41146,12 @@ f_GD0SpecialAnimationConditionGDNodes_52__m_process_0: ; jsig I&gt;I
     jmp .ret
 .L7:
     push qword [rbp-24]
-    push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment89">
+<xsl:text>    push qword [rbp-40]
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -41164,11 +41168,7 @@ f_GD0SpecialAnimationConditionGDNodes_52__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment89">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L8:
     xor eax, eax
@@ -41216,7 +41216,7 @@ f_GD0SpecialAnimationConditionGDNodes_52__m_process_0: ; jsig I&gt;I
 .L12:
     push qword [rbp-32]
     push qword [rbp-80]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -41611,7 +41611,7 @@ f_GD0SpecialAnimationConditionGDNodes_52__m_processIndex_1__pI: ; jsig II&gt;I
 .L3:
     push qword [rbp-32]
     push qword [rbp-16]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -41649,7 +41649,11 @@ f_GD0SpecialAnimationConditionGDNodes_52__m_processIndex_1__pI: ; jsig II&gt;I
     pop rax
     cmp rax, rcx
     setl al
-    movzx eax, al
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment90">
+<xsl:text>    movzx eax, al
     push rax
     call f_jr_cond ; jsig II&gt;I
     add rsp, 16
@@ -41671,16 +41675,12 @@ f_GD0SpecialAnimationConditionGDNodes_52__m_processIndex_1__pI: ; jsig II&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment90">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L8:
     push qword [rbp-40]
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -42066,7 +42066,7 @@ f_GD0SpecialAnimationConditionGDNodes_52__m_processGD_1__pA__xGDGameLayerA: ; js
 .L6:
     push qword [rbp-48]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -42148,10 +42148,14 @@ f_GD0SpecialAnimationConditionGDNodes_52__m_processGD_1__pA__xGDGameLayerA: ; js
     je .L14
     jmp .L2
 .L14:
-.L13:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment91">
+<xsl:text>.L13:
     push qword [rbp-72]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -42169,11 +42173,7 @@ f_GD0SpecialAnimationConditionGDNodes_52__m_processGD_1__pA__xGDGameLayerA: ; js
 .L15:
     push qword [rbp-80]
     call f_jgetf_gdObject__of_org_dallbinary_dgame_dlayer_dGDGameLayer ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment91">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jcast_Base ; jsig I&gt;I
     add rsp, 8
@@ -42584,7 +42584,11 @@ f_GD0SpecialAnimationConditionGDNodes_53__initFields: ; jsig I&gt;I
 .L4:
     push qword [rbp+16]
     call f_GD0SpecialAnimationGDResources__s_getInstance_0 ; jsig &gt;I
-    push rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment92">
+<xsl:text>    push rax
     call f_GD0SpecialAnimationConditionGDNodes_53__uset_resources ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -42603,11 +42607,7 @@ f_GD0SpecialAnimationConditionGDNodes_53__initFields: ; jsig I&gt;I
     shr rax, 3
     push rax
     call f_GD0SpecialAnimationConditionGDNodes_53__uset_EVENT_AS_STRING_20722 ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment92">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
@@ -43079,7 +43079,11 @@ f_GD0SpecialAnimationConditionGDNodes_53__m_processGDObject_3__pOII__xGDObject_i
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment93">
+<xsl:text>    jmp .ret
     xor eax, eax
 .ret:
     mov rsp, rbp
@@ -43089,11 +43093,7 @@ f_GD0SpecialAnimationConditionGDNodes_53__m_processGDObject_3__pOII__xGDObject_i
 ; jclass GD0SpecialAnimationConditionGDNodes_54 extends GDNode
 ; jfield GD0SpecialAnimationConditionGDNodes_54 jouter groupLayerManagerListener gdUtil gameGlobals globals CONDITION_AS_STRING_20749
 ; jreflect GD0SpecialAnimationConditionGDNodes_54 groupLayerManagerListener:18:GroupLayerManagerListener gdUtil:18:GDUtil gameGlobals:18:GDGameGlobals globals:18:GD0SpecialAnimationGlobals CONDITION_AS_STRING_20749:18:String
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment93">
-<xsl:text>; jfref GD0SpecialAnimationConditionGDNodes_54 jouter:GD0SpecialAnimationConditionGDNodes groupLayerManagerListener:GroupLayerManagerListener gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals CONDITION_AS_STRING_20749:String
+; jfref GD0SpecialAnimationConditionGDNodes_54 jouter:GD0SpecialAnimationConditionGDNodes groupLayerManagerListener:GroupLayerManagerListener gdUtil:GDUtil gameGlobals:GDGameGlobals globals:GD0SpecialAnimationGlobals CONDITION_AS_STRING_20749:String
 ; jouter GD0SpecialAnimationConditionGDNodes_54 GD0SpecialAnimationConditionGDNodes
 f_GD0SpecialAnimationConditionGDNodes_54__clinit: ; jsig &gt;I
     push rbp
@@ -43533,7 +43533,11 @@ f_GD0SpecialAnimationConditionGDNodes_54__m_processC_0: ; jsig I&gt;I
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
-    jmp .ret
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment94">
+<xsl:text>    jmp .ret
 .L1:
     cmp qword [rbp-16], 1
     jge .L2
@@ -43561,11 +43565,7 @@ f_GD0SpecialAnimationConditionGDNodes_54__m_processC_0: ; jsig I&gt;I
     pop rbp
     ret
 f_GD0SpecialAnimationConditionGDNodes_54__m_processGDGameLayer_3__pOII__xGDGameLayer_int_int: ; jsig IIII&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment94">
-<xsl:text>    push rbp
+    push rbp
     mov rbp, rsp
     sub rsp, 48
     cmp qword [g_jexc], 0
@@ -44017,7 +44017,11 @@ f_GD0SpecialAnimationConditionGDNodes_55__m_processGDGameLayer_3__pOII__xGDGameL
     push qword [rbp-48]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment95">
+<xsl:text>    push qword [rbp-8]
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
@@ -44042,11 +44046,7 @@ f_GD0SpecialAnimationConditionGDNodes_55__m_processGDGameLayer_3__pOII__xGDGameL
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment95">
-<xsl:text>    add rsp, 16
+    add rsp, 16
     jmp .ret
 .L2:
     push qword [rbp-8]
@@ -44373,7 +44373,7 @@ f_GD0SpecialAnimationConditionGDNodes_56__m_process_0: ; jsig I&gt;I
 .L7:
     push qword [rbp-24]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -44438,7 +44438,7 @@ f_GD0SpecialAnimationConditionGDNodes_56__m_process_0: ; jsig I&gt;I
 .L12:
     push qword [rbp-32]
     push qword [rbp-80]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -44480,7 +44480,11 @@ f_GD0SpecialAnimationConditionGDNodes_56__m_process_0: ; jsig I&gt;I
     push rax
     call f_jr_cond ; jsig II&gt;I
     add rsp, 16
-    test rax, rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment96">
+<xsl:text>    test rax, rax
     jz .L15
     push qword [rbp+16]
     call f_GD0SpecialAnimationConditionGDNodes_56__uget_logUtil ; jsig I&gt;I
@@ -44499,11 +44503,7 @@ f_GD0SpecialAnimationConditionGDNodes_56__m_process_0: ; jsig I&gt;I
     push qword [rbp+16]
     push qword [rbp+16]
     call f_GD0SpecialAnimationConditionGDNodes_56__uget_commonStrings ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment96">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_PROCESS ; jsig I&gt;I
     add rsp, 8
@@ -44837,7 +44837,7 @@ f_GD0SpecialAnimationConditionGDNodes_56__m_processIndex_1__pI: ; jsig II&gt;I
 .L3:
     push qword [rbp-32]
     push qword [rbp-16]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -44902,7 +44902,7 @@ f_GD0SpecialAnimationConditionGDNodes_56__m_processIndex_1__pI: ; jsig II&gt;I
 .L8:
     push qword [rbp-40]
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -44975,7 +44975,11 @@ f_GD0SpecialAnimationConditionGDNodes_56__m_processIndex_1__pI: ; jsig II&gt;I
     add rsp, 8
     test rax, rax
     jz .L12
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment97">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -45002,11 +45006,7 @@ f_GD0SpecialAnimationConditionGDNodes_56__m_processIndex_1__pI: ; jsig II&gt;I
     add rsp, 8
     push rax
     call f_jgetf_tempGameLayerArray__of_org_dallbinary_dgame_dcanvas_dGDGameGlobals ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment97">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     push 0
     push qword [rbp-48]
@@ -45292,7 +45292,7 @@ f_GD0SpecialAnimationConditionGDNodes_56__m_processGD_1__pA__xGDGameLayerA: ; js
 .L6:
     push qword [rbp-48]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -45377,7 +45377,7 @@ f_GD0SpecialAnimationConditionGDNodes_56__m_processGD_1__pA__xGDGameLayerA: ; js
 .L13:
     push qword [rbp-72]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -45472,7 +45472,11 @@ f_GD0SpecialAnimationConditionGDNodes_56__m_processGD_1__pA__xGDGameLayerA: ; js
     call f_jr_tp ; jsig I&gt;I
     add rsp, 8
     jmp .L2
-.L20:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment98">
+<xsl:text>.L20:
     push qword [rbp-8]
     push qword [rbp-96]
     call f_jr_fretp ; jsig II&gt;I
@@ -45506,11 +45510,7 @@ f_GD0SpecialAnimationConditionGDNodes_56__m_processGD_1__pA__xGDGameLayerA: ; js
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment98">
-<xsl:text>    jz .L24
+    jz .L24
     jmp .L2
 .L24:
     mov qword [rbp-24], 1
@@ -45939,7 +45939,11 @@ f_GD0SpecialAnimationConditionGDNodes_57__m_process_0: ; jsig I&gt;I
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment99">
+<xsl:text>    add rsp, 16
     jmp .ret
 .L3:
     push qword [rbp-8]
@@ -45968,11 +45972,7 @@ f_GD0SpecialAnimationConditionGDNodes_57__m_processMotion_2__pOO__xMotionGesture
     mov rax, [rbp+16]
     mov [rbp-24], rax
     push qword [rbp+32]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment99">
-<xsl:text>    push qword [rbp-16]
+    push qword [rbp-16]
     call f_GDNode__m_processMotionStats_1__hO__xMotionGestureEvent ; jsig II&gt;I
     add rsp, 16
     push qword [rbp-8]
@@ -46406,7 +46406,11 @@ f_GD0SpecialAnimationConditionGDNodes_58__new_2: ; jsig II&gt;I
     mov rbp, rsp
     sub rsp, 16
     call f_GDNode__clinit ; jsig &gt;I
-    cmp qword [g_jexc], 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment100">
+<xsl:text>    cmp qword [g_jexc], 0
     je .L0
     xor eax, eax
     jmp .ret
@@ -46429,11 +46433,7 @@ f_GD0SpecialAnimationConditionGDNodes_58__new_2: ; jsig II&gt;I
     cmp qword [g_jexc], 0
     je .L1
     push qword [rbp-8]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment100">
-<xsl:text>    push 0
+    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -46877,7 +46877,11 @@ f_GD0SpecialAnimationConditionGDNodes_58__m_processGD_1__pA__xGDGameLayerA: ; js
     push rax
     push qword [rbp-16]
     call f_jm_processGD_1__hA ; jsig II&gt;I
-    add rsp, 16
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment101">
+<xsl:text>    add rsp, 16
     push rax
     call f_jr_cond ; jsig II&gt;I
     add rsp, 16
@@ -46906,11 +46910,7 @@ f_GD0SpecialAnimationConditionGDNodes_58__m_processGD_1__pA__xGDGameLayerA: ; js
     jmp .L8
 .L6:
     cmp qword [g_jexc], 0
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment101">
-<xsl:text>    je .L9
+    je .L9
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -47328,7 +47328,11 @@ f_GD0SpecialAnimationConditionGDNodes_59__new_2: ; jsig II&gt;I
     add rsp, 16
     cmp qword [g_jexc], 0
     je .L1
-    push qword [rbp-8]
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment102">
+<xsl:text>    push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
@@ -47356,11 +47360,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__new_2: ; jsig II&gt;I
     pop rbp
     ret
 ; jstr ca7dc9e7796497fe403f 43 32 67 111 108 108 105 115 105 111 110 32 110 111 116 32 97 108 108 111 119 101 100 32 105 115 32 97 108 114 101 97 100 121 32 100 101 115 116 114 111 121 101 100
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment102">
-<xsl:text>f_GD0SpecialAnimationConditionGDNodes_59__m_process_0: ; jsig I&gt;I
+f_GD0SpecialAnimationConditionGDNodes_59__m_process_0: ; jsig I&gt;I
     push rbp
     mov rbp, rsp
     sub rsp, 168
@@ -47464,7 +47464,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__new_2: ; jsig II&gt;I
     add rsp, 8
     push rax
     push qword [rbp-48]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_BasicArrayList ; jsig I&gt;I
@@ -47529,7 +47529,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__new_2: ; jsig II&gt;I
 .L12:
     push qword [rbp-24]
     push qword [rbp-88]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -47594,7 +47594,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__new_2: ; jsig II&gt;I
 .L17:
     push qword [rbp-80]
     push qword [rbp-128]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -47818,7 +47818,11 @@ f_GD0SpecialAnimationConditionGDNodes_59__new_2: ; jsig II&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-.L32:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment103">
+<xsl:text>.L32:
 .L31:
     mov rax, [rbp-128]
     add rax, 1
@@ -47858,11 +47862,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__new_2: ; jsig II&gt;I
     jz .L34
     mov rax, [rbp-88]
     sub rax, 1
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment103">
-<xsl:text>    movsxd rax, eax
+    movsxd rax, eax
     mov [rbp-88], rax
     jmp .L35
 .L34:
@@ -48034,7 +48034,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__m_processIndex_1__pI: ; jsig II&gt;I
     add rsp, 8
     push rax
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_BasicArrayList ; jsig I&gt;I
@@ -48056,7 +48056,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__m_processIndex_1__pI: ; jsig II&gt;I
 .L8:
     push qword [rbp-32]
     push qword [rbp-16]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -48121,7 +48121,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__m_processIndex_1__pI: ; jsig II&gt;I
 .L13:
     push qword [rbp-88]
     push qword [rbp-104]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -48310,7 +48310,11 @@ f_GD0SpecialAnimationConditionGDNodes_59__m_processIndex_1__pI: ; jsig II&gt;I
     cmp qword [g_jexc], 0
     je .L25
     push qword [rbp-8]
-    push 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment104">
+<xsl:text>    push 0
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
@@ -48353,11 +48357,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__m_processIndex_1__pI: ; jsig II&gt;I
     mov [rbp-104], rax
     push qword [rbp-120]
     call f_jr_lto ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment104">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     jmp .L10
 .L11:
     push qword [rbp-112]
@@ -48519,7 +48519,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__m_processGD_1__pA__xGDGameLayerA: ; js
 .L6:
     push qword [rbp-48]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -48606,7 +48606,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__m_processGD_1__pA__xGDGameLayerA: ; js
     add rsp, 8
     push rax
     push qword [rbp-104]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_BasicArrayList ; jsig I&gt;I
@@ -48657,7 +48657,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__m_processGD_1__pA__xGDGameLayerA: ; js
 .L18:
     push qword [rbp-136]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -48822,7 +48822,11 @@ f_GD0SpecialAnimationConditionGDNodes_59__m_processGD_1__pA__xGDGameLayerA: ; js
     test rax, rax
     jz .L32
     call f_jr_excTake ; jsig &gt;I
-    mov [rbp-40], rax
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment105">
+<xsl:text>    mov [rbp-40], rax
     push qword [rbp-40]
     call f_jr_lin ; jsig I&gt;I
     add rsp, 8
@@ -48850,11 +48854,7 @@ f_GD0SpecialAnimationConditionGDNodes_59__m_processGD_1__pA__xGDGameLayerA: ; js
     push qword [rbp+24]
     push qword [rbp+24]
     call f_GD0SpecialAnimationConditionGDNodes_59__uget_commonStrings ; jsig I&gt;I
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment105">
-<xsl:text>    add rsp, 8
+    add rsp, 8
     push rax
     call f_jgetf_PROCESS ; jsig I&gt;I
     add rsp, 8
@@ -49272,10 +49272,14 @@ f_GD0SpecialAnimationConditionGDNodes_60__m_process_0: ; jsig I&gt;I
     call f_jr_fretp ; jsig II&gt;I
     add rsp, 16
     jmp .ret
-.L7:
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment106">
+<xsl:text>.L7:
     push qword [rbp-24]
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -49314,11 +49318,7 @@ f_GD0SpecialAnimationConditionGDNodes_60__m_process_0: ; jsig I&gt;I
     cmp rax, rcx
     setl al
     movzx eax, al
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment106">
-<xsl:text>    push rax
+    push rax
     call f_jr_cond ; jsig II&gt;I
     add rsp, 16
     test rax, rax
@@ -49344,7 +49344,7 @@ f_GD0SpecialAnimationConditionGDNodes_60__m_process_0: ; jsig I&gt;I
 .L12:
     push qword [rbp-32]
     push qword [rbp-80]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -49739,7 +49739,7 @@ f_GD0SpecialAnimationConditionGDNodes_60__m_processIndex_1__pI: ; jsig II&gt;I
 .L3:
     push qword [rbp-32]
     push qword [rbp-16]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -49776,7 +49776,11 @@ f_GD0SpecialAnimationConditionGDNodes_60__m_processIndex_1__pI: ; jsig II&gt;I
     mov rcx, rax
     pop rax
     cmp rax, rcx
-    setl al
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment107">
+<xsl:text>    setl al
     movzx eax, al
     push rax
     call f_jr_cond ; jsig II&gt;I
@@ -49804,7 +49808,7 @@ f_GD0SpecialAnimationConditionGDNodes_60__m_processIndex_1__pI: ; jsig II&gt;I
 .L8:
     push qword [rbp-40]
     push qword [rbp-56]
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -49818,11 +49822,7 @@ f_GD0SpecialAnimationConditionGDNodes_60__m_processIndex_1__pI: ; jsig II&gt;I
     call f_jr_st ; jsig I&gt;I
     add rsp, 8
     test rax, rax
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment107">
-<xsl:text>    jz .L9
+    jz .L9
     push qword [rbp-8]
     push 0
     call f_jr_fretp ; jsig II&gt;I
@@ -50194,7 +50194,7 @@ f_GD0SpecialAnimationConditionGDNodes_60__m_processGD_1__pA__xGDGameLayerA: ; js
 .L6:
     push qword [rbp-48]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -50274,14 +50274,18 @@ f_GD0SpecialAnimationConditionGDNodes_60__m_processGD_1__pA__xGDGameLayerA: ; js
     jmp .ret
     jmp .L13
 .L11:
-    cmp qword [g_jexc], 0
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment108">
+<xsl:text>    cmp qword [g_jexc], 0
     je .L14
     jmp .L2
 .L14:
 .L13:
     push qword [rbp-88]
     push 0
-    call f_jm_get_1__hI ; jsig II&gt;I
+    call f_jm_get_1__hI__xint ; jsig II&gt;I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I&gt;I
@@ -50316,11 +50320,7 @@ f_GD0SpecialAnimationConditionGDNodes_60__m_processGD_1__pA__xGDGameLayerA: ; js
 .L16:
     push qword [rbp-8]
     push qword [rbp-96]
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment108">
-<xsl:text>    call f_jm_getCollidableInferface_0 ; jsig I&gt;I
+    call f_jm_getCollidableInferface_0 ; jsig I&gt;I
     add rsp, 8
     push rax
     push qword [rbp-96]

@@ -310,7 +310,7 @@ impl GDUtil {
         }
         let mut intervals: f64 = (max - min) / step;
         let mut choices: f64 = ((intervals + ((intervals.clone()) as f64).ulp()) as f64).floor() + 1.0;
-        return (max).min(min + ((rand::random::<f64>() * choices) as f64).floor() * step);
+        return (max).min(min + ((crate::java::lang::Number::java_random() * choices) as f64).floor() * step);
     }
     
 
@@ -324,7 +324,7 @@ impl GDUtil {
         if choices <= i32::MAX {
             return (((((min) as i64) + ((self.Random(((choices) as i32) - 1)) as i64) * stride)) as i32);
         }
-        return (((((min) as i64) + (((rand::random::<f64>() * ((choices) as f64))) as i64) * stride)) as i32);
+        return (((((min) as i64) + (((crate::java::lang::Number::java_random() * ((choices) as f64))) as i64) * stride)) as i32);
     }
     
 

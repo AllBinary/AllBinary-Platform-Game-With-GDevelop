@@ -288,12 +288,12 @@ f_StartRunnable__m_run_0: ; jsig I>I
     push rax
     call f_MyCommandsFactory__s_getInstance_0 ; jsig >I
     push rax
-    call f_jgetf_SET_DISPLAYABLE ; jsig I>I
+    call f_jgetf_SET_DISPLAYABLE__of_org_dallbinary_dgraphics_ddisplayable_dcommand_dMyCommandsFactory ; jsig I>I
     add rsp, 8
     push rax
     call f_ProgressCanvasFactory__s_getInstance_0 ; jsig >I
     push rax
-    call f_jm_commandAction_2__hUU ; jsig III>I
+    call f_jm_commandAction_2__hOU ; jsig III>I
     add rsp, 24
     push qword [rbp-8]
     call f_jr_st ; jsig I>I

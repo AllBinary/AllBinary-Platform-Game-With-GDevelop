@@ -15,7 +15,7 @@ use parent -norequire,'java::lang::Object';
 sub _init_fields {
     my ($self) = @_;
     $self->{pool} = ($java::lang::Object::jloaded{'org::allbinary::game::canvas::GDPhysicsPool'} // java::lang::Object::jload('org::allbinary::game::canvas::GDPhysicsPool'))->new();
-    $self->{world} = ($java::lang::Object::jloaded{'org::jbox2d::dynamics::World'} // java::lang::Object::jload('org::jbox2d::dynamics::World'))->new(($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->new(0, 9.8), $self->{pool});
+    $self->{world} = ($java::lang::Object::jloaded{'org::jbox2d::dynamics::World'} // java::lang::Object::jload('org::jbox2d::dynamics::World'))->withPool(($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->of(0, 9.8), $self->{pool});
     $self->{fixed} = $self->{world}->createBody(($java::lang::Object::jloaded{'org::jbox2d::dynamics::BodyDef'} // java::lang::Object::jload('org::jbox2d::dynamics::BodyDef'))->new());
     $self->{bodies} = 'java::util::IdentityHashMap'->new();
     $self->{contactQueries} = 'java::util::ArrayList'->new();
@@ -67,7 +67,7 @@ sub timeScale {
 
 sub gravity {
     my ($self, $x, $y) = @_;
-        $self->{world}->setGravity(($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->new($x, $y));
+        $self->{world}->setGravity(($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->of($x, $y));
         for my $entry (@{java::lang::Object::jforeach($self->{bodies}->values())}) {
             $entry->{body}->setAwake(1);
         }
@@ -102,7 +102,7 @@ sub begin {
         $self->{cameraTargets}->clear();
         if ($self->{frame} == 0) {
             $self->{scale} = ($scale > 0.0 ? $scale : 100);
-            $self->{world}->setGravity(($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->new($gravityX, $gravityY));
+            $self->{world}->setGravity(($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->of($gravityX, $gravityY));
             $self->{world}->setAutoClearForces(0);
         }
         (++$self->{frame} > 2147483647 && ($self->{frame} = -2147483648));
@@ -113,7 +113,7 @@ sub begin {
 sub bind {
     my ($self, $layers, $name, $bodyType, $shape, $width, $height, $offsetX, $offsetY, $density, $friction, $restitution, $gravityScale, $linearDamping, $angularDamping, $fixedRotation, $bullet, $canSleep, $category, $mask, $draggable, $button, $force, $frequency, $damping) = @_;
         if (!($self->{templates}->containsKey($name))) {
-            my $config = 'org::allbinary::game::canvas::Config'->new();
+            my $config = 'org::allbinary::game::canvas::GDPhysicsWorld::Config'->new();
             do { my $jo = $config->{body}; $jo->{type} = (("Static" eq ($bodyType // "\x{110000}")) ? ($org::jbox2d::dynamics::BodyType::STATIC // java::lang::Object::jstatic('org::jbox2d::dynamics::BodyType', 'STATIC')) : (("Kinematic" eq ($bodyType // "\x{110000}")) ? ($org::jbox2d::dynamics::BodyType::KINEMATIC // java::lang::Object::jstatic('org::jbox2d::dynamics::BodyType', 'KINEMATIC')) : ($org::jbox2d::dynamics::BodyType::DYNAMIC // java::lang::Object::jstatic('org::jbox2d::dynamics::BodyType', 'DYNAMIC')))) };
             $config->{body}->{bullet} = $bullet;
             $config->{body}->{fixedRotation} = $fixedRotation;
@@ -163,7 +163,7 @@ sub configureActivation {
 sub anchor {
     my ($self, $anyType, $point, $x, $y) = @_;
         if ($self->{frame} == 1) {
-            $self->{templates}->get($anyType)->{anchors}->put($point, ($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->new($x, $y));
+            $self->{templates}->get($anyType)->{anchors}->put($point, ($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->of($x, $y));
         }
 }
 
@@ -190,7 +190,7 @@ sub anchorValue {
 
 sub point {
     my ($self, $x, $y) = @_;
-        return ($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->new((do { my $jl = $x; my $jr = $self->{scale}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }), (do { my $jl = $y; my $jr = $self->{scale}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }));
+        return ($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->of((do { my $jl = $x; my $jr = $self->{scale}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }), (do { my $jl = $y; my $jr = $self->{scale}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }));
 }
 
 
@@ -223,11 +223,11 @@ sub attach {
             my $rectangle = ($java::lang::Object::jloaded{'org::jbox2d::collision::shapes::PolygonShape'} // java::lang::Object::jload('org::jbox2d::collision::shapes::PolygonShape'))->new();
             my $w = ($config->{width} > 0.0 ? $config->{width} : $anyType->{width});
             my $h = ($config->{height} > 0.0 ? $config->{height} : $anyType->{height});
-            $rectangle->setAsBox((do { my $jl = java::lang::Object::jfmax(0.1, $w) * 0.5; my $jr = $self->{scale}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }), (do { my $jl = java::lang::Object::jfmax(0.1, $h) * 0.5; my $jr = $self->{scale}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }), $self->point($config->{offsetX}, $config->{offsetY}), 0);
+            $rectangle->setAsOrientedBox((do { my $jl = java::lang::Object::jfmax(0.1, $w) * 0.5; my $jr = $self->{scale}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }), (do { my $jl = java::lang::Object::jfmax(0.1, $h) * 0.5; my $jr = $self->{scale}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }), $self->point($config->{offsetX}, $config->{offsetY}), 0);
             $config->{fixture}->{shape} = $rectangle;
         }
         $body->createFixture($config->{fixture});
-        my $entry = 'org::allbinary::game::canvas::Entry'->new($body, $config, $anyType);
+        my $entry = 'org::allbinary::game::canvas::GDPhysicsWorld::Entry'->new($body, $config, $anyType);
         $entry->{seen} = $self->{frame};
         $self->{bodies}->put($layer, $entry);
         return $entry;
@@ -248,7 +248,7 @@ sub connect {
             $link->{bodyA} = $a;
             $link->{bodyB} = $b;
             $link->{collideConnected} = ($java::lang::Object::jloaded{'org::allbinary::game::canvas::GDPhysicsJoints'} // java::lang::Object::jload('org::allbinary::game::canvas::GDPhysicsJoints'))->enabled($data->p(9));
-            my $drive = 'org::allbinary::game::canvas::Drive'->new($data, $self->{scale});
+            my $drive = 'org::allbinary::game::canvas::GDPhysicsWorld::Drive'->new($data, $self->{scale});
             my $handle = $self->{world}->createJoint($link);
             $self->{drives}->put($handle, $drive);
             return $self->add($handle);
@@ -271,7 +271,7 @@ sub gear {
         $gear->{joint2} = $second;
         $gear->{bodyA} = $first->getBodyB();
         $gear->{bodyB} = $second->getBodyB();
-        $gear->{ratio} = ((length($data->p(4)) == 0) ? 1 : $data->n(4));
+        $gear->{ratio} = (length($data->p(4)) == 0 ? 1 : $data->n(4));
         $gear->{collideConnected} = ($java::lang::Object::jloaded{'org::allbinary::game::canvas::GDPhysicsJoints'} // java::lang::Object::jload('org::allbinary::game::canvas::GDPhysicsJoints'))->enabled($data->p(5));
         return $self->add($self->{world}->createJoint($gear));
 }
@@ -302,36 +302,25 @@ sub jointValue {
         my $joint = $self->{joints}->get($id);
         if ($self->{drives}->containsKey($joint)) {
             my $drive = $self->{drives}->get($joint);
-            for my $switch_value ($property) {
-                my $switch_start = 6;
-                    $switch_start = 0 if $switch_value eq "MotorJointOffsetX";
-                    $switch_start = 1 if $switch_value eq "MotorJointOffsetY";
-                    $switch_start = 2 if $switch_value eq "MotorJointAngularOffset";
-                    $switch_start = 3 if $switch_value eq "MotorJointMaxForce";
-                    $switch_start = 4 if $switch_value eq "MotorJointMaxTorque";
-                    $switch_start = 5 if $switch_value eq "MotorJointCorrectionFactor";
-                if ($switch_start <= 0) {
-                    return $drive->{offset}->{x} * $self->{scale};
-                }
-                if ($switch_start <= 1) {
-                    return $drive->{offset}->{y} * $self->{scale};
-                }
-                if ($switch_start <= 2) {
-                    return (($drive->{angle}) * 180 / 3.14159265358979);
-                }
-                if ($switch_start <= 3) {
-                    return $drive->{force};
-                }
-                if ($switch_start <= 4) {
-                    return $drive->{torque};
-                }
-                if ($switch_start <= 5) {
-                    return $drive->{correction};
-                }
-                if ($switch_start <= 6) {
-                    return 0.0;
-                }
+            if (("MotorJointOffsetX" eq ($property // "\x{110000}"))) {
+                return $drive->{offset}->{x} * $self->{scale};
             }
+            if (("MotorJointOffsetY" eq ($property // "\x{110000}"))) {
+                return $drive->{offset}->{y} * $self->{scale};
+            }
+            if (("MotorJointAngularOffset" eq ($property // "\x{110000}"))) {
+                return (($drive->{angle}) * 180 / 3.14159265358979);
+            }
+            if (("MotorJointMaxForce" eq ($property // "\x{110000}"))) {
+                return $drive->{force};
+            }
+            if (("MotorJointMaxTorque" eq ($property // "\x{110000}"))) {
+                return $drive->{torque};
+            }
+            if (("MotorJointCorrectionFactor" eq ($property // "\x{110000}"))) {
+                return $drive->{correction};
+            }
+            return 0.0;
         }
         return ($java::lang::Object::jloaded{'org::allbinary::game::canvas::GDPhysicsJointSettings'} // java::lang::Object::jload('org::allbinary::game::canvas::GDPhysicsJointSettings'))->read($self->{joints}, $joint, $property, $self->{scale}, $self->{inverseStep});
 }
@@ -380,7 +369,7 @@ sub adjustJoint {
         } elsif ($self->{drives}->containsKey($joint)) {
             my $drive = $self->{drives}->get($joint);
             if (($property eq "MotorJointOffset")) {
-                $drive->{offset}->set(do { my $jl = $data->n(3); my $jr = $self->{scale}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }, do { my $jl = $data->n(4); my $jr = $self->{scale}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
+                $drive->{offset}->setXY(do { my $jl = $data->n(3); my $jr = $self->{scale}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }, do { my $jl = $data->n(4); my $jr = $self->{scale}; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
             } else {
                 my $value = $data->speedValue($self->jointValue($property, $id), 3);
                 if (($property eq "MotorJointMaxForce") && $value >= 0.0) {
@@ -633,13 +622,13 @@ sub impulseToward {
 
 sub impulseAt {
     my ($self, $layer, $x, $y, $px, $py) = @_;
-        $self->body($layer)->applyLinearImpulse(($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->new($x, $y), $self->point($px, $py));
+        $self->body($layer)->applyLinearImpulse(($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->of($x, $y), $self->point($px, $py));
 }
 
 
 sub forceAt {
     my ($self, $layer, $x, $y, $px, $py) = @_;
-        $self->body($layer)->applyForce(($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->new($x, $y), $self->point($px, $py));
+        $self->body($layer)->applyForce(($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->of($x, $y), $self->point($px, $py));
 }
 
 
@@ -731,7 +720,7 @@ sub step {
                 next;
             }
             my $config = $entry->{config};
-            if (!((length($config->{activationName}) == 0))) {
+            if (length($config->{activationName}) > 0) {
                 my $active = $state->enabled($layer, $config->{activationName});
                 if ($entry->{body}->isActive() != $active) {
                     if ($active) {
@@ -826,7 +815,7 @@ sub step {
         $self->{cameraTargets}->clear();
 }
 {
-    package org::allbinary::game::canvas::Config;
+    package org::allbinary::game::canvas::GDPhysicsWorld::Config;
     use strict;
     use warnings;
     use feature 'try';
@@ -864,7 +853,7 @@ sub step {
     }
 
 {
-    package org::allbinary::game::canvas::Entry;
+    package org::allbinary::game::canvas::GDPhysicsWorld::Entry;
     use strict;
     use warnings;
     use feature 'try';
@@ -905,7 +894,7 @@ sub step {
 
 {
     # collision filtering, while a bounded impulse follows the requested relative pose.
-    package org::allbinary::game::canvas::Drive;
+    package org::allbinary::game::canvas::GDPhysicsWorld::Drive;
     use strict;
     use warnings;
     use feature 'try';
@@ -930,11 +919,11 @@ sub step {
         my ($class, $data, $scale) = @_;
         my $self = bless({}, $class);
         _init_fields($self);
-            $self->{offset} = ($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->new(do { my $jl = $data->n(3); my $jr = $scale; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }, do { my $jl = $data->n(4); my $jr = $scale; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
+            $self->{offset} = ($java::lang::Object::jloaded{'org::jbox2d::common::Vec2'} // java::lang::Object::jload('org::jbox2d::common::Vec2'))->of(do { my $jl = $data->n(3); my $jr = $scale; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) }, do { my $jl = $data->n(4); my $jr = $scale; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) });
             $self->{angle} = (($data->n(5)) * 3.14159265358979 / 180);
             $self->{force} = java::lang::Object::jfmax(0, $data->n(6));
             $self->{torque} = java::lang::Object::jfmax(0, $data->n(7));
-            $self->{correction} = ((length($data->p(8)) == 0) ? 0.3 : java::lang::Object::jfmax(0, java::lang::Object::jfmin(1, $data->n(8))));
+            $self->{correction} = (length($data->p(8)) == 0 ? 0.3 : java::lang::Object::jfmax(0, java::lang::Object::jfmin(1, $data->n(8))));
         return $self;
     }
     

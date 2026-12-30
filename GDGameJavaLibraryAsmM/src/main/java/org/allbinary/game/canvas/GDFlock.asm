@@ -1641,7 +1641,7 @@ f_GDFlock__m_step_4__pOLLZ__xBasicArrayList_long_long_boolean: ; jsig IIIII>I
     mov [rbp-88], rax
     push qword [rbp-16]
     push qword [rbp-64]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -1926,7 +1926,7 @@ f_GDFlock__m_step_4__pOLLZ__xBasicArrayList_long_long_boolean: ; jsig IIIII>I
     push rax
     push qword [rbp-16]
     push qword [rbp-64]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

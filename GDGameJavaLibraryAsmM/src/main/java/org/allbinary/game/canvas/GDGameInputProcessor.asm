@@ -2444,7 +2444,7 @@ f_GDGameInputProcessor__m_process_2__pOO__xAllBinaryLayerManager_Animation: ; js
     add rsp, 8
     push rax
     push qword [rbp-64]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GameKeyEvent ; jsig I>I
@@ -2557,7 +2557,7 @@ f_GDGameInputProcessor__m_process_2__pOO__xAllBinaryLayerManager_Animation: ; js
     add rsp, 8
     push rax
     push qword [rbp-72]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GameKeyEvent ; jsig I>I
@@ -2660,7 +2660,7 @@ f_GDGameInputProcessor__m_process_2__pOO__xAllBinaryLayerManager_Animation: ; js
     add rsp, 8
     push rax
     push 0
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_Integer ; jsig I>I
@@ -2729,7 +2729,7 @@ f_GDGameInputProcessor__m_process_2__pOO__xAllBinaryLayerManager_Animation: ; js
     add rsp, 8
     push rax
     push qword [rbp-96]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_Integer ; jsig I>I
@@ -2820,7 +2820,7 @@ f_GDGameInputProcessor__m_process_2__pOO__xAllBinaryLayerManager_Animation: ; js
     add rsp, 8
     push rax
     push qword [rbp-104]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_Integer ; jsig I>I

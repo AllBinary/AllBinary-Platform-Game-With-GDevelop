@@ -1300,7 +1300,7 @@ f_GDInstructionMetadata__m_setParameterLongDescription_1__pS: ; jsig II>I
     sub rax, 1
     movsxd rax, eax
     push rax
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDParameterMetadata ; jsig I>I
@@ -1402,7 +1402,7 @@ f_GDInstructionMetadata__m_setDefaultValue_1__pS: ; jsig II>I
     sub rax, 1
     movsxd rax, eax
     push rax
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDParameterMetadata ; jsig I>I

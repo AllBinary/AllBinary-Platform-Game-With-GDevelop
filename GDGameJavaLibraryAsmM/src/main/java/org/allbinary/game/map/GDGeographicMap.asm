@@ -539,7 +539,7 @@ f_GDGeographicMap__m_createAnimationTiles_1__pO__xBasicArrayList: ; jsig II>I
     push rax
     push qword [rbp-24]
     push qword [rbp-104]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_TileSet ; jsig I>I
@@ -883,7 +883,7 @@ f_GDGeographicMap__m_setAnimations_1__pO__xBasicArrayList: ; jsig II>I
     push rax
     push qword [rbp-16]
     push qword [rbp-112]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_Tile ; jsig I>I

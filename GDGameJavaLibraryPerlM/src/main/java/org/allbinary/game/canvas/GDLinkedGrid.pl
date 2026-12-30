@@ -113,7 +113,7 @@ sub reach {
             }
             my $start = ((length($initial) == 0) ? 0 : $data->numericVariable($target->{gdObject}, $initial));
             $data->{variables}->set($target->{gdObject}, $org::allbinary::game::canvas::GDLinkedGrid::DISTANCE, $start);
-            'org::allbinary::game::canvas::GDLinkedGrid'->enqueue($open, 'org::allbinary::game::canvas::Node'->new($target, $start, 0));
+            'org::allbinary::game::canvas::GDLinkedGrid'->enqueue($open, 'org::allbinary::game::canvas::GDLinkedGrid::Node'->new($target, $start, 0));
         }
         my $found = 0;
         while (!($open->isEmpty())) {
@@ -140,7 +140,7 @@ sub reach {
                 $matches->include($next);
                 $found = 1;
                 $data->{variables}->set($next->{gdObject}, $org::allbinary::game::canvas::GDLinkedGrid::DISTANCE, $sum);
-                'org::allbinary::game::canvas::GDLinkedGrid'->enqueue($open, 'org::allbinary::game::canvas::Node'->new($next, $sum, (((($current->{depth} + 1) & 4294967295) ^ 2147483648) - 2147483648)));
+                'org::allbinary::game::canvas::GDLinkedGrid'->enqueue($open, 'org::allbinary::game::canvas::GDLinkedGrid::Node'->new($next, $sum, (((($current->{depth} + 1) & 4294967295) ^ 2147483648) - 2147483648)));
             }
         }
         return $found;
@@ -219,7 +219,7 @@ sub inCell {
         return do { my $jl = abs($x); my $jr = $width; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) } + do { my $jl = abs($y); my $jr = $height; $jr ? $jl / $jr : java::lang::Object::jddiv0($jl, $jr) } < 0.5;
 }
 {
-    package org::allbinary::game::canvas::Node;
+    package org::allbinary::game::canvas::GDLinkedGrid::Node;
     use strict;
     use warnings;
     use feature 'try';
@@ -308,7 +308,7 @@ sub inCell {
             my $open = 'java::util::ArrayList'->new();
             for my $destination (@{java::lang::Object::jforeach($destinations)}) {
                 if (!($destination->isDestroyed())) {
-                    $open->add('org::allbinary::game::canvas::Node'->new($destination, 0, 0));
+                    $open->add('org::allbinary::game::canvas::GDLinkedGrid::Node'->new($destination, 0, 0));
                     $available->remove($destination);
                 }
             }
@@ -331,7 +331,7 @@ sub inCell {
                     }
                     my $weight = ((length($costClass) == 0) ? 1 : $data->numericVariable($adjacent->{gdObject}, $field));
                     $toward->put($adjacent, $current->{layer});
-                    'org::allbinary::game::canvas::GDLinkedGrid'->enqueue($open, 'org::allbinary::game::canvas::Node'->new($adjacent, $current->{cost} + $weight, (((($current->{depth} + 1) & 4294967295) ^ 2147483648) - 2147483648)));
+                    'org::allbinary::game::canvas::GDLinkedGrid'->enqueue($open, 'org::allbinary::game::canvas::GDLinkedGrid::Node'->new($adjacent, $current->{cost} + $weight, (((($current->{depth} + 1) & 4294967295) ^ 2147483648) - 2147483648)));
                 }
             }
             my $step = $actor;

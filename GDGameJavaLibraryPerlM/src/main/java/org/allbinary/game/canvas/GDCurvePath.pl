@@ -27,7 +27,7 @@ sub new {
 
 sub create {
     my ($self, $name, $svg) = @_;
-        my $track = 'org::allbinary::game::canvas::Track'->new();
+        my $track = 'org::allbinary::game::canvas::GDCurvePath::Track'->new();
         $track->parse($svg);
         $self->{paths}->put($name, $track);
 }
@@ -45,7 +45,7 @@ sub endpoint {
 
 sub scale {
     my ($self, $name, $x, $y) = @_;
-        my $result = 'org::allbinary::game::canvas::Track'->new();
+        my $result = 'org::allbinary::game::canvas::GDCurvePath::Track'->new();
         for my $point (@{java::lang::Object::jforeach($self->{paths}->get($name)->{points})}) {
             $result->add($x * $point->[0], $y * $point->[1]);
         }
@@ -55,7 +55,7 @@ sub scale {
 
 sub assign {
     my ($self, $owner, $name, $repeat) = @_;
-        $self->{motions}->put($owner, 'org::allbinary::game::canvas::Motion'->new($self->{paths}->get($name), $owner, $repeat));
+        $self->{motions}->put($owner, 'org::allbinary::game::canvas::GDCurvePath::Motion'->new($self->{paths}->get($name), $owner, $repeat));
 }
 
 
@@ -128,7 +128,7 @@ sub step {
         $layer->updatePosition();
 }
 {
-    package org::allbinary::game::canvas::Track;
+    package org::allbinary::game::canvas::GDCurvePath::Track;
     use strict;
     use warnings;
     use feature 'try';
@@ -255,7 +255,7 @@ sub step {
     }
 
 {
-    package org::allbinary::game::canvas::Motion;
+    package org::allbinary::game::canvas::GDCurvePath::Motion;
     use strict;
     use warnings;
     use feature 'try';

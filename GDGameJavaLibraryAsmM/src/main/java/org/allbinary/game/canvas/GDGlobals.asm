@@ -2264,7 +2264,7 @@ f_GDGlobals__m_includeLoadedAudio_1__pO__xBasicArrayList: ; jsig II>I
     push rax
     push qword [rbp-16]
     push qword [rbp-24]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_Sound ; jsig I>I
@@ -2585,6 +2585,115 @@ f_GDGlobals__m_unloadAllAudio_1__pA__xBasicArrayListA: ; jsig II>I
     mov rsp, rbp
     pop rbp
     ret
+f_GDGlobals__s_removeChannels_2__pOO: ; jsig II>I
+    push rbp
+    mov rbp, rsp
+    sub rsp, 32
+    call f_GDGlobals__clinit ; jsig >I
+    cmp qword [g_jexc], 0
+    je .L0
+    xor eax, eax
+    jmp .ret
+.L0:
+    call f_jr_enter ; jsig >I
+    mov [rbp-8], rax
+    mov rax, [rbp+24]
+    mov [rbp-16], rax
+    mov rax, [rbp+16]
+    mov [rbp-24], rax
+    push qword [rbp-16]
+    call f_jm_values_0 ; jsig I>I
+    add rsp, 8
+    push rax
+    call f_jm_iterator_0 ; jsig I>I
+    add rsp, 8
+    mov [rbp-32], rax
+    push qword [rbp-32]
+    call f_jr_lin ; jsig I>I
+    add rsp, 8
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L1
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L1:
+.L2:
+    push qword [rbp-8]
+    push qword [rbp-32]
+    call f_jm_hasNext_0 ; jsig I>I
+    add rsp, 8
+    push rax
+    call f_jr_cond ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jnz .L4
+    jmp .L3
+.L4:
+    push qword [rbp-8]
+    push qword [rbp-32]
+    call f_jm_next_0 ; jsig I>I
+    add rsp, 8
+    push rax
+    call f_jgetf_player__of_org_dallbinary_dgame_dcanvas_dGDGlobals_iChannel ; jsig I>I
+    add rsp, 8
+    cmp rax, [rbp-24]
+    sete al
+    movzx eax, al
+    push rax
+    call f_jr_cond ; jsig II>I
+    add rsp, 16
+    test rax, rax
+    jz .L5
+    push qword [rbp-32]
+    call f_jm_remove_0 ; jsig I>I
+    add rsp, 8
+    push qword [rbp-8]
+    call f_jr_st ; jsig I>I
+    add rsp, 8
+    test rax, rax
+    jz .L6
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L6:
+    jmp .L7
+.L5:
+    cmp qword [g_jexc], 0
+    je .L8
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L8:
+.L7:
+    jmp .L2
+.L3:
+    cmp qword [g_jexc], 0
+    je .L9
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+.L9:
+    push qword [rbp-8]
+    push 0
+    call f_jr_fretp ; jsig II>I
+    add rsp, 16
+    jmp .ret
+    xor eax, eax
+.ret:
+    mov rsp, rbp
+    pop rbp
+    ret
 f_GDGlobals__m_unloadAudio_1__pO__xSound: ; jsig II>I
     push rbp
     mov rbp, rsp
@@ -2670,15 +2779,8 @@ f_GDGlobals__m_unloadAudio_1__pO__xSound: ; jsig II>I
     call f_GDGlobals__uget_soundChannels ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_values_0 ; jsig I>I
-    add rsp, 8
-    push rax
-    push qword [rbp+24]
     push qword [rbp-24]
-    call f_GDGlobals_1__new_2 ; jsig II>I
-    add rsp, 16
-    push rax
-    call f_jm_removeIf_1__hO__xPredicate ; jsig II>I
+    call f_GDGlobals__s_removeChannels_2__hOO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -2695,15 +2797,8 @@ f_GDGlobals__m_unloadAudio_1__pO__xSound: ; jsig II>I
     call f_GDGlobals__uget_musicChannels ; jsig I>I
     add rsp, 8
     push rax
-    call f_jm_values_0 ; jsig I>I
-    add rsp, 8
-    push rax
-    push qword [rbp+24]
     push qword [rbp-24]
-    call f_GDGlobals_2__new_2 ; jsig II>I
-    add rsp, 16
-    push rax
-    call f_jm_removeIf_1__hO__xPredicate ; jsig II>I
+    call f_GDGlobals__s_removeChannels_2__hOO ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
@@ -4452,264 +4547,6 @@ f_Channel__new_3: ; jsig III>I
     push qword [rbp-8]
     push qword [rbp-16]
     call f_jr_fret ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-
-; jclass GDGlobals_1 extends Predicate
-; jfield GDGlobals_1 jouter c_player
-; jfref GDGlobals_1 jouter:GDGlobals
-; jfref GDGlobals_1 c_player:Player
-; jouter GDGlobals_1 GDGlobals
-f_GDGlobals_1__clinit: ; jsig >I
-    push rbp
-    mov rbp, rsp
-    xor eax, eax
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-f_GDGlobals_1__initFields: ; jsig I>I
-    push rbp
-    mov rbp, rsp
-    sub rsp, 8
-    cmp qword [g_jexc], 0
-    je .L0
-    xor eax, eax
-    jmp .ret
-.L0:
-    call f_jr_enter ; jsig >I
-    mov [rbp-8], rax
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-f_GDGlobals_1__new_2: ; jsig II>I
-    push rbp
-    mov rbp, rsp
-    sub rsp, 16
-    call f_Predicate__clinit ; jsig >I
-    cmp qword [g_jexc], 0
-    je .L0
-    xor eax, eax
-    jmp .ret
-.L0:
-    call f_jr_enter ; jsig >I
-    mov [rbp-8], rax
-    push jcid_GDGlobals_1
-    push jsize_GDGlobals_1
-    call f_jnew ; jsig II>I
-    add rsp, 16
-    mov [rbp-16], rax
-    push qword [rbp-16]
-    push qword [rbp+24]
-    call f_GDGlobals_1__uset_jouter ; jsig II>I
-    add rsp, 16
-    push qword [rbp-16]
-    push qword [rbp+16]
-    call f_GDGlobals_1__uset_c_player ; jsig II>I
-    add rsp, 16
-    push qword [rbp-16]
-    call f_Predicate__init_0 ; jsig I>I
-    add rsp, 8
-    cmp qword [g_jexc], 0
-    je .L1
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L1:
-    push qword [rbp-16]
-    call f_GDGlobals_1__initFields ; jsig I>I
-    add rsp, 8
-    cmp qword [g_jexc], 0
-    je .L2
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L2:
-    push qword [rbp-8]
-    push qword [rbp-16]
-    call f_jr_fret ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-f_GDGlobals_1__m_test_1__pO__xChannel: ; jsig II>I
-    push rbp
-    mov rbp, rsp
-    sub rsp, 16
-    cmp qword [g_jexc], 0
-    je .L0
-    xor eax, eax
-    jmp .ret
-.L0:
-    call f_jr_enter ; jsig >I
-    mov [rbp-8], rax
-    mov rax, [rbp+16]
-    mov [rbp-16], rax
-    push qword [rbp-8]
-    push qword [rbp-16]
-    call f_jgetf_player__of_org_dallbinary_dgame_dcanvas_dGDGlobals_iChannel ; jsig I>I
-    add rsp, 8
-    push rax
-    push qword [rbp+24]
-    call f_GDGlobals_1__uget_c_player ; jsig I>I
-    add rsp, 8
-    mov rcx, rax
-    pop rax
-    cmp rax, rcx
-    sete al
-    movzx eax, al
-    push rax
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-
-; jclass GDGlobals_2 extends Predicate
-; jfield GDGlobals_2 jouter c_player
-; jfref GDGlobals_2 jouter:GDGlobals
-; jfref GDGlobals_2 c_player:Player
-; jouter GDGlobals_2 GDGlobals
-f_GDGlobals_2__clinit: ; jsig >I
-    push rbp
-    mov rbp, rsp
-    xor eax, eax
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-f_GDGlobals_2__initFields: ; jsig I>I
-    push rbp
-    mov rbp, rsp
-    sub rsp, 8
-    cmp qword [g_jexc], 0
-    je .L0
-    xor eax, eax
-    jmp .ret
-.L0:
-    call f_jr_enter ; jsig >I
-    mov [rbp-8], rax
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-f_GDGlobals_2__new_2: ; jsig II>I
-    push rbp
-    mov rbp, rsp
-    sub rsp, 16
-    call f_Predicate__clinit ; jsig >I
-    cmp qword [g_jexc], 0
-    je .L0
-    xor eax, eax
-    jmp .ret
-.L0:
-    call f_jr_enter ; jsig >I
-    mov [rbp-8], rax
-    push jcid_GDGlobals_2
-    push jsize_GDGlobals_2
-    call f_jnew ; jsig II>I
-    add rsp, 16
-    mov [rbp-16], rax
-    push qword [rbp-16]
-    push qword [rbp+24]
-    call f_GDGlobals_2__uset_jouter ; jsig II>I
-    add rsp, 16
-    push qword [rbp-16]
-    push qword [rbp+16]
-    call f_GDGlobals_2__uset_c_player ; jsig II>I
-    add rsp, 16
-    push qword [rbp-16]
-    call f_Predicate__init_0 ; jsig I>I
-    add rsp, 8
-    cmp qword [g_jexc], 0
-    je .L1
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L1:
-    push qword [rbp-16]
-    call f_GDGlobals_2__initFields ; jsig I>I
-    add rsp, 8
-    cmp qword [g_jexc], 0
-    je .L2
-    push qword [rbp-8]
-    push 0
-    call f_jr_fretp ; jsig II>I
-    add rsp, 16
-    jmp .ret
-.L2:
-    push qword [rbp-8]
-    push qword [rbp-16]
-    call f_jr_fret ; jsig II>I
-    add rsp, 16
-    jmp .ret
-    xor eax, eax
-.ret:
-    mov rsp, rbp
-    pop rbp
-    ret
-f_GDGlobals_2__m_test_1__pO__xChannel: ; jsig II>I
-    push rbp
-    mov rbp, rsp
-    sub rsp, 16
-    cmp qword [g_jexc], 0
-    je .L0
-    xor eax, eax
-    jmp .ret
-.L0:
-    call f_jr_enter ; jsig >I
-    mov [rbp-8], rax
-    mov rax, [rbp+16]
-    mov [rbp-16], rax
-    push qword [rbp-8]
-    push qword [rbp-16]
-    call f_jgetf_player__of_org_dallbinary_dgame_dcanvas_dGDGlobals_iChannel ; jsig I>I
-    add rsp, 8
-    push rax
-    push qword [rbp+24]
-    call f_GDGlobals_2__uget_c_player ; jsig I>I
-    add rsp, 8
-    mov rcx, rax
-    pop rax
-    cmp rax, rcx
-    sete al
-    movzx eax, al
-    push rax
-    call f_jr_fretp ; jsig II>I
     add rsp, 16
     jmp .ret
     xor eax, eax

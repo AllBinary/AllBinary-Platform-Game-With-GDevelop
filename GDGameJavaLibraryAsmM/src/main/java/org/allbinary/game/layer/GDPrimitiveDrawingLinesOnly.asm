@@ -534,7 +534,7 @@ f_GDPrimitiveDrawingLinesOnly__m_paintXY_3__pOII__xGraphics_int_int: ; jsig IIII
     sub rax, 1
     movsxd rax, eax
     push rax
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GPoint ; jsig I>I
@@ -561,7 +561,7 @@ f_GDPrimitiveDrawingLinesOnly__m_paintXY_3__pOII__xGraphics_int_int: ; jsig IIII
     add rsp, 8
     push rax
     push qword [rbp-80]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GPoint ; jsig I>I

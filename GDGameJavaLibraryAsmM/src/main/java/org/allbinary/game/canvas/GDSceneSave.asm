@@ -934,7 +934,7 @@ f_GDSceneSave__s_capture_1__pO: ; jsig I>I
     add rsp, 8
     push rax
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -1276,7 +1276,7 @@ f_GDSceneSave__s_restore_3__pOOO: ; jsig III>I
     add rsp, 8
     push rax
     push qword [rbp-40]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -1439,7 +1439,7 @@ f_GDSceneSave__s_restore_3__pOOO: ; jsig III>I
     add rsp, 8
     push rax
     push qword [rbp-48]
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I

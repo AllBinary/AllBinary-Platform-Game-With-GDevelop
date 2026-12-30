@@ -1697,7 +1697,7 @@ f_GDGameLayer__s_rectangleCoordinate_2__pOS: ; jsig II>I
 .L2:
     push qword [rbp-16]
     push 0
-    call f_jm_get_1__hI ; jsig II>I
+    call f_jm_get_1__hI__xint ; jsig II>I
     add rsp, 16
     push rax
     call f_jcast_GDGameLayer ; jsig I>I
@@ -8659,7 +8659,7 @@ f_GDGameLayer__m_process_1__pL: ; jsig II>I
     add rsp, 8
     push rax
     push qword [rbp-16]
-    call f_jm_processt_1__hL ; jsig II>I
+    call f_jm_processt_1__hL__xlong ; jsig II>I
     add rsp, 16
     push qword [rbp-8]
     call f_jr_st ; jsig I>I
