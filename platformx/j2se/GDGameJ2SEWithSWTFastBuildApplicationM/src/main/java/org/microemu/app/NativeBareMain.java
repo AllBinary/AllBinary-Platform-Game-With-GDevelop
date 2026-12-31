@@ -18,8 +18,6 @@ import org.allbinary.game.canvas.GDNativePreview;
 import org.allbinary.game.init.GDSwtPointer;
 import org.allbinary.game.init.GDSwtScreenshot;
 import org.allbinary.game.init.GDSwtRichText;
-import org.allbinary.game.project.GDFormTextInputFocus;
-import org.allbinary.game.project.GDNativeProjectEditor;
 import org.allbinary.game.layer.GDRichText;
 import org.allbinary.game.layout.GDScreenshot;
 import org.allbinary.game.init.GDSwtCameraProjection;
@@ -36,8 +34,7 @@ public class NativeBareMain {
         //BareMain.main2(args, "GDGameMIDlet", "/gd_icon.ico", 1366, 768, false, false);
         GDNativeDirectories.installConfigured();
         GDNativePreview.installConfigured();
-        GDNativeProjectEditor.installConfigured();
-        GDFormTextInputFocus.install();
+        NativeBareMain.installProjectEditor();
         GDPointer.install(new GDSwtPointer());
         GDScreenshot.install(new GDSwtScreenshot());
         GDRichText.install(new GDSwtRichText());
@@ -45,6 +42,21 @@ public class NativeBareMain {
         final int width = Integer.getInteger("allbinary.swt.width",1280);
         final int height = Integer.getInteger("allbinary.swt.height",720);
         BareMain.main2(args, "GDGameMIDlet", "/gd_icon.ico", width > 0 ? width : 1280, height > 0 ? height : 720, false, false);
+    }
+
+    /** The editor is an optional library (gdGameLibraries in game.json), so only a game that asks for it has the class. */
+    private static void installProjectEditor() {
+        final Class<?> editor;
+        try {
+            editor = Class.forName("org.allbinary.game.project.GDNativeProjectEditor");
+        } catch (final ClassNotFoundException unavailable) {
+            return;
+        }
+        try {
+            editor.getMethod("installConfigured").invoke(null);
+        } catch (final Exception e) {
+            throw new IllegalStateException("The project editor does not start", e);
+        }
     }
 
 }

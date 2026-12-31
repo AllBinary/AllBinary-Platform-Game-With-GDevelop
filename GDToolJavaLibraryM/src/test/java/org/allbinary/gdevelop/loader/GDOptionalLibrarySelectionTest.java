@@ -27,6 +27,15 @@ public final class GDOptionalLibrarySelectionTest extends TestCase {
         }
     }
 
+    public void testProjectEditorIsNextToTheRootFolder() throws Exception {
+        final JSONObject properties = new JSONObject().put("gdGameLibraries",new JSONArray().put("ProjectEditor"));
+        final BasicArrayList list = GDOptionalLibrarySelection.getInstance().process(new JSONObject().put("properties",properties));
+        assertEquals(1,list.size());
+        final GDOptionalLibrary library = (GDOptionalLibrary) list.get(0);
+        assertEquals("GDProjectEditorJavaLibrary",library.artifactId);
+        assertEquals("../abgdeditor/GDProjectEditorJavaLibraryM",library.folder);
+    }
+
     public void testUnrecognizedLibraryIsRejected() throws Exception {
         final JSONArray names = new JSONArray().put("../other");
         final JSONObject properties = new JSONObject().put("gdGameLibraries",names);

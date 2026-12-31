@@ -78,6 +78,8 @@ public class GDOptionalLibrarySelection
             final String artifact = "GDGame" + name + "JavaLibrary";
             this.adapters.put(name,new GDOptionalLibrary(this.GROUP_ID,artifact,this.VERSION,artifact+"M"));
         }
+        //The project editor of abgdeditor/apps/editor. Its folder is next to the root folder of the project
+        this.adapters.put("ProjectEditor", new GDOptionalLibrary(this.GROUP_ID, "GDProjectEditorJavaLibrary", this.VERSION, "../abgdeditor/GDProjectEditorJavaLibraryM"));
         this.worldHashtable.put("forest", new GDOptionalLibrary(this.GROUP_ID, "GDGameForestWorldJavaLibrary", this.VERSION, "GDGameForestWorldJavaLibraryM"));
     }
 

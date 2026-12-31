@@ -21,7 +21,7 @@ public class GDOptionalLibrary
     public final String groupId;
     public final String artifactId;
     public final String version;
-    //In the root folder of the project
+    //Relative to the root folder of the project
     public final String folder;
 
     public GDOptionalLibrary(final String groupId, final String artifactId, final String version, final String folder)
