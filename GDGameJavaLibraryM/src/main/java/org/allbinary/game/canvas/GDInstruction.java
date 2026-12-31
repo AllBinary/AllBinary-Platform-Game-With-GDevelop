@@ -743,6 +743,11 @@ public final class GDInstruction extends GDInstructionOperands {
         return true;
     }
 
+    // The value of an action that sets a boolean: True, False or Toggle.
+    private boolean flag(final boolean current) throws Exception {
+        return "Toggle".equals(this.p(1)) ? !current : Boolean.parseBoolean(this.p(1));
+    }
+
     private void toggle(final Object owner, final String path) throws Exception {
         this.variables.set(owner, path, !Boolean.TRUE.equals(this.variables.get(owner, path)));
     }
@@ -1450,8 +1455,9 @@ public final class GDInstruction extends GDInstructionOperands {
                 this.state.curves.scale(this.s(1),this.n(2),this.n(3));
                 return true;
             case "SetSceneVariableAsBoolean":
-                final boolean sceneFlag=Boolean.parseBoolean(this.p(1));
-                if (this.variables.has(this.scene,name) && this.variables.get(this.scene,name) instanceof Number) {
+                final Object beforeFlag=this.variables.has(this.scene,name) ? this.variables.get(this.scene,name) : null;
+                final boolean sceneFlag=this.flag(beforeFlag instanceof Number ? ((Number)beforeFlag).doubleValue()!=0 : Boolean.TRUE.equals(beforeFlag));
+                if (beforeFlag instanceof Number) {
                     this.variables.set(this.scene,name,sceneFlag ? 1 : 0);
                 } else {
                     this.variables.set(this.scene,name,sceneFlag);
@@ -2030,10 +2036,10 @@ public final class GDInstruction extends GDInstructionOperands {
                 if (name.contains(".")) {
                     final Object booleanOwner = this.owner(name);
                     final boolean current = this.variables.has(booleanOwner, name) && Boolean.TRUE.equals(this.variables.get(booleanOwner, name));
-                    this.variables.set(booleanOwner, name, "Toggle".equals(this.p(1)) ? !current : Boolean.parseBoolean(this.p(1)));
+                    this.variables.set(booleanOwner, name, this.flag(current));
                     return true;
                 }
-                this.state.eventNumbers.put(name, Boolean.parseBoolean(this.p(1)) ? 1.0 : 0.0);
+                this.state.eventNumbers.put(name, this.flag(this.state.eventNumbers.getOrDefault(name, 0.0) != 0) ? 1.0 : 0.0);
                 return true;
             case "BooleanVariable":
                 if (name.contains(".")) {

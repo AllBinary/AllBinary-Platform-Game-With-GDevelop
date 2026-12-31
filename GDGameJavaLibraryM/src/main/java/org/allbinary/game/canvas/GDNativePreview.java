@@ -1,6 +1,7 @@
 package org.allbinary.game.canvas;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
@@ -14,6 +15,11 @@ import org.allbinary.logic.communication.log.LogUtil;
  */
 public final class GDNativePreview extends GDPreview implements Runnable {
     private static final String LOAD = "load?project=";
+    private static final String EDITED = "&game=";
+    private static final String STOP = "stop";
+    //A server of an older editor that still runs cannot do what this one needs
+    private static final String PROTOCOL = "\"protocol\":2";
+    private static final String ENCODING = "UTF-8";
     private static final String STATUS = "status";
     private static final String SHOW = "show";
     private static final String OPEN = "open";
@@ -29,6 +35,9 @@ public final class GDNativePreview extends GDPreview implements Runnable {
     private final File home;
     private final String address;
     private String project;
+    //What the server shows when it is not in the file of the project
+    private String edited;
+    private String shownEdited;
     private boolean isShown;
     private long lastShow;
     private boolean isRunning;
@@ -54,6 +63,8 @@ public final class GDNativePreview extends GDPreview implements Runnable {
     public void load(final String path) {
         synchronized (this.lockObject) {
             this.project = path;
+            this.edited = null;
+            this.shownEdited = null;
             this.start();
         }
     }
@@ -61,13 +72,32 @@ public final class GDNativePreview extends GDPreview implements Runnable {
     @Override
     public void show() {
         synchronized (this.lockObject) {
-            final long time = System.currentTimeMillis();
-            final boolean isHeld = time - this.lastShow < GDNativePreview.HELD_MILLIS;
-            this.lastShow = time;
-            if (isHeld) { return; }
+            if (this.isHeld()) { return; }
             this.isShown = true;
             this.start();
         }
+    }
+
+    @Override
+    public void show(final String path, final String text) {
+        synchronized (this.lockObject) {
+            if (this.isHeld()) { return; }
+            final boolean isSame = text == null ? this.shownEdited == null : text.equals(this.shownEdited);
+            if (!isSame) {
+                this.project = path;
+                this.edited = text;
+                this.shownEdited = text;
+            }
+            this.isShown = true;
+            this.start();
+        }
+    }
+
+    private boolean isHeld() {
+        final long time = System.currentTimeMillis();
+        final boolean isHeld = time - this.lastShow < GDNativePreview.HELD_MILLIS;
+        this.lastShow = time;
+        return isHeld;
     }
 
     private void start() {
@@ -82,11 +112,14 @@ public final class GDNativePreview extends GDPreview implements Runnable {
     public void run() {
         while (true) {
             final String nextProject;
+            final String nextEdited;
             final boolean isNextShown;
             synchronized (this.lockObject) {
                 nextProject = this.project;
+                nextEdited = this.edited;
                 isNextShown = this.isShown;
                 this.project = null;
+                this.edited = null;
                 this.isShown = false;
                 if (nextProject == null && !isNextShown) {
                     this.isRunning = false;
@@ -97,7 +130,9 @@ public final class GDNativePreview extends GDPreview implements Runnable {
                 this.connect();
                 if (nextProject != null && nextProject.length() > 0) {
                     final File file = new File(nextProject);
-                    this.request(GDNativePreview.LOAD + URLEncoder.encode(file.getAbsoluteFile().getParent(), "UTF-8"));
+                    String command = GDNativePreview.LOAD + URLEncoder.encode(file.getAbsoluteFile().getParent(), GDNativePreview.ENCODING);
+                    if (nextEdited != null) { command = command + GDNativePreview.EDITED + URLEncoder.encode(this.write(nextEdited).getPath(), GDNativePreview.ENCODING); }
+                    this.request(command);
                 }
                 if (isNextShown && !this.request(GDNativePreview.SHOW).equals(GDNativePreview.OPEN)) {
                     this.open();
@@ -108,8 +143,26 @@ public final class GDNativePreview extends GDPreview implements Runnable {
         }
     }
 
+    /** The file of the project stays as it is. */
+    private File write(final String text) throws IOException {
+        final File folder = new File(new File(this.home, "work"), "edited");
+        folder.mkdirs();
+        final File file = new File(folder, "game.json");
+        final FileOutputStream output = new FileOutputStream(file);
+        try {
+            output.write(text.getBytes(GDNativePreview.ENCODING));
+        } finally {
+            output.close();
+        }
+        return file;
+    }
+
     private void connect() throws Exception {
-        if (this.isAnswering()) { return; }
+        if (this.isAnswering()) {
+            if (this.request(GDNativePreview.STATUS).indexOf(GDNativePreview.PROTOCOL) >= 0) { return; }
+            this.request(GDNativePreview.STOP);
+            for (int index = 0; index < GDNativePreview.TRIES && this.isAnswering(); index++) { Thread.sleep(GDNativePreview.TRY_MILLIS); }
+        }
         final String java = System.getProperty("allbinary.gd.preview.java", new File(new File(System.getProperty("java.home"), "bin"), "java").getPath());
         final ProcessBuilder builder = new ProcessBuilder(new String[] {java, "-Xmx2500m", "-Djava.io.tmpdir=" + new File(this.home, "work").getPath(),
             "-jar", GDNativePreview.library(this.home).getPath(), new URL(this.address).getPort() + "", this.home.getPath()});

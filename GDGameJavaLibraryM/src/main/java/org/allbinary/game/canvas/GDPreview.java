@@ -17,4 +17,7 @@ public class GDPreview {
 
     /** Shows the preview of the last project. Returns at once. */
     public void show() { }
+
+    /** Shows the preview of the project with this JSON file. The text is what is not saved yet, or null when the file has everything. Returns at once. */
+    public void show(final String path, final String text) { }
 }
