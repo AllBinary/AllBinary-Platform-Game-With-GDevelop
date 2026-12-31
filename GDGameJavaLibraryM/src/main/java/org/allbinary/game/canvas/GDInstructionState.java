@@ -549,6 +549,7 @@ public final class GDInstructionState {
             final boolean focused = layer.isVisible() && layer.sceneLayerVisible &&
                     this.inside(layer, this.clickStarts.get(last)) && this.inside(layer, this.clickEnds.get(last));
             GDTextInputFocus.getInstance().click(layer, focused);
+            if (focused) { GDTextInputFocus.getInstance().press(layer, this.clickEnds.get(last).getX() - layer.getXP()); }
         }
     }
 

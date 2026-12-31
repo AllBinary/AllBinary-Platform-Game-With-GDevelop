@@ -2251,12 +2251,12 @@ public final class GDInstruction extends GDInstructionOperands {
                 final GDGameLayer target = this.createdOrbitTarget ? sprites.get(sprites.size() - 1) : this.sourceLayer(sprites);
                 return this.state.renderStroke(this.sourceLayer(this.selection), target);
             }
-            case "AllBinaryProject::ShowScene": {
+            case "AllBinaryProject::Show": {
                 this.collect(this.p(1),this.selection);
                 if (this.selection.isEmpty()) { return true; }
                 final GDGameLayer canvas=this.pickedViewLayer();
                 if (canvas.renderView==GDRenderView.EMPTY) { canvas.renderView=new GDRenderView(); }
-                canvas.renderView.showProject((int)this.n(2),(int)this.n(3));
+                canvas.renderView.showProject(this.s(2),(int)this.n(3),(int)this.n(4));
                 return true;
             }
             case "RenderToSprite::RenderScene": {

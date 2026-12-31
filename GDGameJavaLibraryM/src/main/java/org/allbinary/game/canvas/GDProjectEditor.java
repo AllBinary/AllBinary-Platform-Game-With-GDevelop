@@ -23,6 +23,6 @@ public class GDProjectEditor {
     /** A number of what the editor shows after the last command, 0 when there is none. */
     public int number(final String part, final int row, final String key) { return 0; }
 
-    /** Paints the shown scene with its default instances. */
-    public void paint(final Graphics graphics, final int x, final int y, final int width, final int height) { }
+    /** Paints a part of the editor: the window or what is in front of it. */
+    public void paintPart(final Graphics graphics, final String part, final int x, final int y, final int width, final int height) { }
 }

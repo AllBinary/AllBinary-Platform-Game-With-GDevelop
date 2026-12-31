@@ -13,13 +13,13 @@ public final class GDRenderView {
     private int width;
     private int height;
     private String excluded="";
-    private boolean showsProject;
+    private String projectPart="";
 
-    /** Shows the scene of the project editor in this size instead of a camera snapshot. */
-    public void showProject(final int width,final int height) {
+    /** Shows a part of the project editor in this size instead of a camera snapshot. */
+    public void showProject(final String part,final int width,final int height) {
         this.width=width;
         this.height=height;
-        this.showsProject=true;
+        this.projectPart=part;
     }
 
     public void capture(final AllBinaryGameLayerManager layers,final int left,final int top,final int width,
@@ -33,9 +33,9 @@ public final class GDRenderView {
     }
 
     public boolean paint(final Graphics graphics,final int x,final int y,final int width,final int height) throws Exception {
-        if (this.showsProject) {
+        if (this.projectPart.length()>0) {
             final int color=graphics.getColor();
-            GDProjectEditor.getInstance().paint(graphics,x,y,this.width,this.height);
+            GDProjectEditor.getInstance().paintPart(graphics,this.projectPart,x,y,this.width,this.height);
             graphics.setColor(color);
             return true;
         }
