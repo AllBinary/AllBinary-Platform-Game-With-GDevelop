@@ -64,6 +64,8 @@ GDGame*LevelBuilder.java
 /platform/html/GDGame*PlayNWarM/war/gd/res
 /platform/html/GDGame*PlayNWarM/war/gd/**/*.png
 /platform/html/GDGame*PlayNWarM/war/gd/**/*.wav
+/platform/html/GDGamePreviewJsPlayNWarM/war/gd/
+/platform/html/GDGamePreviewRuntimeJavaLibraryJsM/src/main/resources/runtime.js
 
 /platform/html/GDGameHTMLPlaynJavaLibraryM/src/main/java/**/*.png
 /platform/html/GDGameHTMLPlaynJavaLibraryM/src/main/java/**/*.ico

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        The page of the editor preview without a game. The preview server puts game.js, version.json and
+        gd/res of the loaded project next to it. war/gd is the GWT/PlayN output of GDGame2JsPlayNWarM without game resources.
+    -->
+    <name>GDGamePreviewJsPlayNWar</name>
+    <groupId>org.allbinary.game.gd</groupId>
+    <artifactId>GDGamePreviewJsPlayNWar</artifactId>
+    <!-- GDGame Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- GDGame Version End -->
+    <packaging>war</packaging>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.allbinary.game.gd</groupId>
+            <artifactId>GDGamePreviewRuntimeJavaLibraryJs</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.8.1</version>
+                <executions>
+                    <execution>
+                        <id>unpack-dependency-javascript</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>unpack-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <includeScope>runtime</includeScope>
+                            <includes>**/*.js</includes>
+                            <outputDirectory>${project.build.directory}/dependency-javascript</outputDirectory>
+                            <markersDirectory>${project.build.directory}/dependency-maven-plugin-markers/javascript</markersDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                    <!-- The JS files are unpacked, the jar is not needed at run time -->
+                    <packagingExcludes>WEB-INF/lib/*.jar</packagingExcludes>
+                    <warSourceDirectory>war</warSourceDirectory>
+                    <webResources>
+                        <resource>
+                            <directory>${project.build.directory}/dependency-javascript</directory>
+                            <includes>
+                                <include>**/*.js</include>
+                            </includes>
+                        </resource>
+                    </webResources>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
