@@ -150,12 +150,11 @@ Created By: Travis Berthelot
                 import org.allbinary.string.CommonPhoneStrings;
                 <xsl:variable name="hasAllBinaryGenerateGenerateAsJavaScript" >
                     <xsl:for-each select="//actions" >
-                        <xsl:if test="type/value = 'AllBinaryGenerate::GenerateAsJavaScript'" >
-                        </xsl:if>
+                        <xsl:if test="type/value = 'AllBinaryGenerate::GenerateAsJavaScript' or type/value = 'AllBinaryPreview::StartGraalJSPreview'" >found</xsl:if>
                     </xsl:for-each>
                 </xsl:variable>
                 <xsl:if test="contains($hasAllBinaryGenerateGenerateAsJavaScript, 'found')" >
-                import org.allbinary.runtime.GetJsAtRuntime;
+                import org.allbinary.game.canvas.GDPreview;
                 </xsl:if>
                 import org.allbinary.time.TimeDelayHelper;
 

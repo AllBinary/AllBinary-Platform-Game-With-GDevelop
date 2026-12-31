@@ -881,6 +881,9 @@ public class GDExtensionExpression extends GDNode {
                         return;
                     }
                     break;
+                case "PlaySound":
+                    this.game.playExtensionSound(parameters[1]);
+                    return;
                 case "SceneVariablePushNumber":
                 case "SceneVariableRemoveAt":
                 case "GlobalVariableRemoveAt":
@@ -890,9 +893,6 @@ public class GDExtensionExpression extends GDNode {
                 case "CopyVariableToArgument2":
                 case "CopyArgumentToVariable":
                 case "CopyArgumentToVariable2":
-                case "PlaySound":
-                    this.game.playExtensionSound(parameters[1]);
-                    return;
                 case "SetZOrder":
                 case "VariableRemoveChild":
                     final String operation = "CopyArgumentToVariable".equals(type) ? "CopyArgumentToVariable2" : type;

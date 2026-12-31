@@ -399,6 +399,13 @@ public final class GDInstruction extends GDInstructionOperands {
                 return encoded.substring(1, encoded.length() - 1);
             }
         }
+        if ((expression.startsWith("GlobalVarToJSON(") || expression.startsWith("this.gdUtil.GlobalVarToJSON("))
+                && expression.endsWith(")")) {
+            final String path = this.structurePath(expression.substring(expression.indexOf('(') + 1, expression.length() - 1));
+            // Plain values stay unquoted, like GDUtil.GlobalVarToJSON, so the reading side gets the same text back.
+            return this.variables.has(this.game, path)
+                    ? GDInstructionOperands.stringValue(this.storageJson(this.variables.get(this.game, path))) : "";
+        }
         return this.text(expression);
     }
 

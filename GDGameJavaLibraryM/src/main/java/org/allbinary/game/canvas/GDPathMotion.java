@@ -20,8 +20,23 @@ public final class GDPathMotion {
         Navigation bake(final String cells, final int columns, final int rows);
     }
 
-    private static final Navigation GRID = (x, y, tx, ty) -> new float[0];
-    private static NavigationFactory factory = (cells, columns, rows) -> GDPathMotion.GRID;
+    /** No mesh provider: the cells are searched here. */
+    private static final class GridNavigation implements Navigation {
+        @Override
+        public float[] findPath(final float startX, final float startY, final float endX, final float endY) {
+            return new float[0];
+        }
+    }
+
+    private static final class GridNavigationFactory implements NavigationFactory {
+        @Override
+        public Navigation bake(final String cells, final int columns, final int rows) {
+            return GDPathMotion.GRID;
+        }
+    }
+
+    private static final Navigation GRID = new GridNavigation();
+    private static NavigationFactory factory = new GridNavigationFactory();
     private Navigation provider = GDPathMotion.GRID;
 
     public static void registerNavigation(final NavigationFactory factory) {

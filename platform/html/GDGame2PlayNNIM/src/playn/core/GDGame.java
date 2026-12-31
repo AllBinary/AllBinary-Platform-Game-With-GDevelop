@@ -1,6 +1,8 @@
 package playn.core;
 
 import org.allbinary.game.GDGameMIDlet;
+import org.allbinary.game.canvas.GDGameInputProcessor;
+import org.allbinary.game.layout.GDPointer;
 import org.allbinary.game.canvas.GDGameSoftwareInfo;
 import org.allbinary.string.CommonStrings;
 import org.allbinary.logic.communication.log.LogUtil;
@@ -37,6 +39,31 @@ public class GDGame
     implements PlayN2InputInterface
 {
 
+    //The order of playn.core.Key. GWT does not export the enum so only keyOrdinal can be used
+    private static final int KEY_A = 0;
+    private static final int KEY_K0 = 26;
+    private static final int KEY_SPACE = 98;
+    private static final int KEY_CONTROL = 104;
+    private static final int KEY_BACKSPACE = 116;
+    private static final int KEY_DELETE = 117;
+    private static final int KEY_ENTER = 118;
+
+    private static final class BrowserPointer extends GDPointer
+    {
+        //The order of Mouse.ButtonEvent.Id is LEFT, MIDDLE, RIGHT and so on
+        void pressed(final int buttonOrdinal)
+        {
+            this.recordButton(buttonOrdinal + 1);
+        }
+    }
+
+    private final BrowserPointer pointer = new BrowserPointer();
+    private boolean physicalSpaceDown;
+    private boolean physicalControlDown;
+    private boolean physicalReturnDown;
+    private final boolean[] physicalDigitsDown = new boolean[10];
+    private final boolean[] physicalLettersDown = new boolean[26];
+
     private final int DEVICE_ID = 0;
     private final PlayNToAllBinaryKeyInputUtil playNToAllBinaryKeyInputUtil = PlayNToAllBinaryKeyInputUtil.getInstance();
     private final RawKeyEventHandler rawKeyEventHandler = RawKeyEventHandler.getInstance();
@@ -45,6 +72,7 @@ public class GDGame
     public GDGame()
     {
         super(GDGameClientInformationInterfaceFactory.getFactoryInstance());
+        GDPointer.install(this.pointer);
         GDGameSoftwareInfo.setTempClientInformation(GDGameClientInformationInterfaceFactory.getFactoryInstance().getInstance());
 
         final BasicMotionGesturesHandler motionGesturesHandler =
@@ -153,18 +181,66 @@ public class GDGame
         //this.getCurrentDisplayable().keyRepeated(event.keyCode());
     }
 
+    private int formKeyCode(final int keyOrdinal)
+    {
+        // Form fields need printable key codes before the game's WASD mapping.
+        if (keyOrdinal >= GDGame.KEY_A && keyOrdinal < GDGame.KEY_A + this.physicalLettersDown.length) {
+            return 'A' + keyOrdinal - GDGame.KEY_A;
+        }
+        if (keyOrdinal >= GDGame.KEY_K0 && keyOrdinal < GDGame.KEY_K0 + this.physicalDigitsDown.length) {
+            return '0' + keyOrdinal - GDGame.KEY_K0;
+        }
+        if (keyOrdinal == GDGame.KEY_BACKSPACE) { return 8; }
+        if (keyOrdinal == GDGame.KEY_DELETE) { return 127; }
+        if (keyOrdinal == GDGame.KEY_SPACE) { return 32; }
+        return this.playNToAllBinaryKeyInputUtil.PLAYN_KEY_ORDINAL_TO_CANVAS_KEY[keyOrdinal];
+    }
+
     @Override
     public void onKeyDown(final Keyboard.KeyEvent event)
     {
+        final int keyOrdinal = event.keyOrdinal();
+        if (keyOrdinal == GDGame.KEY_SPACE && this.physicalSpaceDown) { return; }
+        if (keyOrdinal == GDGame.KEY_CONTROL && this.physicalControlDown) { return; }
+        if (keyOrdinal == GDGame.KEY_ENTER && this.physicalReturnDown) { return; }
         //logUtil.put(CommonLabels.getInstance().START_LABEL + event.key(), this, "onKeyDown");
     
         try {
-            this.rawKeyEventHandler.fireEvent(event.keyOrdinal(), this.DEVICE_ID, true);
+            final int formKey = this.formKeyCode(keyOrdinal);
+            if (formKey >= 0) {
+                this.rawKeyEventHandler.fireEvent(formKey, this.DEVICE_ID, false);
+            }
         } catch(Exception e) {
-            this.logUtil.put(CommonLabels.getInstance().START_LABEL + event.keyOrdinal(), this, "onKeyDown", e);
+            this.logUtil.put(CommonLabels.getInstance().START_LABEL + keyOrdinal, this, "onKeyDown", e);
         }
         
-        final int abKey = this.playNToAllBinaryKeyInputUtil.PLAYN_KEY_ORDINAL_TO_CANVAS_KEY[event.keyOrdinal()];
+        final int letter = keyOrdinal - GDGame.KEY_A;
+        if (letter >= 0 && letter < this.physicalLettersDown.length
+                && (this.physicalLettersDown[letter] || GDGameInputProcessor.enqueueBoundLetter('A' + letter, true))) {
+            this.physicalLettersDown[letter] = true;
+            return;
+        }
+        if (keyOrdinal == GDGame.KEY_ENTER && GDGameInputProcessor.enqueueReturn(true)) {
+            this.physicalReturnDown = true;
+            return;
+        }
+        if (keyOrdinal == GDGame.KEY_CONTROL && GDGameInputProcessor.enqueueControl(true)) {
+            this.physicalControlDown = true;
+            return;
+        }
+        if (keyOrdinal == GDGame.KEY_SPACE && GDGameInputProcessor.enqueueSpace(true)) {
+            this.physicalSpaceDown = true;
+            return;
+        }
+
+        final int abKey = this.playNToAllBinaryKeyInputUtil.PLAYN_KEY_ORDINAL_TO_CANVAS_KEY[keyOrdinal];
+        if (abKey >= '0' && abKey <= '9') {
+            final int digit = abKey - '0';
+            if (this.physicalDigitsDown[digit] || GDGameInputProcessor.enqueueDigit(digit, true)) {
+                this.physicalDigitsDown[digit] = true;
+                return;
+            }
+        }
         if(abKey != -1) {
             this.getCurrentDisplayable().keyPressed(abKey);
         }
@@ -173,9 +249,36 @@ public class GDGame
     @Override
     public void onKeyUp(final Keyboard.KeyEvent event)
     {
+        final int keyOrdinal = event.keyOrdinal();
+        if (keyOrdinal == GDGame.KEY_ENTER && this.physicalReturnDown) {
+            this.physicalReturnDown = false;
+            GDGameInputProcessor.enqueueReturn(false);
+            return;
+        }
+        if (keyOrdinal == GDGame.KEY_CONTROL && this.physicalControlDown) {
+            this.physicalControlDown = false;
+            GDGameInputProcessor.enqueueControl(false);
+            return;
+        }
+        if (keyOrdinal == GDGame.KEY_SPACE && this.physicalSpaceDown) {
+            this.physicalSpaceDown = false;
+            GDGameInputProcessor.enqueueSpace(false);
+            return;
+        }
         //logUtil.put(CommonLabels.getInstance().START_LABEL + event.key(), this, "onKeyUp");
         
-        final int abKey = this.playNToAllBinaryKeyInputUtil.PLAYN_KEY_ORDINAL_TO_CANVAS_KEY[event.keyOrdinal()];
+        final int letter = keyOrdinal - GDGame.KEY_A;
+        if (letter >= 0 && letter < this.physicalLettersDown.length && this.physicalLettersDown[letter]) {
+            this.physicalLettersDown[letter] = false;
+            GDGameInputProcessor.enqueueBoundLetter('A' + letter, false);
+            return;
+        }
+        final int abKey = this.playNToAllBinaryKeyInputUtil.PLAYN_KEY_ORDINAL_TO_CANVAS_KEY[keyOrdinal];
+        if (abKey >= '0' && abKey <= '9' && this.physicalDigitsDown[abKey - '0']) {
+            this.physicalDigitsDown[abKey - '0'] = false;
+            GDGameInputProcessor.enqueueDigit(abKey - '0', false);
+            return;
+        }
         if(abKey != -1) {
             this.getCurrentDisplayable().keyReleased(abKey);
         }
@@ -236,6 +339,7 @@ public class GDGame
     @Override
     public void onMouseDown(final Mouse.ButtonEvent mouseEvent)
     {
+        this.pointer.pressed(mouseEvent.buttonOrdinal());
         try
         {
             //logUtil.putF(commonStrings.START, this, "onMouseDown");
@@ -243,7 +347,7 @@ public class GDGame
         }
         catch (Exception e)
         {
-            logUtil.put(commonStrings.EXCEPTION, this, "onMouseDown", e);
+            this.logUtil.put(this.commonStrings.EXCEPTION, this, "onMouseDown", e);
         }
     }
 

@@ -161,6 +161,11 @@ public class GDData {
     private final java.util.concurrent.ConcurrentMap<String, String> stylesheets =
         new java.util.concurrent.ConcurrentHashMap<String, String>();
 
+    /** A file that changes while the process stays, such as game.xml */
+    public void remove(final String path) {
+        this.stylesheets.remove(path);
+    }
+
     public String getAsString(final String xslPath, final SharedBytes sharedBytes) throws Exception {
         final String cached = this.stylesheets.get(xslPath);
         if (cached != null) {

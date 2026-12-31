@@ -37,5 +37,14 @@ public class GDResources {
 
     public final BasicArrayList playSoundAndroidResourceNameList = new BasicArrayListD();
     public final BasicArrayList playSoundResourcePathList = new BasicArrayListD();
+
+    /** The resources of the last game do not belong to the next one that the same process generates */
+    public void clear() {
+        this.androidResourceList.clear();
+        this.resourceNameList.clear();
+        this.resourceList.clear();
+        this.playSoundAndroidResourceNameList.clear();
+        this.playSoundResourcePathList.clear();
+    }
     
 }

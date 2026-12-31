@@ -301,6 +301,15 @@ public class GDPaths {
             || this.language == factory.OBERON_PLUS;
     }
 
+    /** Only what a web build of the game uses, for a preview */
+    public boolean isWebOnly() {
+        return Boolean.getBoolean("gd.web.only");
+    }
+
+    public boolean isTwoDOnly() {
+        return this.isDesktopOnly() || this.isWebOnly();
+    }
+
     // Haskell and Haxe emit sibling modules. Erlang places nested modules under the owner.
     private static void writeModules(final String path, final String result, final BufferedWriterUtil writer, final boolean erlang) throws Exception {
         final File primary = new File(path);

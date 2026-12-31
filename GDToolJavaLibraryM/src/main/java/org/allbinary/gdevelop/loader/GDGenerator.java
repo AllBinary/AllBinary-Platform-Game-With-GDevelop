@@ -24,6 +24,8 @@ public class GDGenerator {
 
     public void process(final boolean[] finished) throws Exception {
         DomDocumentHelper.init();
+        GDResources.getInstance().clear();
+        GDData.getInstance().remove(GDPaths.getInstance().GAME_XML_PATH);
         final TimeDelayHelper timeDelayHelper = new TimeDelayHelper(0);
         new GDResourceProcessing().process();
         new GDDelete().process();

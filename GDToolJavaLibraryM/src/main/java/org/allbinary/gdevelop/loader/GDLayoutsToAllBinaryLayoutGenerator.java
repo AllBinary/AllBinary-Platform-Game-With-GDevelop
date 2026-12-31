@@ -5,6 +5,7 @@
  */
 package org.allbinary.gdevelop.loader;
 
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Pattern;
 
 import org.allbinary.data.tree.dom.document.DomDocumentHelper;
@@ -478,12 +479,13 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
             gameXmlAsString,
             gameXmlAsString,};
 
-        final int xslTotal0 = this.gdPaths.isDesktopOnly() ? java.util.Arrays.asList(GLOBALS_XSL_PATH_INPUT_ARRAY).indexOf(this.gdData.GD_GLOBAL_GAME_THREED_LEVEL_LOADER) : GLOBALS_XSL_PATH_INPUT_ARRAY.length;
+        final int xslTotal0 = this.gdPaths.isTwoDOnly() ? java.util.Arrays.asList(GLOBALS_XSL_PATH_INPUT_ARRAY).indexOf(this.gdData.GD_GLOBAL_GAME_THREED_LEVEL_LOADER) : GLOBALS_XSL_PATH_INPUT_ARRAY.length;
         final String[] xslDocumentAsString0 = new String[xslTotal0];
         for (int index = 0; index < xslTotal0; index++) {
             xslDocumentAsString0[index] = this.gdData.getAsString(GLOBALS_XSL_PATH_INPUT_ARRAY[index], sharedBytes);
         }
 
+        final AtomicInteger remaining = new AtomicInteger(xslTotal0);
         for (int index2 = 0; index2 < xslTotal0; index2++) {
 
             final int currentIndex = index2;
@@ -491,10 +493,12 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                 public void run() {
                     try {
                         generateXMLAndGlobalsAt(xmlStringArray0, GLOBALS_XSL_PATH_INPUT_ARRAY, GLOBALS_START, GLOBALS_END, xslDocumentAsString0, currentIndex, new StringMaker());
-                        finished[0] = true;
+                        if (remaining.decrementAndGet() == 0) {
+                            finished[0] = true;
+                        }
                     } catch (Exception e) {
                         logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                        System.exit(1);
+                        GDGeneratorFailure.getInstance().process(e);
                     }
                 }
             };
@@ -1145,6 +1149,26 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
             || path.equals(this.gdData.GD_LAYOUT_UTIL);
     }
 
+    private final String[] WEB_FOLDER_ARRAY = {
+        "resource\\GDGameHTMLImageAnimationInterfaceResourceFactoryJavaLibraryM\\",
+        "resource\\GDGameResourceJavaLibraryM\\",
+        "GEN\\GDGamePreBaseJavaLibraryM\\",
+        "GEN\\GDGameWavSoundsJavaLibraryM\\",
+    };
+
+    private boolean isNeeded(final int index) {
+        if (this.gdPaths.isWebOnly()) {
+            final String path = "GEN\\" + RESOURCE_LOADER_OUTPUT_FILE_PATH_ARRAY[index].substring(this.gdPaths.GEN_PATH.length());
+            for (final String folder : this.WEB_FOLDER_ARRAY) {
+                if (path.indexOf(folder) >= 0) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return !this.gdPaths.isDesktopOnly() || this.isDesktopResource(RESOURCE_LOADER_XSL_PATH_INPUT_ARRAY[index]);
+    }
+
     private void generateResourcesLoadersSetup(final int startIndex, final int size, final String gameXmlAsString, final StringMaker stringMaker)
         throws Exception {
 
@@ -1155,11 +1179,11 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
         final int xslTotal2 = RESOURCE_LOADER_OUTPUT_FILE_PATH_ARRAY.length;
         final String[] xslDocumentAsString2 = new String[xslTotal2];
         for (int index = 0; index < xslTotal2; index++) {
-            if (!this.gdPaths.isDesktopOnly() || this.isDesktopResource(RESOURCE_LOADER_XSL_PATH_INPUT_ARRAY[index])) {
+            if (this.isNeeded(index)) {
                 xslDocumentAsString2[index] = this.gdData.getAsString(RESOURCE_LOADER_XSL_PATH_INPUT_ARRAY[index], sharedBytes);
             }
         }
-        if (!this.gdPaths.isDesktopOnly()) {
+        if (!this.gdPaths.isTwoDOnly()) {
             this.gdXslTemplates.compile(RESOURCE_LOADER_XSL_PATH_INPUT_ARRAY, xslDocumentAsString2);
         }
 
@@ -1318,6 +1342,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
             this.generate(startIndex,gdGameInfo,finished,false);
         } catch (final Exception e) {
             this.logUtil.put(this.GAME_XML_NOT_FORMATTED, this, this.commonStrings.PROCESS, e);
+            GDGeneratorFailure.getInstance().set(e);
         }
     }
 
@@ -1373,7 +1398,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                         finished[1] = true;
                     } catch (Exception e) {
                         logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                        System.exit(1);
+                        GDGeneratorFailure.getInstance().process(e);
                     }
                 }
             };
@@ -1393,7 +1418,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                         System.out.println(stringMaker.append(CURRENT_STATE_ELAPSED_TIME).append(BooleanUtil.getInstance().toStringFromBooleanArray(finished)).toString());
                     } catch (Exception e) {
                         logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                        System.exit(1);
+                        GDGeneratorFailure.getInstance().process(e);
                     }
                 }
             };
@@ -1413,7 +1438,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                         System.out.println(stringMaker.append(CURRENT_STATE_ELAPSED_TIME).append(BooleanUtil.getInstance().toStringFromBooleanArray(finished)).toString());
                     } catch (Exception e) {
                         logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                        System.exit(1);
+                        GDGeneratorFailure.getInstance().process(e);
                     }
                 }
             };
@@ -1433,7 +1458,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                         System.out.println(stringMaker.append(CURRENT_STATE_ELAPSED_TIME).append(BooleanUtil.getInstance().toStringFromBooleanArray(finished)).toString());
                     } catch (Exception e) {
                         logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                        System.exit(1);
+                        GDGeneratorFailure.getInstance().process(e);
                     }
                 }
             };
@@ -1453,7 +1478,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                         System.out.println(stringMaker.append(CURRENT_STATE_ELAPSED_TIME).append(BooleanUtil.getInstance().toStringFromBooleanArray(finished)).toString());
                     } catch (Exception e) {
                         logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                        System.exit(1);
+                        GDGeneratorFailure.getInstance().process(e);
                     }
                 }
             };
@@ -1473,7 +1498,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                         System.out.println(stringMaker.append(CURRENT_STATE_ELAPSED_TIME).append(BooleanUtil.getInstance().toStringFromBooleanArray(finished)).toString());
                     } catch (Exception e) {
                         logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                        System.exit(1);
+                        GDGeneratorFailure.getInstance().process(e);
                     }
                 }
             };
@@ -1493,7 +1518,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                         System.out.println(stringMaker.append(CURRENT_STATE_ELAPSED_TIME).append(BooleanUtil.getInstance().toStringFromBooleanArray(finished)).toString());
                     } catch (Exception e) {
                         logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                        System.exit(1);
+                        GDGeneratorFailure.getInstance().process(e);
                     }
                 }
             };
@@ -1513,7 +1538,7 @@ public class GDLayoutsToAllBinaryLayoutGenerator {
                         System.out.println(stringMaker.append(CURRENT_STATE_ELAPSED_TIME).append(BooleanUtil.getInstance().toStringFromBooleanArray(finished)).toString());
                     } catch (Exception e) {
                         logUtil.put(commonStrings.EXCEPTION, this, commonStrings.RUN, e);
-                        System.exit(1);
+                        GDGeneratorFailure.getInstance().process(e);
                     }
                 }
             };

@@ -4,12 +4,20 @@
 
     <xsl:template name="instructionParameters">
         <xsl:variable name="capabilityEffect" select="type/value = 'EffectCapability::EffectBehavior::EnableEffect' or type/value='EffectCapability::EffectBehavior::IsEffectEnabled'"/>
+        <!-- A project variable keeps its owner in shared event sheets too, unless the event or the calling scene has its own with that name. -->
+        <xsl:variable name="projectBoolean" select="(type/value='BooleanVariable' or type/value='SetBooleanVariable') and /game/variables/name=parameters[1]
+            and not(ancestor::events/variables/name=parameters[1]) and not(ancestor::layouts[1]/variables/name=parameters[1])
+            and not(/game/layouts[name=current()/ancestor::externalEvents/associatedLayout]/variables/name=parameters[1])
+            and (ancestor::externalEvents or ancestor::layouts)"/>
         "<xsl:choose>
             <xsl:when test="self::actions and (type/value = 'TextObject::Opacity' or type/value = 'BBText::SetOpacity')">Opacity</xsl:when>
             <xsl:when test="self::actions and type/value='BBText::SetBBText'">TextObject::String</xsl:when>
             <xsl:when test="self::actions and type/value='TextObject::ChangeColor'">ChangeColor</xsl:when>
             <xsl:when test="ancestor::externalEvents and not(ancestor::events/variables/name=parameters[1]) and not(/game/variables/name=parameters[1]) and type/value='SetBooleanVariable'">SetSceneVariableAsBoolean</xsl:when>
             <xsl:when test="ancestor::externalEvents and not(ancestor::events/variables/name=parameters[1]) and not(/game/variables/name=parameters[1]) and type/value='BooleanVariable'">SceneVariableAsBoolean</xsl:when>
+            <xsl:when test="$projectBoolean and type/value='BooleanVariable'">GlobalVariableAsBoolean</xsl:when>
+            <xsl:when test="$projectBoolean and contains(parameters[2],'Toggle')">ToggleGlobalVariableAsBoolean</xsl:when>
+            <xsl:when test="$projectBoolean">SetGlobalVariableAsBoolean</xsl:when>
             <xsl:when test="type/value='SetNumberVariable' and not(ancestor::events/variables/name=parameters[1]) and not(/game/variables/name=parameters[1]) and not(contains(parameters[1],'.')) and (ancestor::externalEvents or /game/layouts/variables/name=parameters[1])">ModVarScene</xsl:when>
             <xsl:when test="type/value = 'Opacity' and not(self::actions)">CompareOpacity</xsl:when>
             <xsl:when test="type/value='TextObject::String' and not(self::actions)">CompareObjectText</xsl:when>
@@ -932,6 +940,8 @@
                             <xsl:when test="$opacityPair/parameters[1]=$objectName">.withObjectSlot(0)</xsl:when>
                             <xsl:when test="self::actions and starts-with(type/value,'Tween::') and ../conditions[type/value='Opacity' and parameters[1]=$objectName] and ../conditions[type/value='CollisionNP' and parameters[2]=$objectName]">.withObjectSlot(1)</xsl:when>
                             <xsl:when test="self::actions and starts-with(type/value,'Tween::') and ../conditions[type/value='Opacity' and parameters[1]=$objectName] and ../conditions[type/value='CollisionNP' and parameters[1]=$objectName]">.withObjectSlot(0)</xsl:when>
+                            <!-- The own slot of a group can hold the first collision object. CollisionNP also saves its second object after all own slots. -->
+                            <xsl:when test="self::actions and type/value='Delete' and $objectName=$scopeLayout/objectsGroups/name and count(../conditions)=1 and ../conditions[type/value='CollisionNP' and not(type/inverted='true') and parameters[2]=$objectName and parameters[1]!=$objectName]">.withObjectSlot(<xsl:value-of select="count($object/preceding::objects) + count($object/preceding::objectsGroups) + count(//objectsGroups) + count(//objects)"/>)</xsl:when>
                             <xsl:otherwise>.withObjectSlot(<xsl:value-of select="count($object/preceding::objects) + count($object/preceding::objectsGroups)"/>)</xsl:otherwise>
                         </xsl:choose>
                     </xsl:if>;

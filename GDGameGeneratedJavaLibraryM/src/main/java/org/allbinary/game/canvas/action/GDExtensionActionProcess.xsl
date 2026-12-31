@@ -16,6 +16,16 @@ Created By: Travis Berthelot
 <xsl:stylesheet version="1.0"
                 xmlns:xsl="http://www.w3.org/1999/XSL/Transform" >
 
+    <!-- The functions of the preview extensions have no events, as the host makes the preview. Outside of the editor GDPreview does nothing. -->
+    <xsl:template name="previewAction" >
+                        <xsl:if test="type/value = 'AllBinaryGenerate::GenerateAsJavaScript' and string-length(parameters[2]) &gt; 0" >
+                        GDPreview.getInstance().load(<xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="parameters[2]" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="parameters[2]" />);
+                        </xsl:if>
+                        <xsl:if test="type/value = 'AllBinaryPreview::StartGraalJSPreview'" >
+                        GDPreview.getInstance().show();
+                        </xsl:if>
+    </xsl:template>
+
     <xsl:template name="extensionActionProcess" >
         <xsl:param name="forExtension" />
         <xsl:param name="extensionNameAndExtensionFunction" />
@@ -92,14 +102,7 @@ Created By: Travis Berthelot
 
                         //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />, this, this.commonStrings.PROCESS);
 
-                        <xsl:if test="type/value = 'AllBinaryGenerate::GenerateAsJavaScript'" >
-                        //TWB - Hack as GDevelop does not have this
-                        //"G:\\mnt\\bc\\mydev\\GDGamesP\\platformx\\j2se\\GDGameJ2SEWithSWTJOGLGraalJSFastBuildApplicationM\\..\\";
-                        final String xslPath = "..\\";
-                        final String genPath = "C:\\1json\\gen\\";
-                        final String projectPath = "C:\\1json\\";
-                        new GetJsAtRuntime().getAllJs(projectPath, genPath, xslPath);
-                        </xsl:if>
+                        <xsl:call-template name="previewAction" />
 
                         <xsl:if test="contains($hasObject, 'found') or contains($hasObjectGroup2, 'found')" >
                         <xsl:if test="contains($hasObjectGroup2, 'found')" >
@@ -159,14 +162,7 @@ Created By: Travis Berthelot
 
                         //this.logUtil.putF(ACTION_AS_STRING_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" /> + index, this, this.commonStrings.PROCESS);
                         
-                        <xsl:if test="type/value = 'AllBinaryGenerate::GenerateAsJavaScript'" >
-                        //TWB - Hack as GDevelop does not have this
-                        //"G:\\mnt\\bc\\mydev\\GDGamesP\\platformx\\j2se\\GDGameJ2SEWithSWTJOGLGraalJSFastBuildApplicationM\\..\\";
-                        final String xslPath = "..\\";
-                        final String genPath = "C:\\1json\\gen\\";
-                        final String projectPath = "C:\\1json\\";
-                        new GetJsAtRuntime().getAllJs(projectPath, genPath, xslPath);
-                        </xsl:if>
+                        <xsl:call-template name="previewAction" />
 
                         <xsl:if test="contains($hasObject, 'found') or contains($hasObjectGroup2, 'found')" >
 

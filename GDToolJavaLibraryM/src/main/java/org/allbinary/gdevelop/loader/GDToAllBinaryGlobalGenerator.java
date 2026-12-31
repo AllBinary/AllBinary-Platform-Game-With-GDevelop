@@ -100,14 +100,14 @@ public class GDToAllBinaryGlobalGenerator
             "GDGameThreedPreBaseJavaLibraryM\\src\\main\\java\\org\\allbinary\\game\\canvas\\GDGameThreedAnimationResources.java",
         };
         
-        final boolean desktopOnly = this.gdPaths.isDesktopOnly();
+        final boolean desktopOnly = this.gdPaths.isTwoDOnly();
         final int size2 = xslPathInputArray.length;
         for (int index2 = 0; index2 < size2; index2++)
         {
             final String xslPath = xslPathInputArray[index2];
             if (desktopOnly && (xslPath.equals(this.gdData.GD_THREED_GAME_MIDLET)
                     || xslPath.equals(this.gdData.GD_THREED_LEVEL_BUILDER_FACTORY)
-                    || xslPath.equals(this.gdData.GD_PLATFORM_ASSET_MANAGER)
+                    || (this.gdPaths.isDesktopOnly() && xslPath.equals(this.gdData.GD_PLATFORM_ASSET_MANAGER))
                     || xslPath.equals(this.gdData.GD_THREED_PREBASE_GAME_SOFTWARE_INFO)
                     || xslPath.equals(this.gdData.GD_THREED_ANIMATION_RESOURCES))) {
                 continue;

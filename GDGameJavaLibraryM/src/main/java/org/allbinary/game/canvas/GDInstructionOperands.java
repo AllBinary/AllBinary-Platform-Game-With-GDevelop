@@ -349,7 +349,7 @@ class GDInstructionOperands {
         return this.owner(expression);
     }
 
-    private static String stringValue(final Object value) {
+    static String stringValue(final Object value) {
         if (value instanceof Number) {
             final Number number = (Number) value;
             if (number.doubleValue() == number.longValue()) { return Long.toString(number.longValue()); }
@@ -548,6 +548,12 @@ class GDInstructionOperands {
                     return GDDirectories.getInstance().documentsPath();
                 case "FileSystem.PathDelimiter": case "FileSystem::PathDelimiter": case "FileSystem::this.gdUtil.PathDelimiter":
                     return String.valueOf(FileSystem.PathDelimiter());
+                case "FileSystem.UserHomePath": case "FileSystem::UserHomePath": case "FileSystem::this.gdUtil.UserHomePath":
+                    return FileSystem.UserHomePath();
+                case "FileSystem.DirectoryName": case "FileSystem::DirectoryName": case "FileSystem::this.gdUtil.DirectoryName":
+                    return FileSystem.DirectoryName(this.text(arg));
+                case "FileSystem.ExtensionName": case "FileSystem::ExtensionName": case "FileSystem::this.gdUtil.ExtensionName":
+                    return FileSystem.ExtensionName(this.text(arg));
                 case "LastPressedKey": return this.state.lastPressedKey();
                 case "Toolbar::SelectedTool":
                 case "Toolbar::this.gdUtil.SelectedTool": return this.state.selectedTool;
@@ -567,6 +573,15 @@ class GDInstructionOperands {
                     final Object values = this.variables.get(this.scope(source), GDInstructionOperands.path(source));
                     if (!(values instanceof String[])) { return ""; }
                     return String.join(this.text(arg.substring(comma + 1)), (String[]) values);
+                case "StrReplaceAll": case "StrReplaceOne":
+                    final int last = GDInstructionOperands.operator(arg, ",");
+                    final int first = GDInstructionOperands.operator(arg.substring(0, last), ",");
+                    final String whole = this.text(arg.substring(0, first));
+                    final String find = this.text(arg.substring(first + 1, last));
+                    final String replacement = this.text(arg.substring(last + 1));
+                    if (function.equals("StrReplaceAll")) { return whole.replace(find, replacement); }
+                    final int found = whole.indexOf(find);
+                    return found < 0 ? whole : whole.substring(0, found) + replacement + whole.substring(found + find.length());
                 case "SubStr":
                     final int end = GDInstructionOperands.operator(arg, ",");
                     final int split = GDInstructionOperands.operator(arg.substring(0, end), ",");

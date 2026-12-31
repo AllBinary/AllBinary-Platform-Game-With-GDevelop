@@ -185,6 +185,12 @@ Created By: Travis Berthelot
                             this.previousPress = this.globals.instructions.pressNumber();
                         </xsl:if>
                         <xsl:if test="$held">
+                            <xsl:if test="../events">
+                            // Actions stop with the press, but cursor conditions below this event must see the release or they stay active.
+                            if (motionGestureEvent.getMotionGesture() == TouchMotionGestureFactory.getInstance().RELEASED) {
+                                this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(..), 2) - 65536)" />].processReleased();
+                            }
+                            </xsl:if>
                             if (!this.globals.instructions.pointerDown("<xsl:value-of select="translate(parameters[2], '&quot;', '')"/>")) { return false; }
                         </xsl:if>
                         <xsl:if test="$pressOnce">

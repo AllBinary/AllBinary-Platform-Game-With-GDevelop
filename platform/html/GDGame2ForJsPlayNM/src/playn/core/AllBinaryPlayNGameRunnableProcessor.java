@@ -49,7 +49,10 @@ public class AllBinaryPlayNGameRunnableProcessor extends Processor {
         this.platform = platform;
         this.list = list;
         this.gdGameProcessor = gdGameProcessor;
-        this.initInterface = new AllBinaryPlayNGame(this.platform, new GDGameMidletFactory(), this, true);
+        //The game uses the size of the page element, so its canvas needs the same size
+        final int width = (int) this.platform.graphics().viewSize.width();
+        final int height = (int) this.platform.graphics().viewSize.height();
+        this.initInterface = new AllBinaryPlayNGame(this.platform, new GDGameMidletFactory(), this, width > 0 ? width : 960, height > 0 ? height : 550, true);
         this.initInterface.updateRate = this.initInterface.waitFrameRate;
     }
 
