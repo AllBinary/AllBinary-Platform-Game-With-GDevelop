@@ -1,0 +1,47 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDRectOnlyPrimitiveDrawingAnimationFactory extends Object implements AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface*)
+TYPE
+  GDRectOnlyPrimitiveDrawingAnimationFactory* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDRectOnlyPrimitiveDrawingAnimationFactory__sinit: BOOLEAN
+PROCEDURE GDRectOnlyPrimitiveDrawingAnimationFactory__clinit*();
+BEGIN
+    IF GDRectOnlyPrimitiveDrawingAnimationFactory__sinit THEN RETURN END
+    GDRectOnlyPrimitiveDrawingAnimationFactory__sinit := TRUE
+    Object__clinit()
+END GDRectOnlyPrimitiveDrawingAnimationFactory__clinit;
+PROCEDURE GDRectOnlyPrimitiveDrawingAnimationFactory__initFields*(this: GDRectOnlyPrimitiveDrawingAnimationFactory);
+BEGIN
+END GDRectOnlyPrimitiveDrawingAnimationFactory__initFields;
+PROCEDURE GDRectOnlyPrimitiveDrawingAnimationFactory__init_0__p*(this: GDRectOnlyPrimitiveDrawingAnimationFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDRectOnlyPrimitiveDrawingAnimationFactory__initFields(this)
+END GDRectOnlyPrimitiveDrawingAnimationFactory__init_0__p;
+PROCEDURE GDRectOnlyPrimitiveDrawingAnimationFactory__new_0__p*(): Object;
+  VAR this: GDRectOnlyPrimitiveDrawingAnimationFactory
+BEGIN
+    GDRectOnlyPrimitiveDrawingAnimationFactory__clinit()
+    NEW(this)
+    GDRectOnlyPrimitiveDrawingAnimationFactory__init_0__p(this)
+    RETURN this
+END GDRectOnlyPrimitiveDrawingAnimationFactory__new_0__p;
+PROCEDURE (this: GDRectOnlyPrimitiveDrawingAnimationFactory) m_getInstance_1__pI_rO*(l_instanceId: INT32): Object;
+BEGIN
+        RETURN GDRectOnlyPrimitiveDrawing__new_0__h()
+    RETURN NIL
+END m_getInstance_1__pI_rO;
+(*jparams GDRectOnlyPrimitiveDrawingAnimationFactory__m_getInstanceAnimation_1__pO_rO Animation*)
+PROCEDURE (this: GDRectOnlyPrimitiveDrawingAnimationFactory) m_getInstanceAnimation_1__pO_rO*(l_animationInterface: Object): Object;
+BEGIN
+        RETURN GDRectOnlyPrimitiveDrawing__new_0__h()
+    RETURN NIL
+END m_getInstanceAnimation_1__pO_rO;
+(*jparams GDRectOnlyPrimitiveDrawingAnimationFactory__m_setInitialScale_1__pO_rV ScaleProperties*)
+PROCEDURE (this: GDRectOnlyPrimitiveDrawingAnimationFactory) m_setInitialScale_1__pO_rV*(l_scaleProperties: Object);
+BEGIN
+END m_setInitialScale_1__pO_rV;
+

@@ -1,0 +1,82 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDTypeFactory extends Object*)
+TYPE
+  GDTypeFactory* = POINTER TO RECORD (Object)
+    f_STRING*: Object
+    f_NUMBER*: Object
+    f_BOOLEAN*: Object
+    f_STRUCTURE*: Object
+    f_ARRAY*: Object
+  END
+VAR
+  GDTypeFactory__sinit: BOOLEAN
+  GDTypeFactory__sv_instance*: Object
+PROCEDURE GDTypeFactory__sget_instance*(): Object; BEGIN GDTypeFactory__clinit(); RETURN GDTypeFactory__sv_instance END GDTypeFactory__sget_instance;
+PROCEDURE GDTypeFactory__sset_instance*(v: Object): Object; BEGIN GDTypeFactory__clinit(); GDTypeFactory__sv_instance := v; RETURN v END GDTypeFactory__sset_instance;
+PROCEDURE GDTypeFactory__clinit*();
+BEGIN
+    IF GDTypeFactory__sinit THEN RETURN END
+    GDTypeFactory__sinit := TRUE
+    Object__clinit()
+    GDTypeFactory__sv_instance := GDTypeFactory__new_0__h()
+END GDTypeFactory__clinit;
+PROCEDURE GDTypeFactory__initFields*(this: GDTypeFactory);
+BEGIN
+    this.f_STRING := jr_str("String")
+    this.f_NUMBER := jr_str("Number")
+    this.f_BOOLEAN := jr_str("Boolean")
+    this.f_STRUCTURE := jr_str("Structure")
+    this.f_ARRAY := jr_str("Array")
+END GDTypeFactory__initFields;
+PROCEDURE GDTypeFactory__init_0__p*(this: GDTypeFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDTypeFactory__initFields(this)
+END GDTypeFactory__init_0__p;
+PROCEDURE GDTypeFactory__new_0__p*(): Object;
+  VAR this: GDTypeFactory
+BEGIN
+    GDTypeFactory__clinit()
+    NEW(this)
+    GDTypeFactory__init_0__p(this)
+    RETURN this
+END GDTypeFactory__new_0__p;
+PROCEDURE GDTypeFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDTypeFactory__clinit()
+        RETURN GDTypeFactory__sget_instance()
+    RETURN NIL
+END GDTypeFactory__s_getInstance_0__p;
+(*jparams GDTypeFactory__m_get_1__pT_rT String*)
+PROCEDURE (this: GDTypeFactory) m_get_1__pT_rT*(l_type: Object): Object;
+BEGIN
+        IF (jm_compareTo_1__hT__cString(this.f_STRING, l_type) = 0) THEN
+            RETURN this.f_STRING
+        ELSIF (jm_compareTo_1__hT__cString(this.f_NUMBER, l_type) = 0) THEN
+            RETURN this.f_NUMBER
+        ELSIF (jm_compareTo_1__hT__cString(this.f_BOOLEAN, l_type) = 0) THEN
+            RETURN this.f_BOOLEAN
+        ELSIF (jm_compareTo_1__hT__cString(this.f_STRUCTURE, l_type) = 0) THEN
+            RETURN this.f_STRUCTURE
+        ELSIF (jm_compareTo_1__hT__cString(this.f_ARRAY, l_type) = 0) THEN
+            RETURN this.f_ARRAY
+        END
+        RETURN jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    RETURN NIL
+END m_get_1__pT_rT;
+(*jparams GDTypeFactory__m_isPrimitive_1__pT_rZ String*)
+PROCEDURE (this: GDTypeFactory) m_isPrimitive_1__pT_rZ*(l_type: Object): BOOLEAN;
+BEGIN
+        IF (this.f_STRING = l_type) THEN
+            RETURN TRUE
+        ELSIF (this.f_NUMBER = l_type) THEN
+            RETURN TRUE
+        ELSIF (this.f_BOOLEAN = l_type) THEN
+            RETURN TRUE
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_isPrimitive_1__pT_rZ;
+

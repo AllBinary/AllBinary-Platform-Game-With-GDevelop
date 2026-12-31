@@ -1,0 +1,208 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDChatBubble extends Object*)
+TYPE
+  GDChatBubble* = POINTER TO RECORD (Object)
+    f_background*: INT32
+    f_tag*: INT32
+    f_message*: Object
+    f_title*: Object
+    f_lines*: JObjArray
+    f_x*: INT32
+    f_y*: INT32
+    f_width*: INT32
+    f_height*: INT32
+    f_style*: Object
+    f_nameStyle*: Object
+    f_nameLayers*: JObjArray
+    f_pixels*: JIntArray
+    f_heading*: JIntArray
+  END
+VAR
+  GDChatBubble__sinit: BOOLEAN
+  GDChatBubble__sv_NONE*: Object
+PROCEDURE GDChatBubble__sget_NONE*(): Object; BEGIN GDChatBubble__clinit(); RETURN GDChatBubble__sv_NONE END GDChatBubble__sget_NONE;
+PROCEDURE GDChatBubble__sset_NONE*(v: Object): Object; BEGIN GDChatBubble__clinit(); GDChatBubble__sv_NONE := v; RETURN v END GDChatBubble__sset_NONE;
+PROCEDURE GDChatBubble__clinit*();
+BEGIN
+    IF GDChatBubble__sinit THEN RETURN END
+    GDChatBubble__sinit := TRUE
+    Object__clinit()
+    GDChatBubble__sv_NONE := GDChatBubble__new_2__hTT(jr_str("255;255;255"), jr_str(""))
+END GDChatBubble__clinit;
+PROCEDURE GDChatBubble__initFields*(this: GDChatBubble);
+BEGIN
+    this.f_message := jr_str("")
+    this.f_title := jr_str("")
+    this.f_lines := jr_newObjArray(0)
+    this.f_style := GDRichText__new_0__h()
+    this.f_nameStyle := GDRichText__new_0__h()
+    this.f_nameLayers := jr_newObjArray(0)
+    this.f_pixels := jr_newIntArray(0)
+    this.f_heading := jr_newIntArray(0)
+END GDChatBubble__initFields;
+PROCEDURE GDChatBubble__init_2__pTT*(this: GDChatBubble; l_background_j1: Object; l_tag_j1: Object);
+  PROCEDURE jif_N79989(): INT32;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(l_tag_j1) THEN RETURN this.f_background ELSE RETURN GDRichText__s_rgb_1__hT(l_tag_j1) END
+  END jif_N79989;
+BEGIN
+    Object__init_0__h(this)
+    GDChatBubble__initFields(this)
+        this.f_background := GDRichText__s_rgb_1__hT(l_background_j1)
+        this.f_tag := jif_N79989()
+END GDChatBubble__init_2__pTT;
+PROCEDURE GDChatBubble__new_2__pTT*(l_background_j1: Object; l_tag_j1: Object): Object;
+  VAR this: GDChatBubble
+BEGIN
+    GDChatBubble__clinit()
+    NEW(this)
+    GDChatBubble__init_2__pTT(this, l_background_j1, l_tag_j1)
+    RETURN this
+END GDChatBubble__new_2__pTT;
+(*jparams GDChatBubble__m_update_4__pIITT_rV _,_,String,String*)
+PROCEDURE (this: GDChatBubble) m_update_4__pIITT_rV*(l_x: INT32; l_y: INT32; l_message: Object; l_title: Object);
+BEGIN
+        this.f_x := l_x
+        this.f_y := l_y
+        this.f_title := l_title
+        IF (~jm_equals_1__hT__cString(this.f_message, l_message)) THEN
+            this.f_message := l_message
+            this.f_lines := jr_toObjArray(DesktopStringSupport__s_split_3__hTTI(l_message, jr_strx("\n"), (-1)))
+        END
+END m_update_4__pIITT_rV;
+(*jparams GDChatBubble__m_nameLayer_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDChatBubble) m_nameLayer_1__pO_rV*(l_layer: Object);
+BEGIN
+        IF ((jr_alen(this.f_nameLayers) = 0) OR (this.f_nameLayers.a[0] # l_layer)) THEN
+            this.f_nameLayers := jr_putObj(jr_newObjArray(1), 0, l_layer)
+        END
+END m_nameLayer_1__pO_rV;
+(*jparams GDChatBubble__m_paint_2__pOO_rV Graphics,GDGameLayer*)
+PROCEDURE (this: GDChatBubble) m_paint_2__pOO_rV*(l_graphics: Object; l_layer: Object);
+  VAR
+    l_w: INT32
+    l_h: INT32
+    l_px: INT32
+    l_py: INT32
+    l_radius: INT32
+    l_inset: INT32
+    l_start: INT32
+    l_end: INT32
+    l_col: INT32
+    l_row: INT32
+    l_labelWidth: INT32
+    l_i: INT32
+  PROCEDURE jif_N80905(): INT32;
+  BEGIN
+    IF (jr_alen(this.f_lines) > 4) THEN RETURN 16 ELSE RETURN 20 END
+  END jif_N80905;
+  PROCEDURE jif_N81595(): INT32;
+  BEGIN
+    IF (l_row < l_h) THEN RETURN (10 - jr_d2i(Math__s_sqrt_1__hI((100 - (l_radius * l_radius))))) ELSE RETURN 0 END
+  END jif_N81595;
+  PROCEDURE jif_N81720(): INT32;
+  BEGIN
+    IF (l_row < l_h) THEN RETURN l_inset ELSE RETURN 32 END
+  END jif_N81720;
+  PROCEDURE jif_N81787(): INT32;
+  BEGIN
+    IF (l_row < l_h) THEN RETURN (l_w - l_inset) ELSE RETURN (((32 + l_h) + 24) - l_row) END
+  END jif_N81787;
+BEGIN
+        jgetf_size__cGDRichText(this.f_style) := jif_N80905()
+        jgetf_color__cGDRichText(this.f_style) := 0
+        l_w := Math__s_max_2__hII(100, (jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) + 48))
+        l_h := Math__s_max_2__hII(60, (jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) + 36))
+        l_px := (this.f_x - 32)
+        l_py := ((this.f_y - 24) - l_h)
+        IF ((l_w # this.f_width) OR (l_h # this.f_height)) THEN
+            this.f_width := l_w
+            this.f_height := l_h
+            this.f_pixels := jr_newIntArray((l_w * ((l_h + 24))))
+            l_row := 0
+            WHILE (l_row < (l_h + 24)) DO
+                l_radius := Math__s_max_2__hII(0, (10 - Math__s_min_2__hII(l_row, ((l_h - 1) - l_row))))
+                l_inset := jif_N81595()
+                l_start := jif_N81720()
+                l_end := jif_N81787()
+                l_col := l_start
+            WHILE (l_col < l_end) DO
+                    this.f_pixels.a[((l_row * l_w) + l_col)] := BITOR((-16777216), this.f_background)
+                l_col := l_col + 1
+                END
+                l_row := l_row + 1
+            END
+        END
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, 0, l_w, l_px, l_py, l_w, (l_h + 24), TRUE)
+        IF (~jm_isEmpty_0__h__cString(this.f_title)) THEN
+            l_labelWidth := (15 + (jm_length_0__h__cString(this.f_title) * 10))
+            IF (jr_alen(this.f_heading) # (l_labelWidth * 24)) THEN
+                this.f_heading := jr_newIntArray((l_labelWidth * 24))
+                l_i := 0
+                WHILE (l_i < jr_alen(this.f_heading)) DO
+                    this.f_heading.a[l_i] := BITOR((-16777216), this.f_tag)
+                    l_i := l_i + 1
+                END
+            END
+            jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_heading, 0, l_labelWidth, (l_px - 3), (l_py - 15), l_labelWidth, 24, TRUE)
+            IF (jr_alen(this.f_nameLayers) # 0) THEN
+                jgetf_size__cGDRichText(this.f_nameStyle) := 15
+                jgetf_color__cGDRichText(this.f_nameStyle) := 16777215
+                jm_paint_4__hOOII__cGDRichText(this.f_nameStyle, l_graphics, this.f_nameLayers.a[0], (l_px + 4), (l_py - 12))
+            END
+        END
+        IF (~jm_paint_4__hOOII__cGDRichText(this.f_style, l_graphics, l_layer, (l_px + 24), (l_py + 18))) THEN
+            GDChatBubble__u_fallback_1__hO(this, l_graphics)
+        END
+END m_paint_2__pOO_rV;
+(*jparams GDChatBubble__m_fallback_1__pO_rV Graphics*)
+PROCEDURE (this: GDChatBubble) m_fallback_1__pO_rV*(l_graphics: Object);
+  VAR
+    l_font: Object
+    l_row: INT32
+    l_longest: INT32
+    l_line: Object
+    l_left: INT32
+    l_top: INT32
+    l_previous: INT32
+    l_index: INT32
+    jfi_N83170: INT32
+    jfit_N83170: JObjArray
+BEGIN
+        l_font := jm_getFont_0__h__cGraphics(l_graphics)
+        l_row := jm_getHeight_0__h__cFont(l_font)
+        l_longest := jm_stringWidth_1__hT__cFont(l_font, this.f_title)
+        jfit_N83170 := this.f_lines
+        jfi_N83170 := 0
+        LOOP
+            IF jfi_N83170 >= jfit_N83170.jlen THEN EXIT END
+            l_line := jfit_N83170.a[jfi_N83170]; jfi_N83170 := jfi_N83170 + 1
+            l_longest := Math__s_max_2__hII(l_longest, jm_stringWidth_1__hT__cFont(l_font, l_line))
+        END
+        l_left := (this.f_x - 32)
+        l_top := ((this.f_y - 24) - this.f_height)
+        l_previous := jm_getColor_0__h__cGraphics(l_graphics)
+        jm_setColor_1__hI__cGraphics(l_graphics, this.f_background)
+        jm_fillRoundRect_6__hIIIIII__cGraphics(l_graphics, l_left, l_top, (l_longest + 48), ((l_row * jr_alen(this.f_lines)) + 36), 20, 20)
+        l_index := 0
+        WHILE (l_index < 25) DO
+            jm_drawLine_4__hIIII__cGraphics(l_graphics, this.f_x, (this.f_y - l_index), (this.f_x + l_index), (this.f_y - l_index))
+            l_index := l_index + 1
+        END
+        jm_setColor_1__hI__cGraphics(l_graphics, 0)
+        l_index := 0
+        WHILE (l_index < jr_alen(this.f_lines)) DO
+            jm_drawString_4__hTIII__cGraphics(l_graphics, this.f_lines.a[l_index], (l_left + 24), ((l_top + 18) + (l_index * l_row)), BITOR(Graphics__sget_LEFT(), Graphics__sget_TOP()))
+            l_index := l_index + 1
+        END
+        IF (~jm_isEmpty_0__h__cString(this.f_title)) THEN
+            jm_setColor_1__hI__cGraphics(l_graphics, this.f_tag)
+            jm_fillRoundRect_6__hIIIIII__cGraphics(l_graphics, (l_left - 3), (l_top - jr_idiv(l_row, 2)), (jm_stringWidth_1__hT__cFont(l_font, this.f_title) + 16), (l_row + 6), 10, 10)
+            jm_setColor_1__hI__cGraphics(l_graphics, 16777215)
+            jm_drawString_4__hTIII__cGraphics(l_graphics, this.f_title, (l_left + 4), ((l_top - jr_idiv(l_row, 2)) + 3), BITOR(Graphics__sget_LEFT(), Graphics__sget_TOP()))
+        END
+        jm_setColor_1__hI__cGraphics(l_graphics, l_previous)
+END m_fallback_1__pO_rV;
+

@@ -231,6 +231,7 @@ impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::Open
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
@@ -447,6 +448,7 @@ impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::Open
 
 <xsl:template name="fragment4">
 <xsl:text>}
+
 
 
 </xsl:text>

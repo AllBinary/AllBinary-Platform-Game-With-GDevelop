@@ -1,0 +1,84 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.animation.image*)
+
+(*jclass GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory extends BaseResourceAnimationInterfaceFactoryInterfaceFactory*)
+TYPE
+  GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory* = POINTER TO RECORD (BaseResourceAnimationInterfaceFactoryInterfaceFactory)
+  END
+VAR
+  GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sinit: BOOLEAN
+  GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sv_DEFAULT_IMAGE_ANIMATIONS*: Object
+PROCEDURE GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sget_DEFAULT_IMAGE_ANIMATIONS*(): Object; BEGIN GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit(); RETURN GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sv_DEFAULT_IMAGE_ANIMATIONS END GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sget_DEFAULT_IMAGE_ANIMATIONS;
+PROCEDURE GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sset_DEFAULT_IMAGE_ANIMATIONS*(v: Object): Object; BEGIN GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit(); GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sv_DEFAULT_IMAGE_ANIMATIONS := v; RETURN v END GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sset_DEFAULT_IMAGE_ANIMATIONS;
+PROCEDURE GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit*();
+BEGIN
+    IF GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sinit THEN RETURN END
+    GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sinit := TRUE
+    BaseResourceAnimationInterfaceFactoryInterfaceFactory__clinit()
+    GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sv_DEFAULT_IMAGE_ANIMATIONS := jr_str("Image Animations")
+END GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit;
+PROCEDURE GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__initFields*(this: GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory);
+BEGIN
+END GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__initFields;
+PROCEDURE GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__init_1__pT*(this: GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory; l_name: Object);
+BEGIN
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory__init_4__hTOOO(this, l_name, jm_createHashtable_0__h__cStdUtil(StdUtil__s_getInstance_0__h()), jm_createHashtable_0__h__cStdUtil(StdUtil__s_getInstance_0__h()), jm_createHashtable_0__h__cStdUtil(StdUtil__s_getInstance_0__h()))
+        GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__initFields(this)
+END GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__init_1__pT;
+PROCEDURE GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__new_1__pT*(l_name: Object): Object;
+  VAR this: GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory
+BEGIN
+    GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit()
+    NEW(this)
+    GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__init_1__pT(this, l_name)
+    RETURN this
+END GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__new_1__pT;
+PROCEDURE (this: GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) m_init_1__pI_rV*(l_level: INT32);
+BEGIN
+        GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__u_initImageCache_2__hOI(this, ImageCacheFactory__s_getInstance_0__h(), l_level)
+END m_init_1__pI_rV;
+(*jparams GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI_rV ImageCache,_*)
+PROCEDURE (this: GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) m_initImageCache_2__pOI_rV*(l_imageCache: Object; l_level: INT32);
+  VAR
+    l_portion: INT32
+    l_loadingString: Object
+    l_index: INT32
+    l_progressCanvas: Object
+BEGIN
+        IF GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__u_isInitialized_0__h(this) THEN
+            RETURN
+        END
+        l_portion := 120
+        l_loadingString := jr_concat(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__u_toString_0__h(this), jr_str(" Loading: "))
+        l_index := 0
+        l_progressCanvas := ProgressCanvasFactory__s_getInstance_0__h()
+        jm_addNormalPortion_2__hIT__cProgressCanvas(l_progressCanvas, l_portion, jr_concat(l_loadingString, jr_strI(jr_postincI(l_index))))
+        GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__u_addRectangles_0__h(this)
+        jm_addNormalPortion_2__hIT__cProgressCanvas(l_progressCanvas, l_portion, jr_concat(l_loadingString, jr_strI(jr_postincI(l_index))))
+        GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__super_init_1__hI(this, l_level)
+END m_initImageCache_2__pOI_rV;
+PROCEDURE (this: GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) m_isLoadingLevel_1__pI_rZ*(l_level: INT32): BOOLEAN;
+BEGIN
+        IF ((l_level > 0) & (l_level < (Integer__sget_MAX_VALUE() - 100))) THEN
+            RETURN TRUE
+        ELSE
+            RETURN GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__super_isLoadingLevel_1__hI(this, l_level)
+        END
+    RETURN FALSE
+END m_isLoadingLevel_1__pI_rZ;
+PROCEDURE (this: GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) m_isFeature_0__p_rZ*(): BOOLEAN;
+  VAR
+    l_features: Object
+BEGIN
+        l_features := Features__s_getInstance_0__h()
+        IF ((jm_isFeature_1__hO__cFeatures(l_features, jgetf_IMAGE_GRAPHICS__cGraphicsFeatureFactory(GraphicsFeatureFactory__s_getInstance_0__h())) & jm_isFeature_1__hO__cFeatures(l_features, jgetf_IMAGE_TO_ARRAY_GRAPHICS__cGraphicsFeatureFactory(GraphicsFeatureFactory__s_getInstance_0__h()))) & (~jm_isDefault_1__hO__cFeatures(l_features, jgetf_OPENGL__cOpenGLFeatureFactory(OpenGLFeatureFactory__s_getInstance_0__h())))) THEN
+            RETURN TRUE
+        ELSE
+            RETURN FALSE
+        END
+    RETURN FALSE
+END m_isFeature_0__p_rZ;
+PROCEDURE (this: GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory) m_addRectangles_0__p_rV*();
+BEGIN
+END m_addRectangles_0__p_rV;
+

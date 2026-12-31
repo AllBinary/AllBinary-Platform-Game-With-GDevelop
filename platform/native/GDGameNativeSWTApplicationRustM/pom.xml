@@ -79,6 +79,7 @@
               <argument>${rust.integration}</argument><argument>${project.basedir}/src/main/rust</argument>
               <argument>GDGameDesktopMIDlet</argument><argument>org/microemu/app/NativeBareMain</argument>
               <argument>org/microemu/device/swt/SwtDevice</argument>
+              <argument>org/allbinary/game/canvas/GDDesktopMaps</argument>
             </arguments></configuration>
           </execution>
           <execution>

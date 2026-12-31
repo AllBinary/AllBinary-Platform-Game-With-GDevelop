@@ -1,0 +1,44 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions*)
+
+(*jclass GDPlatformExtension extends GDBehaviorMetadata*)
+TYPE
+  GDPlatformExtension* = POINTER TO RECORD (GDBehaviorMetadata)
+    f_NAMESPACE_SEP*: Object
+  END
+VAR
+  GDPlatformExtension__sinit: BOOLEAN
+  GDPlatformExtension__sv_instance*: Object
+PROCEDURE GDPlatformExtension__sget_instance*(): Object; BEGIN GDPlatformExtension__clinit(); RETURN GDPlatformExtension__sv_instance END GDPlatformExtension__sget_instance;
+PROCEDURE GDPlatformExtension__sset_instance*(v: Object): Object; BEGIN GDPlatformExtension__clinit(); GDPlatformExtension__sv_instance := v; RETURN v END GDPlatformExtension__sset_instance;
+PROCEDURE GDPlatformExtension__clinit*();
+BEGIN
+    IF GDPlatformExtension__sinit THEN RETURN END
+    GDPlatformExtension__sinit := TRUE
+    GDBehaviorMetadata__clinit()
+    GDPlatformExtension__sv_instance := GDPlatformExtension__new_0__h()
+END GDPlatformExtension__clinit;
+PROCEDURE GDPlatformExtension__initFields*(this: GDPlatformExtension);
+BEGIN
+    this.f_NAMESPACE_SEP := jr_str("::")
+END GDPlatformExtension__initFields;
+PROCEDURE GDPlatformExtension__s_getInstance_0__p*(): Object;
+BEGIN
+    GDPlatformExtension__clinit()
+        RETURN GDPlatformExtension__sget_instance()
+    RETURN NIL
+END GDPlatformExtension__s_getInstance_0__p;
+PROCEDURE GDPlatformExtension__init_0__p*(this: GDPlatformExtension);
+BEGIN
+        GDBehaviorMetadata__init_10__hTTTTTTTTOO(this, jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), GDProjectBehavior__sget_NULL_GDBEHAVIOR(), GDProjectBehaviorsSharedData__sget_NULL_GDBEHAVIORSHAREDDATA())
+        GDPlatformExtension__initFields(this)
+END GDPlatformExtension__init_0__p;
+PROCEDURE GDPlatformExtension__new_0__p*(): Object;
+  VAR this: GDPlatformExtension
+BEGIN
+    GDPlatformExtension__clinit()
+    NEW(this)
+    GDPlatformExtension__init_0__p(this)
+    RETURN this
+END GDPlatformExtension__new_0__p;
+

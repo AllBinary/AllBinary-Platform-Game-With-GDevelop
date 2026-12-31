@@ -1,0 +1,206 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDShadowClones extends Object*)
+TYPE
+  GDShadowClones* = POINTER TO RECORD (Object)
+    f_owner*: Object
+    f_clones*: Object
+    f_history*: Object
+    f_head*: INT32
+  END
+VAR
+  GDShadowClones__sinit: BOOLEAN
+PROCEDURE GDShadowClones__clinit*();
+BEGIN
+    IF GDShadowClones__sinit THEN RETURN END
+    GDShadowClones__sinit := TRUE
+    Object__clinit()
+END GDShadowClones__clinit;
+PROCEDURE GDShadowClones__initFields*(this: GDShadowClones);
+BEGIN
+    this.f_clones := ArrayList__new_0__h()
+    this.f_history := ArrayList__new_0__h()
+END GDShadowClones__initFields;
+PROCEDURE GDShadowClones__init_1__pO*(this: GDShadowClones; l_owner: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDShadowClones__initFields(this)
+        this.f_owner := l_owner
+END GDShadowClones__init_1__pO;
+PROCEDURE GDShadowClones__new_1__pO*(l_owner: Object): Object;
+  VAR this: GDShadowClones
+BEGIN
+    GDShadowClones__clinit()
+    NEW(this)
+    GDShadowClones__init_1__pO(this, l_owner)
+    RETURN this
+END GDShadowClones__new_1__pO;
+PROCEDURE (this: GDShadowClones) m_trim_1__pI_rV*(l_count: INT32);
+  VAR
+    l_clone: Object
+BEGIN
+        WHILE (jm_size_0__h__cArrayList(this.f_clones) > l_count) DO
+            l_clone := jm_remove_1__hI__cArrayList(this.f_clones, (jm_size_0__h__cArrayList(this.f_clones) - 1))
+            jm_remove_1__hO__cBasicArrayList(jgetf_linkedGDGameLayerList__cGDGameLayer(this.f_owner), l_clone)
+            jm_remove_1__hO__cBasicArrayList(jgetf_linkedGDGameLayerList__cGDGameLayer(l_clone), this.f_owner)
+            IF (~jm_isDestroyed_0__h__cGDGameLayer(l_clone)) THEN
+                jm_setDestroyed_1__hZ__cGDGameLayer(l_clone, TRUE)
+            END
+        END
+END m_trim_1__pI_rV;
+PROCEDURE (this: GDShadowClones) m_expired_0__p_rZ*(): BOOLEAN;
+BEGIN
+        IF (~jm_isDestroyed_0__h__cGDGameLayer(this.f_owner)) THEN
+            RETURN FALSE
+        END
+        GDShadowClones__u_trim_1__hI(this, 0)
+        RETURN TRUE
+    RETURN FALSE
+END m_expired_0__p_rZ;
+PROCEDURE GDShadowClones__s_scale_5__pFDDZZ*(l_value: REAL; l_end: LONGREAL; l_ratio: LONGREAL; l_copyScale: BOOLEAN; l_copyFlip: BOOLEAN): REAL;
+  VAR
+    l_magnitude: LONGREAL
+  PROCEDURE jif_N91749(): LONGREAL;
+  BEGIN
+    IF (l_end # jr_d(1.0D0)) THEN RETURN ((Math__s_abs_1__hF(l_value) * ((jr_d(1.0D0) - l_ratio))) + (l_end * l_ratio)) ELSE RETURN jif_N91769() END
+  END jif_N91749;
+  PROCEDURE jif_N91769(): REAL;
+  BEGIN
+    IF l_copyScale THEN RETURN Math__s_abs_1__hF(l_value) ELSE RETURN 1 END
+  END jif_N91769;
+  PROCEDURE jif_N91913(): LONGREAL;
+  BEGIN
+    IF (l_copyFlip & (l_value < jr_d2f(jr_d(0.0S0)))) THEN RETURN (-l_magnitude) ELSE RETURN l_magnitude END
+  END jif_N91913;
+BEGIN
+    GDShadowClones__clinit()
+        l_magnitude := jif_N91749()
+        RETURN jr_d2f((jif_N91913()))
+    RETURN 0.0S0
+END GDShadowClones__s_scale_5__pFDDZZ;
+(*jparams GDShadowClones__m_animate_14__pOOIIDDDZZZZZZZ_rV GDInstructionState,GDExtensionObjectList,_,_,_,_,_,_,_,_,_,_,_,_*)
+PROCEDURE (this: GDShadowClones) m_animate_14__pOOIIDDDZZZZZZZ_rV*(l_state: Object; l_factory: Object; l_count: INT32; l_gap: INT32; l_start: LONGREAL; l_end: LONGREAL; l_targetScale: LONGREAL; l_scaleX_j1: BOOLEAN; l_scaleY_j1: BOOLEAN; l_angle_j1: BOOLEAN; l_animation_j1: BOOLEAN; l_frame_j1: BOOLEAN; l_horizontal: BOOLEAN; l_vertical: BOOLEAN);
+  VAR
+    l_source: Object
+    l_size: INT32
+    l_initial: Object
+    l_i: INT32
+    l_lastOpacity: LONGREAL
+    l_lastScale: LONGREAL
+    l_pose: Object
+    l_next: Object
+    l_clone: Object
+    l_anyType: Object
+    l_ratio: LONGREAL
+BEGIN
+        IF (((l_count < 0) OR (l_gap < 0)) OR ((l_count * Math__s_max_2__hII(l_gap, 1)) >= Integer__sget_MAX_VALUE())) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Invalid shadow history size")))
+        END
+        l_source := jgetf_gdObject__cGDGameLayer(this.f_owner)
+        l_size := ((l_count * l_gap) + 1)
+        IF (jm_size_0__h__cArrayList(this.f_history) # l_size) THEN
+            jm_clear_0__h__cArrayList(this.f_history)
+            this.f_head := 0
+            l_i := 0
+            WHILE (l_i < l_size) DO
+                l_initial := Pose__new_0__h()
+                jm_read_1__hO__cPose(l_initial, this.f_owner)
+                jm_add_1__hO__cArrayList(this.f_history, l_initial)
+                l_i := l_i + 1
+            END
+        END
+        jm_read_1__hO__cObject(jm_get_1__hI__cArrayList(this.f_history, this.f_head), this.f_owner)
+        GDShadowClones__u_trim_1__hI(this, l_count)
+        l_lastOpacity := Math__s_max_2__hDD(l_end, (((l_start - l_end)) / jr_d(jr_d(((l_count + 1))))))
+        l_lastScale := Math__s_max_2__hDD(l_targetScale, (1.0D0 / jr_d(jr_d(((l_count + 1))))))
+        l_i := 0
+        WHILE (l_i < l_count) DO
+            l_pose := jm_get_1__hI__cArrayList(this.f_history, jr_irem((((this.f_head + l_size) - (((l_i + 1)) * l_gap))), l_size))
+            IF ((jm_size_0__h__cArrayList(this.f_clones) = l_i) OR jm_isDestroyed_0__h__cObject(jm_get_1__hI__cArrayList(this.f_clones, l_i))) THEN
+                l_next := jm_create_4__hOIIT__cGDExtensionObjectList(l_factory, l_state, jgetf_x__cPose(l_pose), jgetf_y__cPose(l_pose), jgetf_gdLayerName__cGDObject(l_source))
+                IF (jm_size_0__h__cArrayList(this.f_clones) = l_i) THEN
+                    jm_add_1__hO__cArrayList(this.f_clones, l_next)
+                ELSE
+                    jm_remove_1__hO__cBasicArrayList(jgetf_linkedGDGameLayerList__cGDGameLayer(this.f_owner), jm_set_2__hIO__cArrayList(this.f_clones, l_i, l_next))
+                END
+                jm_add_1__hO__cBasicArrayList(jgetf_linkedGDGameLayerList__cGDGameLayer(this.f_owner), l_next)
+                jm_add_1__hO__cBasicArrayList(jgetf_linkedGDGameLayerList__cGDGameLayer(l_next), this.f_owner)
+                jgetf_zOrder__cGDObject(jgetf_gdObject__cGDGameLayer(l_next)) := (jgetf_zOrder__cGDObject(l_source) - 1)
+                jm_moveDXYZ_3__hIII__cGDGameLayer(l_next, 0, 0, (jgetf_zOrder__cGDObject(jgetf_gdObject__cGDGameLayer(l_next)) - jm_getZP_0__h__cGDGameLayer(l_next)))
+                jm_updateDepth_1__hO__cGDInstructionState(l_state, l_next)
+            END
+            l_clone := jm_get_1__hI__cArrayList(this.f_clones, l_i)
+            l_anyType := jgetf_gdObject__cGDGameLayer(l_clone)
+            l_ratio := (((jr_d(jr_d(l_i)) + 1.0D0)) / jr_d(jr_d(l_count)))
+            jm_setPosition_3__hIII__cGDGameLayer(l_clone, jgetf_x__cPose(l_pose), jgetf_y__cPose(l_pose), jgetf_zOrder__cGDObject(l_anyType))
+            jgetf_opacity__cGDObject(l_anyType) := jr_d2f(((jr_d(jgetf_opacity__cGDObject(l_source)) * (((l_start * ((jr_d(1.0D0) - l_ratio))) + (l_lastOpacity * l_ratio))))))
+            jgetf_scaleX__cGDObject(l_anyType) := GDShadowClones__s_scale_5__hFDDZZ(jgetf_scaleX__cPose(l_pose), l_lastScale, l_ratio, l_scaleX_j1, l_horizontal)
+            jgetf_scaleY__cGDObject(l_anyType) := GDShadowClones__s_scale_5__hFDDZZ(jgetf_scaleY__cPose(l_pose), l_lastScale, l_ratio, l_scaleY_j1, l_vertical)
+            IF l_angle_j1 THEN
+                jm_setAngle_2__hIO__cGDObject(l_anyType, jgetf_angle__cPose(l_pose), l_clone)
+            END
+            IF (l_animation_j1 & jm_setAnimationByIndex_1__hI__cGDObject(l_anyType, jgetf_animation__cPose(l_pose))) THEN
+                jm_resetAnimation_0__h__cGDGameLayer(l_clone)
+            END
+            IF l_frame_j1 THEN
+                jm_pauseAnimation_0__h__cGDGameLayer(l_clone)
+                jm_changeFrame_1__hI__cGDGameLayer(l_clone, jgetf_frame__cPose(l_pose))
+            END
+            jm_updateGDObject_1__hI__cGDGameLayer(l_clone, 0)
+            l_i := l_i + 1
+        END
+        this.f_head := jr_irem(((this.f_head + 1)), l_size)
+END m_animate_14__pOOIIDDDZZZZZZZ_rV;
+
+(*jclass Pose extends Object*)
+(*jouter Pose GDShadowClones static*)
+TYPE
+  Pose* = POINTER TO RECORD (Object)
+    f_x*: INT32
+    f_y*: INT32
+    f_angle*: INT32
+    f_scaleX*: REAL
+    f_scaleY*: REAL
+    f_animation*: INT32
+    f_frame*: INT32
+  END
+VAR
+  Pose__sinit: BOOLEAN
+PROCEDURE Pose__clinit*();
+BEGIN
+    IF Pose__sinit THEN RETURN END
+    Pose__sinit := TRUE
+    Object__clinit()
+END Pose__clinit;
+PROCEDURE Pose__initFields*(this: Pose);
+BEGIN
+END Pose__initFields;
+PROCEDURE Pose__init_0__p*(this: Pose);
+BEGIN
+    Object__init_0__h(this)
+    Pose__initFields(this)
+END Pose__init_0__p;
+PROCEDURE Pose__new_0__p*(): Object;
+  VAR this: Pose
+BEGIN
+    Pose__clinit()
+    NEW(this)
+    Pose__init_0__p(this)
+    RETURN this
+END Pose__new_0__p;
+(*jparams Pose__m_read_1__pO_rV GDGameLayer*)
+PROCEDURE (this: Pose) m_read_1__pO_rV*(l_owner: Object);
+  VAR
+    l_anyType: Object
+BEGIN
+            l_anyType := jgetf_gdObject__cGDGameLayer(l_owner)
+            this.f_x := jm_X_0__h__cGDObject(l_anyType)
+            this.f_y := jm_Y_0__h__cGDObject(l_anyType)
+            this.f_angle := jm_Angle_0__h__cGDObject(l_anyType)
+            this.f_scaleX := jgetf_scaleX__cGDObject(l_anyType)
+            this.f_scaleY := jgetf_scaleY__cGDObject(l_anyType)
+            this.f_animation := jgetf_animation__cGDObject(l_anyType)
+            this.f_frame := jm_getFrame_0__h__cIndexedAnimation(jm_getIndexedAnimationInterface_0__h__cGDGameLayer(l_owner))
+END m_read_1__pO_rV;
+

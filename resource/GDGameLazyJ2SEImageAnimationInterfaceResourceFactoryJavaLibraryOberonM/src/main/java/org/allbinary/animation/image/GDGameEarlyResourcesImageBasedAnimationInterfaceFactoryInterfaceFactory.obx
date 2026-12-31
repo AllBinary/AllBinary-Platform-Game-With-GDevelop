@@ -1,0 +1,72 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.animation.image*)
+
+(*jclass GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory extends BaseResourceAnimationInterfaceFactoryInterfaceFactory*)
+TYPE
+  GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory* = POINTER TO RECORD (BaseResourceAnimationInterfaceFactoryInterfaceFactory)
+  END
+VAR
+  GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__sinit: BOOLEAN
+  GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__sv_DEFAULT_EARLY_IMAGE_ANIMATIONS*: Object
+PROCEDURE GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__sget_DEFAULT_EARLY_IMAGE_ANIMATIONS*(): Object; BEGIN GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit(); RETURN GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__sv_DEFAULT_EARLY_IMAGE_ANIMATIONS END GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__sget_DEFAULT_EARLY_IMAGE_ANIMATIONS;
+PROCEDURE GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__sset_DEFAULT_EARLY_IMAGE_ANIMATIONS*(v: Object): Object; BEGIN GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit(); GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__sv_DEFAULT_EARLY_IMAGE_ANIMATIONS := v; RETURN v END GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__sset_DEFAULT_EARLY_IMAGE_ANIMATIONS;
+PROCEDURE GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit*();
+BEGIN
+    IF GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__sinit THEN RETURN END
+    GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__sinit := TRUE
+    BaseResourceAnimationInterfaceFactoryInterfaceFactory__clinit()
+    GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__sv_DEFAULT_EARLY_IMAGE_ANIMATIONS := jr_str("Early Image Animations")
+END GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit;
+PROCEDURE GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__initFields*(this: GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory);
+BEGIN
+END GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__initFields;
+PROCEDURE GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__init_1__pT*(this: GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory; l_name: Object);
+BEGIN
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory__init_4__hTOOO(this, l_name, jm_createHashtable_0__h__cStdUtil(StdUtil__s_getInstance_0__h()), jm_createHashtable_0__h__cStdUtil(StdUtil__s_getInstance_0__h()), jm_createHashtable_0__h__cStdUtil(StdUtil__s_getInstance_0__h()))
+        GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__initFields(this)
+END GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__init_1__pT;
+PROCEDURE GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__new_1__pT*(l_name: Object): Object;
+  VAR this: GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory
+BEGIN
+    GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit()
+    NEW(this)
+    GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__init_1__pT(this, l_name)
+    RETURN this
+END GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__new_1__pT;
+PROCEDURE (this: GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) m_init_1__pI_rV*(l_level: INT32);
+BEGIN
+        GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__u_initImageCache_2__hOI(this, ImageCacheFactory__s_getInstance_0__h(), l_level)
+END m_init_1__pI_rV;
+(*jparams GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI_rV ImageCache,_*)
+PROCEDURE (this: GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) m_initImageCache_2__pOI_rV*(l_imageCache: Object; l_level: INT32);
+BEGIN
+        IF GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__u_isInitialized_0__h(this) THEN
+            RETURN
+        END
+        GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__super_init_1__hI(this, l_level)
+END m_initImageCache_2__pOI_rV;
+PROCEDURE (this: GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) m_isFeature_0__p_rZ*(): BOOLEAN;
+  VAR
+    l_features: Object
+BEGIN
+        l_features := Features__s_getInstance_0__h()
+        IF ((jm_isFeature_1__hO__cFeatures(l_features, jgetf_IMAGE_GRAPHICS__cGraphicsFeatureFactory(GraphicsFeatureFactory__s_getInstance_0__h())) & jm_isFeature_1__hO__cFeatures(l_features, jgetf_IMAGE_TO_ARRAY_GRAPHICS__cGraphicsFeatureFactory(GraphicsFeatureFactory__s_getInstance_0__h()))) & (~jm_isDefault_1__hO__cFeatures(l_features, jgetf_OPENGL__cOpenGLFeatureFactory(OpenGLFeatureFactory__s_getInstance_0__h())))) THEN
+            RETURN TRUE
+        ELSE
+            RETURN FALSE
+        END
+    RETURN FALSE
+END m_isFeature_0__p_rZ;
+PROCEDURE (this: GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) m_isLoadingLevel_1__pI_rZ*(l_level: INT32): BOOLEAN;
+BEGIN
+        IF (l_level = jm_getLevel_0__h__cResourceLoadingLevel(jgetf_LOAD_EARLY__cResourceLoadingLevelFactory(ResourceLoadingLevelFactory__s_getInstance_0__h()))) THEN
+            RETURN TRUE
+        ELSE
+            RETURN GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory__super_isLoadingLevel_1__hI(this, l_level)
+        END
+    RETURN FALSE
+END m_isLoadingLevel_1__pI_rZ;
+PROCEDURE (this: GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory) m_addRectangles_0__p_rV*();
+BEGIN
+END m_addRectangles_0__p_rV;
+

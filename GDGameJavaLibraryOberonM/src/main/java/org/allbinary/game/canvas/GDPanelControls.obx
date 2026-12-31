@@ -1,0 +1,158 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDPanelControls extends Object*)
+TYPE
+  GDPanelControls* = POINTER TO RECORD (Object)
+    f_values*: Object
+    f_pending*: Object
+  END
+VAR
+  GDPanelControls__sinit: BOOLEAN
+PROCEDURE GDPanelControls__clinit*();
+BEGIN
+    IF GDPanelControls__sinit THEN RETURN END
+    GDPanelControls__sinit := TRUE
+    Object__clinit()
+END GDPanelControls__clinit;
+PROCEDURE GDPanelControls__initFields*(this: GDPanelControls);
+BEGIN
+    this.f_values := WeakHashMap__new_0__h()
+    this.f_pending := WeakHashMap__new_0__h()
+END GDPanelControls__initFields;
+PROCEDURE GDPanelControls__init_0__p*(this: GDPanelControls);
+BEGIN
+    Object__init_0__h(this)
+    GDPanelControls__initFields(this)
+END GDPanelControls__init_0__p;
+PROCEDURE GDPanelControls__new_0__p*(): Object;
+  VAR this: GDPanelControls
+BEGIN
+    GDPanelControls__clinit()
+    NEW(this)
+    GDPanelControls__init_0__p(this)
+    RETURN this
+END GDPanelControls__new_0__p;
+(*jparams GDPanelControls__m_update_6__pOODDDD_rV GDInstructionState,BasicArrayList,_,_,_,_*)
+PROCEDURE (this: GDPanelControls) m_update_6__pOODDDD_rV*(l_state: Object; l_sliders: Object; l_min: LONGREAL; l_max: LONGREAL; l_step: LONGREAL; l_initial: LONGREAL);
+  VAR
+    l_slider: Object
+    l_range: Object
+    l_x: INT32
+    l_width: INT32
+    l_i: INT32
+  PROCEDURE jif_N87061(): Object;
+  BEGIN
+    IF jm_containsKey_1__hO__cWeakHashMap(this.f_pending, l_slider) THEN RETURN jm_remove_1__hO__cWeakHashMap(this.f_pending, l_slider) ELSE RETURN Double__s_valueOf_1__hD(l_initial) END
+  END jif_N87061;
+BEGIN
+        l_i := 0
+        LOOP
+            IF ~((l_i < jm_size_0__h__cBasicArrayList(l_sliders))) THEN EXIT END
+            LOOP
+            l_slider := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_sliders, l_i))
+            IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_values, l_slider)) THEN
+                l_range := Range__new_3__hDDD(l_min, l_max, l_step)
+                jm_put_2__hOO__cWeakHashMap(this.f_values, l_slider, l_range)
+                jm_assign_2__hOD__cRange(l_range, l_slider, jm_doubleValue_0__h__cNumber(jif_N87061()))
+            END
+            l_range := jm_get_1__hO__cWeakHashMap(this.f_values, l_slider)
+            IF (~jm_enabled_2__hOT__cGDInstructionState(l_state, l_slider, jr_str("PanelSpriteSlider"))) THEN
+                IF (jm_Value_0__h__cGDGameLayer(l_slider) # jgetf_percent__cRange(l_range)) THEN
+                    jm_setValue_1__hI__cGDGameLayer(l_slider, jgetf_percent__cRange(l_range))
+                END
+                EXIT
+            END
+            IF jm_pressing_1__hO__cGDInstructionState(l_state, l_slider) THEN
+                l_x := jm_pressingX_1__hO__cGDInstructionState(l_state, l_slider)
+                l_width := Math__s_max_2__hII(1, (jm_getX2_0__h__cGDGameLayer(l_slider) - jm_getXP_0__h__cGDGameLayer(l_slider)))
+                jm_assign_2__hOD__cRange(l_range, l_slider, (l_min + ((((l_max - l_min)) * jr_d(jr_d(((l_x - jm_getXP_0__h__cGDGameLayer(l_slider)))))) / jr_d(jr_d(l_width)))))
+            ELSIF (jm_Value_0__h__cGDGameLayer(l_slider) # jgetf_percent__cRange(l_range)) THEN
+                jm_assign_2__hOD__cRange(l_range, l_slider, (l_min + ((((l_max - l_min)) * jr_d(jr_d(jm_Value_0__h__cGDGameLayer(l_slider)))) / 100.0D0)))
+            END
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+END m_update_6__pOODDDD_rV;
+(*jparams GDPanelControls__m_set_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDPanelControls) m_set_2__pOD_rV*(l_layer: Object; l_value: LONGREAL);
+BEGIN
+        IF jm_containsKey_1__hO__cWeakHashMap(this.f_values, l_layer) THEN
+            jm_assign_2__hOD__cObject(jm_get_1__hO__cWeakHashMap(this.f_values, l_layer), l_layer, l_value)
+        ELSE
+            jm_put_2__hOD__cWeakHashMap(this.f_pending, l_layer, l_value)
+        END
+END m_set_2__pOD_rV;
+(*jparams GDPanelControls__m_get_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDPanelControls) m_get_1__pO_rD*(l_layer: Object): LONGREAL;
+  PROCEDURE jif_N88241(): LONGREAL;
+  BEGIN
+    IF jm_containsKey_1__hO__cWeakHashMap(this.f_values, l_layer) THEN RETURN jgetf_value__cRange(jm_get_1__hO__cWeakHashMap(this.f_values, l_layer)) ELSE RETURN jm_Value_0__h__cGDGameLayer(l_layer) END
+  END jif_N88241;
+BEGIN
+        RETURN jif_N88241()
+    RETURN 0.0D0
+END m_get_1__pO_rD;
+PROCEDURE (this: GDPanelControls) m_reset_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cWeakHashMap(this.f_values)
+        jm_clear_0__h__cWeakHashMap(this.f_pending)
+END m_reset_0__p_rV;
+
+(*jclass Range extends Object*)
+(*jouter Range GDPanelControls static*)
+TYPE
+  Range* = POINTER TO RECORD (Object)
+    f_min*: LONGREAL
+    f_max*: LONGREAL
+    f_step*: LONGREAL
+    f_value*: LONGREAL
+    f_percent*: INT32
+  END
+VAR
+  Range__sinit: BOOLEAN
+PROCEDURE Range__clinit*();
+BEGIN
+    IF Range__sinit THEN RETURN END
+    Range__sinit := TRUE
+    Object__clinit()
+END Range__clinit;
+PROCEDURE Range__initFields*(this: Range);
+BEGIN
+END Range__initFields;
+PROCEDURE Range__init_3__pDDD*(this: Range; l_min: LONGREAL; l_max: LONGREAL; l_step: LONGREAL);
+BEGIN
+    Object__init_0__h(this)
+    Range__initFields(this)
+            this.f_min := l_min
+            this.f_max := l_max
+            this.f_step := l_step
+END Range__init_3__pDDD;
+PROCEDURE Range__new_3__pDDD*(l_min: LONGREAL; l_max: LONGREAL; l_step: LONGREAL): Object;
+  VAR this: Range
+BEGIN
+    Range__clinit()
+    NEW(this)
+    Range__init_3__pDDD(this, l_min, l_max, l_step)
+    RETURN this
+END Range__new_3__pDDD;
+(*jparams Range__m_assign_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: Range) m_assign_2__pOD_rV*(l_layer: Object; l_input: LONGREAL);
+  VAR
+    l_normalized: LONGREAL
+  PROCEDURE jif_N86293(): LONGREAL;
+  BEGIN
+    IF (this.f_step > jr_d(0.0D0)) THEN RETURN (this.f_min + (Math__s_round_1__hD((((l_input - this.f_min)) / this.f_step)) * this.f_step)) ELSE RETURN l_input END
+  END jif_N86293;
+  PROCEDURE jif_N86538(): INT32;
+  BEGIN
+    IF (this.f_max > this.f_min) THEN RETURN jr_l2i(Math__s_round_1__hD(((((this.f_value - this.f_min)) * jr_d(100.0D0)) / ((this.f_max - this.f_min))))) ELSE RETURN 0 END
+  END jif_N86538;
+BEGIN
+            l_normalized := jif_N86293()
+            this.f_value := Math__s_max_2__hDD(this.f_min, Math__s_min_2__hDD(this.f_max, l_normalized))
+            this.f_percent := jif_N86538()
+            jm_setValue_1__hI__cGDGameLayer(l_layer, this.f_percent)
+END m_assign_2__pOD_rV;
+

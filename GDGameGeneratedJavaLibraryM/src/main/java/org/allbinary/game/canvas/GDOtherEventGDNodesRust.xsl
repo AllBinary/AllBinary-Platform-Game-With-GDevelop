@@ -58,9 +58,9 @@
 <xsl:variable name="node21119" select="number(substring(generate-id($actions[124]),2)) - 65536"/>
 <xsl:template match="/"><xsl:choose>
 <xsl:when test="$index=0 and $partition=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/><xsl:call-template name="fragment31"/><xsl:call-template name="fragment32"/><xsl:call-template name="fragment33"/><xsl:call-template name="fragment34"/><xsl:call-template name="fragment35"/><xsl:call-template name="fragment36"/></xsl:when>
-<xsl:when test="$index=0 and $partition=1"><xsl:call-template name="fragment37"/><xsl:call-template name="fragment38"/><xsl:call-template name="fragment39"/><xsl:call-template name="fragment40"/><xsl:call-template name="fragment41"/><xsl:call-template name="fragment42"/><xsl:call-template name="fragment43"/><xsl:call-template name="fragment44"/><xsl:call-template name="fragment45"/><xsl:call-template name="fragment46"/><xsl:call-template name="fragment47"/><xsl:call-template name="fragment48"/><xsl:call-template name="fragment49"/><xsl:call-template name="fragment50"/><xsl:call-template name="fragment51"/><xsl:call-template name="fragment52"/><xsl:call-template name="fragment53"/><xsl:call-template name="fragment54"/><xsl:call-template name="fragment55"/><xsl:call-template name="fragment56"/><xsl:call-template name="fragment57"/><xsl:call-template name="fragment58"/><xsl:call-template name="fragment59"/><xsl:call-template name="fragment60"/><xsl:call-template name="fragment61"/><xsl:call-template name="fragment62"/><xsl:call-template name="fragment63"/><xsl:call-template name="fragment64"/><xsl:call-template name="fragment65"/><xsl:call-template name="fragment66"/><xsl:call-template name="fragment67"/><xsl:call-template name="fragment68"/><xsl:call-template name="fragment69"/><xsl:call-template name="fragment70"/><xsl:call-template name="fragment71"/><xsl:call-template name="fragment72"/><xsl:call-template name="fragment73"/><xsl:call-template name="fragment74"/><xsl:call-template name="fragment75"/><xsl:call-template name="fragment76"/></xsl:when>
-<xsl:when test="$index=1 and $partition=0"><xsl:call-template name="fragment77"/><xsl:call-template name="fragment78"/><xsl:call-template name="fragment79"/></xsl:when>
-<xsl:when test="$index=1 and $partition=1"><xsl:call-template name="fragment80"/><xsl:call-template name="fragment81"/></xsl:when>
+<xsl:when test="$index=0 and $partition=1"><xsl:call-template name="fragment37"/><xsl:call-template name="fragment38"/><xsl:call-template name="fragment39"/><xsl:call-template name="fragment40"/><xsl:call-template name="fragment41"/><xsl:call-template name="fragment42"/><xsl:call-template name="fragment43"/><xsl:call-template name="fragment44"/><xsl:call-template name="fragment45"/><xsl:call-template name="fragment46"/><xsl:call-template name="fragment47"/><xsl:call-template name="fragment48"/><xsl:call-template name="fragment49"/><xsl:call-template name="fragment50"/><xsl:call-template name="fragment51"/><xsl:call-template name="fragment52"/><xsl:call-template name="fragment53"/><xsl:call-template name="fragment54"/><xsl:call-template name="fragment55"/><xsl:call-template name="fragment56"/><xsl:call-template name="fragment57"/><xsl:call-template name="fragment58"/><xsl:call-template name="fragment59"/><xsl:call-template name="fragment60"/><xsl:call-template name="fragment61"/><xsl:call-template name="fragment62"/><xsl:call-template name="fragment63"/><xsl:call-template name="fragment64"/><xsl:call-template name="fragment65"/><xsl:call-template name="fragment66"/><xsl:call-template name="fragment67"/><xsl:call-template name="fragment68"/><xsl:call-template name="fragment69"/><xsl:call-template name="fragment70"/><xsl:call-template name="fragment71"/><xsl:call-template name="fragment72"/><xsl:call-template name="fragment73"/><xsl:call-template name="fragment74"/><xsl:call-template name="fragment75"/><xsl:call-template name="fragment76"/><xsl:call-template name="fragment77"/><xsl:call-template name="fragment78"/><xsl:call-template name="fragment79"/><xsl:call-template name="fragment80"/><xsl:call-template name="fragment81"/><xsl:call-template name="fragment82"/><xsl:call-template name="fragment83"/><xsl:call-template name="fragment84"/><xsl:call-template name="fragment85"/></xsl:when>
+<xsl:when test="$index=1 and $partition=0"><xsl:call-template name="fragment86"/><xsl:call-template name="fragment87"/><xsl:call-template name="fragment88"/></xsl:when>
+<xsl:when test="$index=1 and $partition=1"><xsl:call-template name="fragment89"/><xsl:call-template name="fragment90"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDOtherEventGDNodes</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -5976,6 +5976,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD21241GDNode {
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
@@ -6094,6 +6095,137 @@ pub struct GD0BuiltIn1GDNodes {
     pub NODE_</xsl:text><xsl:value-of select="$node21119"/><xsl:text>: Option&lt;Rc&lt;RefCell&lt;GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode&gt;&gt;&gt;,
     pub NODE_21267: Option&lt;Rc&lt;RefCell&lt;GD21267GDNode&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0BuiltIn1GDNodes
+impl crate::java::lang::JavaCycles::JavaTrace for GD0BuiltIn1GDNodes {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.smallIntegerSingletonFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameTickDisplayInfoSingleton, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobalsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.imageResources, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_</xsl:text><xsl:value-of select="$node17356"/><xsl:text>, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_</xsl:text><xsl:value-of select="$node17386"/><xsl:text>, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_</xsl:text><xsl:value-of select="$node17416"/><xsl:text>, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_</xsl:text><xsl:value-of select="$node17506"/><xsl:text>, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_</xsl:text><xsl:value-of select="$node17596"/><xsl:text>, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_</xsl:text><xsl:value-of select="$node17626"/><xsl:text>, visit);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment38">
+<xsl:text>        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_17658, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_17688, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_17859, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_17956, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_17979, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_18127, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_18188, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_18375, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_18397, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_18456, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_18935, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_18965, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19029, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19136, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19166, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19206, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19236, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19296, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19356, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19416, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19476, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_</xsl:text><xsl:value-of select="$node19536"/><xsl:text>, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19559, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19676, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19719, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19786, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19906, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19925, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19968, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_19987, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_20049, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_20258, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_20455, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_20497, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_20699, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_20805, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_20828, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_20877, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_21095, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_</xsl:text><xsl:value-of select="$node21119"/><xsl:text>, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.NODE_21267, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.smallIntegerSingletonFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameTickDisplayInfoSingleton);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobalsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.imageResources);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_</xsl:text><xsl:value-of select="$node17356"/><xsl:text>);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_</xsl:text><xsl:value-of select="$node17386"/><xsl:text>);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_</xsl:text><xsl:value-of select="$node17416"/><xsl:text>);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_</xsl:text><xsl:value-of select="$node17506"/><xsl:text>);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_</xsl:text><xsl:value-of select="$node17596"/><xsl:text>);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_</xsl:text><xsl:value-of select="$node17626"/><xsl:text>);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_17658);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_17688);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_17859);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_17956);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_17979);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_18127);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_18188);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_18375);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_18397);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_18456);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_18935);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_18965);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19029);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19136);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19166);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19206);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19236);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19296);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19356);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19416);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19476);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_</xsl:text><xsl:value-of select="$node19536"/><xsl:text>);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19559);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19676);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19719);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19786);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19906);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19925);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19968);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_19987);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_20049);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_20258);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_20455);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_20497);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_20699);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_20805);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_20828);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_20877);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_21095);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_</xsl:text><xsl:value-of select="$node21119"/><xsl:text>);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.NODE_21267);
+    }
+}
 
 pub static mut GD0BuiltIn1GDNodes_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -6106,7 +6238,11 @@ impl GD0BuiltIn1GDNodes {
 
     pub fn getInstance() -&gt; Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt; {
         if match (&amp;unsafe { GD0BuiltIn1GDNodes_instance.clone() }, &amp;({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
-            unsafe { *GD0BuiltIn1GDNodes_instance = crate::java::lang::JavaSelf::java_box_reference(GD0BuiltIn1GDNodes::new()) };
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment39">
+<xsl:text>            unsafe { *GD0BuiltIn1GDNodes_instance = crate::java::lang::JavaSelf::java_box_reference(GD0BuiltIn1GDNodes::new()) };
         }
         return { let java_object = (unsafe { GD0BuiltIn1GDNodes_instance.clone() }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;&gt;().expect("ClassCastException").clone() }) };
     }
@@ -6139,11 +6275,7 @@ impl GD0BuiltIn1GDNodes {
             NODE_17956: None,
             NODE_17979: None,
             NODE_18127: None,
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment38">
-<xsl:text>            NODE_18188: None,
+            NODE_18188: None,
             NODE_18375: None,
             NODE_18397: None,
             NODE_18456: None,
@@ -6196,7 +6328,7 @@ impl GD0BuiltIn1GDNodes {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        let this = Some(Rc::new(RefCell::new(Self::new_struct())));
+        let this = Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())));
         jcall!(this).NODE_</xsl:text><xsl:value-of select="$node17356"/><xsl:text> = GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone());
         jcall!(this).NODE_</xsl:text><xsl:value-of select="$node17386"/><xsl:text> = GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone());
         jcall!(this).NODE_</xsl:text><xsl:value-of select="$node17416"/><xsl:text> = GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode::new(Option::as_ref(&amp;this).expect("outer object").as_ptr(), this.clone());
@@ -6257,7 +6389,11 @@ impl GD0BuiltIn1GDNodes {
             smallIntegerSingletonFactory: None,
             gameTickDisplayInfoSingleton: None,
             gameGlobalsFactory: None,
-            gdUtil: None,
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment40">
+<xsl:text>            gdUtil: None,
             gameGlobals: None,
             gdExtensionGDNodes: None,
             gdObjectsFactory: None,
@@ -6300,11 +6436,7 @@ impl GD0BuiltIn1GDNodes {
             NODE_19968: None,
             NODE_19987: None,
             NODE_20049: None,
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment39">
-<xsl:text>            NODE_20258: None,
+            NODE_20258: None,
             NODE_20455: None,
             NODE_20497: None,
             NODE_20699: None,
@@ -6328,6 +6460,27 @@ pub struct GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -6355,7 +6508,7 @@ impl GD</xsl:text><xsl:value-of select="$node17356"/><xsl:text>GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -6413,6 +6566,31 @@ pub struct GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment41">
+<xsl:text>        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode {
@@ -6439,7 +6617,7 @@ impl GD</xsl:text><xsl:value-of select="$node17386"/><xsl:text>GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -6487,11 +6665,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD</xsl:text><xs
 
 
 //BuiltinCommonInstructions::ForEach - //nodeId=</xsl:text><xsl:value-of select="$node17416"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment40">
-<xsl:text>pub struct GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode {
+pub struct GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode {
     pub base: GDNode,
     pub nullUtil: Option&lt;Rc&lt;RefCell&lt;NullUtil&gt;&gt;&gt;,
     pub gdUtil: Option&lt;Rc&lt;RefCell&lt;GDUtil&gt;&gt;&gt;,
@@ -6501,6 +6675,27 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD</xsl:text><xs
     pub EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17416"/><xsl:text>: String,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -6529,7 +6724,7 @@ impl GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -6556,7 +6751,11 @@ impl GD</xsl:text><xsl:value-of select="$node17416"/><xsl:text>GDNode {
         pub fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool {
             { let java_arguments = (gameLayerArray.clone(),); self.base.processGDStats(java_arguments.0) };
             let mut gdGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).LeftGDGameLayerList.clone(); java_field }).clone();
-            self.processList(gdGameLayerList.clone());
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment42">
+<xsl:text>            self.processList(gdGameLayerList.clone());
             return true;
         }
         
@@ -6632,12 +6831,29 @@ pub struct GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode {
     pub gdExtensionGDNodes: Option&lt;Rc&lt;RefCell&lt;GDExtensionGDNodes&gt;&gt;&gt;,
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node17506"/><xsl:text>: String,
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment41">
-<xsl:text>    pub jouter: *mut GD0BuiltIn1GDNodes,
+    pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -6666,7 +6882,7 @@ impl GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -6677,7 +6893,11 @@ impl GD</xsl:text><xsl:value-of select="$node17506"/><xsl:text>GDNode {
         pub fn process(&amp;mut self) -&gt; bool {
             self.base.processStats();
             let mut gdGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).FireGDGameLayerList.clone(); java_field }).clone();
-            self.processList(gdGameLayerList.clone());
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment43">
+<xsl:text>            self.processList(gdGameLayerList.clone());
             return true;
         }
         
@@ -6771,6 +6991,27 @@ pub struct GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode {
@@ -6785,11 +7026,7 @@ impl GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode {
 
         // The Java constructor on the object (two-phase construction: this is registered)
         pub fn init_struct(&amp;mut self) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment42">
-<xsl:text>            let this: &amp;mut Self = self;
+            let this: &amp;mut Self = self;
             let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
         this.base.init_struct(</xsl:text><xsl:value-of select="$node17596"/><xsl:text>);
         this.nullUtil = NullUtil::getInstance();
@@ -6801,7 +7038,11 @@ impl GD</xsl:text><xsl:value-of select="$node17596"/><xsl:text>GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment44">
+<xsl:text>            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -6860,6 +7101,27 @@ pub struct GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode {
@@ -6887,7 +7149,7 @@ impl GD</xsl:text><xsl:value-of select="$node17626"/><xsl:text>GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -6939,12 +7201,37 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD</xsl:text><xs
 pub struct GD17658GDNode {
     pub base: GDNode,
     pub nullUtil: Option&lt;Rc&lt;RefCell&lt;NullUtil&gt;&gt;&gt;,
-    pub gdUtil: Option&lt;Rc&lt;RefCell&lt;GDUtil&gt;&gt;&gt;,
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment45">
+<xsl:text>    pub gdUtil: Option&lt;Rc&lt;RefCell&lt;GDUtil&gt;&gt;&gt;,
     pub gameGlobals: Option&lt;Rc&lt;RefCell&lt;GDGameGlobals&gt;&gt;&gt;,
     pub gdExtensionGDNodes: Option&lt;Rc&lt;RefCell&lt;GDExtensionGDNodes&gt;&gt;&gt;,
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD17658GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD17658GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -6964,11 +7251,7 @@ impl GD17658GDNode {
             let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
         this.base.init_struct(17658);
         this.nullUtil = NullUtil::getInstance();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment43">
-<xsl:text>        this.gdUtil = GDUtil::getInstance();
+        this.gdUtil = GDUtil::getInstance();
         this.gameGlobals = GDGameGlobals::getInstance();
         this.gdExtensionGDNodes = GDExtensionGDNodes::getInstance();
         this.globals = GD0SpecialAnimationGlobals::getInstance();
@@ -6976,7 +7259,7 @@ impl GD17658GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7035,6 +7318,27 @@ pub struct GD17688GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD17688GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD17688GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD17688GDNode {
@@ -7062,7 +7366,7 @@ impl GD17688GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7074,7 +7378,11 @@ impl GD17688GDNode {
             let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD17688GDNode GDNode ");
-            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment46">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD17688GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
@@ -7122,6 +7430,27 @@ pub struct GD17859GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD17859GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD17859GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD17859GDNode {
@@ -7149,7 +7478,7 @@ impl GD17859GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7158,11 +7487,7 @@ impl GD17859GDNode {
 
         // throws Exception
         pub fn process(&amp;mut self) -&gt; bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment44">
-<xsl:text>            self.base.processStats();
+            self.base.processStats();
             let mut gdGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).BackgroundGDGameLayerList.clone(); java_field }).clone();
             self.processList(gdGameLayerList.clone());
             return true;
@@ -7209,7 +7534,11 @@ impl GD17859GDNode {
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD17859GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD17859GDNode GDNode ");
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment47">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD17859GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
         this
@@ -7259,6 +7588,27 @@ pub struct GD17956GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD17956GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD17956GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD17956GDNode {
@@ -7286,7 +7636,7 @@ impl GD17956GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7316,11 +7666,7 @@ impl GD17956GDNode {
         // throws Exception
         pub fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool {
             { let java_arguments = (motionGestureEvent.clone(),); self.base.processMotionStats(java_arguments.0) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment45">
-<xsl:text>            if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_17961.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone()) {
+            if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_17961.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone()) {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_17979.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
             }
             return true;
@@ -7356,7 +7702,11 @@ impl GD17956GDNode {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD17956GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-        }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment48">
+<xsl:text>        }
         this
     }
 
@@ -7408,6 +7758,29 @@ pub struct GD17979GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD17979GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD17979GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD17979GDNode {
@@ -7436,7 +7809,7 @@ impl GD17979GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7450,7 +7823,7 @@ impl GD17979GDNode {
             while jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_17981.clone(); java_field })) as usize]).process() {
                 self.iterationTotal += 1;
                 if self.iterationTotal % 10000_i64 == 0_i64 {
-                    jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", self.EVENT_AS_STRING_17979, ({ let java_field = jcall!(self.gdStrings).LONG_RUNNING_WHILE_LOOP.clone(); java_field })), { match (self.iterationTotal).clone() { Some(java_reference) =&gt; java_reference.borrow_mut().toString(), None =&gt; String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
+                    jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", self.EVENT_AS_STRING_17979, ({ let java_field = jcall!(self.gdStrings).LONG_RUNNING_WHILE_LOOP.clone(); java_field })), self.iterationTotal), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
                 }
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>.clone(); java_field })) as usize]).processCreate();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18027.clone(); java_field })) as usize]).process();
@@ -7473,12 +7846,8 @@ impl GD17979GDNode {
             while jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_17981.clone(); java_field })) as usize]).processIndex(index3.clone()) {
                 self.iterationTotal += 1;
                 if self.iterationTotal % 10000_i64 == 0_i64 {
-                    jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", self.EVENT_AS_STRING_17979, ({ let java_field = jcall!(self.gdStrings).LONG_RUNNING_WHILE_LOOP.clone(); java_field })), { match (self.iterationTotal).clone() { Some(java_reference) =&gt; java_reference.borrow_mut().toString(), None =&gt; String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment46">
-<xsl:text>                }
+                    jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", self.EVENT_AS_STRING_17979, ({ let java_field = jcall!(self.gdStrings).LONG_RUNNING_WHILE_LOOP.clone(); java_field })), self.iterationTotal), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
+                }
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>.clone(); java_field })) as usize]).processCreate();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18027.clone(); java_field })) as usize]).processIndex(index3.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18045.clone(); java_field })) as usize]).processCreate();
@@ -7486,7 +7855,11 @@ impl GD17979GDNode {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18085.clone(); java_field })) as usize]).processCreate();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18107.clone(); java_field })) as usize]).processIndex(index3.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>.clone(); java_field })) as usize]).processEnd();
-                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18045.clone(); java_field })) as usize]).processEnd();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment49">
+<xsl:text>                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18045.clone(); java_field })) as usize]).processEnd();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18085.clone(); java_field })) as usize]).processEnd();
             }
             return true;
@@ -7500,7 +7873,7 @@ impl GD17979GDNode {
             while jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_17981.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone()) {
                 self.iterationTotal += 1;
                 if self.iterationTotal % 10000_i64 == 0_i64 {
-                    jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", self.EVENT_AS_STRING_17979, ({ let java_field = jcall!(self.gdStrings).LONG_RUNNING_WHILE_LOOP.clone(); java_field })), { match (self.iterationTotal).clone() { Some(java_reference) =&gt; java_reference.borrow_mut().toString(), None =&gt; String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
+                    jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", self.EVENT_AS_STRING_17979, ({ let java_field = jcall!(self.gdStrings).LONG_RUNNING_WHILE_LOOP.clone(); java_field })), self.iterationTotal), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
                 }
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>.clone(); java_field })) as usize]).processCreate();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18027.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
@@ -7523,7 +7896,7 @@ impl GD17979GDNode {
             while jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_17981.clone(); java_field })) as usize]).processGD(gameLayerArray.clone()) {
                 self.iterationTotal += 1;
                 if self.iterationTotal % 10000_i64 == 0_i64 {
-                    jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", self.EVENT_AS_STRING_17979, ({ let java_field = jcall!(self.gdStrings).LONG_RUNNING_WHILE_LOOP.clone(); java_field })), { match (self.iterationTotal).clone() { Some(java_reference) =&gt; java_reference.borrow_mut().toString(), None =&gt; String::from("null") } }), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
+                    jcall!(self.logUtil).putF(format!("{}{}", format!("{}{}", self.EVENT_AS_STRING_17979, ({ let java_field = jcall!(self.gdStrings).LONG_RUNNING_WHILE_LOOP.clone(); java_field })), self.iterationTotal), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
                 }
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node18005"/><xsl:text>.clone(); java_field })) as usize]).processGD(({ let java_field = jcall!(self.gameGlobals).tempGameLayerArray.clone(); java_field }).clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18027.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
@@ -7582,11 +7955,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD17979GDNode {
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processIndex(&amp;mut self, mut index3: i32) -&gt; bool { Self::processIndex(self, index3) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment47">
-<xsl:text>    fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
+    fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
 }
 
 
@@ -7601,6 +7970,31 @@ pub struct GD18127GDNode {
     pub EVENT_AS_STRING_18127: String,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD18127GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD18127GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment50">
+<xsl:text>        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -7629,7 +8023,7 @@ impl GD18127GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7744,6 +8138,31 @@ pub struct GD18188GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD18188GDNode
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment51">
+<xsl:text>impl crate::java::lang::JavaCycles::JavaTrace for GD18188GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD18188GDNode {
@@ -7752,11 +8171,7 @@ impl GD18188GDNode {
         pub fn new_struct(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Self {
             let mut java_value = Self::default_struct();
             java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment48">
-<xsl:text>            java_value.init_struct();
+            java_value.init_struct();
             java_value
         }
 
@@ -7775,7 +8190,7 @@ impl GD18188GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7875,6 +8290,27 @@ pub struct GD18375GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD18375GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD18375GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD18375GDNode {
@@ -7889,7 +8325,11 @@ impl GD18375GDNode {
 
         // The Java constructor on the object (two-phase construction: this is registered)
         pub fn init_struct(&amp;mut self) {
-            let this: &amp;mut Self = self;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment52">
+<xsl:text>            let this: &amp;mut Self = self;
             let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
         this.base.init_struct(18375);
         this.nullUtil = NullUtil::getInstance();
@@ -7902,7 +8342,7 @@ impl GD18375GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7933,11 +8373,7 @@ impl GD18375GDNode {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18711.clone(); java_field })) as usize]).processIndex(index3.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18890.clone(); java_field })) as usize]).processIndex(index3.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18965.clone(); java_field })) as usize]).processIndex(index3.clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment49">
-<xsl:text>                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19166.clone(); java_field })) as usize]).processIndex(index3.clone());
+                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19166.clone(); java_field })) as usize]).processIndex(index3.clone());
             }
             return true;
         }
@@ -8011,7 +8447,11 @@ impl GD18375GDNode {
             gdUtil: None,
             gameGlobals: None,
             gdExtensionGDNodes: None,
-            globals: None,
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment53">
+<xsl:text>            globals: None,
             EVENT_AS_STRING_18375: String::new(),
         }
     }
@@ -8047,6 +8487,27 @@ pub struct GD18397GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD18397GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD18397GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD18397GDNode {
@@ -8074,13 +8535,9 @@ impl GD18397GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment50">
-<xsl:text>            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
         }
         
@@ -8136,7 +8593,11 @@ impl GD18397GDNode {
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD18397GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD18397GDNode GDNode ");
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment54">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD18397GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
         this
@@ -8186,6 +8647,27 @@ pub struct GD18456GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD18456GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD18456GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD18456GDNode {
@@ -8213,7 +8695,7 @@ impl GD18456GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8234,11 +8716,7 @@ impl GD18456GDNode {
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18461.clone(); java_field })) as usize]).processIndex(index3.clone());
             return true;
         }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment51">
-<xsl:text>        
+        
 
         // throws Exception
         pub fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool {
@@ -8301,7 +8779,11 @@ impl std::ops::DerefMut for GD18456GDNode {
 
 impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD18456GDNode {
     fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
-    fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment55">
+<xsl:text>    fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processReleased(&amp;mut self) -&gt; bool { Self::processReleased(self) }
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
@@ -8320,6 +8802,27 @@ pub struct GD18935GDNode {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD18935GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD18935GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -8347,7 +8850,7 @@ impl GD18935GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8406,6 +8909,27 @@ pub struct GD18965GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD18965GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD18965GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD18965GDNode {
@@ -8422,11 +8946,7 @@ impl GD18965GDNode {
         pub fn init_struct(&amp;mut self) {
             let this: &amp;mut Self = self;
             let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment52">
-<xsl:text>        this.base.init_struct(18965);
+        this.base.init_struct(18965);
         this.nullUtil = NullUtil::getInstance();
         this.gdUtil = GDUtil::getInstance();
         this.gameGlobals = GDGameGlobals::getInstance();
@@ -8434,10 +8954,14 @@ impl GD18965GDNode {
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.EVENT_AS_STRING_18965 = String::from("Event - nodeId=N84501 - 18965 position=6 totalRecursions=1 type=BuiltinCommonInstructions::ForEach disable=");
             // super(...) is in the struct literal above
-        }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment56">
+<xsl:text>        }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8545,13 +9069,34 @@ pub struct GD19029GDNode {
     pub gameGlobals: Option&lt;Rc&lt;RefCell&lt;GDGameGlobals&gt;&gt;&gt;,
     pub gdExtensionGDNodes: Option&lt;Rc&lt;RefCell&lt;GDExtensionGDNodes&gt;&gt;&gt;,
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
+    pub EVENT_AS_STRING_19029: String,
+    pub jouter: *mut GD0BuiltIn1GDNodes,
+    pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19029GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19029GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment53">
-<xsl:text>    pub EVENT_AS_STRING_19029: String,
-    pub jouter: *mut GD0BuiltIn1GDNodes,
-    pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+<xsl:template name="fragment57">
+<xsl:text>        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -8580,7 +9125,7 @@ impl GD19029GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8695,6 +9240,31 @@ pub struct GD19136GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19136GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19136GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment58">
+<xsl:text>        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD19136GDNode {
@@ -8721,7 +9291,7 @@ impl GD19136GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8730,11 +9300,7 @@ impl GD19136GDNode {
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)
     pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
         if let Some(reference) = &amp;this {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment54">
-<xsl:text>            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD19136GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
@@ -8784,6 +9350,27 @@ pub struct GD19166GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19166GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19166GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD19166GDNode {
@@ -8811,7 +9398,7 @@ impl GD19166GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8842,7 +9429,11 @@ impl GD19166GDNode {
         pub fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool {
             { let java_arguments = (motionGestureEvent.clone(),); self.base.processMotionStats(java_arguments.0) };
             if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19171.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone()) {
-                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19190.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment59">
+<xsl:text>                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19190.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
             }
             return true;
         }
@@ -8910,11 +9501,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD19166GDNode {
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processReleased(&amp;mut self) -&gt; bool { Self::processReleased(self) }
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment55">
-<xsl:text>    fn processIndex(&amp;mut self, mut index3: i32) -&gt; bool { Self::processIndex(self, index3) }
+    fn processIndex(&amp;mut self, mut index3: i32) -&gt; bool { Self::processIndex(self, index3) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
 }
 
@@ -8929,6 +9516,27 @@ pub struct GD19206GDNode {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19206GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19206GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -8956,7 +9564,7 @@ impl GD19206GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8992,7 +9600,11 @@ impl GD19206GDNode {
 impl std::ops::Deref for GD19206GDNode {
     type Target = GDNode;
     fn deref(&amp;self) -&gt; &amp;Self::Target { &amp;self.base }
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment60">
+<xsl:text>}
 impl std::ops::DerefMut for GD19206GDNode {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
@@ -9014,6 +9626,27 @@ pub struct GD19236GDNode {
     pub EVENT_AS_STRING_19236: String,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19236GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19236GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -9042,7 +9675,7 @@ impl GD19236GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -9090,11 +9723,7 @@ impl GD19236GDNode {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19277.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
             }
             return true;
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment56">
-<xsl:text>        }
+        }
         
 
         // throws Exception
@@ -9141,7 +9770,11 @@ impl std::ops::Deref for GD19236GDNode {
     fn deref(&amp;self) -&gt; &amp;Self::Target { &amp;self.base }
 }
 impl std::ops::DerefMut for GD19236GDNode {
-    fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment61">
+<xsl:text>    fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
 impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD19236GDNode {
@@ -9166,6 +9799,27 @@ pub struct GD19296GDNode {
     pub EVENT_AS_STRING_19296: String,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19296GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19296GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -9194,7 +9848,7 @@ impl GD19296GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -9260,16 +9914,16 @@ impl GD19296GDNode {
     pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
         if let Some(reference) = &amp;this {
             let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment57">
-<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
+            crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD19296GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD19296GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-        }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment62">
+<xsl:text>        }
         this
     }
 
@@ -9319,6 +9973,27 @@ pub struct GD19356GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19356GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19356GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD19356GDNode {
@@ -9346,7 +10021,7 @@ impl GD19356GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -9415,13 +10090,13 @@ impl GD19356GDNode {
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD19356GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD19356GDNode GDNode ");
-            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment58">
-<xsl:text>        }
+<xsl:template name="fragment63">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD19356GDNode GDNode ");
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
+        }
         this
     }
 
@@ -9471,6 +10146,27 @@ pub struct GD19416GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19416GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19416GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD19416GDNode {
@@ -9498,7 +10194,7 @@ impl GD19416GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -9563,7 +10259,11 @@ impl GD19416GDNode {
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)
     pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
         if let Some(reference) = &amp;this {
-            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment64">
+<xsl:text>            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD19416GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
@@ -9599,11 +10299,7 @@ impl std::ops::DerefMut for GD19416GDNode {
 impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD19416GDNode {
     fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
     fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment59">
-<xsl:text>    fn process(&amp;mut self) -&gt; bool { Self::process(self) }
+    fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processReleased(&amp;mut self) -&gt; bool { Self::processReleased(self) }
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processIndex(&amp;mut self, mut index3: i32) -&gt; bool { Self::processIndex(self, index3) }
@@ -9622,6 +10318,27 @@ pub struct GD19476GDNode {
     pub EVENT_AS_STRING_19476: String,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19476GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19476GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -9650,7 +10367,7 @@ impl GD19476GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -9705,7 +10422,11 @@ impl GD19476GDNode {
         pub fn processReleased(&amp;mut self) -&gt; bool {
             self.base.processReleasedStats();
             if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19481.clone(); java_field })) as usize]).processReleased() {
-                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19499.clone(); java_field })) as usize]).processReleased();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment65">
+<xsl:text>                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19499.clone(); java_field })) as usize]).processReleased();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19517.clone(); java_field })) as usize]).processReleased();
                 return true;
             }
@@ -9762,11 +10483,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD19476GDNode {
 //BuiltinCommonInstructions::Group - //nodeId=</xsl:text><xsl:value-of select="$node19536"/><xsl:text> - //BuiltinCommonInstructions - //Event - //repeatExpression=
 pub struct GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode {
     pub base: GDNode,
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment60">
-<xsl:text>    pub nullUtil: Option&lt;Rc&lt;RefCell&lt;NullUtil&gt;&gt;&gt;,
+    pub nullUtil: Option&lt;Rc&lt;RefCell&lt;NullUtil&gt;&gt;&gt;,
     pub gdUtil: Option&lt;Rc&lt;RefCell&lt;GDUtil&gt;&gt;&gt;,
     pub gameGlobals: Option&lt;Rc&lt;RefCell&lt;GDGameGlobals&gt;&gt;&gt;,
     pub gdExtensionGDNodes: Option&lt;Rc&lt;RefCell&lt;GDExtensionGDNodes&gt;&gt;&gt;,
@@ -9774,6 +10491,27 @@ pub struct GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode {
     pub EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node19536"/><xsl:text>: String,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -9802,7 +10540,7 @@ impl GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -9851,7 +10589,11 @@ impl GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode {
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD</xsl:text><xsl:value-of select="$node19536"/><xsl:text>GDNode GDNode ");
-            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment66">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
         this
     }
@@ -9902,6 +10644,27 @@ pub struct GD19559GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19559GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19559GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD19559GDNode {
@@ -9929,7 +10692,7 @@ impl GD19559GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -9955,11 +10718,7 @@ impl GD19559GDNode {
             { let java_arguments = (motionGestureEvent.clone(),); self.base.processMotionStats(java_arguments.0) };
             if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19564.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone()) {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19578.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment61">
-<xsl:text>                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19592.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
+                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19592.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19606.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19620.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19634.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
@@ -9981,7 +10740,11 @@ impl GD19559GDNode {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19620.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19634.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19652.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
-                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19719.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment67">
+<xsl:text>                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19719.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19786.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
             }
             return true;
@@ -10064,6 +10827,27 @@ pub struct GD19676GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19676GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19676GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD19676GDNode {
@@ -10091,13 +10875,9 @@ impl GD19676GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment62">
-<xsl:text>            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
         }
         
@@ -10124,7 +10904,11 @@ impl GD19676GDNode {
 
         // throws Exception
         pub fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool {
-            { let java_arguments = (motionGestureEvent.clone(),); self.base.processMotionStats(java_arguments.0) };
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment68">
+<xsl:text>            { let java_arguments = (motionGestureEvent.clone(),); self.base.processMotionStats(java_arguments.0) };
             if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19681.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone()) {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19699.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
             }
@@ -10211,6 +10995,27 @@ pub struct GD19719GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19719GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19719GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD19719GDNode {
@@ -10238,7 +11043,7 @@ impl GD19719GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -10272,13 +11077,13 @@ impl GD19719GDNode {
         // throws Exception
         pub fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool {
             { let java_arguments = (gameLayerArray.clone(),); self.base.processGDStats(java_arguments.0) };
-            if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19724.clone(); java_field })) as usize]).processGD(gameLayerArray.clone()) {
-                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19743.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment63">
-<xsl:text>            }
+<xsl:template name="fragment69">
+<xsl:text>            if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19724.clone(); java_field })) as usize]).processGD(gameLayerArray.clone()) {
+                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19743.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
+            }
             return true;
         }
         
@@ -10352,6 +11157,27 @@ pub struct GD19786GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19786GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19786GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD19786GDNode {
@@ -10379,7 +11205,7 @@ impl GD19786GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -10425,7 +11251,11 @@ impl GD19786GDNode {
             self.base.processReleasedStats();
             if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19791.clone(); java_field })) as usize]).processReleased() {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19810.clone(); java_field })) as usize]).processReleased();
-                return true;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment70">
+<xsl:text>                return true;
             }
             return false;
         }
@@ -10459,11 +11289,7 @@ impl GD19786GDNode {
     }
 }
 impl std::ops::Deref for GD19786GDNode {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment64">
-<xsl:text>    type Target = GDNode;
+    type Target = GDNode;
     fn deref(&amp;self) -&gt; &amp;Self::Target { &amp;self.base }
 }
 impl std::ops::DerefMut for GD19786GDNode {
@@ -10493,6 +11319,27 @@ pub struct GD19906GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19906GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19906GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD19906GDNode {
@@ -10520,7 +11367,7 @@ impl GD19906GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -10578,7 +11425,11 @@ impl GD19906GDNode {
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD19906GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD19906GDNode GDNode ");
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment71">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD19906GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
         this
@@ -10630,6 +11481,27 @@ pub struct GD19925GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19925GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19925GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD19925GDNode {
@@ -10646,11 +11518,7 @@ impl GD19925GDNode {
         pub fn init_struct(&amp;mut self) {
             let this: &amp;mut Self = self;
             let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment65">
-<xsl:text>        this.base.init_struct(19925);
+        this.base.init_struct(19925);
         this.nullUtil = NullUtil::getInstance();
         this.gdUtil = GDUtil::getInstance();
         this.gameGlobals = GDGameGlobals::getInstance();
@@ -10661,7 +11529,7 @@ impl GD19925GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -10726,7 +11594,11 @@ impl GD19925GDNode {
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD19925GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD19925GDNode GDNode ");
-            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment72">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
         this
     }
@@ -10777,6 +11649,27 @@ pub struct GD19968GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19968GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19968GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD19968GDNode {
@@ -10804,7 +11697,7 @@ impl GD19968GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -10829,11 +11722,7 @@ impl GD19968GDNode {
         pub fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool {
             { let java_arguments = (motionGestureEvent.clone(),); self.base.processMotionStats(java_arguments.0) };
             if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19973.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone()) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment66">
-<xsl:text>                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19987.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
+                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19987.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
             }
             return true;
         }
@@ -10890,7 +11779,11 @@ impl GD19968GDNode {
 impl std::ops::Deref for GD19968GDNode {
     type Target = GDNode;
     fn deref(&amp;self) -&gt; &amp;Self::Target { &amp;self.base }
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment73">
+<xsl:text>}
 impl std::ops::DerefMut for GD19968GDNode {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
@@ -10917,6 +11810,27 @@ pub struct GD19987GDNode {
     pub EVENT_AS_STRING_19987: String,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD19987GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD19987GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -10945,7 +11859,7 @@ impl GD19987GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -11007,11 +11921,7 @@ impl GD19987GDNode {
         if let Some(reference) = &amp;this {
             let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment67">
-<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD19987GDNode GDNode ");
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD19987GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD19987GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
@@ -11043,7 +11953,11 @@ impl std::ops::DerefMut for GD19987GDNode {
 }
 
 impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD19987GDNode {
-    fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment74">
+<xsl:text>    fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
     fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processReleased(&amp;mut self) -&gt; bool { Self::processReleased(self) }
@@ -11064,6 +11978,27 @@ pub struct GD20049GDNode {
     pub EVENT_AS_STRING_20049: String,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD20049GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD20049GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -11092,7 +12027,7 @@ impl GD20049GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -11168,7 +12103,7 @@ impl GD20049GDNode {
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment68">
+<xsl:template name="fragment75">
 <xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD20049GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
@@ -11221,6 +12156,27 @@ pub struct GD20258GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD20258GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD20258GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD20258GDNode {
@@ -11248,7 +12204,7 @@ impl GD20258GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -11297,7 +12253,11 @@ impl GD20258GDNode {
         // throws Exception
         pub fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool {
             { let java_arguments = (gameLayerArray.clone(),); self.base.processGDStats(java_arguments.0) };
-            if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20263.clone(); java_field })) as usize]).processGD(gameLayerArray.clone()) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment76">
+<xsl:text>            if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20263.clone(); java_field })) as usize]).processGD(gameLayerArray.clone()) {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20282.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20296.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
@@ -11313,11 +12273,7 @@ impl GD20258GDNode {
             if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20263.clone(); java_field })) as usize]).processReleased() {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20282.clone(); java_field })) as usize]).processReleased();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20296.clone(); java_field })) as usize]).processReleased();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment69">
-<xsl:text>                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>.clone(); java_field })) as usize]).processReleased();
+                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node20310"/><xsl:text>.clone(); java_field })) as usize]).processReleased();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20328.clone(); java_field })) as usize]).processReleased();
                 return true;
             }
@@ -11383,6 +12339,27 @@ pub struct GD20455GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD20455GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD20455GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD20455GDNode {
@@ -11410,7 +12387,7 @@ impl GD20455GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -11439,7 +12416,11 @@ impl GD20455GDNode {
 
         // throws Exception
         pub fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool {
-            { let java_arguments = (motionGestureEvent.clone(),); self.base.processMotionStats(java_arguments.0) };
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment77">
+<xsl:text>            { let java_arguments = (motionGestureEvent.clone(),); self.base.processMotionStats(java_arguments.0) };
             if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20460.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone()) {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20478.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
             }
@@ -11476,11 +12457,7 @@ impl GD20455GDNode {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD20455GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment70">
-<xsl:text>        }
+        }
         this
     }
 
@@ -11530,6 +12507,27 @@ pub struct GD20497GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD20497GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD20497GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD20497GDNode {
@@ -11557,7 +12555,7 @@ impl GD20497GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -11601,7 +12599,11 @@ impl GD20497GDNode {
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)
     pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
         if let Some(reference) = &amp;this {
-            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment78">
+<xsl:text>            let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD20497GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
@@ -11657,6 +12659,27 @@ pub struct GD20699GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD20699GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD20699GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD20699GDNode {
@@ -11684,11 +12707,7 @@ impl GD20699GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment71">
-<xsl:text>            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -11767,7 +12786,11 @@ impl std::ops::DerefMut for GD20699GDNode {
 
 impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD20699GDNode {
     fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
-    fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment79">
+<xsl:text>    fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processReleased(&amp;mut self) -&gt; bool { Self::processReleased(self) }
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
@@ -11787,6 +12810,27 @@ pub struct GD20805GDNode {
     pub EVENT_AS_STRING_20805: String,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD20805GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD20805GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -11815,7 +12859,7 @@ impl GD20805GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -11856,11 +12900,7 @@ impl GD20805GDNode {
                 UFOGDGameLayer = { let java_value = ({ let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) }).clone(); java_value };
                 jcall!(self.gameGlobals).tempGameLayerArray[(15) as usize] = UFOGDGameLayer.clone();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20810.clone(); java_field })) as usize]).processGD(({ let java_field = jcall!(self.gameGlobals).tempGameLayerArray.clone(); java_field }).clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment72">
-<xsl:text>                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20828.clone(); java_field })) as usize]).processGD(({ let java_field = jcall!(self.gameGlobals).tempGameLayerArray.clone(); java_field }).clone());
+                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20828.clone(); java_field })) as usize]).processGD(({ let java_field = jcall!(self.gameGlobals).tempGameLayerArray.clone(); java_field }).clone());
                 if initialSize &gt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) } {
                     index -= 1;
                 }
@@ -11890,7 +12930,11 @@ impl GD20805GDNode {
             nullUtil: None,
             gdUtil: None,
             gameGlobals: None,
-            gdExtensionGDNodes: None,
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment80">
+<xsl:text>            gdExtensionGDNodes: None,
             globals: None,
             EVENT_AS_STRING_20805: String::new(),
         }
@@ -11925,6 +12969,27 @@ pub struct GD20828GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD20828GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD20828GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD20828GDNode {
@@ -11952,7 +13017,7 @@ impl GD20828GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -12023,11 +13088,7 @@ impl GD20828GDNode {
     }
 
     // The object before its constructor runs (two-phase construction, see new)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment73">
-<xsl:text>    pub fn default_struct() -&gt; Self {
+    pub fn default_struct() -&gt; Self {
         Self {
             base: GDNode::default_struct(),
             jouter: std::ptr::null_mut(),
@@ -12047,7 +13108,11 @@ impl std::ops::Deref for GD20828GDNode {
 }
 impl std::ops::DerefMut for GD20828GDNode {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment81">
+<xsl:text>}
 
 impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD20828GDNode {
     fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
@@ -12071,6 +13136,27 @@ pub struct GD20877GDNode {
     pub EVENT_AS_STRING_20877: String,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD20877GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD20877GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -12099,7 +13185,7 @@ impl GD20877GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -12155,7 +13241,11 @@ impl GD20877GDNode {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20901.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20915.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20929.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
-                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20947.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment82">
+<xsl:text>                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20947.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20965.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
             }
             return true;
@@ -12168,11 +13258,7 @@ impl GD20877GDNode {
             if jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20882.clone(); java_field })) as usize]).processReleased() {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20901.clone(); java_field })) as usize]).processReleased();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20915.clone(); java_field })) as usize]).processReleased();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment74">
-<xsl:text>                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20929.clone(); java_field })) as usize]).processReleased();
+                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20929.clone(); java_field })) as usize]).processReleased();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20947.clone(); java_field })) as usize]).processReleased();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20965.clone(); java_field })) as usize]).processReleased();
                 return true;
@@ -12239,6 +13325,27 @@ pub struct GD21095GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD21095GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD21095GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD21095GDNode {
@@ -12266,7 +13373,7 @@ impl GD21095GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -12301,7 +13408,11 @@ impl GD21095GDNode {
         pub fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool {
             { let java_arguments = (gameLayerArray.clone(),); self.base.processGDStats(java_arguments.0) };
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_21100.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
-            return true;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment83">
+<xsl:text>            return true;
         }
         
 
@@ -12350,11 +13461,7 @@ impl std::ops::DerefMut for GD21095GDNode {
 
 impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD21095GDNode {
     fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment75">
-<xsl:text>    fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
+    fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processReleased(&amp;mut self) -&gt; bool { Self::processReleased(self) }
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
@@ -12374,6 +13481,27 @@ pub struct GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode {
     pub EVENT_AS_STRING_</xsl:text><xsl:value-of select="$node21119"/><xsl:text>: String,
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -12402,7 +13530,7 @@ impl GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -12452,7 +13580,11 @@ impl GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD</xsl:text><xsl:value-of select="$node21119"/><xsl:text>GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-        }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment84">
+<xsl:text>        }
         this
     }
 
@@ -12502,6 +13634,27 @@ pub struct GD21267GDNode {
     pub jouter: *mut GD0BuiltIn1GDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD21267GDNode
+impl crate::java::lang::JavaCycles::JavaTrace for GD21267GDNode {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD21267GDNode {
@@ -12529,13 +13682,9 @@ impl GD21267GDNode {
         }
 
         pub fn new(jouter: *mut GD0BuiltIn1GDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0BuiltIn1GDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment76">
-<xsl:text>            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
         }
         
@@ -12599,7 +13748,11 @@ impl GD21267GDNode {
 
     // The object before its constructor runs (two-phase construction, see new)
     pub fn default_struct() -&gt; Self {
-        Self {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment85">
+<xsl:text>        Self {
             base: GDNode::default_struct(),
             jouter: std::ptr::null_mut(),
             jouter_rc: None,
@@ -12634,7 +13787,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD21267GDNode {
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment77">
+<xsl:template name="fragment86">
 <xsl:text>// Generated Code Do Not Modify
 // package org.allbinary.game.canvas.node.builtin
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
@@ -12839,7 +13992,7 @@ impl GD22250GDNode {
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment78">
+<xsl:template name="fragment87">
 <xsl:text>                jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_22284.clone(); java_field })) as usize]).process();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_22302.clone(); java_field })) as usize]).process();
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_22320.clone(); java_field })) as usize]).process();
@@ -12980,7 +14133,7 @@ impl GD22424GDNode {
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment79">
+<xsl:template name="fragment88">
 <xsl:text>        pub fn init_struct(&amp;mut self) {
             let this: &amp;mut Self = self;
             let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
@@ -13093,10 +14246,11 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD22424GDNode {
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment80">
+<xsl:template name="fragment89">
 <xsl:text>// Generated Code Do Not Modify
 // package org.allbinary.game.canvas.node.builtin
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, unused, unused_mut, static_mut_refs, arithmetic_overflow, overflowing_literals)]
@@ -13299,7 +14453,7 @@ impl GD22357GDNode {
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment81">
+<xsl:template name="fragment90">
 <xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD22357GDNode GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
@@ -13470,6 +14624,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD22387GDNode {
     fn processIndex(&amp;mut self, mut index3: i32) -&gt; bool { Self::processIndex(self, index3) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
 }
+
 
 
 </xsl:text>

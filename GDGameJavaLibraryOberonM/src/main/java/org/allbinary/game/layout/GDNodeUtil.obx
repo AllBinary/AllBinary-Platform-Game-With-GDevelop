@@ -1,0 +1,54 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDNodeUtil extends Object*)
+TYPE
+  GDNodeUtil* = POINTER TO RECORD (Object)
+    f_NULL_GDNODE*: Object
+    f_gdNodesList*: Object
+  END
+VAR
+  GDNodeUtil__sinit: BOOLEAN
+  GDNodeUtil__sv_instance*: Object
+PROCEDURE GDNodeUtil__sget_instance*(): Object; BEGIN GDNodeUtil__clinit(); RETURN GDNodeUtil__sv_instance END GDNodeUtil__sget_instance;
+PROCEDURE GDNodeUtil__sset_instance*(v: Object): Object; BEGIN GDNodeUtil__clinit(); GDNodeUtil__sv_instance := v; RETURN v END GDNodeUtil__sset_instance;
+PROCEDURE GDNodeUtil__clinit*();
+BEGIN
+    IF GDNodeUtil__sinit THEN RETURN END
+    GDNodeUtil__sinit := TRUE
+    Object__clinit()
+    GDNodeUtil__sv_instance := GDNodeUtil__new_0__h()
+END GDNodeUtil__clinit;
+PROCEDURE GDNodeUtil__initFields*(this: GDNodeUtil);
+BEGIN
+    this.f_NULL_GDNODE := GDNode__new_1__hI(Integer__sget_MIN_VALUE())
+    this.f_gdNodesList := BasicArrayListD__new_0__h()
+END GDNodeUtil__initFields;
+PROCEDURE GDNodeUtil__init_0__p*(this: GDNodeUtil);
+BEGIN
+    Object__init_0__h(this)
+    GDNodeUtil__initFields(this)
+END GDNodeUtil__init_0__p;
+PROCEDURE GDNodeUtil__new_0__p*(): Object;
+  VAR this: GDNodeUtil
+BEGIN
+    GDNodeUtil__clinit()
+    NEW(this)
+    GDNodeUtil__init_0__p(this)
+    RETURN this
+END GDNodeUtil__new_0__p;
+PROCEDURE GDNodeUtil__s_getInstance_0__p*(): Object;
+BEGIN
+    GDNodeUtil__clinit()
+        RETURN GDNodeUtil__sget_instance()
+    RETURN NIL
+END GDNodeUtil__s_getInstance_0__p;
+PROCEDURE (this: GDNodeUtil) m_getOrCreateInstance_1__pI_rO*(l_index: INT32): Object;
+BEGIN
+        WHILE (l_index > (jm_size_0__h__cBasicArrayList(this.f_gdNodesList) - 1)) DO
+            jm_add_1__hO__cBasicArrayList(this.f_gdNodesList, GDNodes__new_0__h())
+        END
+        RETURN jcast_GDNodes(jm_get_1__hI__cBasicArrayList(this.f_gdNodesList, l_index))
+    RETURN NIL
+END m_getOrCreateInstance_1__pI_rO;
+

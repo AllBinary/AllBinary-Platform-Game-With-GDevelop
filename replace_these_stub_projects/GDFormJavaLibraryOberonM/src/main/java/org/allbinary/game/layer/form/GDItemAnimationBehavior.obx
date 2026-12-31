@@ -1,0 +1,67 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.form*)
+
+(*jclass GDItemAnimationBehavior extends GDAnimationBehaviorBase*)
+TYPE
+  GDItemAnimationBehavior* = POINTER TO RECORD (GDAnimationBehaviorBase)
+    f_gameKeyFactory*: Object
+    f_hasFocus*: BOOLEAN
+  END
+VAR
+  GDItemAnimationBehavior__sinit: BOOLEAN
+PROCEDURE GDItemAnimationBehavior__clinit*();
+BEGIN
+    IF GDItemAnimationBehavior__sinit THEN RETURN END
+    GDItemAnimationBehavior__sinit := TRUE
+    GDAnimationBehaviorBase__clinit()
+END GDItemAnimationBehavior__clinit;
+PROCEDURE GDItemAnimationBehavior__initFields*(this: GDItemAnimationBehavior);
+BEGIN
+    this.f_gameKeyFactory := GameKeyFactory__s_getInstance_0__h()
+END GDItemAnimationBehavior__initFields;
+PROCEDURE GDItemAnimationBehavior__init_0__p*(this: GDItemAnimationBehavior);
+BEGIN
+    GDAnimationBehaviorBase__init_0__h(this)
+    GDItemAnimationBehavior__initFields(this)
+END GDItemAnimationBehavior__init_0__p;
+PROCEDURE GDItemAnimationBehavior__new_0__p*(): Object;
+  VAR this: GDItemAnimationBehavior
+BEGIN
+    GDItemAnimationBehavior__clinit()
+    NEW(this)
+    GDItemAnimationBehavior__init_0__p(this)
+    RETURN this
+END GDItemAnimationBehavior__new_0__p;
+(*jparams GDItemAnimationBehavior__m_select_2__pOI_rI GameKey,_*)
+PROCEDURE (this: GDItemAnimationBehavior) m_select_2__pOI_rI*(l_gameKey: Object; l_keyCode: INT32): INT32;
+BEGIN
+        RETURN 0
+    RETURN 0
+END m_select_2__pOI_rI;
+(*jparams GDItemAnimationBehavior__m_onMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDItemAnimationBehavior) m_onMotionGestureEvent_1__pO_rV*(l_motionGestureEvent: Object);
+BEGIN
+END m_onMotionGestureEvent_1__pO_rV;
+PROCEDURE (this: GDItemAnimationBehavior) m_keyPressed_1__pI_rV*(l_keyCode: INT32);
+BEGIN
+END m_keyPressed_1__pI_rV;
+PROCEDURE (this: GDItemAnimationBehavior) m_isFocusable_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN TRUE
+    RETURN FALSE
+END m_isFocusable_0__p_rZ;
+PROCEDURE (this: GDItemAnimationBehavior) m_setFocus_1__pZ_rV*(l_hasFocus: BOOLEAN);
+BEGIN
+        this.f_hasFocus := l_hasFocus
+END m_setFocus_1__pZ_rV;
+PROCEDURE (this: GDItemAnimationBehavior) m_hasFocus_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_hasFocus
+    RETURN FALSE
+END m_hasFocus_0__p_rZ;
+PROCEDURE (this: GDItemAnimationBehavior) m_traverse_4__pIIIZ_rI*(l_gameKeyCode: INT32; l_top: INT32; l_bottom: INT32; l_action: BOOLEAN): INT32;
+BEGIN
+        RETURN 0
+    RETURN 0
+END m_traverse_4__pIIIZ_rI;
+

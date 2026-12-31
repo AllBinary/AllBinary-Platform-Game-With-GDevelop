@@ -25,6 +25,19 @@ pub struct GDFlock {
     pub stepped: Option<Rc<RefCell<IdentityHashMap<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, Option<i64>>>>>,
     pub birds: Vec<Option<Rc<RefCell<Bird>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDFlock
+impl crate::java::lang::JavaCycles::JavaTrace for GDFlock {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.flock, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.stepped, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.birds, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.flock);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.stepped);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.birds);
+    }
+}
 
 
 impl GDFlock {
@@ -46,7 +59,7 @@ impl GDFlock {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -117,11 +130,11 @@ impl GDFlock {
     pub fn apply(mut bird: Option<Rc<RefCell<Bird>>>, mut key: String, mut value: f64) {
         match key {
             switch_value if switch_value == String::from("MaxSpeed") => {
-                jcall!(bird).speed = (0).max(value);
+                jcall!(bird).speed = ((0) as f64).max((value) as f64);
                 
             }
             switch_value if switch_value == String::from("MaxAcceleration") => {
-                jcall!(bird).acceleration = (0).max(value);
+                jcall!(bird).acceleration = ((0) as f64).max((value) as f64);
                 
             }
             switch_value if switch_value == String::from("AlignmentWeight") => {
@@ -137,15 +150,15 @@ impl GDFlock {
                 
             }
             switch_value if switch_value == String::from("AlignmentRadius") => {
-                jcall!(bird).alignmentRadius = (0).max(value);
+                jcall!(bird).alignmentRadius = ((0) as f64).max((value) as f64);
                 
             }
             switch_value if switch_value == String::from("SeparationRadius") => {
-                jcall!(bird).separationRadius = (0).max(value);
+                jcall!(bird).separationRadius = ((0) as f64).max((value) as f64);
                 
             }
             switch_value if switch_value == String::from("CohesionRadius") => {
-                jcall!(bird).cohesionRadius = (0).max(value);
+                jcall!(bird).cohesionRadius = ((0) as f64).max((value) as f64);
                 
             }
             _ => {}
@@ -166,7 +179,7 @@ impl GDFlock {
 
     pub fn avoid(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut x: f64, mut y: f64, mut radius: f64, mut weight: f64) {
         let mut bird: Option<Rc<RefCell<Bird>>> = self.bird(layer.clone());
-        let mut speed: f64 = ((({ let java_field = jcall!(bird).vx.clone(); java_field }).clone(), ({ let java_field = jcall!(bird).vy.clone(); java_field }).clone()) as f64).hypot();
+        let mut speed: f64 = ((({ let java_field = jcall!(bird).vx.clone(); java_field })) as f64).hypot((({ let java_field = jcall!(bird).vy.clone(); java_field })) as f64);
         if speed == 0.0 || radius <= 0.0 {
             return;
         }
@@ -207,7 +220,7 @@ impl GDFlock {
         for i in (0..size) {
             jcall!(self.birds[(i) as usize]).steer(self.birds.clone(), size.clone());
         }
-        let mut seconds: f64 = (((0).max(elapsed)) as f64) * 0.001;
+        let mut seconds: f64 = ((((0) as i64).max((elapsed) as i64)) as f64) * 0.001;
         for i in (0..size) {
             { let java_receiver = self.birds[(i) as usize].clone(); let java_arguments = ({ let erased = ({ let java_arguments = (i.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(layers), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>) }) }, seconds.clone(),); jcall!(java_receiver).r#move(java_arguments.0, java_arguments.1); };
         }
@@ -256,6 +269,13 @@ pub struct Bird {
     pub configured: bool,
     pub changed: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Bird
+impl crate::java::lang::JavaCycles::JavaTrace for Bird {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Bird {
@@ -299,12 +319,12 @@ impl Bird {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
         
 
         pub fn point(&mut self, mut dx: f64, mut dy: f64, mut weight: f64) {
-            let mut length: f64 = ((dx.clone(), dy.clone()) as f64).hypot();
+            let mut length: f64 = ((dx) as f64).hypot((dy) as f64);
             if length > 0.0 {
                 self.requestX += weight * dx / length;
                 self.requestY += weight * dy / length;
@@ -346,11 +366,11 @@ impl Bird {
             { let java_arguments = (separateX.clone(), separateY.clone(), self.separation.clone(),); self.point(java_arguments.0, java_arguments.1, java_arguments.2) };
             { let java_arguments = (alignX.clone(), alignY.clone(), self.alignment.clone(),); self.point(java_arguments.0, java_arguments.1, java_arguments.2) };
             { let java_arguments = (gatherX.clone(), gatherY.clone(), self.cohesion.clone(),); self.point(java_arguments.0, java_arguments.1, java_arguments.2) };
-            let mut desired: f64 = ((self.requestX.clone(), self.requestY.clone()) as f64).hypot();
+            let mut desired: f64 = ((self.requestX) as f64).hypot((self.requestY) as f64);
             let mut factor: f64 = (if desired > 0.0 { self.speed / desired } else { ((0) as f64) });
             self.ax = self.requestX * factor - self.vx;
             self.ay = self.requestY * factor - self.vy;
-            let mut length: f64 = ((self.ax.clone(), self.ay.clone()) as f64).hypot();
+            let mut length: f64 = ((self.ax) as f64).hypot((self.ay) as f64);
             if length > self.acceleration {
                 self.ax *= self.acceleration / length;
                 self.ay *= self.acceleration / length;
@@ -366,7 +386,7 @@ impl Bird {
             let mut oldY: f64 = self.vy.clone();
             self.vx += self.ax * seconds;
             self.vy += self.ay * seconds;
-            let mut length: f64 = ((self.vx.clone(), self.vy.clone()) as f64).hypot();
+            let mut length: f64 = ((self.vx) as f64).hypot((self.vy) as f64);
             if length > self.speed {
                 self.vx *= self.speed / length;
                 self.vy *= self.speed / length;
@@ -377,7 +397,7 @@ impl Bird {
             { let java_receiver = anyType.clone(); let java_arguments = (((((self.x.clone()) as f64).round() as i64) as i32),); jcall!(java_receiver).as_GDObject_mut().setX_int(java_arguments.0); };
             { let java_receiver = anyType.clone(); let java_arguments = (((((self.y.clone()) as f64).round() as i64) as i32),); jcall!(java_receiver).as_GDObject_mut().setY_int(java_arguments.0); };
             if self.rotate && length > 0.0 {
-                let mut heading: i16 = ((((((((((((self.vy) as f64).atan2((self.vx) as f64)) as f64).to_degrees()) as f64).round() as i64) as i32), 360) as f64).floorMod()) as i16);
+                let mut heading: i16 = (({ let x = (((((((((self.vy) as f64).atan2((self.vx) as f64)) as f64).to_degrees()) as f64).round() as i64) as i32)) as i32; let y = (360) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; (if adjust { r + y } else { r }) }) as i16);
                 if (({ let java_field = jcall!(layer).as_GDGameLayer_mut().worldImage.clone(); java_field }).len() as i32) > 0 {
                     jcall!(anyType).setAngle(heading.clone());
                 } else {

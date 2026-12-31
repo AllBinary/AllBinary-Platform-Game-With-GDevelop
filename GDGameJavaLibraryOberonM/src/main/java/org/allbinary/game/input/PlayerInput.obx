@@ -1,0 +1,118 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.input*)
+
+(*jclass PlayerInput extends PlayerGameInput implements DownKeyEventListenerInterface UpKeyEventListenerInterface*)
+TYPE
+  PlayerInput* = POINTER TO RECORD (PlayerGameInput)
+    f_keyEventList*: Object
+    f_removalKeyEventList*: Object
+  END
+VAR
+  PlayerInput__sinit: BOOLEAN
+PROCEDURE PlayerInput__clinit*();
+BEGIN
+    IF PlayerInput__sinit THEN RETURN END
+    PlayerInput__sinit := TRUE
+    PlayerGameInput__clinit()
+END PlayerInput__clinit;
+PROCEDURE PlayerInput__initFields*(this: PlayerInput);
+BEGIN
+END PlayerInput__initFields;
+PROCEDURE PlayerInput__init_5__pOOOOI*(this: PlayerInput; l_keyEventList: Object; l_removalKeyEventList: Object; l_gameKeyEventList: Object; l_removalGameKeyEventList: Object; l_playerInputId: INT32);
+BEGIN
+        PlayerGameInput__init_3__hOOI(this, l_gameKeyEventList, l_removalGameKeyEventList, l_playerInputId)
+        PlayerInput__initFields(this)
+        this.f_keyEventList := l_keyEventList
+        this.f_removalKeyEventList := l_removalKeyEventList
+END PlayerInput__init_5__pOOOOI;
+PROCEDURE PlayerInput__new_5__pOOOOI*(l_keyEventList: Object; l_removalKeyEventList: Object; l_gameKeyEventList: Object; l_removalGameKeyEventList: Object; l_playerInputId: INT32): Object;
+  VAR this: PlayerInput
+BEGIN
+    PlayerInput__clinit()
+    NEW(this)
+    PlayerInput__init_5__pOOOOI(this, l_keyEventList, l_removalKeyEventList, l_gameKeyEventList, l_removalGameKeyEventList, l_playerInputId)
+    RETURN this
+END PlayerInput__new_5__pOOOOI;
+(*jparams PlayerInput__m_onDownKey_1__pO_rV Integer*)
+PROCEDURE (this: PlayerInput) m_onDownKey_1__pO_rV*(l_keyInteger: Object);
+BEGIN
+        IF (jm_intValue_0__h__cInteger(l_keyInteger) > 0) THEN
+            PlayerInput__u_addKey_1__hO(this, l_keyInteger)
+        ELSE
+        END
+END m_onDownKey_1__pO_rV;
+(*jparams PlayerInput__m_onUpKeyEvent_1__pO_rV Integer*)
+PROCEDURE (this: PlayerInput) m_onUpKeyEvent_1__pO_rV*(l_keyInteger: Object);
+BEGIN
+        IF (jm_intValue_0__h__cInteger(l_keyInteger) > 0) THEN
+            PlayerInput__u_addKeyForRemoval_1__hO(this, l_keyInteger)
+        ELSE
+        END
+END m_onUpKeyEvent_1__pO_rV;
+(*jparams PlayerInput__m_addKey_1__pO_rV Integer*)
+PROCEDURE (this: PlayerInput) m_addKey_1__pO_rV*(l_keyInteger: Object);
+BEGIN
+        IF (this.f_isRemoveDuplicateKeyPresses & jm_contains_1__hO__cBasicArrayList(this.f_keyEventList, l_keyInteger)) THEN
+            RETURN
+        END
+        IF (l_keyInteger # NIL) THEN
+            jm_add_1__hO__cBasicArrayList(this.f_keyEventList, l_keyInteger)
+        ELSE
+            jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jr_str("Danger Passed Null KeyEvent"), this, jgetf_ADD__cCommonStrings(this.f_commonStrings))
+        END
+END m_addKey_1__pO_rV;
+(*jparams PlayerInput__m_addKeyForRemoval_1__pO_rV Integer*)
+PROCEDURE (this: PlayerInput) m_addKeyForRemoval_1__pO_rV*(l_keyInteger: Object);
+BEGIN
+        jm_add_1__hO__cBasicArrayList(this.f_removalKeyEventList, l_keyInteger)
+END m_addKeyForRemoval_1__pO_rV;
+(*jparams PlayerInput__m_isKeyForRemoval_1__pO_rZ Integer*)
+PROCEDURE (this: PlayerInput) m_isKeyForRemoval_1__pO_rZ*(l_keyInteger: Object): BOOLEAN;
+BEGIN
+        RETURN jm_contains_1__hO__cBasicArrayList(this.f_removalKeyEventList, l_keyInteger)
+    RETURN FALSE
+END m_isKeyForRemoval_1__pO_rZ;
+PROCEDURE (this: PlayerInput) m_clear_0__p_rV*();
+BEGIN
+        PlayerInput__super_clear_0__h(this)
+        jm_clear_0__h__cBasicArrayList(this.f_keyEventList)
+END m_clear_0__p_rV;
+PROCEDURE (this: PlayerInput) m_removeNonAIInputGameKeyEvents_0__p_rV*();
+  VAR
+    l_list: Object
+    l_index: INT32
+BEGIN
+        PlayerInput__super_removeNonAIInputGameKeyEvents_0__h(this)
+        l_list := this.f_keyEventList
+        l_index := jm_size_0__h__cBasicArrayList(l_list)
+        WHILE (jr_predecI(l_index) >= 0) DO
+            jm_removeAt_1__hI__cBasicArrayList(l_list, l_index)
+        END
+END m_removeNonAIInputGameKeyEvents_0__p_rV;
+PROCEDURE (this: PlayerInput) m_update_0__p_rV*();
+  VAR
+    l_removeList: Object
+    l_list: Object
+    l_size: INT32
+    l_anyType: Object
+    l_index2: INT32
+    l_index: INT32
+BEGIN
+        PlayerInput__super_update_0__h(this)
+        l_removeList := this.f_removalKeyEventList
+        l_list := this.f_keyEventList
+        l_size := jm_size_0__h__cBasicArrayList(l_removeList)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_anyType := jr_elemObjArray(jgetf_objectArray__cBasicArrayList(l_removeList), l_index)
+            l_index2 := jm_size_0__h__cBasicArrayList(l_list)
+        WHILE (jr_predecI(l_index2) >= 0) DO
+                IF (jr_elemObjArray(jgetf_objectArray__cBasicArrayList(l_list), l_index2) = l_anyType) THEN
+                    jm_removeAt_1__hI__cBasicArrayList(l_list, l_index2)
+                END
+            END
+            l_index := l_index + 1
+        END
+        jm_clear_0__h__cBasicArrayList(l_removeList)
+END m_update_0__p_rV;
+

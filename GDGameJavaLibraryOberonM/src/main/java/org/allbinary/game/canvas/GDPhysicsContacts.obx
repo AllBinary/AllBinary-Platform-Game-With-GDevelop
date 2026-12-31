@@ -1,0 +1,70 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDPhysicsContacts extends Object*)
+TYPE
+  GDPhysicsContacts* = POINTER TO RECORD (Object)
+    f_previous*: Object
+    f_current*: Object
+  END
+VAR
+  GDPhysicsContacts__sinit: BOOLEAN
+PROCEDURE GDPhysicsContacts__clinit*();
+BEGIN
+    IF GDPhysicsContacts__sinit THEN RETURN END
+    GDPhysicsContacts__sinit := TRUE
+    Object__clinit()
+END GDPhysicsContacts__clinit;
+PROCEDURE GDPhysicsContacts__initFields*(this: GDPhysicsContacts);
+BEGIN
+    this.f_previous := IdentityHashMap__new_0__h()
+    this.f_current := IdentityHashMap__new_0__h()
+END GDPhysicsContacts__initFields;
+PROCEDURE GDPhysicsContacts__init_0__p*(this: GDPhysicsContacts);
+BEGIN
+    Object__init_0__h(this)
+    GDPhysicsContacts__initFields(this)
+END GDPhysicsContacts__init_0__p;
+PROCEDURE GDPhysicsContacts__new_0__p*(): Object;
+  VAR this: GDPhysicsContacts
+BEGIN
+    GDPhysicsContacts__clinit()
+    NEW(this)
+    GDPhysicsContacts__init_0__p(this)
+    RETURN this
+END GDPhysicsContacts__new_0__p;
+(*jparams GDPhysicsContacts__m_begin_1__pO_rV Body*)
+PROCEDURE (this: GDPhysicsContacts) m_begin_1__pO_rV*(l_body: Object);
+  VAR
+    l_edge: Object
+BEGIN
+        jm_clear_0__h__cIdentityHashMap(this.f_previous)
+        l_edge := jm_getContactList_0__h__cBody(l_body)
+        WHILE (l_edge # NIL) DO
+            IF jm_isTouching_0__h__cContact(jgetf_contact__cContactEdge(l_edge)) THEN
+                jm_put_2__hOU__cIdentityHashMap(this.f_previous, jgetf_other__cContactEdge(l_edge), Boolean__s_valueOf_1__hZ(TRUE))
+            END
+            l_edge := jgetf_next__cContactEdge(l_edge)
+        END
+        jm_clear_0__h__cIdentityHashMap(this.f_current)
+END m_begin_1__pO_rV;
+(*jparams GDPhysicsContacts__m_sample_1__pO_rV Body*)
+PROCEDURE (this: GDPhysicsContacts) m_sample_1__pO_rV*(l_body: Object);
+  VAR
+    l_edge: Object
+BEGIN
+        l_edge := jm_getContactList_0__h__cBody(l_body)
+        WHILE (l_edge # NIL) DO
+            IF jm_isTouching_0__h__cContact(jgetf_contact__cContactEdge(l_edge)) THEN
+                jm_put_2__hOU__cIdentityHashMap(this.f_current, jgetf_other__cContactEdge(l_edge), Boolean__s_valueOf_1__hZ(TRUE))
+            END
+            l_edge := jgetf_next__cContactEdge(l_edge)
+        END
+END m_sample_1__pO_rV;
+(*jparams GDPhysicsContacts__m_touching_2__pOZ_rZ Body,_*)
+PROCEDURE (this: GDPhysicsContacts) m_touching_2__pOZ_rZ*(l_other: Object; l_started: BOOLEAN): BOOLEAN;
+BEGIN
+        RETURN (jm_containsKey_1__hO__cIdentityHashMap(this.f_current, l_other) & (((~l_started) OR (~jm_containsKey_1__hO__cIdentityHashMap(this.f_previous, l_other)))))
+    RETURN FALSE
+END m_touching_2__pOZ_rZ;
+

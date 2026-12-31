@@ -1,0 +1,36 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.init*)
+
+(*jclass J2MEGDGameStaticInitializer extends GDGameStaticInitializer*)
+TYPE
+  J2MEGDGameStaticInitializer* = POINTER TO RECORD (GDGameStaticInitializer)
+  END
+VAR
+  J2MEGDGameStaticInitializer__sinit: BOOLEAN
+PROCEDURE J2MEGDGameStaticInitializer__clinit*();
+BEGIN
+    IF J2MEGDGameStaticInitializer__sinit THEN RETURN END
+    J2MEGDGameStaticInitializer__sinit := TRUE
+    GDGameStaticInitializer__clinit()
+END J2MEGDGameStaticInitializer__clinit;
+PROCEDURE J2MEGDGameStaticInitializer__initFields*(this: J2MEGDGameStaticInitializer);
+BEGIN
+END J2MEGDGameStaticInitializer__initFields;
+PROCEDURE J2MEGDGameStaticInitializer__init_2__pAOI*(this: J2MEGDGameStaticInitializer; l_resourceInitializationArray: JObjArray; l_portion: INT32);
+BEGIN
+        GDGameStaticInitializer__init_2__hAOI(this, l_resourceInitializationArray, l_portion)
+        J2MEGDGameStaticInitializer__initFields(this)
+END J2MEGDGameStaticInitializer__init_2__pAOI;
+PROCEDURE J2MEGDGameStaticInitializer__new_2__pAOI*(l_resourceInitializationArray: JObjArray; l_portion: INT32): Object;
+  VAR this: J2MEGDGameStaticInitializer
+BEGIN
+    J2MEGDGameStaticInitializer__clinit()
+    NEW(this)
+    J2MEGDGameStaticInitializer__init_2__pAOI(this, l_resourceInitializationArray, l_portion)
+    RETURN this
+END J2MEGDGameStaticInitializer__new_2__pAOI;
+PROCEDURE (this: J2MEGDGameStaticInitializer) m_initFeatureResources_0__p_rV*();
+BEGIN
+        jm_add_1__hO__cFeaturedAnimationInterfaceFactoryInterfaceFactory(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0__h(), GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__new_1__hT(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sget_DEFAULT_IMAGE_ANIMATIONS()))
+END m_initFeatureResources_0__p_rV;
+

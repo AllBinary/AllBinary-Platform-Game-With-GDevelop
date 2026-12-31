@@ -1,0 +1,342 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDViewControl extends Object*)
+TYPE
+  GDViewControl* = POINTER TO RECORD (Object)
+    f_width*: INT32
+    f_size*: INT32
+    f_color*: INT32
+    f_trackHeight*: INT32
+    f_low*: LONGREAL
+    f_high*: LONGREAL
+    f_spacing*: LONGREAL
+    f_value*: LONGREAL
+    f_checkbox*: BOOLEAN
+    f_checked*: BOOLEAN
+    f_readOnly*: BOOLEAN
+    f_topAligned*: BOOLEAN
+    f_border*: BOOLEAN
+    f_left*: INT32
+    f_top*: INT32
+    f_right*: INT32
+    f_bottom*: INT32
+    f_outline*: INT32
+    f_thickness*: INT32
+    f_drawBorder*: BOOLEAN
+    f_pixels*: JIntArray
+    f_lineColor*: INT32
+    f_filledWidth*: INT32
+  END
+VAR
+  GDViewControl__sinit: BOOLEAN
+  GDViewControl__sv_EMPTY*: Object
+PROCEDURE GDViewControl__sget_EMPTY*(): Object; BEGIN GDViewControl__clinit(); RETURN GDViewControl__sv_EMPTY END GDViewControl__sget_EMPTY;
+PROCEDURE GDViewControl__sset_EMPTY*(v: Object): Object; BEGIN GDViewControl__clinit(); GDViewControl__sv_EMPTY := v; RETURN v END GDViewControl__sset_EMPTY;
+PROCEDURE GDViewControl__clinit*();
+BEGIN
+    IF GDViewControl__sinit THEN RETURN END
+    GDViewControl__sinit := TRUE
+    Object__clinit()
+    GDViewControl__sv_EMPTY := GDViewControl__new_0__h()
+END GDViewControl__clinit;
+PROCEDURE GDViewControl__initFields*(this: GDViewControl);
+BEGIN
+    this.f_thickness := 1
+    this.f_pixels := jr_newIntArray(0)
+    this.f_filledWidth := (-1)
+END GDViewControl__initFields;
+PROCEDURE GDViewControl__init_0__p*(this: GDViewControl);
+BEGIN
+    Object__init_0__h(this)
+    GDViewControl__initFields(this)
+END GDViewControl__init_0__p;
+PROCEDURE GDViewControl__new_0__p*(): Object;
+  VAR this: GDViewControl
+BEGIN
+    GDViewControl__clinit()
+    NEW(this)
+    GDViewControl__init_0__p(this)
+    RETURN this
+END GDViewControl__new_0__p;
+PROCEDURE (this: GDViewControl) m_meter_4__pIIDD_rV*(l_width: INT32; l_height: INT32; l_maximum: LONGREAL; l_value: LONGREAL);
+BEGIN
+        IF (((((l_width < 1) OR (l_height < 1)) OR (l_width > 4096)) OR (l_height > 4096)) OR ((l_width * l_height) > 4194304)) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Invalid continuous bar dimensions")))
+        END
+        GDViewControl__u_slider_8__hIIIIIDID(this, l_width, l_height, 1, 1603539, 0, l_maximum, 0, l_value)
+        this.f_readOnly := TRUE
+        this.f_topAligned := TRUE
+END m_meter_4__pIIDD_rV;
+PROCEDURE (this: GDViewControl) m_maximum_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_high
+    RETURN 0.0D0
+END m_maximum_0__p_rD;
+PROCEDURE (this: GDViewControl) m_isMeter_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_topAligned
+    RETURN FALSE
+END m_isMeter_0__p_rZ;
+(*jparams GDViewControl__m_parseColor_1__pT_rI String*)
+PROCEDURE (this: GDViewControl) m_parseColor_1__pT_rI*(l_tint: Object): INT32;
+BEGIN
+        RETURN GDRichText__s_rgb_1__hT(jm_replace_2__hTT__cString(l_tint, jr_str(" "), jr_str("")))
+    RETURN 0
+END m_parseColor_1__pT_rI;
+PROCEDURE (this: GDViewControl) m_slider_8__pIIIIDDDD_rV*(l_length: INT32; l_height: INT32; l_thumb: INT32; l_tint_j1: INT32; l_minimum: LONGREAL; l_maximum: LONGREAL; l_interval: LONGREAL; l_initial: LONGREAL);
+BEGIN
+        this.f_width := Math__s_max_2__hII(1, l_length)
+        this.f_trackHeight := Math__s_max_2__hII(1, l_height)
+        this.f_size := Math__s_max_2__hII(1, l_thumb)
+        this.f_color := l_tint_j1
+        this.f_low := l_minimum
+        this.f_high := l_maximum
+        this.f_spacing := l_interval
+        GDViewControl__u_setValue_1__hD(this, l_initial)
+END m_slider_8__pIIIIDDDD_rV;
+PROCEDURE (this: GDViewControl) m_checkbox_3__pIIZ_rV*(l_side: INT32; l_tint_j1: INT32; l_initial_j1: BOOLEAN);
+BEGIN
+        this.f_checkbox := TRUE
+        this.f_color := l_tint_j1
+        this.f_size := l_side
+        this.f_checked := l_initial_j1
+END m_checkbox_3__pIIZ_rV;
+PROCEDURE (this: GDViewControl) m_setChecked_1__pZ_rV*(l_value_j1: BOOLEAN);
+BEGIN
+        this.f_checked := l_value_j1
+END m_setChecked_1__pZ_rV;
+PROCEDURE (this: GDViewControl) m_setReadOnly_1__pZ_rV*(l_readOnly: BOOLEAN);
+BEGIN
+        this.f_readOnly := l_readOnly
+END m_setReadOnly_1__pZ_rV;
+PROCEDURE (this: GDViewControl) m_checked_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_checked
+    RETURN FALSE
+END m_checked_0__p_rZ;
+PROCEDURE (this: GDViewControl) m_setValue_1__pD_rV*(l_next: LONGREAL);
+BEGIN
+        this.f_value := Math__s_min_2__hDD(this.f_high, Math__s_max_2__hDD(this.f_low, l_next))
+END m_setValue_1__pD_rV;
+PROCEDURE (this: GDViewControl) m_setMaximum_1__pD_rV*(l_maximum: LONGREAL);
+BEGIN
+        this.f_high := Math__s_max_2__hDD(this.f_low, l_maximum)
+        GDViewControl__u_setValue_1__hD(this, this.f_value)
+END m_setMaximum_1__pD_rV;
+PROCEDURE (this: GDViewControl) m_value_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_value
+    RETURN 0.0D0
+END m_value_0__p_rD;
+PROCEDURE (this: GDViewControl) m_contains_2__pII_rZ*(l_x: INT32; l_y: INT32): BOOLEAN;
+BEGIN
+        IF this.f_readOnly THEN
+            RETURN FALSE
+        END
+        IF this.f_checkbox THEN
+            RETURN ((((l_x >= 0) & (l_y >= 0)) & (l_x < this.f_size)) & (l_y < this.f_size))
+        END
+        RETURN ((((~this.f_border) & (l_x >= jr_idiv((-this.f_size), 2))) & (l_x <= (this.f_width + jr_idiv(this.f_size, 2)))) & (Math__s_abs_1__hI(l_y) <= this.f_size))
+    RETURN FALSE
+END m_contains_2__pII_rZ;
+PROCEDURE (this: GDViewControl) m_input_2__pIZ_rV*(l_x: INT32; l_press: BOOLEAN);
+  VAR
+    l_offset: LONGREAL
+    l_ticks: INT64
+    l_inverse: LONGREAL
+  PROCEDURE jif_N72362(): LONGREAL;
+  BEGIN
+    IF (l_inverse = Math__s_rint_1__hD(l_inverse)) THEN RETURN (jr_d(jr_d(l_ticks)) / l_inverse) ELSE RETURN (jr_d(jr_d(l_ticks)) * this.f_spacing) END
+  END jif_N72362;
+BEGIN
+        IF this.f_readOnly THEN
+            RETURN
+        END
+        IF this.f_checkbox THEN
+            IF l_press THEN
+                this.f_checked := (~this.f_checked)
+            END
+            RETURN
+        END
+        l_offset := ((jr_d(jr_d(l_x)) * ((this.f_high - this.f_low))) / jr_d(jr_d(this.f_width)))
+        IF (this.f_spacing > jr_d(0.0D0)) THEN
+            l_ticks := Math__s_round_1__hD((l_offset / this.f_spacing))
+            l_inverse := (1.0D0 / this.f_spacing)
+            GDViewControl__u_setValue_1__hD(this, (this.f_low + (jif_N72362())))
+        ELSE
+            GDViewControl__u_setValue_1__hD(this, (this.f_low + l_offset))
+        END
+END m_input_2__pIZ_rV;
+PROCEDURE (this: GDViewControl) m_rectangle_5__pIIIII_rV*(l_x1: INT32; l_y1: INT32; l_x2: INT32; l_y2: INT32; l_tint_j1: INT32);
+BEGIN
+        this.f_border := TRUE
+        this.f_drawBorder := TRUE
+        this.f_left := l_x1
+        this.f_top := l_y1
+        this.f_right := l_x2
+        this.f_bottom := l_y2
+        this.f_color := l_tint_j1
+END m_rectangle_5__pIIIII_rV;
+PROCEDURE (this: GDViewControl) m_beginFrame_0__p_rV*();
+BEGIN
+        this.f_drawBorder := FALSE
+END m_beginFrame_0__p_rV;
+(*jparams GDViewControl__m_paintMeter_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDViewControl) m_paintMeter_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_filled: INT32
+    l_length: INT32
+    l_paint: INT32
+    l_column: INT32
+    l_offset_j1: INT32
+  PROCEDURE jif_N73025(): INT32;
+  BEGIN
+    IF (this.f_high > this.f_low) THEN RETURN jr_l2i(Math__s_round_1__hD(((jr_d(jr_d(this.f_width)) * ((this.f_value - this.f_low))) / ((this.f_high - this.f_low))))) ELSE RETURN 0 END
+  END jif_N73025;
+  PROCEDURE jif_N73573(): INT32;
+  BEGIN
+    IF (l_column < l_filled) THEN RETURN l_paint ELSE RETURN 1620814264 END
+  END jif_N73573;
+  PROCEDURE jif_N73898(): INT32;
+  BEGIN
+    IF this.f_topAligned THEN RETURN l_y ELSE RETURN (l_y - jr_idiv(this.f_trackHeight, 2)) END
+  END jif_N73898;
+BEGIN
+        l_filled := jif_N73025()
+        l_length := (this.f_width * this.f_trackHeight)
+        IF (((l_length # jr_alen(this.f_pixels)) OR (l_filled # this.f_filledWidth)) OR (this.f_lineColor # this.f_color)) THEN
+            IF (jr_alen(this.f_pixels) # l_length) THEN
+                this.f_pixels := jr_newIntArray(l_length)
+            END
+            this.f_lineColor := this.f_color
+            this.f_filledWidth := l_filled
+            l_paint := BITOR((-16777216), this.f_color)
+            l_column := 0
+            WHILE (l_column < this.f_width) DO
+                this.f_pixels.a[l_column] := jif_N73573()
+                l_column := l_column + 1
+            END
+            l_offset_j1 := this.f_width
+            WHILE (l_offset_j1 < l_length) DO
+                System__s_arraycopy_5__hAIIAIII(this.f_pixels, 0, this.f_pixels, l_offset_j1, this.f_width)
+                l_offset_j1 := (l_offset_j1 + this.f_width)
+            END
+        END
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, 0, this.f_width, l_x, jif_N73898(), this.f_width, this.f_trackHeight, TRUE)
+END m_paintMeter_3__pOII_rV;
+(*jparams GDViewControl__m_edge_5__pOIIII_rV Graphics,_,_,_,_*)
+PROCEDURE (this: GDViewControl) m_edge_5__pOIIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_width: INT32; l_height: INT32);
+  VAR
+    l_left: INT32
+    l_top: INT32
+    l_right: INT32
+    l_bottom: INT32
+    l_length: INT32
+BEGIN
+        l_left := Math__s_max_2__hII(l_x, jm_getClipX_0__h__cGraphics(l_graphics))
+        l_top := Math__s_max_2__hII(l_y, jm_getClipY_0__h__cGraphics(l_graphics))
+        l_right := Math__s_min_2__hII((l_x + l_width), (jm_getClipX_0__h__cGraphics(l_graphics) + jm_getClipWidth_0__h__cGraphics(l_graphics)))
+        l_bottom := Math__s_min_2__hII((l_y + l_height), (jm_getClipY_0__h__cGraphics(l_graphics) + jm_getClipHeight_0__h__cGraphics(l_graphics)))
+        IF ((l_left >= l_right) OR (l_top >= l_bottom)) THEN
+            RETURN
+        END
+        l_length := (((l_right - l_left)) * ((l_bottom - l_top)))
+        IF ((l_length > jr_alen(this.f_pixels)) OR (this.f_lineColor # this.f_color)) THEN
+            this.f_pixels := jr_newIntArray(l_length)
+            this.f_lineColor := this.f_color
+            Arrays__s_fill_2__hAII(this.f_pixels, BITOR((-16777216), this.f_color))
+        END
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, 0, (l_right - l_left), l_left, l_top, (l_right - l_left), (l_bottom - l_top), TRUE)
+END m_edge_5__pOIIII_rV;
+(*jparams GDViewControl__m_paint_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDViewControl) m_paint_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_width: INT32
+    l_height: INT32
+    l_radius: INT32
+    l_thumb: INT32
+    l_ink: INT32
+    l_pixel: INT32
+    l_dx: INT32
+    l_dy: INT32
+    l_edge: BOOLEAN
+    l_tick: BOOLEAN
+    l_column: INT32
+    l_row: INT32
+  PROCEDURE jif_N75810(): INT32;
+  BEGIN
+    IF this.f_checkbox THEN RETURN this.f_size ELSE RETURN (this.f_width + this.f_size) END
+  END jif_N75810;
+  PROCEDURE jif_N76082(): INT32;
+  BEGIN
+    IF (this.f_high > this.f_low) THEN RETURN jr_l2i(Math__s_round_1__hD(((jr_d(jr_d(this.f_width)) * ((this.f_value - this.f_low))) / ((this.f_high - this.f_low))))) ELSE RETURN 0 END
+  END jif_N76082;
+  PROCEDURE jif_N76732(): INT32;
+  BEGIN
+    IF (l_column < l_thumb) THEN RETURN l_ink ELSE RETURN (-6575688) END
+  END jif_N76732;
+  PROCEDURE jif_N77216(): INT32;
+  BEGIN
+    IF (l_edge OR ((this.f_checked & (~l_tick)))) THEN RETURN l_ink ELSE RETURN (-1) END
+  END jif_N77216;
+  PROCEDURE jif_N77527(): INT32;
+  BEGIN
+    IF this.f_checkbox THEN RETURN l_x ELSE RETURN (l_x - l_radius) END
+  END jif_N77527;
+  PROCEDURE jif_N77571(): INT32;
+  BEGIN
+    IF this.f_checkbox THEN RETURN l_y ELSE RETURN (l_y - l_radius) END
+  END jif_N77571;
+BEGIN
+        IF this.f_border THEN
+            IF this.f_drawBorder THEN
+                l_width := (this.f_right - this.f_left)
+                l_height := (this.f_bottom - this.f_top)
+                GDViewControl__u_edge_5__hOIIII(this, l_graphics, (l_x + this.f_left), (l_y + this.f_top), l_width, this.f_thickness)
+                GDViewControl__u_edge_5__hOIIII(this, l_graphics, (l_x + this.f_left), ((l_y + this.f_bottom) - this.f_thickness), l_width, this.f_thickness)
+                GDViewControl__u_edge_5__hOIIII(this, l_graphics, (l_x + this.f_left), (l_y + this.f_top), this.f_thickness, l_height)
+                GDViewControl__u_edge_5__hOIIII(this, l_graphics, ((l_x + this.f_right) - this.f_thickness), (l_y + this.f_top), this.f_thickness, l_height)
+            END
+            RETURN
+        END
+        IF ((this.f_readOnly & (~this.f_checkbox)) & ((this.f_topAligned OR (this.f_trackHeight >= this.f_size)))) THEN
+            GDViewControl__u_paintMeter_3__hOII(this, l_graphics, l_x, l_y)
+            RETURN
+        END
+        l_radius := jr_idiv(this.f_size, 2)
+        l_width := jif_N75810()
+        IF ((l_width <= 0) OR (this.f_size <= 0)) THEN
+            RETURN
+        END
+        IF (jr_alen(this.f_pixels) # (l_width * this.f_size)) THEN
+            this.f_pixels := jr_newIntArray((l_width * this.f_size))
+        END
+        l_thumb := (l_radius + (jif_N76082()))
+        l_ink := BITOR((-16777216), this.f_color)
+        l_row := 0
+        WHILE (l_row < this.f_size) DO
+            l_column := 0
+        WHILE (l_column < l_width) DO
+                l_pixel := 0
+                IF this.f_checkbox THEN
+                    l_edge := ((((l_row < 2) OR (l_column < 2)) OR (l_row >= (this.f_size - 2))) OR (l_column >= (this.f_size - 2)))
+                    l_tick := (((Math__s_abs_1__hI(((l_row + Math__s_abs_1__hI((l_column - jr_idiv(this.f_size, 3)))) - jr_idiv((this.f_size * 2), 3))) <= 1) & (l_column >= jr_idiv(this.f_size, 6))) & (l_column < jr_idiv((this.f_size * 5), 6)))
+                    l_pixel := jif_N77216()
+                ELSE
+                    l_dx := (l_column - l_thumb)
+                    l_dy := (l_row - l_radius)
+                    IF (((l_dx * l_dx) + (l_dy * l_dy)) <= (l_radius * l_radius)) THEN
+                        l_pixel := l_ink
+                    ELSIF ((((l_column >= l_radius) & (l_column < (l_width - l_radius))) & (l_row >= (l_radius - jr_idiv(this.f_trackHeight, 2)))) & (l_row < ((l_radius - jr_idiv(this.f_trackHeight, 2)) + this.f_trackHeight))) THEN
+                        l_pixel := jif_N76732()
+                    END
+                END
+                this.f_pixels.a[((l_row * l_width) + l_column)] := l_pixel
+            l_column := l_column + 1
+            END
+            l_row := l_row + 1
+        END
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, 0, l_width, jif_N77527(), jif_N77571(), l_width, this.f_size, TRUE)
+END m_paint_3__pOII_rV;
+

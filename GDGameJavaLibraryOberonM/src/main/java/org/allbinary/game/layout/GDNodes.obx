@@ -1,0 +1,64 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDNodes extends Object*)
+TYPE
+  GDNodes* = POINTER TO RECORD (Object)
+    f_runnableList*: Object
+  END
+VAR
+  GDNodes__sinit: BOOLEAN
+PROCEDURE GDNodes__clinit*();
+BEGIN
+    IF GDNodes__sinit THEN RETURN END
+    GDNodes__sinit := TRUE
+    Object__clinit()
+END GDNodes__clinit;
+PROCEDURE GDNodes__initFields*(this: GDNodes);
+BEGIN
+    this.f_runnableList := BasicArrayListD__new_0__h()
+END GDNodes__initFields;
+PROCEDURE GDNodes__init_0__p*(this: GDNodes);
+BEGIN
+    Object__init_0__h(this)
+    GDNodes__initFields(this)
+END GDNodes__init_0__p;
+PROCEDURE GDNodes__new_0__p*(): Object;
+  VAR this: GDNodes
+BEGIN
+    GDNodes__clinit()
+    NEW(this)
+    GDNodes__init_0__p(this)
+    RETURN this
+END GDNodes__new_0__p;
+PROCEDURE (this: GDNodes) m_process_0__p_rV*();
+  VAR
+    l_gdNode: Object
+    l_size2: INT32
+    l_index: INT32
+BEGIN
+        
+        l_size2 := jm_size_0__h__cBasicArrayList(this.f_runnableList)
+        l_index := 0
+        WHILE (l_index < l_size2) DO
+            l_gdNode := jcast_GDNode(jm_get_1__hI__cBasicArrayList(this.f_runnableList, l_index))
+            jm_run_0__h__cRunnable(jgetf_currentRunnable__cGDNode(l_gdNode))
+            l_index := l_index + 1
+        END
+END m_process_0__p_rV;
+PROCEDURE (this: GDNodes) m_clear_0__p_rV*();
+  VAR
+    l_gdNode: Object
+    l_size2: INT32
+    l_index: INT32
+BEGIN
+        
+        l_size2 := jm_size_0__h__cBasicArrayList(this.f_runnableList)
+        l_index := 0
+        WHILE (l_index < l_size2) DO
+            l_gdNode := jcast_GDNode(jm_get_1__hI__cBasicArrayList(this.f_runnableList, l_index))
+            jgetf_currentRunnable__cGDNode(l_gdNode) := NullRunnable__s_getInstance_0__h()
+            l_index := l_index + 1
+        END
+END m_clear_0__p_rV;
+

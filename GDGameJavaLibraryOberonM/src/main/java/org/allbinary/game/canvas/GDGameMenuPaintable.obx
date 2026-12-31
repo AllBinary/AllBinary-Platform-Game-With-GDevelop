@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDGameMenuPaintable extends GameScrollMenuPaintable*)
+TYPE
+  GDGameMenuPaintable* = POINTER TO RECORD (GameScrollMenuPaintable)
+  END
+VAR
+  GDGameMenuPaintable__sinit: BOOLEAN
+PROCEDURE GDGameMenuPaintable__clinit*();
+BEGIN
+    IF GDGameMenuPaintable__sinit THEN RETURN END
+    GDGameMenuPaintable__sinit := TRUE
+    GameScrollMenuPaintable__clinit()
+END GDGameMenuPaintable__clinit;
+PROCEDURE GDGameMenuPaintable__initFields*(this: GDGameMenuPaintable);
+BEGIN
+END GDGameMenuPaintable__initFields;
+PROCEDURE GDGameMenuPaintable__init_1__pO*(this: GDGameMenuPaintable; l_paintable: Object);
+BEGIN
+        GameScrollMenuPaintable__init_4__hOOOO(this, MainGameDemoStatePaintable__new_2__hOO(OwnershipPaintable__s_getInstance_0__h(), l_paintable), OwnershipPaintable__s_getInstance_0__h(), GDGameHelpPaintable__s_getInstance_0__h(), jgetf_YELLOW__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h()))
+        GDGameMenuPaintable__initFields(this)
+END GDGameMenuPaintable__init_1__pO;
+PROCEDURE GDGameMenuPaintable__new_1__pO*(l_paintable: Object): Object;
+  VAR this: GDGameMenuPaintable
+BEGIN
+    GDGameMenuPaintable__clinit()
+    NEW(this)
+    GDGameMenuPaintable__init_1__pO(this, l_paintable)
+    RETURN this
+END GDGameMenuPaintable__new_1__pO;
+

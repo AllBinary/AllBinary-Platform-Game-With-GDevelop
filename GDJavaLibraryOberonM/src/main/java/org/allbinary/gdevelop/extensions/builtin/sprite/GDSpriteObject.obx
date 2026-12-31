@@ -1,0 +1,47 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.sprite*)
+
+(*jclass GDSpriteObject extends GDObject*)
+TYPE
+  GDSpriteObject* = POINTER TO RECORD (GDObject)
+    f_animationList*: Object
+  END
+VAR
+  GDSpriteObject__sinit: BOOLEAN
+PROCEDURE GDSpriteObject__clinit*();
+BEGIN
+    IF GDSpriteObject__sinit THEN RETURN END
+    GDSpriteObject__sinit := TRUE
+    GDObject__clinit()
+END GDSpriteObject__clinit;
+PROCEDURE GDSpriteObject__initFields*(this: GDSpriteObject);
+BEGIN
+    this.f_animationList := BasicArrayListD__new_0__h()
+END GDSpriteObject__initFields;
+PROCEDURE GDSpriteObject__init_2__pTO*(this: GDSpriteObject; l_type: Object; l_jsonObject: Object);
+  VAR
+    l_projectStrings: Object
+    l_jsonArray: Object
+    l_size: INT32
+    l_index: INT32
+BEGIN
+        GDObject__init_2__hTO(this, l_type, l_jsonObject)
+        GDSpriteObject__initFields(this)
+        l_projectStrings := GDProjectStrings__s_getInstance_0__h()
+        l_jsonArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_ANIMATIONS__cGDProjectStrings(l_projectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_jsonArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_add_1__hO__cBasicArrayList(this.f_animationList, GDAnimation__new_1__hO(jm_getJSONObject_1__hI__cJSONArray(l_jsonArray, l_index)))
+            l_index := l_index + 1
+        END
+END GDSpriteObject__init_2__pTO;
+PROCEDURE GDSpriteObject__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDSpriteObject
+BEGIN
+    GDSpriteObject__clinit()
+    NEW(this)
+    GDSpriteObject__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDSpriteObject__new_2__pTO;
+

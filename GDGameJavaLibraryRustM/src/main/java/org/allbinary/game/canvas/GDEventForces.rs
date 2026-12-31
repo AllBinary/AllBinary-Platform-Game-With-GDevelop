@@ -22,6 +22,15 @@ macro_rules! jcall {
 pub struct GDEventForces {
     pub motions: Option<Rc<RefCell<WeakHashMap<Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>>, Option<Rc<RefCell<Motion>>>>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDEventForces
+impl crate::java::lang::JavaCycles::JavaTrace for GDEventForces {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.motions, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.motions);
+    }
+}
 
 
 impl GDEventForces {
@@ -39,7 +48,7 @@ impl GDEventForces {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -66,7 +75,7 @@ impl GDEventForces {
             return 0.0;
         }
         let mut motion: Option<Rc<RefCell<Motion>>> = jcall!(self.motions).get(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone());
-        return ((({ let java_field = jcall!(motion).vx.clone(); java_field }).clone(), ({ let java_field = jcall!(motion).vy.clone(); java_field }).clone()) as f64).hypot();
+        return ((({ let java_field = jcall!(motion).vx.clone(); java_field })) as f64).hypot((({ let java_field = jcall!(motion).vy.clone(); java_field })) as f64);
     }
     
 
@@ -192,7 +201,7 @@ impl GDEventForces {
         let mut dy: i32 = ((((({ let java_field = jcall!(motion).yFraction.clone(); java_field }).clone()) as f64).round() as i64) as i32);
         jcall!(motion).xFraction -= ((dx) as f64).clone();
         jcall!(motion).yFraction -= ((dy) as f64).clone();
-        { let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) } + dx; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) } + dy; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(layer)) }; java_argument },); crate::org::allbinary::layer::Layer::LayerDyn::setPosition(jcall!(layer), java_arguments.0, java_arguments.1, java_arguments.2) };
+        { let java_arguments = ({ let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) }) + dx; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) }) + dy; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(layer)) }; java_argument },); crate::org::allbinary::layer::Layer::LayerDyn::setPosition(jcall!(layer), java_arguments.0, java_arguments.1, java_arguments.2) };
         jcall!(layer).updateGDObject(elapsed.clone());
     }
     
@@ -235,6 +244,13 @@ pub struct Motion {
     pub frameX: f64,
     pub frameY: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Motion
+impl crate::java::lang::JavaCycles::JavaTrace for Motion {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Motion {
@@ -259,7 +275,7 @@ impl Motion {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

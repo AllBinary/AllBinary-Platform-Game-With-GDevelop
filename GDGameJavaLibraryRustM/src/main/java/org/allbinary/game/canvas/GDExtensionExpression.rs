@@ -41,6 +41,21 @@ pub struct GDExtensionExpression {
     pub names: Vec<String>,
     pub result: Option<Rc<RefCell<Box<dyn std::any::Any>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDExtensionExpression
+impl crate::java::lang::JavaCycles::JavaTrace for GDExtensionExpression {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.game, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.registry, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.result, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.game);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.registry);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.result);
+    }
+}
 
 
 impl GDExtensionExpression {
@@ -64,7 +79,7 @@ impl GDExtensionExpression {
     }
 
     pub fn new(mut id: i32, mut game: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>>>, mut registry: Option<Rc<RefCell<Box<dyn std::any::Any>>>>, mut names: Vec<String>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(id, game, registry, names);
         this
     }
@@ -77,7 +92,7 @@ impl GDExtensionExpression {
                 let java_iterable = (jcall!(({ let java_object = (objects[(0) as usize]).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); boxed.downcast_ref::<Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>>().expect("ClassCastException").clone() }) })).entrySet()).clone();
                 let java_iterator = jcall!(java_iterable).iterator();
                 while jcall!(java_iterator).hasNext() {
-                    let mut entry: Option<Rc<RefCell<Entry<Option<Rc<RefCell<Box<dyn std::any::Any>>>>, Option<Rc<RefCell<Box<dyn std::any::Any>>>>>>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
+                    let mut entry: Option<Rc<RefCell<crate::java::util::Map::Entry>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
                 if (jcall!(entry).getValue()).as_ref().is_some_and(|object| crate::java::lang::JavaSelf::java_unbox_reference::<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>(object).is_some() || object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>().is_some_and(Option::is_some)) {
                     { let java_receiver = frame.clone(); let java_arguments = ({ let java_argument = ({ let java_argument = jcall!(entry).getKey(); java_argument }).to_string(); java_argument }, { let java_argument = crate::java_into_object(jcall!(entry).getValue()); java_argument },); jcall!(java_receiver).bind(java_arguments.0, java_arguments.1); };
                 }
@@ -302,6 +317,23 @@ pub struct Frame {
     pub fillColor: String,
     pub outlineColor: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Frame
+impl crate::java::lang::JavaCycles::JavaTrace for Frame {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.groups, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.factories, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.returned, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.registry, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.groups);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.factories);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.returned);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.registry);
+    }
+}
 
 
 impl Frame {
@@ -317,7 +349,7 @@ impl Frame {
 
         // throws Exception
         pub fn repetitions(&mut self, mut expression: String) -> i32 {
-            return (0).max(((self.number(expression.clone())) as i32));
+            return ((0) as i32).max((((self.number(expression.clone())) as i32)) as i32);
         }
         
 
@@ -382,7 +414,7 @@ impl Frame {
         }
 
         pub fn new(mut scene: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDSceneGlobals::GDSceneGlobalsDyn>>>, mut game: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>>>, mut registry: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Self>>> {
-            Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(scene, game, registry)))))
+            Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(scene, game, registry)))))
         }
         
 
@@ -427,7 +459,7 @@ impl Frame {
             if !jcall!(self.groups).containsKey(crate::java_into_object(name.clone())) {
                 panic!("{:?}", format!("{}: {:?}", "IllegalArgumentException", (format!("{}{}", String::from("No object argument "), name))));
             }
-            return jcall!(self.groups).get(crate::java_into_object(name.clone()));
+            return crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>>(jcall!(self.groups).get(crate::java_into_object(name.clone())));
         }
         
 
@@ -457,7 +489,7 @@ impl Frame {
         // throws Exception
         pub fn countInstances(&mut self, mut name: String, mut picked: bool) -> i32 {
             if jcall!(self.groups).containsKey(crate::java_into_object(name.clone())) {
-                return jcall!({ let receiver = jcall!(self.groups).get(crate::java_into_object(name.clone())); receiver }).size();
+                return jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>>(jcall!(self.groups).get(crate::java_into_object(name.clone())))).size();
             }
             return { let java_arguments = (name.clone(), picked.clone(),); self.base.countInstances(java_arguments.0, java_arguments.1) };
         }
@@ -552,7 +584,7 @@ impl Frame {
 
         pub fn setNoiseFrequency(&mut self) {
             let mut name: String = format!("{}{}", format!("{}{}", self.extension, String::from("/")), crate::java::lang::Object::java_object_string(&jcall!(self.arguments).get(crate::java_into_object(String::from("Name")))));
-            { let java_receiver = ({ let java_field = jcall!(self.state).noiseFrequencies.clone(); java_field }).clone(); let java_arguments = (crate::java_into_object(name.clone()), crate::java_into_object(({ let java_argument = jcall!(self.arguments).get(crate::java_into_object(String::from("Frequency"))); java_argument }).to_string().parse::<f64>().unwrap()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+            { let java_receiver = ({ let java_field = jcall!(self.state).noiseFrequencies.clone(); java_field }).clone(); let java_arguments = (crate::java_into_object(name.clone()), crate::java_into_object(crate::java::lang::Object::java_object_string(&({ let java_argument = jcall!(self.arguments).get(crate::java_into_object(String::from("Frequency"))); java_argument })).parse::<f64>().unwrap()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
         }
         
 
@@ -604,7 +636,7 @@ impl Frame {
         // throws Exception
         pub fn firstStep(&mut self, mut event: String) -> bool {
             let mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = self.target(String::from("Object"));
-            let mut key: String = { let java_arguments = (({ let java_argument = jcall!(self.arguments).get(crate::java_into_object(String::from("Behavior"))); java_argument }).to_string(), format!("{}{}", String::from("firstStep"), event),); self.propertyPath(java_arguments.0, java_arguments.1) };
+            let mut key: String = { let java_arguments = (crate::java::lang::Object::java_object_string(&({ let java_argument = jcall!(self.arguments).get(crate::java_into_object(String::from("Behavior"))); java_argument })), format!("{}{}", String::from("firstStep"), event),); self.propertyPath(java_arguments.0, java_arguments.1) };
             if jcall!(self.variables).has(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), key.clone()) {
                 return false;
             }
@@ -622,7 +654,7 @@ impl Frame {
         // throws Exception
         pub fn dispatch(&mut self, mut r#type: String, mut parameters: Vec<String>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
             let mut function: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn>>> = { let java_receiver = self.game.clone(); let java_arguments = (format!("{}{}", r#type.replace(&(String::from("::")).to_string(), &(String::from("__")).to_string()), String::from("GDNode")), crate::java_into_object(self.registry.clone()),); let java_result = jcall!(java_receiver).extensionNode(java_arguments.0, java_arguments.1); java_result };
-            let mut callerSlot: bool = ({ let java_value = crate::java::lang::JavaSelf::java_interface_cast::<crate::org::allbinary::game::canvas::GDExtensionExpression::GDExtensionExpression, _>(&(function)).is_some() && match (&r#type.find(&String::from("::")).map(|index| index as i32).unwrap_or(-1), &r#type.rfind(&String::from("::")).map(|index| index as i32).unwrap_or(-1)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } && (parameters.len() as i32) > (({ let java_field = jcall!(((function).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GDExtensionExpression>() }, "ClassCastException: not a GDExtensionExpression"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GDExtensionExpression>) } }))).names.clone(); java_field }).len() as i32); java_value }) && (jcall!(self.arguments).get(crate::java_into_object(parameters[(0) as usize].clone()))).as_ref().is_some_and(|object| crate::java::lang::JavaSelf::java_unbox_reference::<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>(object).is_some() || object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>().is_some_and(Option::is_some));
+            let mut callerSlot: bool = ({ let java_value = crate::java::lang::JavaSelf::java_interface_cast::<crate::org::allbinary::game::canvas::GDExtensionExpression::GDExtensionExpression, _>(&(function)).is_some() && (r#type.find(&String::from("::")).map(|index| index as i32).unwrap_or(-1) == r#type.rfind(&String::from("::")).map(|index| index as i32).unwrap_or(-1)) && (parameters.len() as i32) > (({ let java_field = jcall!(((function).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &dyn std::any::Any = &*java_borrowed; java_any.is::<GDExtensionExpression>() }, "ClassCastException: not a GDExtensionExpression"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell<GDExtensionExpression>) } }))).names.clone(); java_field }).len() as i32); java_value }) && (jcall!(self.arguments).get(crate::java_into_object(parameters[(0) as usize].clone()))).as_ref().is_some_and(|object| crate::java::lang::JavaSelf::java_unbox_reference::<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>(object).is_some() || object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>().is_some_and(Option::is_some));
             let mut start: i32 = (if (parameters.len() as i32) > 0 && (jcall!(parameters[(0) as usize]).isEmpty() || callerSlot) { 1 } else { 0 });
             let mut args: Vec<Option<Rc<RefCell<Box<dyn std::any::Any>>>>> = vec![None; ((parameters.len() as i32) + 1) as usize];
             for i in (start..(parameters.len() as i32)) {
@@ -692,7 +724,7 @@ impl Frame {
                 return false;
             }
             if r#type.starts_with(&String::from("PlayingCard::PlayingCard::Check")) {
-                return inverted != { let java_arguments = ({ let java_argument = self.target(parameters[(0) as usize].clone()); java_argument }, r#type.clone(), { let java_argument = ({ let java_argument = jcall!(self.arguments).getOrDefault(parameters[(1) as usize].clone(), parameters[(1) as usize].clone()); java_argument }).to_string(); java_argument }, parameters[(2) as usize].clone(),); self.checkCard(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) };
+                return inverted != { let java_arguments = ({ let java_argument = self.target(parameters[(0) as usize].clone()); java_argument }, r#type.clone(), { let java_argument = crate::java::lang::Object::java_object_string(&({ let java_argument = jcall!(self.arguments).getOrDefault(parameters[(1) as usize].clone(), parameters[(1) as usize].clone()); java_argument })); java_argument }, parameters[(2) as usize].clone(),); self.checkCard(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) };
             }
             if (String::from("GlobalVolume") == r#type.clone()) {
                 return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = jcall!(self.game).masterVolume(); java_argument }, parameters[(1) as usize].clone(), self.number(parameters[(2) as usize].clone())); java_value });
@@ -712,13 +744,13 @@ impl Frame {
             }
             match r#type {
                 switch_value if switch_value == String::from("VarGlobal") => {
-                    return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = { let java_arguments = (self.game.clone(), self.indexedPath(parameters[(0) as usize].clone()),); self.numericVariable(java_arguments.0, java_arguments.1) }; java_argument }, parameters[(1) as usize].clone(), self.number(parameters[(2) as usize].clone())); java_value });
+                    return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(self.game.clone()), self.indexedPath(parameters[(0) as usize].clone()),); self.numericVariable(java_arguments.0, java_arguments.1) }; java_argument }, parameters[(1) as usize].clone(), self.number(parameters[(2) as usize].clone())); java_value });
                 }
                 switch_value if switch_value == String::from("NumberVariable") || switch_value == String::from("BuiltinCommonInstructions::CompareNumbers") => {
                     return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = self.number(parameters[(0) as usize].clone()); java_argument }, parameters[(1) as usize].clone(), self.number(parameters[(2) as usize].clone())); java_value });
                 }
                 switch_value if switch_value == String::from("BehaviorActivated") => {
-                    return inverted != ({ let java_value = { let java_receiver = self.state.clone(); let java_arguments = ({ let java_argument = self.target(parameters[(0) as usize].clone()); java_argument }, { let java_argument = ({ let java_argument = jcall!(self.arguments).getOrDefault(parameters[(1) as usize].clone(), parameters[(1) as usize].clone()); java_argument }).to_string(); java_argument },); let java_result = jcall!(java_receiver).enabled(java_arguments.0, java_arguments.1); java_result }; java_value });
+                    return inverted != ({ let java_value = { let java_receiver = self.state.clone(); let java_arguments = ({ let java_argument = self.target(parameters[(0) as usize].clone()); java_argument }, { let java_argument = crate::java::lang::Object::java_object_string(&({ let java_argument = jcall!(self.arguments).getOrDefault(parameters[(1) as usize].clone(), parameters[(1) as usize].clone()); java_argument })); java_argument },); let java_result = jcall!(java_receiver).enabled(java_arguments.0, java_arguments.1); java_result }; java_value });
                 }
                 switch_value if switch_value == String::from("Speed") || switch_value == String::from("Vitesse") => {
                     return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = { let java_receiver = ({ let java_field = jcall!(self.state).eventForces.clone(); java_field }).clone(); let java_arguments = (self.target(parameters[(0) as usize].clone()),); let java_result = jcall!(java_receiver).speed(java_arguments.0); java_result }; java_argument }, parameters[(1) as usize].clone(), self.number(parameters[(2) as usize].clone())); java_value });
@@ -730,7 +762,7 @@ impl Frame {
                     return inverted != ({ let java_value = { let java_receiver = self.state.clone(); let java_arguments = ({ let java_argument = self.target(parameters[(0) as usize].clone()); java_argument }, { let java_argument = jcall!(self.util).MouseX(); java_argument }, { let java_argument = jcall!(self.util).MouseY(); java_argument },); let java_result = jcall!(java_receiver).hovered(java_arguments.0, java_arguments.1, java_arguments.2); java_result }; java_value });
                 }
                 switch_value if switch_value == String::from("CompareObjectText") || switch_value == String::from("TextObject::String") => {
-                    return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = (jcall!(self.target(parameters[(0) as usize].clone())).Text().cmp(&self.text(parameters[(2) as usize].clone())) as i32); java_argument }, parameters[(1) as usize].clone(), 0.0); java_value });
+                    return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = (((jcall!(self.target(parameters[(0) as usize].clone())).Text().cmp(&self.text(parameters[(2) as usize].clone())) as i32)) as f64); java_argument }, parameters[(1) as usize].clone(), 0.0); java_value });
                 }
                 switch_value if switch_value == String::from("VarObjet") => {
                     let mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = self.target(parameters[(0) as usize].clone());
@@ -751,7 +783,7 @@ impl Frame {
                         return inverted != (({ let java_value = { let java_receiver = true.clone(); let java_arguments = ({ let java_argument = { let java_receiver = self.variables.clone(); let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(self.scene.clone()), self.indexedPath(parameters[(0) as usize].clone()),); let java_result = jcall!(java_receiver).get(java_arguments.0, java_arguments.1); java_result }; java_argument },); let java_result = jcall!(java_receiver).equals(java_arguments.0); java_result }; java_value }) == self.truth(parameters[(1) as usize].clone()));
                     }
                     if jcall!(self.arguments).containsKey(crate::java_into_object(parameters[(0) as usize].clone())) {
-                        return inverted != (({ let java_value = { let java_arguments = (({ let java_argument = jcall!(self.arguments).get(crate::java_into_object(parameters[(0) as usize].clone())); java_argument }).to_string(),); self.truth(java_arguments.0) }; java_value }) == self.truth(parameters[(1) as usize].clone()));
+                        return inverted != (({ let java_value = { let java_arguments = (crate::java::lang::Object::java_object_string(&({ let java_argument = jcall!(self.arguments).get(crate::java_into_object(parameters[(0) as usize].clone())); java_argument })),); self.truth(java_arguments.0) }; java_value }) == self.truth(parameters[(1) as usize].clone()));
                     }
                     if self.hasBehaviorField(parameters[(0) as usize].clone()) {
                         return inverted != (({ let java_value = { let java_receiver = true.clone(); let java_arguments = (self.behaviorField(parameters[(0) as usize].clone()),); let java_result = jcall!(java_receiver).equals(java_arguments.0); java_result }; java_value }) == self.truth(parameters[(1) as usize].clone()));
@@ -761,13 +793,13 @@ impl Frame {
                 switch_value if switch_value == String::from("StringVariable") => {
                     if ({ let java_value = jcall!(self.arguments).containsKey(crate::java_into_object(parameters[(0) as usize].clone())); java_value }) || self.hasBehaviorField(parameters[(0) as usize].clone()) {
                         let mut source: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object((if jcall!(self.arguments).containsKey(crate::java_into_object(parameters[(0) as usize].clone())) { jcall!(self.arguments).get(crate::java_into_object(parameters[(0) as usize].clone())) } else { self.behaviorField(parameters[(0) as usize].clone()) }));
-                        return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = jcall!(crate::java::lang::Object::java_object_string(&(source))).compareTo(self.text(parameters[(2) as usize].clone())); java_argument }, parameters[(1) as usize].clone(), 0.0); java_value });
+                        return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = ((jcall!(crate::java::lang::Object::java_object_string(&(source))).compareTo(self.text(parameters[(2) as usize].clone()))) as f64); java_argument }, parameters[(1) as usize].clone(), 0.0); java_value });
                     }
                     
                 }
                 switch_value if switch_value == String::from("CompareArgumentAsString") => {
-                    let mut argument: String = ({ let java_argument = { let java_receiver = self.arguments.clone(); let java_arguments = (self.text(parameters[(0) as usize].clone()), String::from(""),); let java_result = jcall!(java_receiver).getOrDefault(java_arguments.0, java_arguments.1); java_result }; java_argument }).to_string();
-                    return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = (argument.cmp(&self.text(parameters[(2) as usize].clone())) as i32); java_argument }, parameters[(1) as usize].clone(), 0.0); java_value });
+                    let mut argument: String = crate::java::lang::Object::java_object_string(&({ let java_argument = { let java_receiver = self.arguments.clone(); let java_arguments = (self.text(parameters[(0) as usize].clone()), String::from(""),); let java_result = jcall!(java_receiver).getOrDefault(java_arguments.0, java_arguments.1); java_result }; java_argument }));
+                    return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = (((argument.cmp(&self.text(parameters[(2) as usize].clone())) as i32)) as f64); java_argument }, parameters[(1) as usize].clone(), 0.0); java_value });
                 }
                 switch_value if switch_value == String::from("TiledSpriteObject::Opacity") => {
                     return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = ((({ let java_field = jcall!(({ let java_field = jcall!(self.target(parameters[(0) as usize].clone())).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().opacity.clone(); java_field })) as f64).clone(); java_argument }, parameters[(1) as usize].clone(), self.number(parameters[(2) as usize].clone())); java_value });
@@ -796,7 +828,7 @@ impl Frame {
                 switch_value if switch_value == String::from("Distance") => {
                     let mut dx: f64 = ({ let java_value = self.number(format!("{}{}", parameters[(0) as usize], String::from(".CenterX()"))); java_value }) - self.number(format!("{}{}", parameters[(1) as usize], String::from(".CenterX()")));
                     let mut dy: f64 = ({ let java_value = self.number(format!("{}{}", parameters[(0) as usize], String::from(".CenterY()"))); java_value }) - self.number(format!("{}{}", parameters[(1) as usize], String::from(".CenterY()")));
-                    return inverted != (({ let java_value = ((dx.clone(), dy.clone()) as f64).hypot(); java_value }) <= self.number(parameters[(2) as usize].clone()));
+                    return inverted != (({ let java_value = ((dx) as f64).hypot((dy) as f64); java_value }) <= self.number(parameters[(2) as usize].clone()));
                 }
                 switch_value if switch_value == String::from("ObjectVariableAsBoolean") => {
                     let mut flag: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = { let java_receiver = self.variables.clone(); let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(self.target(parameters[(0) as usize].clone())).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), parameters[(1) as usize].clone(),); let java_result = jcall!(java_receiver).get(java_arguments.0, java_arguments.1); java_result };
@@ -822,7 +854,7 @@ impl Frame {
                     return inverted != ({ let java_value = { let java_receiver = ({ let java_field = jcall!(self.state).platforms.clone(); java_field }).clone(); let java_arguments = (self.target(parameters[(0) as usize].clone()),); let java_result = jcall!(java_receiver).jumping(java_arguments.0); java_result }; java_value });
                 }
                 switch_value if switch_value == String::from("GetArgumentAsBoolean") => {
-                    return inverted != { let java_arguments = (({ let java_argument = { let java_receiver = self.arguments.clone(); let java_arguments = (crate::java_into_object(GDInstructionOperands::unquote(parameters[(0) as usize].clone())),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }; java_argument }).to_string(),); self.truth(java_arguments.0) };
+                    return inverted != { let java_arguments = (crate::java::lang::Object::java_object_string(&({ let java_argument = { let java_receiver = self.arguments.clone(); let java_arguments = (crate::java_into_object(GDInstructionOperands::unquote(parameters[(0) as usize].clone())),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }; java_argument })),); self.truth(java_arguments.0) };
                 }
                 _ => {
                     
@@ -848,13 +880,13 @@ impl Frame {
             }
             let mut property: i32 = r#type.rfind(&String::from("::Property")).map(|index| index as i32).unwrap_or(-1);
             if property > 0 {
-                let mut name: String = { let java_arguments = ({ let java_argument = ({ let java_argument = jcall!(self.arguments).get(crate::java_into_object(parameters[(1) as usize].clone())); java_argument }).to_string(); java_argument }, r#type[(property + 10) as usize..].to_string(),); self.propertyPath(java_arguments.0, java_arguments.1) };
+                let mut name: String = { let java_arguments = ({ let java_argument = crate::java::lang::Object::java_object_string(&({ let java_argument = jcall!(self.arguments).get(crate::java_into_object(parameters[(1) as usize].clone())); java_argument })); java_argument }, r#type[(property + 10) as usize..].to_string(),); self.propertyPath(java_arguments.0, java_arguments.1) };
                 let mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = { let java_receiver = self.variables.clone(); let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(self.target(parameters[(0) as usize].clone())).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), name.clone(),); let java_result = jcall!(java_receiver).get(java_arguments.0, java_arguments.1); java_result };
                 if (parameters.len() as i32) == 2 {
                     return inverted != jcall!(true).equals(value.clone());
                 }
                 if (value).as_ref().is_some_and(|value| value.borrow().as_ref().is::<String>()) {
-                    return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = (({ let java_object = (value).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).cmp(&self.text(parameters[(3) as usize].clone())) as i32); java_argument }, parameters[(2) as usize].clone(), 0.0); java_value });
+                    return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = (((({ let java_object = (value).clone(); java_object.map(|object| object.borrow().downcast_ref::<String>().cloned().expect("ClassCastException: not a String")).unwrap_or_default() }).cmp(&self.text(parameters[(3) as usize].clone())) as i32)) as f64); java_argument }, parameters[(2) as usize].clone(), 0.0); java_value });
                 }
                 return inverted != ({ let java_value = GDInstructionOperands::compare({ let java_argument = crate::java::lang::Number::java_number_double(&(((value).clone() /* as Number */))); java_argument }, parameters[(2) as usize].clone(), self.number(parameters[(3) as usize].clone())); java_value });
             }
@@ -940,7 +972,7 @@ impl Frame {
 
         // throws Exception
         pub fn defaultValue(&mut self, mut key: String, mut r#type: String, mut value: String) {
-            let mut path: String = { let java_arguments = (({ let java_argument = jcall!(self.arguments).get(crate::java_into_object(String::from("Behavior"))); java_argument }).to_string(), key.clone(),); self.propertyPath(java_arguments.0, java_arguments.1) };
+            let mut path: String = { let java_arguments = (crate::java::lang::Object::java_object_string(&({ let java_argument = jcall!(self.arguments).get(crate::java_into_object(String::from("Behavior"))); java_argument })), key.clone(),); self.propertyPath(java_arguments.0, java_arguments.1) };
             let mut owner: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = self.target(String::from("Object"));
             if !jcall!(self.variables).has(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(owner).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), path.clone()) {
                 let mut initial: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = None;
@@ -957,7 +989,7 @@ impl Frame {
         
 
         pub fn fieldPath(&mut self, mut key: String) -> String {
-            return { let java_arguments = (({ let java_argument = jcall!(self.arguments).get(crate::java_into_object(String::from("Behavior"))); java_argument }).to_string(), key.clone(),); self.propertyPath(java_arguments.0, java_arguments.1) };
+            return { let java_arguments = (crate::java::lang::Object::java_object_string(&({ let java_argument = jcall!(self.arguments).get(crate::java_into_object(String::from("Behavior"))); java_argument })), key.clone(),); self.propertyPath(java_arguments.0, java_arguments.1) };
         }
         
 
@@ -996,7 +1028,7 @@ impl Frame {
             let mut dot: i32 = expression.find('.').map(|index| index as i32).unwrap_or(-1);
             let mut marker: i32 = expression.find(&String::from("::")).map(|index| index as i32).unwrap_or(-1);
             let mut name: String = expression[(dot + 1) as usize..(marker) as usize].to_string();
-            let mut behavior: String = ({ let java_argument = jcall!(self.arguments).getOrDefault(name.clone(), name.clone()); java_argument }).to_string();
+            let mut behavior: String = crate::java::lang::Object::java_object_string(&({ let java_argument = jcall!(self.arguments).getOrDefault(name.clone(), name.clone()); java_argument }));
             let mut owner: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = { let java_arguments = (expression[(0) as usize..(dot) as usize].to_string(),); self.target(java_arguments.0) };
             let mut member: String = expression[(marker + 2) as usize..((expression.chars().count() as i32) - 2) as usize].to_string();
             if (String::from("PlayingCard") == behavior.clone()) || ((String::from("Behavior") == name.clone()) && (String::from("PlayingCard") == self.behaviorType.clone())) {
@@ -1040,7 +1072,7 @@ impl Frame {
             if expression.starts_with(&String::from("max(")) && expression.ends_with(&String::from(")")) {
                 let mut args: String = expression[(4) as usize..((expression.chars().count() as i32) - 1) as usize].to_string();
                 let mut split: i32 = GDInstructionOperands::operator(args.clone(), String::from(","));
-                return ({ let java_arguments = (args[(0) as usize..(split) as usize].to_string(),); self.number(java_arguments.0) }).max({ let java_arguments = (args[(split + 1) as usize..].to_string(),); self.number(java_arguments.0) });
+                return (({ let java_arguments = (args[(0) as usize..(split) as usize].to_string(),); self.number(java_arguments.0) }) as f64).max(({ let java_arguments = (args[(split + 1) as usize..].to_string(),); self.number(java_arguments.0) }) as f64);
             }
             let mut dot: i32 = expression.find('.').map(|index| index as i32).unwrap_or(-1);
             if ({ let java_value = ({ let java_value = ({ let java_value = ({ let java_value = ({ let java_value = ({ let java_value = ({ let java_value = dot > 0 && expression.find(&String::from("::")).map(|index| index as i32).unwrap_or(-1) > dot; java_value }) && ({ let java_receiver = self.arguments.clone(); let java_arguments = (crate::java_into_object(expression[(0) as usize..(dot) as usize].to_string()),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).as_ref().is_some_and(|object| crate::java::lang::JavaSelf::java_unbox_reference::<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>(object).is_some() || object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>().is_some_and(Option::is_some)); java_value }) && expression.ends_with(&String::from("()")); java_value }) && expression.find('(').map(|index| index as i32).unwrap_or(-1) == (expression.chars().count() as i32) - 2; java_value }) && expression.find('*').map(|index| index as i32).unwrap_or(-1) < 0; java_value }) && expression.find('/').map(|index| index as i32).unwrap_or(-1) < 0; java_value }) && expression.find('+').map(|index| index as i32).unwrap_or(-1) < 0; java_value }) && expression.find('-').map(|index| index as i32).unwrap_or(-1) < 0 {
@@ -1053,7 +1085,7 @@ impl Frame {
         pub fn paintColor(&mut self, mut drawing: Option<Rc<RefCell<GDPrimitiveDrawing>>>, mut color: String, mut alpha: i32) {
             let mut first: i32 = color.find(';').map(|index| index as i32).unwrap_or(-1);
             let mut last: i32 = color.rfind(';').map(|index| index as i32).unwrap_or(-1);
-            let mut rgb: i32 = color[(0) as usize..(first) as usize].to_string().parse::<i32>().unwrap() * 65536 + color[(first + 1) as usize..(last) as usize].to_string().parse::<i32>().unwrap() * 256 + color[(last + 1) as usize..].to_string().parse::<i32>().unwrap();
+            let mut rgb: i32 = ({ let java_value = ({ let java_value = color[(0) as usize..(first) as usize].to_string().parse::<i32>().unwrap() * 65536; java_value }) + color[(first + 1) as usize..(last) as usize].to_string().parse::<i32>().unwrap() * 256; java_value }) + color[(last + 1) as usize..].to_string().parse::<i32>().unwrap();
             { let java_receiver = drawing.clone(); let java_arguments = ({ let java_argument = jcall!(BasicColorFactory::getInstance()).createInstanceA(alpha << 24, rgb.clone()); java_argument },); jcall!(java_receiver).addFillColor(java_arguments.0); };
         }
         
@@ -1127,7 +1159,7 @@ impl Frame {
             }
             match r#type {
                 switch_value if switch_value == String::from("PlayingCard::PlayingCard::SetCardId") => {
-                    { let java_arguments = ({ let java_argument = self.target(parameters[(0) as usize].clone()); java_argument }, { let java_argument = ({ let java_argument = jcall!(self.arguments).getOrDefault(parameters[(1) as usize].clone(), parameters[(1) as usize].clone()); java_argument }).to_string(); java_argument }, self.number(parameters[(2) as usize].clone()),); self.setCardId(java_arguments.0, java_arguments.1, java_arguments.2) };
+                    { let java_arguments = ({ let java_argument = self.target(parameters[(0) as usize].clone()); java_argument }, { let java_argument = crate::java::lang::Object::java_object_string(&({ let java_argument = jcall!(self.arguments).getOrDefault(parameters[(1) as usize].clone(), parameters[(1) as usize].clone()); java_argument })); java_argument }, self.number(parameters[(2) as usize].clone()),); self.setCardId(java_arguments.0, java_arguments.1, java_arguments.2) };
                     return;
                 }
                 switch_value if switch_value == String::from("Tween::TweenBehavior::AddObjectWidthTween2") || switch_value == String::from("Tween::TweenBehavior::AddObjectHeightTween2") => {
@@ -1156,7 +1188,7 @@ impl Frame {
                     return;
                 }
                 switch_value if switch_value == String::from("TextObject::Text::SetFontSize") => {
-                    jcall!(jcall!(self.target(parameters[(0) as usize].clone())).textStyle()).size = (1).max(((self.number(parameters[(2) as usize].clone())) as i32));
+                    jcall!(jcall!(self.target(parameters[(0) as usize].clone())).textStyle()).size = ((1) as i32).max((((self.number(parameters[(2) as usize].clone())) as i32)) as i32);
                     return;
                 }
                 switch_value if switch_value == String::from("TextObject::String") => {
@@ -1167,7 +1199,7 @@ impl Frame {
                 }
                 switch_value if switch_value == String::from("TiledSpriteObject::Opacity") || switch_value == String::from("SetX") || switch_value == String::from("SetY") => {
                     let mut eventAction: String = (if (r#type == String::from("SetX")) { String::from("MettreX") } else { (if (r#type == String::from("SetY")) { String::from("MettreY") } else { (if (r#type == String::from("TiledSpriteObject::Opacity")) { String::from("Opacity") } else { r#type.clone() }) }) });
-                    let mut actionArgs: Vec<String> = Arrays::copyOf(parameters.clone(), (parameters.len() as i32).clone());
+                    let mut actionArgs: Vec<String> = { let mut copied = (parameters).clone(); let count = (parameters.len() as i32); assert!(count >= 0, "NegativeArraySizeException"); copied.resize_with(count as usize, Default::default); copied };
                     if (r#type == String::from("SetX")) || (r#type == String::from("SetY")) {
                         actionArgs[(2) as usize] = (self.number(parameters[(2) as usize].clone())).to_string();
                     }
@@ -1178,10 +1210,10 @@ impl Frame {
                 }
                 switch_value if switch_value == String::from("RotateTowardAngle") => {
                     let mut turning: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = self.target(parameters[(0) as usize].clone());
-                    let mut difference: f64 = ((({ let java_value = self.number(parameters[(1) as usize].clone()); java_value }) - ({ let java_value = ((jcall!(({ let java_field = jcall!(turning).as_GDGameLayer_mut().gdObject.clone(); java_field })).Angle()) as f64); java_value }), 360.0) as f64).IEEEremainder();
+                    let mut difference: f64 = { let x = (({ let java_value = self.number(parameters[(1) as usize].clone()); java_value }) - ({ let java_value = ((jcall!(({ let java_field = jcall!(turning).as_GDGameLayer_mut().gdObject.clone(); java_field })).Angle()) as f64); java_value })) as f64; let d = ((360.0) as f64).abs(); let r = x % d; let other = d - r.abs(); if r.abs() > other || (r.abs() == other && (x % (2.0*d)).abs() >= d) { r - d.copysign(r) } else { r } };
                     let mut speedLimit: f64 = (self.number(parameters[(2) as usize].clone())).abs();
                     let mut maxTurn: f64 = (if speedLimit == 0.0 { ((180) as f64) } else { speedLimit * jcall!(self.util).TimeDelta() });
-                    { let java_receiver = ({ let java_field = jcall!(self.state).eventForces.clone(); java_field }).clone(); let java_arguments = (turning.clone(), (-maxTurn).max((maxTurn).min(difference)),); jcall!(java_receiver).rotate(java_arguments.0, java_arguments.1); };
+                    { let java_receiver = ({ let java_field = jcall!(self.state).eventForces.clone(); java_field }).clone(); let java_arguments = (turning.clone(), ((-maxTurn) as f64).max((((maxTurn) as f64).min((difference) as f64)) as f64),); jcall!(java_receiver).rotate(java_arguments.0, java_arguments.1); };
                     return;
                 }
                 switch_value if switch_value == String::from("SetAngle") => {
@@ -1203,8 +1235,8 @@ impl Frame {
                         let mut current: f64 = ((jcall!(({ let java_field = jcall!(aimed).as_GDGameLayer_mut().gdObject.clone(); java_field })).Angle()) as f64);
                         let mut speed: f64 = (self.number(parameters[(3) as usize].clone())).abs();
                         let mut limit: f64 = (if speed == 0.0 { ((180) as f64) } else { speed * jcall!(self.util).TimeDelta() });
-                        let mut turn: f64 = ((direction - current, 360) as f64).IEEEremainder();
-                        { let java_receiver = ({ let java_field = jcall!(aimed).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone(); let java_arguments = (((((current + (-limit).max((limit).min(turn))) as f64).round() as i64) as i16), aimed.clone(),); jcall!(java_receiver).setAngle2(java_arguments.0, java_arguments.1); };
+                        let mut turn: f64 = { let x = (direction - current) as f64; let d = ((360) as f64).abs(); let r = x % d; let other = d - r.abs(); if r.abs() > other || (r.abs() == other && (x % (2.0*d)).abs() >= d) { r - d.copysign(r) } else { r } };
+                        { let java_receiver = ({ let java_field = jcall!(aimed).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone(); let java_arguments = (((((current + ((-limit) as f64).max((((limit) as f64).min((turn) as f64)) as f64)) as f64).round() as i64) as i16), aimed.clone(),); jcall!(java_receiver).setAngle2(java_arguments.0, java_arguments.1); };
                     }
                     return;
                 }
@@ -1408,13 +1440,13 @@ impl Frame {
             if separator > 0 {
                 let mut member: String = r#type[(separator + 2) as usize..].to_string();
                 if member.starts_with(&String::from("SetProperty")) && (parameters.len() as i32) == 3 {
-                    let mut behavior: String = ({ let java_argument = jcall!(self.arguments).getOrDefault(parameters[(1) as usize].clone(), parameters[(1) as usize].clone()); java_argument }).to_string();
+                    let mut behavior: String = crate::java::lang::Object::java_object_string(&({ let java_argument = jcall!(self.arguments).getOrDefault(parameters[(1) as usize].clone(), parameters[(1) as usize].clone()); java_argument }));
                     let mut path: String = { let java_arguments = (behavior.clone(), member[((String::from("SetProperty").chars().count() as i32)) as usize..].to_string(),); self.propertyPath(java_arguments.0, java_arguments.1) };
                     { let java_receiver = self.variables.clone(); let java_arguments = ({ let java_argument = crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(self.target(parameters[(0) as usize].clone())).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()); java_argument }, path.clone(), crate::java_into_object(self.truth(parameters[(2) as usize].clone())),); jcall!(java_receiver).set(java_arguments.0, java_arguments.1, java_arguments.2); };
                     return;
                 }
                 if member.starts_with(&String::from("SetProperty")) && (parameters.len() as i32) == 4 {
-                    let mut behavior: String = ({ let java_argument = jcall!(self.arguments).getOrDefault(parameters[(1) as usize].clone(), parameters[(1) as usize].clone()); java_argument }).to_string();
+                    let mut behavior: String = crate::java::lang::Object::java_object_string(&({ let java_argument = jcall!(self.arguments).getOrDefault(parameters[(1) as usize].clone(), parameters[(1) as usize].clone()); java_argument }));
                     let mut path: String = { let java_arguments = (behavior.clone(), member[((String::from("SetProperty").chars().count() as i32)) as usize..].to_string(),); self.propertyPath(java_arguments.0, java_arguments.1) };
                     let mut owner: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(self.target(parameters[(0) as usize].clone())).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone());
                     if (jcall!(self.variables).get(owner.clone(), path.clone())).as_ref().is_some_and(|value| value.borrow().as_ref().is::<String>()) {

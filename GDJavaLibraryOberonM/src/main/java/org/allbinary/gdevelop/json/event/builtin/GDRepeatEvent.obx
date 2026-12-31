@@ -1,0 +1,39 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event.builtin*)
+
+(*jclass GDRepeatEvent extends GDStandardEvent*)
+TYPE
+  GDRepeatEvent* = POINTER TO RECORD (GDStandardEvent)
+    f_repeatNumberExpression*: Object
+    f_repeatNumberExpressionSelected*: BOOLEAN
+  END
+VAR
+  GDRepeatEvent__sinit: BOOLEAN
+PROCEDURE GDRepeatEvent__clinit*();
+BEGIN
+    IF GDRepeatEvent__sinit THEN RETURN END
+    GDRepeatEvent__sinit := TRUE
+    GDStandardEvent__clinit()
+END GDRepeatEvent__clinit;
+PROCEDURE GDRepeatEvent__initFields*(this: GDRepeatEvent);
+BEGIN
+    this.f_repeatNumberExpressionSelected := FALSE
+END GDRepeatEvent__initFields;
+PROCEDURE GDRepeatEvent__init_2__pTO*(this: GDRepeatEvent; l_type: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+BEGIN
+        GDStandardEvent__init_2__hTO(this, l_type, l_jsonObject)
+        GDRepeatEvent__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_repeatNumberExpression := GDExpression__new_1__hT(jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_REPEAT_EXPRESSION__cGDProjectStrings(l_gdProjectStrings)))
+END GDRepeatEvent__init_2__pTO;
+PROCEDURE GDRepeatEvent__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDRepeatEvent
+BEGIN
+    GDRepeatEvent__clinit()
+    NEW(this)
+    GDRepeatEvent__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDRepeatEvent__new_2__pTO;
+

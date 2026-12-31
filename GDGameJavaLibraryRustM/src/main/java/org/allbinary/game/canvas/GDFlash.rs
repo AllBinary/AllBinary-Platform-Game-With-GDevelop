@@ -31,6 +31,17 @@ pub struct GDFlash {
     pub tint: Option<Rc<RefCell<BasicColor>>>,
     pub effect: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDFlash
+impl crate::java::lang::JavaCycles::JavaTrace for GDFlash {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.color, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tint, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.color);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tint);
+    }
+}
 
 
 impl GDFlash {
@@ -61,7 +72,7 @@ impl GDFlash {
     }
 
     pub fn new(mut kind: String, mut period: f64) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(kind, period))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(kind, period))))
     }
     
 
@@ -77,7 +88,7 @@ impl GDFlash {
 
     // Java overloaded method: Rust needs a different name
     pub fn period1(&mut self, mut seconds: f64) {
-        self.halfPeriod = { let java_value = ((0.001).max(seconds)).clone(); java_value };
+        self.halfPeriod = { let java_value = (((0.001) as f64).max((seconds) as f64)).clone(); java_value };
     }
     
 
@@ -95,8 +106,8 @@ impl GDFlash {
         }
         self.tint = tint.clone();
         self.effect = effect.clone();
-        self.target = { let java_value = ((0).max((255).min(target))).clone(); java_value };
-        self.duration = { let java_value = ((if seconds > 0.0 { self.elapsed + (1_i64).max(((seconds * 1000.0) as f64).round() as i64) } else { ((0) as i64) })).clone(); java_value };
+        self.target = { let java_value = (((0) as f64).max((((255) as f64).min((target) as f64)) as f64)).clone(); java_value };
+        self.duration = { let java_value = ((if seconds > 0.0 { self.elapsed + ((1_i64) as i64).max((((seconds * 1000.0) as f64).round() as i64) as i64) } else { ((0) as i64) })).clone(); java_value };
         self.step(layer.clone(), state.clone(), 0_i64.clone());
     }
     
@@ -120,7 +131,7 @@ impl GDFlash {
             self.stop(layer.clone(), state.clone());
             return;
         }
-        let mut phase: f64 = ((self.elapsed) as f64) / (1.0).max(1000.0 * self.halfPeriod) % 2.0;
+        let mut phase: f64 = ((self.elapsed) as f64) / ((1.0) as f64).max((1000.0 * self.halfPeriod) as f64) % 2.0;
         let mut t: f64 = (if phase <= 1.0 { phase.clone() } else { 2.0 - phase });
         let mut ease: f64 = (if t < 0.5 { 4.0 * t * t * t } else { 1.0 - 4.0 * (1.0 - t) * (1.0 - t) * (1.0 - t) });
         self.apply(layer.clone(), state.clone(), phase < 1.0, ease.clone());

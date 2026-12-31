@@ -1,0 +1,141 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDPlatformerTrajectory extends Object*)
+TYPE
+  GDPlatformerTrajectory* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDPlatformerTrajectory__sinit: BOOLEAN
+PROCEDURE GDPlatformerTrajectory__clinit*();
+BEGIN
+    IF GDPlatformerTrajectory__sinit THEN RETURN END
+    GDPlatformerTrajectory__sinit := TRUE
+    Object__clinit()
+END GDPlatformerTrajectory__clinit;
+PROCEDURE GDPlatformerTrajectory__initFields*(this: GDPlatformerTrajectory);
+BEGIN
+END GDPlatformerTrajectory__initFields;
+PROCEDURE GDPlatformerTrajectory__init_0__p*(this: GDPlatformerTrajectory);
+BEGIN
+    Object__init_0__h(this)
+    GDPlatformerTrajectory__initFields(this)
+END GDPlatformerTrajectory__init_0__p;
+PROCEDURE GDPlatformerTrajectory__new_0__p*(): Object;
+  VAR this: GDPlatformerTrajectory
+BEGIN
+    GDPlatformerTrajectory__clinit()
+    NEW(this)
+    GDPlatformerTrajectory__init_0__p(this)
+    RETURN this
+END GDPlatformerTrajectory__new_0__p;
+PROCEDURE GDPlatformerTrajectory__s_jumpY_5__pDDDDD*(l_time: LONGREAL; l_sustain: LONGREAL; l_speed: LONGREAL; l_gravity: LONGREAL; l_maxFall: LONGREAL): LONGREAL;
+  VAR
+    l_fallTime: LONGREAL
+    l_falling: LONGREAL
+    l_held: LONGREAL
+    l_decay: LONGREAL
+BEGIN
+    GDPlatformerTrajectory__clinit()
+        IF (l_gravity <= jr_d(0.0D0)) THEN
+            RETURN ((-l_speed) * l_time)
+        END
+        l_fallTime := Math__s_min_2__hDD(l_time, (l_maxFall / l_gravity))
+        l_falling := ((((l_gravity * l_fallTime) * l_fallTime) / jr_d(2.0D0)) + (l_maxFall * ((l_time - l_fallTime))))
+        l_held := Math__s_min_2__hDD(l_time, l_sustain)
+        l_decay := Math__s_min_2__hDD((l_time - l_held), (l_speed / l_gravity))
+        RETURN ((l_falling - (l_speed * ((l_held + l_decay)))) + (((l_gravity * l_decay) * l_decay) / jr_d(2.0D0)))
+    RETURN 0.0D0
+END GDPlatformerTrajectory__s_jumpY_5__pDDDDD;
+PROCEDURE GDPlatformerTrajectory__s_peakTime_4__pDDDD*(l_sustain: LONGREAL; l_speed: LONGREAL; l_gravity: LONGREAL; l_maxFall: LONGREAL): LONGREAL;
+  VAR
+    l_peak: LONGREAL
+BEGIN
+    GDPlatformerTrajectory__clinit()
+        IF (l_gravity <= jr_d(0.0D0)) THEN
+            RETURN 0.0D0
+        END
+        IF (l_speed <= Math__s_min_2__hDD(l_maxFall, (l_gravity * l_sustain))) THEN
+            RETURN (l_speed / l_gravity)
+        END
+        l_peak := (((l_sustain + (l_speed / l_gravity))) / jr_d(2.0D0))
+        IF (l_peak <= (l_maxFall / l_gravity)) THEN
+            RETURN l_peak
+        END
+        RETURN (l_sustain + (((l_speed - l_maxFall)) / l_gravity))
+    RETURN 0.0D0
+END GDPlatformerTrajectory__s_peakTime_4__pDDDD;
+PROCEDURE GDPlatformerTrajectory__s_speedForHeight_4__pDDDD*(l_height: LONGREAL; l_sustain: LONGREAL; l_gravity: LONGREAL; l_maxFall: LONGREAL): LONGREAL;
+  VAR
+    l_energy: LONGREAL
+    l_heldSpeed: LONGREAL
+    l_change: LONGREAL
+    l_common: LONGREAL
+BEGIN
+    GDPlatformerTrajectory__clinit()
+        IF (l_gravity <= jr_d(0.0D0)) THEN
+            RETURN 0.0D0
+        END
+        l_energy := ((jr_d(2) * Math__s_abs_1__hD(l_height)) * l_gravity)
+        l_heldSpeed := Math__s_sqrt_1__hD(l_energy)
+        l_change := (l_gravity * l_sustain)
+        IF (l_heldSpeed <= Math__s_min_2__hDD(l_change, l_maxFall)) THEN
+            RETURN l_heldSpeed
+        END
+        l_common := Math__s_sqrt_1__hD((jr_d(2.0D0) * (((l_change * l_change) + l_energy))))
+        IF (l_common <= (jr_d(2.0D0) * l_maxFall)) THEN
+            RETURN (l_common - l_change)
+        END
+        RETURN ((l_maxFall - l_change) + Math__s_sqrt_1__hD(Math__s_max_2__hID(0, (((l_change * l_change) + l_energy) - (l_maxFall * l_maxFall)))))
+    RETURN 0.0D0
+END GDPlatformerTrajectory__s_speedForHeight_4__pDDDD;
+PROCEDURE GDPlatformerTrajectory__s_crossingTime_6__pDZDDDD*(l_y: LONGREAL; l_descending: BOOLEAN; l_sustain: LONGREAL; l_speed: LONGREAL; l_gravity: LONGREAL; l_maxFall: LONGREAL): LONGREAL;
+  VAR
+    l_peak: LONGREAL
+    l_left: LONGREAL
+    l_right: LONGREAL
+    l_terminalY: LONGREAL
+    l_middle: LONGREAL
+    l_i: INT32
+  PROCEDURE jif_N68042(): LONGREAL;
+  BEGIN
+    IF l_descending THEN RETURN l_peak ELSE RETURN 0 END
+  END jif_N68042;
+  PROCEDURE jif_N68089(): LONGREAL;
+  BEGIN
+    IF l_descending THEN RETURN Math__s_max_2__hDD((l_sustain + (l_speed / l_gravity)), (l_maxFall / l_gravity)) ELSE RETURN l_peak END
+  END jif_N68089;
+BEGIN
+    GDPlatformerTrajectory__clinit()
+        IF ((l_gravity <= jr_d(0.0D0)) OR (l_maxFall <= jr_d(0.0D0))) THEN
+            RETURN 0.0D0
+        END
+        l_peak := GDPlatformerTrajectory__s_peakTime_4__hDDDD(l_sustain, l_speed, l_gravity, l_maxFall)
+        IF (l_y <= GDPlatformerTrajectory__s_jumpY_5__hDDDDD(l_peak, l_sustain, l_speed, l_gravity, l_maxFall)) THEN
+            RETURN l_peak
+        END
+        IF ((~l_descending) & (l_y >= jr_d(0.0D0))) THEN
+            RETURN 0.0D0
+        END
+        l_left := jif_N68042()
+        l_right := jif_N68089()
+        IF l_descending THEN
+            l_terminalY := GDPlatformerTrajectory__s_jumpY_5__hDDDDD(l_right, l_sustain, l_speed, l_gravity, l_maxFall)
+            IF (l_y >= l_terminalY) THEN
+                RETURN (l_right + (((l_y - l_terminalY)) / l_maxFall))
+            END
+        END
+        l_i := 0
+        WHILE (l_i < 48) DO
+            l_middle := (((l_left + l_right)) / jr_d(2.0D0))
+            IF (((GDPlatformerTrajectory__s_jumpY_5__hDDDDD(l_middle, l_sustain, l_speed, l_gravity, l_maxFall) < l_y)) = l_descending) THEN
+                l_left := l_middle
+            ELSE
+                l_right := l_middle
+            END
+            l_i := l_i + 1
+        END
+        RETURN (((l_left + l_right)) / jr_d(2.0D0))
+    RETURN 0.0D0
+END GDPlatformerTrajectory__s_crossingTime_6__pDZDDDD;
+

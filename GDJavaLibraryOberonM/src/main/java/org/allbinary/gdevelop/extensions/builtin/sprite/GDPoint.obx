@@ -1,0 +1,50 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.sprite*)
+
+(*jclass GDPoint extends Object*)
+TYPE
+  GDPoint* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_name*: Object
+    f_automatic*: BOOLEAN
+    f_x*: INT32
+    f_y*: INT32
+  END
+VAR
+  GDPoint__sinit: BOOLEAN
+PROCEDURE GDPoint__clinit*();
+BEGIN
+    IF GDPoint__sinit THEN RETURN END
+    GDPoint__sinit := TRUE
+    Object__clinit()
+END GDPoint__clinit;
+PROCEDURE GDPoint__initFields*(this: GDPoint);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+END GDPoint__initFields;
+PROCEDURE GDPoint__init_1__pO*(this: GDPoint; l_jsonObject: Object);
+  VAR
+    l_projectStrings: Object
+    l_automatic: BOOLEAN
+BEGIN
+    Object__init_0__h(this)
+    GDPoint__initFields(this)
+        l_projectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_name := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_projectStrings))
+        l_automatic := FALSE
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_AUTOMATIC__cGDProjectStrings(l_projectStrings)) THEN
+            l_automatic := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_AUTOMATIC__cGDProjectStrings(l_projectStrings))
+        END
+        this.f_automatic := l_automatic
+        this.f_x := jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_X__cGDProjectStrings(l_projectStrings))
+        this.f_y := jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_Y__cGDProjectStrings(l_projectStrings))
+END GDPoint__init_1__pO;
+PROCEDURE GDPoint__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDPoint
+BEGIN
+    GDPoint__clinit()
+    NEW(this)
+    GDPoint__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDPoint__new_1__pO;
+

@@ -31,6 +31,13 @@ pub struct GDTurret {
     pub counterClockwise: bool,
     pub moved: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDTurret
+impl crate::java::lang::JavaCycles::JavaTrace for GDTurret {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl GDTurret {
@@ -146,9 +153,9 @@ impl GDTurret {
         let mut seconds: f64 = ((elapsedMillis) as f64) / 1000.0;
         if self.clockwise == self.counterClockwise {
             if self.speed > 0.0 {
-                self.speed = { let java_value = ((0).max(self.speed - self.deceleration * seconds)).clone(); java_value };
+                self.speed = { let java_value = (((0) as f64).max((self.speed - self.deceleration * seconds) as f64)).clone(); java_value };
             } else if self.speed < 0.0 {
-                self.speed = { let java_value = ((0).min(self.speed + self.deceleration * seconds)).clone(); java_value };
+                self.speed = { let java_value = (((0) as f64).min((self.speed + self.deceleration * seconds) as f64)).clone(); java_value };
             }
         } else {
             self.speed += ((if self.clockwise { self.acceleration.clone() } else { -self.acceleration })) * seconds;

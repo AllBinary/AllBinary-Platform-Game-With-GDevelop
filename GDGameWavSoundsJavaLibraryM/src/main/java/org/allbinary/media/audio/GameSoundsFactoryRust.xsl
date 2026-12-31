@@ -131,6 +131,7 @@ impl GD0GameSoundsFactory {
     }
 }
 
+
 </xsl:text>
 </xsl:template>
 
@@ -230,6 +231,7 @@ impl GD1GameSoundsFactory {
         }
     }
 }
+
 
 </xsl:text>
 </xsl:template>

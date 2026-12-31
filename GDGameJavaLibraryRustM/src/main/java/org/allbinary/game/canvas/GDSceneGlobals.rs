@@ -35,6 +35,21 @@ pub struct GDSceneGlobals {
     pub inputProcessorArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>>>,
     pub unmappedInputProcessorArray: Vec<Option<Rc<RefCell<dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDSceneGlobals
+impl crate::java::lang::JavaCycles::JavaTrace for GDSceneGlobals {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.instructions, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.anyKeyProcessorArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.inputProcessorArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.unmappedInputProcessorArray, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.instructions);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.anyKeyProcessorArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.inputProcessorArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.unmappedInputProcessorArray);
+    }
+}
 
 pub static GDSceneGlobals_ACTIVE: crate::JavaStatic<Option<Rc<RefCell<ThreadLocal<Option<Rc<RefCell<dyn GDSceneGlobalsDyn>>>>>>>> = crate::JavaStatic::new(|| ThreadLocal::new());
 
@@ -59,7 +74,7 @@ impl GDSceneGlobals {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -126,6 +141,13 @@ pub struct VariablePoint {
     pub X: f64,
     pub Y: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of VariablePoint
+impl crate::java::lang::JavaCycles::JavaTrace for VariablePoint {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl VariablePoint {
@@ -146,7 +168,7 @@ impl VariablePoint {
         }
 
         pub fn new(mut x: f64, mut y: f64) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(x, y))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(x, y))))
         }
 }
 

@@ -1,0 +1,47 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.form*)
+
+(*jclass GDSliderAnimationBehaviorFactory extends GDAnimationBehaviorBaseFactory*)
+TYPE
+  GDSliderAnimationBehaviorFactory* = POINTER TO RECORD (GDAnimationBehaviorBaseFactory)
+  END
+VAR
+  GDSliderAnimationBehaviorFactory__sinit: BOOLEAN
+  GDSliderAnimationBehaviorFactory__sv_instance*: Object
+PROCEDURE GDSliderAnimationBehaviorFactory__sget_instance*(): Object; BEGIN GDSliderAnimationBehaviorFactory__clinit(); RETURN GDSliderAnimationBehaviorFactory__sv_instance END GDSliderAnimationBehaviorFactory__sget_instance;
+PROCEDURE GDSliderAnimationBehaviorFactory__sset_instance*(v: Object): Object; BEGIN GDSliderAnimationBehaviorFactory__clinit(); GDSliderAnimationBehaviorFactory__sv_instance := v; RETURN v END GDSliderAnimationBehaviorFactory__sset_instance;
+PROCEDURE GDSliderAnimationBehaviorFactory__clinit*();
+BEGIN
+    IF GDSliderAnimationBehaviorFactory__sinit THEN RETURN END
+    GDSliderAnimationBehaviorFactory__sinit := TRUE
+    GDAnimationBehaviorBaseFactory__clinit()
+    GDSliderAnimationBehaviorFactory__sv_instance := GDSliderAnimationBehaviorFactory__new_0__h()
+END GDSliderAnimationBehaviorFactory__clinit;
+PROCEDURE GDSliderAnimationBehaviorFactory__initFields*(this: GDSliderAnimationBehaviorFactory);
+BEGIN
+END GDSliderAnimationBehaviorFactory__initFields;
+PROCEDURE GDSliderAnimationBehaviorFactory__init_0__p*(this: GDSliderAnimationBehaviorFactory);
+BEGIN
+    GDAnimationBehaviorBaseFactory__init_0__h(this)
+    GDSliderAnimationBehaviorFactory__initFields(this)
+END GDSliderAnimationBehaviorFactory__init_0__p;
+PROCEDURE GDSliderAnimationBehaviorFactory__new_0__p*(): Object;
+  VAR this: GDSliderAnimationBehaviorFactory
+BEGIN
+    GDSliderAnimationBehaviorFactory__clinit()
+    NEW(this)
+    GDSliderAnimationBehaviorFactory__init_0__p(this)
+    RETURN this
+END GDSliderAnimationBehaviorFactory__new_0__p;
+PROCEDURE GDSliderAnimationBehaviorFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDSliderAnimationBehaviorFactory__clinit()
+        RETURN GDSliderAnimationBehaviorFactory__sget_instance()
+    RETURN NIL
+END GDSliderAnimationBehaviorFactory__s_getInstance_0__p;
+PROCEDURE (this: GDSliderAnimationBehaviorFactory) m_create_0__p_rO*(): Object;
+BEGIN
+        RETURN GDSliderAnimationBehavior__new_0__h()
+    RETURN NIL
+END m_create_0__p_rO;
+

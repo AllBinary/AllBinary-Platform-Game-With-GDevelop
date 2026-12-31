@@ -1,3 +1,4 @@
+workrust/j2me/GDDesktopSupportRsM/src/main/java
 working_thirdpartyrust/physics/jbox2d/jbox2d-libraryRs/src/main/java
 AllBinary-Platform-Integrationrust/data/json/j2me-jsonRs/src
 AllBinary-Platform-Integrationrust/graphics/layer/TiledJSONJavaLibraryRsM/src/main/java

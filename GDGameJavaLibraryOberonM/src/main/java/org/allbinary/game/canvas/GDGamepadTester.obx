@@ -1,0 +1,297 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDGamepadTester extends Object*)
+TYPE
+  GDGamepadTester* = POINTER TO RECORD (Object)
+    f_state*: Object
+    f_controls*: Object
+    f_sceneWidth*: INT32
+    f_sceneHeight*: INT32
+    f_width*: INT32
+    f_height*: INT32
+    f_player*: INT32
+  END
+VAR
+  GDGamepadTester__sinit: BOOLEAN
+  GDGamepadTester__sv_NONE*: JObjArray
+  GDGamepadTester__sv_CELL*: INT32
+  GDGamepadTester__sv_MARKER*: INT32
+  GDGamepadTester__sv_TRAVEL*: INT32
+  GDGamepadTester__sv_WHITE*: INT32
+PROCEDURE GDGamepadTester__sget_NONE*(): JObjArray; BEGIN GDGamepadTester__clinit(); RETURN GDGamepadTester__sv_NONE END GDGamepadTester__sget_NONE;
+PROCEDURE GDGamepadTester__sset_NONE*(v: JObjArray): JObjArray; BEGIN GDGamepadTester__clinit(); GDGamepadTester__sv_NONE := v; RETURN v END GDGamepadTester__sset_NONE;
+PROCEDURE GDGamepadTester__sget_CELL*(): INT32; BEGIN GDGamepadTester__clinit(); RETURN GDGamepadTester__sv_CELL END GDGamepadTester__sget_CELL;
+PROCEDURE GDGamepadTester__sset_CELL*(v: INT32): INT32; BEGIN GDGamepadTester__clinit(); GDGamepadTester__sv_CELL := v; RETURN v END GDGamepadTester__sset_CELL;
+PROCEDURE GDGamepadTester__sget_MARKER*(): INT32; BEGIN GDGamepadTester__clinit(); RETURN GDGamepadTester__sv_MARKER END GDGamepadTester__sget_MARKER;
+PROCEDURE GDGamepadTester__sset_MARKER*(v: INT32): INT32; BEGIN GDGamepadTester__clinit(); GDGamepadTester__sv_MARKER := v; RETURN v END GDGamepadTester__sset_MARKER;
+PROCEDURE GDGamepadTester__sget_TRAVEL*(): INT32; BEGIN GDGamepadTester__clinit(); RETURN GDGamepadTester__sv_TRAVEL END GDGamepadTester__sget_TRAVEL;
+PROCEDURE GDGamepadTester__sset_TRAVEL*(v: INT32): INT32; BEGIN GDGamepadTester__clinit(); GDGamepadTester__sv_TRAVEL := v; RETURN v END GDGamepadTester__sset_TRAVEL;
+PROCEDURE GDGamepadTester__sget_WHITE*(): INT32; BEGIN GDGamepadTester__clinit(); RETURN GDGamepadTester__sv_WHITE END GDGamepadTester__sget_WHITE;
+PROCEDURE GDGamepadTester__sset_WHITE*(v: INT32): INT32; BEGIN GDGamepadTester__clinit(); GDGamepadTester__sv_WHITE := v; RETURN v END GDGamepadTester__sset_WHITE;
+PROCEDURE GDGamepadTester__clinit*();
+BEGIN
+    IF GDGamepadTester__sinit THEN RETURN END
+    GDGamepadTester__sinit := TRUE
+    Object__clinit()
+    GDGamepadTester__sv_NONE := jr_newObjArray(0)
+    GDGamepadTester__sv_CELL := 100
+    GDGamepadTester__sv_MARKER := 16
+    GDGamepadTester__sv_TRAVEL := 34
+    GDGamepadTester__sv_WHITE := 16777215
+END GDGamepadTester__clinit;
+PROCEDURE GDGamepadTester__initFields*(this: GDGamepadTester);
+BEGIN
+    this.f_controls := ArrayList__new_0__h()
+END GDGamepadTester__initFields;
+PROCEDURE GDGamepadTester__init_7__pOIAT2IIII*(this: GDGamepadTester; l_state: Object; l_player: INT32; l_specs: JObjArray; l_width: INT32; l_height: INT32; l_sceneWidth: INT32; l_sceneHeight: INT32);
+  VAR
+    l_spec: JObjArray
+    jfi_N99825: INT32
+    jfit_N99825: JObjArray
+BEGIN
+    Object__init_0__h(this)
+    GDGamepadTester__initFields(this)
+        this.f_state := l_state
+        this.f_player := l_player
+        this.f_width := l_width
+        this.f_height := l_height
+        this.f_sceneWidth := l_sceneWidth
+        this.f_sceneHeight := l_sceneHeight
+        jfit_N99825 := l_specs
+        jfi_N99825 := 0
+        LOOP
+            IF jfi_N99825 >= jfit_N99825.jlen THEN EXIT END
+            l_spec := jr_toObjArray(jfit_N99825.a[jfi_N99825]); jfi_N99825 := jfi_N99825 + 1
+            IF ((jr_alen(l_spec) = 5) & (~jm_isEmpty_0__h__cString(l_spec.a[2]))) THEN
+                jm_add_1__hO__cArrayList(this.f_controls, GDGamepadTester_Control__new_2__hOAT(l_state, l_spec))
+            END
+        END
+END GDGamepadTester__init_7__pOIAT2IIII;
+PROCEDURE GDGamepadTester__new_7__pOIAT2IIII*(l_state: Object; l_player: INT32; l_specs: JObjArray; l_width: INT32; l_height: INT32; l_sceneWidth: INT32; l_sceneHeight: INT32): Object;
+  VAR this: GDGamepadTester
+BEGIN
+    GDGamepadTester__clinit()
+    NEW(this)
+    GDGamepadTester__init_7__pOIAT2IIII(this, l_state, l_player, l_specs, l_width, l_height, l_sceneWidth, l_sceneHeight)
+    RETURN this
+END GDGamepadTester__new_7__pOIAT2IIII;
+PROCEDURE (this: GDGamepadTester) m_connected_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN (~jm_isEmpty_0__h__cString(jm_gamepadType_1__hI__cGDInstructionState(this.f_state, this.f_player)))
+    RETURN FALSE
+END m_connected_0__p_rZ;
+PROCEDURE (this: GDGamepadTester) m_direction_0__p_rT*(): Object;
+BEGIN
+        IF jm_buttonHeld_2__hIT__cGDInstructionState(this.f_state, this.f_player, jr_str("Right")) THEN
+            RETURN jr_str("Right")
+        END
+        IF jm_buttonHeld_2__hIT__cGDInstructionState(this.f_state, this.f_player, jr_str("Left")) THEN
+            RETURN jr_str("Left")
+        END
+        IF jm_buttonHeld_2__hIT__cGDInstructionState(this.f_state, this.f_player, jr_str("Down")) THEN
+            RETURN jr_str("Down")
+        END
+        IF jm_buttonHeld_2__hIT__cGDInstructionState(this.f_state, this.f_player, jr_str("Up")) THEN
+            RETURN jr_str("Up")
+        END
+        RETURN jr_str("Default")
+    RETURN NIL
+END m_direction_0__p_rT;
+PROCEDURE (this: GDGamepadTester) m_offset_2__pZZ_rI*(l_right: BOOLEAN; l_vertical: BOOLEAN): INT32;
+  PROCEDURE jif_N100588(): Object;
+  BEGIN
+    IF l_right THEN RETURN jr_str("Right") ELSE RETURN jr_str("Left") END
+  END jif_N100588;
+  PROCEDURE jif_N100608(): Object;
+  BEGIN
+    IF l_vertical THEN RETURN jr_str("Vertical") ELSE RETURN jr_str("Horizontal") END
+  END jif_N100608;
+BEGIN
+        RETURN Math__s_round_1__hF((jr_d2f(jr_d(jr_d2f(GDGamepadTester__sget_TRAVEL()))) * jm_axisValue_3__hITT__cGDInstructionState(this.f_state, this.f_player, jif_N100588(), jif_N100608())))
+    RETURN 0
+END m_offset_2__pZZ_rI;
+(*jparams GDGamepadTester__m_draw_7__pOOIIDIT_rV Graphics,GDGamepadTester_Control,_,_,_,_,String*)
+PROCEDURE (this: GDGamepadTester) m_draw_7__pOOIIDIT_rV*(l_graphics: Object; l_control: Object; l_left: INT32; l_top: INT32; l_scale: LONGREAL; l_alpha: INT32; l_direction: Object);
+  VAR
+    l_down: BOOLEAN
+    l_x: INT32
+    l_y: INT32
+    l_w: INT32
+    l_h: INT32
+    l_right: BOOLEAN
+    l_screenX: INT32
+    l_screenY: INT32
+    l_screenW: INT32
+    l_screenH: INT32
+BEGIN
+        IF (jm_equals_1__hT__cString(jr_str("Dpad"), jgetf_name__cGDGamepadTester_Control(l_control)) & (~jm_equals_1__hT__cString(l_direction, jgetf_frame__cGDGamepadTester_Control(l_control)))) THEN
+            RETURN
+        END
+        l_down := jm_buttonHeld_2__hIT__cGDInstructionState(this.f_state, this.f_player, jgetf_button__cGDGamepadTester_Control(l_control))
+        l_x := jgetf_x__cGDGamepadTester_Control(l_control)
+        l_y := jgetf_y__cGDGamepadTester_Control(l_control)
+        l_w := GDGamepadTester__sget_CELL()
+        l_h := GDGamepadTester__sget_CELL()
+        IF jm_equals_1__hT__cString(jr_str("Cursor"), jgetf_frame__cGDGamepadTester_Control(l_control)) THEN
+            l_right := jm_equals_1__hT__cString(jr_str("RightStick"), jgetf_name__cGDGamepadTester_Control(l_control))
+            l_w := GDGamepadTester__sget_MARKER()
+            l_h := GDGamepadTester__sget_MARKER()
+            l_x := (l_x + (jr_idiv(((GDGamepadTester__sget_CELL() - l_w)), 2) + GDGamepadTester__u_offset_2__hZZ(this, l_right, FALSE)))
+            l_y := (l_y + (jr_idiv(((GDGamepadTester__sget_CELL() - l_h)), 2) + GDGamepadTester__u_offset_2__hZZ(this, l_right, TRUE)))
+        ELSIF jm_equals_1__hT__cString(jr_str("Bar"), jgetf_frame__cGDGamepadTester_Control(l_control)) THEN
+            IF (~l_down) THEN
+                RETURN
+            END
+            l_x := (l_x + 14)
+            l_y := (l_y + 90)
+            l_w := 72
+            l_h := 6
+        END
+        l_screenX := (l_left + jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_x)) * l_scale))))
+        l_screenY := (l_top + jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_y)) * l_scale))))
+        l_screenW := jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_w)) * l_scale)))
+        l_screenH := jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_h)) * l_scale)))
+        IF (l_down & (~jm_equals_1__hT__cString(jr_str("Bar"), jgetf_frame__cGDGamepadTester_Control(l_control)))) THEN
+            jm_setColor_1__hI__cGraphics(l_graphics, (-541357))
+            jm_fillRect_4__hIIII__cGraphics(l_graphics, l_screenX, l_screenY, l_screenW, l_screenH)
+        END
+        IF (((l_alpha = 255) & (l_screenW = jm_getWidth_0__h__cImage(jm_getSource_0__h__cGDWorldImage(jgetf_image__cGDGamepadTester_Control(l_control))))) & (l_screenH = jm_getHeight_0__h__cImage(jm_getSource_0__h__cGDWorldImage(jgetf_image__cGDGamepadTester_Control(l_control))))) THEN
+            jm_drawImage_4__hOIII__cGraphics(l_graphics, jm_getSource_0__h__cGDWorldImage(jgetf_image__cGDGamepadTester_Control(l_control)), l_screenX, l_screenY, BITOR(Graphics__sget_LEFT(), Graphics__sget_TOP()))
+        ELSE
+            jm_draw_7__hOIIIIII__cGDWorldImage(jgetf_image__cGDGamepadTester_Control(l_control), l_graphics, l_screenX, l_screenY, 0, l_screenW, l_screenH, BITOR(jr_ishl(l_alpha, 24), GDGamepadTester__sget_WHITE()))
+        END
+END m_draw_7__pOOIIDIT_rV;
+(*jparams GDGamepadTester__m_paint_4__pOOII_rV Graphics,GDGameLayer,_,_*)
+PROCEDURE (this: GDGamepadTester) m_paint_4__pOOII_rV*(l_graphics: Object; l_layer: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_alpha: INT32
+    l_availableWidth: INT32
+    l_availableHeight: INT32
+    l_scale: LONGREAL
+    l_left: INT32
+    l_top: INT32
+    l_oldColor: INT32
+    l_oldFont: Object
+    l_online: BOOLEAN
+    l_direction: Object
+    l_control: Object
+    l_center: INT32
+    jfi_N103556: INT32
+    jfit_N103556: Object
+    jres_N103205: JAny
+    jexc_N103205: Object
+    jtbrk_N103205: BOOLEAN
+    jtcont_N103205: BOOLEAN
+  PROCEDURE jif_N102738(): LONGREAL;
+  BEGIN
+    IF ((((this.f_sceneWidth > 0) & (this.f_sceneHeight > 0)) & (l_availableWidth > 0)) & (l_availableHeight > 0)) THEN RETURN Math__s_min_2__hDD(1.0D0, Math__s_min_2__hDD((jr_d(l_availableWidth) / jr_d(jr_d(this.f_sceneWidth))), (jr_d(l_availableHeight) / jr_d(jr_d(this.f_sceneHeight))))) ELSE RETURN 1 END
+  END jif_N102738;
+  PROCEDURE jif_N103343(): INT32;
+  BEGIN
+    IF l_online THEN RETURN (-12566464) ELSE RETURN (-14079703) END
+  END jif_N103343;
+  PROCEDURE jif_N103789(): INT32;
+  BEGIN
+    IF l_online THEN RETURN (-1776412) ELSE RETURN (-6776680) END
+  END jif_N103789;
+  PROCEDURE jif_N104214(): Object;
+  BEGIN
+    IF l_online THEN RETURN jr_str("Connected") ELSE RETURN jr_str("Disconnected") END
+  END jif_N104214;
+  PROCEDURE jtry_N103205();
+  BEGIN
+            l_online := GDGamepadTester__u_connected_0__h(this)
+            jm_setColor_1__hI__cGraphics(l_graphics, jif_N103343())
+            jm_fillRect_4__hIIII__cGraphics(l_graphics, l_left, l_top, jr_l2i(Math__s_round_1__hD((jr_d(jr_d(this.f_width)) * l_scale))), jr_l2i(Math__s_round_1__hD((jr_d(jr_d(this.f_height)) * l_scale))))
+            l_direction := GDGamepadTester__u_direction_0__h(this)
+            jfit_N103556 := jm_iterator_0__h(this.f_controls)
+            jfi_N103556 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N103556) THEN EXIT END
+                l_control := jm_next_0__h__cIterator(jfit_N103556)
+                GDGamepadTester__u_draw_7__hOOIIDIT(this, l_graphics, l_control, l_left, l_top, l_scale, l_alpha, l_direction)
+            END
+            l_center := (l_left + jr_l2i(Math__s_round_1__hD((jr_d(65.0D0) * l_scale))))
+            jm_setColor_1__hI__cGraphics(l_graphics, jif_N103789())
+            jm_setFont_1__hO__cGraphics(l_graphics, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), Math__s_max_2__hII(12, jr_d2i(((jr_d(46.0D0) * l_scale))))))
+            jm_drawString_4__hTIII__cGraphics(l_graphics, jr_concat(jr_str("P"), jr_strI(this.f_player)), l_center, (l_top + jr_d2i(((jr_d(53.0D0) * l_scale)))), BITOR(Graphics__sget_HCENTER(), Graphics__sget_TOP()))
+            jm_setFont_1__hO__cGraphics(l_graphics, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_PLAIN(), Math__s_max_2__hII(9, jr_d2i(((jr_d(16.0D0) * l_scale))))))
+            jm_drawString_4__hTIII__cGraphics(l_graphics, jif_N104214(), l_center, (l_top + jr_d2i(((jr_d(123.0D0) * l_scale)))), BITOR(Graphics__sget_HCENTER(), Graphics__sget_TOP()))
+  END jtry_N103205;
+BEGIN
+        l_alpha := jr_d2i(jgetf_opacity__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))
+        IF (l_alpha <= 0) THEN
+            RETURN
+        END
+        l_availableWidth := jm_getClipWidth_0__h__cGraphics(l_graphics)
+        l_availableHeight := jm_getClipHeight_0__h__cGraphics(l_graphics)
+        l_scale := jif_N102738()
+        l_left := jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_x)) * l_scale)))
+        l_top := jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_y)) * l_scale)))
+        l_oldColor := jm_getColor_0__h__cGraphics(l_graphics)
+        l_oldFont := jm_getFont_0__h__cGraphics(l_graphics)
+        jtbrk_N103205 := FALSE; jtcont_N103205 := FALSE; jres_N103205 := NIL
+        PCALL(jres_N103205, jtry_N103205)
+        IF jres_N103205 # NIL THEN
+            jexc_N103205 := jr_excObj(jres_N103205)
+            IF TRUE THEN
+            jm_setFont_1__hO__cGraphics(l_graphics, l_oldFont)
+            jm_setColor_1__hI__cGraphics(l_graphics, l_oldColor)
+                RAISE(jres_N103205)
+            END
+        END
+            jm_setFont_1__hO__cGraphics(l_graphics, l_oldFont)
+            jm_setColor_1__hI__cGraphics(l_graphics, l_oldColor)
+END m_paint_4__pOOII_rV;
+
+(*jclass GDGamepadTester_Control extends Object*)
+(*jouter GDGamepadTester_Control GDGamepadTester static*)
+TYPE
+  GDGamepadTester_Control* = POINTER TO RECORD (Object)
+    f_name*: Object
+    f_frame*: Object
+    f_button*: Object
+    f_x*: INT32
+    f_y*: INT32
+    f_image*: Object
+  END
+VAR
+  GDGamepadTester_Control__sinit: BOOLEAN
+PROCEDURE GDGamepadTester_Control__clinit*();
+BEGIN
+    IF GDGamepadTester_Control__sinit THEN RETURN END
+    GDGamepadTester_Control__sinit := TRUE
+    Object__clinit()
+END GDGamepadTester_Control__clinit;
+PROCEDURE GDGamepadTester_Control__initFields*(this: GDGamepadTester_Control);
+BEGIN
+END GDGamepadTester_Control__initFields;
+PROCEDURE GDGamepadTester_Control__init_2__pOAT*(this: GDGamepadTester_Control; l_state: Object; l_spec: JObjArray);
+BEGIN
+    Object__init_0__h(this)
+    GDGamepadTester_Control__initFields(this)
+            this.f_name := l_spec.a[0]
+            this.f_frame := l_spec.a[1]
+            this.f_image := jr_elemObjArray(jm_worldImage_1__hT__cGDInstructionState(l_state, l_spec.a[2]), 0)
+            this.f_x := jr_d2i(Double__s_parseDouble_1__hT(l_spec.a[3]))
+            this.f_y := jr_d2i(Double__s_parseDouble_1__hT(l_spec.a[4]))
+            IF jm_endsWith_1__hT__cString(this.f_name, jr_str("_Button")) THEN
+                this.f_button := jm_substring_2__hII__cString(this.f_name, 0, (jm_length_0__h__cString(this.f_name) - 7))
+            ELSIF jm_equals_1__hT__cString(jr_str("LeftTrigger"), this.f_name) THEN
+                this.f_button := jr_str("LT")
+            ELSIF jm_equals_1__hT__cString(jr_str("RightTrigger"), this.f_name) THEN
+                this.f_button := jr_str("RT")
+            ELSE
+                this.f_button := this.f_name
+            END
+END GDGamepadTester_Control__init_2__pOAT;
+PROCEDURE GDGamepadTester_Control__new_2__pOAT*(l_state: Object; l_spec: JObjArray): Object;
+  VAR this: GDGamepadTester_Control
+BEGIN
+    GDGamepadTester_Control__clinit()
+    NEW(this)
+    GDGamepadTester_Control__init_2__pOAT(this, l_state, l_spec)
+    RETURN this
+END GDGamepadTester_Control__new_2__pOAT;
+

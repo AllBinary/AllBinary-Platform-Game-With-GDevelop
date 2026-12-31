@@ -1,0 +1,50 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass ScalableProcessor extends ScalableBaseProcessor*)
+TYPE
+  ScalableProcessor* = POINTER TO RECORD (ScalableBaseProcessor)
+  END
+VAR
+  ScalableProcessor__sinit: BOOLEAN
+  ScalableProcessor__sv_instance*: Object
+PROCEDURE ScalableProcessor__sget_instance*(): Object; BEGIN ScalableProcessor__clinit(); RETURN ScalableProcessor__sv_instance END ScalableProcessor__sget_instance;
+PROCEDURE ScalableProcessor__sset_instance*(v: Object): Object; BEGIN ScalableProcessor__clinit(); ScalableProcessor__sv_instance := v; RETURN v END ScalableProcessor__sset_instance;
+PROCEDURE ScalableProcessor__clinit*();
+BEGIN
+    IF ScalableProcessor__sinit THEN RETURN END
+    ScalableProcessor__sinit := TRUE
+    ScalableBaseProcessor__clinit()
+    ScalableProcessor__sv_instance := ScalableProcessor__new_0__h()
+END ScalableProcessor__clinit;
+PROCEDURE ScalableProcessor__initFields*(this: ScalableProcessor);
+BEGIN
+END ScalableProcessor__initFields;
+PROCEDURE ScalableProcessor__init_0__p*(this: ScalableProcessor);
+BEGIN
+    ScalableBaseProcessor__init_0__h(this)
+    ScalableProcessor__initFields(this)
+END ScalableProcessor__init_0__p;
+PROCEDURE ScalableProcessor__new_0__p*(): Object;
+  VAR this: ScalableProcessor
+BEGIN
+    ScalableProcessor__clinit()
+    NEW(this)
+    ScalableProcessor__init_0__p(this)
+    RETURN this
+END ScalableProcessor__new_0__p;
+PROCEDURE ScalableProcessor__s_getInstance_0__p*(): Object;
+BEGIN
+    ScalableProcessor__clinit()
+        RETURN ScalableProcessor__sget_instance()
+    RETURN NIL
+END ScalableProcessor__s_getInstance_0__p;
+(*jparams ScalableProcessor__m_process_2__pOO_rV GDGameLayer,IndexedAnimation*)
+PROCEDURE (this: ScalableProcessor) m_process_2__pOO_rV*(l_gameLayer: Object; l_initIndexedAnimationInterface: Object);
+  VAR
+    l_gdObject: Object
+BEGIN
+        l_gdObject := jgetf_gdObject__cGDGameLayer(l_gameLayer)
+        jm_setScale_2__hFF__cIndexedAnimation(l_initIndexedAnimationInterface, jgetf_scaleX__cGDObject(l_gdObject), jgetf_scaleY__cGDObject(l_gdObject))
+END m_process_2__pOO_rV;
+

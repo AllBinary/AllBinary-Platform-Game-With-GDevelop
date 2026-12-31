@@ -1,0 +1,40 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.init*)
+
+(*jclass GDGameJ2MEAnimationInterfaceFactoryResourceInitialization extends ResourceInitialization*)
+TYPE
+  GDGameJ2MEAnimationInterfaceFactoryResourceInitialization* = POINTER TO RECORD (ResourceInitialization)
+  END
+VAR
+  GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__sinit: BOOLEAN
+PROCEDURE GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__clinit*();
+BEGIN
+    IF GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__sinit THEN RETURN END
+    GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__sinit := TRUE
+    ResourceInitialization__clinit()
+END GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__clinit;
+PROCEDURE GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__initFields*(this: GDGameJ2MEAnimationInterfaceFactoryResourceInitialization);
+BEGIN
+END GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__initFields;
+PROCEDURE GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__init_0__p*(this: GDGameJ2MEAnimationInterfaceFactoryResourceInitialization);
+BEGIN
+    ResourceInitialization__init_0__h(this)
+    GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__initFields(this)
+END GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__init_0__p;
+PROCEDURE GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__new_0__p*(): Object;
+  VAR this: GDGameJ2MEAnimationInterfaceFactoryResourceInitialization
+BEGIN
+    GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__clinit()
+    NEW(this)
+    GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__init_0__p(this)
+    RETURN this
+END GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__new_0__p;
+PROCEDURE (this: GDGameJ2MEAnimationInterfaceFactoryResourceInitialization) m_init_0__p_rV*();
+  VAR
+    l_featuredAnimationInterfaceFactoryInterfaceFactory: Object
+BEGIN
+        l_featuredAnimationInterfaceFactoryInterfaceFactory := FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0__h()
+        jm_add_1__hO__cFeaturedAnimationInterfaceFactoryInterfaceFactory(l_featuredAnimationInterfaceFactoryInterfaceFactory, GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__new_1__hT(GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__sget_DEFAULT_IMAGE_ANIMATIONS()))
+        jm_add_1__hO__cFeaturedAnimationInterfaceFactoryInterfaceFactory(l_featuredAnimationInterfaceFactoryInterfaceFactory, GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__new_0__h())
+END m_init_0__p_rV;
+

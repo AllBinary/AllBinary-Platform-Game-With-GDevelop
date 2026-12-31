@@ -1,0 +1,53 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.animation.compound*)
+
+(*jclass SliderAnimationInterfaceFactory extends CompoundAnimationInterfaceFactory*)
+TYPE
+  SliderAnimationInterfaceFactory* = POINTER TO RECORD (CompoundAnimationInterfaceFactory)
+    f_width*: INT32
+    f_height*: INT32
+    f_scaleProperties*: Object
+  END
+VAR
+  SliderAnimationInterfaceFactory__sinit: BOOLEAN
+PROCEDURE SliderAnimationInterfaceFactory__clinit*();
+BEGIN
+    IF SliderAnimationInterfaceFactory__sinit THEN RETURN END
+    SliderAnimationInterfaceFactory__sinit := TRUE
+    CompoundAnimationInterfaceFactory__clinit()
+END SliderAnimationInterfaceFactory__clinit;
+PROCEDURE SliderAnimationInterfaceFactory__initFields*(this: SliderAnimationInterfaceFactory);
+BEGIN
+    this.f_scaleProperties := ScaleProperties__sget_instance()
+END SliderAnimationInterfaceFactory__initFields;
+PROCEDURE SliderAnimationInterfaceFactory__init_4__pAOIIO*(this: SliderAnimationInterfaceFactory; l_basicAnimationInterfaceFactoryInterfaceArray: JObjArray; l_width: INT32; l_height: INT32; l_animationBehaviorFactory: Object);
+BEGIN
+        CompoundAnimationInterfaceFactory__init_2__hAOO(this, l_basicAnimationInterfaceFactoryInterfaceArray, l_animationBehaviorFactory)
+        SliderAnimationInterfaceFactory__initFields(this)
+        this.f_width := l_width
+        this.f_height := l_height
+END SliderAnimationInterfaceFactory__init_4__pAOIIO;
+PROCEDURE SliderAnimationInterfaceFactory__new_4__pAOIIO*(l_basicAnimationInterfaceFactoryInterfaceArray: JObjArray; l_width: INT32; l_height: INT32; l_animationBehaviorFactory: Object): Object;
+  VAR this: SliderAnimationInterfaceFactory
+BEGIN
+    SliderAnimationInterfaceFactory__clinit()
+    NEW(this)
+    SliderAnimationInterfaceFactory__init_4__pAOIIO(this, l_basicAnimationInterfaceFactoryInterfaceArray, l_width, l_height, l_animationBehaviorFactory)
+    RETURN this
+END SliderAnimationInterfaceFactory__new_4__pAOIIO;
+PROCEDURE (this: SliderAnimationInterfaceFactory) m_createArray_1__pI_rAO*(l_size: INT32): JObjArray;
+BEGIN
+        RETURN jr_newObjArray(l_size)
+    RETURN NIL
+END m_createArray_1__pI_rAO;
+PROCEDURE (this: SliderAnimationInterfaceFactory) m_createAnimation_1__pAO_rO*(l_animationInterfaceArray: JObjArray): Object;
+BEGIN
+        RETURN SliderAnimation__new_4__hAOIIO(jr_toObjArray(l_animationInterfaceArray), jgetf_scaleWidth__cScaleProperties(this.f_scaleProperties), jgetf_scaleHeight__cScaleProperties(this.f_scaleProperties), jm_getOrCreateInstance_0__h__cAnimationBehaviorFactory(this.f_animationBehaviorFactory))
+    RETURN NIL
+END m_createAnimation_1__pAO_rO;
+(*jparams SliderAnimationInterfaceFactory__m_setInitialScale_1__pO_rV ScaleProperties*)
+PROCEDURE (this: SliderAnimationInterfaceFactory) m_setInitialScale_1__pO_rV*(l_scaleProperties: Object);
+BEGIN
+        this.f_scaleProperties := l_scaleProperties
+END m_setInitialScale_1__pO_rV;
+

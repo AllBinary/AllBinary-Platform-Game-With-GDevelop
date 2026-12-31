@@ -1,0 +1,38 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.project*)
+
+(*jclass GDProjectBehaviorsSharedData extends Object*)
+TYPE
+  GDProjectBehaviorsSharedData* = POINTER TO RECORD (Object)
+    f_type*: Object
+  END
+VAR
+  GDProjectBehaviorsSharedData__sinit: BOOLEAN
+  GDProjectBehaviorsSharedData__sv_NULL_GDBEHAVIORSHAREDDATA*: Object
+PROCEDURE GDProjectBehaviorsSharedData__sget_NULL_GDBEHAVIORSHAREDDATA*(): Object; BEGIN GDProjectBehaviorsSharedData__clinit(); RETURN GDProjectBehaviorsSharedData__sv_NULL_GDBEHAVIORSHAREDDATA END GDProjectBehaviorsSharedData__sget_NULL_GDBEHAVIORSHAREDDATA;
+PROCEDURE GDProjectBehaviorsSharedData__sset_NULL_GDBEHAVIORSHAREDDATA*(v: Object): Object; BEGIN GDProjectBehaviorsSharedData__clinit(); GDProjectBehaviorsSharedData__sv_NULL_GDBEHAVIORSHAREDDATA := v; RETURN v END GDProjectBehaviorsSharedData__sset_NULL_GDBEHAVIORSHAREDDATA;
+PROCEDURE GDProjectBehaviorsSharedData__clinit*();
+BEGIN
+    IF GDProjectBehaviorsSharedData__sinit THEN RETURN END
+    GDProjectBehaviorsSharedData__sinit := TRUE
+    Object__clinit()
+    GDProjectBehaviorsSharedData__sv_NULL_GDBEHAVIORSHAREDDATA := GDProjectBehaviorsSharedData__new_1__hT(jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h()))
+END GDProjectBehaviorsSharedData__clinit;
+PROCEDURE GDProjectBehaviorsSharedData__initFields*(this: GDProjectBehaviorsSharedData);
+BEGIN
+END GDProjectBehaviorsSharedData__initFields;
+PROCEDURE GDProjectBehaviorsSharedData__init_1__pT*(this: GDProjectBehaviorsSharedData; l_type: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDProjectBehaviorsSharedData__initFields(this)
+        this.f_type := l_type
+END GDProjectBehaviorsSharedData__init_1__pT;
+PROCEDURE GDProjectBehaviorsSharedData__new_1__pT*(l_type: Object): Object;
+  VAR this: GDProjectBehaviorsSharedData
+BEGIN
+    GDProjectBehaviorsSharedData__clinit()
+    NEW(this)
+    GDProjectBehaviorsSharedData__init_1__pT(this, l_type)
+    RETURN this
+END GDProjectBehaviorsSharedData__new_1__pT;
+

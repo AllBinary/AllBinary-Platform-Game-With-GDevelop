@@ -1,0 +1,155 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.logic.io.file*)
+
+(*jclass FileSystem extends Object*)
+TYPE
+  FileSystem* = POINTER TO RECORD (Object)
+  END
+VAR
+  FileSystem__sinit: BOOLEAN
+PROCEDURE FileSystem__clinit*();
+BEGIN
+    IF FileSystem__sinit THEN RETURN END
+    FileSystem__sinit := TRUE
+    Object__clinit()
+END FileSystem__clinit;
+PROCEDURE FileSystem__initFields*(this: FileSystem);
+BEGIN
+END FileSystem__initFields;
+PROCEDURE FileSystem__init_0__p*(this: FileSystem);
+BEGIN
+    Object__init_0__h(this)
+    FileSystem__initFields(this)
+END FileSystem__init_0__p;
+PROCEDURE FileSystem__new_0__p*(): Object;
+  VAR this: FileSystem
+BEGIN
+    FileSystem__clinit()
+    NEW(this)
+    FileSystem__init_0__p(this)
+    RETURN this
+END FileSystem__new_0__p;
+(*jparams FileSystem__s_PathExists_1__pT String*)
+PROCEDURE FileSystem__s_PathExists_1__pT*(l_path: Object): BOOLEAN;
+BEGIN
+    FileSystem__clinit()
+        RETURN jm_isDirectoryOrFile_1__hT__cAbFileSystem(AbFileSystem__s_getInstance_0__h(), l_path)
+    RETURN FALSE
+END FileSystem__s_PathExists_1__pT;
+(*jparams FileSystem__s_LoadStringFromFileSync_1__pT String*)
+PROCEDURE FileSystem__s_LoadStringFromFileSync_1__pT*(l_path: Object): Object;
+  VAR
+    l_logUtil: Object
+    l_commonStrings: Object
+BEGIN
+    FileSystem__clinit()
+        l_logUtil := LogUtil__s_getInstance_0__h()
+        l_commonStrings := CommonStrings__s_getInstance_0__h()
+        jm_putF_3__hTOT__cLogUtil(l_logUtil, l_path, l_commonStrings, jgetf_PROCESS__cCommonStrings(l_commonStrings))
+        RETURN jm_readAsString_1__hT__cAbFileSystem(AbFileSystem__s_getInstance_0__h(), l_path)
+    RETURN NIL
+END FileSystem__s_LoadStringFromFileSync_1__pT;
+(*jparams FileSystem__s_DirectoryName_1__pT String*)
+PROCEDURE FileSystem__s_DirectoryName_1__pT*(l_currentDirPath: Object): Object;
+  VAR
+    l_name: Object
+BEGIN
+    FileSystem__clinit()
+        l_name := jm_removeNameFromPath_1__hT__cAbPathData(AbPathData__s_getInstance_0__h(), l_currentDirPath)
+        RETURN l_name
+    RETURN NIL
+END FileSystem__s_DirectoryName_1__pT;
+(*jparams FileSystem__s_ReadDirectory_2__pTAT String,_*)
+PROCEDURE FileSystem__s_ReadDirectory_2__pTAT*(l_currentDirPath: Object; l_fileList: JObjArray): JObjArray;
+  VAR
+    l_PAGE_SIZE: INT32
+    l_logUtil: Object
+    l_commonStrings: Object
+    l_stringUtil: Object
+    l_path: Object
+    l_realFilePathAsStringArray: JObjArray
+    l_totalPages: INT32
+    l_size: INT32
+    l_remainingPageSize: INT32
+    l_index: INT32
+BEGIN
+    FileSystem__clinit()
+        l_PAGE_SIZE := 15
+        l_logUtil := LogUtil__s_getInstance_0__h()
+        l_commonStrings := CommonStrings__s_getInstance_0__h()
+        l_stringUtil := StringUtil__s_getInstance_0__h()
+        l_path := FileSystem__s_FixPath_1__hT(l_currentDirPath)
+        l_realFilePathAsStringArray := jm_getFilesAsStringArrayForPath_1__hT__cAbFileSystem(AbFileSystem__s_getInstance_0__h(), l_path)
+        IF (l_realFilePathAsStringArray = NIL) THEN
+            RETURN jr_newObjArray(l_PAGE_SIZE)
+        END
+        l_totalPages := ((jr_idiv(jr_alen(l_realFilePathAsStringArray), l_PAGE_SIZE)) + 1)
+        l_fileList := jr_newObjArray((l_totalPages * l_PAGE_SIZE))
+        l_size := jr_alen(l_realFilePathAsStringArray)
+        jm_putF_3__hTTT__cLogUtil(l_logUtil, jm_toString_0__h__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(StringMaker__new_0__h(), jr_str("FileSystem::ReadDirectory - total files: ")), l_size)), l_currentDirPath, jgetf_PROCESS__cCommonStrings(l_commonStrings))
+        l_remainingPageSize := (jr_alen(l_fileList) - jr_alen(l_realFilePathAsStringArray))
+        l_index := l_size
+        WHILE (l_index < l_remainingPageSize) DO
+            l_fileList.a[l_index] := jgetf_EMPTY_STRING__cStringUtil(l_stringUtil)
+            l_index := l_index + 1
+        END
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_fileList.a[l_index] := l_realFilePathAsStringArray.a[l_index]
+            l_index := l_index + 1
+        END
+        RETURN l_fileList
+    RETURN NIL
+END FileSystem__s_ReadDirectory_2__pTAT;
+(*jparams FileSystem__s_FixPath_1__pT String*)
+PROCEDURE FileSystem__s_FixPath_1__pT*(l_path: Object): Object;
+BEGIN
+    FileSystem__clinit()
+        IF jm_endsWith_1__hT__cString(l_path, jgetf_COLON__cCommonSeps(CommonSeps__s_getInstance_0__h())) THEN
+            RETURN jr_concat(l_path, jr_strC(jgetf_SEPARATORCHAR__cFilePathData(FilePathData__s_getInstance_0__h())))
+        END
+        RETURN l_path
+    RETURN NIL
+END FileSystem__s_FixPath_1__pT;
+PROCEDURE FileSystem__s_DesktopPath_0__p*(): Object;
+BEGIN
+    FileSystem__clinit()
+        RETURN jm_desktopPath_0__h__cGDScreenshot(GDScreenshot__s_getInstance_0__h())
+    RETURN NIL
+END FileSystem__s_DesktopPath_0__p;
+PROCEDURE FileSystem__s_UserHomePath_0__p*(): Object;
+BEGIN
+    FileSystem__clinit()
+        RETURN jm_getUserHomePath_0__h__cSystemProperties(SystemProperties__s_getInstance_0__h())
+    RETURN NIL
+END FileSystem__s_UserHomePath_0__p;
+PROCEDURE FileSystem__s_PathDelimiter_0__p*(): INT32;
+  VAR
+    l_SEPARATOR: INT32
+BEGIN
+    FileSystem__clinit()
+        l_SEPARATOR := jgetf_SEPARATORCHAR__cFilePathData(FilePathData__s_getInstance_0__h())
+        RETURN l_SEPARATOR
+    RETURN 0
+END FileSystem__s_PathDelimiter_0__p;
+(*jparams FileSystem__s_ExtensionName_1__pT String*)
+PROCEDURE FileSystem__s_ExtensionName_1__pT*(l_fullPath: Object): Object;
+  VAR
+    l_pathData: Object
+    l_name: Object
+BEGIN
+    FileSystem__clinit()
+        l_pathData := AbPathData__s_getInstance_0__h()
+        l_name := jm_getNameFromPath_1__hT__cAbPathData(l_pathData, l_fullPath)
+        IF jm_startsWith_1__hT__cString(l_name, jgetf_EXTENSION_SEP__cAbPathData(l_pathData)) THEN
+            RETURN jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+        ELSE
+            RETURN jm_getExtensionWithDot_1__hT__cAbPathData(l_pathData, l_name)
+        END
+    RETURN NIL
+END FileSystem__s_ExtensionName_1__pT;
+PROCEDURE FileSystem__s_main_1__pAT*(l_args: JObjArray);
+BEGIN
+    FileSystem__clinit()
+END FileSystem__s_main_1__pAT;
+

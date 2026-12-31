@@ -1,0 +1,66 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.sprite*)
+
+(*jclass GDSprite extends Object*)
+TYPE
+  GDSprite* = POINTER TO RECORD (Object)
+    f_hasCustomCollisionMask*: BOOLEAN
+    f_imageAsString*: Object
+    f_pointList*: Object
+    f_originPoint*: Object
+    f_centerPoint*: Object
+    f_polygon2dList*: Object
+  END
+VAR
+  GDSprite__sinit: BOOLEAN
+PROCEDURE GDSprite__clinit*();
+BEGIN
+    IF GDSprite__sinit THEN RETURN END
+    GDSprite__sinit := TRUE
+    Object__clinit()
+END GDSprite__clinit;
+PROCEDURE GDSprite__initFields*(this: GDSprite);
+BEGIN
+    this.f_pointList := BasicArrayListD__new_0__h()
+    this.f_polygon2dList := BasicArrayListD__new_0__h()
+END GDSprite__initFields;
+PROCEDURE GDSprite__init_1__pO*(this: GDSprite; l_jsonObject: Object);
+  VAR
+    l_projectStrings: Object
+    l_jsonArray: Object
+    l_size: INT32
+    l_index: INT32
+    l_polygon2dJSONArray: Object
+    l_size2: INT32
+BEGIN
+    Object__init_0__h(this)
+    GDSprite__initFields(this)
+        l_projectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_hasCustomCollisionMask := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_HAS_CUSTOM_COLLISION_MASK__cGDProjectStrings(l_projectStrings))
+        this.f_imageAsString := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_IMAGE__cGDProjectStrings(l_projectStrings))
+        l_jsonArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_POINTS__cGDProjectStrings(l_projectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_jsonArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_add_1__hO__cBasicArrayList(this.f_pointList, GDPoint__new_1__hO(jm_getJSONObject_1__hI__cJSONArray(l_jsonArray, l_index)))
+            l_index := l_index + 1
+        END
+        this.f_originPoint := GDPoint__new_1__hO(jm_getJSONObject_1__hT__cJSONObject(l_jsonObject, jgetf_ORIGIN_POINTS__cGDProjectStrings(l_projectStrings)))
+        this.f_centerPoint := GDPoint__new_1__hO(jm_getJSONObject_1__hT__cJSONObject(l_jsonObject, jgetf_CENTER_POINTS__cGDProjectStrings(l_projectStrings)))
+        l_polygon2dJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_CUSTOM_COLLISION_MASK__cGDProjectStrings(l_projectStrings))
+        l_size2 := jm_length_0__h__cJSONArray(l_polygon2dJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size2) DO
+            jm_add_1__hO__cBasicArrayList(this.f_polygon2dList, GDPolygon2d__new_1__hO(jm_getJSONArray_1__hI__cJSONArray(l_polygon2dJSONArray, l_index)))
+            l_index := l_index + 1
+        END
+END GDSprite__init_1__pO;
+PROCEDURE GDSprite__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDSprite
+BEGIN
+    GDSprite__clinit()
+    NEW(this)
+    GDSprite__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDSprite__new_1__pO;
+

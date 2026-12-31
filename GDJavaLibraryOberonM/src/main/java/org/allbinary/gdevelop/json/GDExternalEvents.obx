@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDExternalEvents extends Object*)
+TYPE
+  GDExternalEvents* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDExternalEvents__sinit: BOOLEAN
+PROCEDURE GDExternalEvents__clinit*();
+BEGIN
+    IF GDExternalEvents__sinit THEN RETURN END
+    GDExternalEvents__sinit := TRUE
+    Object__clinit()
+END GDExternalEvents__clinit;
+PROCEDURE GDExternalEvents__initFields*(this: GDExternalEvents);
+BEGIN
+END GDExternalEvents__initFields;
+PROCEDURE GDExternalEvents__init_0__p*(this: GDExternalEvents);
+BEGIN
+    Object__init_0__h(this)
+    GDExternalEvents__initFields(this)
+END GDExternalEvents__init_0__p;
+PROCEDURE GDExternalEvents__new_0__p*(): Object;
+  VAR this: GDExternalEvents
+BEGIN
+    GDExternalEvents__clinit()
+    NEW(this)
+    GDExternalEvents__init_0__p(this)
+    RETURN this
+END GDExternalEvents__new_0__p;
+

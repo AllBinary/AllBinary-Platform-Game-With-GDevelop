@@ -30,6 +30,17 @@ pub struct GDGamepadTester {
     pub height: i32,
     pub player: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDGamepadTester
+impl crate::java::lang::JavaCycles::JavaTrace for GDGamepadTester {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.state, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.controls, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.state);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.controls);
+    }
+}
 
 pub static GDGamepadTester_NONE: crate::JavaStatic<Vec<Option<Rc<RefCell<GDGamepadTester>>>>> = crate::JavaStatic::new(|| vec![None; (0) as usize]);
 pub static GDGamepadTester_CELL: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 100);
@@ -70,7 +81,7 @@ impl GDGamepadTester {
     }
 
     pub fn new(mut state: Option<Rc<RefCell<GDInstructionState>>>, mut player: i32, mut specs: Vec<Vec<String>>, mut width: i32, mut height: i32, mut sceneWidth: i32, mut sceneHeight: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(state, player, specs, width, height, sceneWidth, sceneHeight))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(state, player, specs, width, height, sceneWidth, sceneHeight))))
     }
     
 
@@ -148,7 +159,7 @@ impl GDGamepadTester {
         }
         let mut availableWidth: i32 = jcall!(graphics).getClipWidth();
         let mut availableHeight: i32 = jcall!(graphics).getClipHeight();
-        let mut scale: f64 = (if self.sceneWidth > 0 && self.sceneHeight > 0 && availableWidth > 0 && availableHeight > 0 { (1.0).min((((availableWidth) as f64) / ((self.sceneWidth) as f64)).min(((availableHeight) as f64) / ((self.sceneHeight) as f64))) } else { ((1) as f64) });
+        let mut scale: f64 = (if self.sceneWidth > 0 && self.sceneHeight > 0 && availableWidth > 0 && availableHeight > 0 { ((1.0) as f64).min((((((availableWidth) as f64) / ((self.sceneWidth) as f64)) as f64).min((((availableHeight) as f64) / ((self.sceneHeight) as f64)) as f64)) as f64) } else { ((1) as f64) });
         let mut left: i32 = ((((((x) as f64) * scale) as f64).round() as i64) as i32);
         let mut top: i32 = ((((((y) as f64) * scale) as f64).round() as i64) as i32);
         let mut oldColor: i32 = jcall!(graphics).getColor();
@@ -167,9 +178,9 @@ impl GDGamepadTester {
             }
             let mut center: i32 = left + ((((65.0 * scale) as f64).round() as i64) as i32);
             jcall!(graphics).setColor((if online { 0xffe4e4e4_u32 as i32 } else { 0xff989898_u32 as i32 }));
-            { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = Font::getFont(crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.with(Clone::clone).clone(), crate::javax::microedition::lcdui::Font::Font_STYLE_BOLD.with(Clone::clone).clone(), (12).max((((46.0 * scale)) as i32))); java_argument },); jcall!(java_receiver).setFont(java_arguments.0); };
+            { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = Font::getFont(crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.with(Clone::clone).clone(), crate::javax::microedition::lcdui::Font::Font_STYLE_BOLD.with(Clone::clone).clone(), ((12) as i32).max(((((46.0 * scale)) as i32)) as i32)); java_argument },); jcall!(java_receiver).setFont(java_arguments.0); };
             jcall!(graphics).drawString(format!("{}{}", String::from("P"), self.player), center.clone(), top + (((53.0 * scale)) as i32), crate::javax::microedition::lcdui::Graphics::Graphics_HCENTER.with(Clone::clone) | crate::javax::microedition::lcdui::Graphics::Graphics_TOP.with(Clone::clone));
-            { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = Font::getFont(crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.with(Clone::clone).clone(), crate::javax::microedition::lcdui::Font::Font_STYLE_PLAIN.with(Clone::clone).clone(), (9).max((((16.0 * scale)) as i32))); java_argument },); jcall!(java_receiver).setFont(java_arguments.0); };
+            { let java_receiver = graphics.clone(); let java_arguments = ({ let java_argument = Font::getFont(crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.with(Clone::clone).clone(), crate::javax::microedition::lcdui::Font::Font_STYLE_PLAIN.with(Clone::clone).clone(), ((9) as i32).max(((((16.0 * scale)) as i32)) as i32)); java_argument },); jcall!(java_receiver).setFont(java_arguments.0); };
             jcall!(graphics).drawString((if online { String::from("Connected") } else { String::from("Disconnected") }), center.clone(), top + (((123.0 * scale)) as i32), crate::javax::microedition::lcdui::Graphics::Graphics_HCENTER.with(Clone::clone) | crate::javax::microedition::lcdui::Graphics::Graphics_TOP.with(Clone::clone));
         })) {
             Ok(_) => {}
@@ -202,6 +213,15 @@ pub struct Control {
     pub x: i32,
     pub y: i32,
     pub image: Option<Rc<RefCell<GDWorldImage>>>,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Control
+impl crate::java::lang::JavaCycles::JavaTrace for Control {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.image, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.image);
+    }
 }
 
 
@@ -239,7 +259,7 @@ impl Control {
         }
 
         pub fn new(mut state: Option<Rc<RefCell<GDInstructionState>>>, mut spec: Vec<String>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(state, spec))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(state, spec))))
         }
 }
 pub trait ControlDyn: std::any::Any {

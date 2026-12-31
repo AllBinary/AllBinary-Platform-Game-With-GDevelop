@@ -26,6 +26,19 @@ pub struct GDShadowClones {
     pub history: Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>,
     pub head: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDShadowClones
+impl crate::java::lang::JavaCycles::JavaTrace for GDShadowClones {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.owner, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.clones, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.history, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.owner);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.clones);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.history);
+    }
+}
 
 
 impl GDShadowClones {
@@ -49,7 +62,7 @@ impl GDShadowClones {
     }
 
     pub fn new(mut owner: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(owner))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(owner))))
     }
     
 
@@ -84,7 +97,7 @@ impl GDShadowClones {
 
     // throws Exception
     pub fn animate(&mut self, mut state: Option<Rc<RefCell<GDInstructionState>>>, mut factory: Option<Rc<RefCell<GDExtensionObjectList>>>, mut count: i32, mut gap: i32, mut start: f64, mut end: f64, mut targetScale: f64, mut scaleX: bool, mut scaleY: bool, mut angle: bool, mut animation: bool, mut frame: bool, mut horizontal: bool, mut vertical: bool) {
-        if count < 0 || gap < 0 || ((count) as i64) * (((gap).max(1)) as i64) >= i32::MAX {
+        if count < 0 || gap < 0 || ((count) as i64) * ((((gap) as i32).max((1) as i32)) as i64) >= i32::MAX {
             panic!("{:?}", format!("{}: {:?}", "IllegalArgumentException", (String::from("Invalid shadow history size"))));
         }
         let mut source: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>> = ({ let java_field = jcall!(self.owner).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
@@ -98,13 +111,13 @@ impl GDShadowClones {
                 jcall!(self.history).add(crate::java::lang::JavaSelf::java_box_reference(initial.clone()));
             }
         }
-        jcall!({ let receiver = jcall!(self.history).get(self.head.clone()); receiver }).read(self.owner.clone());
+        jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Pose>>>>(jcall!(self.history).get(self.head.clone()))).read(self.owner.clone());
         self.trim(count.clone());
-        let mut lastOpacity: f64 = (end).max((start - end) / (((count + 1)) as f64));
-        let mut lastScale: f64 = (targetScale).max(1.0 / (((count + 1)) as f64));
+        let mut lastOpacity: f64 = ((end) as f64).max(((start - end) / (((count + 1)) as f64)) as f64);
+        let mut lastScale: f64 = ((targetScale) as f64).max((1.0 / (((count + 1)) as f64)) as f64);
         for i in (0..count) {
             let mut pose: Option<Rc<RefCell<Pose>>> = { let java_object = (jcall!(self.history).get((self.head + size - (i + 1) * gap) % size)).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Pose>>>>().cloned().expect("ClassCastException")) };
-            if ({ let java_value = jcall!(self.clones).size() == i; java_value }) || jcall!({ let receiver = jcall!(self.clones).get(i.clone()); receiver }).isDestroyed() {
+            if ({ let java_value = jcall!(self.clones).size() == i; java_value }) || { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>(jcall!(self.clones).get(i.clone())))) } {
                 let mut next: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = jcall!(factory).create(state.clone(), ({ let java_field = jcall!(pose).x.clone(); java_field }).clone(), ({ let java_field = jcall!(pose).y.clone(); java_field }).clone(), ({ let java_field = jcall!(source).as_GDObject_mut().gdLayerName.clone(); java_field }).clone());
                 if jcall!(self.clones).size() == i {
                     jcall!(self.clones).add(crate::java::lang::JavaSelf::java_box_reference(next.clone()));
@@ -159,6 +172,13 @@ pub struct Pose {
     pub animation: i32,
     pub frame: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Pose
+impl crate::java::lang::JavaCycles::JavaTrace for Pose {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Pose {
@@ -181,7 +201,7 @@ impl Pose {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
         
 
@@ -193,7 +213,7 @@ impl Pose {
             self.scaleX = { let java_value = (({ let java_field = jcall!(anyType).as_GDObject_mut().scaleX.clone(); java_field })).clone(); java_value }.clone();
             self.scaleY = { let java_value = (({ let java_field = jcall!(anyType).as_GDObject_mut().scaleY.clone(); java_field })).clone(); java_value }.clone();
             self.animation = { let java_value = (({ let java_field = jcall!(anyType).as_GDObject_mut().animation.clone(); java_field })).clone(); java_value }.clone();
-            self.frame = { let java_value = ({ let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::getFrame(jcall!({ let receiver = jcall!(owner).getIndexedAnimationInterface(); receiver })) }).clone(); java_value };
+            self.frame = { let java_value = ({ let java_arguments = (); crate::org::mapeditor::core::Animation::AnimationDyn::getFrame(jcall!({ let receiver = jcall!(owner).getIndexedAnimationInterface(); receiver })) }).clone(); java_value };
         }
 }
 

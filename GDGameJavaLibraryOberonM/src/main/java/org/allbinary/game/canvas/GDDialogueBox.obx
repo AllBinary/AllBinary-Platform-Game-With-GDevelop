@@ -1,0 +1,677 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDDialogueBox extends Object*)
+TYPE
+  GDDialogueBox* = POINTER TO RECORD (Object)
+    f_lines*: Object
+    f_ids*: Object
+    f_labels*: Object
+    f_starts*: Object
+    f_ends*: Object
+    f_initialSpeed*: LONGREAL
+    f_openOnAdd*: BOOLEAN
+    f_anywhere*: BOOLEAN
+    f_initialPause*: BOOLEAN
+    f_escape*: BOOLEAN
+    f_initialPortrait*: BOOLEAN
+    f_closeAtEnd*: BOOLEAN
+    f_controls*: BOOLEAN
+    f_widthMode*: Object
+    f_spacing*: INT32
+    f_style*: JIntArray
+    f_bounds*: JIntArray
+    f_current*: INT32
+    f_focused*: INT32
+    f_speed*: LONGREAL
+    f_revealed*: LONGREAL
+    f_priorScale*: LONGREAL
+    f_open*: BOOLEAN
+    f_pause*: BOOLEAN
+    f_portrait*: BOOLEAN
+    f_pendingClose*: BOOLEAN
+    f_layoutDirty*: BOOLEAN
+    f_picked*: Object
+    f_inputFrame*: INT64
+    f_openedFrame*: INT64
+    f_pickedFrame*: INT64
+    f_advancedFrame*: INT64
+    f_typedFrame*: INT64
+    f_finishedFrame*: INT64
+  END
+VAR
+  GDDialogueBox__sinit: BOOLEAN
+  GDDialogueBox__sv_EMPTY*: Object
+  GDDialogueBox__sv_WIDTH*: INT32
+  GDDialogueBox__sv_HEIGHT*: INT32
+  GDDialogueBox__sv_BODY_LEFT*: INT32
+  GDDialogueBox__sv_BODY_TOP*: INT32
+  GDDialogueBox__sv_BODY_WIDTH*: INT32
+  GDDialogueBox__sv_FULL_LEFT*: INT32
+  GDDialogueBox__sv_BUTTON_WIDTH*: INT32
+  GDDialogueBox__sv_BUTTON_HEIGHT*: INT32
+  GDDialogueBox__sv_SIDE_MARGIN*: INT32
+  GDDialogueBox__sv_MINIMUM_WIDTH*: INT32
+  GDDialogueBox__sv_GAP*: INT32
+PROCEDURE GDDialogueBox__sget_EMPTY*(): Object; BEGIN GDDialogueBox__clinit(); RETURN GDDialogueBox__sv_EMPTY END GDDialogueBox__sget_EMPTY;
+PROCEDURE GDDialogueBox__sset_EMPTY*(v: Object): Object; BEGIN GDDialogueBox__clinit(); GDDialogueBox__sv_EMPTY := v; RETURN v END GDDialogueBox__sset_EMPTY;
+PROCEDURE GDDialogueBox__sget_WIDTH*(): INT32; BEGIN GDDialogueBox__clinit(); RETURN GDDialogueBox__sv_WIDTH END GDDialogueBox__sget_WIDTH;
+PROCEDURE GDDialogueBox__sset_WIDTH*(v: INT32): INT32; BEGIN GDDialogueBox__clinit(); GDDialogueBox__sv_WIDTH := v; RETURN v END GDDialogueBox__sset_WIDTH;
+PROCEDURE GDDialogueBox__sget_HEIGHT*(): INT32; BEGIN GDDialogueBox__clinit(); RETURN GDDialogueBox__sv_HEIGHT END GDDialogueBox__sget_HEIGHT;
+PROCEDURE GDDialogueBox__sset_HEIGHT*(v: INT32): INT32; BEGIN GDDialogueBox__clinit(); GDDialogueBox__sv_HEIGHT := v; RETURN v END GDDialogueBox__sset_HEIGHT;
+PROCEDURE GDDialogueBox__sget_BODY_LEFT*(): INT32; BEGIN GDDialogueBox__clinit(); RETURN GDDialogueBox__sv_BODY_LEFT END GDDialogueBox__sget_BODY_LEFT;
+PROCEDURE GDDialogueBox__sset_BODY_LEFT*(v: INT32): INT32; BEGIN GDDialogueBox__clinit(); GDDialogueBox__sv_BODY_LEFT := v; RETURN v END GDDialogueBox__sset_BODY_LEFT;
+PROCEDURE GDDialogueBox__sget_BODY_TOP*(): INT32; BEGIN GDDialogueBox__clinit(); RETURN GDDialogueBox__sv_BODY_TOP END GDDialogueBox__sget_BODY_TOP;
+PROCEDURE GDDialogueBox__sset_BODY_TOP*(v: INT32): INT32; BEGIN GDDialogueBox__clinit(); GDDialogueBox__sv_BODY_TOP := v; RETURN v END GDDialogueBox__sset_BODY_TOP;
+PROCEDURE GDDialogueBox__sget_BODY_WIDTH*(): INT32; BEGIN GDDialogueBox__clinit(); RETURN GDDialogueBox__sv_BODY_WIDTH END GDDialogueBox__sget_BODY_WIDTH;
+PROCEDURE GDDialogueBox__sset_BODY_WIDTH*(v: INT32): INT32; BEGIN GDDialogueBox__clinit(); GDDialogueBox__sv_BODY_WIDTH := v; RETURN v END GDDialogueBox__sset_BODY_WIDTH;
+PROCEDURE GDDialogueBox__sget_FULL_LEFT*(): INT32; BEGIN GDDialogueBox__clinit(); RETURN GDDialogueBox__sv_FULL_LEFT END GDDialogueBox__sget_FULL_LEFT;
+PROCEDURE GDDialogueBox__sset_FULL_LEFT*(v: INT32): INT32; BEGIN GDDialogueBox__clinit(); GDDialogueBox__sv_FULL_LEFT := v; RETURN v END GDDialogueBox__sset_FULL_LEFT;
+PROCEDURE GDDialogueBox__sget_BUTTON_WIDTH*(): INT32; BEGIN GDDialogueBox__clinit(); RETURN GDDialogueBox__sv_BUTTON_WIDTH END GDDialogueBox__sget_BUTTON_WIDTH;
+PROCEDURE GDDialogueBox__sset_BUTTON_WIDTH*(v: INT32): INT32; BEGIN GDDialogueBox__clinit(); GDDialogueBox__sv_BUTTON_WIDTH := v; RETURN v END GDDialogueBox__sset_BUTTON_WIDTH;
+PROCEDURE GDDialogueBox__sget_BUTTON_HEIGHT*(): INT32; BEGIN GDDialogueBox__clinit(); RETURN GDDialogueBox__sv_BUTTON_HEIGHT END GDDialogueBox__sget_BUTTON_HEIGHT;
+PROCEDURE GDDialogueBox__sset_BUTTON_HEIGHT*(v: INT32): INT32; BEGIN GDDialogueBox__clinit(); GDDialogueBox__sv_BUTTON_HEIGHT := v; RETURN v END GDDialogueBox__sset_BUTTON_HEIGHT;
+PROCEDURE GDDialogueBox__sget_SIDE_MARGIN*(): INT32; BEGIN GDDialogueBox__clinit(); RETURN GDDialogueBox__sv_SIDE_MARGIN END GDDialogueBox__sget_SIDE_MARGIN;
+PROCEDURE GDDialogueBox__sset_SIDE_MARGIN*(v: INT32): INT32; BEGIN GDDialogueBox__clinit(); GDDialogueBox__sv_SIDE_MARGIN := v; RETURN v END GDDialogueBox__sset_SIDE_MARGIN;
+PROCEDURE GDDialogueBox__sget_MINIMUM_WIDTH*(): INT32; BEGIN GDDialogueBox__clinit(); RETURN GDDialogueBox__sv_MINIMUM_WIDTH END GDDialogueBox__sget_MINIMUM_WIDTH;
+PROCEDURE GDDialogueBox__sset_MINIMUM_WIDTH*(v: INT32): INT32; BEGIN GDDialogueBox__clinit(); GDDialogueBox__sv_MINIMUM_WIDTH := v; RETURN v END GDDialogueBox__sset_MINIMUM_WIDTH;
+PROCEDURE GDDialogueBox__sget_GAP*(): INT32; BEGIN GDDialogueBox__clinit(); RETURN GDDialogueBox__sv_GAP END GDDialogueBox__sget_GAP;
+PROCEDURE GDDialogueBox__sset_GAP*(v: INT32): INT32; BEGIN GDDialogueBox__clinit(); GDDialogueBox__sv_GAP := v; RETURN v END GDDialogueBox__sset_GAP;
+PROCEDURE GDDialogueBox__clinit*();
+BEGIN
+    IF GDDialogueBox__sinit THEN RETURN END
+    GDDialogueBox__sinit := TRUE
+    Object__clinit()
+    GDDialogueBox__sv_EMPTY := GDDialogueBox__new_11__hIZZZZZZZTIAI(0, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, jr_str(""), 0, jr_newIntArray(0))
+    GDDialogueBox__sv_WIDTH := 0
+    GDDialogueBox__sv_HEIGHT := 1
+    GDDialogueBox__sv_BODY_LEFT := 2
+    GDDialogueBox__sv_BODY_TOP := 3
+    GDDialogueBox__sv_BODY_WIDTH := 4
+    GDDialogueBox__sv_FULL_LEFT := 5
+    GDDialogueBox__sv_BUTTON_WIDTH := 6
+    GDDialogueBox__sv_BUTTON_HEIGHT := 7
+    GDDialogueBox__sv_SIDE_MARGIN := 8
+    GDDialogueBox__sv_MINIMUM_WIDTH := 9
+    GDDialogueBox__sv_GAP := 10
+END GDDialogueBox__clinit;
+PROCEDURE GDDialogueBox__initFields*(this: GDDialogueBox);
+BEGIN
+    this.f_lines := ArrayList__new_0__h()
+    this.f_ids := ArrayList__new_0__h()
+    this.f_labels := ArrayList__new_0__h()
+    this.f_starts := ArrayList__new_0__h()
+    this.f_ends := ArrayList__new_0__h()
+    this.f_bounds := jr_newIntArray(0)
+    this.f_priorScale := 1.0D0
+    this.f_picked := jr_str("")
+    this.f_inputFrame := (-1)
+    this.f_openedFrame := (-1)
+    this.f_pickedFrame := (-1)
+    this.f_advancedFrame := (-1)
+    this.f_typedFrame := (-1)
+    this.f_finishedFrame := (-1)
+END GDDialogueBox__initFields;
+PROCEDURE GDDialogueBox__init_11__pDZZZZZZZTIAI*(this: GDDialogueBox; l_speed: LONGREAL; l_openOnAdd: BOOLEAN; l_anywhere: BOOLEAN; l_pause: BOOLEAN; l_escape: BOOLEAN; l_portrait_j2: BOOLEAN; l_closeAtEnd: BOOLEAN; l_controls: BOOLEAN; l_widthMode: Object; l_spacing: INT32; l_style: JIntArray);
+BEGIN
+    Object__init_0__h(this)
+    GDDialogueBox__initFields(this)
+        this.f_initialSpeed := l_speed
+        this.f_openOnAdd := l_openOnAdd
+        this.f_anywhere := l_anywhere
+        this.f_initialPause := l_pause
+        this.f_escape := l_escape
+        this.f_initialPortrait := l_portrait_j2
+        this.f_closeAtEnd := l_closeAtEnd
+        this.f_controls := l_controls
+        this.f_widthMode := l_widthMode
+        this.f_spacing := l_spacing
+        this.f_style := l_style
+        GDDialogueBox__u_reset_0__h(this)
+END GDDialogueBox__init_11__pDZZZZZZZTIAI;
+PROCEDURE GDDialogueBox__new_11__pDZZZZZZZTIAI*(l_speed: LONGREAL; l_openOnAdd: BOOLEAN; l_anywhere: BOOLEAN; l_pause: BOOLEAN; l_escape: BOOLEAN; l_portrait_j2: BOOLEAN; l_closeAtEnd: BOOLEAN; l_controls: BOOLEAN; l_widthMode: Object; l_spacing: INT32; l_style: JIntArray): Object;
+  VAR this: GDDialogueBox
+BEGIN
+    GDDialogueBox__clinit()
+    NEW(this)
+    GDDialogueBox__init_11__pDZZZZZZZTIAI(this, l_speed, l_openOnAdd, l_anywhere, l_pause, l_escape, l_portrait_j2, l_closeAtEnd, l_controls, l_widthMode, l_spacing, l_style)
+    RETURN this
+END GDDialogueBox__new_11__pDZZZZZZZTIAI;
+PROCEDURE (this: GDDialogueBox) m_reset_0__p_rV*();
+BEGIN
+        GDDialogueBox__u_clear_0__h(this)
+        this.f_open := FALSE
+        this.f_pause := this.f_initialPause
+        this.f_portrait := this.f_initialPortrait
+        this.f_speed := this.f_initialSpeed
+        this.f_inputFrame := (-1)
+        this.f_openedFrame := (-1)
+        this.f_pickedFrame := (-1)
+        this.f_finishedFrame := (-1)
+        this.f_advancedFrame := (-1)
+        this.f_typedFrame := (-1)
+        this.f_picked := jr_str("")
+END m_reset_0__p_rV;
+PROCEDURE (this: GDDialogueBox) m_clear_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cArrayList(this.f_lines)
+        jm_clear_0__h__cArrayList(this.f_ids)
+        jm_clear_0__h__cArrayList(this.f_labels)
+        this.f_current := 0
+        this.f_focused := 0
+        this.f_revealed := 0.0D0
+        this.f_layoutDirty := TRUE
+        this.f_bounds := jr_newIntArray(0)
+END m_clear_0__p_rV;
+(*jparams GDDialogueBox__m_setPause_2__pOZ_rV GDInstructionState,_*)
+PROCEDURE (this: GDDialogueBox) m_setPause_2__pOZ_rV*(l_state: Object; l_pause: BOOLEAN);
+BEGIN
+        IF (this.f_open & (this.f_pause # l_pause)) THEN
+            IF l_pause THEN
+                this.f_priorScale := jgetf_timeScale__cGDInstructionState(l_state)
+                jgetf_timeScale__cGDInstructionState(l_state) := 0.0D0
+            ELSE
+                jgetf_timeScale__cGDInstructionState(l_state) := this.f_priorScale
+            END
+        END
+        this.f_pause := l_pause
+END m_setPause_2__pOZ_rV;
+PROCEDURE (this: GDDialogueBox) m_setPortrait_1__pZ_rV*(l_portrait_j2: BOOLEAN);
+BEGIN
+        this.f_portrait := l_portrait_j2
+        this.f_layoutDirty := TRUE
+END m_setPortrait_1__pZ_rV;
+PROCEDURE (this: GDDialogueBox) m_setSpeed_1__pD_rV*(l_speed: LONGREAL);
+BEGIN
+        this.f_speed := l_speed
+        IF (l_speed <= jr_d(0.0D0)) THEN
+            GDDialogueBox__u_skip_0__h(this)
+        END
+END m_setSpeed_1__pD_rV;
+(*jparams GDDialogueBox__m_open_1__pO_rV GDInstructionState*)
+PROCEDURE (this: GDDialogueBox) m_open_1__pO_rV*(l_state: Object);
+BEGIN
+        IF ((~this.f_open) & this.f_pause) THEN
+            this.f_priorScale := jgetf_timeScale__cGDInstructionState(l_state)
+            jgetf_timeScale__cGDInstructionState(l_state) := 0.0D0
+        END
+        this.f_open := TRUE
+        this.f_openedFrame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        this.f_inputFrame := this.f_openedFrame
+        this.f_pendingClose := FALSE
+        this.f_current := 0
+        GDDialogueBox__u_loadLine_0__h(this)
+END m_open_1__pO_rV;
+(*jparams GDDialogueBox__m_close_1__pO_rV GDInstructionState*)
+PROCEDURE (this: GDDialogueBox) m_close_1__pO_rV*(l_state: Object);
+BEGIN
+        IF (this.f_open & this.f_pause) THEN
+            jgetf_timeScale__cGDInstructionState(l_state) := this.f_priorScale
+        END
+        this.f_open := FALSE
+        this.f_pendingClose := FALSE
+END m_close_1__pO_rV;
+(*jparams GDDialogueBox__m_addLine_5__pOTTTZ_rV GDInstructionState,String,String,String,_*)
+PROCEDURE (this: GDDialogueBox) m_addLine_5__pOTTTZ_rV*(l_state: Object; l_speaker: Object; l_body: Object; l_portrait_j1: Object; l_replace: BOOLEAN);
+BEGIN
+        IF l_replace THEN
+            GDDialogueBox__u_clear_0__h(this)
+        END
+        jm_add_1__hO__cArrayList(this.f_lines, GDDialogueBox_Line__new_3__hTTT(l_speaker, l_body, l_portrait_j1))
+        this.f_pendingClose := FALSE
+        IF ((~this.f_open) & ((this.f_openOnAdd OR l_replace))) THEN
+            GDDialogueBox__u_open_1__hO(this, l_state)
+        ELSIF (jm_size_0__h__cArrayList(this.f_lines) = 1) THEN
+            GDDialogueBox__u_loadLine_0__h(this)
+        END
+END m_addLine_5__pOTTTZ_rV;
+(*jparams GDDialogueBox__m_addChoice_2__pTT_rV String,String*)
+PROCEDURE (this: GDDialogueBox) m_addChoice_2__pTT_rV*(l_id: Object; l_label: Object);
+BEGIN
+        jm_add_1__hT__cArrayList(this.f_ids, l_id)
+        jm_add_1__hT__cArrayList(this.f_labels, l_label)
+        this.f_layoutDirty := TRUE
+END m_addChoice_2__pTT_rV;
+PROCEDURE (this: GDDialogueBox) m_loadLine_0__p_rV*();
+BEGIN
+        this.f_focused := 0
+        this.f_revealed := 0.0D0
+        this.f_layoutDirty := TRUE
+        IF (this.f_speed <= jr_d(0.0D0)) THEN
+            GDDialogueBox__u_skip_0__h(this)
+        END
+END m_loadLine_0__p_rV;
+PROCEDURE (this: GDDialogueBox) m_skip_0__p_rV*();
+BEGIN
+        IF (this.f_current < jm_size_0__h__cArrayList(this.f_lines)) THEN
+            this.f_revealed := jr_d(jm_length_0__h(jgetf_body__cGDDialogueBox_Line(jm_get_1__hI__cArrayList(this.f_lines, this.f_current))))
+        END
+END m_skip_0__p_rV;
+PROCEDURE (this: GDDialogueBox) m_typing_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN ((this.f_open & (this.f_current < jm_size_0__h__cArrayList(this.f_lines))) & (this.f_revealed < jr_d(jr_d(jm_length_0__h(jgetf_body__cGDDialogueBox_Line(jm_get_1__hI__cArrayList(this.f_lines, this.f_current)))))))
+    RETURN FALSE
+END m_typing_0__p_rZ;
+PROCEDURE (this: GDDialogueBox) m_waiting_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN (((this.f_open & (~GDDialogueBox__u_typing_0__h(this))) & ((this.f_current + 1) = jm_size_0__h__cArrayList(this.f_lines))) & (~jm_isEmpty_0__h__cArrayList(this.f_ids)))
+    RETURN FALSE
+END m_waiting_0__p_rZ;
+PROCEDURE (this: GDDialogueBox) m_isOpen_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_open
+    RETURN FALSE
+END m_isOpen_0__p_rZ;
+PROCEDURE (this: GDDialogueBox) m_finished_1__pJ_rZ*(l_frame: INT64): BOOLEAN;
+BEGIN
+        RETURN (this.f_finishedFrame = l_frame)
+    RETURN FALSE
+END m_finished_1__pJ_rZ;
+PROCEDURE (this: GDDialogueBox) m_advanced_1__pJ_rZ*(l_frame: INT64): BOOLEAN;
+BEGIN
+        RETURN (this.f_advancedFrame = l_frame)
+    RETURN FALSE
+END m_advanced_1__pJ_rZ;
+PROCEDURE (this: GDDialogueBox) m_typed_1__pJ_rZ*(l_frame: INT64): BOOLEAN;
+BEGIN
+        RETURN (this.f_typedFrame = l_frame)
+    RETURN FALSE
+END m_typed_1__pJ_rZ;
+PROCEDURE (this: GDDialogueBox) m_chose_1__pJ_rZ*(l_frame: INT64): BOOLEAN;
+BEGIN
+        RETURN (this.f_pickedFrame = l_frame)
+    RETURN FALSE
+END m_chose_1__pJ_rZ;
+PROCEDURE (this: GDDialogueBox) m_picked_1__pJ_rT*(l_frame: INT64): Object;
+  PROCEDURE jif_N95774(): Object;
+  BEGIN
+    IF GDDialogueBox__u_chose_1__hJ(this, l_frame) THEN RETURN this.f_picked ELSE RETURN jr_str("") END
+  END jif_N95774;
+BEGIN
+        RETURN jif_N95774()
+    RETURN NIL
+END m_picked_1__pJ_rT;
+PROCEDURE (this: GDDialogueBox) m_focusedChoice_0__p_rT*(): Object;
+  PROCEDURE jif_N95865(): Object;
+  BEGIN
+    IF GDDialogueBox__u_waiting_0__h(this) THEN RETURN jm_get_1__hI__cArrayList(this.f_ids, this.f_focused) ELSE RETURN jr_str("") END
+  END jif_N95865;
+BEGIN
+        RETURN jif_N95865()
+    RETURN NIL
+END m_focusedChoice_0__p_rT;
+PROCEDURE (this: GDDialogueBox) m_speaker_0__p_rT*(): Object;
+  PROCEDURE jif_N95944(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cArrayList(this.f_lines) THEN RETURN jr_str("") ELSE RETURN jgetf_speaker__cGDDialogueBox_Line(jm_get_1__hI__cArrayList(this.f_lines, this.f_current)) END
+  END jif_N95944;
+BEGIN
+        RETURN jif_N95944()
+    RETURN NIL
+END m_speaker_0__p_rT;
+PROCEDURE (this: GDDialogueBox) m_portrait_0__p_rT*(): Object;
+  PROCEDURE jif_N96039(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cArrayList(this.f_lines) THEN RETURN jr_str("") ELSE RETURN jgetf_portrait__cGDDialogueBox_Line(jm_get_1__hI__cArrayList(this.f_lines, this.f_current)) END
+  END jif_N96039;
+BEGIN
+        RETURN jif_N96039()
+    RETURN NIL
+END m_portrait_0__p_rT;
+PROCEDURE (this: GDDialogueBox) m_lineIndex_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_current
+    RETURN 0
+END m_lineIndex_0__p_rI;
+PROCEDURE (this: GDDialogueBox) m_lineCount_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_size_0__h__cArrayList(this.f_lines)
+    RETURN 0
+END m_lineCount_0__p_rI;
+(*jparams GDDialogueBox__m_advance_1__pO_rV GDInstructionState*)
+PROCEDURE (this: GDDialogueBox) m_advance_1__pO_rV*(l_state: Object);
+BEGIN
+        IF ((~this.f_open) OR jm_isEmpty_0__h__cArrayList(this.f_lines)) THEN
+            RETURN
+        END
+        IF GDDialogueBox__u_typing_0__h(this) THEN
+            GDDialogueBox__u_skip_0__h(this)
+        ELSIF GDDialogueBox__u_waiting_0__h(this) THEN
+            this.f_picked := jm_get_1__hI__cArrayList(this.f_ids, this.f_focused)
+            this.f_pickedFrame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+            GDDialogueBox__u_clear_0__h(this)
+            this.f_pendingClose := this.f_closeAtEnd
+        ELSIF ((this.f_current + 1) < jm_size_0__h__cArrayList(this.f_lines)) THEN
+            this.f_current := this.f_current + 1
+            this.f_advancedFrame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+            GDDialogueBox__u_loadLine_0__h(this)
+        ELSE
+            this.f_finishedFrame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+            GDDialogueBox__u_clear_0__h(this)
+            IF this.f_closeAtEnd THEN
+                GDDialogueBox__u_close_1__hO(this, l_state)
+            END
+        END
+END m_advance_1__pO_rV;
+(*jparams GDDialogueBox__m_input_2__pOO_rV GDInstructionState,GDGameLayer*)
+PROCEDURE (this: GDDialogueBox) m_input_2__pOO_rV*(l_state: Object; l_layer: Object);
+  VAR
+    l_frame: INT64
+    l_before: INT32
+    l_hit: INT32
+  PROCEDURE jif_N97437(): BOOLEAN;
+  BEGIN
+    IF this.f_anywhere THEN RETURN jm_hasDialogueClick_0__h__cGDInstructionState(l_state) ELSE RETURN jm_clicked_1__hO__cGDInstructionState(l_state, l_layer) END
+  END jif_N97437;
+BEGIN
+        l_frame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        IF ((~this.f_open) OR (this.f_inputFrame = l_frame)) THEN
+            RETURN
+        END
+        this.f_inputFrame := l_frame
+        IF this.f_pendingClose THEN
+            GDDialogueBox__u_close_1__hO(this, l_state)
+            RETURN
+        END
+        IF GDDialogueBox__u_typing_0__h(this) THEN
+            l_before := jr_d2i(this.f_revealed)
+            this.f_revealed := Math__s_min_2__hID(jm_length_0__h(jgetf_body__cGDDialogueBox_Line(jm_get_1__hI__cArrayList(this.f_lines, this.f_current))), (this.f_revealed + (this.f_speed * jgetf_dialogueDelta__cGDInstructionState(l_state))))
+            IF (jr_d2i(this.f_revealed) > l_before) THEN
+                this.f_typedFrame := l_frame
+            END
+        END
+        IF ((((~this.f_controls) OR (~jm_isVisible_0__h__cGDGameLayer(l_layer))) OR (~jm_layerVisible_1__hT__cGDInstructionState(l_state, jgetf_gdLayerName__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))) OR ((l_frame - this.f_openedFrame) < 2)) THEN
+            RETURN
+        END
+        IF (this.f_escape & jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Escape"))) THEN
+            GDDialogueBox__u_close_1__hO(this, l_state)
+            RETURN
+        END
+        IF GDDialogueBox__u_waiting_0__h(this) THEN
+            IF (jr_alen(this.f_bounds) # (2 + (4 * jm_size_0__h__cArrayList(this.f_ids)))) THEN
+                GDDialogueBox__u_choiceBounds_2__hIAI(this, jm_getYP_0__h__cGDGameLayer(l_layer), jr_newIntArray(0))
+            END
+            l_hit := jm_titleHit_2__hOAI__cGDInstructionState(l_state, l_layer, this.f_bounds)
+            IF (l_hit >= 0) THEN
+                this.f_focused := l_hit
+                GDDialogueBox__u_advance_1__hO(this, l_state)
+                RETURN
+            END
+            IF (jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Up")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("w"))) THEN
+                this.f_focused := jr_irem((((this.f_focused + jm_size_0__h__cArrayList(this.f_ids)) - 1)), jm_size_0__h__cArrayList(this.f_ids))
+            ELSIF (jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Down")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("s"))) THEN
+                this.f_focused := jr_irem(((this.f_focused + 1)), jm_size_0__h__cArrayList(this.f_ids))
+            END
+        ELSIF jif_N97437() THEN
+            GDDialogueBox__u_advance_1__hO(this, l_state)
+            RETURN
+        END
+        IF (jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Space")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Return"))) THEN
+            GDDialogueBox__u_advance_1__hO(this, l_state)
+        END
+END m_input_2__pOO_rV;
+PROCEDURE (this: GDDialogueBox) m_choiceBounds_2__pIAI_rV*(l_originY: INT32; l_measured: JIntArray);
+  VAR
+    l_width: INT32
+    l_height: INT32
+    l_margin: INT32
+    l_h: INT32
+    l_stack: INT32
+    l_gap: INT32
+    l_top: INT32
+    l_shape: JIntArray
+    l_widest: INT32
+    l_label_j1: INT32
+    l_w: INT32
+    l_text: INT32
+    l_start: INT32
+    l_i: INT32
+    jfi_N99384: INT32
+    jfit_N99384: JIntArray
+  PROCEDURE jif_N99098(): INT32;
+  BEGIN
+    IF (l_originY >= ((l_stack + l_gap) + 8)) THEN RETURN ((-l_stack) - l_gap) ELSE RETURN (l_height + l_gap) END
+  END jif_N99098;
+  PROCEDURE jif_N99629(): INT32;
+  BEGIN
+    IF jm_equals_1__hT__cString(this.f_widthMode, jr_str("Fit to each label")) THEN RETURN l_measured.a[l_i] ELSE RETURN l_widest END
+  END jif_N99629;
+BEGIN
+        l_width := this.f_style.a[GDDialogueBox__sget_WIDTH()]
+        l_height := this.f_style.a[GDDialogueBox__sget_HEIGHT()]
+        l_margin := this.f_style.a[GDDialogueBox__sget_SIDE_MARGIN()]
+        l_h := this.f_style.a[GDDialogueBox__sget_BUTTON_HEIGHT()]
+        l_stack := ((jm_size_0__h__cArrayList(this.f_ids) * ((l_h + this.f_spacing))) - this.f_spacing)
+        l_gap := this.f_style.a[GDDialogueBox__sget_GAP()]
+        l_top := jif_N99098()
+        l_shape := jr_newIntArray((2 + (4 * jm_size_0__h__cArrayList(this.f_ids))))
+        l_shape.a[0] := l_width
+        l_shape.a[1] := l_height
+        l_widest := 0
+        jfit_N99384 := l_measured
+        jfi_N99384 := 0
+        LOOP
+            IF jfi_N99384 >= jfit_N99384.jlen THEN EXIT END
+            l_label_j1 := jfit_N99384.a[jfi_N99384]; jfi_N99384 := jfi_N99384 + 1
+            l_widest := Math__s_max_2__hII(l_widest, l_label_j1)
+        END
+        l_i := 0
+        WHILE (l_i < jm_size_0__h__cArrayList(this.f_ids)) DO
+            l_w := this.f_style.a[GDDialogueBox__sget_BUTTON_WIDTH()]
+            IF ((l_i < jr_alen(l_measured)) & jm_startsWith_1__hT__cString(this.f_widthMode, jr_str("Fit to"))) THEN
+                l_text := jif_N99629()
+                l_w := Math__s_min_2__hII((l_width - (2 * l_margin)), Math__s_max_2__hII(this.f_style.a[GDDialogueBox__sget_MINIMUM_WIDTH()], (l_text + l_h)))
+            END
+            l_start := (2 + (l_i * 4))
+            l_shape.a[l_start] := ((l_width - l_margin) - l_w)
+            l_shape.a[(l_start + 1)] := (l_top + (l_i * ((l_h + this.f_spacing))))
+            l_shape.a[(l_start + 2)] := l_w
+            l_shape.a[(l_start + 3)] := l_h
+            l_i := l_i + 1
+        END
+        this.f_bounds := l_shape
+END m_choiceBounds_2__pIAI_rV;
+(*jparams GDDialogueBox__m_layoutBodyText_3__pTOI_rV String,Font,_*)
+PROCEDURE (this: GDDialogueBox) m_layoutBodyText_3__pTOI_rV*(l_text_j1: Object; l_font: Object; l_width: INT32);
+  VAR
+    l_first: INT32
+    l_end: INT32
+    l_space: INT32
+BEGIN
+        jm_clear_0__h__cArrayList(this.f_starts)
+        jm_clear_0__h__cArrayList(this.f_ends)
+        l_first := 0
+        WHILE (l_first < jm_length_0__h__cString(l_text_j1)) DO
+            l_end := l_first
+            l_space := (-1)
+            LOOP
+                IF ~(((l_end < jm_length_0__h__cString(l_text_j1)) & (jm_charAt_1__hI__cString(l_text_j1, l_end) # 10))) THEN EXIT END
+                IF ((l_end > l_first) & (jm_stringWidth_1__hT__cFont(l_font, jm_substring_2__hII__cString(l_text_j1, l_first, (l_end + 1))) > l_width)) THEN
+                    EXIT
+                END
+                IF (jm_charAt_1__hI__cString(l_text_j1, l_end) = 32) THEN
+                    l_space := l_end
+                END
+                l_end := l_end + 1
+            END
+            IF (((l_end < jm_length_0__h__cString(l_text_j1)) & (jm_charAt_1__hI__cString(l_text_j1, l_end) # 10)) & (l_space > l_first)) THEN
+                l_end := l_space
+            END
+            jm_add_1__hI__cArrayList(this.f_starts, l_first)
+            jm_add_1__hI__cArrayList(this.f_ends, l_end)
+            l_first := l_end
+            WHILE ((l_first < jm_length_0__h__cString(l_text_j1)) & (jm_charAt_1__hI__cString(l_text_j1, l_first) = 32)) DO
+                l_first := l_first + 1
+            END
+            IF ((l_first < jm_length_0__h__cString(l_text_j1)) & (jm_charAt_1__hI__cString(l_text_j1, l_first) = 10)) THEN
+                l_first := l_first + 1
+            END
+        END
+END m_layoutBodyText_3__pTOI_rV;
+(*jparams GDDialogueBox__m_paint_5__pOIIII_rV Graphics,_,_,_,_*)
+PROCEDURE (this: GDDialogueBox) m_paint_5__pOIIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_width: INT32; l_height: INT32);
+  VAR
+    l_line: Object
+    l_previous: Object
+    l_color: INT32
+    l_sx: LONGREAL
+    l_sy: LONGREAL
+    l_hasPortrait: BOOLEAN
+    l_left: INT32
+    l_textWidth: INT32
+    l_top: INT32
+    l_accent: INT32
+    l_normal: Object
+    l_bold: Object
+    l_widths: JIntArray
+    l_i: INT32
+    l_plate: INT32
+    l_inset: INT32
+    l_size: INT32
+    l_start: INT32
+    l_end: INT32
+    l_bx: INT32
+    l_by: INT32
+    l_w: INT32
+    l_h: INT32
+    jres_N102322: JAny
+    jexc_N102322: Object
+    jtbrk_N102322: BOOLEAN
+    jtcont_N102322: BOOLEAN
+  PROCEDURE jif_N101893(): INT32;
+  BEGIN
+    IF l_hasPortrait THEN RETURN this.f_style.a[GDDialogueBox__sget_BODY_LEFT()] ELSE RETURN this.f_style.a[GDDialogueBox__sget_FULL_LEFT()] END
+  END jif_N101893;
+  PROCEDURE jif_N102258(): INT32;
+  BEGIN
+    IF (this.f_style.a[GDDialogueBox__sget_WIDTH()] > 800) THEN RETURN 2712657 ELSE RETURN 2384257 END
+  END jif_N102258;
+  PROCEDURE jif_N105362(): INT32;
+  BEGIN
+    IF (l_i = this.f_focused) THEN RETURN 9198374 ELSE RETURN l_accent END
+  END jif_N105362;
+  PROCEDURE jtry_N102322();
+  BEGIN
+            l_normal := Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_PLAIN(), Math__s_max_2__hII(10, jr_idiv(l_height, 11)))
+            l_bold := Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), Math__s_max_2__hII(10, jr_idiv(l_height, 11)))
+            IF this.f_layoutDirty THEN
+                GDDialogueBox__u_layoutBodyText_3__hTOI(this, jgetf_body__cGDDialogueBox_Line(l_line), l_normal, l_textWidth)
+                l_widths := jr_newIntArray(jm_size_0__h__cArrayList(this.f_labels))
+                l_i := 0
+                WHILE (l_i < jr_alen(l_widths)) DO
+                    l_widths.a[l_i] := jr_d2i(Math__s_ceil_1__hD((jr_d(jr_d(jm_stringWidth_1__hO__cFont(l_bold, jm_get_1__hI__cArrayList(this.f_labels, l_i)))) / l_sx)))
+                    l_i := l_i + 1
+                END
+                GDDialogueBox__u_choiceBounds_2__hIAI(this, jr_d2i(((jr_d(jr_d(l_y)) / l_sy))), l_widths)
+                this.f_layoutDirty := FALSE
+            END
+            GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_x, (l_y + jr_idiv(l_height, 8)), l_width, jr_idiv((l_height * 7), 8), l_accent)
+            GDSettingsDialog__s_box_6__hOIIIII(l_graphics, (l_x + 4), ((l_y + jr_idiv(l_height, 8)) + 4), (l_width - 8), (jr_idiv((l_height * 7), 8) - 8), 1450808)
+            jm_setFont_1__hO__cGraphics(l_graphics, l_bold)
+            IF (~jm_isEmpty_0__h__cString(jgetf_speaker__cGDDialogueBox_Line(l_line))) THEN
+                l_plate := Math__s_min_2__hII(jr_idiv((l_width * 4), 5), Math__s_max_2__hII(jr_idiv(l_width, 4), (jm_stringWidth_1__hT__cFont(l_bold, jgetf_speaker__cGDDialogueBox_Line(l_line)) + 40)))
+                GDSettingsDialog__s_box_6__hOIIIII(l_graphics, (l_x + jr_idiv(l_width, 16)), l_y, l_plate, jr_idiv(l_height, 4), l_accent)
+                GDSettingsDialog__s_center_4__hOTII(l_graphics, jgetf_speaker__cGDDialogueBox_Line(l_line), ((l_x + jr_idiv(l_width, 16)) + jr_idiv(l_plate, 2)), (l_y + jr_idiv(l_height, 8)))
+            END
+            IF l_hasPortrait THEN
+                l_inset := (l_x + jr_d2i(((jr_d(jr_d(this.f_style.a[GDDialogueBox__sget_FULL_LEFT()])) * l_sx))))
+                l_size := (jr_d2i(((jr_d(jr_d(((l_left - this.f_style.a[GDDialogueBox__sget_FULL_LEFT()])))) * l_sx))) - 14)
+                GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_inset, l_top, l_size, l_size, l_accent)
+                GDSettingsDialog__s_center_4__hOTII(l_graphics, jgetf_portrait__cGDDialogueBox_Line(l_line), (l_inset + jr_idiv(l_size, 2)), (l_top + jr_idiv(l_size, 2)))
+            END
+            jm_setFont_1__hO__cGraphics(l_graphics, l_normal)
+            l_i := 0
+            LOOP
+                IF ~((l_i < jm_size_0__h__cArrayList(this.f_starts))) THEN EXIT END
+                LOOP
+                l_start := jm_intValue_0__h__cNumber(jm_get_1__hI__cArrayList(this.f_starts, l_i))
+                l_end := Math__s_min_2__hII(jm_intValue_0__h__cNumber(jm_get_1__hI__cArrayList(this.f_ends, l_i)), jr_d2i(this.f_revealed))
+                IF (l_end <= l_start) THEN
+                    EXIT
+                END
+                GDSettingsDialog__s_text_5__hOTIII(l_graphics, jm_substring_2__hII__cString(jgetf_body__cGDDialogueBox_Line(l_line), l_start, l_end), (l_x + jr_d2i(((jr_d(jr_d(l_left)) * l_sx)))), ((l_top + (l_i * jm_getHeight_0__h__cFont(l_normal))) + jr_idiv(jm_getHeight_0__h__cFont(l_normal), 2)), 16777215)
+                    EXIT
+                END
+                l_i := l_i + 1
+            END
+            IF GDDialogueBox__u_waiting_0__h(this) THEN
+                jm_setFont_1__hO__cGraphics(l_graphics, l_bold)
+                l_i := 0
+                WHILE (l_i < jm_size_0__h__cArrayList(this.f_ids)) DO
+                    l_start := (2 + (4 * l_i))
+                    l_bx := (l_x + jr_d2i(((jr_d(jr_d(this.f_bounds.a[l_start])) * l_sx))))
+                    l_by := (l_y + jr_d2i(((jr_d(jr_d(this.f_bounds.a[(l_start + 1)])) * l_sy))))
+                    l_w := jr_d2i(((jr_d(jr_d(this.f_bounds.a[(l_start + 2)])) * l_sx)))
+                    l_h := jr_d2i(((jr_d(jr_d(this.f_bounds.a[(l_start + 3)])) * l_sy)))
+                    GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_bx, l_by, l_w, l_h, jif_N105362())
+                    GDSettingsDialog__s_center_4__hOOII(l_graphics, jm_get_1__hI__cArrayList(this.f_labels, l_i), (l_bx + jr_idiv(l_w, 2)), (l_by + jr_idiv(l_h, 2)))
+                    l_i := l_i + 1
+                END
+            ELSIF (~GDDialogueBox__u_typing_0__h(this)) THEN
+                GDSettingsDialog__s_text_5__hOTIII(l_graphics, jr_str(">"), ((l_x + l_width) - 46), ((l_y + l_height) - 34), 16768132)
+            END
+  END jtry_N102322;
+BEGIN
+        IF ((((~this.f_open) OR jm_isEmpty_0__h__cArrayList(this.f_lines)) OR (l_width <= 0)) OR (l_height <= 0)) THEN
+            RETURN
+        END
+        l_line := jm_get_1__hI__cArrayList(this.f_lines, this.f_current)
+        l_previous := jm_getFont_0__h__cGraphics(l_graphics)
+        l_color := jm_getColor_0__h__cGraphics(l_graphics)
+        l_sx := (jr_d(l_width) / jr_d(jr_d(this.f_style.a[GDDialogueBox__sget_WIDTH()])))
+        l_sy := (jr_d(l_height) / jr_d(jr_d(this.f_style.a[GDDialogueBox__sget_HEIGHT()])))
+        l_hasPortrait := ((this.f_portrait & (~jm_isEmpty_0__h__cString(jgetf_portrait__cGDDialogueBox_Line(l_line)))) & (this.f_style.a[GDDialogueBox__sget_FULL_LEFT()] < this.f_style.a[GDDialogueBox__sget_BODY_LEFT()]))
+        l_left := jif_N101893()
+        l_textWidth := Math__s_max_2__hII(1, jr_d2i(((jr_d(jr_d((((this.f_style.a[GDDialogueBox__sget_BODY_WIDTH()] + this.f_style.a[GDDialogueBox__sget_BODY_LEFT()]) - l_left)))) * l_sx))))
+        l_top := (l_y + jr_d2i(((jr_d(jr_d(this.f_style.a[GDDialogueBox__sget_BODY_TOP()])) * l_sy))))
+        l_accent := jif_N102258()
+        jtbrk_N102322 := FALSE; jtcont_N102322 := FALSE; jres_N102322 := NIL
+        PCALL(jres_N102322, jtry_N102322)
+        IF jres_N102322 # NIL THEN
+            jexc_N102322 := jr_excObj(jres_N102322)
+            IF TRUE THEN
+            jm_setFont_1__hO__cGraphics(l_graphics, l_previous)
+            jm_setColor_1__hI__cGraphics(l_graphics, l_color)
+                RAISE(jres_N102322)
+            END
+        END
+            jm_setFont_1__hO__cGraphics(l_graphics, l_previous)
+            jm_setColor_1__hI__cGraphics(l_graphics, l_color)
+END m_paint_5__pOIIII_rV;
+
+(*jclass GDDialogueBox_Line extends Object*)
+(*jouter GDDialogueBox_Line GDDialogueBox static*)
+TYPE
+  GDDialogueBox_Line* = POINTER TO RECORD (Object)
+    f_speaker*: Object
+    f_body*: Object
+    f_portrait*: Object
+  END
+VAR
+  GDDialogueBox_Line__sinit: BOOLEAN
+PROCEDURE GDDialogueBox_Line__clinit*();
+BEGIN
+    IF GDDialogueBox_Line__sinit THEN RETURN END
+    GDDialogueBox_Line__sinit := TRUE
+    Object__clinit()
+END GDDialogueBox_Line__clinit;
+PROCEDURE GDDialogueBox_Line__initFields*(this: GDDialogueBox_Line);
+BEGIN
+END GDDialogueBox_Line__initFields;
+PROCEDURE GDDialogueBox_Line__init_3__pTTT*(this: GDDialogueBox_Line; l_speaker: Object; l_body: Object; l_portrait_j1: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDDialogueBox_Line__initFields(this)
+            this.f_speaker := l_speaker
+            this.f_body := l_body
+            this.f_portrait := l_portrait_j1
+END GDDialogueBox_Line__init_3__pTTT;
+PROCEDURE GDDialogueBox_Line__new_3__pTTT*(l_speaker: Object; l_body: Object; l_portrait_j1: Object): Object;
+  VAR this: GDDialogueBox_Line
+BEGIN
+    GDDialogueBox_Line__clinit()
+    NEW(this)
+    GDDialogueBox_Line__init_3__pTTT(this, l_speaker, l_body, l_portrait_j1)
+    RETURN this
+END GDDialogueBox_Line__new_3__pTTT;
+

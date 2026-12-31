@@ -1,0 +1,48 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.animation.image*)
+
+(*jclass GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory extends GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory*)
+TYPE
+  GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory* = POINTER TO RECORD (GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory)
+  END
+VAR
+  GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__sinit: BOOLEAN
+PROCEDURE GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit*();
+BEGIN
+    IF GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__sinit THEN RETURN END
+    GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__sinit := TRUE
+    GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit()
+END GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit;
+PROCEDURE GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__initFields*(this: GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory);
+BEGIN
+END GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__initFields;
+PROCEDURE GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__init_0__p*(this: GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory);
+BEGIN
+        GDGameImageBasedAnimationInterfaceFactoryInterfaceFactory__init_1__hT(this, jr_str("OpenGL Image Animations"))
+        GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__initFields(this)
+END GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__init_0__p;
+PROCEDURE GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__new_0__p*(): Object;
+  VAR this: GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory
+BEGIN
+    GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__clinit()
+    NEW(this)
+    GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__init_0__p(this)
+    RETURN this
+END GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__new_0__p;
+PROCEDURE (this: GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory) m_init_1__pI_rV*(l_level: INT32);
+BEGIN
+        GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory__super_initImageCache_2__hOI(this, OpenGLImageCacheFactory__s_getInstance_0__h(), l_level)
+END m_init_1__pI_rV;
+PROCEDURE (this: GDGameOpenGLESImageBasedAnimationInterfaceFactoryInterfaceFactory) m_isFeature_0__p_rZ*(): BOOLEAN;
+  VAR
+    l_features: Object
+BEGIN
+        l_features := Features__s_getInstance_0__h()
+        IF ((jm_isFeature_1__hO__cFeatures(l_features, jgetf_IMAGE_GRAPHICS__cGraphicsFeatureFactory(GraphicsFeatureFactory__s_getInstance_0__h())) & jm_isFeature_1__hO__cFeatures(l_features, jgetf_IMAGE_TO_ARRAY_GRAPHICS__cGraphicsFeatureFactory(GraphicsFeatureFactory__s_getInstance_0__h()))) & jm_isDefault_1__hO__cFeatures(l_features, jgetf_OPENGL__cOpenGLFeatureFactory(OpenGLFeatureFactory__s_getInstance_0__h()))) THEN
+            RETURN TRUE
+        ELSE
+            RETURN FALSE
+        END
+    RETURN FALSE
+END m_isFeature_0__p_rZ;
+

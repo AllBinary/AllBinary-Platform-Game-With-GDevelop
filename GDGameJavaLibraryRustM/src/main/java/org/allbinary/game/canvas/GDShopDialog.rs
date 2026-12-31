@@ -42,6 +42,25 @@ pub struct GDShopDialog {
     pub bought: String,
     pub failure: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDShopDialog
+impl crate::java::lang::JavaCycles::JavaTrace for GDShopDialog {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.items, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.groups, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.byId, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.equipped, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.balances, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.icons, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.items);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.groups);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.byId);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.equipped);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.balances);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.icons);
+    }
+}
 
 pub static GDShopDialog_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDShopDialog>>>> = crate::JavaStatic::new(|| GDShopDialog::new(String::from(""), false, false, vec![0; (0) as usize]));
 
@@ -90,7 +109,7 @@ impl GDShopDialog {
     }
 
     pub fn new(mut title: String, mut counter: bool, mut autoEquip: bool, mut bounds: Vec<i32>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(title, counter, autoEquip, bounds))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(title, counter, autoEquip, bounds))))
     }
     
 
@@ -115,12 +134,12 @@ impl GDShopDialog {
     
 
     pub fn level(&mut self, mut id: String) -> i32 {
-        return (if jcall!(self.byId).containsKey(crate::java_into_object(id.clone())) { ({ let java_field = jcall!(jcall!(self.byId).get(crate::java_into_object(id.clone()))).level.clone(); java_field }).clone() } else { 0 });
+        return (if jcall!(self.byId).containsKey(crate::java_into_object(id.clone())) { ({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>>>(jcall!(self.byId).get(crate::java_into_object(id.clone())))).as_Item_mut().level.clone(); java_field }).clone() } else { 0 });
     }
     
 
     pub fn image(&mut self, mut id: String) -> String {
-        return (if jcall!(self.byId).containsKey(crate::java_into_object(id.clone())) { ({ let java_field = jcall!(jcall!(self.byId).get(crate::java_into_object(id.clone()))).icon.clone(); java_field }).clone() } else { String::from("") });
+        return (if jcall!(self.byId).containsKey(crate::java_into_object(id.clone())) { ({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>>>(jcall!(self.byId).get(crate::java_into_object(id.clone())))).as_Item_mut().icon.clone(); java_field }).clone() } else { String::from("") });
     }
     
 
@@ -149,8 +168,8 @@ impl GDShopDialog {
     }
     
 
-    pub fn item(&mut self, mut id: String) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>> {
-        return jcall!(self.byId).get(crate::java_into_object(id.clone()));
+    pub fn item(&mut self, mut id: String) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>> {
+        return crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>>>(jcall!(self.byId).get(crate::java_into_object(id.clone())));
     }
     
 
@@ -185,7 +204,7 @@ impl GDShopDialog {
         if id.is_empty() || jcall!(self.byId).containsKey(crate::java_into_object(id.clone())) {
             return;
         }
-        let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>> = Item::new(id.clone(), title.clone(), description.clone(), price.clone(), icon.clone(), category.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>);
+        let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>> = Item::new(id.clone(), title.clone(), description.clone(), price.clone(), icon.clone(), category.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>);
         jcall!(self.items).add(crate::java::lang::JavaSelf::java_box_reference(item.clone()));
         jcall!(self.byId).put(crate::java_into_object(id.clone()), crate::java::lang::JavaSelf::java_box_reference(item.clone()));
         if !jcall!(self.groups).contains(crate::java_into_object(category.clone())) {
@@ -194,7 +213,7 @@ impl GDShopDialog {
     }
     
 
-    pub fn equip(&mut self, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>>) {
+    pub fn equip(&mut self, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>>) {
         if ({ let java_field = jcall!(item).as_Item_mut().equip.clone(); java_field }) && ({ let java_field = jcall!(item).as_Item_mut().level.clone(); java_field }) > 0 {
             jcall!(self.equipped).put(crate::java_into_object(({ let java_field = jcall!(item).as_Item_mut().category.clone(); java_field }).clone()), crate::java_into_object(({ let java_field = jcall!(item).as_Item_mut().id.clone(); java_field }).clone()));
         }
@@ -207,14 +226,14 @@ impl GDShopDialog {
         {
             let java_list = (self.items).clone();
             for java_index in 0..jcall!(java_list).size() {
-                let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_list).get(java_index));
+                let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_list).get(java_index));
             if ({ let java_field = jcall!(item).as_Item_mut().level.clone(); java_field }) <= 0 {
                 continue;
             }
             let mut state: Option<Rc<RefCell<JSONObject>>> = JSONObject::new();
-            jcall!(state).put(String::from("level"), ({ let java_field = jcall!(item).as_Item_mut().level.clone(); java_field }).clone());
-            { let java_receiver = state.clone(); let java_arguments = (String::from("equipped"), { let java_argument = (({ let java_field = jcall!(item).as_Item_mut().id.clone(); java_field }) == { let java_arguments = (({ let java_field = jcall!(item).as_Item_mut().category.clone(); java_field }).clone(),); self.equipped(java_arguments.0) }); java_argument },); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
-            jcall!(data).put(({ let java_field = jcall!(item).as_Item_mut().id.clone(); java_field }).clone(), state.clone());
+            jcall!(state).put_String_int(String::from("level"), ({ let java_field = jcall!(item).as_Item_mut().level.clone(); java_field }).clone());
+            { let java_receiver = state.clone(); let java_arguments = (String::from("equipped"), { let java_argument = (({ let java_field = jcall!(item).as_Item_mut().id.clone(); java_field }) == { let java_arguments = (({ let java_field = jcall!(item).as_Item_mut().category.clone(); java_field }).clone(),); self.equipped(java_arguments.0) }); java_argument },); jcall!(java_receiver).put_String_boolean(java_arguments.0, java_arguments.1); };
+            jcall!(data).put_String_Any(({ let java_field = jcall!(item).as_Item_mut().id.clone(); java_field }).clone(), crate::java::lang::JavaSelf::java_box_reference(state.clone()));
             }
         }
         return jcall!(data).toString();
@@ -226,11 +245,11 @@ impl GDShopDialog {
         if saved.is_empty() {
             return;
         }
-        let mut data: Option<Rc<RefCell<JSONObject>>> = JSONObject::new(saved.clone());
+        let mut data: Option<Rc<RefCell<JSONObject>>> = JSONObject::new1_String(saved.clone());
         {
             let java_list = (self.items).clone();
             for java_index in 0..jcall!(java_list).size() {
-                let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_list).get(java_index));
+                let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_list).get(java_index));
             if !jcall!(data).has(({ let java_field = jcall!(item).as_Item_mut().id.clone(); java_field }).clone()) {
                 continue;
             }
@@ -255,7 +274,7 @@ impl GDShopDialog {
     }
     
 
-    pub fn spendTokens(&mut self, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>>) {
+    pub fn spendTokens(&mut self, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>>) {
         if ({ let java_field = jcall!(item).as_Item_mut().locked.clone(); java_field }) {
             self.failure = String::from("Locked");
             return;
@@ -283,8 +302,8 @@ impl GDShopDialog {
     }
     
 
-    pub fn current(&mut self, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>>) -> bool {
-        return jcall!(self.groups).isEmpty() || jcall!({ let receiver = jcall!(self.groups).get(self.page.clone()); receiver }).equals(({ let java_field = jcall!(item).as_Item_mut().category.clone(); java_field }).clone());
+    pub fn current(&mut self, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>>) -> bool {
+        return jcall!(self.groups).isEmpty() || (crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.groups).get(self.page.clone())) == ({ let java_field = jcall!(item).as_Item_mut().category.clone(); java_field }).clone());
     }
     
 
@@ -318,7 +337,7 @@ impl GDShopDialog {
         {
             let java_list = (self.items).clone();
             for java_index in 0..jcall!(java_list).size() {
-                let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_list).get(java_index));
+                let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_list).get(java_index));
             if self.current(item.clone()) {
                 size += 1;
             }
@@ -374,11 +393,11 @@ impl GDShopDialog {
         {
             let java_list = (self.items).clone();
             for java_index in 0..jcall!(java_list).size() {
-                let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_list).get(java_index));
+                let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_list).get(java_index));
             if !self.current(item.clone()) {
                 continue;
             }
-            let mut index: i32 = { let value = available; available += 1; value } - self.offset;
+            let mut index: i32 = ({ let value = available; available += 1; value }) - self.offset;
             if index < 0 {
                 continue;
             }
@@ -398,12 +417,12 @@ impl GDShopDialog {
 
     pub fn glyph(&mut self, mut g: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut key: String, mut x: i32, mut y: i32, mut size: i32) {
         if jcall!(self.icons).containsKey(crate::java_into_object(key.clone())) {
-            jcall!(jcall!(self.icons).get(crate::java_into_object(key.clone()))[(0) as usize]).draw(g.clone(), x.clone(), y.clone(), 0, size.clone(), size.clone());
+            jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Vec<Option<Rc<RefCell<GDWorldImage>>>>>(jcall!(self.icons).get(crate::java_into_object(key.clone())))[(0) as usize]).draw(g.clone(), x.clone(), y.clone(), 0, size.clone(), size.clone());
         }
     }
     
 
-    pub fn paintRow(&mut self, mut g: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>>, mut left: i32, mut top: i32) {
+    pub fn paintRow(&mut self, mut g: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>>, mut left: i32, mut top: i32) {
         let mut w: i32 = self.bounds[(7) as usize].clone();
         let mut h: i32 = self.rowHeight();
         GDSettingsDialog::GDSettingsDialog::r#box(g.clone(), left.clone(), top.clone(), w.clone(), h.clone(), (if ({ let java_field = jcall!(item).as_Item_mut().locked.clone(); java_field }) { 0x503b54 } else { 0x283f5e }));
@@ -467,18 +486,18 @@ impl GDShopDialog {
                 for i in (0..{ let java_bound = jcall!(self.groups).size(); java_bound }) {
                     let mut tab: i32 = x + self.bounds[(9) as usize] + i * (self.bounds[(11) as usize] + self.bounds[(4) as usize]);
                     GDSettingsDialog::GDSettingsDialog::r#box(g.clone(), tab.clone(), y + self.bounds[(10) as usize], self.bounds[(11) as usize].clone(), self.bounds[(12) as usize].clone(), (if self.page == i { 0x3574aa } else { 0x324763 }));
-                    GDSettingsDialog::GDSettingsDialog::center(g.clone(), { let java_argument = jcall!(self.groups).get(i.clone()); java_argument }, tab + self.bounds[(11) as usize] / 2, y + self.bounds[(10) as usize] + self.bounds[(12) as usize] / 2);
+                    GDSettingsDialog::GDSettingsDialog::center(g.clone(), crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.groups).get(i.clone())), tab + self.bounds[(11) as usize] / 2, y + self.bounds[(10) as usize] + self.bounds[(12) as usize] / 2);
                 }
             }
             let mut available: i32 = 0;
             {
                 let java_list = (self.items).clone();
                 for java_index in 0..jcall!(java_list).size() {
-                    let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_list).get(java_index));
+                    let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDShopDialog::ItemDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_list).get(java_index));
                 if !self.current(item.clone()) {
                     continue;
                 }
-                let mut index: i32 = { let value = available; available += 1; value } - self.offset;
+                let mut index: i32 = ({ let value = available; available += 1; value }) - self.offset;
                 if index < 0 {
                     continue;
                 }
@@ -546,6 +565,15 @@ pub struct Item {
     pub equip: bool,
     pub locked: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Item
+impl crate::java::lang::JavaCycles::JavaTrace for Item {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 
 impl Item {
@@ -585,7 +613,7 @@ impl Item {
         }
 
         pub fn new(mut id: String, mut title: String, mut description: String, mut price: i32, mut icon: String, mut category: String) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(id, title, description, price, icon, category))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(id, title, description, price, icon, category))))
         }
         
 

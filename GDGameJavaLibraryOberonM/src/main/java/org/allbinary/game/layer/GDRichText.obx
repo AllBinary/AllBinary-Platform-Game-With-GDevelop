@@ -1,0 +1,154 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDRichText extends Object*)
+TYPE
+  GDRichText* = POINTER TO RECORD (Object)
+    f_markup*: BOOLEAN
+    f_family*: Object
+    f_align*: Object
+    f_size*: INT32
+    f_fontScale*: LONGREAL
+    f_fontPixels*: LONGREAL
+    f_naturalWrap*: LONGREAL
+    f_wrap*: INT32
+    f_color*: INT32
+    f_outline*: INT32
+    f_outlineWidth*: INT32
+    f_shadow*: BOOLEAN
+    f_shadowColor*: INT32
+    f_distance*: INT32
+    f_direction*: LONGREAL
+    f_drawnLines*: INT32
+    f_drawnStyles*: INT32
+  END
+VAR
+  GDRichText__sinit: BOOLEAN
+  GDRichText__sv_NONE*: Object
+  GDRichText__sv_renderer*: Object
+PROCEDURE GDRichText__sget_NONE*(): Object; BEGIN GDRichText__clinit(); RETURN GDRichText__sv_NONE END GDRichText__sget_NONE;
+PROCEDURE GDRichText__sset_NONE*(v: Object): Object; BEGIN GDRichText__clinit(); GDRichText__sv_NONE := v; RETURN v END GDRichText__sset_NONE;
+PROCEDURE GDRichText__sget_renderer*(): Object; BEGIN GDRichText__clinit(); RETURN GDRichText__sv_renderer END GDRichText__sget_renderer;
+PROCEDURE GDRichText__sset_renderer*(v: Object): Object; BEGIN GDRichText__clinit(); GDRichText__sv_renderer := v; RETURN v END GDRichText__sset_renderer;
+PROCEDURE GDRichText__clinit*();
+BEGIN
+    IF GDRichText__sinit THEN RETURN END
+    GDRichText__sinit := TRUE
+    Object__clinit()
+    GDRichText__sv_NONE := GDRichText__new_0__h()
+    GDRichText__sv_renderer := GDRichText_Renderer__new_0__h()
+END GDRichText__clinit;
+PROCEDURE GDRichText__initFields*(this: GDRichText);
+BEGIN
+    this.f_family := jr_str("Arial")
+    this.f_align := jr_str("left")
+    this.f_size := 24
+    this.f_fontScale := 1.0D0
+    this.f_fontPixels := 24.0D0
+    this.f_color := 16777215
+END GDRichText__initFields;
+PROCEDURE GDRichText__init_0__p*(this: GDRichText);
+BEGIN
+    Object__init_0__h(this)
+    GDRichText__initFields(this)
+END GDRichText__init_0__p;
+PROCEDURE GDRichText__new_0__p*(): Object;
+  VAR this: GDRichText
+BEGIN
+    GDRichText__clinit()
+    NEW(this)
+    GDRichText__init_0__p(this)
+    RETURN this
+END GDRichText__new_0__p;
+(*jparams GDRichText__s_install_1__pO GDRichText_Renderer*)
+PROCEDURE GDRichText__s_install_1__pO*(l_renderer: Object);
+BEGIN
+    GDRichText__clinit()
+        GDRichText__sget_renderer() := l_renderer
+END GDRichText__s_install_1__pO;
+PROCEDURE (this: GDRichText) m_refreshDimensions_0__p_rV*();
+BEGIN
+        this.f_size := Math__s_max_2__hII(1, jr_l2i(Math__s_round_1__hD((this.f_fontPixels * this.f_fontScale))))
+        this.f_wrap := Math__s_max_2__hII(0, jr_l2i(Math__s_round_1__hD((this.f_naturalWrap * this.f_fontScale))))
+END m_refreshDimensions_0__p_rV;
+(*jparams GDRichText__m_configure_5__pTTIII_rV String,String,_,_,_*)
+PROCEDURE (this: GDRichText) m_configure_5__pTTIII_rV*(l_font: Object; l_alignment: Object; l_fontSize: INT32; l_color: INT32; l_width: INT32);
+BEGIN
+        this.f_markup := TRUE
+        this.f_family := l_font
+        this.f_align := l_alignment
+        this.f_size := l_fontSize
+        this.f_fontPixels := jr_d(l_fontSize)
+        this.f_naturalWrap := jr_d(l_width)
+        this.f_color := l_color
+        this.f_wrap := l_width
+END m_configure_5__pTTIII_rV;
+(*jparams GDRichText__m_configureOutlined_6__pTIIITI_rV String,_,_,_,String,_*)
+PROCEDURE (this: GDRichText) m_configureOutlined_6__pTIIITI_rV*(l_alignment: Object; l_fontSize: INT32; l_color: INT32; l_width: INT32; l_strokeColor: Object; l_strokeWidth: INT32);
+BEGIN
+        GDRichText__u_configure_5__hTTIII(this, this.f_family, l_alignment, l_fontSize, l_color, l_width)
+        this.f_markup := FALSE
+        this.f_outline := GDRichText__s_rgb_1__hT(l_strokeColor)
+        this.f_outlineWidth := l_strokeWidth
+END m_configureOutlined_6__pTIIITI_rV;
+(*jparams GDRichText__s_rgb_1__pT String*)
+PROCEDURE GDRichText__s_rgb_1__pT*(l_value: Object): INT32;
+  VAR
+    l_first: INT32
+    l_last: INT32
+BEGIN
+    GDRichText__clinit()
+        IF jm_startsWith_1__hT__cString(l_value, jr_str("#")) THEN
+            RETURN Integer__s_parseInt_2__hTI(jm_substring_1__hI__cString(l_value, 1), 16)
+        END
+        l_first := jm_indexOf_1__hC__cString(l_value, 59)
+        l_last := jm_lastIndexOf_1__hC__cString(l_value, 59)
+        IF ((l_first <= 0) OR (l_first = l_last)) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(l_value))
+        END
+        RETURN BITOR(BITOR((jr_ishl(Integer__s_parseInt_1__hT(jm_substring_2__hII__cString(l_value, 0, l_first)), 16)), (jr_ishl(Integer__s_parseInt_1__hT(jm_substring_2__hII__cString(l_value, (l_first + 1), l_last)), 8))), Integer__s_parseInt_1__hT(jm_substring_1__hI__cString(l_value, (l_last + 1))))
+    RETURN 0
+END GDRichText__s_rgb_1__pT;
+(*jparams GDRichText__m_paint_4__pOOII_rZ Graphics,GDGameLayer,_,_*)
+PROCEDURE (this: GDRichText) m_paint_4__pOOII_rZ*(l_graphics: Object; l_layer: Object; l_x: INT32; l_y: INT32): BOOLEAN;
+BEGIN
+        RETURN jm_paint_5__hOOOII__cGDRichText_Renderer(GDRichText__sget_renderer(), this, l_graphics, l_layer, l_x, l_y)
+    RETURN FALSE
+END m_paint_4__pOOII_rZ;
+
+(*jclass GDRichText_Renderer extends Object*)
+(*jouter GDRichText_Renderer GDRichText static*)
+TYPE
+  GDRichText_Renderer* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDRichText_Renderer__sinit: BOOLEAN
+PROCEDURE GDRichText_Renderer__clinit*();
+BEGIN
+    IF GDRichText_Renderer__sinit THEN RETURN END
+    GDRichText_Renderer__sinit := TRUE
+    Object__clinit()
+END GDRichText_Renderer__clinit;
+PROCEDURE GDRichText_Renderer__initFields*(this: GDRichText_Renderer);
+BEGIN
+END GDRichText_Renderer__initFields;
+PROCEDURE GDRichText_Renderer__init_0__p*(this: GDRichText_Renderer);
+BEGIN
+    Object__init_0__h(this)
+    GDRichText_Renderer__initFields(this)
+END GDRichText_Renderer__init_0__p;
+PROCEDURE GDRichText_Renderer__new_0__p*(): Object;
+  VAR this: GDRichText_Renderer
+BEGIN
+    GDRichText_Renderer__clinit()
+    NEW(this)
+    GDRichText_Renderer__init_0__p(this)
+    RETURN this
+END GDRichText_Renderer__new_0__p;
+(*jparams GDRichText_Renderer__m_paint_5__pOOOII_rZ GDRichText,Graphics,GDGameLayer,_,_*)
+PROCEDURE (this: GDRichText_Renderer) m_paint_5__pOOOII_rZ*(l_style: Object; l_graphics: Object; l_layer: Object; l_x: INT32; l_y: INT32): BOOLEAN;
+BEGIN
+            RETURN FALSE
+    RETURN FALSE
+END m_paint_5__pOOOII_rZ;
+

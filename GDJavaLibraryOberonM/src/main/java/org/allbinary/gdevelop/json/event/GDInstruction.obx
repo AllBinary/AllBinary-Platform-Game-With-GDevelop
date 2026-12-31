@@ -1,0 +1,51 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event*)
+
+(*jclass GDInstruction extends Object*)
+TYPE
+  GDInstruction* = POINTER TO RECORD (Object)
+    f_typeValue*: Object
+    f_parametersExpressionList*: Object
+  END
+VAR
+  GDInstruction__sinit: BOOLEAN
+PROCEDURE GDInstruction__clinit*();
+BEGIN
+    IF GDInstruction__sinit THEN RETURN END
+    GDInstruction__sinit := TRUE
+    Object__clinit()
+END GDInstruction__clinit;
+PROCEDURE GDInstruction__initFields*(this: GDInstruction);
+BEGIN
+    this.f_parametersExpressionList := BasicArrayListD__new_0__h()
+END GDInstruction__initFields;
+PROCEDURE GDInstruction__init_1__pO*(this: GDInstruction; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_typeJSONObject: Object
+    l_expressionJSONArray: Object
+    l_size: INT32
+    l_index: INT32
+BEGIN
+    Object__init_0__h(this)
+    GDInstruction__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        l_typeJSONObject := jm_getJSONObject_1__hT__cJSONObject(l_jsonObject, jgetf_TYPE__cGDProjectStrings(l_gdProjectStrings))
+        this.f_typeValue := jm_getString_1__hT__cJSONObject(l_typeJSONObject, jgetf_VALUE__cGDProjectStrings(l_gdProjectStrings))
+        l_expressionJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_PARAMETERS__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_expressionJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_add_1__hO__cBasicArrayList(this.f_parametersExpressionList, GDExpression__new_1__hT(jm_getString_1__hI__cJSONArray(l_expressionJSONArray, l_index)))
+            l_index := l_index + 1
+        END
+END GDInstruction__init_1__pO;
+PROCEDURE GDInstruction__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDInstruction
+BEGIN
+    GDInstruction__clinit()
+    NEW(this)
+    GDInstruction__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDInstruction__new_1__pO;
+

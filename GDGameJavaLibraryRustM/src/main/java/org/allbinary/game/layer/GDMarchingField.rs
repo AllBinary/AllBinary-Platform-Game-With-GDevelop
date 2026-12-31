@@ -37,6 +37,13 @@ pub struct GDMarchingField {
     pub lastRow: i32,
     pub floodQueue: Vec<i32>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDMarchingField
+impl crate::java::lang::JavaCycles::JavaTrace for GDMarchingField {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GDMarchingField_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDMarchingField>>>> = crate::JavaStatic::new(|| GDMarchingField::new(0, 0, 1, 1));
 
@@ -69,7 +76,7 @@ impl GDMarchingField {
     
 
     pub fn setFillOpacity(&mut self, mut opacity: i32) {
-        let mut next: i32 = (self.fill & 0xffffff) | ((0).max((255).min(opacity)) << 24);
+        let mut next: i32 = (self.fill & 0xffffff) | (((0) as i32).max((((255) as i32).min((opacity) as i32)) as i32) << 24);
         if self.fill != next && !match &(GDMarchingField_EMPTY.with(Clone::clone)) { Some(reference) => std::ptr::addr_eq(&*self as *const Self, reference.as_ptr()), None => false } {
             self.fill = next.clone();
             self.dirty = true;
@@ -153,7 +160,7 @@ impl GDMarchingField {
         let mut total: f64 = 0.0;
         for v in (row..=row + 1) {
             for u in (column..=column + 1) {
-                let mut distance: f64 = ((((u) as f64) - gridX, ((v) as f64) - gridY) as f64).hypot();
+                let mut distance: f64 = ((((u) as f64) - gridX) as f64).hypot((((v) as f64) - gridY) as f64);
                 if distance == 0.0 {
                     return self.values[(v) as usize][(u) as usize].clone();
                 }
@@ -228,7 +235,7 @@ impl GDMarchingField {
             self.floodQueue = vec![0; (rows * columns) as usize];
         }
         let mut radius: f64 = thickness / self.cellWidth;
-        let mut fillValue: f64 = (if erase { ((0) as f64) } else { (limit).max(radius * radius * 1024.0 * 1024.0) });
+        let mut fillValue: f64 = (if erase { ((0) as f64) } else { ((limit) as f64).max((radius * radius * 1024.0 * 1024.0) as f64) });
         let mut count: i32 = { let java_arguments = ({ let java_argument = ((((originX / self.cellWidth) as f64).round() as i64) as i32); java_argument }, ((((originY / self.cellHeight) as f64).round() as i64) as i32), limit.clone(), fillValue.clone(), erase.clone(), 0,); self.visit(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
         if count == 0 {
             return;
@@ -308,7 +315,7 @@ impl GDMarchingField {
         }
         for mut row in (self.values).clone() {
             for x in (0..(row.len() as i32)) {
-                row[(x) as usize] = (minimum).max((maximum).min(row[(x) as usize]));
+                row[(x) as usize] = ((minimum) as f64).max((((maximum) as f64).min((row[(x) as usize]) as f64)) as f64);
             }
         }
         self.dirty = true;
@@ -328,10 +335,10 @@ impl GDMarchingField {
                 return old * value;
             }
             switch_value if switch_value == String::from("Minimum") => {
-                return (old).min(value);
+                return ((old) as f64).min((value) as f64);
             }
             _ => {
-                return (old).max(value);
+                return ((old) as f64).max((value) as f64);
             }
         }
     }
@@ -341,18 +348,18 @@ impl GDMarchingField {
         if match &(GDMarchingField_EMPTY.with(Clone::clone)) { Some(reference) => std::ptr::addr_eq(&*self as *const Self, reference.as_ptr()), None => false } || radius <= 0.0 {
             return;
         }
-        let mut peak: f64 = (1).max(height);
+        let mut peak: f64 = ((1) as f64).max((height) as f64);
         let mut scale: f64 = ((peak.clone()) as f64).ln() * self.cellWidth * self.cellWidth / (radius * radius);
         let mut reach: f64 = radius * cappingRatio;
-        let mut firstX: i32 = (0).max((((((centerX - reach) / self.cellWidth) as f64).floor()) as i32));
-        let mut lastX: i32 = (self.columns() - 1).min((((((centerX + reach) / self.cellWidth) as f64).ceil()) as i32));
-        let mut firstY: i32 = (0).max((((((centerY - reach) / self.cellHeight) as f64).floor()) as i32));
-        let mut lastY: i32 = (self.rows() - 1).min((((((centerY + reach) / self.cellHeight) as f64).ceil()) as i32));
+        let mut firstX: i32 = ((0) as i32).max(((((((centerX - reach) / self.cellWidth) as f64).floor()) as i32)) as i32);
+        let mut lastX: i32 = ((self.columns() - 1) as i32).min(((((((centerX + reach) / self.cellWidth) as f64).ceil()) as i32)) as i32);
+        let mut firstY: i32 = ((0) as i32).max(((((((centerY - reach) / self.cellHeight) as f64).floor()) as i32)) as i32);
+        let mut lastY: i32 = ((self.rows() - 1) as i32).min(((((((centerY + reach) / self.cellHeight) as f64).ceil()) as i32)) as i32);
         for y in (firstY..=lastY) {
             let mut dy: f64 = ((y) as f64) - centerY / self.cellHeight;
             for x in (firstX..=lastX) {
                 let mut dx: f64 = ((x) as f64) - centerX / self.cellWidth;
-                let mut distanceSquared: f64 = (1.0 / (((1024 * 1024)) as f64)).max(dx * dx + dy * dy);
+                let mut distanceSquared: f64 = ((1.0 / (((1024 * 1024)) as f64)) as f64).max((dx * dx + dy * dy) as f64);
                 let mut strength: f64 = opacity * peak * ((-distanceSquared * scale) as f64).exp();
                 { let java_arguments = (x.clone(), y.clone(), GDMarchingField::combine(self.values[(y) as usize][(x) as usize].clone(), strength.clone(), operation.clone()),); self.setGridValue(java_arguments.0, java_arguments.1, java_arguments.2) };
             }
@@ -367,8 +374,8 @@ impl GDMarchingField {
         if ({ let java_value = self.rows() < 3; java_value }) || self.columns() < 3 {
             return (((if component == 2 { 1 } else { 0 })) as f64);
         }
-        let mut gridX: f64 = (1).max((self.columns() - 2).min(pointX / self.cellWidth));
-        let mut gridY: f64 = (1).max((self.rows() - 2).min(pointY / self.cellHeight));
+        let mut gridX: f64 = ((1) as f64).max((((self.columns() - 2) as f64).min((pointX / self.cellWidth) as f64)) as f64);
+        let mut gridY: f64 = ((1) as f64).max((((self.rows() - 2) as f64).min((pointY / self.cellHeight) as f64)) as f64);
         let mut column: i32 = ((gridX) as i32);
         let mut row: i32 = ((gridY) as i32);
         let mut nx: f64 = 0.0;
@@ -381,11 +388,11 @@ impl GDMarchingField {
                 let mut right: f64 = self.values[(y) as usize][(x + 1) as usize] - z;
                 let mut top: f64 = self.values[(y - 1) as usize][(x) as usize] - z;
                 let mut bottom: f64 = self.values[(y + 1) as usize][(x) as usize] - z;
-                let mut l: f64 = 1.0 / ((1, left.clone()) as f64).hypot();
-                let mut r: f64 = 1.0 / ((1, right.clone()) as f64).hypot();
-                let mut t: f64 = 1.0 / ((1, top.clone()) as f64).hypot();
-                let mut b: f64 = 1.0 / ((1, bottom.clone()) as f64).hypot();
-                let mut distance: f64 = ((gridX - ((x) as f64), gridY - ((y) as f64)) as f64).hypot();
+                let mut l: f64 = 1.0 / ((1) as f64).hypot((left) as f64);
+                let mut r: f64 = 1.0 / ((1) as f64).hypot((right) as f64);
+                let mut t: f64 = 1.0 / ((1) as f64).hypot((top) as f64);
+                let mut b: f64 = 1.0 / ((1) as f64).hypot((bottom) as f64);
+                let mut distance: f64 = ((gridX - ((x) as f64)) as f64).hypot((gridY - ((y) as f64)) as f64);
                 let mut weight: f64 = (if distance == 0.0 { ((1) as f64) } else { 1.0 / distance });
                 nx += (left * l - right * r) * (t + b) * weight;
                 ny += (top * t - bottom * b) * (l + r) * weight;
@@ -404,8 +411,8 @@ impl GDMarchingField {
         if match &(GDMarchingField_EMPTY.with(Clone::clone)) { Some(reference) => std::ptr::addr_eq(&*self as *const Self, reference.as_ptr()), None => false } || match (&source, &GDMarchingField_EMPTY.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
             return;
         }
-        let mut rows: i32 = ((self.values.len() as i32)).min((({ let java_field = jcall!(source).values.clone(); java_field }).len() as i32));
-        let mut columns: i32 = ((self.values[(0) as usize].len() as i32)).min((jcall!(source).values[(0) as usize].len() as i32));
+        let mut rows: i32 = (((self.values.len() as i32)) as i32).min(((({ let java_field = jcall!(source).values.clone(); java_field }).len() as i32)) as i32);
+        let mut columns: i32 = (((self.values[(0) as usize].len() as i32)) as i32).min(((jcall!(source).values[(0) as usize].len() as i32)) as i32);
         for row in (0..rows) {
             let mut output: Vec<f64> = self.values[(row) as usize].clone();
             let mut input: Vec<f64> = jcall!(source).values[(row) as usize].clone();
@@ -466,8 +473,8 @@ impl GDMarchingField {
         this.floodQueue = vec![0; (0) as usize];
         this.width = width.clone();
         this.height = height.clone();
-        this.cellWidth = { let java_value = ((((1).max(cellWidth)) as f64)).clone(); java_value };
-        this.cellHeight = { let java_value = ((((1).max(cellHeight)) as f64)).clone(); java_value };
+        this.cellWidth = { let java_value = (((((1) as i32).max((cellWidth) as i32)) as f64)).clone(); java_value };
+        this.cellHeight = { let java_value = (((((1) as i32).max((cellHeight) as i32)) as f64)).clone(); java_value };
         this.values = { let java_value = (vec![vec![0.0; (1 + ((((((width) as f64) / this.cellWidth) as f64).ceil()) as i32)) as usize]; (1 + ((((((height) as f64) / this.cellHeight) as f64).ceil()) as i32)) as usize]).clone(); java_value };
         this
     }
@@ -492,15 +499,15 @@ impl GDMarchingField {
         let mut length2: f64 = dx * dx + dy * dy;
         let mut r2: f64 = radius * radius;
         let mut reach: f64 = (if cap <= 0.0 { f64::INFINITY.clone() } else { cap * radius });
-        let mut firstX: i32 = (0).max(((((((startX).min(endX) - reach) / self.cellWidth) as f64).ceil()) as i32));
-        let mut lastX: i32 = ((self.values[(0) as usize].len() as i32) - 1).min(((((((startX).max(endX) + reach) / self.cellWidth) as f64).floor()) as i32));
-        let mut firstY: i32 = (0).max(((((((startY).min(endY) - reach) / self.cellHeight) as f64).ceil()) as i32));
-        let mut lastY: i32 = ((self.values.len() as i32) - 1).min(((((((startY).max(endY) + reach) / self.cellHeight) as f64).floor()) as i32));
+        let mut firstX: i32 = ((0) as i32).max(((((((((startX) as f64).min((endX) as f64) - reach) / self.cellWidth) as f64).ceil()) as i32)) as i32);
+        let mut lastX: i32 = (((self.values[(0) as usize].len() as i32) - 1) as i32).min(((((((((startX) as f64).max((endX) as f64) + reach) / self.cellWidth) as f64).floor()) as i32)) as i32);
+        let mut firstY: i32 = ((0) as i32).max(((((((((startY) as f64).min((endY) as f64) - reach) / self.cellHeight) as f64).ceil()) as i32)) as i32);
+        let mut lastY: i32 = (((self.values.len() as i32) - 1) as i32).min(((((((((startY) as f64).max((endY) as f64) + reach) / self.cellHeight) as f64).floor()) as i32)) as i32);
         for row in (firstY..=lastY) {
             let mut y: f64 = ((row) as f64) * self.cellHeight - startY;
             for col in (firstX..=lastX) {
                 let mut x: f64 = ((col) as f64) * self.cellWidth - startX;
-                let mut t: f64 = (if length2 == 0.0 { ((0) as f64) } else { (0).max((1).min((x * dx + y * dy) / length2)) });
+                let mut t: f64 = (if length2 == 0.0 { ((0) as f64) } else { ((0) as f64).max((((1) as f64).min(((x * dx + y * dy) / length2) as f64)) as f64) });
                 let mut a: f64 = x - t * dx;
                 let mut b: f64 = y - t * dy;
                 let mut d2: f64 = a * a + b * b;
@@ -508,8 +515,8 @@ impl GDMarchingField {
                     continue;
                 }
                 let mut old: f64 = self.values[(row) as usize][(col) as usize].clone();
-                let mut strength: f64 = r2 / (d2).max(0.000001);
-                let mut value: f64 = (if erase { (old).min(d2 / r2) } else { (if additive { old + strength } else { (old).max(strength) }) });
+                let mut strength: f64 = r2 / ((d2) as f64).max((0.000001) as f64);
+                let mut value: f64 = (if erase { ((old) as f64).min((d2 / r2) as f64) } else { (if additive { old + strength } else { ((old) as f64).max((strength) as f64) }) });
                 if old != value {
                     { let java_index0 = (row) as usize; { let java_index = (col) as usize; self.values[java_index0][java_index] = value.clone(); } };
                     self.dirty = true;
@@ -536,7 +543,7 @@ impl GDMarchingField {
             if index >= strips {
                 break;
             }
-            let mut fraction: f64 = (1).min((((offset) as f64) % stride + 0.5) / stride);
+            let mut fraction: f64 = ((1) as f64).min(((((offset) as f64) % stride + 0.5) / stride) as f64);
             let mut start: i32 = -1;
             let mut previous: f64 = 0.0;
             let mut wasInside: bool = false;
@@ -552,7 +559,7 @@ impl GDMarchingField {
                     } else if i == 0 {
                         edge = 0;
                     } else {
-                        edge = { let java_value = ((across).min((((((((i - 1) as f64) + (self.threshold - previous) / (value - previous)) * step) as f64).round() as i64) as i32))).clone(); java_value };
+                        edge = { let java_value = (((across) as i32).min(((((((((i - 1) as f64) + (self.threshold - previous) / (value - previous)) * step) as f64).round() as i64) as i32)) as i32)).clone(); java_value };
                     }
                     if inside && !wasInside {
                         start = edge.clone();
@@ -560,10 +567,10 @@ impl GDMarchingField {
                     wasInside = inside.clone();
                     if !inside || i == cells {
                         if size + 4 > (result.len() as i32) {
-                            result = { let java_value = (Arrays::copyOf(result.clone(), (result.len() as i32) * 2)).clone(); java_value };
+                            result = { let java_value = ({ let mut copied = (result).clone(); let count = (result.len() as i32) * 2; assert!(count >= 0, "NegativeArraySizeException"); copied.resize_with(count as usize, Default::default); copied }).clone(); java_value };
                         }
                         let mut end: i32 = (if inside { across.clone() } else { edge.clone() });
-                        let mut thickness: i32 = (2).min(along - offset);
+                        let mut thickness: i32 = ((2) as i32).min((along - offset) as i32);
                         if end == start {
                             previous = value.clone();
                             continue;
@@ -582,7 +589,7 @@ impl GDMarchingField {
                 previous = value.clone();
             }
         }
-        return Arrays::copyOf(result.clone(), size.clone());
+        return { let mut copied = (result).clone(); let count = size; assert!(count >= 0, "NegativeArraySizeException"); copied.resize_with(count as usize, Default::default); copied };
     }
     
 
@@ -596,11 +603,11 @@ impl GDMarchingField {
                 for i in (0..(self.runs.len() as i32)).step_by((4) as usize) {
                     let mut top: i32 = self.runs[(i + 1) as usize].clone();
                     let mut bottom: i32 = top + self.runs[(i + 3) as usize];
-                    self.firstRow = { let java_value = ((self.firstRow).min(top)).clone(); java_value };
-                    self.lastRow = { let java_value = ((self.lastRow).max(bottom)).clone(); java_value };
+                    self.firstRow = { let java_value = (((self.firstRow) as i32).min((top) as i32)).clone(); java_value };
+                    self.lastRow = { let java_value = (((self.lastRow) as i32).max((bottom) as i32)).clone(); java_value };
                     for y in (top..bottom) {
                         let mut start: i32 = self.width * y + self.runs[(i) as usize];
-                        Arrays::fill(self.pixels.clone(), start.clone(), start + self.runs[(i + 2) as usize], self.fill.clone());
+                        { let java_from = start; let java_to = start + self.runs[(i + 2) as usize]; let java_fill = (self.fill).clone(); self.pixels[java_from as usize..java_to as usize].fill(java_fill); };
                     }
                 }
             }

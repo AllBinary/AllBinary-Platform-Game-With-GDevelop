@@ -1,0 +1,252 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDFieldPath extends Object*)
+TYPE
+  GDFieldPath* = POINTER TO RECORD (Object)
+    f_width*: LONGREAL
+    f_height*: LONGREAL
+    f_minimumLength*: LONGREAL
+    f_x*: JDoubleArray
+    f_y*: JDoubleArray
+    f_count*: INT32
+    f_frame*: INT64
+    f_length*: LONGREAL
+    f_start*: BOOLEAN
+    f_vertex*: BOOLEAN
+    f_done*: BOOLEAN
+    f_drawing*: BOOLEAN
+    f_hitX*: LONGREAL
+    f_hitY*: LONGREAL
+  END
+VAR
+  GDFieldPath__sinit: BOOLEAN
+PROCEDURE GDFieldPath__clinit*();
+BEGIN
+    IF GDFieldPath__sinit THEN RETURN END
+    GDFieldPath__sinit := TRUE
+    Object__clinit()
+END GDFieldPath__clinit;
+PROCEDURE GDFieldPath__initFields*(this: GDFieldPath);
+BEGIN
+    this.f_x := jr_newDoubleArray(32)
+    this.f_y := jr_newDoubleArray(32)
+    this.f_frame := (-1)
+END GDFieldPath__initFields;
+PROCEDURE GDFieldPath__init_3__pDDD*(this: GDFieldPath; l_width: LONGREAL; l_height: LONGREAL; l_minimumLength: LONGREAL);
+BEGIN
+    Object__init_0__h(this)
+    GDFieldPath__initFields(this)
+        this.f_width := Math__s_max_2__hID(1, l_width)
+        this.f_height := Math__s_max_2__hID(1, l_height)
+        this.f_minimumLength := l_minimumLength
+END GDFieldPath__init_3__pDDD;
+PROCEDURE GDFieldPath__new_3__pDDD*(l_width: LONGREAL; l_height: LONGREAL; l_minimumLength: LONGREAL): Object;
+  VAR this: GDFieldPath
+BEGIN
+    GDFieldPath__clinit()
+    NEW(this)
+    GDFieldPath__init_3__pDDD(this, l_width, l_height, l_minimumLength)
+    RETURN this
+END GDFieldPath__new_3__pDDD;
+PROCEDURE (this: GDFieldPath) m_append_2__pDD_rV*(l_x_j1: LONGREAL; l_y_j1: LONGREAL);
+BEGIN
+        IF (this.f_count = jr_alen(this.f_x)) THEN
+            this.f_x := jr_toDoubleArray(Arrays__s_copyOf_2__hADI(this.f_x, (this.f_count * 2)))
+            this.f_y := jr_toDoubleArray(Arrays__s_copyOf_2__hADI(this.f_y, (this.f_count * 2)))
+        END
+        IF (this.f_count > 0) THEN
+            this.f_length := jr_d2i((jr_d(this.f_length) + Math__s_hypot_2__hDD((this.f_x.a[(this.f_count - 1)] - l_x_j1), (this.f_y.a[(this.f_count - 1)] - l_y_j1))))
+        END
+        this.f_x.a[this.f_count] := l_x_j1
+        this.f_y.a[this.f_count] := l_y_j1
+        this.f_count := this.f_count + 1
+END m_append_2__pDD_rV;
+PROCEDURE (this: GDFieldPath) m_reset_3__pZDD_rV*(l_down: BOOLEAN; l_x_j1: LONGREAL; l_y_j1: LONGREAL);
+BEGIN
+        this.f_start := FALSE
+        this.f_vertex := FALSE
+        this.f_done := FALSE
+        this.f_drawing := l_down
+        this.f_count := 0
+        this.f_length := 0
+        IF l_down THEN
+            GDFieldPath__u_append_2__hDD(this, l_x_j1, l_y_j1)
+        END
+END m_reset_3__pZDD_rV;
+PROCEDURE (this: GDFieldPath) m_step_4__pJZDD_rZ*(l_frame: INT64; l_down: BOOLEAN; l_x_j1: LONGREAL; l_y_j1: LONGREAL): BOOLEAN;
+  VAR
+    l_last: INT32
+BEGIN
+        IF (this.f_frame = l_frame) THEN
+            RETURN FALSE
+        END
+        this.f_frame := l_frame
+        this.f_start := FALSE
+        this.f_vertex := FALSE
+        this.f_done := FALSE
+        IF ((~this.f_drawing) & l_down) THEN
+            GDFieldPath__u_reset_3__hZDD(this, TRUE, l_x_j1, l_y_j1)
+            this.f_start := TRUE
+        ELSIF this.f_drawing THEN
+            l_last := (this.f_count - 1)
+            IF ((Math__s_floor_1__hD((l_x_j1 / this.f_width)) # Math__s_floor_1__hD((this.f_x.a[l_last] / this.f_width))) OR (Math__s_floor_1__hD((l_y_j1 / this.f_height)) # Math__s_floor_1__hD((this.f_y.a[l_last] / this.f_height)))) THEN
+                GDFieldPath__u_append_2__hDD(this, l_x_j1, l_y_j1)
+                this.f_vertex := TRUE
+            END
+            IF (~l_down) THEN
+                this.f_drawing := FALSE
+                this.f_done := (jr_d(jr_d(this.f_length)) >= this.f_minimumLength)
+                this.f_vertex := FALSE
+            END
+        END
+        RETURN TRUE
+    RETURN FALSE
+END m_step_4__pJZDD_rZ;
+(*jparams GDFieldPath__m_condition_1__pT_rZ String*)
+PROCEDURE (this: GDFieldPath) m_condition_1__pT_rZ*(l_type: Object): BOOLEAN;
+BEGIN
+        IF jm_endsWith_1__hT__cString(l_type, jr_str("::PathIsStarted")) THEN
+            RETURN this.f_start
+        END
+        IF jm_endsWith_1__hT__cString(l_type, jr_str("::VertexIsAdded")) THEN
+            RETURN this.f_vertex
+        END
+        IF jm_endsWith_1__hT__cString(l_type, jr_str("::PathIsDone")) THEN
+            RETURN this.f_done
+        END
+        IF jm_endsWith_1__hT__cString(l_type, jr_str("::IsDrawingPath")) THEN
+            RETURN this.f_drawing
+        END
+        IF jm_endsWith_1__hT__cString(l_type, jr_str("::PathIsLongEnough")) THEN
+            RETURN (jr_d(jr_d(this.f_length)) >= this.f_minimumLength)
+        END
+        IF jm_endsWith_1__hT__cString(l_type, jr_str("::HasIntersection")) THEN
+            RETURN GDFieldPath__u_crossed_0__h(this)
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_condition_1__pT_rZ;
+PROCEDURE (this: GDFieldPath) m_crossed_0__p_rZ*(): BOOLEAN;
+  VAR
+    l_last: INT32
+    l_ax: LONGREAL
+    l_ay: LONGREAL
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_ex: LONGREAL
+    l_ey: LONGREAL
+    l_divisor: LONGREAL
+    l_ux: LONGREAL
+    l_uy: LONGREAL
+    l_t: LONGREAL
+    l_u: LONGREAL
+    l_i: INT32
+BEGIN
+        l_last := (this.f_count - 1)
+        IF (l_last < 3) THEN
+            RETURN FALSE
+        END
+        l_ax := this.f_x.a[(l_last - 1)]
+        l_ay := this.f_y.a[(l_last - 1)]
+        l_dx := (this.f_x.a[l_last] - l_ax)
+        l_dy := (this.f_y.a[l_last] - l_ay)
+        l_i := 1
+        LOOP
+            IF ~((l_i < (l_last - 1))) THEN EXIT END
+            LOOP
+            l_ex := (this.f_x.a[l_i] - this.f_x.a[(l_i - 1)])
+            l_ey := (this.f_y.a[l_i] - this.f_y.a[(l_i - 1)])
+            l_divisor := ((l_dx * l_ey) - (l_dy * l_ex))
+            IF (l_divisor = jr_d(0.0D0)) THEN
+                EXIT
+            END
+            l_ux := (this.f_x.a[(l_i - 1)] - l_ax)
+            l_uy := (this.f_y.a[(l_i - 1)] - l_ay)
+            l_t := ((((l_ux * l_ey) - (l_uy * l_ex))) / l_divisor)
+            l_u := ((((l_ux * l_dy) - (l_uy * l_dx))) / l_divisor)
+            IF ((((l_t >= jr_d(0.0D0)) & (l_t <= jr_d(1.0D0))) & (l_u >= jr_d(0.0D0))) & (l_u <= jr_d(1.0D0))) THEN
+                this.f_hitX := (l_ax + (l_t * l_dx))
+                this.f_hitY := (l_ay + (l_t * l_dy))
+                RETURN TRUE
+            END
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_crossed_0__p_rZ;
+(*jparams GDFieldPath__m_intersects_3__pODD_rZ GDMarchingField,_,_*)
+PROCEDURE (this: GDFieldPath) m_intersects_3__pODD_rZ*(l_field: Object; l_x_j1: LONGREAL; l_y_j1: LONGREAL): BOOLEAN;
+  VAR
+    l_px: LONGREAL
+    l_py: LONGREAL
+    l_i: INT32
+  PROCEDURE jif_N84233(): LONGREAL;
+  BEGIN
+    IF (l_i = this.f_count) THEN RETURN l_x_j1 ELSE RETURN this.f_x.a[l_i] END
+  END jif_N84233;
+  PROCEDURE jif_N84322(): LONGREAL;
+  BEGIN
+    IF (l_i = this.f_count) THEN RETURN l_y_j1 ELSE RETURN this.f_y.a[l_i] END
+  END jif_N84322;
+BEGIN
+        l_i := 0
+        WHILE (l_i <= this.f_count) DO
+            l_px := jif_N84233()
+            l_py := jif_N84322()
+            IF jm_contains_2__hDD__cGDMarchingField(l_field, l_px, l_py) THEN
+                this.f_hitX := l_px
+                this.f_hitY := l_py
+                RETURN TRUE
+            END
+            l_i := l_i + 1
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_intersects_3__pODD_rZ;
+(*jparams GDFieldPath__m_deposit_1__pO_rV GDMarchingField*)
+PROCEDURE (this: GDFieldPath) m_deposit_1__pO_rV*(l_field: Object);
+  VAR
+    l_i: INT32
+BEGIN
+        l_i := 1
+        WHILE (l_i < this.f_count) DO
+            jm_stroke_7__hDDDDIDZ__cGDMarchingField(l_field, this.f_x.a[(l_i - 1)], this.f_y.a[(l_i - 1)], this.f_x.a[l_i], this.f_y.a[l_i], 10, 1.5D0, FALSE)
+            l_i := l_i + 1
+        END
+END m_deposit_1__pO_rV;
+(*jparams GDFieldPath__m_display_3__pODD_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDFieldPath) m_display_3__pODD_rV*(l_layer: Object; l_x_j1: LONGREAL; l_y_j1: LONGREAL);
+  VAR
+    l_painter: Object
+    l_px: LONGREAL
+    l_py: LONGREAL
+    l_i: INT32
+  PROCEDURE jif_N85122(): LONGREAL;
+  BEGIN
+    IF (l_i = this.f_count) THEN RETURN l_x_j1 ELSE RETURN this.f_x.a[l_i] END
+  END jif_N85122;
+  PROCEDURE jif_N85211(): LONGREAL;
+  BEGIN
+    IF (l_i = this.f_count) THEN RETURN l_y_j1 ELSE RETURN this.f_y.a[l_i] END
+  END jif_N85211;
+BEGIN
+        IF (~(jisa_GDPrimitiveDrawing(jgetf_primitiveDrawing__cGDGameLayer(l_layer)))) THEN
+            RETURN
+        END
+        l_painter := jcast_GDPrimitiveDrawing(jgetf_primitiveDrawing__cGDGameLayer(l_layer))
+        jm_clearShapes_0__h__cGDPrimitiveDrawing(l_painter)
+        IF (~this.f_drawing) THEN
+            RETURN
+        END
+        l_i := 1
+        WHILE (l_i <= this.f_count) DO
+            l_px := jif_N85122()
+            l_py := jif_N85211()
+            jm_draw_6__hZIIIII__cGDPrimitiveDrawing(l_painter, FALSE, (jr_d2i(this.f_x.a[(l_i - 1)]) - jm_getXP_0__h__cGDGameLayer(l_layer)), (jr_d2i(this.f_y.a[(l_i - 1)]) - jm_getYP_0__h__cGDGameLayer(l_layer)), (jr_d2i(l_px) - jm_getXP_0__h__cGDGameLayer(l_layer)), (jr_d2i(l_py) - jm_getYP_0__h__cGDGameLayer(l_layer)), 4)
+            l_i := l_i + 1
+        END
+END m_display_3__pODD_rV;
+

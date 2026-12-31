@@ -1,0 +1,42 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass BaseGDNodeStats extends Object*)
+TYPE
+  BaseGDNodeStats* = POINTER TO RECORD (Object)
+  END
+VAR
+  BaseGDNodeStats__sinit: BOOLEAN
+PROCEDURE BaseGDNodeStats__clinit*();
+BEGIN
+    IF BaseGDNodeStats__sinit THEN RETURN END
+    BaseGDNodeStats__sinit := TRUE
+    Object__clinit()
+END BaseGDNodeStats__clinit;
+PROCEDURE BaseGDNodeStats__initFields*(this: BaseGDNodeStats);
+BEGIN
+END BaseGDNodeStats__initFields;
+PROCEDURE BaseGDNodeStats__init_0__p*(this: BaseGDNodeStats);
+BEGIN
+    Object__init_0__h(this)
+    BaseGDNodeStats__initFields(this)
+END BaseGDNodeStats__init_0__p;
+PROCEDURE BaseGDNodeStats__new_0__p*(): Object;
+  VAR this: BaseGDNodeStats
+BEGIN
+    BaseGDNodeStats__clinit()
+    NEW(this)
+    BaseGDNodeStats__init_0__p(this)
+    RETURN this
+END BaseGDNodeStats__new_0__p;
+PROCEDURE (this: BaseGDNodeStats) m_reset_0__p_rV*();
+BEGIN
+END m_reset_0__p_rV;
+PROCEDURE (this: BaseGDNodeStats) m_push_2__pII_rV*(l_index: INT32; l_name: INT32);
+BEGIN
+END m_push_2__pII_rV;
+(*jparams BaseGDNodeStats__m_log_2__pOO_rV StringMaker,Object*)
+PROCEDURE (this: BaseGDNodeStats) m_log_2__pOO_rV*(l_stringBuilder: Object; l_anyType: Object);
+BEGIN
+END m_log_2__pOO_rV;
+

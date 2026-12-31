@@ -77,6 +77,7 @@ impl GD0LayoutUtil {
     }
 }
 
+
 </xsl:text>
 </xsl:template>
 
@@ -136,6 +137,7 @@ impl GD1LayoutUtil {
         }
     }
 }
+
 
 </xsl:text>
 </xsl:template>

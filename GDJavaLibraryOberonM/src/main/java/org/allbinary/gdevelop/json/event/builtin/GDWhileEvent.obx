@@ -1,0 +1,54 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event.builtin*)
+
+(*jclass GDWhileEvent extends GDStandardEvent*)
+TYPE
+  GDWhileEvent* = POINTER TO RECORD (GDStandardEvent)
+    f_whileConditionInstructionList*: Object
+    f_infiniteLoopWarning*: BOOLEAN
+    f_justCreatedByTheUser*: BOOLEAN
+  END
+VAR
+  GDWhileEvent__sinit: BOOLEAN
+PROCEDURE GDWhileEvent__clinit*();
+BEGIN
+    IF GDWhileEvent__sinit THEN RETURN END
+    GDWhileEvent__sinit := TRUE
+    GDStandardEvent__clinit()
+END GDWhileEvent__clinit;
+PROCEDURE GDWhileEvent__initFields*(this: GDWhileEvent);
+BEGIN
+    this.f_whileConditionInstructionList := BasicArrayListD__new_0__h()
+END GDWhileEvent__initFields;
+PROCEDURE GDWhileEvent__init_2__pTO*(this: GDWhileEvent; l_type: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_whileConditionJSONArray: Object
+    l_size: INT32
+    l_nextJSONObject: Object
+    l_index: INT32
+BEGIN
+        GDStandardEvent__init_2__hTO(this, l_type, l_jsonObject)
+        GDWhileEvent__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_justCreatedByTheUser := FALSE
+        this.f_infiniteLoopWarning := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_INFINITE_LOOP_WARNING__cGDProjectStrings(l_gdProjectStrings))
+        l_whileConditionJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_WHILE_CONDITIONS__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_whileConditionJSONArray)
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_whileConditionJSONArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_whileConditionInstructionList, GDInstruction__new_1__hO(l_nextJSONObject))
+            l_index := l_index + 1
+        END
+END GDWhileEvent__init_2__pTO;
+PROCEDURE GDWhileEvent__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDWhileEvent
+BEGIN
+    GDWhileEvent__clinit()
+    NEW(this)
+    GDWhileEvent__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDWhileEvent__new_2__pTO;
+

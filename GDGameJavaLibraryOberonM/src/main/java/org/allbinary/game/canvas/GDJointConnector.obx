@@ -1,0 +1,309 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDJointConnector extends Object*)
+TYPE
+  GDJointConnector* = POINTER TO RECORD (Object)
+    f_joint*: INT32
+    f_distance*: LONGREAL
+    f_frequency*: LONGREAL
+    f_damping*: LONGREAL
+    f_breakingForce*: LONGREAL
+    f_motor*: BOOLEAN
+    f_speed*: LONGREAL
+    f_torque*: LONGREAL
+    f_limits*: BOOLEAN
+    f_lower*: LONGREAL
+    f_upper*: LONGREAL
+  END
+VAR
+  GDJointConnector__sinit: BOOLEAN
+  GDJointConnector__sv_ID*: Object
+  GDJointConnector__sv_WELD_FREQUENCY*: LONGREAL
+  GDJointConnector__sv_WELD_DAMPING*: LONGREAL
+PROCEDURE GDJointConnector__sget_ID*(): Object; BEGIN GDJointConnector__clinit(); RETURN GDJointConnector__sv_ID END GDJointConnector__sget_ID;
+PROCEDURE GDJointConnector__sset_ID*(v: Object): Object; BEGIN GDJointConnector__clinit(); GDJointConnector__sv_ID := v; RETURN v END GDJointConnector__sset_ID;
+PROCEDURE GDJointConnector__sget_WELD_FREQUENCY*(): LONGREAL; BEGIN GDJointConnector__clinit(); RETURN GDJointConnector__sv_WELD_FREQUENCY END GDJointConnector__sget_WELD_FREQUENCY;
+PROCEDURE GDJointConnector__sset_WELD_FREQUENCY*(v: LONGREAL): LONGREAL; BEGIN GDJointConnector__clinit(); GDJointConnector__sv_WELD_FREQUENCY := v; RETURN v END GDJointConnector__sset_WELD_FREQUENCY;
+PROCEDURE GDJointConnector__sget_WELD_DAMPING*(): LONGREAL; BEGIN GDJointConnector__clinit(); RETURN GDJointConnector__sv_WELD_DAMPING END GDJointConnector__sget_WELD_DAMPING;
+PROCEDURE GDJointConnector__sset_WELD_DAMPING*(v: LONGREAL): LONGREAL; BEGIN GDJointConnector__clinit(); GDJointConnector__sv_WELD_DAMPING := v; RETURN v END GDJointConnector__sset_WELD_DAMPING;
+PROCEDURE GDJointConnector__clinit*();
+BEGIN
+    IF GDJointConnector__sinit THEN RETURN END
+    GDJointConnector__sinit := TRUE
+    Object__clinit()
+    GDJointConnector__sv_ID := jr_str("JointID")
+    GDJointConnector__sv_WELD_FREQUENCY := 30.0D0
+    GDJointConnector__sv_WELD_DAMPING := 1.0D0
+END GDJointConnector__clinit;
+PROCEDURE GDJointConnector__initFields*(this: GDJointConnector);
+BEGIN
+END GDJointConnector__initFields;
+PROCEDURE GDJointConnector__init_0__p*(this: GDJointConnector);
+BEGIN
+    Object__init_0__h(this)
+    GDJointConnector__initFields(this)
+END GDJointConnector__init_0__p;
+PROCEDURE GDJointConnector__new_0__p*(): Object;
+  VAR this: GDJointConnector
+BEGIN
+    GDJointConnector__clinit()
+    NEW(this)
+    GDJointConnector__init_0__p(this)
+    RETURN this
+END GDJointConnector__new_0__p;
+PROCEDURE (this: GDJointConnector) m_configure_10__pDDDDZDDZDD_rV*(l_distance: LONGREAL; l_frequency: LONGREAL; l_damping: LONGREAL; l_breakingForce: LONGREAL; l_motor: BOOLEAN; l_speed: LONGREAL; l_torque: LONGREAL; l_limits: BOOLEAN; l_lower: LONGREAL; l_upper: LONGREAL);
+BEGIN
+        this.f_distance := l_distance
+        this.f_frequency := l_frequency
+        this.f_damping := l_damping
+        this.f_breakingForce := l_breakingForce
+        this.f_motor := l_motor
+        this.f_speed := l_speed
+        this.f_torque := l_torque
+        this.f_limits := l_limits
+        this.f_lower := l_lower
+        this.f_upper := l_upper
+END m_configure_10__pDDDDZDDZDD_rV;
+(*jparams GDJointConnector__s_contains_2__pOO GDObject,GDObject*)
+PROCEDURE GDJointConnector__s_contains_2__pOO*(l_area: Object; l_point: Object): BOOLEAN;
+  VAR
+    l_angle: LONGREAL
+    l_cos: LONGREAL
+    l_sin: LONGREAL
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+BEGIN
+    GDJointConnector__clinit()
+        l_angle := Math__s_toRadians_1__hI(jm_Angle_0__h__cGDObject(l_area))
+        l_cos := Math__s_cos_1__hD(l_angle)
+        l_sin := Math__s_sin_1__hD(l_angle)
+        l_dx := jr_d((jm_CenterX_0__h__cGDObject(l_point) - jm_CenterX_0__h__cGDObject(l_area)))
+        l_dy := jr_d((jm_CenterY_0__h__cGDObject(l_point) - jm_CenterY_0__h__cGDObject(l_area)))
+        RETURN ((Math__s_abs_1__hD(((l_dx * l_cos) + (l_dy * l_sin))) <= (jr_d(jr_d(jgetf_width__cGDObject(l_area))) * 0.5D0)) & (Math__s_abs_1__hD(((l_dy * l_cos) - (l_dx * l_sin))) <= (jr_d(jr_d(jgetf_height__cGDObject(l_area))) * 0.5D0)))
+    RETURN FALSE
+END GDJointConnector__s_contains_2__pOO;
+PROCEDURE GDJointConnector__s_number_1__pD*(l_value: LONGREAL): Object;
+BEGIN
+    GDJointConnector__clinit()
+        RETURN Double__s_toString_1__hD(l_value)
+    RETURN NIL
+END GDJointConnector__s_number_1__pD;
+(*jparams GDJointConnector__m_create_6__pOTOOOZ_rI GDInstruction,String,GDGameLayer,GDGameLayer,GDGameLayer,_*)
+PROCEDURE (this: GDJointConnector) m_create_6__pOTOOOZ_rI*(l_data: Object; l_operation: Object; l_marker: Object; l_first: Object; l_second: Object; l_commonAnchor: BOOLEAN): INT32;
+  VAR
+    l_a: Object
+    l_b: Object
+    l_x1: Object
+    l_y1: Object
+    l_x2: Object
+    l_y2: Object
+    l_angle_j1: Object
+    l_args: JObjArray
+    l_type: Object
+    l_action: Object
+    jsw_N93476: Object
+    jswcont_N93476: BOOLEAN
+  PROCEDURE jif_N92883(): Object;
+  BEGIN
+    IF l_commonAnchor THEN RETURN jgetf_gdObject__cGDGameLayer(l_marker) ELSE RETURN jgetf_gdObject__cGDGameLayer(l_first) END
+  END jif_N92883;
+  PROCEDURE jif_N92961(): Object;
+  BEGIN
+    IF l_commonAnchor THEN RETURN jgetf_gdObject__cGDGameLayer(l_marker) ELSE RETURN jgetf_gdObject__cGDGameLayer(l_second) END
+  END jif_N92961;
+BEGIN
+        l_a := jif_N92883()
+        l_b := jif_N92961()
+        l_x1 := Integer__s_toString_1__hI(jm_CenterX_0__h__cGDObject(l_a))
+        l_y1 := Integer__s_toString_1__hI(jm_CenterY_0__h__cGDObject(l_a))
+        l_x2 := Integer__s_toString_1__hI(jm_CenterX_0__h__cGDObject(l_b))
+        l_y2 := Integer__s_toString_1__hI(jm_CenterY_0__h__cGDObject(l_b))
+        l_angle_j1 := Integer__s_toString_1__hI((jm_Angle_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_second)) - jm_Angle_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_first))))
+        
+        
+        jswcont_N93476 := FALSE
+        jsw_N93476 := l_operation
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N93476 = jr_str("CreateRevoluteJoints")) THEN
+                l_type := jr_str("Physics2::AddRevoluteJointBetweenTwoBodies")
+                l_args := jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_newObjArray(16), 0, jr_str("")), 1, jr_str("")), 2, l_x1), 3, l_y1), 4, jr_str("")), 5, l_x2), 6, l_y2), 7, Boolean__s_toString_1__hZ(this.f_limits)), 8, l_angle_j1), 9, GDJointConnector__s_number_1__hD(this.f_lower)), 10, GDJointConnector__s_number_1__hD(this.f_upper)), 11, Boolean__s_toString_1__hZ(this.f_motor)), 12, GDJointConnector__s_number_1__hD(this.f_speed)), 13, GDJointConnector__s_number_1__hD(this.f_torque)), 14, jr_str("no")), 15, jr_str(""))
+                EXIT
+            ELSIF (jsw_N93476 = jr_str("CreateWeldJoints")) THEN
+                l_type := jr_str("Physics2::AddWeldJoint")
+                l_args := jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_newObjArray(12), 0, jr_str("")), 1, jr_str("")), 2, l_x1), 3, l_y1), 4, jr_str("")), 5, l_x2), 6, l_y2), 7, l_angle_j1), 8, GDJointConnector__s_number_1__hD(GDJointConnector__sget_WELD_FREQUENCY())), 9, GDJointConnector__s_number_1__hD(GDJointConnector__sget_WELD_DAMPING())), 10, jr_str("no")), 11, jr_str(""))
+                EXIT
+            ELSIF (jsw_N93476 = jr_str("CreateDistanceJoints")) THEN
+                l_type := jr_str("Physics2::AddDistanceJoint")
+                l_args := jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_newObjArray(12), 0, jr_str("")), 1, jr_str("")), 2, l_x1), 3, l_y1), 4, jr_str("")), 5, l_x2), 6, l_y2), 7, GDJointConnector__s_number_1__hD(this.f_distance)), 8, GDJointConnector__s_number_1__hD(this.f_frequency)), 9, GDJointConnector__s_number_1__hD(this.f_damping)), 10, jr_str("no")), 11, jr_str(""))
+                EXIT
+            ELSIF (jsw_N93476 = jr_str("CreateRopeJoints")) THEN
+                l_type := jr_str("Physics2::AddRopeJoint")
+                l_args := jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_newObjArray(10), 0, jr_str("")), 1, jr_str("")), 2, l_x1), 3, l_y1), 4, jr_str("")), 5, l_x2), 6, l_y2), 7, GDJointConnector__s_number_1__hD(this.f_distance)), 8, jr_str("no")), 9, jr_str(""))
+                EXIT
+            ELSE
+                RETURN 0
+            END
+            EXIT
+        END
+        l_action := GDInstruction__new_6__hOOAOTZAT(jgetf_scene__cGDInstruction(l_data), jgetf_game__cGDInstruction(l_data), jr_newObjArray(0), l_type, FALSE, l_args)
+        RETURN jm_connect_4__hTOOO__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(jgetf_state__cGDInstruction(l_data)), l_type, l_first, l_second, l_action)
+    RETURN 0
+END m_create_6__pOTOOOZ_rI;
+(*jparams GDJointConnector__m_connect_4__pOTOO_rV GDInstruction,String,GDGameLayer,ArrayList*)
+PROCEDURE (this: GDJointConnector) m_connect_4__pOTOO_rV*(l_data: Object; l_operation: Object; l_marker: Object; l_bodies: Object);
+  VAR
+    l_common: BOOLEAN
+    l_first: Object
+    l_candidate: Object
+    jbrk_N94980: BOOLEAN
+    jfi_N94980: INT32
+    jfit_N94980: Object
+  PROCEDURE jif_N95080(): BOOLEAN;
+  BEGIN
+    IF l_common THEN RETURN GDJointConnector__s_contains_2__hOO(jgetf_gdObject__cGDGameLayer(l_candidate), jgetf_gdObject__cGDGameLayer(l_marker)) ELSE RETURN GDJointConnector__s_contains_2__hOO(jgetf_gdObject__cGDGameLayer(l_marker), jgetf_gdObject__cGDGameLayer(l_candidate)) END
+  END jif_N95080;
+BEGIN
+        IF ((this.f_joint # 0) OR jm_isDestroyed_0__h__cGDGameLayer(l_marker)) THEN
+            RETURN
+        END
+        l_common := (jm_equals_1__hT__cString(l_operation, jr_str("CreateWeldJoints")) OR jm_equals_1__hT__cString(l_operation, jr_str("CreateRevoluteJoints")))
+        l_first := l_marker
+        jfit_N94980 := jm_iterator_0__h(l_bodies)
+        jfi_N94980 := 0
+        jbrk_N94980 := FALSE
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N94980) THEN EXIT END
+            LOOP
+                l_candidate := jm_next_0__h__cIterator(jfit_N94980)
+            IF (((l_candidate = l_first) OR (l_candidate = l_marker)) OR jm_isDestroyed_0__h__cGDGameLayer(l_candidate)) THEN
+                EXIT
+            END
+            IF (~(jif_N95080())) THEN
+                EXIT
+            END
+            IF (l_first = l_marker) THEN
+                l_first := l_candidate
+                GDInstruction__s_link_2__hOO(l_first, l_marker)
+            ELSE
+                this.f_joint := GDJointConnector__u_create_6__hOTOOOZ(this, l_data, l_operation, l_marker, l_first, l_candidate, l_common)
+                IF (this.f_joint # 0) THEN
+                    GDInstruction__s_link_2__hOO(l_candidate, l_marker)
+                    jm_set_3__hOOI__cGDInstructionVariables(jgetf_variables__cGDInstruction(l_data), jgetf_gdObject__cGDGameLayer(l_marker), GDJointConnector__sget_ID(), this.f_joint)
+                END
+                jbrk_N94980 := TRUE; EXIT
+            END
+                EXIT
+            END
+            IF jbrk_N94980 THEN EXIT END
+        END
+END m_connect_4__pOTOO_rV;
+(*jparams GDJointConnector__m_update_2__pOT_rZ GDInstruction,String*)
+PROCEDURE (this: GDJointConnector) m_update_2__pOT_rZ*(l_data: Object; l_operation: Object): BOOLEAN;
+  VAR
+    jsw_N95726: Object
+    jswcont_N95726: BOOLEAN
+BEGIN
+        jswcont_N95726 := FALSE
+        jsw_N95726 := l_operation
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N95726 = jr_str("SetBreakingForce")) THEN
+                this.f_breakingForce := jm_n_1__hI__cGDInstruction(l_data, 2)
+                EXIT
+            ELSIF (jsw_N95726 = jr_str("SetEnableMotor")) OR (jsw_N95726 = jr_str("SetMotorEnabled")) THEN
+                this.f_motor := GDPhysicsJoints__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_data, 2))
+                EXIT
+            ELSIF (jsw_N95726 = jr_str("SetMotorStrength")) THEN
+                this.f_torque := jm_n_1__hI__cGDInstruction(l_data, 2)
+                EXIT
+            ELSIF (jsw_N95726 = jr_str("SetMotorSpeed")) THEN
+                this.f_speed := jm_n_1__hI__cGDInstruction(l_data, 2)
+                EXIT
+            ELSIF (jsw_N95726 = jr_str("SetEnableAngleLimits")) THEN
+                this.f_limits := GDPhysicsJoints__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_data, 2))
+                EXIT
+            ELSIF (jsw_N95726 = jr_str("SetClockwiseAngleLimit")) THEN
+                this.f_upper := jm_n_1__hI__cGDInstruction(l_data, 2)
+                EXIT
+            ELSIF (jsw_N95726 = jr_str("SetCounterClockwiseAngleLimit")) THEN
+                this.f_lower := jm_n_1__hI__cGDInstruction(l_data, 2)
+                EXIT
+            ELSIF (jsw_N95726 = jr_str("SetFrequency")) THEN
+                this.f_frequency := jm_n_1__hI__cGDInstruction(l_data, 2)
+                EXIT
+            ELSIF (jsw_N95726 = jr_str("SetDampingRatio")) THEN
+                this.f_damping := jm_n_1__hI__cGDInstruction(l_data, 2)
+                EXIT
+            ELSIF (jsw_N95726 = jr_str("SetMaxDistance")) THEN
+                this.f_distance := jm_n_1__hI__cGDInstruction(l_data, 2)
+                EXIT
+            ELSIF (jsw_N95726 = jr_str("BreakJointIfNeeded")) THEN
+                IF ((this.f_joint > 0) & (jm_reactionForce_1__hI__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(jgetf_state__cGDInstruction(l_data)), this.f_joint) >= this.f_breakingForce)) THEN
+                    jm_remove_1__hI__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(jgetf_state__cGDInstruction(l_data)), this.f_joint)
+                    this.f_joint := (-1)
+                END
+                EXIT
+            ELSE
+                RETURN FALSE
+            END
+            EXIT
+        END
+        RETURN TRUE
+    RETURN FALSE
+END m_update_2__pOT_rZ;
+(*jparams GDJointConnector__s_execute_4__pOTAOI GDInstruction,String,_,_*)
+PROCEDURE GDJointConnector__s_execute_4__pOTAOI*(l_data: Object; l_type: Object; l_picked: JObjArray; l_index: INT32): BOOLEAN;
+  VAR
+    l_operation: Object
+    l_bodies: Object
+    l_marker: Object
+    jfi_N97016: INT32
+    jfit_N97016: Object
+    jfi_N97391: INT32
+    jfit_N97391: JObjArray
+    jfi_N97573: INT32
+    jfit_N97573: Object
+BEGIN
+    GDJointConnector__clinit()
+        l_operation := jm_substring_1__hI__cString(l_type, (jm_lastIndexOf_1__hT__cString(l_type, jr_str("::")) + 2))
+        IF jm_startsWith_1__hT__cString(l_operation, jr_str("Create")) THEN
+            l_bodies := ArrayList__new_0__h()
+            jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 1), l_bodies)
+            jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 3), jgetf_selection__cGDInstruction(l_data))
+            jfit_N97016 := jm_iterator_0__h(jgetf_selection__cGDInstruction(l_data))
+            jfi_N97016 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N97016) THEN EXIT END
+                l_marker := jm_next_0__h__cIterator(jfit_N97016)
+                jm_connect_4__hOTOO__cGDJointConnector(jm_jointConnector_1__hO__cGDInstructionState(jgetf_state__cGDInstruction(l_data), l_marker), l_data, l_operation, l_marker, l_bodies)
+            END
+            RETURN TRUE
+        END
+        jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 0), jgetf_selection__cGDInstruction(l_data))
+        IF (l_index >= 0) THEN
+            RETURN ((l_index < jm_size_0__h__cArrayList(jgetf_selection__cGDInstruction(l_data))) & jm_update_2__hOT__cGDJointConnector(jm_jointConnector_1__hO__cGDInstructionState(jgetf_state__cGDInstruction(l_data), jm_get_1__hI__cArrayList(jgetf_selection__cGDInstruction(l_data), l_index)), l_data, l_operation))
+        END
+        jfit_N97391 := l_picked
+        jfi_N97391 := 0
+        LOOP
+            IF jfi_N97391 >= jfit_N97391.jlen THEN EXIT END
+            l_marker := jfit_N97391.a[jfi_N97391]; jfi_N97391 := jfi_N97391 + 1
+            IF ((l_marker # NIL) & jm_contains_1__hO__cArrayList(jgetf_selection__cGDInstruction(l_data), l_marker)) THEN
+                RETURN jm_update_2__hOT__cGDJointConnector(jm_jointConnector_1__hO__cGDInstructionState(jgetf_state__cGDInstruction(l_data), l_marker), l_data, l_operation)
+            END
+        END
+        jfit_N97573 := jm_iterator_0__h(jgetf_selection__cGDInstruction(l_data))
+        jfi_N97573 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N97573) THEN EXIT END
+            l_marker := jm_next_0__h__cIterator(jfit_N97573)
+            IF (~jm_update_2__hOT__cGDJointConnector(jm_jointConnector_1__hO__cGDInstructionState(jgetf_state__cGDInstruction(l_data), l_marker), l_data, l_operation)) THEN
+                RETURN FALSE
+            END
+        END
+        RETURN TRUE
+    RETURN FALSE
+END GDJointConnector__s_execute_4__pOTAOI;
+

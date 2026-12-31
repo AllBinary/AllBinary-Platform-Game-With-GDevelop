@@ -1,0 +1,74 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event.builtin*)
+
+(*jclass GDGroupEvent extends GDEvent*)
+TYPE
+  GDGroupEvent* = POINTER TO RECORD (GDEvent)
+    f_name*: Object
+    f_source*: Object
+    f_creationTime*: INT32
+    f_colorR*: INT32
+    f_colorG*: INT32
+    f_colorB*: INT32
+    f_parametersExpressionList*: Object
+    f_eventList*: Object
+  END
+VAR
+  GDGroupEvent__sinit: BOOLEAN
+PROCEDURE GDGroupEvent__clinit*();
+BEGIN
+    IF GDGroupEvent__sinit THEN RETURN END
+    GDGroupEvent__sinit := TRUE
+    GDEvent__clinit()
+END GDGroupEvent__clinit;
+PROCEDURE GDGroupEvent__initFields*(this: GDGroupEvent);
+BEGIN
+    this.f_parametersExpressionList := BasicArrayListD__new_0__h()
+    this.f_eventList := BasicArrayListD__new_0__h()
+END GDGroupEvent__initFields;
+PROCEDURE GDGroupEvent__init_2__pTO*(this: GDGroupEvent; l_type: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_eventFactory: Object
+    l_expressionJSONArray: Object
+    l_size: INT32
+    l_nextJSONObject: Object
+    l_index: INT32
+    l_eventJSONArray: Object
+BEGIN
+        GDEvent__init_2__hTO(this, l_type, l_jsonObject)
+        GDGroupEvent__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        l_eventFactory := GDEventFactory__s_getInstance_0__h()
+        this.f_name := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+        this.f_source := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_SOURCE__cGDProjectStrings(l_gdProjectStrings))
+        this.f_creationTime := jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_CREATION_TIME__cGDProjectStrings(l_gdProjectStrings))
+        this.f_colorR := jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_COLOR_R__cGDProjectStrings(l_gdProjectStrings))
+        this.f_colorG := jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_COLOR_G__cGDProjectStrings(l_gdProjectStrings))
+        this.f_colorB := jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_COLOR_B__cGDProjectStrings(l_gdProjectStrings))
+        l_expressionJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_PARAMETERS__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_expressionJSONArray)
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_add_1__hO__cBasicArrayList(this.f_parametersExpressionList, GDExpression__new_1__hT(jm_getString_1__hI__cJSONArray(l_expressionJSONArray, l_index)))
+            l_index := l_index + 1
+        END
+        l_eventJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_EVENTS__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_eventJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_eventJSONArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_eventList, jm_create_1__hO__cGDEventFactory(l_eventFactory, l_nextJSONObject))
+            l_index := l_index + 1
+        END
+END GDGroupEvent__init_2__pTO;
+PROCEDURE GDGroupEvent__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDGroupEvent
+BEGIN
+    GDGroupEvent__clinit()
+    NEW(this)
+    GDGroupEvent__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDGroupEvent__new_2__pTO;
+

@@ -236,6 +236,7 @@ impl GD0ExternalAction0GDNodes {
     }
 }
 
+
 </xsl:text>
 </xsl:template>
 
@@ -452,6 +453,7 @@ impl GD0ExternalAction1GDNodes {
         }
     }
 }
+
 
 </xsl:text>
 </xsl:template>
@@ -670,6 +672,7 @@ impl GD1ExternalAction0GDNodes {
     }
 }
 
+
 </xsl:text>
 </xsl:template>
 
@@ -886,6 +889,7 @@ impl GD1ExternalAction1GDNodes {
         }
     }
 }
+
 
 </xsl:text>
 </xsl:template>

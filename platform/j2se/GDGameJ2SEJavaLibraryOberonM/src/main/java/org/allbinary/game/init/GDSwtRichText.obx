@@ -1,0 +1,586 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.init*)
+
+(*jclass GDSwtRichText extends GDRichText_Renderer*)
+TYPE
+  GDSwtRichText* = POINTER TO RECORD (GDRichText_Renderer)
+    f_cache*: Object
+  END
+VAR
+  GDSwtRichText__sinit: BOOLEAN
+  GDSwtRichText__sv_CONTEXT*: Object
+PROCEDURE GDSwtRichText__sget_CONTEXT*(): Object; BEGIN GDSwtRichText__clinit(); RETURN GDSwtRichText__sv_CONTEXT END GDSwtRichText__sget_CONTEXT;
+PROCEDURE GDSwtRichText__sset_CONTEXT*(v: Object): Object; BEGIN GDSwtRichText__clinit(); GDSwtRichText__sv_CONTEXT := v; RETURN v END GDSwtRichText__sset_CONTEXT;
+PROCEDURE GDSwtRichText__clinit*();
+BEGIN
+    IF GDSwtRichText__sinit THEN RETURN END
+    GDSwtRichText__sinit := TRUE
+    GDRichText_Renderer__clinit()
+    GDSwtRichText__sv_CONTEXT := FontRenderContext__new_3__hOZZ(AffineTransform__new_0__h(), TRUE, TRUE)
+END GDSwtRichText__clinit;
+PROCEDURE GDSwtRichText__initFields*(this: GDSwtRichText);
+BEGIN
+    this.f_cache := WeakHashMap__new_0__h()
+END GDSwtRichText__initFields;
+PROCEDURE GDSwtRichText__init_0__p*(this: GDSwtRichText);
+BEGIN
+    GDRichText_Renderer__init_0__h(this)
+    GDSwtRichText__initFields(this)
+END GDSwtRichText__init_0__p;
+PROCEDURE GDSwtRichText__new_0__p*(): Object;
+  VAR this: GDSwtRichText
+BEGIN
+    GDSwtRichText__clinit()
+    NEW(this)
+    GDSwtRichText__init_0__p(this)
+    RETURN this
+END GDSwtRichText__new_0__p;
+(*jparams GDSwtRichText__s_parse_3__pTOO String,GDRichText,ArrayList*)
+PROCEDURE GDSwtRichText__s_parse_3__pTOO*(l_source: Object; l_base: Object; l_spans: Object): Object;
+  VAR
+    l_stack: Object
+    l_plain: Object
+    l_current: Object
+    l_ch: INT32
+    l_end: INT32
+    l_tag: Object
+    l_close: BOOLEAN
+    l_next: Object
+    l_i: INT32
+  PROCEDURE jif_N106776(): Object;
+  BEGIN
+    IF l_close THEN RETURN Span__new_1__hO(jm_get_1__hI__cArrayList(l_stack, (jm_size_0__h__cArrayList(l_stack) - 1))) ELSE RETURN Span__new_1__hO(l_current) END
+  END jif_N106776;
+BEGIN
+    GDSwtRichText__clinit()
+        l_stack := ArrayList__new_0__h()
+        l_plain := StringBuilder__new_0__h()
+        l_current := Span__new_1__hO(l_base)
+        l_i := 0
+        LOOP
+            IF ~((l_i < jm_length_0__h__cString(l_source))) THEN EXIT END
+            LOOP
+            l_ch := jm_charAt_1__hI__cString(l_source, l_i)
+            IF (jgetf_markup__cGDRichText(l_base) & (l_ch = 91)) THEN
+                l_end := jm_indexOf_2__hCI__cString(l_source, 93, (l_i + 1))
+                IF (l_end > l_i) THEN
+                    l_tag := jm_substring_2__hII__cString(l_source, (l_i + 1), l_end)
+                    l_close := (jm_startsWith_1__hT__cString(l_tag, jr_str("/")) & (~jm_isEmpty_0__h__cArrayList(l_stack)))
+                    l_next := jif_N106776()
+                    IF (l_close OR jm_apply_1__hT__cSpan(l_next, l_tag)) THEN
+                        jgetf_end__cSpan(l_current) := jm_length_0__h__cStringBuilder(l_plain)
+                        IF (jgetf_end__cSpan(l_current) > jgetf_begin__cSpan(l_current)) THEN
+                            jm_add_1__hO__cArrayList(l_spans, l_current)
+                        END
+                        IF l_close THEN
+                            jm_remove_1__hI__cArrayList(l_stack, (jm_size_0__h__cArrayList(l_stack) - 1))
+                        ELSE
+                            jm_add_1__hO__cArrayList(l_stack, l_current)
+                        END
+                        l_current := l_next
+                        jgetf_begin__cSpan(l_current) := jm_length_0__h__cStringBuilder(l_plain)
+                        l_i := l_end
+                        EXIT
+                    END
+                END
+            END
+            IF (l_ch # 13) THEN
+                jm_append_1__hC__cStringBuilder(l_plain, l_ch)
+            END
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+        jgetf_end__cSpan(l_current) := jm_length_0__h__cStringBuilder(l_plain)
+        IF (jgetf_end__cSpan(l_current) > jgetf_begin__cSpan(l_current)) THEN
+            jm_add_1__hO__cArrayList(l_spans, l_current)
+        END
+        RETURN jm_toString_0__h__cStringBuilder(l_plain)
+    RETURN NIL
+END GDSwtRichText__s_parse_3__pTOO;
+(*jparams GDSwtRichText__m_paint_5__pOOOII_rZ GDRichText,Graphics,GDGameLayer,_,_*)
+PROCEDURE (this: GDSwtRichText) m_paint_5__pOOOII_rZ*(l_style_j1: Object; l_graphics: Object; l_layer: Object; l_x_j1: INT32; l_y: INT32): BOOLEAN;
+  VAR
+    l_content: Object
+    l_signature: INT32
+    l_frame: Object
+    l_alpha: INT32
+    l_pixels: JIntArray
+    l_rgba: INT32
+    l_i: INT32
+BEGIN
+        l_content := jm_Text_0__h__cGDGameLayer(l_layer)
+        l_signature := Objects__s_hash_11__hTTIIIZIIIID(jgetf_family__cGDRichText(l_style_j1), jgetf_align__cGDRichText(l_style_j1), jgetf_size__cGDRichText(l_style_j1), jgetf_color__cGDRichText(l_style_j1), jgetf_wrap__cGDRichText(l_style_j1), jgetf_shadow__cGDRichText(l_style_j1), jgetf_shadowColor__cGDRichText(l_style_j1), jgetf_outline__cGDRichText(l_style_j1), jgetf_outlineWidth__cGDRichText(l_style_j1), jgetf_distance__cGDRichText(l_style_j1), jgetf_direction__cGDRichText(l_style_j1))
+        l_frame := jm_get_1__hO__cWeakHashMap(this.f_cache, l_style_j1)
+        IF (((l_frame = NIL) OR (jgetf_signature__cGDSwtRichText_Frame(l_frame) # l_signature)) OR (~jm_equals_1__hT__cString(jgetf_source__cGDSwtRichText_Frame(l_frame), l_content))) THEN
+            l_frame := GDSwtRichText_Frame__new_3__hOTI(l_style_j1, l_content, l_signature)
+            jm_put_2__hOO__cWeakHashMap(this.f_cache, l_style_j1, l_frame)
+            jm_setTextGeometry_2__hII__cGDGameLayer(l_layer, jgetf_width__cGDSwtRichText_Frame(l_frame), jgetf_height__cGDSwtRichText_Frame(l_frame))
+        END
+        l_alpha := Math__s_min_2__hII(255, Math__s_max_2__hII(0, jr_d2i(jgetf_opacity__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))))
+        IF (l_alpha > 0) THEN
+            
+            IF (l_alpha = 255) THEN
+                l_pixels := jgetf_pixels__cGDSwtRichText_Frame(l_frame)
+            ELSE
+                l_pixels := jr_newIntArray(jr_alen(jgetf_pixels__cGDSwtRichText_Frame(l_frame)))
+                l_i := 0
+                WHILE (l_i < jr_alen(l_pixels)) DO
+                    l_rgba := jr_elemIntArray(jgetf_pixels__cGDSwtRichText_Frame(l_frame), l_i)
+                    l_pixels.a[l_i] := BITOR((jr_ishl((jr_idiv((((jr_iushr(l_rgba, 24)) * l_alpha)), 255)), 24)), (BITAND(l_rgba, 16777215)))
+                    l_i := l_i + 1
+                END
+            END
+            jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, l_pixels, 0, jgetf_width__cGDSwtRichText_Frame(l_frame), l_x_j1, l_y, jgetf_width__cGDSwtRichText_Frame(l_frame), jgetf_height__cGDSwtRichText_Frame(l_frame), TRUE)
+        END
+        RETURN TRUE
+    RETURN FALSE
+END m_paint_5__pOOOII_rZ;
+
+(*jclass Span extends Object*)
+(*jouter Span GDSwtRichText static*)
+TYPE
+  Span* = POINTER TO RECORD (Object)
+    f_begin*: INT32
+    f_end*: INT32
+    f_style*: INT32
+    f_size*: INT32
+    f_color*: INT32
+    f_outline*: INT32
+    f_shadow*: INT32
+    f_spacing*: REAL
+    f_family*: Object
+  END
+VAR
+  Span__sinit: BOOLEAN
+PROCEDURE Span__clinit*();
+BEGIN
+    IF Span__sinit THEN RETURN END
+    Span__sinit := TRUE
+    Object__clinit()
+END Span__clinit;
+PROCEDURE Span__initFields*(this: Span);
+BEGIN
+END Span__initFields;
+PROCEDURE Span__init_1__pO*(this: Span; l_base: Object);
+  PROCEDURE jif_N103523(): INT32;
+  BEGIN
+    IF (jgetf_outlineWidth__cGDRichText(l_base) > 0) THEN RETURN jgetf_outline__cGDRichText(l_base) ELSE RETURN (-1) END
+  END jif_N103523;
+  PROCEDURE jif_N103597(): INT32;
+  BEGIN
+    IF jgetf_shadow__cGDRichText(l_base) THEN RETURN jgetf_shadowColor__cGDRichText(l_base) ELSE RETURN (-1) END
+  END jif_N103597;
+BEGIN
+    Object__init_0__h(this)
+    Span__initFields(this)
+            this.f_size := jgetf_size__cGDRichText(l_base)
+            this.f_color := jgetf_color__cGDRichText(l_base)
+            this.f_outline := jif_N103523()
+            this.f_shadow := jif_N103597()
+            this.f_family := jgetf_family__cGDRichText(l_base)
+END Span__init_1__pO;
+(*jparams Span__new_1__pO GDRichText*)
+PROCEDURE Span__new_1__pO*(l_base: Object): Object;
+  VAR this: Span
+BEGIN
+    Span__clinit()
+    NEW(this)
+    Span__init_1__pO(this, l_base)
+    RETURN this
+END Span__new_1__pO;
+PROCEDURE Span__init_b_1__pO*(this: Span; l_source_j1: Object);
+BEGIN
+    Object__init_0__h(this)
+    Span__initFields(this)
+            this.f_style := jgetf_style__cSpan(l_source_j1)
+            this.f_size := jgetf_size__cSpan(l_source_j1)
+            this.f_family := jgetf_family__cSpan(l_source_j1)
+            this.f_color := jgetf_color__cSpan(l_source_j1)
+            this.f_spacing := jgetf_spacing__cSpan(l_source_j1)
+            this.f_outline := jgetf_outline__cSpan(l_source_j1)
+            this.f_shadow := jgetf_shadow__cSpan(l_source_j1)
+END Span__init_b_1__pO;
+(*jparams Span__new_b_1__pO Span*)
+PROCEDURE Span__new_b_1__pO*(l_source_j1: Object): Object;
+  VAR this: Span
+BEGIN
+    Span__clinit()
+    NEW(this)
+    Span__init_b_1__pO(this, l_source_j1)
+    RETURN this
+END Span__new_b_1__pO;
+(*jparams Span__s_color_1__pT String*)
+PROCEDURE Span__s_color_1__pT*(l_value: Object): INT32;
+  VAR
+    jsw_N104016: Object
+    jswcont_N104016: BOOLEAN
+BEGIN
+    Span__clinit()
+            jswcont_N104016 := FALSE
+            jsw_N104016 := jm_toLowerCase_1__hO__cString(l_value, Locale__sget_ROOT())
+            LOOP
+                IF FALSE THEN
+                ELSIF (jsw_N104016 = jr_str("red")) THEN
+                    RETURN 16711680
+                ELSIF (jsw_N104016 = jr_str("blue")) THEN
+                    RETURN 255
+                ELSIF (jsw_N104016 = jr_str("green")) THEN
+                    RETURN 32768
+                ELSIF (jsw_N104016 = jr_str("yellow")) THEN
+                    RETURN 16776960
+                ELSIF (jsw_N104016 = jr_str("white")) THEN
+                    RETURN 16777215
+                ELSIF (jsw_N104016 = jr_str("black")) THEN
+                    RETURN 0
+                ELSE
+                    RETURN GDRichText__s_rgb_1__hT(l_value)
+                END
+                EXIT
+            END
+    RETURN 0
+END Span__s_color_1__pT;
+(*jparams Span__m_apply_1__pT_rZ String*)
+PROCEDURE (this: Span) m_apply_1__pT_rZ*(l_tag: Object): BOOLEAN;
+  VAR
+    l_equal: INT32
+    l_token: Object
+    l_value: Object
+    l_invalid: Object
+    jsw_N104524: Object
+    jswcont_N104524: BOOLEAN
+    jres_N104516: JAny
+    jexc_N104516: Object
+    jtbrk_N104516: BOOLEAN
+    jtcont_N104516: BOOLEAN
+    jret: BOOLEAN
+    jretv: BOOLEAN
+  PROCEDURE jif_N104370(): Object;
+  BEGIN
+    IF (l_equal < 0) THEN RETURN l_tag ELSE RETURN jm_substring_2__hII__cString(l_tag, 0, l_equal) END
+  END jif_N104370;
+  PROCEDURE jif_N104877(): Object;
+  BEGIN
+    IF jm_equalsIgnoreCase_1__hT__cString(jr_str("times"), l_value) THEN RETURN jr_str("Serif") ELSE RETURN l_value END
+  END jif_N104877;
+  PROCEDURE jtry_N104516();
+  BEGIN
+                jswcont_N104524 := FALSE
+                jsw_N104524 := l_token
+                LOOP
+                    IF FALSE THEN
+                    ELSIF (jsw_N104524 = jr_str("b")) THEN
+                        this.f_style := BITOR(this.f_style, Font__sget_BOLD())
+                        EXIT
+                    ELSIF (jsw_N104524 = jr_str("i")) THEN
+                        this.f_style := BITOR(this.f_style, Font__sget_ITALIC())
+                        EXIT
+                    ELSIF (jsw_N104524 = jr_str("color")) THEN
+                        this.f_color := Span__s_color_1__hT(l_value)
+                        EXIT
+                    ELSIF (jsw_N104524 = jr_str("outline")) THEN
+                        this.f_outline := Span__s_color_1__hT(l_value)
+                        EXIT
+                    ELSIF (jsw_N104524 = jr_str("shadow")) THEN
+                        this.f_shadow := Span__s_color_1__hT(l_value)
+                        EXIT
+                    ELSIF (jsw_N104524 = jr_str("font")) THEN
+                        this.f_family := jif_N104877()
+                        EXIT
+                    ELSIF (jsw_N104524 = jr_str("size")) THEN
+                        this.f_size := Math__s_min_2__hII(512, Math__s_max_2__hII(1, Integer__s_parseInt_1__hT(l_value)))
+                        EXIT
+                    ELSIF (jsw_N104524 = jr_str("spacing")) THEN
+                        this.f_spacing := (Float__s_parseFloat_1__hT(l_value) / jr_d2f(jr_d(Math__s_max_2__hII(1, this.f_size))))
+                        EXIT
+                    ELSE
+                        jretv := FALSE; jret := TRUE; RETURN
+                    END
+                    EXIT
+                END
+                jretv := TRUE; jret := TRUE; RETURN
+  END jtry_N104516;
+BEGIN
+            l_equal := jm_indexOf_1__hC__cString(l_tag, 61)
+            l_token := jif_N104370()
+            l_value := jm_substring_1__hI__cString(l_tag, (l_equal + 1))
+            jtbrk_N104516 := FALSE; jtcont_N104516 := FALSE; jres_N104516 := NIL
+            PCALL(jres_N104516, jtry_N104516)
+            IF jres_N104516 # NIL THEN
+                jexc_N104516 := jr_excObj(jres_N104516)
+                IF jisa_IllegalArgumentException(jexc_N104516) THEN
+                    l_invalid := jexc_N104516
+                RETURN FALSE
+                ELSE
+                    RAISE(jres_N104516)
+                END
+            END
+            IF jret THEN RETURN jretv END
+    RETURN FALSE
+END m_apply_1__pT_rZ;
+(*jparams Span__m_attribute_1__pO_rV AttributedString*)
+PROCEDURE (this: Span) m_attribute_1__pO_rV*(l_text: Object);
+  VAR
+    l_font: Object
+BEGIN
+            l_font := Font__new_3__hTII(this.f_family, this.f_style, this.f_size)
+            jm_addAttribute_4__hUUII__cAttributedString(l_text, TextAttribute__sget_FAMILY(), jm_getFamily_0__h__cFont(l_font), this.f_begin, this.f_end)
+            jm_addAttribute_4__hUFII__cAttributedString(l_text, TextAttribute__sget_SIZE(), jr_d2f(this.f_size), this.f_begin, this.f_end)
+            jm_addAttribute_4__hIOII__cAttributedString(l_text, TextAttribute__sget_FOREGROUND(), Color__new_1__hI(this.f_color), this.f_begin, this.f_end)
+            IF jm_isBold_0__h__cFont(l_font) THEN
+                jm_addAttribute_4__hUUII__cAttributedString(l_text, TextAttribute__sget_WEIGHT(), TextAttribute__sget_WEIGHT_BOLD(), this.f_begin, this.f_end)
+            END
+            IF jm_isItalic_0__h__cFont(l_font) THEN
+                jm_addAttribute_4__hUUII__cAttributedString(l_text, TextAttribute__sget_POSTURE(), TextAttribute__sget_POSTURE_OBLIQUE(), this.f_begin, this.f_end)
+            END
+            IF (this.f_spacing # jr_d2f(jr_d(0.0S0))) THEN
+                jm_addAttribute_4__hUFII__cAttributedString(l_text, TextAttribute__sget_TRACKING(), this.f_spacing, this.f_begin, this.f_end)
+            END
+END m_attribute_1__pO_rV;
+
+(*jclass GDSwtRichText_Line extends Object*)
+(*jouter GDSwtRichText_Line GDSwtRichText static*)
+TYPE
+  GDSwtRichText_Line* = POINTER TO RECORD (Object)
+    f_layout*: Object
+    f_start*: INT32
+    f_baseline*: INT32
+  END
+VAR
+  GDSwtRichText_Line__sinit: BOOLEAN
+PROCEDURE GDSwtRichText_Line__clinit*();
+BEGIN
+    IF GDSwtRichText_Line__sinit THEN RETURN END
+    GDSwtRichText_Line__sinit := TRUE
+    Object__clinit()
+END GDSwtRichText_Line__clinit;
+PROCEDURE GDSwtRichText_Line__initFields*(this: GDSwtRichText_Line);
+BEGIN
+END GDSwtRichText_Line__initFields;
+PROCEDURE GDSwtRichText_Line__init_3__pOII*(this: GDSwtRichText_Line; l_layout: Object; l_start: INT32; l_baseline: INT32);
+BEGIN
+    Object__init_0__h(this)
+    GDSwtRichText_Line__initFields(this)
+            this.f_layout := l_layout
+            this.f_start := l_start
+            this.f_baseline := l_baseline
+END GDSwtRichText_Line__init_3__pOII;
+PROCEDURE GDSwtRichText_Line__new_3__pOII*(l_layout: Object; l_start: INT32; l_baseline: INT32): Object;
+  VAR this: GDSwtRichText_Line
+BEGIN
+    GDSwtRichText_Line__clinit()
+    NEW(this)
+    GDSwtRichText_Line__init_3__pOII(this, l_layout, l_start, l_baseline)
+    RETURN this
+END GDSwtRichText_Line__new_3__pOII;
+
+(*jclass GDSwtRichText_Frame extends Object*)
+(*jouter GDSwtRichText_Frame GDSwtRichText static*)
+TYPE
+  GDSwtRichText_Frame* = POINTER TO RECORD (Object)
+    f_source*: Object
+    f_signature*: INT32
+    f_width*: INT32
+    f_height*: INT32
+    f_pixels*: JIntArray
+  END
+VAR
+  GDSwtRichText_Frame__sinit: BOOLEAN
+PROCEDURE GDSwtRichText_Frame__clinit*();
+BEGIN
+    IF GDSwtRichText_Frame__sinit THEN RETURN END
+    GDSwtRichText_Frame__sinit := TRUE
+    Object__clinit()
+END GDSwtRichText_Frame__clinit;
+PROCEDURE GDSwtRichText_Frame__initFields*(this: GDSwtRichText_Frame);
+BEGIN
+END GDSwtRichText_Frame__initFields;
+PROCEDURE GDSwtRichText_Frame__init_3__pOTI*(this: GDSwtRichText_Frame; l_style_j1: Object; l_source: Object; l_signature: INT32);
+  VAR
+    l_spans: Object
+    l_plain_j1: Object
+    l_text: Object
+    l_span: Object
+    l_lines: Object
+    l_measure: Object
+    l_top: INT32
+    l_widest: INT32
+    l_widthLimit: INT32
+    l_first: INT32
+    l_next_j1: INT32
+    l_layout: Object
+    l_image: Object
+    l_g: Object
+    l_spare: REAL
+    l_x: REAL
+    l_position: Object
+    l_start: INT32
+    l_end: INT32
+    l_glyphs: Object
+    l_selection: Object
+    l_distance: INT32
+    l_angle: LONGREAL
+    l_shadow_j1: Object
+    l_line: Object
+    jfi_N108138: INT32
+    jfit_N108138: Object
+    jfi_N109907: INT32
+    jfit_N109907: Object
+    jfi_N110255: INT32
+    jfit_N110255: Object
+    jres_N109762: JAny
+    jexc_N109762: Object
+    jtbrk_N109762: BOOLEAN
+    jtcont_N109762: BOOLEAN
+  PROCEDURE jif_N108088(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(l_plain_j1) THEN RETURN jr_str(" ") ELSE RETURN l_plain_j1 END
+  END jif_N108088;
+  PROCEDURE jif_N108559(): INT32;
+  BEGIN
+    IF (jgetf_wrap__cGDRichText(l_style_j1) > 0) THEN RETURN Math__s_min_2__hII(jgetf_wrap__cGDRichText(l_style_j1), 4096) ELSE RETURN 4096 END
+  END jif_N108559;
+  PROCEDURE jif_N108924(): INT32;
+  BEGIN
+    IF (l_next_j1 < 0) THEN RETURN jm_length_0__h__cString(l_plain_j1) ELSE RETURN l_next_j1 END
+  END jif_N108924;
+  PROCEDURE jif_N109510(): INT32;
+  BEGIN
+    IF (jgetf_wrap__cGDRichText(l_style_j1) > 0) THEN RETURN l_widthLimit ELSE RETURN l_widest END
+  END jif_N109510;
+  PROCEDURE jif_N110065(): REAL;
+  BEGIN
+    IF jm_equals_1__hT__cString(jr_str("center"), jgetf_align__cGDRichText(l_style_j1)) THEN RETURN (l_spare / jr_d2f(jr_d(2.0S0))) ELSE RETURN jif_N110099() END
+  END jif_N110065;
+  PROCEDURE jif_N110099(): REAL;
+  BEGIN
+    IF jm_equals_1__hT__cString(jr_str("right"), jgetf_align__cGDRichText(l_style_j1)) THEN RETURN l_spare ELSE RETURN 0 END
+  END jif_N110099;
+  PROCEDURE jif_N110790(): INT32;
+  BEGIN
+    IF jgetf_markup__cGDRichText(l_style_j1) THEN RETURN 2 ELSE RETURN jgetf_distance__cGDRichText(l_style_j1) END
+  END jif_N110790;
+  PROCEDURE jif_N110860(): LONGREAL;
+  BEGIN
+    IF jgetf_markup__cGDRichText(l_style_j1) THEN RETURN (Math__sget_PI() / jr_d(4.0D0)) ELSE RETURN Math__s_toRadians_1__hD(jgetf_direction__cGDRichText(l_style_j1)) END
+  END jif_N110860;
+  PROCEDURE jtry_N109762();
+  BEGIN
+                jm_setRenderingHint_2__hUU__cGraphics2D(l_g, RenderingHints__sget_KEY_ANTIALIASING(), RenderingHints__sget_VALUE_ANTIALIAS_ON())
+                jm_setRenderingHint_2__hUU__cGraphics2D(l_g, RenderingHints__sget_KEY_TEXT_ANTIALIASING(), RenderingHints__sget_VALUE_TEXT_ANTIALIAS_ON())
+                jfit_N109907 := jm_iterator_0__h(l_lines)
+                jfi_N109907 := 0
+                LOOP
+                    IF ~jm_hasNext_0__h__cIterator(jfit_N109907) THEN EXIT END
+                    l_line := jm_next_0__h__cIterator(jfit_N109907)
+                    l_layout := jgetf_layout__cGDSwtRichText_Line(l_line)
+                    l_spare := ((this.f_width - 8) - jm_getAdvance_0__h__cTextLayout(l_layout))
+                    l_x := (jr_d2f(jr_d(2)) + (jif_N110065()))
+                    l_position := AffineTransform__s_getTranslateInstance_2__hFI(l_x, jgetf_baseline__cGDSwtRichText_Line(l_line))
+                    jfit_N110255 := jm_iterator_0__h(l_spans)
+                    jfi_N110255 := 0
+                    LOOP
+                        IF ~jm_hasNext_0__h__cIterator(jfit_N110255) THEN EXIT END
+                        LOOP
+                            l_span := jm_next_0__h__cIterator(jfit_N110255)
+                        IF ((jgetf_shadow__cSpan(l_span) < 0) & (jgetf_outline__cSpan(l_span) < 0)) THEN
+                            EXIT
+                        END
+                        l_start := Math__s_max_2__hII(0, (jgetf_begin__cSpan(l_span) - jgetf_start__cGDSwtRichText_Line(l_line)))
+                        l_end := Math__s_min_2__hII(jm_getCharacterCount_0__h__cTextLayout(l_layout), (jgetf_end__cSpan(l_span) - jgetf_start__cGDSwtRichText_Line(l_line)))
+                        IF (l_start >= l_end) THEN
+                            EXIT
+                        END
+                        l_glyphs := jm_getOutline_1__hO__cTextLayout(l_layout, l_position)
+                        l_selection := jm_createTransformedShape_1__hU__cAffineTransform(l_position, jm_getLogicalHighlightShape_2__hII__cTextLayout(l_layout, l_start, l_end))
+                        jm_setClip_1__hO__cGraphics2D(l_g, l_selection)
+                        IF (jgetf_shadow__cSpan(l_span) >= 0) THEN
+                            l_distance := jif_N110790()
+                            l_angle := jif_N110860()
+                            l_shadow_j1 := AffineTransform__s_getTranslateInstance_2__hDD((jr_d(jr_d(l_distance)) * Math__s_cos_1__hD(l_angle)), (jr_d(jr_d(l_distance)) * Math__s_sin_1__hD(l_angle)))
+                            jm_setColor_1__hO__cGraphics2D(l_g, Color__new_1__hI(jgetf_shadow__cSpan(l_span)))
+                            jm_fill_1__hU__cGraphics2D(l_g, jm_createTransformedShape_1__hO__cAffineTransform(l_shadow_j1, l_glyphs))
+                        END
+                        IF (jgetf_outline__cSpan(l_span) >= 0) THEN
+                            jm_setColor_1__hO__cGraphics2D(l_g, Color__new_1__hI(jgetf_outline__cSpan(l_span)))
+                            jm_setStroke_1__hO__cGraphics2D(l_g, BasicStroke__new_1__hF((jr_d2f(jr_d(Math__s_max_2__hII(1, jgetf_outlineWidth__cGDRichText(l_style_j1)))) * 2.0S0)))
+                            jm_draw_1__hO__cGraphics2D(l_g, l_glyphs)
+                        END
+                        jm_setClip_1__hN__cGraphics2D(l_g, NIL)
+                            EXIT
+                        END
+                    END
+                    jm_draw_3__hOFI__cTextLayout(l_layout, l_g, l_x, jgetf_baseline__cGDSwtRichText_Line(l_line))
+                END
+  END jtry_N109762;
+BEGIN
+    Object__init_0__h(this)
+    GDSwtRichText_Frame__initFields(this)
+            this.f_source := l_source
+            this.f_signature := l_signature
+            l_spans := ArrayList__new_0__h()
+            l_plain_j1 := GDSwtRichText__s_parse_3__hTOO(l_source, l_style_j1, l_spans)
+            jgetf_drawnStyles__cGDRichText(l_style_j1) := jm_size_0__h__cArrayList(l_spans)
+            l_text := AttributedString__new_1__hT(jif_N108088())
+            jfit_N108138 := jm_iterator_0__h(l_spans)
+            jfi_N108138 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N108138) THEN EXIT END
+                l_span := jm_next_0__h__cIterator(jfit_N108138)
+                jm_attribute_1__hO__cSpan(l_span, l_text)
+            END
+            IF jm_isEmpty_0__h__cString(l_plain_j1) THEN
+                jm_addAttribute_2__hIO__cAttributedString(l_text, TextAttribute__sget_FONT(), Font__new_3__hTII(jgetf_family__cGDRichText(l_style_j1), Font__sget_PLAIN(), jgetf_size__cGDRichText(l_style_j1)))
+            END
+            l_lines := ArrayList__new_0__h()
+            l_measure := LineBreakMeasurer__new_2__hUO(jm_getIterator_0__h__cAttributedString(l_text), GDSwtRichText__sget_CONTEXT())
+            l_top := 2
+            l_widest := 1
+            l_widthLimit := jif_N108559()
+            LOOP
+                IF ~(((jm_getPosition_0__h__cLineBreakMeasurer(l_measure) < jm_length_0__h__cString(l_plain_j1)) & (l_top < 4096))) THEN EXIT END
+                LOOP
+                l_first := jm_getPosition_0__h__cLineBreakMeasurer(l_measure)
+                IF (jm_charAt_1__hI__cString(l_plain_j1, l_first) = 10) THEN
+                    jm_setPosition_1__hI__cLineBreakMeasurer(l_measure, (l_first + 1))
+                    l_top := (l_top + jgetf_size__cGDRichText(l_style_j1))
+                    EXIT
+                END
+                l_next_j1 := jm_indexOf_2__hCI__cString(l_plain_j1, 10, l_first)
+                l_layout := jm_nextLayout_3__hIIZ__cLineBreakMeasurer(l_measure, l_widthLimit, jif_N108924(), FALSE)
+                l_top := (l_top + jr_d2i(Math__s_ceil_1__hI(jm_getAscent_0__h__cTextLayout(l_layout))))
+                jm_add_1__hO__cArrayList(l_lines, GDSwtRichText_Line__new_3__hOII(l_layout, l_first, l_top))
+                l_widest := Math__s_max_2__hII(l_widest, jr_d2i(Math__s_ceil_1__hU(jm_getAdvance_0__h__cTextLayout(l_layout))))
+                l_top := (l_top + jr_d2i(Math__s_ceil_1__hI((jm_getDescent_0__h__cTextLayout(l_layout) + jm_getLeading_0__h__cTextLayout(l_layout)))))
+                IF (l_next_j1 = jm_getPosition_0__h__cLineBreakMeasurer(l_measure)) THEN
+                    jm_setPosition_1__hI__cLineBreakMeasurer(l_measure, (l_next_j1 + 1))
+                END
+                    EXIT
+                END
+            END
+            jgetf_drawnLines__cGDRichText(l_style_j1) := jm_size_0__h__cArrayList(l_lines)
+            this.f_width := Math__s_min_2__hII(4104, ((jif_N109510()) + 8))
+            this.f_height := Math__s_min_2__hII(4104, (l_top + 6))
+            l_image := BufferedImage__new_3__hIIU(this.f_width, this.f_height, BufferedImage__sget_TYPE_INT_ARGB())
+            l_g := jm_createGraphics_0__h__cBufferedImage(l_image)
+            jtbrk_N109762 := FALSE; jtcont_N109762 := FALSE; jres_N109762 := NIL
+            PCALL(jres_N109762, jtry_N109762)
+            IF jres_N109762 # NIL THEN
+                jexc_N109762 := jr_excObj(jres_N109762)
+                IF TRUE THEN
+                jm_dispose_0__h__cGraphics2D(l_g)
+                    RAISE(jres_N109762)
+                END
+            END
+                jm_dispose_0__h__cGraphics2D(l_g)
+            this.f_pixels := jr_toIntArray(jm_getData_0__h__cDataBufferInt((jcast_DataBufferInt(jm_getDataBuffer_0__h(jm_getRaster_0__h__cBufferedImage(l_image))))))
+END GDSwtRichText_Frame__init_3__pOTI;
+PROCEDURE GDSwtRichText_Frame__new_3__pOTI*(l_style_j1: Object; l_source: Object; l_signature: INT32): Object;
+  VAR this: GDSwtRichText_Frame
+BEGIN
+    GDSwtRichText_Frame__clinit()
+    NEW(this)
+    GDSwtRichText_Frame__init_3__pOTI(this, l_style_j1, l_source, l_signature)
+    RETURN this
+END GDSwtRichText_Frame__new_3__pOTI;
+

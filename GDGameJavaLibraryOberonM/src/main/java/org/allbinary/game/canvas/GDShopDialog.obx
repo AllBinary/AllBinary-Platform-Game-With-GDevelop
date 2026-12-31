@@ -1,0 +1,691 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDShopDialog extends Object*)
+TYPE
+  GDShopDialog* = POINTER TO RECORD (Object)
+    f_items*: Object
+    f_groups*: Object
+    f_byId*: Object
+    f_equipped*: Object
+    f_balances*: Object
+    f_icons*: Object
+    f_bounds*: JIntArray
+    f_title*: Object
+    f_counter*: BOOLEAN
+    f_autoEquip*: BOOLEAN
+    f_page*: INT32
+    f_offset*: INT32
+    f_amount*: INT32
+    f_last*: INT64
+    f_closed*: INT64
+    f_bought*: Object
+    f_failure*: Object
+  END
+VAR
+  GDShopDialog__sinit: BOOLEAN
+  GDShopDialog__sv_EMPTY*: Object
+PROCEDURE GDShopDialog__sget_EMPTY*(): Object; BEGIN GDShopDialog__clinit(); RETURN GDShopDialog__sv_EMPTY END GDShopDialog__sget_EMPTY;
+PROCEDURE GDShopDialog__sset_EMPTY*(v: Object): Object; BEGIN GDShopDialog__clinit(); GDShopDialog__sv_EMPTY := v; RETURN v END GDShopDialog__sset_EMPTY;
+PROCEDURE GDShopDialog__clinit*();
+BEGIN
+    IF GDShopDialog__sinit THEN RETURN END
+    GDShopDialog__sinit := TRUE
+    Object__clinit()
+    GDShopDialog__sv_EMPTY := GDShopDialog__new_4__hTZZAI(jr_str(""), FALSE, FALSE, jr_newIntArray(0))
+END GDShopDialog__clinit;
+PROCEDURE GDShopDialog__initFields*(this: GDShopDialog);
+BEGIN
+    this.f_items := ArrayList__new_0__h()
+    this.f_groups := ArrayList__new_0__h()
+    this.f_byId := HashMap__new_0__h()
+    this.f_equipped := HashMap__new_0__h()
+    this.f_balances := HashMap__new_0__h()
+    this.f_icons := HashMap__new_0__h()
+    this.f_last := (-1)
+    this.f_closed := (-1)
+    this.f_bought := jr_str("")
+    this.f_failure := jr_str("")
+END GDShopDialog__initFields;
+PROCEDURE GDShopDialog__init_4__pTZZAI*(this: GDShopDialog; l_title: Object; l_counter: BOOLEAN; l_autoEquip: BOOLEAN; l_bounds: JIntArray);
+BEGIN
+    Object__init_0__h(this)
+    GDShopDialog__initFields(this)
+        this.f_title := l_title
+        this.f_counter := l_counter
+        this.f_autoEquip := l_autoEquip
+        this.f_bounds := l_bounds
+END GDShopDialog__init_4__pTZZAI;
+PROCEDURE GDShopDialog__new_4__pTZZAI*(l_title: Object; l_counter: BOOLEAN; l_autoEquip: BOOLEAN; l_bounds: JIntArray): Object;
+  VAR this: GDShopDialog
+BEGIN
+    GDShopDialog__clinit()
+    NEW(this)
+    GDShopDialog__init_4__pTZZAI(this, l_title, l_counter, l_autoEquip, l_bounds)
+    RETURN this
+END GDShopDialog__new_4__pTZZAI;
+(*jparams GDShopDialog__m_icon_2__pTAO_rV String,_*)
+PROCEDURE (this: GDShopDialog) m_icon_2__pTAO_rV*(l_key: Object; l_texture: JObjArray);
+BEGIN
+        jm_put_2__hTAO__cHashMap(this.f_icons, l_key, l_texture)
+END m_icon_2__pTAO_rV;
+(*jparams GDShopDialog__m_money_1__pT_rI String*)
+PROCEDURE (this: GDShopDialog) m_money_1__pT_rI*(l_currency: Object): INT32;
+BEGIN
+        RETURN jm_intValue_0__h__cNumber(jm_getOrDefault_2__hTI__cHashMap(this.f_balances, l_currency, 0))
+    RETURN 0
+END m_money_1__pT_rI;
+PROCEDURE (this: GDShopDialog) m_amount_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_amount
+    RETURN 0
+END m_amount_0__p_rI;
+PROCEDURE (this: GDShopDialog) m_count_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_size_0__h__cArrayList(this.f_items)
+    RETURN 0
+END m_count_0__p_rI;
+(*jparams GDShopDialog__m_level_1__pT_rI String*)
+PROCEDURE (this: GDShopDialog) m_level_1__pT_rI*(l_id: Object): INT32;
+  PROCEDURE jif_N96687(): INT32;
+  BEGIN
+    IF jm_containsKey_1__hT__cHashMap(this.f_byId, l_id) THEN RETURN jgetf_level__cGDShopDialog_Item(jm_get_1__hT__cHashMap(this.f_byId, l_id)) ELSE RETURN 0 END
+  END jif_N96687;
+BEGIN
+        RETURN jif_N96687()
+    RETURN 0
+END m_level_1__pT_rI;
+(*jparams GDShopDialog__m_image_1__pT_rT String*)
+PROCEDURE (this: GDShopDialog) m_image_1__pT_rT*(l_id: Object): Object;
+  PROCEDURE jif_N96820(): Object;
+  BEGIN
+    IF jm_containsKey_1__hT__cHashMap(this.f_byId, l_id) THEN RETURN jgetf_icon__cGDShopDialog_Item(jm_get_1__hT__cHashMap(this.f_byId, l_id)) ELSE RETURN jr_str("") END
+  END jif_N96820;
+BEGIN
+        RETURN jif_N96820()
+    RETURN NIL
+END m_image_1__pT_rT;
+(*jparams GDShopDialog__m_equipped_1__pT_rT String*)
+PROCEDURE (this: GDShopDialog) m_equipped_1__pT_rT*(l_group: Object): Object;
+BEGIN
+        RETURN jm_getOrDefault_2__hTT__cHashMap(this.f_equipped, l_group, jr_str(""))
+    RETURN NIL
+END m_equipped_1__pT_rT;
+PROCEDURE (this: GDShopDialog) m_failure_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_failure
+    RETURN NIL
+END m_failure_0__p_rT;
+PROCEDURE (this: GDShopDialog) m_bought_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_bought
+    RETURN NIL
+END m_bought_0__p_rT;
+PROCEDURE (this: GDShopDialog) m_closed_1__pJ_rZ*(l_frame: INT64): BOOLEAN;
+BEGIN
+        RETURN (this.f_closed = l_frame)
+    RETURN FALSE
+END m_closed_1__pJ_rZ;
+(*jparams GDShopDialog__m_known_1__pT_rZ String*)
+PROCEDURE (this: GDShopDialog) m_known_1__pT_rZ*(l_id: Object): BOOLEAN;
+BEGIN
+        RETURN jm_containsKey_1__hT__cHashMap(this.f_byId, l_id)
+    RETURN FALSE
+END m_known_1__pT_rZ;
+(*jparams GDShopDialog__m_item_1__pT_rO String*)
+PROCEDURE (this: GDShopDialog) m_item_1__pT_rO*(l_id: Object): Object;
+BEGIN
+        RETURN jm_get_1__hT__cHashMap(this.f_byId, l_id)
+    RETURN NIL
+END m_item_1__pT_rO;
+(*jparams GDShopDialog__m_money_2__pTI_rV String,_*)
+PROCEDURE (this: GDShopDialog) m_money_2__pTI_rV*(l_currency: Object; l_total: INT32);
+BEGIN
+        jm_put_2__hTI__cHashMap(this.f_balances, l_currency, Math__s_max_2__hII(0, l_total))
+END m_money_2__pTI_rV;
+PROCEDURE (this: GDShopDialog) m_amount_1__pI_rV*(l_total: INT32);
+BEGIN
+        this.f_amount := Math__s_max_2__hII(0, l_total)
+END m_amount_1__pI_rV;
+(*jparams GDShopDialog__m_reset_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDShopDialog) m_reset_1__pO_rV*(l_layer: Object);
+BEGIN
+        jm_clear_0__h__cArrayList(this.f_items)
+        jm_clear_0__h__cArrayList(this.f_groups)
+        jm_clear_0__h__cHashMap(this.f_byId)
+        jm_clear_0__h__cHashMap(this.f_equipped)
+        jm_clear_0__h__cHashMap(this.f_balances)
+        this.f_amount := 0
+        this.f_closed := (-1)
+        this.f_last := (-1)
+        this.f_bought := jr_str("")
+        this.f_failure := jr_str("")
+        jm_setVisible_1__hZ__cGDGameLayer(l_layer, this.f_counter)
+END m_reset_1__pO_rV;
+(*jparams GDShopDialog__m_add_6__pTTTITT_rV String,String,String,_,String,String*)
+PROCEDURE (this: GDShopDialog) m_add_6__pTTTITT_rV*(l_id: Object; l_title: Object; l_description: Object; l_price: INT32; l_icon: Object; l_category: Object);
+  VAR
+    l_item: Object
+BEGIN
+        IF (jm_isEmpty_0__h__cString(l_id) OR jm_containsKey_1__hT__cHashMap(this.f_byId, l_id)) THEN
+            RETURN
+        END
+        l_item := GDShopDialog_Item__new_6__hTTTITT(l_id, l_title, l_description, l_price, l_icon, l_category)
+        jm_add_1__hO__cArrayList(this.f_items, l_item)
+        jm_put_2__hTO__cHashMap(this.f_byId, l_id, l_item)
+        IF (~jm_contains_1__hT__cArrayList(this.f_groups, l_category)) THEN
+            jm_add_1__hT__cArrayList(this.f_groups, l_category)
+        END
+END m_add_6__pTTTITT_rV;
+(*jparams GDShopDialog__m_equip_1__pO_rV GDShopDialog_Item*)
+PROCEDURE (this: GDShopDialog) m_equip_1__pO_rV*(l_item: Object);
+BEGIN
+        IF (jgetf_equip__cGDShopDialog_Item(l_item) & (jgetf_level__cGDShopDialog_Item(l_item) > 0)) THEN
+            jm_put_2__hTT__cHashMap(this.f_equipped, jgetf_category__cGDShopDialog_Item(l_item), jgetf_id__cGDShopDialog_Item(l_item))
+        END
+END m_equip_1__pO_rV;
+PROCEDURE (this: GDShopDialog) m_save_0__p_rT*(): Object;
+  VAR
+    l_data: Object
+    l_state: Object
+    l_item: Object
+    jfi_N98604: INT32
+    jfit_N98604: Object
+BEGIN
+        l_data := JSONObject__new_0__h()
+        jfit_N98604 := jm_iterator_0__h(this.f_items)
+        jfi_N98604 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N98604) THEN EXIT END
+            LOOP
+                l_item := jm_next_0__h__cIterator(jfit_N98604)
+            IF (jgetf_level__cGDShopDialog_Item(l_item) <= 0) THEN
+                EXIT
+            END
+            l_state := JSONObject__new_0__h()
+            jm_put_2__hTI__cJSONObject(l_state, jr_str("level"), jgetf_level__cGDShopDialog_Item(l_item))
+            jm_put_2__hTZ__cJSONObject(l_state, jr_str("equipped"), jm_equals_1__hO__cString(jgetf_id__cGDShopDialog_Item(l_item), GDShopDialog__u_equipped_1__hT(this, jgetf_category__cGDShopDialog_Item(l_item))))
+            jm_put_2__hTO__cJSONObject(l_data, jgetf_id__cGDShopDialog_Item(l_item), l_state)
+                EXIT
+            END
+        END
+        RETURN jm_toString_0__h__cJSONObject(l_data)
+    RETURN NIL
+END m_save_0__p_rT;
+(*jparams GDShopDialog__m_load_1__pT_rV String*)
+PROCEDURE (this: GDShopDialog) m_load_1__pT_rV*(l_saved: Object);
+  VAR
+    l_data: Object
+    l_fields: Object
+    l_item: Object
+    jfi_N99056: INT32
+    jfit_N99056: Object
+BEGIN
+        IF jm_isEmpty_0__h__cString(l_saved) THEN
+            RETURN
+        END
+        l_data := JSONObject__new_1__hT(l_saved)
+        jfit_N99056 := jm_iterator_0__h(this.f_items)
+        jfi_N99056 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N99056) THEN EXIT END
+            LOOP
+                l_item := jm_next_0__h__cIterator(jfit_N99056)
+            IF (~jm_has_1__hT__cJSONObject(l_data, jgetf_id__cGDShopDialog_Item(l_item))) THEN
+                EXIT
+            END
+            l_fields := jm_getJSONObject_1__hT__cJSONObject(l_data, jgetf_id__cGDShopDialog_Item(l_item))
+            jgetf_level__cGDShopDialog_Item(l_item) := Math__s_max_2__hII(0, jm_getInt_1__hT__cJSONObject(l_fields, jr_str("level")))
+            IF jm_getBoolean_1__hT__cJSONObject(l_fields, jr_str("equipped")) THEN
+                GDShopDialog__u_equip_1__hO(this, l_item)
+            END
+                EXIT
+            END
+        END
+END m_load_1__pT_rV;
+(*jparams GDShopDialog__m_open_2__pOJ_rV GDGameLayer,_*)
+PROCEDURE (this: GDShopDialog) m_open_2__pOJ_rV*(l_layer: Object; l_frame: INT64);
+BEGIN
+        this.f_page := 0
+        this.f_offset := 0
+        this.f_bought := jr_str("")
+        this.f_failure := jr_str("")
+        this.f_last := l_frame
+        this.f_closed := (-1)
+        jm_setVisible_1__hZ__cGDGameLayer(l_layer, TRUE)
+END m_open_2__pOJ_rV;
+(*jparams GDShopDialog__m_spendTokens_1__pO_rV GDShopDialog_Item*)
+PROCEDURE (this: GDShopDialog) m_spendTokens_1__pO_rV*(l_item: Object);
+  VAR
+    l_funds: INT32
+    l_price: INT32
+BEGIN
+        IF jgetf_locked__cGDShopDialog_Item(l_item) THEN
+            this.f_failure := jr_str("Locked")
+            RETURN
+        END
+        IF jm_maxed_0__h__cGDShopDialog_Item(l_item) THEN
+            IF jgetf_equip__cGDShopDialog_Item(l_item) THEN
+                GDShopDialog__u_equip_1__hO(this, l_item)
+            ELSE
+                this.f_failure := jr_str("MaxLevel")
+            END
+            RETURN
+        END
+        l_funds := GDShopDialog__u_money_1__hT(this, jgetf_currency__cGDShopDialog_Item(l_item))
+        l_price := jm_price_0__h__cGDShopDialog_Item(l_item)
+        IF (l_funds < l_price) THEN
+            this.f_failure := jr_str("NotEnoughMoney")
+            RETURN
+        END
+        GDShopDialog__u_money_2__hTI(this, jgetf_currency__cGDShopDialog_Item(l_item), (l_funds - l_price))
+        jgetf_level__cGDShopDialog_Item(l_item) := jgetf_level__cGDShopDialog_Item(l_item) + 1
+        IF this.f_autoEquip THEN
+            GDShopDialog__u_equip_1__hO(this, l_item)
+        END
+        this.f_bought := jgetf_id__cGDShopDialog_Item(l_item)
+END m_spendTokens_1__pO_rV;
+(*jparams GDShopDialog__m_current_1__pO_rZ GDShopDialog_Item*)
+PROCEDURE (this: GDShopDialog) m_current_1__pO_rZ*(l_item: Object): BOOLEAN;
+BEGIN
+        RETURN (jm_isEmpty_0__h__cArrayList(this.f_groups) OR jm_equals_1__hT__cObject(jm_get_1__hI__cArrayList(this.f_groups, this.f_page), jgetf_category__cGDShopDialog_Item(l_item)))
+    RETURN FALSE
+END m_current_1__pO_rZ;
+PROCEDURE (this: GDShopDialog) m_columns_0__p_rI*(): INT32;
+BEGIN
+        RETURN Math__s_max_2__hII(1, this.f_bounds.a[2])
+    RETURN 0
+END m_columns_0__p_rI;
+PROCEDURE (this: GDShopDialog) m_rowHeight_0__p_rI*(): INT32;
+  PROCEDURE jif_N100428(): INT32;
+  BEGIN
+    IF (GDShopDialog__u_columns_0__h(this) > 1) THEN RETURN Math__s_min_2__hII(this.f_bounds.a[8], jr_idiv(((this.f_bounds.a[20] - this.f_bounds.a[3])), 2)) ELSE RETURN this.f_bounds.a[8] END
+  END jif_N100428;
+BEGIN
+        RETURN jif_N100428()
+    RETURN 0
+END m_rowHeight_0__p_rI;
+PROCEDURE (this: GDShopDialog) m_capacity_0__p_rI*(): INT32;
+BEGIN
+        RETURN (GDShopDialog__u_columns_0__h(this) * Math__s_max_2__hII(1, jr_idiv(((this.f_bounds.a[20] + this.f_bounds.a[3])), ((GDShopDialog__u_rowHeight_0__h(this) + this.f_bounds.a[3])))))
+    RETURN 0
+END m_capacity_0__p_rI;
+PROCEDURE (this: GDShopDialog) m_left_1__pI_rI*(l_index: INT32): INT32;
+BEGIN
+        RETURN (this.f_bounds.a[5] + (jr_irem(l_index, GDShopDialog__u_columns_0__h(this)) * ((this.f_bounds.a[7] + this.f_bounds.a[4]))))
+    RETURN 0
+END m_left_1__pI_rI;
+PROCEDURE (this: GDShopDialog) m_top_1__pI_rI*(l_index: INT32): INT32;
+BEGIN
+        RETURN (this.f_bounds.a[6] + (jr_idiv(l_index, GDShopDialog__u_columns_0__h(this)) * ((GDShopDialog__u_rowHeight_0__h(this) + this.f_bounds.a[3]))))
+    RETURN 0
+END m_top_1__pI_rI;
+PROCEDURE (this: GDShopDialog) m_visibleCount_0__p_rI*(): INT32;
+  VAR
+    l_size: INT32
+    l_item: Object
+    jfi_N101077: INT32
+    jfit_N101077: Object
+BEGIN
+        l_size := 0
+        jfit_N101077 := jm_iterator_0__h(this.f_items)
+        jfi_N101077 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N101077) THEN EXIT END
+            l_item := jm_next_0__h__cIterator(jfit_N101077)
+            IF GDShopDialog__u_current_1__hO(this, l_item) THEN
+                l_size := l_size + 1
+            END
+        END
+        RETURN l_size
+    RETURN 0
+END m_visibleCount_0__p_rI;
+(*jparams GDShopDialog__m_input_2__pOO_rV GDInstructionState,GDGameLayer*)
+PROCEDURE (this: GDShopDialog) m_input_2__pOO_rV*(l_state_j1: Object; l_layer: Object);
+  VAR
+    l_x: INT32
+    l_y: INT32
+    l_tab: INT32
+    l_size: INT32
+    l_edge: BOOLEAN
+    l_available: INT32
+    l_index: INT32
+    l_left: INT32
+    l_top: INT32
+    l_item: Object
+    jbrk_N102808: BOOLEAN
+    jfi_N102808: INT32
+    jfit_N102808: Object
+BEGIN
+        IF (this.f_counter OR (this.f_last = jm_frameIndex_0__h__cGDInstructionState(l_state_j1))) THEN
+            RETURN
+        END
+        this.f_last := jm_frameIndex_0__h__cGDInstructionState(l_state_j1)
+        this.f_bought := jr_str("")
+        this.f_failure := jr_str("")
+        IF (~jm_isVisible_0__h__cGDGameLayer(l_layer)) THEN
+            RETURN
+        END
+        l_x := jm_dialogCoordinate_2__hOZ__cGDInstructionState(l_state_j1, l_layer, TRUE)
+        l_y := jm_dialogCoordinate_2__hOZ__cGDInstructionState(l_state_j1, l_layer, FALSE)
+        IF (jm_justPressed_1__hT__cGDInstructionState(l_state_j1, jr_str("Escape")) OR (((((l_x >= this.f_bounds.a[13]) & (l_x < (this.f_bounds.a[13] + this.f_bounds.a[15]))) & (l_y >= this.f_bounds.a[14])) & (l_y < (this.f_bounds.a[14] + this.f_bounds.a[16]))))) THEN
+            this.f_closed := this.f_last
+            jm_setVisible_1__hZ__cGDGameLayer(l_layer, FALSE)
+            RETURN
+        END
+        IF ((((jm_size_0__h__cArrayList(this.f_groups) > 1) & (l_x >= this.f_bounds.a[9])) & (l_y >= this.f_bounds.a[10])) & (l_y < (this.f_bounds.a[10] + this.f_bounds.a[12]))) THEN
+            l_tab := jr_idiv(((l_x - this.f_bounds.a[9])), ((this.f_bounds.a[11] + this.f_bounds.a[4])))
+            IF (l_tab < jm_size_0__h__cArrayList(this.f_groups)) THEN
+                this.f_page := l_tab
+                this.f_offset := 0
+            END
+            RETURN
+        END
+        l_size := GDShopDialog__u_visibleCount_0__h(this)
+        IF (l_size > GDShopDialog__u_capacity_0__h(this)) THEN
+            l_edge := (((l_x >= (this.f_bounds.a[0] - 66)) & (l_x < this.f_bounds.a[0])) & (l_y >= this.f_bounds.a[6]))
+            IF (jm_justPressed_1__hT__cGDInstructionState(l_state_j1, jr_str("Up")) OR ((l_edge & (l_y < jr_idiv(this.f_bounds.a[1], 2))))) THEN
+                this.f_offset := Math__s_max_2__hII(0, (this.f_offset - GDShopDialog__u_columns_0__h(this)))
+                RETURN
+            END
+            IF (jm_justPressed_1__hT__cGDInstructionState(l_state_j1, jr_str("Down")) OR l_edge) THEN
+                IF ((this.f_offset + GDShopDialog__u_capacity_0__h(this)) < l_size) THEN
+                    this.f_offset := (this.f_offset + GDShopDialog__u_columns_0__h(this))
+                END
+                RETURN
+            END
+        END
+        IF ((l_x < 0) OR (l_y < 0)) THEN
+            RETURN
+        END
+        l_available := 0
+        jfit_N102808 := jm_iterator_0__h(this.f_items)
+        jfi_N102808 := 0
+        jbrk_N102808 := FALSE
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N102808) THEN EXIT END
+            LOOP
+                l_item := jm_next_0__h__cIterator(jfit_N102808)
+            IF (~GDShopDialog__u_current_1__hO(this, l_item)) THEN
+                EXIT
+            END
+            l_index := (jr_postincI(l_available) - this.f_offset)
+            IF (l_index < 0) THEN
+                EXIT
+            END
+            IF (l_index >= GDShopDialog__u_capacity_0__h(this)) THEN
+                jbrk_N102808 := TRUE; EXIT
+            END
+            l_left := GDShopDialog__u_left_1__hI(this, l_index)
+            l_top := GDShopDialog__u_top_1__hI(this, l_index)
+            IF ((((l_x >= l_left) & (l_x < (l_left + this.f_bounds.a[7]))) & (l_y >= l_top)) & (l_y < (l_top + GDShopDialog__u_rowHeight_0__h(this)))) THEN
+                GDShopDialog__u_spendTokens_1__hO(this, l_item)
+                RETURN
+            END
+                EXIT
+            END
+            IF jbrk_N102808 THEN EXIT END
+        END
+END m_input_2__pOO_rV;
+(*jparams GDShopDialog__m_glyph_5__pOTIII_rV Graphics,String,_,_,_*)
+PROCEDURE (this: GDShopDialog) m_glyph_5__pOTIII_rV*(l_g: Object; l_key: Object; l_x: INT32; l_y: INT32; l_size: INT32);
+BEGIN
+        IF jm_containsKey_1__hT__cHashMap(this.f_icons, l_key) THEN
+            jm_draw_6__hOIIIII(jr_elemObjArray(jr_toObjArray(jm_get_1__hT__cHashMap(this.f_icons, l_key)), 0), l_g, l_x, l_y, 0, l_size, l_size)
+        END
+END m_glyph_5__pOTIII_rV;
+(*jparams GDShopDialog__m_paintRow_4__pOOII_rV Graphics,GDShopDialog_Item,_,_*)
+PROCEDURE (this: GDShopDialog) m_paintRow_4__pOOII_rV*(l_g: Object; l_item: Object; l_left: INT32; l_top: INT32);
+  VAR
+    l_w: INT32
+    l_h: INT32
+    l_state_j2: Object
+    l_center: INT32
+  PROCEDURE jif_N103805(): INT32;
+  BEGIN
+    IF jgetf_locked__cGDShopDialog_Item(l_item) THEN RETURN 5258068 ELSE RETURN 2637662 END
+  END jif_N103805;
+  PROCEDURE jif_N103854(): Object;
+  BEGIN
+    IF jgetf_locked__cGDShopDialog_Item(l_item) THEN RETURN jgetf_lockReason__cGDShopDialog_Item(l_item) ELSE RETURN jif_N103873() END
+  END jif_N103854;
+  PROCEDURE jif_N103873(): Object;
+  BEGIN
+    IF jm_maxed_0__h__cGDShopDialog_Item(l_item) THEN RETURN (jif_N103941()) ELSE RETURN jr_concat(jr_concat(jr_strI(jm_price_0__h__cGDShopDialog_Item(l_item)), jr_str(" ")), jgetf_currency__cGDShopDialog_Item(l_item)) END
+  END jif_N103873;
+  PROCEDURE jif_N103941(): Object;
+  BEGIN
+    IF jm_equals_1__hO__cString(jgetf_id__cGDShopDialog_Item(l_item), GDShopDialog__u_equipped_1__hT(this, jgetf_category__cGDShopDialog_Item(l_item))) THEN RETURN jr_str("Equipped") ELSE RETURN jif_N104001() END
+  END jif_N103941;
+  PROCEDURE jif_N104001(): Object;
+  BEGIN
+    IF jgetf_equip__cGDShopDialog_Item(l_item) THEN RETURN jr_str("Equip") ELSE RETURN jr_str("Owned") END
+  END jif_N104001;
+  PROCEDURE jif_N104653(): Object;
+  BEGIN
+    IF (jgetf_max__cGDShopDialog_Item(l_item) > 1) THEN RETURN jr_concat(jr_concat(jr_concat(jr_str("   "), jr_strI(jgetf_level__cGDShopDialog_Item(l_item))), jr_str("/")), jr_strI(jgetf_max__cGDShopDialog_Item(l_item))) ELSE RETURN jr_str("") END
+  END jif_N104653;
+  PROCEDURE jif_N105000(): INT32;
+  BEGIN
+    IF jgetf_locked__cGDShopDialog_Item(l_item) THEN RETURN 8276067 ELSE RETURN 1798752 END
+  END jif_N105000;
+BEGIN
+        l_w := this.f_bounds.a[7]
+        l_h := GDShopDialog__u_rowHeight_0__h(this)
+        GDSettingsDialog__s_box_6__hOIIIII(l_g, l_left, l_top, l_w, l_h, jif_N103805())
+        l_state_j2 := jif_N103854()
+        IF (GDShopDialog__u_columns_0__h(this) = 1) THEN
+            GDShopDialog__u_glyph_5__hOTIII(this, l_g, jgetf_icon__cGDShopDialog_Item(l_item), (l_left + 14), (l_top + jr_idiv(((l_h - 54)), 2)), 54)
+            GDSettingsDialog__s_text_5__hOTIII(l_g, jr_concat(jgetf_title__cGDShopDialog_Item(l_item), (jif_N104653())), (l_left + 86), (l_top + jr_idiv(l_h, 3)), 16777215)
+            GDSettingsDialog__s_text_5__hOTIII(l_g, jgetf_description__cGDShopDialog_Item(l_item), (l_left + 86), (l_top + jr_idiv((2 * l_h), 3)), 10077423)
+            GDSettingsDialog__s_box_6__hOIIIII(l_g, ((l_left + l_w) - 177), (l_top + 16), 158, (l_h - 32), jif_N105000())
+            GDSettingsDialog__s_center_4__hOTII(l_g, l_state_j2, ((l_left + l_w) - 98), (l_top + jr_idiv(l_h, 2)))
+        ELSE
+            l_center := (l_left + jr_idiv(l_w, 2))
+            GDShopDialog__u_glyph_5__hOTIII(this, l_g, jgetf_icon__cGDShopDialog_Item(l_item), (l_center - 40), (l_top + 22), 80)
+            GDSettingsDialog__s_center_4__hOTII(l_g, jgetf_title__cGDShopDialog_Item(l_item), l_center, (l_top + 122))
+            GDSettingsDialog__s_box_6__hOIIIII(l_g, (l_left + 8), ((l_top + l_h) - 63), (l_w - 16), 50, 1798752)
+            GDSettingsDialog__s_center_4__hOTII(l_g, l_state_j2, l_center, ((l_top + l_h) - 38))
+        END
+END m_paintRow_4__pOOII_rV;
+(*jparams GDShopDialog__s_paintNotice_4__pOIIT Graphics,_,_,String*)
+PROCEDURE GDShopDialog__s_paintNotice_4__pOIIT*(l_g: Object; l_x: INT32; l_y: INT32; l_message: Object);
+  VAR
+    l_font: Object
+    l_color: INT32
+    l_w: INT32
+    jres_N105345: JAny
+    jexc_N105345: Object
+    jtbrk_N105345: BOOLEAN
+    jtcont_N105345: BOOLEAN
+  PROCEDURE jtry_N105345();
+  BEGIN
+            jm_setFont_1__hO__cGraphics(l_g, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), 26))
+            l_w := (jm_stringWidth_1__hT__cFont(jm_getFont_0__h__cGraphics(l_g), l_message) + 22)
+            GDSettingsDialog__s_box_6__hOIIIII(l_g, (l_x - jr_idiv(l_w, 2)), (l_y - 20), l_w, 40, 1586510)
+            GDSettingsDialog__s_center_4__hOTII(l_g, l_message, l_x, l_y)
+  END jtry_N105345;
+BEGIN
+    GDShopDialog__clinit()
+        l_font := jm_getFont_0__h__cGraphics(l_g)
+        l_color := jm_getColor_0__h__cGraphics(l_g)
+        jtbrk_N105345 := FALSE; jtcont_N105345 := FALSE; jres_N105345 := NIL
+        PCALL(jres_N105345, jtry_N105345)
+        IF jres_N105345 # NIL THEN
+            jexc_N105345 := jr_excObj(jres_N105345)
+            IF TRUE THEN
+            jm_setFont_1__hO__cGraphics(l_g, l_font)
+            jm_setColor_1__hI__cGraphics(l_g, l_color)
+                RAISE(jres_N105345)
+            END
+        END
+            jm_setFont_1__hO__cGraphics(l_g, l_font)
+            jm_setColor_1__hI__cGraphics(l_g, l_color)
+END GDShopDialog__s_paintNotice_4__pOIIT;
+(*jparams GDShopDialog__m_paint_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDShopDialog) m_paint_3__pOII_rV*(l_g: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_original: Object
+    l_color: INT32
+    l_width: INT32
+    l_height: INT32
+    l_tab: INT32
+    l_i: INT32
+    l_available: INT32
+    l_index: INT32
+    l_item: Object
+    l_count: INT32
+    l_edge_j1: INT32
+    jbrk_N107897: BOOLEAN
+    jfi_N107897: INT32
+    jfit_N107897: Object
+    jres_N106040: JAny
+    jexc_N106040: Object
+    jtbrk_N106040: BOOLEAN
+    jtcont_N106040: BOOLEAN
+    jret: BOOLEAN
+  PROCEDURE jif_N107584(): INT32;
+  BEGIN
+    IF (this.f_page = l_i) THEN RETURN 3503274 ELSE RETURN 3295075 END
+  END jif_N107584;
+  PROCEDURE jtry_N106040();
+  BEGIN
+            jm_setFont_1__hO__cGraphics(l_g, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), 22))
+            IF this.f_counter THEN
+                GDSettingsDialog__s_box_6__hOIIIII(l_g, (l_x + 5), (l_y + 5), (l_width - 10), (l_height - 10), 1452356)
+                GDShopDialog__u_glyph_5__hOTIII(this, l_g, this.f_title, (l_x + 13), (l_y + 7), 32)
+                GDSettingsDialog__s_text_5__hOTIII(l_g, Integer__s_toString_1__hI(this.f_amount), (l_x + 51), (l_y + jr_idiv(l_height, 2)), 16777215)
+                jret := TRUE; RETURN
+            END
+            GDSettingsDialog__s_box_6__hOIIIII(l_g, (l_x + 15), (l_y + 15), (l_width - 30), (l_height - 30), 1582650)
+            jm_setFont_1__hO__cGraphics(l_g, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), 30))
+            GDSettingsDialog__s_text_5__hOTIII(l_g, this.f_title, (l_x + this.f_bounds.a[5]), (l_y + 64), 16777215)
+            jm_setFont_1__hO__cGraphics(l_g, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), 22))
+            GDSettingsDialog__s_text_5__hOTIII(l_g, jr_concat(jr_concat(jr_concat(jr_str("Coins "), jr_strI(GDShopDialog__u_money_1__hT(this, jr_str("Coins")))), jr_str("     Gems ")), jr_strI(GDShopDialog__u_money_1__hT(this, jr_str("Gems")))), (l_x + jr_idiv(l_width, 2)), (l_y + 64), 16440183)
+            GDSettingsDialog__s_box_6__hOIIIII(l_g, (l_x + this.f_bounds.a[13]), (l_y + this.f_bounds.a[14]), this.f_bounds.a[15], this.f_bounds.a[16], 10175844)
+            GDSettingsDialog__s_center_4__hOTII(l_g, jr_str("X"), ((l_x + this.f_bounds.a[13]) + jr_idiv(this.f_bounds.a[15], 2)), ((l_y + this.f_bounds.a[14]) + jr_idiv(this.f_bounds.a[16], 2)))
+            IF (jm_size_0__h__cArrayList(this.f_groups) > 1) THEN
+                l_i := 0
+                WHILE (l_i < jm_size_0__h__cArrayList(this.f_groups)) DO
+                    l_tab := ((l_x + this.f_bounds.a[9]) + (l_i * ((this.f_bounds.a[11] + this.f_bounds.a[4]))))
+                    GDSettingsDialog__s_box_6__hOIIIII(l_g, l_tab, (l_y + this.f_bounds.a[10]), this.f_bounds.a[11], this.f_bounds.a[12], jif_N107584())
+                    GDSettingsDialog__s_center_4__hOOII(l_g, jm_get_1__hI__cArrayList(this.f_groups, l_i), (l_tab + jr_idiv(this.f_bounds.a[11], 2)), ((l_y + this.f_bounds.a[10]) + jr_idiv(this.f_bounds.a[12], 2)))
+                    l_i := l_i + 1
+                END
+            END
+            l_available := 0
+            jfit_N107897 := jm_iterator_0__h(this.f_items)
+            jfi_N107897 := 0
+            jbrk_N107897 := FALSE
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N107897) THEN EXIT END
+                LOOP
+                    l_item := jm_next_0__h__cIterator(jfit_N107897)
+                IF (~GDShopDialog__u_current_1__hO(this, l_item)) THEN
+                    EXIT
+                END
+                l_index := (jr_postincI(l_available) - this.f_offset)
+                IF (l_index < 0) THEN
+                    EXIT
+                END
+                IF (l_index >= GDShopDialog__u_capacity_0__h(this)) THEN
+                    jbrk_N107897 := TRUE; EXIT
+                END
+                GDShopDialog__u_paintRow_4__hOOII(this, l_g, l_item, (l_x + GDShopDialog__u_left_1__hI(this, l_index)), (l_y + GDShopDialog__u_top_1__hI(this, l_index)))
+                    EXIT
+                END
+                IF jbrk_N107897 THEN EXIT END
+            END
+            l_count := GDShopDialog__u_visibleCount_0__h(this)
+            IF (l_count > GDShopDialog__u_capacity_0__h(this)) THEN
+                l_edge_j1 := ((l_x + l_width) - 61)
+                GDSettingsDialog__s_box_6__hOIIIII(l_g, l_edge_j1, (l_y + this.f_bounds.a[6]), 39, 50, 3239599)
+                GDSettingsDialog__s_center_4__hOTII(l_g, jr_str("^"), (l_edge_j1 + 20), ((l_y + this.f_bounds.a[6]) + 25))
+                GDSettingsDialog__s_box_6__hOIIIII(l_g, l_edge_j1, ((l_y + l_height) - 89), 39, 50, 3239599)
+                GDSettingsDialog__s_center_4__hOTII(l_g, jr_str("v"), (l_edge_j1 + 20), ((l_y + l_height) - 64))
+                GDSettingsDialog__s_text_5__hOTIII(l_g, jr_concat(jr_concat(jr_concat(jr_concat(jr_strI(((this.f_offset + 1))), jr_str(" - ")), jr_strI(Math__s_min_2__hII(l_count, (this.f_offset + GDShopDialog__u_capacity_0__h(this))))), jr_str(" / ")), jr_strI(l_count)), (l_x + this.f_bounds.a[5]), (l_y + 139), 11919103)
+            END
+  END jtry_N106040;
+BEGIN
+        l_original := jm_getFont_0__h__cGraphics(l_g)
+        l_color := jm_getColor_0__h__cGraphics(l_g)
+        l_width := this.f_bounds.a[0]
+        l_height := this.f_bounds.a[1]
+        jtbrk_N106040 := FALSE; jtcont_N106040 := FALSE; jres_N106040 := NIL
+        PCALL(jres_N106040, jtry_N106040)
+        IF jres_N106040 # NIL THEN
+            jexc_N106040 := jr_excObj(jres_N106040)
+            IF TRUE THEN
+            jm_setFont_1__hO__cGraphics(l_g, l_original)
+            jm_setColor_1__hI__cGraphics(l_g, l_color)
+                RAISE(jres_N106040)
+            END
+        END
+            jm_setFont_1__hO__cGraphics(l_g, l_original)
+            jm_setColor_1__hI__cGraphics(l_g, l_color)
+        IF jret THEN RETURN END
+END m_paint_3__pOII_rV;
+
+(*jclass GDShopDialog_Item extends Object*)
+(*jouter GDShopDialog_Item GDShopDialog static*)
+TYPE
+  GDShopDialog_Item* = POINTER TO RECORD (Object)
+    f_id*: Object
+    f_title*: Object
+    f_description*: Object
+    f_icon*: Object
+    f_category*: Object
+    f_base*: INT32
+    f_currency*: Object
+    f_lockReason*: Object
+    f_multiplier*: LONGREAL
+    f_level*: INT32
+    f_max*: INT32
+    f_equip*: BOOLEAN
+    f_locked*: BOOLEAN
+  END
+VAR
+  GDShopDialog_Item__sinit: BOOLEAN
+PROCEDURE GDShopDialog_Item__clinit*();
+BEGIN
+    IF GDShopDialog_Item__sinit THEN RETURN END
+    GDShopDialog_Item__sinit := TRUE
+    Object__clinit()
+END GDShopDialog_Item__clinit;
+PROCEDURE GDShopDialog_Item__initFields*(this: GDShopDialog_Item);
+BEGIN
+    this.f_currency := jr_str("Coins")
+    this.f_lockReason := jr_str("")
+    this.f_multiplier := 1.0D0
+    this.f_max := 1
+END GDShopDialog_Item__initFields;
+PROCEDURE GDShopDialog_Item__init_6__pTTTITT*(this: GDShopDialog_Item; l_id: Object; l_title: Object; l_description: Object; l_price: INT32; l_icon: Object; l_category: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDShopDialog_Item__initFields(this)
+            this.f_id := l_id
+            this.f_title := l_title
+            this.f_description := l_description
+            this.f_base := Math__s_max_2__hII(0, l_price)
+            this.f_icon := l_icon
+            this.f_category := l_category
+END GDShopDialog_Item__init_6__pTTTITT;
+PROCEDURE GDShopDialog_Item__new_6__pTTTITT*(l_id: Object; l_title: Object; l_description: Object; l_price: INT32; l_icon: Object; l_category: Object): Object;
+  VAR this: GDShopDialog_Item
+BEGIN
+    GDShopDialog_Item__clinit()
+    NEW(this)
+    GDShopDialog_Item__init_6__pTTTITT(this, l_id, l_title, l_description, l_price, l_icon, l_category)
+    RETURN this
+END GDShopDialog_Item__new_6__pTTTITT;
+PROCEDURE (this: GDShopDialog_Item) m_price_0__p_rI*(): INT32;
+BEGIN
+            RETURN jr_l2i(Math__s_min_2__hIU(Integer__sget_MAX_VALUE(), Math__s_round_1__hD((jr_d(jr_d(this.f_base)) * Math__s_pow_2__hDI(this.f_multiplier, this.f_level)))))
+    RETURN 0
+END m_price_0__p_rI;
+PROCEDURE (this: GDShopDialog_Item) m_maxed_0__p_rZ*(): BOOLEAN;
+BEGIN
+            RETURN ((this.f_max > 0) & (this.f_level >= this.f_max))
+    RETURN FALSE
+END m_maxed_0__p_rZ;
+

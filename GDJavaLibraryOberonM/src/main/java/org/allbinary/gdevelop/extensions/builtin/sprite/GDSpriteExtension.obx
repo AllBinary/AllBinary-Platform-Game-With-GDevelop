@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.sprite*)
+
+(*jclass GDSpriteExtension extends Object*)
+TYPE
+  GDSpriteExtension* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDSpriteExtension__sinit: BOOLEAN
+PROCEDURE GDSpriteExtension__clinit*();
+BEGIN
+    IF GDSpriteExtension__sinit THEN RETURN END
+    GDSpriteExtension__sinit := TRUE
+    Object__clinit()
+END GDSpriteExtension__clinit;
+PROCEDURE GDSpriteExtension__initFields*(this: GDSpriteExtension);
+BEGIN
+END GDSpriteExtension__initFields;
+PROCEDURE GDSpriteExtension__init_0__p*(this: GDSpriteExtension);
+BEGIN
+    Object__init_0__h(this)
+    GDSpriteExtension__initFields(this)
+END GDSpriteExtension__init_0__p;
+PROCEDURE GDSpriteExtension__new_0__p*(): Object;
+  VAR this: GDSpriteExtension
+BEGIN
+    GDSpriteExtension__clinit()
+    NEW(this)
+    GDSpriteExtension__init_0__p(this)
+    RETURN this
+END GDSpriteExtension__new_0__p;
+

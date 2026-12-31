@@ -1,0 +1,85 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDPrimitiveDrawingLinesOnly extends Animation*)
+TYPE
+  GDPrimitiveDrawingLinesOnly* = POINTER TO RECORD (Animation)
+    f_logUtil*: Object
+    f_pointFactory*: Object
+    f_NULL_ALLBINARY_LAYER*: Object
+    f_colorAnimation*: Object
+    f_linePathAnimation*: Object
+    f_pointList*: Object
+  END
+VAR
+  GDPrimitiveDrawingLinesOnly__sinit: BOOLEAN
+PROCEDURE GDPrimitiveDrawingLinesOnly__clinit*();
+BEGIN
+    IF GDPrimitiveDrawingLinesOnly__sinit THEN RETURN END
+    GDPrimitiveDrawingLinesOnly__sinit := TRUE
+    Animation__clinit()
+END GDPrimitiveDrawingLinesOnly__clinit;
+PROCEDURE GDPrimitiveDrawingLinesOnly__initFields*(this: GDPrimitiveDrawingLinesOnly);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_pointFactory := PointFactory__s_getInstance_0__h()
+    this.f_NULL_ALLBINARY_LAYER := AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()
+    this.f_colorAnimation := Animation__new_0__h()
+    this.f_linePathAnimation := LinePathAnimation__new_0__h()
+    this.f_pointList := BasicArrayListD__new_0__h()
+END GDPrimitiveDrawingLinesOnly__initFields;
+PROCEDURE GDPrimitiveDrawingLinesOnly__init_0__p*(this: GDPrimitiveDrawingLinesOnly);
+BEGIN
+    Animation__init_0__h(this)
+    GDPrimitiveDrawingLinesOnly__initFields(this)
+END GDPrimitiveDrawingLinesOnly__init_0__p;
+PROCEDURE GDPrimitiveDrawingLinesOnly__new_0__p*(): Object;
+  VAR this: GDPrimitiveDrawingLinesOnly
+BEGIN
+    GDPrimitiveDrawingLinesOnly__clinit()
+    NEW(this)
+    GDPrimitiveDrawingLinesOnly__init_0__p(this)
+    RETURN this
+END GDPrimitiveDrawingLinesOnly__new_0__p;
+PROCEDURE (this: GDPrimitiveDrawingLinesOnly) m_nextFrame_0__p_rV*();
+BEGIN
+END m_nextFrame_0__p_rV;
+PROCEDURE (this: GDPrimitiveDrawingLinesOnly) m_clear_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cBasicArrayList(this.f_pointList)
+END m_clear_0__p_rV;
+(*jparams GDPrimitiveDrawingLinesOnly__m_addFillColor_1__pO_rV BasicColor*)
+PROCEDURE (this: GDPrimitiveDrawingLinesOnly) m_addFillColor_1__pO_rV*(l_basicColor: Object);
+BEGIN
+        jm_setBasicColorP_1__hO__cAnimation(this.f_colorAnimation, l_basicColor)
+END m_addFillColor_1__pO_rV;
+PROCEDURE (this: GDPrimitiveDrawingLinesOnly) m_addLineV2_5__pIIIII_rV*(l_x: INT32; l_y: INT32; l_x2: INT32; l_y2: INT32; l_thickness: INT32);
+BEGIN
+        jm_add_1__hO__cBasicArrayList(this.f_pointList, jm_createXY_2__hII__cPointFactory(this.f_pointFactory, l_x, l_y))
+        jm_add_1__hO__cBasicArrayList(this.f_pointList, jm_createXY_2__hII__cPointFactory(this.f_pointFactory, l_x2, l_y2))
+END m_addLineV2_5__pIIIII_rV;
+(*jparams GDPrimitiveDrawingLinesOnly__m_paintXY_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDPrimitiveDrawingLinesOnly) m_paintXY_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_size: INT32
+    l_point: Object
+    l_nextPoint: Object
+    l_index: INT32
+BEGIN
+        jm_paintXY_3__hOII__cAnimation(this.f_colorAnimation, l_graphics, l_x, l_y)
+        l_size := jm_size_0__h__cBasicArrayList(this.f_pointList)
+        
+        
+        l_index := 1
+        WHILE (l_index < l_size) DO
+            l_point := jcast_GPoint(jm_get_1__hI__cBasicArrayList(this.f_pointList, (l_index - 1)))
+            l_nextPoint := jcast_GPoint(jm_get_1__hI__cBasicArrayList(this.f_pointList, l_index))
+            jm_paint_4__hOOOO__cLinePathAnimation(this.f_linePathAnimation, l_graphics, l_point, l_nextPoint, this.f_NULL_ALLBINARY_LAYER)
+            l_index := (l_index + 2)
+        END
+END m_paintXY_3__pOII_rV;
+(*jparams GDPrimitiveDrawingLinesOnly__m_paintThreedXYZ_4__pOIII_rV Graphics,_,_,_*)
+PROCEDURE (this: GDPrimitiveDrawingLinesOnly) m_paintThreedXYZ_4__pOIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_z: INT32);
+BEGIN
+END m_paintThreedXYZ_4__pOIII_rV;
+

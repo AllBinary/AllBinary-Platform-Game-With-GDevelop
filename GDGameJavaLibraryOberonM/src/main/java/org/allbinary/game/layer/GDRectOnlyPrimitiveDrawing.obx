@@ -1,0 +1,62 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDRectOnlyPrimitiveDrawing extends Animation*)
+TYPE
+  GDRectOnlyPrimitiveDrawing* = POINTER TO RECORD (Animation)
+    f_logUtil*: Object
+    f_rectangleFilledAnimation*: Object
+    f_x*: INT32
+    f_y*: INT32
+  END
+VAR
+  GDRectOnlyPrimitiveDrawing__sinit: BOOLEAN
+PROCEDURE GDRectOnlyPrimitiveDrawing__clinit*();
+BEGIN
+    IF GDRectOnlyPrimitiveDrawing__sinit THEN RETURN END
+    GDRectOnlyPrimitiveDrawing__sinit := TRUE
+    Animation__clinit()
+END GDRectOnlyPrimitiveDrawing__clinit;
+PROCEDURE GDRectOnlyPrimitiveDrawing__initFields*(this: GDRectOnlyPrimitiveDrawing);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_rectangleFilledAnimation := ARectangleFilledAnimation__new_0__h()
+END GDRectOnlyPrimitiveDrawing__initFields;
+PROCEDURE GDRectOnlyPrimitiveDrawing__init_0__p*(this: GDRectOnlyPrimitiveDrawing);
+BEGIN
+    Animation__init_0__h(this)
+    GDRectOnlyPrimitiveDrawing__initFields(this)
+END GDRectOnlyPrimitiveDrawing__init_0__p;
+PROCEDURE GDRectOnlyPrimitiveDrawing__new_0__p*(): Object;
+  VAR this: GDRectOnlyPrimitiveDrawing
+BEGIN
+    GDRectOnlyPrimitiveDrawing__clinit()
+    NEW(this)
+    GDRectOnlyPrimitiveDrawing__init_0__p(this)
+    RETURN this
+END GDRectOnlyPrimitiveDrawing__new_0__p;
+PROCEDURE (this: GDRectOnlyPrimitiveDrawing) m_nextFrame_0__p_rV*();
+BEGIN
+END m_nextFrame_0__p_rV;
+(*jparams GDRectOnlyPrimitiveDrawing__m_addFillColor_1__pO_rV BasicColor*)
+PROCEDURE (this: GDRectOnlyPrimitiveDrawing) m_addFillColor_1__pO_rV*(l_basicColor: Object);
+BEGIN
+        jm_setBasicColorP_1__hO__cARectangleFilledAnimation(this.f_rectangleFilledAnimation, l_basicColor)
+END m_addFillColor_1__pO_rV;
+PROCEDURE (this: GDRectOnlyPrimitiveDrawing) m_addFillRectangle_4__pIIII_rV*(l_x: INT32; l_y: INT32; l_x2: INT32; l_y2: INT32);
+BEGIN
+        jgetf_x__cARectangleFilledAnimation(this.f_rectangleFilledAnimation) := l_x
+        jgetf_y__cARectangleFilledAnimation(this.f_rectangleFilledAnimation) := l_y
+        jm_setWidth_1__hI__cARectangleFilledAnimation(this.f_rectangleFilledAnimation, (l_x2 - l_x))
+        jm_setHeight_1__hI__cARectangleFilledAnimation(this.f_rectangleFilledAnimation, (l_y2 - l_y))
+END m_addFillRectangle_4__pIIII_rV;
+(*jparams GDRectOnlyPrimitiveDrawing__m_paintXY_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDRectOnlyPrimitiveDrawing) m_paintXY_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+BEGIN
+        jm_paintXY_3__hOII__cARectangleFilledAnimation(this.f_rectangleFilledAnimation, l_graphics, this.f_x, this.f_y)
+END m_paintXY_3__pOII_rV;
+(*jparams GDRectOnlyPrimitiveDrawing__m_paintThreedXYZ_4__pOIII_rV Graphics,_,_,_*)
+PROCEDURE (this: GDRectOnlyPrimitiveDrawing) m_paintThreedXYZ_4__pOIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_z: INT32);
+BEGIN
+END m_paintThreedXYZ_4__pOIII_rV;
+

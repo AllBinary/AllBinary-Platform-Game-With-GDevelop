@@ -21,6 +21,25 @@ impl Random {
         self.seed = self.seed.wrapping_mul(0x5DEECE66D).wrapping_add(11) & ((1u64 << 48) - 1);
         (self.seed >> 16) as u32 as i32
     }
+    pub fn nextIntBounded(&mut self, bound: i32) -> i32 {
+        assert!(bound > 0, "IllegalArgumentException: bound must be positive");
+        let mask = bound - 1;
+        loop {
+            let bits = (self.nextInt() as u32 >> 1) as i32;
+            if bound & mask == 0 {
+                return ((bits as i64 * bound as i64) >> 31) as i32;
+            }
+            let value = bits % bound;
+            if (bits - value).checked_add(mask).is_some() {
+                return value;
+            }
+        }
+    }
+    pub fn nextDouble(&mut self) -> f64 {
+        let high = (self.nextInt() as u32 >> 6) as u64;
+        let low = (self.nextInt() as u32 >> 5) as u64;
+        ((high << 27) | low) as f64 / 9007199254740992.0
+    }
     // Java nextBytes(bytes) fills the array: the converted code assigns the array these count random bytes
     pub fn java_next_bytes(&mut self, count: usize) -> Vec<i8> {
         let mut bytes: Vec<i8> = Vec::with_capacity(count);
@@ -33,8 +52,8 @@ impl Random {
 }
 use crate::java::lang::Exception::*;
 use super::GDInstructionState::GDInstructionState;
-use super::GDInstruction::GDInstruction;
 use super::GDExtensionObjectList::GDExtensionObjectList;
+use super::GDInstruction::GDInstruction;
 
 // Borrows the object of a Java reference
 macro_rules! jcall {
@@ -52,6 +71,17 @@ pub struct GDDungeonGenerator {
     pub rooms: Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>,
     pub steps: i32,
     pub restarts: i32,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDDungeonGenerator
+impl crate::java::lang::JavaCycles::JavaTrace for GDDungeonGenerator {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.random, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rooms, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.random);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rooms);
+    }
 }
 
 pub static GDDungeonGenerator_CORRIDOR: crate::JavaStatic<i32> = crate::JavaStatic::new(|| -1);
@@ -87,12 +117,12 @@ impl GDDungeonGenerator {
     }
 
     pub fn new(mut width: i32, mut height: i32, mut random: Option<Rc<RefCell<Random>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(width, height, random))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(width, height, random))))
     }
     
 
     pub fn range(&mut self, mut min: i32, mut max: i32) -> i32 {
-        return min + { let java_receiver = self.random.clone(); let java_arguments = ((1).max(max - min + 1),); let java_result = jcall!(java_receiver).nextInt(java_arguments.0); java_result };
+        return min + { let java_random = (self.random).clone(); let java_bound = ((1) as i32).max((max - min + 1) as i32); jcall!(java_random).nextIntBounded(java_bound) };
     }
     
 
@@ -116,8 +146,8 @@ impl GDDungeonGenerator {
             let mut attempt: i32 = 0;
             while attempt < attempts && jcall!(self.rooms).size() < count {
                 'java_next_N66435: {
-            let mut w: i32 = { let java_arguments = ({ let java_argument = (1).max(minW); java_argument }, (self.width - 2).min(maxW),); self.range(java_arguments.0, java_arguments.1) };
-            let mut h: i32 = { let java_arguments = ({ let java_argument = (1).max(minH); java_argument }, (self.height - 2).min(maxH),); self.range(java_arguments.0, java_arguments.1) };
+            let mut w: i32 = { let java_arguments = ({ let java_argument = ((1) as i32).max((minW) as i32); java_argument }, ((self.width - 2) as i32).min((maxW) as i32),); self.range(java_arguments.0, java_arguments.1) };
+            let mut h: i32 = { let java_arguments = ({ let java_argument = ((1) as i32).max((minH) as i32); java_argument }, ((self.height - 2) as i32).min((maxH) as i32),); self.range(java_arguments.0, java_arguments.1) };
             let mut x: i32 = { let java_arguments = (1, self.width - w - 1,); self.range(java_arguments.0, java_arguments.1) };
             let mut y: i32 = { let java_arguments = (1, self.height - h - 1,); self.range(java_arguments.0, java_arguments.1) };
             if !self.free(x.clone(), y.clone(), w.clone(), h.clone()) {
@@ -144,29 +174,29 @@ impl GDDungeonGenerator {
             self.join(size - 1, 0, thickness.clone());
         }
         for i in (0..extra) {
-            let mut start: i32 = jcall!(self.random).nextInt(size.clone());
+            let mut start: i32 = { let java_random = (self.random).clone(); let java_bound = size.clone(); jcall!(java_random).nextIntBounded(java_bound) };
             { let java_arguments = (start.clone(), (start + self.range(1, size - 1)) % size, thickness.clone(),); self.join(java_arguments.0, java_arguments.1, java_arguments.2) };
         }
     }
     
 
     pub fn join(&mut self, mut from: i32, mut to: i32, mut thickness: i32) {
-        let mut a: Vec<i32> = jcall!(self.rooms).get(from.clone());
-        let mut b: Vec<i32> = jcall!(self.rooms).get(to.clone());
+        let mut a: Vec<i32> = crate::java::lang::JavaSelf::java_for_each_value::<Vec<i32>>(jcall!(self.rooms).get(from.clone()));
+        let mut b: Vec<i32> = crate::java::lang::JavaSelf::java_for_each_value::<Vec<i32>>(jcall!(self.rooms).get(to.clone()));
         let mut x: i32 = a[(0) as usize] + a[(2) as usize] / 2;
         let mut y: i32 = a[(1) as usize] + a[(3) as usize] / 2;
         let mut targetX: i32 = b[(0) as usize] + b[(2) as usize] / 2;
         let mut targetY: i32 = b[(1) as usize] + b[(3) as usize] / 2;
         let mut horizontal: bool = jcall!(self.random).nextBoolean();
-        let mut size: i32 = (1).max((thickness).min((self.width).min(self.height)));
+        let mut size: i32 = ((1) as i32).max((((thickness) as i32).min((((self.width) as i32).min((self.height) as i32)) as i32)) as i32);
         while x != targetX || y != targetY {
             if x != targetX && (horizontal || y == targetY) {
                 x += (if x < targetX { 1 } else { -1 });
             } else {
                 y += (if y < targetY { 1 } else { -1 });
             }
-            for row in ((1).max(y - size / 2)..(self.height - 1).min(y + (size + 1) / 2)) {
-                for col in ((1).max(x - size / 2)..(self.width - 1).min(x + (size + 1) / 2)) {
+            for row in (((1) as i32).max((y - size / 2) as i32)..((self.height - 1) as i32).min((y + (size + 1) / 2) as i32)) {
+                for col in (((1) as i32).max((x - size / 2) as i32)..((self.width - 1) as i32).min((x + (size + 1) / 2) as i32)) {
                     let mut cell: i32 = row * self.width + col;
                     if self.tiles[(cell) as usize] == 0 {
                         { let java_index = (cell) as usize; self.tiles[java_index] = GDDungeonGenerator_CORRIDOR.with(Clone::clone).clone(); };
@@ -179,11 +209,11 @@ impl GDDungeonGenerator {
     
 
     pub fn cave(&mut self, mut fraction: f64, mut brush: i32, mut border: i32) {
-        let mut margin: i32 = (1).max(border);
-        if margin > ((self.width).min(self.height) - 1) / 2 {
+        let mut margin: i32 = ((1) as i32).max((border) as i32);
+        if margin > (((self.width) as i32).min((self.height) as i32) - 1) / 2 {
             return;
         }
-        let mut target: i32 = ((self.width - 2 * margin) * (self.height - 2 * margin)).min((((((1).min(fraction) * (((self.tiles.len() as i32)) as f64)) as f64).round() as i64) as i32));
+        let mut target: i32 = (((self.width - 2 * margin) * (self.height - 2 * margin)) as i32).min((((((((1) as f64).min((fraction) as f64) * (((self.tiles.len() as i32)) as f64)) as f64).round() as i64) as i32)) as i32);
         let mut frontier: Vec<i32> = vec![0; ((self.tiles.len() as i32)) as usize];
         let mut queued: Vec<bool> = vec![false; ((self.tiles.len() as i32)) as usize];
         let mut center: i32 = self.height / 2 * self.width + self.width / 2;
@@ -194,10 +224,10 @@ impl GDDungeonGenerator {
         let mut carved: i32 = 0;
         let mut retraced: i32 = 0;
         let mut directions: Vec<i32> = vec![1, -1, self.width.clone(), -self.width];
-        let mut size: i32 = (1).max((brush).min((self.width).min(self.height)));
+        let mut size: i32 = ((1) as i32).max((((brush) as i32).min((((self.width) as i32).min((self.height) as i32)) as i32)) as i32);
         while carved < target && active > 0 {
             if retraced >= size * 4 {
-                let mut index: i32 = jcall!(self.random).nextInt(active.clone());
+                let mut index: i32 = { let java_random = (self.random).clone(); let java_bound = active.clone(); jcall!(java_random).nextIntBounded(java_bound) };
                 head = { let java_value = (frontier[(index) as usize]).clone(); java_value }.clone();
                 frontier[(index) as usize] = { let java_value = (frontier[({ active -= 1; active }) as usize]).clone(); java_value }.clone();
                 if self.tiles[(head) as usize] != 0 {
@@ -208,8 +238,8 @@ impl GDDungeonGenerator {
             let mut previous: i32 = carved.clone();
             let mut x: i32 = head % self.width;
             let mut y: i32 = head / self.width;
-            for row in ((margin).max(y - size / 2)..(self.height - margin).min(y + (size + 1) / 2)) {
-                for col in ((margin).max(x - size / 2)..(self.width - margin).min(x + (size + 1) / 2)) {
+            for row in (((margin) as i32).max((y - size / 2) as i32)..((self.height - margin) as i32).min((y + (size + 1) / 2) as i32)) {
+                for col in (((margin) as i32).max((x - size / 2) as i32)..((self.width - margin) as i32).min((x + (size + 1) / 2) as i32)) {
                     let mut cell: i32 = row * self.width + col;
                     if self.tiles[(cell) as usize] != 0 {
                         continue;
@@ -229,7 +259,7 @@ impl GDDungeonGenerator {
             }
             self.steps += 1;
             retraced = (if previous == carved { retraced + 1 } else { 0 });
-            let mut next: i32 = head + directions[(jcall!(self.random).nextInt(4)) as usize];
+            let mut next: i32 = head + directions[({ let java_random = (self.random).clone(); let java_bound = 4; jcall!(java_random).nextIntBounded(java_bound) }) as usize];
             if next % self.width < margin || next % self.width >= self.width - margin || next / self.width < margin || next / self.width >= self.height - margin {
                 head = center.clone();
                 self.restarts += 1;
@@ -274,7 +304,7 @@ impl GDDungeonGenerator {
         let mut tile: i32 = ((jcall!(call).n(1)) as i32);
         let mut width: i32 = ((jcall!(call).n(2)) as i32);
         let mut height: i32 = ((jcall!(call).n(3)) as i32);
-        if tile <= 0 || width < 3 || height < 3 || width > GDDungeonGenerator_MAX_CELLS.with(Clone::clone) / height || tile > i32::MAX / (width).max(height) {
+        if tile <= 0 || width < 3 || height < 3 || width > GDDungeonGenerator_MAX_CELLS.with(Clone::clone) / height || tile > i32::MAX / ((width) as i32).max((height) as i32) {
             return false;
         }
         let mut map: Option<Rc<RefCell<GDDungeonGenerator>>> = GDDungeonGenerator::new(width.clone(), height.clone(), ({ let java_field = jcall!(({ let java_field = jcall!(call).state.clone(); java_field })).instanceRandom.clone(); java_field }).clone());
@@ -301,8 +331,8 @@ impl GDDungeonGenerator {
             }
         }
         for i in (0..{ let java_bound = jcall!(({ let java_field = jcall!(map).rooms.clone(); java_field })).size(); java_bound }) {
-            let mut bounds: Vec<i32> = jcall!(({ let java_field = jcall!(map).rooms.clone(); java_field })).get(i.clone());
-            let mut room: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = GDDungeonGenerator::place(state.clone(), { let java_argument = jcall!(objects).get(crate::java_into_object(floor.clone())); java_argument }, { let java_argument = jcall!(images).get(crate::java_into_object(floor.clone())); java_argument }, layer.clone(), tile * bounds[(0) as usize], tile * bounds[(1) as usize], tile * bounds[(2) as usize], tile * bounds[(3) as usize]);
+            let mut bounds: Vec<i32> = crate::java::lang::JavaSelf::java_for_each_value::<Vec<i32>>(jcall!(({ let java_field = jcall!(map).rooms.clone(); java_field })).get(i.clone()));
+            let mut room: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = GDDungeonGenerator::place(state.clone(), { let java_argument = crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<GDExtensionObjectList>>>>(jcall!(objects).get(crate::java_into_object(floor.clone()))); java_argument }, crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(images).get(crate::java_into_object(floor.clone()))), layer.clone(), tile * bounds[(0) as usize], tile * bounds[(1) as usize], tile * bounds[(2) as usize], tile * bounds[(3) as usize]);
             jcall!(({ let java_field = jcall!(state).variables.clone(); java_field })).set(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(room).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), String::from("__DungeonGenerator.RoomID"), crate::java_into_object(i + 1));
             jcall!(({ let java_field = jcall!(state).variables.clone(); java_field })).set(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(room).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), String::from("__DungeonGenerator.RoomWidth"), crate::java_into_object(bounds[(2) as usize].clone()));
             jcall!(({ let java_field = jcall!(state).variables.clone(); java_field })).set(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(room).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), String::from("__DungeonGenerator.RoomHeight"), crate::java_into_object(bounds[(3) as usize].clone()));
@@ -325,7 +355,7 @@ impl GDDungeonGenerator {
             } else {
                 continue;
             }
-            let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = GDDungeonGenerator::place(state.clone(), { let java_argument = jcall!(objects).get(crate::java_into_object(name.clone())); java_argument }, { let java_argument = jcall!(images).get(crate::java_into_object(name.clone())); java_argument }, layer.clone(), tile * (cell % width), tile * (cell / width), tile.clone(), tile.clone());
+            let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = GDDungeonGenerator::place(state.clone(), { let java_argument = crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<GDExtensionObjectList>>>>(jcall!(objects).get(crate::java_into_object(name.clone()))); java_argument }, crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(images).get(crate::java_into_object(name.clone()))), layer.clone(), tile * (cell % width), tile * (cell / width), tile.clone(), tile.clone());
             if kind == GDDungeonGenerator_CORRIDOR.with(Clone::clone) {
                 { let java_receiver = ({ let java_field = jcall!(state).variables.clone(); java_field }).clone(); let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(item).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), String::from("__DungeonGenerator.IsRoomEntrance"), crate::java_into_object((if jcall!(map).entrance(cell.clone()) { 1 } else { 0 })),); jcall!(java_receiver).set(java_arguments.0, java_arguments.1, java_arguments.2); };
             } else if kind == GDDungeonGenerator_FLOOR.with(Clone::clone) && GDDungeonGenerator::enabled(jcall!(call).p(13)) {

@@ -1,0 +1,48 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass ResetRotationAnimationBehavior extends ResetAnimationBehavior*)
+TYPE
+  ResetRotationAnimationBehavior* = POINTER TO RECORD (ResetAnimationBehavior)
+    f_frameUtil*: Object
+  END
+VAR
+  ResetRotationAnimationBehavior__sinit: BOOLEAN
+  ResetRotationAnimationBehavior__sv_instance*: Object
+PROCEDURE ResetRotationAnimationBehavior__sget_instance*(): Object; BEGIN ResetRotationAnimationBehavior__clinit(); RETURN ResetRotationAnimationBehavior__sv_instance END ResetRotationAnimationBehavior__sget_instance;
+PROCEDURE ResetRotationAnimationBehavior__sset_instance*(v: Object): Object; BEGIN ResetRotationAnimationBehavior__clinit(); ResetRotationAnimationBehavior__sv_instance := v; RETURN v END ResetRotationAnimationBehavior__sset_instance;
+PROCEDURE ResetRotationAnimationBehavior__clinit*();
+BEGIN
+    IF ResetRotationAnimationBehavior__sinit THEN RETURN END
+    ResetRotationAnimationBehavior__sinit := TRUE
+    ResetAnimationBehavior__clinit()
+    ResetRotationAnimationBehavior__sv_instance := ResetRotationAnimationBehavior__new_0__h()
+END ResetRotationAnimationBehavior__clinit;
+PROCEDURE ResetRotationAnimationBehavior__initFields*(this: ResetRotationAnimationBehavior);
+BEGIN
+    this.f_frameUtil := FrameUtil__s_getInstance_0__h()
+END ResetRotationAnimationBehavior__initFields;
+PROCEDURE ResetRotationAnimationBehavior__init_0__p*(this: ResetRotationAnimationBehavior);
+BEGIN
+    ResetAnimationBehavior__init_0__h(this)
+    ResetRotationAnimationBehavior__initFields(this)
+END ResetRotationAnimationBehavior__init_0__p;
+PROCEDURE ResetRotationAnimationBehavior__new_0__p*(): Object;
+  VAR this: ResetRotationAnimationBehavior
+BEGIN
+    ResetRotationAnimationBehavior__clinit()
+    NEW(this)
+    ResetRotationAnimationBehavior__init_0__p(this)
+    RETURN this
+END ResetRotationAnimationBehavior__new_0__p;
+PROCEDURE ResetRotationAnimationBehavior__s_getInstance_0__p*(): Object;
+BEGIN
+    ResetRotationAnimationBehavior__clinit()
+        RETURN ResetRotationAnimationBehavior__sget_instance()
+    RETURN NIL
+END ResetRotationAnimationBehavior__s_getInstance_0__p;
+PROCEDURE (this: ResetRotationAnimationBehavior) m_resetAnimation_2__pAOI_rV*(l_indexedAnimationInterfaceArray: JObjArray; l_animationIndex: INT32);
+BEGIN
+        jm_setFrame_1__hI__cIndexedAnimation(l_indexedAnimationInterfaceArray.a[l_animationIndex], jm_getFrameForAngle_2__hII__cFrameUtil(this.f_frameUtil, jr_i16(0), 1))
+END m_resetAnimation_2__pAOI_rV;
+

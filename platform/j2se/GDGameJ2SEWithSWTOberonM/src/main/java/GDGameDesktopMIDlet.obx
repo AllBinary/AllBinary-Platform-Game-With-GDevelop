@@ -1,0 +1,259 @@
+(* Generated Code Do Not Modify *)
+
+(*jclass GDGameDesktopMIDlet extends GDGameMIDlet implements MidletJOGLInterface*)
+TYPE
+  GDGameDesktopMIDlet* = POINTER TO RECORD (GDGameMIDlet)
+    f_DEVICE_ID*: INT32
+    f_motionRecognizer*: Object
+    f_dragged*: BOOLEAN
+  END
+VAR
+  GDGameDesktopMIDlet__sinit: BOOLEAN
+PROCEDURE GDGameDesktopMIDlet__clinit*();
+BEGIN
+    IF GDGameDesktopMIDlet__sinit THEN RETURN END
+    GDGameDesktopMIDlet__sinit := TRUE
+    GDGameMIDlet__clinit()
+END GDGameDesktopMIDlet__clinit;
+PROCEDURE GDGameDesktopMIDlet__initFields*(this: GDGameDesktopMIDlet);
+BEGIN
+    this.f_DEVICE_ID := 0
+    this.f_motionRecognizer := AllMotionRecognizer__new_0__h()
+    this.f_dragged := FALSE
+END GDGameDesktopMIDlet__initFields;
+PROCEDURE GDGameDesktopMIDlet__init_0__p*(this: GDGameDesktopMIDlet);
+  VAR
+    l_motionGesturesHandler: Object
+BEGIN
+        GDGameMIDlet__init_1__hO(this, GDGameClientInformationInterfaceFactory__s_getFactoryInstance_0__h())
+        GDGameDesktopMIDlet__initFields(this)
+        GDGameSoftwareInfo__s_setTempClientInformation_1__hO(jm_getInstance_0__h__cClientInformationFactory(GDGameClientInformationInterfaceFactory__s_getFactoryInstance_0__h()))
+        l_motionGesturesHandler := jm_getMotionGesturesHandler_0__h__cMotionGestureRecognizer(jm_getMotionGestureRecognizer_0__h__cAllMotionRecognizer(this.f_motionRecognizer))
+        jm_addListenerInterface_1__hO__cBasicMotionGesturesHandler(l_motionGesturesHandler, GameMotionGestureListener__new_1__hO(MotionGestureReceiveInterfaceFactory__s_getInstance_0__h()))
+        jm_addListenerInterface_1__hO__cBasicMotionGesturesHandler(l_motionGesturesHandler, GDGameMotionGestureListener__new_0__h())
+        DefaultGameInitializationListener__new_0__h()
+END GDGameDesktopMIDlet__init_0__p;
+PROCEDURE GDGameDesktopMIDlet__new_0__p*(): Object;
+  VAR this: GDGameDesktopMIDlet
+BEGIN
+    GDGameDesktopMIDlet__clinit()
+    NEW(this)
+    GDGameDesktopMIDlet__init_0__p(this)
+    RETURN this
+END GDGameDesktopMIDlet__new_0__p;
+PROCEDURE (this: GDGameDesktopMIDlet) m_init_0__p_rV*();
+  VAR
+    l_logUtil: Object
+    l_features: Object
+    l_gameFeatureFactory: Object
+    l_inputFeatureFactory: Object
+    l_graphicsFeatureFactory: Object
+    l_sensorFeatureFactory: Object
+    l_gameConfigurationCentral: Object
+    l_smallIntegerSingletonFactory: Object
+    l_e: Object
+    jres_N77763: JAny
+    jexc_N77763: Object
+    jtbrk_N77763: BOOLEAN
+    jtcont_N77763: BOOLEAN
+  PROCEDURE jtry_N77763();
+  BEGIN
+            l_logUtil := LogUtil__s_getInstance_0__h()
+            jm_putF_3__hTOT__cLogUtil(l_logUtil, jgetf_START(this.f_commonStrings), this, jgetf_INIT(this.f_commonStrings))
+            jm_setClassLoader_1__hU__cResourceUtil(ResourceUtil__s_getInstance_0__h(), jm_getClassLoader_0__h(jr_classOf(this)))
+            l_features := Features__s_getInstance_0__h()
+            l_gameFeatureFactory := GameFeatureFactory__s_getInstance_0__h()
+            l_inputFeatureFactory := InputFeatureFactory__s_getInstance_0__h()
+            l_graphicsFeatureFactory := GraphicsFeatureFactory__s_getInstance_0__h()
+            l_sensorFeatureFactory := SensorFeatureFactory__s_getInstance_0__h()
+            jm_removeDefault_1__hO__cFeatures(l_features, jgetf_ORIENTATION_SENSORS__cSensorFeatureFactory(l_sensorFeatureFactory))
+            jm_addDefault_1__hO__cFeatures(l_features, jgetf_NO_ORIENTATION__cSensorFeatureFactory(l_sensorFeatureFactory))
+            jm_addDefault_1__hO__cFeatures(l_features, jgetf_IMAGE_GRAPHICS__cGraphicsFeatureFactory(l_graphicsFeatureFactory))
+            jm_addDefault_1__hO__cFeatures(l_features, jgetf_SPRITE_FULL_GRAPHICS__cGraphicsFeatureFactory(l_graphicsFeatureFactory))
+            jm_addDefault_1__hO__cFeatures(l_features, jgetf_HEALTH_BARS__cGameFeatureFactory(l_gameFeatureFactory))
+            jm_addDefault_1__hO__cFeatures(l_features, jgetf_DAMAGE_FLOATERS__cGameFeatureFactory(l_gameFeatureFactory))
+            jm_addDefault_1__hO__cFeatures(l_features, jgetf_DROPPED_ITEMS__cGameFeatureFactory(l_gameFeatureFactory))
+            jm_addDefault_1__hO__cFeatures(l_features, jgetf_SOUND__cGameFeatureFactory(l_gameFeatureFactory))
+            jm_addDefault_1__hO__cFeatures(l_features, jgetf_MULTI_KEY_PRESS__cInputFeatureFactory(l_inputFeatureFactory))
+            jm_addDefault_1__hO__cFeatures(l_features, jgetf_REMOVE_DUPLICATE_KEY_PRESSES__cInputFeatureFactory(l_inputFeatureFactory))
+            l_gameConfigurationCentral := GameConfigurationCentral__s_getInstance_0__h()
+            l_smallIntegerSingletonFactory := SmallIntegerSingletonFactory__s_getInstance_0__h()
+            jm_setDefaultValue_1__hO__cGameConfiguration(jgetf_VIBRATION__cGameConfigurationCentral(l_gameConfigurationCentral), jm_getAt_1__hI__cSmallIntegerSingletonFactory(l_smallIntegerSingletonFactory, 0))
+            jm_setDefault_0__h__cGameConfiguration(jgetf_VIBRATION__cGameConfigurationCentral(l_gameConfigurationCentral))
+            jm_setDefaultValue_1__hO__cGameConfiguration(jgetf_SPEED_CHALLENGE_LEVEL__cGameConfigurationCentral(l_gameConfigurationCentral), jm_getAt_1__hI__cSmallIntegerSingletonFactory(l_smallIntegerSingletonFactory, 4))
+            jm_setDefault_0__h__cGameConfiguration(jgetf_SPEED_CHALLENGE_LEVEL__cGameConfigurationCentral(l_gameConfigurationCentral))
+            jm_setDefaultValue_1__hO__cGameConfiguration(jgetf_SPEED__cGameConfigurationCentral(l_gameConfigurationCentral), jm_getAt_1__hI__cSmallIntegerSingletonFactory(l_smallIntegerSingletonFactory, 9))
+            jm_setDefault_0__h__cGameConfiguration(jgetf_SPEED__cGameConfigurationCentral(l_gameConfigurationCentral))
+            jm_setDefaultValue_1__hO__cGameConfiguration(jgetf_PLAYER_INPUT_WAIT__cGameConfigurationCentral(l_gameConfigurationCentral), jm_getAt_1__hI__cSmallIntegerSingletonFactory(l_smallIntegerSingletonFactory, 0))
+            jm_setDefault_0__h__cGameConfiguration(jgetf_PLAYER_INPUT_WAIT__cGameConfigurationCentral(l_gameConfigurationCentral))
+            jm_setDefaultValue_1__hO__cGameConfiguration(jgetf_SCALE__cGameConfigurationCentral(l_gameConfigurationCentral), jm_getAt_1__hI__cSmallIntegerSingletonFactory(l_smallIntegerSingletonFactory, 3))
+            jm_setDefault_0__h__cGameConfiguration(jgetf_SCALE__cGameConfigurationCentral(l_gameConfigurationCentral))
+  END jtry_N77763;
+BEGIN
+        jtbrk_N77763 := FALSE; jtcont_N77763 := FALSE; jres_N77763 := NIL
+        PCALL(jres_N77763, jtry_N77763)
+        IF jres_N77763 # NIL THEN
+            jexc_N77763 := jr_excObj(jres_N77763)
+            IF jisa_Exception(jexc_N77763) THEN
+                l_e := jexc_N77763
+            jm_put_4__hTOTU(this.f_logUtil, jgetf_EXCEPTION(this.f_commonStrings), this, jgetf_CONSTRUCTOR(this.f_commonStrings), l_e)
+            ELSE
+                RAISE(jres_N77763)
+            END
+        END
+END m_init_0__p_rV;
+PROCEDURE (this: GDGameDesktopMIDlet) m_stopAll_0__p_rV*();
+  VAR
+    l_e: Object
+    jres_N79242: JAny
+    jexc_N79242: Object
+    jtbrk_N79242: BOOLEAN
+    jtcont_N79242: BOOLEAN
+  PROCEDURE jtry_N79242();
+  BEGIN
+            jm_stopAll_0__h__cSounds(Sounds__new_1__hO(EarlySoundsFactory__s_getInstance_0__h()))
+            jm_stopAll_0__h__cSounds(Sounds__new_1__hO(GDGameSoundsFactory__s_getInstance_0__h()))
+  END jtry_N79242;
+BEGIN
+        jtbrk_N79242 := FALSE; jtcont_N79242 := FALSE; jres_N79242 := NIL
+        PCALL(jres_N79242, jtry_N79242)
+        IF jres_N79242 # NIL THEN
+            jexc_N79242 := jr_excObj(jres_N79242)
+            IF jisa_Exception(jexc_N79242) THEN
+                l_e := jexc_N79242
+            jm_put_4__hTOTU(this.f_logUtil, jgetf_EXCEPTION(this.f_commonStrings), this, jr_str("stopAll"), l_e)
+            ELSE
+                RAISE(jres_N79242)
+            END
+        END
+END m_stopAll_0__p_rV;
+PROCEDURE (this: GDGameDesktopMIDlet) m_mouseClicked_3__pIII_rV*(l_x: INT32; l_y: INT32; l_button: INT32);
+BEGIN
+END m_mouseClicked_3__pIII_rV;
+PROCEDURE (this: GDGameDesktopMIDlet) m_mousePressed_3__pIII_rV*(l_x: INT32; l_y: INT32; l_button: INT32);
+  VAR
+    l_e: Object
+    jres_N79565: JAny
+    jexc_N79565: Object
+    jtbrk_N79565: BOOLEAN
+    jtcont_N79565: BOOLEAN
+  PROCEDURE jtry_N79565();
+  BEGIN
+            jm_processStartMotionEvent_4__hIIII__cAllMotionRecognizer(this.f_motionRecognizer, l_x, l_y, this.f_DEVICE_ID, l_button)
+  END jtry_N79565;
+BEGIN
+        jtbrk_N79565 := FALSE; jtcont_N79565 := FALSE; jres_N79565 := NIL
+        PCALL(jres_N79565, jtry_N79565)
+        IF jres_N79565 # NIL THEN
+            jexc_N79565 := jr_excObj(jres_N79565)
+            IF jisa_Exception(jexc_N79565) THEN
+                l_e := jexc_N79565
+            jm_put_4__hTOTU(this.f_logUtil, jgetf_EXCEPTION(this.f_commonStrings), this, jr_str("mousePressed"), l_e)
+            ELSE
+                RAISE(jres_N79565)
+            END
+        END
+END m_mousePressed_3__pIII_rV;
+PROCEDURE (this: GDGameDesktopMIDlet) m_mouseReleased_3__pIII_rV*(l_x: INT32; l_y: INT32; l_button: INT32);
+  VAR
+    l_e: Object
+    jres_N79835: JAny
+    jexc_N79835: Object
+    jtbrk_N79835: BOOLEAN
+    jtcont_N79835: BOOLEAN
+  PROCEDURE jtry_N79835();
+  BEGIN
+            this.f_dragged := FALSE
+            jm_processEndMotionEvent_4__hIIII__cAllMotionRecognizer(this.f_motionRecognizer, l_x, l_y, this.f_DEVICE_ID, l_button)
+  END jtry_N79835;
+BEGIN
+        jtbrk_N79835 := FALSE; jtcont_N79835 := FALSE; jres_N79835 := NIL
+        PCALL(jres_N79835, jtry_N79835)
+        IF jres_N79835 # NIL THEN
+            jexc_N79835 := jr_excObj(jres_N79835)
+            IF jisa_Exception(jexc_N79835) THEN
+                l_e := jexc_N79835
+            jm_put_4__hTOTU(this.f_logUtil, jgetf_EXCEPTION(this.f_commonStrings), this, jr_str("mouseReleased"), l_e)
+            ELSE
+                RAISE(jres_N79835)
+            END
+        END
+END m_mouseReleased_3__pIII_rV;
+PROCEDURE (this: GDGameDesktopMIDlet) m_mouseMoved_3__pIII_rV*(l_x: INT32; l_y: INT32; l_button: INT32);
+  VAR
+    l_e: Object
+    jres_N80153: JAny
+    jexc_N80153: Object
+    jtbrk_N80153: BOOLEAN
+    jtcont_N80153: BOOLEAN
+  PROCEDURE jtry_N80153();
+  BEGIN
+            IF this.f_dragged THEN
+                jm_processDraggedMotionEvent_4__hIIII__cAllMotionRecognizer(this.f_motionRecognizer, l_x, l_y, this.f_DEVICE_ID, l_button)
+            ELSE
+                jm_processMovedMotionEvent_4__hIIII__cAllMotionRecognizer(this.f_motionRecognizer, l_x, l_y, this.f_DEVICE_ID, l_button)
+            END
+  END jtry_N80153;
+BEGIN
+        jtbrk_N80153 := FALSE; jtcont_N80153 := FALSE; jres_N80153 := NIL
+        PCALL(jres_N80153, jtry_N80153)
+        IF jres_N80153 # NIL THEN
+            jexc_N80153 := jr_excObj(jres_N80153)
+            IF jisa_Exception(jexc_N80153) THEN
+                l_e := jexc_N80153
+            jm_put_4__hTOTU(this.f_logUtil, jgetf_EXCEPTION(this.f_commonStrings), this, jr_str("mouseMoved"), l_e)
+            ELSE
+                RAISE(jres_N80153)
+            END
+        END
+END m_mouseMoved_3__pIII_rV;
+PROCEDURE (this: GDGameDesktopMIDlet) m_mouseDragged_3__pIII_rV*(l_x: INT32; l_y: INT32; l_button: INT32);
+  VAR
+    l_e: Object
+    jres_N80543: JAny
+    jexc_N80543: Object
+    jtbrk_N80543: BOOLEAN
+    jtcont_N80543: BOOLEAN
+  PROCEDURE jtry_N80543();
+  BEGIN
+            this.f_dragged := TRUE
+            jm_processDraggedMotionEvent_4__hIIII__cAllMotionRecognizer(this.f_motionRecognizer, l_x, l_y, this.f_DEVICE_ID, l_button)
+  END jtry_N80543;
+BEGIN
+        jtbrk_N80543 := FALSE; jtcont_N80543 := FALSE; jres_N80543 := NIL
+        PCALL(jres_N80543, jtry_N80543)
+        IF jres_N80543 # NIL THEN
+            jexc_N80543 := jr_excObj(jres_N80543)
+            IF jisa_Exception(jexc_N80543) THEN
+                l_e := jexc_N80543
+            jm_put_4__hTOTU(this.f_logUtil, jgetf_EXCEPTION(this.f_commonStrings), this, jr_str("mouseDragged"), l_e)
+            ELSE
+                RAISE(jres_N80543)
+            END
+        END
+END m_mouseDragged_3__pIII_rV;
+PROCEDURE (this: GDGameDesktopMIDlet) m_mouseWheelMoved_3__pIII_rV*(l_x: INT32; l_y: INT32; l_button: INT32);
+  VAR
+    l_e: Object
+    jres_N80837: JAny
+    jexc_N80837: Object
+    jtbrk_N80837: BOOLEAN
+    jtcont_N80837: BOOLEAN
+  PROCEDURE jtry_N80837();
+  BEGIN
+            jm_processScrolledMotionEvent_4__hIIII__cAllMotionRecognizer(this.f_motionRecognizer, l_x, l_y, this.f_DEVICE_ID, l_button)
+  END jtry_N80837;
+BEGIN
+        jtbrk_N80837 := FALSE; jtcont_N80837 := FALSE; jres_N80837 := NIL
+        PCALL(jres_N80837, jtry_N80837)
+        IF jres_N80837 # NIL THEN
+            jexc_N80837 := jr_excObj(jres_N80837)
+            IF jisa_Exception(jexc_N80837) THEN
+                l_e := jexc_N80837
+            jm_put_4__hTOTU(this.f_logUtil, jgetf_EXCEPTION(this.f_commonStrings), this, jr_str("mouseWheelMoved"), l_e)
+            ELSE
+                RAISE(jres_N80837)
+            END
+        END
+END m_mouseWheelMoved_3__pIII_rV;
+

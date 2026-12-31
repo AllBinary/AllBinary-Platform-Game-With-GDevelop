@@ -34,6 +34,13 @@ pub struct GDFieldPath {
     pub hitX: f64,
     pub hitY: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDFieldPath
+impl crate::java::lang::JavaCycles::JavaTrace for GDFieldPath {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl GDFieldPath {
@@ -63,8 +70,8 @@ impl GDFieldPath {
         this.x = vec![0.0; (32) as usize];
         this.y = vec![0.0; (32) as usize];
         this.frame = ((-1) as i64);
-        this.width = { let java_value = ((1).max(width)).clone(); java_value };
-        this.height = { let java_value = ((1).max(height)).clone(); java_value };
+        this.width = { let java_value = (((1) as f64).max((width) as f64)).clone(); java_value };
+        this.height = { let java_value = (((1) as f64).max((height) as f64)).clone(); java_value };
         this.minimumLength = minimumLength.clone();
         this
     }
@@ -76,11 +83,11 @@ impl GDFieldPath {
 
     pub fn append(&mut self, mut x: f64, mut y: f64) {
         if self.count == (self.x.len() as i32) {
-            self.x = { let java_value = (Arrays::copyOf(self.x.clone(), self.count * 2)).clone(); java_value };
-            self.y = { let java_value = (Arrays::copyOf(self.y.clone(), self.count * 2)).clone(); java_value };
+            self.x = { let java_value = ({ let mut copied = (self.x).clone(); let count = self.count * 2; assert!(count >= 0, "NegativeArraySizeException"); copied.resize_with(count as usize, Default::default); copied }).clone(); java_value };
+            self.y = { let java_value = ({ let mut copied = (self.y).clone(); let count = self.count * 2; assert!(count >= 0, "NegativeArraySizeException"); copied.resize_with(count as usize, Default::default); copied }).clone(); java_value };
         }
         if self.count > 0 {
-            (self.len() as i32) = (((((self.len() as i32)) as f64) + ((self.x[(self.count - 1) as usize] - x, self.y[(self.count - 1) as usize] - y) as f64).hypot()) as i32);
+            self.length += ((self.x[(self.count - 1) as usize] - x) as f64).hypot((self.y[(self.count - 1) as usize] - y) as f64);
         }
         { let java_index = (self.count) as usize; self.x[java_index] = x.clone(); };
         { let java_index = (self.count) as usize; self.y[java_index] = y.clone(); };
@@ -94,7 +101,7 @@ impl GDFieldPath {
         self.done = false;
         self.drawing = down.clone();
         self.count = 0;
-        (self.len() as i32) = 0;
+        self.length = 0.0;
         if down {
             self.append(x.clone(), y.clone());
         }
@@ -120,7 +127,7 @@ impl GDFieldPath {
             }
             if !down {
                 self.drawing = false;
-                self.done = (((self.len() as i32)) as f64) >= self.minimumLength;
+                self.done = self.length >= self.minimumLength;
                 self.vertex = false;
             }
         }
@@ -142,7 +149,7 @@ impl GDFieldPath {
             return self.drawing.clone();
         }
         if r#type.ends_with(&String::from("::PathIsLongEnough")) {
-            return (((self.len() as i32)) as f64) >= self.minimumLength;
+            return self.length >= self.minimumLength;
         }
         if r#type.ends_with(&String::from("::HasIntersection")) {
             return self.crossed();

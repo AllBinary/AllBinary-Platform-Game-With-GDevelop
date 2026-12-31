@@ -1,0 +1,45 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.input.motion.button*)
+
+(*jclass GDGameNeededTouchButtonsBuilder extends Object*)
+TYPE
+  GDGameNeededTouchButtonsBuilder* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDGameNeededTouchButtonsBuilder__sinit: BOOLEAN
+PROCEDURE GDGameNeededTouchButtonsBuilder__clinit*();
+BEGIN
+    IF GDGameNeededTouchButtonsBuilder__sinit THEN RETURN END
+    GDGameNeededTouchButtonsBuilder__sinit := TRUE
+    Object__clinit()
+END GDGameNeededTouchButtonsBuilder__clinit;
+PROCEDURE GDGameNeededTouchButtonsBuilder__initFields*(this: GDGameNeededTouchButtonsBuilder);
+BEGIN
+END GDGameNeededTouchButtonsBuilder__initFields;
+PROCEDURE GDGameNeededTouchButtonsBuilder__init_0__p*(this: GDGameNeededTouchButtonsBuilder);
+BEGIN
+    Object__init_0__h(this)
+    GDGameNeededTouchButtonsBuilder__initFields(this)
+END GDGameNeededTouchButtonsBuilder__init_0__p;
+PROCEDURE GDGameNeededTouchButtonsBuilder__new_0__p*(): Object;
+  VAR this: GDGameNeededTouchButtonsBuilder
+BEGIN
+    GDGameNeededTouchButtonsBuilder__clinit()
+    NEW(this)
+    GDGameNeededTouchButtonsBuilder__init_0__p(this)
+    RETURN this
+END GDGameNeededTouchButtonsBuilder__new_0__p;
+(*jparams GDGameNeededTouchButtonsBuilder__s_getInstance_1__pO SensorGameUpdateProcessor*)
+PROCEDURE GDGameNeededTouchButtonsBuilder__s_getInstance_1__pO*(l_sensorGameUpdateProcessor: Object): Object;
+BEGIN
+    GDGameNeededTouchButtonsBuilder__clinit()
+        IF jm_isAnySensor_0__h__cSensorGameUpdateProcessor(l_sensorGameUpdateProcessor) THEN
+            RETURN GDGameNeededWithSensorTouchButtonsBuilder__new_0__h()
+        ELSIF jm_isMultiTouch_0__h__cTouchScreenFactory(TouchScreenFactory__s_getInstance_0__h()) THEN
+            RETURN GDGameNeededMultiTouchButtonsBuilder__new_0__h()
+        ELSE
+            RETURN GDGameNeededMultiTouchButtonsBuilder__new_0__h()
+        END
+    RETURN NIL
+END GDGameNeededTouchButtonsBuilder__s_getInstance_1__pO;
+

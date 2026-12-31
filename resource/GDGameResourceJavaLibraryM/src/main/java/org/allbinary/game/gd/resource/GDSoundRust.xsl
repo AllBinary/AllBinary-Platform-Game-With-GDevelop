@@ -120,6 +120,7 @@ impl crate::Runnable for GDBombLaserretro003Sound {
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
@@ -216,6 +217,7 @@ impl crate::org::allbinary::media::audio::SoundInterface::SoundInterface for GDL
 impl crate::Runnable for GDLaserretro004Sound {
     fn run(&amp;mut self) { crate::org::allbinary::media::audio::Sound::Sound::run(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
 }
+
 
 
 </xsl:text>
@@ -316,6 +318,7 @@ impl crate::Runnable for GDLowrandomSound {
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
@@ -412,6 +415,7 @@ impl crate::org::allbinary::media::audio::SoundInterface::SoundInterface for GDR
 impl crate::Runnable for GDRetroExplosionShort07Sound {
     fn run(&amp;mut self) { crate::org::allbinary::media::audio::Sound::Sound::run(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
 }
+
 
 
 </xsl:text>
@@ -512,6 +516,7 @@ impl crate::Runnable for GDRetroExplosionShort08Sound {
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
@@ -610,6 +615,7 @@ impl crate::Runnable for GDRetroExplosionShort10Sound {
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
@@ -706,6 +712,7 @@ impl crate::org::allbinary::media::audio::SoundInterface::SoundInterface for GDT
 impl crate::Runnable for GDTwotone2Sound {
     fn run(&amp;mut self) { crate::org::allbinary::media::audio::Sound::Sound::run(crate::org::allbinary::media::audio::Sound::SoundDyn::as_Sound_mut(self)) }
 }
+
 
 
 </xsl:text>

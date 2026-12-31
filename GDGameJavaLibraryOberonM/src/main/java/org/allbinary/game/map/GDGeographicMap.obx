@@ -1,0 +1,192 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.map*)
+
+(*jclass GDGeographicMap extends RaceTrackGeographicMap*)
+TYPE
+  GDGeographicMap* = POINTER TO RECORD (RaceTrackGeographicMap)
+    f_map*: Object
+    f_animationTileIndexArray*: JIntArray
+    f_startTimeFrameArray*: JLongArray
+    f_currentFrameArray*: JIntArray
+    f_animationArray*: JObjArray
+  END
+VAR
+  GDGeographicMap__sinit: BOOLEAN
+PROCEDURE GDGeographicMap__clinit*();
+BEGIN
+    IF GDGeographicMap__sinit THEN RETURN END
+    GDGeographicMap__sinit := TRUE
+    RaceTrackGeographicMap__clinit()
+END GDGeographicMap__clinit;
+PROCEDURE GDGeographicMap__initFields*(this: GDGeographicMap);
+BEGIN
+END GDGeographicMap__initFields;
+PROCEDURE GDGeographicMap__init_10__pOOAIOOOOOOO*(this: GDGeographicMap; l_tiledLayerFactoryInterface: Object; l_tileLayer: Object; l_cellTypeIdToGeographicMapCellType: JIntArray; l_map: Object; l_tileSetImage: Object; l_geographicMapCellTypeFactory: Object; l_foregroundColor: Object; l_backgroundColor: Object; l_debugColor: Object; l_customMapGeneratorBaseFactory: Object);
+  VAR
+    l_tileList: Object
+    l_size: INT32
+BEGIN
+        RaceTrackGeographicMap__init_7__hOOOOOOO(this, RaceTrackInfo__new_8__hOTOOOIII(jm_getAt_1__hI__cSmallIntegerSingletonFactory(SmallIntegerSingletonFactory__s_getInstance_0__h(), jm_getId_0__h__cTileLayer(l_tileLayer)), jm_toString_0__h__cInteger(jm_getAt_1__hI__cSmallIntegerSingletonFactory(SmallIntegerSingletonFactory__s_getInstance_0__h(), jm_getId_0__h__cTileLayer(l_tileLayer))), RaceTrackFrictionProperties__new_2__hII(0, 0), l_foregroundColor, l_backgroundColor, 0, 0, 0), RaceTrackData__new_7__hOIIIIAIAI2(jm_getAt_1__hI__cSmallIntegerSingletonFactory(SmallIntegerSingletonFactory__s_getInstance_0__h(), 0), jm_getTileWidth_0__h__cTiledMap(l_map), jm_getTileHeight_0__h__cTiledMap(l_map), jr_idiv(jm_getTileWidth_0__h__cTiledMap(l_map), 4), jr_idiv(jm_getTileHeight_0__h__cTiledMap(l_map), 4), l_cellTypeIdToGeographicMapCellType, jm_getMapArray_0__h__cTileLayer(l_tileLayer)), l_tiledLayerFactoryInterface, SimpleGeographicMapCellPositionFactory__new_0__h(), GeographicMapCellPositionBaseFactory__new_0__h(), l_geographicMapCellTypeFactory, l_customMapGeneratorBaseFactory)
+        GDGeographicMap__initFields(this)
+        this.f_map := l_map
+        l_tileList := BasicArrayListD__new_0__h()
+        GDGeographicMap__u_createAnimationTiles_1__hO(this, l_tileList)
+        l_size := jm_size_0__h__cBasicArrayList(l_tileList)
+        this.f_animationTileIndexArray := jr_newIntArray(l_size)
+        this.f_startTimeFrameArray := jr_newLongArray(l_size)
+        this.f_currentFrameArray := jr_newIntArray(l_size)
+        this.f_animationArray := jr_newObjArray(l_size)
+        GDGeographicMap__u_setAnimations_1__hO(this, l_tileList)
+END GDGeographicMap__init_10__pOOAIOOOOOOO;
+PROCEDURE GDGeographicMap__new_10__pOOAIOOOOOOO*(l_tiledLayerFactoryInterface: Object; l_tileLayer: Object; l_cellTypeIdToGeographicMapCellType: JIntArray; l_map: Object; l_tileSetImage: Object; l_geographicMapCellTypeFactory: Object; l_foregroundColor: Object; l_backgroundColor: Object; l_debugColor: Object; l_customMapGeneratorBaseFactory: Object): Object;
+  VAR this: GDGeographicMap
+BEGIN
+    GDGeographicMap__clinit()
+    NEW(this)
+    GDGeographicMap__init_10__pOOAIOOOOOOO(this, l_tiledLayerFactoryInterface, l_tileLayer, l_cellTypeIdToGeographicMapCellType, l_map, l_tileSetImage, l_geographicMapCellTypeFactory, l_foregroundColor, l_backgroundColor, l_debugColor, l_customMapGeneratorBaseFactory)
+    RETURN this
+END GDGeographicMap__new_10__pOOAIOOOOOOO;
+PROCEDURE (this: GDGeographicMap) m_getMap_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_map
+    RETURN NIL
+END m_getMap_0__p_rO;
+(*jparams GDGeographicMap__m_createAnimationTiles_1__pO_rV BasicArrayList*)
+PROCEDURE (this: GDGeographicMap) m_createAnimationTiles_1__pO_rV*(l_tileList: Object);
+  VAR
+    l_tileSetList: Object
+    l_size: INT32
+    l_tileSet: Object
+    l_tile: Object
+    l_animation: Object
+    l_tileCount: INT32
+    l_index2: INT32
+    l_index: INT32
+BEGIN
+        l_tileSetList := jm_getTileSets_0__h__cTiledMap(this.f_map)
+        l_size := jm_size_0__h__cBasicArrayList(l_tileSetList)
+        IF (l_size > 0) THEN
+            
+            
+            
+            
+            l_index := 0
+            WHILE (l_index < l_size) DO
+                l_tileSet := jcast_TileSet(jm_get_1__hI__cBasicArrayList(l_tileSetList, l_index))
+                l_tileCount := jm_getTilecount_0__h__cTileSet(l_tileSet)
+                l_index2 := 0
+            WHILE (l_index2 < l_tileCount) DO
+                    l_tile := jm_getTile_1__hI__cTileSet(l_tileSet, l_index2)
+                    l_animation := jm_getAnimation_0__h__cTile(l_tile)
+                    IF (l_animation # MapeditorAnimation__sget_NULL_ANIMATION()) THEN
+                        jm_add_1__hO__cBasicArrayList(l_tileList, l_tile)
+                    END
+                l_index2 := l_index2 + 1
+                END
+                l_index := l_index + 1
+            END
+        END
+END m_createAnimationTiles_1__pO_rV;
+(*jparams GDGeographicMap__m_setAnimations_1__pO_rV BasicArrayList*)
+PROCEDURE (this: GDGeographicMap) m_setAnimations_1__pO_rV*(l_tileList: Object);
+  VAR
+    l_features: Object
+    l_openGLFeatureFactory: Object
+    l_size: INT32
+    l_animationTileIndex: INT32
+    l_CREATING_ANIMATION_TILE: Object
+    l_tile: Object
+    l_animation: Object
+    l_allBinaryJ2METiledLayer: Object
+    l_tiledLayer: Object
+    l_index: INT32
+BEGIN
+        l_features := Features__s_getInstance_0__h()
+        l_openGLFeatureFactory := OpenGLFeatureFactory__s_getInstance_0__h()
+        IF (jm_isFeature_1__hO__cFeatures(l_features, jgetf_OPENGL_2D_AND_3D__cOpenGLFeatureFactory(l_openGLFeatureFactory)) OR jm_isFeature_1__hO__cFeatures(l_features, jgetf_OPENGL_3D__cOpenGLFeatureFactory(l_openGLFeatureFactory))) THEN
+            RETURN
+        END
+        l_size := jm_size_0__h__cBasicArrayList(l_tileList)
+        
+        l_CREATING_ANIMATION_TILE := jr_str("Creating AnimationTile: ")
+        
+        
+        l_allBinaryJ2METiledLayer := jcast_AllBinaryJ2METiledLayer(GDGeographicMap__u_getAllBinaryTiledLayer_0__h(this))
+        l_tiledLayer := jm_getTiledLayer_0__h__cAllBinaryJ2METiledLayer(l_allBinaryJ2METiledLayer)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_tile := jcast_Tile(jm_get_1__hI__cBasicArrayList(l_tileList, l_index))
+            l_animationTileIndex := jm_createAnimatedTile_1__hI__cTiledLayer(l_tiledLayer, jm_getId_0__h__cTile(l_tile))
+            jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jr_concat(l_CREATING_ANIMATION_TILE, jr_strI(l_animationTileIndex)), this, jgetf_PROCESS__cCommonStrings(this.f_commonStrings))
+            l_animation := jm_getAnimation_0__h__cTile(l_tile)
+            this.f_animationArray.a[l_index] := l_animation
+            this.f_animationTileIndexArray.a[l_index] := l_animationTileIndex
+            jm_updateCells_3__hAI2II__cAllBinaryJ2METiledLayer(l_allBinaryJ2METiledLayer, jm_getMapArray_0__h__cTileLayer((jcast_TileLayer(jm_getLayer_1__hI__cTiledMap(this.f_map, 0)))), jm_getTileid_0__h__cMapeditorFrame((jcast_MapeditorFrame(jm_get_1__hI__cBasicArrayList(jm_getFrame_0__h__cMapeditorAnimation(l_animation), 0)))), l_animationTileIndex)
+            l_index := l_index + 1
+        END
+END m_setAnimations_1__pO_rV;
+PROCEDURE (this: GDGeographicMap) m_update_0__p_rV*();
+  VAR
+    l_features: Object
+    l_openGLFeatureFactory: Object
+    l_startTime: INT64
+    l_size: INT32
+    l_animation: Object
+    l_frame: Object
+    l_tiledLayer: Object
+    l_index: INT32
+BEGIN
+        l_features := Features__s_getInstance_0__h()
+        l_openGLFeatureFactory := OpenGLFeatureFactory__s_getInstance_0__h()
+        IF (jm_isFeature_1__hO__cFeatures(l_features, jgetf_OPENGL_2D_AND_3D__cOpenGLFeatureFactory(l_openGLFeatureFactory)) OR jm_isFeature_1__hO__cFeatures(l_features, jgetf_OPENGL_3D__cOpenGLFeatureFactory(l_openGLFeatureFactory))) THEN
+            RETURN
+        END
+        l_startTime := jgetf_startTime__cGameTickTimeDelayHelper(GameTickTimeDelayHelperFactory__s_getInstance_0__h())
+        l_size := jr_alen(this.f_animationArray)
+        
+        
+        l_tiledLayer := jm_getTiledLayer_0__h__cAllBinaryJ2METiledLayer((jcast_AllBinaryJ2METiledLayer(GDGeographicMap__u_getAllBinaryTiledLayer_0__h(this))))
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_animation := jcast_MapeditorAnimation(this.f_animationArray.a[l_index])
+            l_frame := jcast_MapeditorFrame(jm_get_1__hI__cBasicArrayList(jm_getFrame_0__h__cMapeditorAnimation(l_animation), this.f_currentFrameArray.a[l_index]))
+            IF ((l_startTime - this.f_startTimeFrameArray.a[l_index]) > jm_getDuration_0__h__cMapeditorFrame(l_frame)) THEN
+                this.f_startTimeFrameArray.a[l_index] := l_startTime
+                jm_setAnimatedTile_2__hII__cTiledLayer(l_tiledLayer, this.f_animationTileIndexArray.a[l_index], jm_getTileid_0__h__cMapeditorFrame(l_frame))
+                IF ((this.f_currentFrameArray.a[l_index] + 1) < jm_size_0__h__cBasicArrayList(jm_getFrame_0__h__cMapeditorAnimation(l_animation))) THEN
+                    this.f_currentFrameArray.a[l_index] := this.f_currentFrameArray.a[l_index] + 1
+                ELSE
+                    this.f_currentFrameArray.a[l_index] := 0
+                END
+            END
+            l_index := l_index + 1
+        END
+END m_update_0__p_rV;
+PROCEDURE (this: GDGeographicMap) m_reset_0__p_rV*();
+  VAR
+    l_allBinaryTiledLayer: Object
+    l_lastHeight: INT32
+    l_y: INT32
+BEGIN
+        l_allBinaryTiledLayer := GDGeographicMap__u_getAllBinaryTiledLayer_0__h(this)
+        l_lastHeight := jm_getLastHeight_0__h__cGameTickDisplayInfoSingleton(GameTickDisplayInfoSingleton__s_getInstance_0__h())
+        l_y := ((-l_lastHeight) + jm_getHeight_0__h__cAllBinaryTiledLayer(l_allBinaryTiledLayer))
+        jm_setPosition_3__hIII__cAllBinaryTiledLayer(l_allBinaryTiledLayer, 0, (-l_y), jm_getZP_0__h__cAllBinaryTiledLayer(l_allBinaryTiledLayer))
+END m_reset_0__p_rV;
+PROCEDURE (this: GDGeographicMap) m_getCellPositionAtXY_2__pII_rO*(l_x: INT32; l_y: INT32): Object;
+  VAR
+    l_allBinaryTiledLayer: Object
+BEGIN
+        l_allBinaryTiledLayer := GDGeographicMap__u_getAllBinaryTiledLayer_0__h(this)
+        RETURN GDGeographicMap__super_getCellPositionAtXY_2__hII(this, (l_x + jm_getXP_0__h__cAllBinaryTiledLayer(l_allBinaryTiledLayer)), (l_y + jm_getYP_0__h__cAllBinaryTiledLayer(l_allBinaryTiledLayer)))
+    RETURN NIL
+END m_getCellPositionAtXY_2__pII_rO;
+PROCEDURE (this: GDGeographicMap) m_getCellPositionAtXYNoThrow_2__pII_rO*(l_x: INT32; l_y: INT32): Object;
+  VAR
+    l_allBinaryTiledLayer: Object
+BEGIN
+        l_allBinaryTiledLayer := GDGeographicMap__u_getAllBinaryTiledLayer_0__h(this)
+        RETURN GDGeographicMap__super_getCellPositionAtXYNoThrow_2__hII(this, (l_x + jm_getXP_0__h__cAllBinaryTiledLayer(l_allBinaryTiledLayer)), (l_y + jm_getYP_0__h__cAllBinaryTiledLayer(l_allBinaryTiledLayer)))
+    RETURN NIL
+END m_getCellPositionAtXYNoThrow_2__pII_rO;
+

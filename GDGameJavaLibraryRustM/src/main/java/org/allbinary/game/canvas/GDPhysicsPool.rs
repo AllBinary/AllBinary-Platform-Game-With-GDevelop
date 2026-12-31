@@ -36,6 +36,19 @@ pub struct GDPhysicsPool {
     pub rotations: i32,
     pub vectors: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDPhysicsPool
+impl crate::java::lang::JavaCycles::JavaTrace for GDPhysicsPool {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.pool, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rotationStack, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.vectorStack, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.pool);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rotationStack);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.vectorStack);
+    }
+}
 
 impl IWorldPool for GDPhysicsPool {
     fn getPolyContactStack(&mut self) -> Option<Rc<RefCell<dyn IDynamicStack<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::contacts::Contact::ContactDyn>>>>>>> { Self::getPolyContactStack(self) }
@@ -90,7 +103,7 @@ impl GDPhysicsPool {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

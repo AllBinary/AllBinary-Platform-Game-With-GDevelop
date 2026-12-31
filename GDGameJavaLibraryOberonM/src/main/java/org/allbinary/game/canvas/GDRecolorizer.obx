@@ -1,0 +1,272 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDRecolorizer extends Object*)
+TYPE
+  GDRecolorizer* = POINTER TO RECORD (Object)
+    f_rules*: JObjArray
+    f_sources*: JObjArray
+    f_rendered*: Object
+  END
+VAR
+  GDRecolorizer__sinit: BOOLEAN
+  GDRecolorizer__sv_EMPTY*: Object
+PROCEDURE GDRecolorizer__sget_EMPTY*(): Object; BEGIN GDRecolorizer__clinit(); RETURN GDRecolorizer__sv_EMPTY END GDRecolorizer__sget_EMPTY;
+PROCEDURE GDRecolorizer__sset_EMPTY*(v: Object): Object; BEGIN GDRecolorizer__clinit(); GDRecolorizer__sv_EMPTY := v; RETURN v END GDRecolorizer__sset_EMPTY;
+PROCEDURE GDRecolorizer__clinit*();
+BEGIN
+    IF GDRecolorizer__sinit THEN RETURN END
+    GDRecolorizer__sinit := TRUE
+    Object__clinit()
+    GDRecolorizer__sv_EMPTY := GDRecolorizer__new_0__h()
+END GDRecolorizer__clinit;
+PROCEDURE GDRecolorizer__initFields*(this: GDRecolorizer);
+BEGIN
+    this.f_rendered := HashMap__new_0__h()
+END GDRecolorizer__initFields;
+PROCEDURE GDRecolorizer__init_0__p*(this: GDRecolorizer);
+BEGIN
+    Object__init_0__h(this)
+    GDRecolorizer__initFields(this)
+        this.f_rules := jr_newObjArray(0)
+        this.f_sources := jr_newObjArray2(0, 0)
+END GDRecolorizer__init_0__p;
+PROCEDURE GDRecolorizer__new_0__p*(): Object;
+  VAR this: GDRecolorizer
+BEGIN
+    GDRecolorizer__clinit()
+    NEW(this)
+    GDRecolorizer__init_0__p(this)
+    RETURN this
+END GDRecolorizer__new_0__p;
+PROCEDURE GDRecolorizer__init_3__pOAO2O*(this: GDRecolorizer; l_previous: Object; l_sources: JObjArray; l_rule: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDRecolorizer__initFields(this)
+        this.f_sources := l_sources
+        this.f_rules := jr_newObjArray((jr_alen(jgetf_rules__cGDRecolorizer(l_previous)) + 1))
+        System__s_arraycopy_5__hAOIAOII(jgetf_rules__cGDRecolorizer(l_previous), 0, this.f_rules, 0, jr_alen(jgetf_rules__cGDRecolorizer(l_previous)))
+        this.f_rules.a[jr_alen(jgetf_rules__cGDRecolorizer(l_previous))] := l_rule
+END GDRecolorizer__init_3__pOAO2O;
+PROCEDURE GDRecolorizer__new_3__pOAO2O*(l_previous: Object; l_sources: JObjArray; l_rule: Object): Object;
+  VAR this: GDRecolorizer
+BEGIN
+    GDRecolorizer__clinit()
+    NEW(this)
+    GDRecolorizer__init_3__pOAO2O(this, l_previous, l_sources, l_rule)
+    RETURN this
+END GDRecolorizer__new_3__pOAO2O;
+PROCEDURE GDRecolorizer__s_apply_2__pAIAO*(l_pixels: JIntArray; l_rules: JObjArray);
+  VAR
+    l_pixel: Object
+    l_color: INT32
+    l_j: INT32
+    l_i: INT32
+BEGIN
+    GDRecolorizer__clinit()
+        l_pixel := Hsl__new_1__hI(0)
+        l_i := 0
+        LOOP
+            IF ~((l_i < jr_alen(l_pixels))) THEN EXIT END
+            LOOP
+            l_color := l_pixels.a[l_i]
+            IF ((jr_iushr(l_color, 24)) = 0) THEN
+                EXIT
+            END
+            jm_set_1__hI__cHsl(l_pixel, l_color)
+            l_j := (jr_alen(l_rules) - 1)
+        LOOP
+                IF ~((l_j >= 0)) THEN EXIT END
+                IF jm_matches_1__hO__cRule(l_rules.a[l_j], l_pixel) THEN
+                    l_pixels.a[l_i] := BITOR((BITAND(l_color, (-16777216))), jm_rgb_1__hO__cRule(l_rules.a[l_j], l_pixel))
+                    EXIT
+                END
+            l_j := l_j - 1
+            END
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+END GDRecolorizer__s_apply_2__pAIAO;
+PROCEDURE (this: GDRecolorizer) m_frame_2__pII_rO*(l_animation: INT32; l_frame: INT32): Object;
+  VAR
+    l_frames: JObjArray
+    l_source: Object
+    l_image: Object
+    l_width: INT32
+    l_height: INT32
+    l_pixels: JIntArray
+    l_mapped: Object
+BEGIN
+        l_frames := jr_toObjArray(this.f_sources.a[Math__s_max_2__hII(0, Math__s_min_2__hII(l_animation, (jr_alen(this.f_sources) - 1)))])
+        l_source := l_frames.a[Math__s_floorMod_2__hII(l_frame, jr_alen(l_frames))]
+        IF (~jm_containsKey_1__hO__cHashMap(this.f_rendered, l_source)) THEN
+            l_image := jm_getSource_0__h__cGDWorldImage(l_source)
+            l_width := jm_getWidth_0__h__cImage(l_image)
+            l_height := jm_getHeight_0__h__cImage(l_image)
+            l_pixels := jr_newIntArray((l_width * l_height))
+            jm_getRGB_7__hAIIIIIII__cImage(l_image, l_pixels, 0, l_width, 0, 0, l_width, l_height)
+            GDRecolorizer__s_apply_2__hAIAO(l_pixels, this.f_rules)
+            l_mapped := GDWorldImage__new_1__hO(l_image)
+            jm_setFrame_1__hAI__cGDWorldImage(l_mapped, l_pixels)
+            jm_put_2__hOO__cHashMap(this.f_rendered, l_source, l_mapped)
+        END
+        RETURN jm_get_1__hO__cHashMap(this.f_rendered, l_source)
+    RETURN NIL
+END m_frame_2__pII_rO;
+
+(*jclass Hsl extends Object*)
+(*jouter Hsl GDRecolorizer static*)
+TYPE
+  Hsl* = POINTER TO RECORD (Object)
+    f_hue*: LONGREAL
+    f_saturation*: LONGREAL
+    f_lightness*: LONGREAL
+  END
+VAR
+  Hsl__sinit: BOOLEAN
+PROCEDURE Hsl__clinit*();
+BEGIN
+    IF Hsl__sinit THEN RETURN END
+    Hsl__sinit := TRUE
+    Object__clinit()
+END Hsl__clinit;
+PROCEDURE Hsl__initFields*(this: Hsl);
+BEGIN
+END Hsl__initFields;
+PROCEDURE Hsl__init_1__pI*(this: Hsl; l_color: INT32);
+BEGIN
+    Object__init_0__h(this)
+    Hsl__initFields(this)
+            Hsl__u_set_1__hI(this, l_color)
+END Hsl__init_1__pI;
+PROCEDURE Hsl__new_1__pI*(l_color: INT32): Object;
+  VAR this: Hsl
+BEGIN
+    Hsl__clinit()
+    NEW(this)
+    Hsl__init_1__pI(this, l_color)
+    RETURN this
+END Hsl__new_1__pI;
+PROCEDURE (this: Hsl) m_set_1__pI_rV*(l_color: INT32);
+  VAR
+    l_r: LONGREAL
+    l_g: LONGREAL
+    l_b: LONGREAL
+    l_high: LONGREAL
+    l_low: LONGREAL
+    l_range: LONGREAL
+  PROCEDURE jif_N79497(): LONGREAL;
+  BEGIN
+    IF (this.f_lightness > 0.5D0) THEN RETURN ((jr_d(2.0D0) - l_high) - l_low) ELSE RETURN (l_high + l_low) END
+  END jif_N79497;
+  PROCEDURE jif_N79841(): INT32;
+  BEGIN
+    IF (l_g < l_b) THEN RETURN 6 ELSE RETURN 0 END
+  END jif_N79841;
+BEGIN
+            l_r := (jr_d(jr_d((BITAND(jr_ishr(l_color, 16), 255)))) / 255.0D0)
+            l_g := (jr_d(jr_d((BITAND(jr_ishr(l_color, 8), 255)))) / 255.0D0)
+            l_b := (jr_d(jr_d((BITAND(l_color, 255)))) / 255.0D0)
+            l_high := Math__s_max_2__hDD(l_r, Math__s_max_2__hDD(l_g, l_b))
+            l_low := Math__s_min_2__hDD(l_r, Math__s_min_2__hDD(l_g, l_b))
+            l_range := (l_high - l_low)
+            this.f_lightness := (((l_high + l_low)) / jr_d(2.0D0))
+            IF (l_range = jr_d(0.0D0)) THEN
+                this.f_hue := 0.0D0
+                this.f_saturation := 0.0D0
+            ELSE
+                this.f_saturation := (l_range / (jif_N79497()))
+                IF (l_high = l_r) THEN
+                    this.f_hue := ((((l_g - l_b)) / l_range) + jr_d(jr_d((jif_N79841()))))
+                ELSIF (l_high = l_g) THEN
+                    this.f_hue := ((((l_b - l_r)) / l_range) + jr_d(2.0D0))
+                ELSE
+                    this.f_hue := ((((l_r - l_g)) / l_range) + jr_d(4.0D0))
+                END
+                this.f_hue := (this.f_hue / jr_d(6.0D0))
+            END
+END m_set_1__pI_rV;
+
+(*jclass Rule extends Object*)
+(*jouter Rule GDRecolorizer static*)
+TYPE
+  Rule* = POINTER TO RECORD (Object)
+    f_from*: Object
+    f_to*: Object
+    f_hueScope*: LONGREAL
+    f_saturationScope*: LONGREAL
+    f_lightnessScope*: LONGREAL
+  END
+VAR
+  Rule__sinit: BOOLEAN
+PROCEDURE Rule__clinit*();
+BEGIN
+    IF Rule__sinit THEN RETURN END
+    Rule__sinit := TRUE
+    Object__clinit()
+END Rule__clinit;
+PROCEDURE Rule__initFields*(this: Rule);
+BEGIN
+END Rule__initFields;
+PROCEDURE Rule__init_5__pIIDDD*(this: Rule; l_from_j1: INT32; l_to_j1: INT32; l_hue: LONGREAL; l_saturation: LONGREAL; l_lightness: LONGREAL);
+BEGIN
+    Object__init_0__h(this)
+    Rule__initFields(this)
+            this.f_from := Hsl__new_1__hI(l_from_j1)
+            this.f_to := Hsl__new_1__hI(l_to_j1)
+            this.f_hueScope := Math__s_max_2__hID(0, (l_hue / jr_d(360.0D0)))
+            this.f_saturationScope := Math__s_max_2__hID(0, (l_saturation / jr_d(100.0D0)))
+            this.f_lightnessScope := Math__s_max_2__hID(0, (l_lightness / jr_d(100.0D0)))
+END Rule__init_5__pIIDDD;
+PROCEDURE Rule__new_5__pIIDDD*(l_from_j1: INT32; l_to_j1: INT32; l_hue: LONGREAL; l_saturation: LONGREAL; l_lightness: LONGREAL): Object;
+  VAR this: Rule
+BEGIN
+    Rule__clinit()
+    NEW(this)
+    Rule__init_5__pIIDDD(this, l_from_j1, l_to_j1, l_hue, l_saturation, l_lightness)
+    RETURN this
+END Rule__new_5__pIIDDD;
+PROCEDURE Rule__s_clamp_1__pD*(l_value: LONGREAL): LONGREAL;
+BEGIN
+    Rule__clinit()
+            RETURN Math__s_max_2__hID(0, Math__s_min_2__hID(1, l_value))
+    RETURN 0.0D0
+END Rule__s_clamp_1__pD;
+PROCEDURE Rule__s_wrap_1__pD*(l_value: LONGREAL): LONGREAL;
+BEGIN
+    Rule__clinit()
+            RETURN (l_value - Math__s_floor_1__hD(l_value))
+    RETURN 0.0D0
+END Rule__s_wrap_1__pD;
+(*jparams Rule__m_matches_1__pO_rZ Hsl*)
+PROCEDURE (this: Rule) m_matches_1__pO_rZ*(l_pixel: Object): BOOLEAN;
+  VAR
+    l_difference: LONGREAL
+BEGIN
+            l_difference := (Rule__s_wrap_1__hD(((jgetf_hue__cHsl(l_pixel) - jgetf_hue__cHsl(this.f_from)) + 0.5D0)) - 0.5D0)
+            RETURN (((((this.f_hueScope >= 0.5D0) OR (Math__s_abs_1__hD(l_difference) <= this.f_hueScope))) & (Math__s_abs_1__hD((jgetf_saturation__cHsl(l_pixel) - jgetf_saturation__cHsl(this.f_from))) <= this.f_saturationScope)) & (Math__s_abs_1__hD((jgetf_lightness__cHsl(l_pixel) - jgetf_lightness__cHsl(this.f_from))) <= this.f_lightnessScope))
+    RETURN FALSE
+END m_matches_1__pO_rZ;
+(*jparams Rule__m_rgb_1__pO_rI Hsl*)
+PROCEDURE (this: Rule) m_rgb_1__pO_rI*(l_pixel: Object): INT32;
+  VAR
+    l_hue: LONGREAL
+    l_saturation: LONGREAL
+    l_lightness: LONGREAL
+  PROCEDURE jif_N81195(): LONGREAL;
+  BEGIN
+    IF (jgetf_saturation__cHsl(l_pixel) = jr_d(0)) THEN RETURN jgetf_hue__cHsl(this.f_to) ELSE RETURN Rule__s_wrap_1__hD(((jgetf_hue__cHsl(l_pixel) - jgetf_hue__cHsl(this.f_from)) + jgetf_hue__cHsl(this.f_to))) END
+  END jif_N81195;
+  PROCEDURE jif_N81358(): LONGREAL;
+  BEGIN
+    IF (jgetf_lightness__cHsl(l_pixel) > 0.999D0) THEN RETURN jgetf_saturation__cHsl(this.f_to) ELSE RETURN Rule__s_clamp_1__hD(((jgetf_saturation__cHsl(l_pixel) + jgetf_saturation__cHsl(this.f_to)) - jgetf_saturation__cHsl(this.f_from))) END
+  END jif_N81358;
+BEGIN
+            l_hue := (jr_d(360) * (jif_N81195()))
+            l_saturation := jif_N81358()
+            l_lightness := Rule__s_clamp_1__hD(((jgetf_lightness__cHsl(l_pixel) + jgetf_lightness__cHsl(this.f_to)) - jgetf_lightness__cHsl(this.f_from)))
+            RETURN BITOR(BITOR(jr_ishl(GDInstructionOperands__s_channel_4__hDDDI(l_hue, l_saturation, l_lightness, 0), 16), jr_ishl(GDInstructionOperands__s_channel_4__hDDDI(l_hue, l_saturation, l_lightness, 8), 8)), GDInstructionOperands__s_channel_4__hDDDI(l_hue, l_saturation, l_lightness, 4))
+    RETURN 0
+END m_rgb_1__pO_rI;
+

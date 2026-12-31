@@ -1,0 +1,50 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.input.motion.gesture.observer*)
+
+(*jclass GDMotionGestureEventListener extends Object implements BaseMotionGestureEventListener*)
+TYPE
+  GDMotionGestureEventListener* = POINTER TO RECORD (Object)
+    f_initialized*: BOOLEAN
+  END
+VAR
+  GDMotionGestureEventListener__sinit: BOOLEAN
+  GDMotionGestureEventListener__sv_NULL_GD_MOTION_GESTURE_EVENT_LISTENER*: Object
+PROCEDURE GDMotionGestureEventListener__sget_NULL_GD_MOTION_GESTURE_EVENT_LISTENER*(): Object; BEGIN GDMotionGestureEventListener__clinit(); RETURN GDMotionGestureEventListener__sv_NULL_GD_MOTION_GESTURE_EVENT_LISTENER END GDMotionGestureEventListener__sget_NULL_GD_MOTION_GESTURE_EVENT_LISTENER;
+PROCEDURE GDMotionGestureEventListener__sset_NULL_GD_MOTION_GESTURE_EVENT_LISTENER*(v: Object): Object; BEGIN GDMotionGestureEventListener__clinit(); GDMotionGestureEventListener__sv_NULL_GD_MOTION_GESTURE_EVENT_LISTENER := v; RETURN v END GDMotionGestureEventListener__sset_NULL_GD_MOTION_GESTURE_EVENT_LISTENER;
+PROCEDURE GDMotionGestureEventListener__clinit*();
+BEGIN
+    IF GDMotionGestureEventListener__sinit THEN RETURN END
+    GDMotionGestureEventListener__sinit := TRUE
+    Object__clinit()
+    GDMotionGestureEventListener__sv_NULL_GD_MOTION_GESTURE_EVENT_LISTENER := GDMotionGestureEventListener__new_0__h()
+END GDMotionGestureEventListener__clinit;
+PROCEDURE GDMotionGestureEventListener__initFields*(this: GDMotionGestureEventListener);
+BEGIN
+    this.f_initialized := FALSE
+END GDMotionGestureEventListener__initFields;
+PROCEDURE GDMotionGestureEventListener__init_0__p*(this: GDMotionGestureEventListener);
+BEGIN
+    Object__init_0__h(this)
+    GDMotionGestureEventListener__initFields(this)
+END GDMotionGestureEventListener__init_0__p;
+PROCEDURE GDMotionGestureEventListener__new_0__p*(): Object;
+  VAR this: GDMotionGestureEventListener
+BEGIN
+    GDMotionGestureEventListener__clinit()
+    NEW(this)
+    GDMotionGestureEventListener__init_0__p(this)
+    RETURN this
+END GDMotionGestureEventListener__new_0__p;
+(*jparams GDMotionGestureEventListener__m_onEvent_1__pO_rV AllBinaryEventObject*)
+PROCEDURE (this: GDMotionGestureEventListener) m_onEvent_1__pO_rV*(l_eventObject: Object);
+BEGIN
+END m_onEvent_1__pO_rV;
+(*jparams GDMotionGestureEventListener__m_onMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDMotionGestureEventListener) m_onMotionGestureEvent_1__pO_rV*(l_motionGestureEvent: Object);
+BEGIN
+END m_onMotionGestureEvent_1__pO_rV;
+(*jparams GDMotionGestureEventListener__m_onScrolledMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDMotionGestureEventListener) m_onScrolledMotionGestureEvent_1__pO_rV*(l_motionGestureEvent: Object);
+BEGIN
+END m_onScrolledMotionGestureEvent_1__pO_rV;
+

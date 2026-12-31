@@ -1,0 +1,143 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDConfig extends Object*)
+TYPE
+  GDConfig* = POINTER TO RECORD (Object)
+    f_fingerControls*: BOOLEAN
+    f_exactText*: BOOLEAN
+  END
+VAR
+  GDConfig__sinit: BOOLEAN
+  GDConfig__sv_instance*: Object
+PROCEDURE GDConfig__sget_instance*(): Object; BEGIN GDConfig__clinit(); RETURN GDConfig__sv_instance END GDConfig__sget_instance;
+PROCEDURE GDConfig__sset_instance*(v: Object): Object; BEGIN GDConfig__clinit(); GDConfig__sv_instance := v; RETURN v END GDConfig__sset_instance;
+PROCEDURE GDConfig__clinit*();
+BEGIN
+    IF GDConfig__sinit THEN RETURN END
+    GDConfig__sinit := TRUE
+    Object__clinit()
+    GDConfig__sv_instance := GDConfig__new_0__h()
+END GDConfig__clinit;
+PROCEDURE GDConfig__initFields*(this: GDConfig);
+BEGIN
+END GDConfig__initFields;
+PROCEDURE GDConfig__init_0__p*(this: GDConfig);
+BEGIN
+    Object__init_0__h(this)
+    GDConfig__initFields(this)
+END GDConfig__init_0__p;
+PROCEDURE GDConfig__new_0__p*(): Object;
+  VAR this: GDConfig
+BEGIN
+    GDConfig__clinit()
+    NEW(this)
+    GDConfig__init_0__p(this)
+    RETURN this
+END GDConfig__new_0__p;
+PROCEDURE GDConfig__s_getInstance_0__p*(): Object;
+BEGIN
+    GDConfig__clinit()
+        RETURN GDConfig__sget_instance()
+    RETURN NIL
+END GDConfig__s_getInstance_0__p;
+PROCEDURE (this: GDConfig) m_getScale_0__p_rF*(): REAL;
+BEGIN
+        IF AndroidUtil__s_isAndroid_0__h() THEN
+            RETURN 0.75S0
+        ELSE
+            RETURN 1.0S0
+        END
+    RETURN 0.0S0
+END m_getScale_0__p_rF;
+PROCEDURE (this: GDConfig) m_getScale2_0__p_rF*(): REAL;
+BEGIN
+        IF AndroidUtil__s_isAndroid_0__h() THEN
+            RETURN 0.75S0
+        ELSE
+            RETURN 2.0S0
+        END
+    RETURN 0.0S0
+END m_getScale2_0__p_rF;
+PROCEDURE (this: GDConfig) m_getInverseScale_0__p_rF*(): REAL;
+BEGIN
+        IF AndroidUtil__s_isAndroid_0__h() THEN
+            RETURN 1.0S0
+        ELSE
+            RETURN 0.75S0
+        END
+    RETURN 0.0S0
+END m_getInverseScale_0__p_rF;
+PROCEDURE (this: GDConfig) m_getScaleHack_0__p_rI*(): INT32;
+BEGIN
+        IF (SWTUtil__sget_isSWT() OR AndroidUtil__s_isAndroid_0__h()) THEN
+            RETURN 2
+        ELSE
+            RETURN 3
+        END
+    RETURN 0
+END m_getScaleHack_0__p_rI;
+PROCEDURE (this: GDConfig) m_getFontScale_1__pF_rF*(l_fontSize: REAL): REAL;
+BEGIN
+        IF AndroidUtil__s_isAndroid_0__h() THEN
+            RETURN l_fontSize
+        ELSE
+            RETURN (l_fontSize / jr_d2f(jr_d(2.0S0)))
+        END
+    RETURN 0.0S0
+END m_getFontScale_1__pF_rF;
+PROCEDURE (this: GDConfig) m_getGameScale_3__pFFF_rF*(l_androidScale: REAL; l_htmlScale: REAL; l_j2seScale: REAL): REAL;
+BEGIN
+        IF AndroidUtil__s_isAndroid_0__h() THEN
+            RETURN l_androidScale
+        ELSE
+            IF J2MEUtil__s_isHTML_0__h() THEN
+                RETURN l_htmlScale
+            ELSE
+                RETURN l_j2seScale
+            END
+        END
+    RETURN 0.0S0
+END m_getGameScale_3__pFFF_rF;
+PROCEDURE (this: GDConfig) m_setFingerControls_1__pZ_rV*(l_fingerControls: BOOLEAN);
+BEGIN
+        this.f_fingerControls := l_fingerControls
+END m_setFingerControls_1__pZ_rV;
+PROCEDURE (this: GDConfig) m_isFingerControls_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_fingerControls
+    RETURN FALSE
+END m_isFingerControls_0__p_rZ;
+PROCEDURE (this: GDConfig) m_setExactText_1__pZ_rV*(l_exactText: BOOLEAN);
+BEGIN
+        this.f_exactText := l_exactText
+END m_setExactText_1__pZ_rV;
+PROCEDURE (this: GDConfig) m_getTextScale_1__pF_rF*(l_layoutScale: REAL): REAL;
+  PROCEDURE jif_N67680(): REAL;
+  BEGIN
+    IF this.f_exactText THEN RETURN 1.0S0 ELSE RETURN GDConfig__u_getScaleThreed_1__hF(this, l_layoutScale) END
+  END jif_N67680;
+BEGIN
+        RETURN jif_N67680()
+    RETURN 0.0S0
+END m_getTextScale_1__pF_rF;
+PROCEDURE (this: GDConfig) m_getScaleThreed_1__pF_rF*(l_layoutScale: REAL): REAL;
+  VAR
+    l_features: Object
+    l_openGLFeatureFactory: Object
+    l_isThreed: BOOLEAN
+BEGIN
+        l_features := Features__s_getInstance_0__h()
+        l_openGLFeatureFactory := OpenGLFeatureFactory__s_getInstance_0__h()
+        l_isThreed := FALSE
+        IF (jm_isFeature_1__hO__cFeatures(l_features, jgetf_OPENGL_2D_AND_3D__cOpenGLFeatureFactory(l_openGLFeatureFactory)) OR jm_isFeature_1__hO__cFeatures(l_features, jgetf_OPENGL_3D__cOpenGLFeatureFactory(l_openGLFeatureFactory))) THEN
+            l_isThreed := TRUE
+        END
+        IF (AndroidUtil__s_isAndroid_0__h() & l_isThreed) THEN
+            RETURN l_layoutScale
+        ELSE
+            RETURN 1.0S0
+        END
+    RETURN 0.0S0
+END m_getScaleThreed_1__pF_rF;
+

@@ -1,0 +1,81 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDFlagLayerInterfaceFactory extends Object implements LayerInterfaceFactoryInterface*)
+TYPE
+  GDFlagLayerInterfaceFactory* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_index*: INT32
+  END
+VAR
+  GDFlagLayerInterfaceFactory__sinit: BOOLEAN
+  GDFlagLayerInterfaceFactory__sv_instance*: Object
+  GDFlagLayerInterfaceFactory__sv_NAME*: Object
+PROCEDURE GDFlagLayerInterfaceFactory__sget_instance*(): Object; BEGIN GDFlagLayerInterfaceFactory__clinit(); RETURN GDFlagLayerInterfaceFactory__sv_instance END GDFlagLayerInterfaceFactory__sget_instance;
+PROCEDURE GDFlagLayerInterfaceFactory__sset_instance*(v: Object): Object; BEGIN GDFlagLayerInterfaceFactory__clinit(); GDFlagLayerInterfaceFactory__sv_instance := v; RETURN v END GDFlagLayerInterfaceFactory__sset_instance;
+PROCEDURE GDFlagLayerInterfaceFactory__sget_NAME*(): Object; BEGIN GDFlagLayerInterfaceFactory__clinit(); RETURN GDFlagLayerInterfaceFactory__sv_NAME END GDFlagLayerInterfaceFactory__sget_NAME;
+PROCEDURE GDFlagLayerInterfaceFactory__sset_NAME*(v: Object): Object; BEGIN GDFlagLayerInterfaceFactory__clinit(); GDFlagLayerInterfaceFactory__sv_NAME := v; RETURN v END GDFlagLayerInterfaceFactory__sset_NAME;
+PROCEDURE GDFlagLayerInterfaceFactory__clinit*();
+BEGIN
+    IF GDFlagLayerInterfaceFactory__sinit THEN RETURN END
+    GDFlagLayerInterfaceFactory__sinit := TRUE
+    Object__clinit()
+    GDFlagLayerInterfaceFactory__sv_instance := GDFlagLayerInterfaceFactory__new_0__h()
+    GDFlagLayerInterfaceFactory__sv_NAME := jr_str("GDFlagLayerInterfaceFactory")
+END GDFlagLayerInterfaceFactory__clinit;
+PROCEDURE GDFlagLayerInterfaceFactory__initFields*(this: GDFlagLayerInterfaceFactory);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_index := 0
+END GDFlagLayerInterfaceFactory__initFields;
+PROCEDURE GDFlagLayerInterfaceFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDFlagLayerInterfaceFactory__clinit()
+        RETURN GDFlagLayerInterfaceFactory__sget_instance()
+    RETURN NIL
+END GDFlagLayerInterfaceFactory__s_getInstance_0__p;
+PROCEDURE GDFlagLayerInterfaceFactory__init_0__p*(this: GDFlagLayerInterfaceFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDFlagLayerInterfaceFactory__initFields(this)
+END GDFlagLayerInterfaceFactory__init_0__p;
+PROCEDURE GDFlagLayerInterfaceFactory__new_0__p*(): Object;
+  VAR this: GDFlagLayerInterfaceFactory
+BEGIN
+    GDFlagLayerInterfaceFactory__clinit()
+    NEW(this)
+    GDFlagLayerInterfaceFactory__init_0__p(this)
+    RETURN this
+END GDFlagLayerInterfaceFactory__new_0__p;
+(*jparams GDFlagLayerInterfaceFactory__m_getNextInstance_4__pOIII_rO ABHashtable,_,_,_*)
+PROCEDURE (this: GDFlagLayerInterfaceFactory) m_getNextInstance_4__pOIII_rO*(l_hashtable: Object; l_x: INT32; l_y: INT32; l_z: INT32): Object;
+  VAR
+    l_gameLayerList: Object
+    l_gameLayerDestroyedList: Object
+    l_behaviorList: Object
+    l_groupInterface: JObjArray
+    l_animationInterfaceFactoryInterfaceArray: JObjArray
+    l_proceduralAnimationInterfaceFactoryInterfaceArray: JObjArray
+    l_layerInfo: Object
+    l_rectangleArrayOfArrays: JObjArray
+    l_gameLayerFactory: Object
+    l_gdObject: Object
+    l_layer: Object
+BEGIN
+        l_gameLayerList := BasicArrayListD__new_0__h()
+        l_gameLayerDestroyedList := BasicArrayListD__new_0__h()
+        l_behaviorList := BasicArrayListD__new_0__h()
+        l_groupInterface := jr_newObjArray(0)
+        l_animationInterfaceFactoryInterfaceArray := jr_putObj(jr_newObjArray(1), 0, NullRotationAnimationFactory__s_getFactoryInstance_0__h())
+        l_proceduralAnimationInterfaceFactoryInterfaceArray := jr_putObj(jr_newObjArray(1), 0, NullRotationAnimationFactory__s_getFactoryInstance_0__h())
+        l_layerInfo := RectangleFactory__sget_SINGLETON()
+        l_rectangleArrayOfArrays := RectangleFactory__sget_ARRAY_OF_ARRAYS()
+        l_gameLayerFactory := GDGameLayerFactory__new_10__hOOAOOAOAOOAO2OZ(l_gameLayerList, l_gameLayerDestroyedList, l_groupInterface, l_behaviorList, l_animationInterfaceFactoryInterfaceArray, l_proceduralAnimationInterfaceFactoryInterfaceArray, l_layerInfo, l_rectangleArrayOfArrays, GDRotationBehaviorFactory__s_getInstance_0__h(), FALSE)
+        l_gdObject := GDObject__new_4__hIITT(0, 0, GDFlagLayerInterfaceFactory__sget_NAME(), jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()))
+        jm_set_4__hTIII__cGDObject(l_gdObject, jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), l_x, l_y, l_z)
+        l_layer := jm_create_6__hITOFFO__cGDGameLayerFactory(l_gameLayerFactory, (-1), GDFlagLayerInterfaceFactory__sget_NAME(), l_gdObject, 0.0S0, 0.0S0, GDConditionWithGroupActions__new_0__h())
+        jm_setAllBinaryGameLayerManager_1__hO__cGDGameLayer(l_layer, jcast_AllBinaryGameLayerManager(jm_get_1__hO__cABHashtable(l_hashtable, AllBinaryGameLayerManager__sget_ID())))
+        RETURN l_layer
+    RETURN NIL
+END m_getNextInstance_4__pOIII_rO;
+

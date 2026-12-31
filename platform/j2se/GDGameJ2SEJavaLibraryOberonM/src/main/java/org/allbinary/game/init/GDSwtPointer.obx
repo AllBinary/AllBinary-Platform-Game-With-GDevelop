@@ -1,0 +1,207 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.init*)
+
+(*jclass GDSwtPointer extends GDPointer*)
+TYPE
+  GDSwtPointer* = POINTER TO RECORD (GDPointer)
+    f_tracking*: BOOLEAN
+  END
+VAR
+  GDSwtPointer__sinit: BOOLEAN
+PROCEDURE GDSwtPointer__clinit*();
+BEGIN
+    IF GDSwtPointer__sinit THEN RETURN END
+    GDSwtPointer__sinit := TRUE
+    GDPointer__clinit()
+END GDSwtPointer__clinit;
+PROCEDURE GDSwtPointer__initFields*(this: GDSwtPointer);
+BEGIN
+END GDSwtPointer__initFields;
+PROCEDURE GDSwtPointer__init_0__p*(this: GDSwtPointer);
+BEGIN
+    GDPointer__init_0__h(this)
+    GDSwtPointer__initFields(this)
+END GDSwtPointer__init_0__p;
+PROCEDURE GDSwtPointer__new_0__p*(): Object;
+  VAR this: GDSwtPointer
+BEGIN
+    GDSwtPointer__clinit()
+    NEW(this)
+    GDSwtPointer__init_0__p(this)
+    RETURN this
+END GDSwtPointer__new_0__p;
+PROCEDURE (this: GDSwtPointer) m_watchButtons_0__p_rV*();
+  VAR
+    l_display: Object
+BEGIN
+        l_display := EclipseDisplay__s_getDefault_0__h()
+        IF jm_isDisposed_0__h__cEclipseDisplay(l_display) THEN
+            RETURN
+        END
+        jm_asyncExec_1__hO__cEclipseDisplay(l_display, GDSwtPointer_1__anew(this, l_display))
+END m_watchButtons_0__p_rV;
+PROCEDURE (this: GDSwtPointer) m_updateCursor_1__pZ_rV*(l_show: BOOLEAN);
+  VAR
+    l_display: Object
+BEGIN
+        l_display := EclipseDisplay__s_getDefault_0__h()
+        IF jm_isDisposed_0__h__cEclipseDisplay(l_display) THEN
+            RETURN
+        END
+        jm_asyncExec_1__hO__cEclipseDisplay(l_display, GDSwtPointer_3__anew(this, l_show, l_display))
+END m_updateCursor_1__pZ_rV;
+
+(*jclass GDSwtPointer_1 extends Runnable*)
+(*jouter GDSwtPointer_1 GDSwtPointer inner*)
+TYPE
+  GDSwtPointer_1* = POINTER TO RECORD (Runnable)
+    f_jouter_GDSwtPointer_1*: Object
+    f_c_display*: Object
+  END
+VAR
+  GDSwtPointer_1__sinit: BOOLEAN
+PROCEDURE GDSwtPointer_1__clinit*(); BEGIN END GDSwtPointer_1__clinit;
+PROCEDURE GDSwtPointer_1__initFields*(this: GDSwtPointer_1);
+BEGIN
+END GDSwtPointer_1__initFields;
+PROCEDURE GDSwtPointer_1__anew*(l_jouter: Object; c_display: Object): Object;
+  VAR this: GDSwtPointer_1
+BEGIN
+    NEW(this)
+    this.f_jouter_GDSwtPointer_1 := l_jouter
+    this.f_c_display := c_display
+    Runnable__init_0__h(this)
+    GDSwtPointer_1__initFields(this)
+    RETURN this
+END GDSwtPointer_1__anew;
+PROCEDURE (this: GDSwtPointer_1) m_run_0__p_rV*();
+BEGIN
+                IF (jgetf_tracking(this.f_jouter_GDSwtPointer_1) OR jm_isDisposed_0__h__cEclipseDisplay(this.f_c_display)) THEN
+                    RETURN
+                END
+                jgetf_tracking(this.f_jouter_GDSwtPointer_1) := TRUE
+                jm_addFilter_2__hIO__cEclipseDisplay(this.f_c_display, SWT__sget_MouseDown(), GDSwtPointer_2__anew(this))
+END m_run_0__p_rV;
+
+(*jclass GDSwtPointer_2 extends Listener*)
+(*jouter GDSwtPointer_2 GDSwtPointer_1 inner*)
+TYPE
+  GDSwtPointer_2* = POINTER TO RECORD (Listener)
+    f_jouter_GDSwtPointer_2*: Object
+  END
+VAR
+  GDSwtPointer_2__sinit: BOOLEAN
+PROCEDURE GDSwtPointer_2__clinit*(); BEGIN END GDSwtPointer_2__clinit;
+PROCEDURE GDSwtPointer_2__initFields*(this: GDSwtPointer_2);
+BEGIN
+END GDSwtPointer_2__initFields;
+PROCEDURE GDSwtPointer_2__anew*(l_jouter: Object): Object;
+  VAR this: GDSwtPointer_2
+BEGIN
+    NEW(this)
+    this.f_jouter_GDSwtPointer_2 := l_jouter
+    Listener__init_0__h(this)
+    GDSwtPointer_2__initFields(this)
+    RETURN this
+END GDSwtPointer_2__anew;
+(*jparams GDSwtPointer_2__m_handleEvent_1__pO_rV Event*)
+PROCEDURE (this: GDSwtPointer_2) m_handleEvent_1__pO_rV*(l_event: Object);
+BEGIN
+                        jm_recordButton_1__hI(this.f_jouter_GDSwtPointer_2, jgetf_button__cEvent(l_event))
+END m_handleEvent_1__pO_rV;
+
+(*jclass GDSwtPointer_3 extends Runnable*)
+(*jouter GDSwtPointer_3 GDSwtPointer inner*)
+TYPE
+  GDSwtPointer_3* = POINTER TO RECORD (Runnable)
+    f_jouter_GDSwtPointer_3*: Object
+    f_c_show*: BOOLEAN
+    f_c_display*: Object
+  END
+VAR
+  GDSwtPointer_3__sinit: BOOLEAN
+PROCEDURE GDSwtPointer_3__clinit*(); BEGIN END GDSwtPointer_3__clinit;
+PROCEDURE GDSwtPointer_3__initFields*(this: GDSwtPointer_3);
+BEGIN
+END GDSwtPointer_3__initFields;
+PROCEDURE GDSwtPointer_3__anew*(l_jouter: Object; c_show: BOOLEAN; c_display: Object): Object;
+  VAR this: GDSwtPointer_3
+BEGIN
+    NEW(this)
+    this.f_jouter_GDSwtPointer_3 := l_jouter
+    this.f_c_show := c_show
+    this.f_c_display := c_display
+    Runnable__init_0__h(this)
+    GDSwtPointer_3__initFields(this)
+    RETURN this
+END GDSwtPointer_3__anew;
+PROCEDURE (this: GDSwtPointer_3) m_run_0__p_rV*();
+  VAR
+    l_key: Object
+    l_image: Object
+    l_hidden: Object
+    l_shell: Object
+    jfi_N90337: INT32
+    jfit_N90337: JObjArray
+BEGIN
+                jfit_N90337 := jm_getShells_0__h__cEclipseDisplay(this.f_c_display)
+                jfi_N90337 := 0
+                LOOP
+                    IF jfi_N90337 >= jfit_N90337.jlen THEN EXIT END
+                    LOOP
+                        l_shell := jfit_N90337.a[jfi_N90337]; jfi_N90337 := jfi_N90337 + 1
+                    IF (jm_isDisposed_0__h__cShell(l_shell) OR (jm_getParent_0__h__cShell(l_shell) # NIL)) THEN
+                        EXIT
+                    END
+                    l_key := jm_getName_0__h(jr_classNamed(jr_str("GDSwtPointer")))
+                    IF this.f_c_show THEN
+                        IF jisa_Cursor(jm_getData_1__hT__cShell(l_shell, l_key)) THEN
+                            jm_setCursor_1__hO__cShell(l_shell, jcast_Cursor(jm_getData_1__hT__cShell(l_shell, jr_concat(l_key, jr_str(".original")))))
+                        END
+                    ELSE
+                        IF (~(jisa_Cursor(jm_getData_1__hT__cShell(l_shell, l_key)))) THEN
+                            l_image := ImageData__new_4__hIIIO(16, 16, 24, PaletteData__new_3__hIII(16711680, 65280, 255))
+                            jgetf_alphaData__cImageData(l_image) := jr_newIntArray(256)
+                            l_hidden := Cursor__new_4__hOOII(this.f_c_display, l_image, 0, 0)
+                            jm_setData_2__hTO__cShell(l_shell, l_key, l_hidden)
+                            jm_addListener_2__hIO__cShell(l_shell, SWT__sget_Dispose(), GDSwtPointer_4__anew(this, l_hidden))
+                        END
+                        IF (jm_getCursor_0__h__cShell(l_shell) # jm_getData_1__hT__cShell(l_shell, l_key)) THEN
+                            jm_setData_2__hTU__cShell(l_shell, jr_concat(l_key, jr_str(".original")), jm_getCursor_0__h__cShell(l_shell))
+                            jm_setCursor_1__hO__cShell(l_shell, jcast_Cursor(jm_getData_1__hT__cShell(l_shell, l_key)))
+                        END
+                    END
+                        EXIT
+                    END
+                END
+END m_run_0__p_rV;
+
+(*jclass GDSwtPointer_4 extends Listener*)
+(*jouter GDSwtPointer_4 GDSwtPointer_3 inner*)
+TYPE
+  GDSwtPointer_4* = POINTER TO RECORD (Listener)
+    f_jouter_GDSwtPointer_4*: Object
+    f_c_hidden*: Object
+  END
+VAR
+  GDSwtPointer_4__sinit: BOOLEAN
+PROCEDURE GDSwtPointer_4__clinit*(); BEGIN END GDSwtPointer_4__clinit;
+PROCEDURE GDSwtPointer_4__initFields*(this: GDSwtPointer_4);
+BEGIN
+END GDSwtPointer_4__initFields;
+PROCEDURE GDSwtPointer_4__anew*(l_jouter: Object; c_hidden: Object): Object;
+  VAR this: GDSwtPointer_4
+BEGIN
+    NEW(this)
+    this.f_jouter_GDSwtPointer_4 := l_jouter
+    this.f_c_hidden := c_hidden
+    Listener__init_0__h(this)
+    GDSwtPointer_4__initFields(this)
+    RETURN this
+END GDSwtPointer_4__anew;
+(*jparams GDSwtPointer_4__m_handleEvent_1__pO_rV Event*)
+PROCEDURE (this: GDSwtPointer_4) m_handleEvent_1__pO_rV*(l_event: Object);
+BEGIN
+                                    jm_dispose_0__h__cCursor(this.f_c_hidden)
+END m_handleEvent_1__pO_rV;
+

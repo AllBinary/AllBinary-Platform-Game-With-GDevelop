@@ -1,0 +1,92 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.metadata*)
+
+(*jclass GDExpressionMetadata extends Object*)
+TYPE
+  GDExpressionMetadata* = POINTER TO RECORD (Object)
+    f_stringUtil*: Object
+    f_parameterFactory*: Object
+    f_returnType*: Object
+    f_fullname*: Object
+    f_description*: Object
+    f_group*: Object
+    f_smallIconFilename*: Object
+    f_extensionNamespace*: Object
+    f_isPrivate*: BOOLEAN
+    f_parameterMetadataList*: Object
+    f_shown*: BOOLEAN
+    f_helpPath*: Object
+  END
+VAR
+  GDExpressionMetadata__sinit: BOOLEAN
+PROCEDURE GDExpressionMetadata__clinit*();
+BEGIN
+    IF GDExpressionMetadata__sinit THEN RETURN END
+    GDExpressionMetadata__sinit := TRUE
+    Object__clinit()
+END GDExpressionMetadata__clinit;
+PROCEDURE GDExpressionMetadata__initFields*(this: GDExpressionMetadata);
+BEGIN
+    this.f_stringUtil := StringUtil__s_getInstance_0__h()
+    this.f_parameterFactory := GDParameterFactory__s_getInstance_0__h()
+    this.f_parameterMetadataList := BasicArrayListD__new_0__h()
+    this.f_helpPath := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+END GDExpressionMetadata__initFields;
+PROCEDURE GDExpressionMetadata__init_7__pTTTTTTT*(this: GDExpressionMetadata; l_returnType: Object; l_extensionNamespace: Object; l_name: Object; l_fullname: Object; l_description: Object; l_group: Object; l_smallicon: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDExpressionMetadata__initFields(this)
+        this.f_returnType := l_returnType
+        this.f_extensionNamespace := l_extensionNamespace
+        this.f_fullname := l_fullname
+        this.f_description := l_description
+        this.f_group := l_group
+        this.f_shown := TRUE
+        this.f_smallIconFilename := l_smallicon
+        this.f_isPrivate := FALSE
+END GDExpressionMetadata__init_7__pTTTTTTT;
+PROCEDURE GDExpressionMetadata__new_7__pTTTTTTT*(l_returnType: Object; l_extensionNamespace: Object; l_name: Object; l_fullname: Object; l_description: Object; l_group: Object; l_smallicon: Object): Object;
+  VAR this: GDExpressionMetadata
+BEGIN
+    GDExpressionMetadata__clinit()
+    NEW(this)
+    GDExpressionMetadata__init_7__pTTTTTTT(this, l_returnType, l_extensionNamespace, l_name, l_fullname, l_description, l_group, l_smallicon)
+    RETURN this
+END GDExpressionMetadata__new_7__pTTTTTTT;
+(*jparams GDExpressionMetadata__m_addParameter_4__pTTTZ_rO String,String,String,_*)
+PROCEDURE (this: GDExpressionMetadata) m_addParameter_4__pTTTZ_rO*(l_type: Object; l_description: Object; l_optionalObjectType: Object; l_parameterIsOptional: BOOLEAN): Object;
+  VAR
+    l_supplementaryInformation: Object
+    l_parameterMetadata: Object
+  PROCEDURE jif_N67315(): Object;
+  BEGIN
+    IF ((jm_isObject_1__hT__cGDParameterFactory(this.f_parameterFactory, l_type) OR jm_isBehavior_1__hT__cGDParameterFactory(this.f_parameterFactory, l_type))) THEN RETURN (jif_N67398()) ELSE RETURN l_optionalObjectType END
+  END jif_N67315;
+  PROCEDURE jif_N67398(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(l_optionalObjectType) THEN RETURN jgetf_EMPTY_STRING__cStringUtil(this.f_stringUtil) ELSE RETURN jr_concat(this.f_extensionNamespace, l_optionalObjectType) END
+  END jif_N67398;
+BEGIN
+        l_supplementaryInformation := jif_N67315()
+        l_parameterMetadata := GDParameterMetadata__new_5__hTTZTZ(l_type, l_supplementaryInformation, l_parameterIsOptional, l_description, FALSE)
+        jm_add_1__hO__cBasicArrayList(this.f_parameterMetadataList, l_parameterMetadata)
+        RETURN this
+    RETURN NIL
+END m_addParameter_4__pTTTZ_rO;
+(*jparams GDExpressionMetadata__m_addCodeOnlyParameter_2__pTT_rO String,String*)
+PROCEDURE (this: GDExpressionMetadata) m_addCodeOnlyParameter_2__pTT_rO*(l_type: Object; l_supplementaryInformation: Object): Object;
+  VAR
+    l_parameterMetadata: Object
+BEGIN
+        l_parameterMetadata := GDParameterMetadata__new_5__hTTZTZ(l_type, l_supplementaryInformation, FALSE, jgetf_EMPTY_STRING__cStringUtil(this.f_stringUtil), TRUE)
+        jm_add_1__hO__cBasicArrayList(this.f_parameterMetadataList, l_parameterMetadata)
+        RETURN this
+    RETURN NIL
+END m_addCodeOnlyParameter_2__pTT_rO;
+PROCEDURE (this: GDExpressionMetadata) m_setHidden_0__p_rO*(): Object;
+BEGIN
+        this.f_shown := FALSE
+        RETURN this
+    RETURN NIL
+END m_setHidden_0__p_rO;
+

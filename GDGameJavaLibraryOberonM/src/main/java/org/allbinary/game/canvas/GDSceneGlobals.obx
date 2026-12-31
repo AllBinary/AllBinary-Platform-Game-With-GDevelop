@@ -1,0 +1,106 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDSceneGlobals extends Object*)
+TYPE
+  GDSceneGlobals* = POINTER TO RECORD (Object)
+    f_instructions*: Object
+    f_anyKeyProcessorArray*: JObjArray
+    f_inputProcessorArray*: JObjArray
+    f_unmappedInputProcessorArray*: JObjArray
+  END
+VAR
+  GDSceneGlobals__sinit: BOOLEAN
+  GDSceneGlobals__sv_ACTIVE*: Object
+PROCEDURE GDSceneGlobals__sget_ACTIVE*(): Object; BEGIN GDSceneGlobals__clinit(); RETURN GDSceneGlobals__sv_ACTIVE END GDSceneGlobals__sget_ACTIVE;
+PROCEDURE GDSceneGlobals__sset_ACTIVE*(v: Object): Object; BEGIN GDSceneGlobals__clinit(); GDSceneGlobals__sv_ACTIVE := v; RETURN v END GDSceneGlobals__sset_ACTIVE;
+PROCEDURE GDSceneGlobals__clinit*();
+BEGIN
+    IF GDSceneGlobals__sinit THEN RETURN END
+    GDSceneGlobals__sinit := TRUE
+    Object__clinit()
+    GDSceneGlobals__sv_ACTIVE := ThreadLocal__new_0__h()
+END GDSceneGlobals__clinit;
+PROCEDURE GDSceneGlobals__initFields*(this: GDSceneGlobals);
+BEGIN
+    this.f_instructions := GDInstructionState__new_0__h()
+    this.f_anyKeyProcessorArray := jr_newObjArray(1)
+    this.f_inputProcessorArray := jr_newObjArray(jgetf_MAX__cInputFactory(InputFactory__s_getInstance_0__h()))
+    this.f_unmappedInputProcessorArray := jr_newObjArray(jgetf_MAX__cInputFactory(InputFactory__s_getInstance_0__h()))
+END GDSceneGlobals__initFields;
+PROCEDURE GDSceneGlobals__init_0__p*(this: GDSceneGlobals);
+BEGIN
+    Object__init_0__h(this)
+    GDSceneGlobals__initFields(this)
+END GDSceneGlobals__init_0__p;
+PROCEDURE GDSceneGlobals__new_0__p*(): Object;
+  VAR this: GDSceneGlobals
+BEGIN
+    GDSceneGlobals__clinit()
+    NEW(this)
+    GDSceneGlobals__init_0__p(this)
+    RETURN this
+END GDSceneGlobals__new_0__p;
+PROCEDURE GDSceneGlobals__s_hasCurrent_0__p*(): BOOLEAN;
+BEGIN
+    GDSceneGlobals__clinit()
+        RETURN (jm_get_0__h__cThreadLocal(GDSceneGlobals__sget_ACTIVE()) # NIL)
+    RETURN FALSE
+END GDSceneGlobals__s_hasCurrent_0__p;
+PROCEDURE (this: GDSceneGlobals) m_deactivate_0__p_rV*();
+BEGIN
+        IF (jm_get_0__h__cThreadLocal(GDSceneGlobals__sget_ACTIVE()) = this) THEN
+            jm_remove_0__h__cThreadLocal(GDSceneGlobals__sget_ACTIVE())
+        END
+END m_deactivate_0__p_rV;
+PROCEDURE GDSceneGlobals__s_current_0__p*(): Object;
+  VAR
+    l_globals: Object
+BEGIN
+    GDSceneGlobals__clinit()
+        l_globals := jm_get_0__h__cThreadLocal(GDSceneGlobals__sget_ACTIVE())
+        IF (l_globals = NIL) THEN
+            jr_throw(IllegalStateException__new_1__hT(jr_str("No active GDevelop scene")))
+        END
+        RETURN l_globals
+    RETURN NIL
+END GDSceneGlobals__s_current_0__p;
+PROCEDURE (this: GDSceneGlobals) m_activate_0__p_rV*();
+BEGIN
+        jm_set_1__hO__cThreadLocal(GDSceneGlobals__sget_ACTIVE(), this)
+END m_activate_0__p_rV;
+
+(*jclass VariablePoint extends Object*)
+(*jouter VariablePoint GDSceneGlobals static*)
+TYPE
+  VariablePoint* = POINTER TO RECORD (Object)
+    f_X*: LONGREAL
+    f_Y*: LONGREAL
+  END
+VAR
+  VariablePoint__sinit: BOOLEAN
+PROCEDURE VariablePoint__clinit*();
+BEGIN
+    IF VariablePoint__sinit THEN RETURN END
+    VariablePoint__sinit := TRUE
+    Object__clinit()
+END VariablePoint__clinit;
+PROCEDURE VariablePoint__initFields*(this: VariablePoint);
+BEGIN
+END VariablePoint__initFields;
+PROCEDURE VariablePoint__init_2__pDD*(this: VariablePoint; l_x: LONGREAL; l_y: LONGREAL);
+BEGIN
+    Object__init_0__h(this)
+    VariablePoint__initFields(this)
+            this.f_X := l_x
+            this.f_Y := l_y
+END VariablePoint__init_2__pDD;
+PROCEDURE VariablePoint__new_2__pDD*(l_x: LONGREAL; l_y: LONGREAL): Object;
+  VAR this: VariablePoint
+BEGIN
+    VariablePoint__clinit()
+    NEW(this)
+    VariablePoint__init_2__pDD(this, l_x, l_y)
+    RETURN this
+END VariablePoint__new_2__pDD;
+

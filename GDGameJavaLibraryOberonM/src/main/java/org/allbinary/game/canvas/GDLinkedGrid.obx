@@ -1,0 +1,616 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDLinkedGrid extends Object*)
+TYPE
+  GDLinkedGrid* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDLinkedGrid__sinit: BOOLEAN
+  GDLinkedGrid__sv_DISTANCE*: Object
+PROCEDURE GDLinkedGrid__sget_DISTANCE*(): Object; BEGIN GDLinkedGrid__clinit(); RETURN GDLinkedGrid__sv_DISTANCE END GDLinkedGrid__sget_DISTANCE;
+PROCEDURE GDLinkedGrid__sset_DISTANCE*(v: Object): Object; BEGIN GDLinkedGrid__clinit(); GDLinkedGrid__sv_DISTANCE := v; RETURN v END GDLinkedGrid__sset_DISTANCE;
+PROCEDURE GDLinkedGrid__clinit*();
+BEGIN
+    IF GDLinkedGrid__sinit THEN RETURN END
+    GDLinkedGrid__sinit := TRUE
+    Object__clinit()
+    GDLinkedGrid__sv_DISTANCE := jr_str("__linkTools.weightSum")
+END GDLinkedGrid__clinit;
+PROCEDURE GDLinkedGrid__initFields*(this: GDLinkedGrid);
+BEGIN
+END GDLinkedGrid__initFields;
+PROCEDURE GDLinkedGrid__init_0__p*(this: GDLinkedGrid);
+BEGIN
+    Object__init_0__h(this)
+    GDLinkedGrid__initFields(this)
+END GDLinkedGrid__init_0__p;
+PROCEDURE GDLinkedGrid__new_0__p*(): Object;
+  VAR this: GDLinkedGrid
+BEGIN
+    GDLinkedGrid__clinit()
+    NEW(this)
+    GDLinkedGrid__init_0__p(this)
+    RETURN this
+END GDLinkedGrid__new_0__p;
+(*jparams GDLinkedGrid__s_enqueue_2__pOO ArrayList,GDLinkedGrid_Node*)
+PROCEDURE GDLinkedGrid__s_enqueue_2__pOO*(l_open: Object; l_node: Object);
+  VAR
+    l_left: INT32
+    l_right: INT32
+    l_middle: INT32
+    l_current: Object
+BEGIN
+    GDLinkedGrid__clinit()
+        l_left := 0
+        l_right := jm_size_0__h__cArrayList(l_open)
+        WHILE (l_left < l_right) DO
+            l_middle := jr_idiv(((l_left + l_right)), 2)
+            l_current := jm_get_1__hI__cArrayList(l_open, l_middle)
+            IF ((jgetf_cost__cGDLinkedGrid_Node(l_current) < jgetf_cost__cGDLinkedGrid_Node(l_node)) OR (((jgetf_cost__cGDLinkedGrid_Node(l_current) = jgetf_cost__cGDLinkedGrid_Node(l_node)) & (jgetf_depth__cGDLinkedGrid_Node(l_current) < jgetf_depth__cGDLinkedGrid_Node(l_node))))) THEN
+                l_right := l_middle
+            ELSE
+                l_left := (l_middle + 1)
+            END
+        END
+        jm_add_2__hIO__cArrayList(l_open, l_left, l_node)
+END GDLinkedGrid__s_enqueue_2__pOO;
+(*jparams GDLinkedGrid__s_pathAction_2__pOT GDInstruction,String*)
+PROCEDURE GDLinkedGrid__s_pathAction_2__pOT*(l_data: Object; l_operation: Object): BOOLEAN;
+  VAR
+    l_terrain: Object
+    l_destinations: Object
+    l_result: BOOLEAN
+    l_actor: Object
+    l_motion: Object
+BEGIN
+    GDLinkedGrid__clinit()
+        jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 0), jgetf_selection__cGDInstruction(l_data))
+        l_terrain := ArrayList__new_0__h()
+        l_destinations := ArrayList__new_0__h()
+        IF jm_equals_1__hT__cString(l_operation, jr_str("MoveTo")) THEN
+            jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 2), l_terrain)
+            jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 3), l_destinations)
+        END
+        l_result := FALSE
+        jgetf_selected__cGDInstruction(l_data) := 0
+        LOOP
+            IF ~((jgetf_selected__cGDInstruction(l_data) < jm_size_0__h__cArrayList(jgetf_selection__cGDInstruction(l_data)))) THEN EXIT END
+            LOOP
+            l_actor := jm_get_1__hI__cArrayList(jgetf_selection__cGDInstruction(l_data), jgetf_selected__cGDInstruction(l_data))
+            IF jm_isDestroyed_0__h__cGDGameLayer(l_actor) THEN
+                EXIT
+            END
+            IF jm_equals_1__hT__cString(l_operation, jr_str("MoveTo")) THEN
+                l_motion := GDLinkedGrid_Motion__new_0__h()
+                IF jm_route_5__hOOOOT__cGDLinkedGrid_Motion(l_motion, l_data, l_actor, l_terrain, l_destinations, jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 4))) THEN
+                    jm_put_2__hOO__cWeakHashMap(jgetf_linkMotion__cGDInstructionState(jgetf_state__cGDInstruction(l_data)), l_actor, l_motion)
+                    l_result := TRUE
+                ELSE
+                    jm_remove_1__hO__cWeakHashMap(jgetf_linkMotion__cGDInstructionState(jgetf_state__cGDInstruction(l_data)), l_actor)
+                END
+                EXIT
+            END
+            l_motion := jm_get_1__hO__cWeakHashMap(jgetf_linkMotion__cGDInstructionState(jgetf_state__cGDInstruction(l_data)), l_actor)
+            IF (l_motion = NIL) THEN
+                EXIT
+            END
+            IF jm_equals_1__hT__cString(l_operation, jr_str("ForgetPath")) THEN
+                jm_remove_1__hO__cWeakHashMap(jgetf_linkMotion__cGDInstructionState(jgetf_state__cGDInstruction(l_data)), l_actor)
+                l_result := TRUE
+            ELSIF (((jm_equals_1__hT__cString(l_operation, jr_str("HasReachedNode")) & jgetf_atNode__cGDLinkedGrid_Motion(l_motion)) OR (jm_equals_1__hT__cString(l_operation, jr_str("HasReachedDestination")) & jm_arrived_0__h__cGDLinkedGrid_Motion(l_motion))) OR (jm_equals_1__hT__cString(l_operation, jr_str("IsMoving")) & jm_moving_0__h__cGDLinkedGrid_Motion(l_motion))) THEN
+                l_result := TRUE
+            END
+                EXIT
+            END
+            jgetf_selected__cGDInstruction(l_data) := jgetf_selected__cGDInstruction(l_data) + 1
+        END
+        RETURN l_result
+    RETURN FALSE
+END GDLinkedGrid__s_pathAction_2__pOT;
+(*jparams GDLinkedGrid__s_reach_3__pOIZ GDInstruction,_,_*)
+PROCEDURE GDLinkedGrid__s_reach_3__pOIZ*(l_data: Object; l_node_j1: INT32; l_weighted: BOOLEAN): BOOLEAN;
+  VAR
+    l_matches: Object
+    l_candidates: Object
+    l_layer: Object
+    l_available: Object
+    l_targets: Object
+    l_initial: Object
+    l_limit: LONGREAL
+    l_costClass: Object
+    l_maxDepth: LONGREAL
+    l_skipFirst: BOOLEAN
+    l_path_j1: Object
+    l_open: Object
+    l_start: LONGREAL
+    l_target_j1: Object
+    l_found: BOOLEAN
+    l_current: Object
+    l_links: Object
+    l_next_j1: Object
+    l_terrain_j1: LONGREAL
+    l_cost: LONGREAL
+    l_sum: LONGREAL
+    l_i: INT32
+    jfi_N96442: INT32
+    jfit_N96442: Object
+    jfi_N96643: INT32
+    jfit_N96643: Object
+    jfi_N97512: INT32
+    jfit_N97512: Object
+  PROCEDURE jif_N96958(): Object;
+  BEGIN
+    IF l_weighted THEN RETURN jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 3)) ELSE RETURN jr_str("") END
+  END jif_N96958;
+  PROCEDURE jif_N97067(): INT32;
+  BEGIN
+    IF l_weighted THEN RETURN 4 ELSE RETURN 3 END
+  END jif_N97067;
+  PROCEDURE jif_N97153(): INT32;
+  BEGIN
+    IF l_weighted THEN RETURN 5 ELSE RETURN 4 END
+  END jif_N97153;
+  PROCEDURE jif_N97211(): LONGREAL;
+  BEGIN
+    IF l_weighted THEN RETURN jm_n_1__hI__cGDInstruction(l_data, 6) ELSE RETURN Integer__sget_MAX_VALUE() END
+  END jif_N97211;
+  PROCEDURE jif_N97568(): LONGREAL;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(l_initial) THEN RETURN 0 ELSE RETURN jm_numericVariable_2__hOT__cGDInstruction(l_data, jgetf_gdObject__cGDGameLayer(l_target_j1), l_initial) END
+  END jif_N97568;
+  PROCEDURE jif_N98280(): LONGREAL;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(l_costClass) THEN RETURN 1 ELSE RETURN jm_numericVariable_2__hOT__cGDInstruction(l_data, jgetf_gdObject__cGDGameLayer(l_next_j1), l_path_j1) END
+  END jif_N98280;
+  PROCEDURE jif_N98377(): LONGREAL;
+  BEGIN
+    IF ((l_terrain_j1 = jr_d(0.0D0)) OR l_weighted) THEN RETURN l_terrain_j1 ELSE RETURN 1 END
+  END jif_N98377;
+  PROCEDURE jif_N98513(): LONGREAL;
+  BEGIN
+    IF (l_skipFirst & (jgetf_depth__cGDLinkedGrid_Node(l_current) = 0)) THEN RETURN jgetf_cost__cGDLinkedGrid_Node(l_current) ELSE RETURN (jgetf_cost__cGDLinkedGrid_Node(l_current) + l_cost) END
+  END jif_N98513;
+BEGIN
+    GDLinkedGrid__clinit()
+        l_matches := jm_picks_1__hI__cGDInstructionState(jgetf_state__cGDInstruction(l_data), l_node_j1)
+        jm_reset_0__h__cGDInstanceSelection(l_matches)
+        l_candidates := ArrayList__new_0__h()
+        jm_collectScene_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 1), l_candidates)
+        jfit_N96442 := jm_iterator_0__h(l_candidates)
+        jfi_N96442 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N96442) THEN EXIT END
+            l_layer := jm_next_0__h__cIterator(jfit_N96442)
+            jm_consider_1__hO__cGDInstanceSelection(l_matches, l_layer)
+        END
+        jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 1), l_candidates)
+        l_available := IdentityHashMap__new_0__h()
+        jfit_N96643 := jm_iterator_0__h(l_candidates)
+        jfi_N96643 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N96643) THEN EXIT END
+            l_layer := jm_next_0__h__cIterator(jfit_N96643)
+            IF (~jm_isDestroyed_0__h__cGDGameLayer(l_layer)) THEN
+                jm_put_2__hOU__cIdentityHashMap(l_available, l_layer, Boolean__s_valueOf_1__hZ(TRUE))
+            END
+        END
+        l_targets := ArrayList__new_0__h()
+        jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 2), l_targets)
+        IF (jm_isEmpty_0__h__cArrayList(l_targets) OR jm_isEmpty_0__h__cIdentityHashMap(l_available)) THEN
+            RETURN FALSE
+        END
+        l_initial := jif_N96958()
+        l_limit := jm_n_1__hI__cGDInstruction(l_data, jif_N97067())
+        l_costClass := jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, jif_N97153()))
+        l_maxDepth := jif_N97211()
+        l_skipFirst := (l_weighted & ((jm_equalsIgnoreCase_1__hT__cString(jr_str("yes"), jm_p_1__hI__cGDInstruction(l_data, 7)) OR jm_equalsIgnoreCase_1__hT__cString(jr_str("true"), jm_p_1__hI__cGDInstruction(l_data, 7)))))
+        l_path_j1 := jr_concat(jr_str("linktools_Cost."), l_costClass)
+        l_open := ArrayList__new_0__h()
+        jfit_N97512 := jm_iterator_0__h(l_targets)
+        jfi_N97512 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N97512) THEN EXIT END
+            LOOP
+                l_target_j1 := jm_next_0__h__cIterator(jfit_N97512)
+            IF jm_isDestroyed_0__h__cGDGameLayer(l_target_j1) THEN
+                EXIT
+            END
+            l_start := jif_N97568()
+            jm_set_3__hOTD__cGDInstructionVariables(jgetf_variables__cGDInstruction(l_data), jgetf_gdObject__cGDGameLayer(l_target_j1), GDLinkedGrid__sget_DISTANCE(), l_start)
+            GDLinkedGrid__s_enqueue_2__hOO(l_open, GDLinkedGrid_Node__new_3__hODI(l_target_j1, l_start, 0))
+                EXIT
+            END
+        END
+        l_found := FALSE
+        LOOP
+            IF ~((~jm_isEmpty_0__h__cArrayList(l_open))) THEN EXIT END
+            LOOP
+            l_current := jm_remove_1__hI__cArrayList(l_open, (jm_size_0__h__cArrayList(l_open) - 1))
+            IF (jr_d(jgetf_depth__cGDLinkedGrid_Node(l_current)) >= l_maxDepth) THEN
+                EXIT
+            END
+            l_links := jgetf_linkedGDGameLayerList__cGDGameLayer(jgetf_layer__cGDLinkedGrid_Node(l_current))
+            l_i := 0
+            LOOP
+                IF ~((l_i < jm_size_0__h__cBasicArrayList(l_links))) THEN EXIT END
+                LOOP
+                l_next_j1 := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_links, l_i))
+                IF (~jm_containsKey_1__hO__cIdentityHashMap(l_available, l_next_j1)) THEN
+                    EXIT
+                END
+                IF ((~jm_isEmpty_0__h__cString(l_costClass)) & (~jm_has_2__hOT__cGDInstructionVariables(jgetf_variables__cGDInstruction(l_data), jgetf_gdObject__cGDGameLayer(l_next_j1), l_path_j1))) THEN
+                    EXIT
+                END
+                l_terrain_j1 := jif_N98280()
+                l_cost := jif_N98377()
+                IF ((jgetf_cost__cGDLinkedGrid_Node(l_current) + l_cost) > l_limit) THEN
+                    EXIT
+                END
+                l_sum := jif_N98513()
+                jm_remove_1__hO__cIdentityHashMap(l_available, l_next_j1)
+                jm_include_1__hO__cGDInstanceSelection(l_matches, l_next_j1)
+                l_found := TRUE
+                jm_set_3__hOTD__cGDInstructionVariables(jgetf_variables__cGDInstruction(l_data), jgetf_gdObject__cGDGameLayer(l_next_j1), GDLinkedGrid__sget_DISTANCE(), l_sum)
+                GDLinkedGrid__s_enqueue_2__hOO(l_open, GDLinkedGrid_Node__new_3__hODI(l_next_j1, l_sum, (jgetf_depth__cGDLinkedGrid_Node(l_current) + 1)))
+                    EXIT
+                END
+                l_i := l_i + 1
+            END
+                EXIT
+            END
+        END
+        RETURN l_found
+    RETURN FALSE
+END GDLinkedGrid__s_reach_3__pOIZ;
+(*jparams GDLinkedGrid__s_snap_1__pO GDInstruction*)
+PROCEDURE GDLinkedGrid__s_snap_1__pO*(l_data: Object): BOOLEAN;
+  VAR
+    l_width: LONGREAL
+    l_height: LONGREAL
+    l_offsetX: LONGREAL
+    l_offsetY: LONGREAL
+    l_x: LONGREAL
+    l_y: LONGREAL
+    l_col: INT64
+    l_row: INT64
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_layer: Object
+    jfi_N99408: INT32
+    jfit_N99408: Object
+  PROCEDURE jif_N99985(): INT64;
+  BEGIN
+    IF (l_dy > jr_d(0.0D0)) THEN RETURN 1 ELSE RETURN (-1) END
+  END jif_N99985;
+  PROCEDURE jif_N100043(): INT64;
+  BEGIN
+    IF (l_dx > jr_d(0.0D0)) THEN RETURN 1 ELSE RETURN (-1) END
+  END jif_N100043;
+BEGIN
+    GDLinkedGrid__clinit()
+        l_width := jm_n_1__hI__cGDInstruction(l_data, 2)
+        l_height := jm_n_1__hI__cGDInstruction(l_data, 3)
+        IF (~(((l_width > jr_d(0.0D0)) & (l_height > jr_d(0.0D0))))) THEN
+            RETURN FALSE
+        END
+        l_offsetX := jm_n_1__hI__cGDInstruction(l_data, 4)
+        l_offsetY := jm_n_1__hI__cGDInstruction(l_data, 5)
+        jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 1), jgetf_selection__cGDInstruction(l_data))
+        jfit_N99408 := jm_iterator_0__h(jgetf_selection__cGDInstruction(l_data))
+        jfi_N99408 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N99408) THEN EXIT END
+            LOOP
+                l_layer := jm_next_0__h__cIterator(jfit_N99408)
+            IF jm_isDestroyed_0__h__cGDGameLayer(l_layer) THEN
+                EXIT
+            END
+            l_x := (((jr_d(jr_d(jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))) - l_offsetX)) / l_width)
+            l_y := (((jr_d(jr_d(jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))) - l_offsetY)) / l_height)
+            l_col := Math__s_round_1__hD((jr_d(2.0D0) * l_x))
+            l_row := Math__s_round_1__hD((jr_d(2.0D0) * l_y))
+            IF (jr_lrem(((l_col + l_row)), 2) # 0) THEN
+                l_dx := (l_x - (jr_d(jr_d(l_col)) * 0.5D0))
+                l_dy := (l_y - (jr_d(jr_d(l_row)) * 0.5D0))
+                IF (Math__s_abs_1__hD(l_dx) > Math__s_abs_1__hD(l_dy)) THEN
+                    l_col := (l_col + jif_N100043())
+                ELSE
+                    l_row := (l_row + jif_N99985())
+                END
+            END
+            jm_setPosition_3__hIII__cGDGameLayer(l_layer, jr_l2i(Math__s_round_1__hD((l_offsetX + ((jr_d(jr_d(l_col)) * 0.5D0) * l_width)))), jr_l2i(Math__s_round_1__hD((l_offsetY + ((jr_d(jr_d(l_row)) * 0.5D0) * l_height)))), jm_getZP_0__h__cGDGameLayer(l_layer))
+            jm_updateGDObject_1__hI__cGDGameLayer(l_layer, 0)
+                EXIT
+            END
+        END
+        RETURN TRUE
+    RETURN FALSE
+END GDLinkedGrid__s_snap_1__pO;
+(*jparams GDLinkedGrid__s_linkIsometric_1__pO GDInstruction*)
+PROCEDURE GDLinkedGrid__s_linkIsometric_1__pO*(l_data: Object): BOOLEAN;
+  VAR
+    l_width: LONGREAL
+    l_height: LONGREAL
+    l_diagonal: BOOLEAN
+    l_neighbors: Object
+    l_x: LONGREAL
+    l_y: LONGREAL
+    l_neighbor: Object
+    l_source: Object
+    jfi_N100871: INT32
+    jfit_N100871: Object
+    jfi_N100909: INT32
+    jfit_N100909: Object
+BEGIN
+    GDLinkedGrid__clinit()
+        l_width := jm_n_1__hI__cGDInstruction(l_data, 3)
+        l_height := jm_n_1__hI__cGDInstruction(l_data, 4)
+        IF (~(((l_width > jr_d(0.0D0)) & (l_height > jr_d(0.0D0))))) THEN
+            RETURN FALSE
+        END
+        l_diagonal := (jm_equalsIgnoreCase_1__hT__cString(jr_str("yes"), jm_p_1__hI__cGDInstruction(l_data, 5)) OR jm_equalsIgnoreCase_1__hT__cString(jr_str("true"), jm_p_1__hI__cGDInstruction(l_data, 5)))
+        l_neighbors := ArrayList__new_0__h()
+        jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 1), jgetf_selection__cGDInstruction(l_data))
+        jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 2), l_neighbors)
+        jfit_N100871 := jm_iterator_0__h(jgetf_selection__cGDInstruction(l_data))
+        jfi_N100871 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N100871) THEN EXIT END
+            LOOP
+                l_source := jm_next_0__h__cIterator(jfit_N100871)
+            IF jm_isDestroyed_0__h__cGDGameLayer(l_source) THEN
+                EXIT
+            END
+            jfit_N100909 := jm_iterator_0__h(l_neighbors)
+            jfi_N100909 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N100909) THEN EXIT END
+                LOOP
+                    l_neighbor := jm_next_0__h__cIterator(jfit_N100909)
+                IF ((l_source = l_neighbor) OR jm_isDestroyed_0__h__cGDGameLayer(l_neighbor)) THEN
+                    EXIT
+                END
+                l_x := Math__s_abs_1__hI((jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_source)) - jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_neighbor))))
+                l_y := Math__s_abs_1__hI((jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_source)) - jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_neighbor))))
+                IF (GDLinkedGrid__s_inCell_4__hDDDD((l_x - (l_width * 0.5D0)), (l_y - (l_height * 0.5D0)), l_width, l_height) OR ((l_diagonal & ((GDLinkedGrid__s_inCell_4__hDDDD((l_x - l_width), l_y, l_width, l_height) OR GDLinkedGrid__s_inCell_4__hDDDD(l_x, (l_y - l_height), l_width, l_height)))))) THEN
+                    GDInstruction__s_link_2__hOO(l_source, l_neighbor)
+                END
+                    EXIT
+                END
+            END
+                EXIT
+            END
+        END
+        RETURN TRUE
+    RETURN FALSE
+END GDLinkedGrid__s_linkIsometric_1__pO;
+PROCEDURE GDLinkedGrid__s_inCell_4__pDDDD*(l_x: LONGREAL; l_y: LONGREAL; l_width: LONGREAL; l_height: LONGREAL): BOOLEAN;
+BEGIN
+    GDLinkedGrid__clinit()
+        RETURN (((Math__s_abs_1__hD(l_x) / l_width) + (Math__s_abs_1__hD(l_y) / l_height)) < 0.5D0)
+    RETURN FALSE
+END GDLinkedGrid__s_inCell_4__pDDDD;
+
+(*jclass GDLinkedGrid_Node extends Object*)
+(*jouter GDLinkedGrid_Node GDLinkedGrid static*)
+TYPE
+  GDLinkedGrid_Node* = POINTER TO RECORD (Object)
+    f_layer*: Object
+    f_cost*: LONGREAL
+    f_depth*: INT32
+  END
+VAR
+  GDLinkedGrid_Node__sinit: BOOLEAN
+PROCEDURE GDLinkedGrid_Node__clinit*();
+BEGIN
+    IF GDLinkedGrid_Node__sinit THEN RETURN END
+    GDLinkedGrid_Node__sinit := TRUE
+    Object__clinit()
+END GDLinkedGrid_Node__clinit;
+PROCEDURE GDLinkedGrid_Node__initFields*(this: GDLinkedGrid_Node);
+BEGIN
+END GDLinkedGrid_Node__initFields;
+PROCEDURE GDLinkedGrid_Node__init_3__pODI*(this: GDLinkedGrid_Node; l_layer: Object; l_cost: LONGREAL; l_depth: INT32);
+BEGIN
+    Object__init_0__h(this)
+    GDLinkedGrid_Node__initFields(this)
+            this.f_layer := l_layer
+            this.f_cost := l_cost
+            this.f_depth := l_depth
+END GDLinkedGrid_Node__init_3__pODI;
+PROCEDURE GDLinkedGrid_Node__new_3__pODI*(l_layer: Object; l_cost: LONGREAL; l_depth: INT32): Object;
+  VAR this: GDLinkedGrid_Node
+BEGIN
+    GDLinkedGrid_Node__clinit()
+    NEW(this)
+    GDLinkedGrid_Node__init_3__pODI(this, l_layer, l_cost, l_depth)
+    RETURN this
+END GDLinkedGrid_Node__new_3__pODI;
+
+(*jclass GDLinkedGrid_Motion extends Object*)
+(*jouter GDLinkedGrid_Motion GDLinkedGrid static*)
+TYPE
+  GDLinkedGrid_Motion* = POINTER TO RECORD (Object)
+    f_path*: Object
+    f_next*: INT32
+    f_x*: LONGREAL
+    f_y*: LONGREAL
+    f_speed*: LONGREAL
+    f_atNode*: BOOLEAN
+  END
+VAR
+  GDLinkedGrid_Motion__sinit: BOOLEAN
+PROCEDURE GDLinkedGrid_Motion__clinit*();
+BEGIN
+    IF GDLinkedGrid_Motion__sinit THEN RETURN END
+    GDLinkedGrid_Motion__sinit := TRUE
+    Object__clinit()
+END GDLinkedGrid_Motion__clinit;
+PROCEDURE GDLinkedGrid_Motion__initFields*(this: GDLinkedGrid_Motion);
+BEGIN
+    this.f_path := ArrayList__new_0__h()
+END GDLinkedGrid_Motion__initFields;
+PROCEDURE GDLinkedGrid_Motion__init_0__p*(this: GDLinkedGrid_Motion);
+BEGIN
+    Object__init_0__h(this)
+    GDLinkedGrid_Motion__initFields(this)
+END GDLinkedGrid_Motion__init_0__p;
+PROCEDURE GDLinkedGrid_Motion__new_0__p*(): Object;
+  VAR this: GDLinkedGrid_Motion
+BEGIN
+    GDLinkedGrid_Motion__clinit()
+    NEW(this)
+    GDLinkedGrid_Motion__init_0__p(this)
+    RETURN this
+END GDLinkedGrid_Motion__new_0__p;
+PROCEDURE (this: GDLinkedGrid_Motion) m_moving_0__p_rZ*(): BOOLEAN;
+BEGIN
+            RETURN (this.f_next < jm_size_0__h__cArrayList(this.f_path))
+    RETURN FALSE
+END m_moving_0__p_rZ;
+PROCEDURE (this: GDLinkedGrid_Motion) m_arrived_0__p_rZ*(): BOOLEAN;
+BEGIN
+            RETURN (this.f_atNode & (~GDLinkedGrid_Motion__u_moving_0__h(this)))
+    RETURN FALSE
+END m_arrived_0__p_rZ;
+(*jparams GDLinkedGrid_Motion__m_route_5__pOOOOT_rZ GDInstruction,GDGameLayer,ArrayList,ArrayList,String*)
+PROCEDURE (this: GDLinkedGrid_Motion) m_route_5__pOOOOT_rZ*(l_data: Object; l_actor: Object; l_terrain: Object; l_destinations: Object; l_costClass: Object): BOOLEAN;
+  VAR
+    l_toward: Object
+    l_available: Object
+    l_cell: Object
+    l_open: Object
+    l_destination: Object
+    l_field: Object
+    l_current: Object
+    l_linked: Object
+    l_adjacent: Object
+    l_weight: LONGREAL
+    l_i: INT32
+    l_step: Object
+    jfi_N91502: INT32
+    jfit_N91502: Object
+    jfi_N91689: INT32
+    jfit_N91689: Object
+    jbrk_N92050: BOOLEAN
+  PROCEDURE jif_N92376(): LONGREAL;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(l_costClass) THEN RETURN 1 ELSE RETURN jm_numericVariable_2__hOT__cGDInstruction(l_data, jgetf_gdObject__cGDGameLayer(l_adjacent), l_field) END
+  END jif_N92376;
+BEGIN
+            jm_clear_0__h__cArrayList(this.f_path)
+            this.f_next := 0
+            this.f_atNode := FALSE
+            this.f_speed := 0.0D0
+            this.f_x := jr_d(jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_actor)))
+            this.f_y := jr_d(jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_actor)))
+            l_toward := IdentityHashMap__new_0__h()
+            l_available := IdentityHashMap__new_0__h()
+            jfit_N91502 := jm_iterator_0__h(l_terrain)
+            jfi_N91502 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N91502) THEN EXIT END
+                l_cell := jm_next_0__h__cIterator(jfit_N91502)
+                IF (~jm_isDestroyed_0__h__cGDGameLayer(l_cell)) THEN
+                    jm_put_2__hOU__cIdentityHashMap(l_available, l_cell, Boolean__s_valueOf_1__hZ(TRUE))
+                END
+            END
+            l_open := ArrayList__new_0__h()
+            jfit_N91689 := jm_iterator_0__h(l_destinations)
+            jfi_N91689 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N91689) THEN EXIT END
+                l_destination := jm_next_0__h__cIterator(jfit_N91689)
+                IF (~jm_isDestroyed_0__h__cGDGameLayer(l_destination)) THEN
+                    jm_add_1__hO__cArrayList(l_open, GDLinkedGrid_Node__new_3__hOII(l_destination, 0, 0))
+                    jm_remove_1__hO__cIdentityHashMap(l_available, l_destination)
+                END
+            END
+            l_field := jr_concat(jr_str("linktools_Cost."), l_costClass)
+            WHILE ((~jm_isEmpty_0__h__cArrayList(l_open)) & (~jm_containsKey_1__hO__cIdentityHashMap(l_toward, l_actor))) DO
+                l_current := jm_remove_1__hI__cArrayList(l_open, (jm_size_0__h__cArrayList(l_open) - 1))
+                l_linked := jgetf_linkedGDGameLayerList__cGDGameLayer(jgetf_layer__cGDLinkedGrid_Node(l_current))
+                l_i := 0
+                jbrk_N92050 := FALSE
+                LOOP
+                    IF ~((l_i < jm_size_0__h__cBasicArrayList(l_linked))) THEN EXIT END
+                    LOOP
+                    l_adjacent := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_linked, l_i))
+                    IF (l_adjacent = l_actor) THEN
+                        jm_put_2__hOO__cIdentityHashMap(l_toward, l_actor, jgetf_layer__cGDLinkedGrid_Node(l_current))
+                        jbrk_N92050 := TRUE; EXIT
+                    END
+                    IF (jm_remove_1__hO__cIdentityHashMap(l_available, l_adjacent) = NIL) THEN
+                        EXIT
+                    END
+                    IF ((~jm_isEmpty_0__h__cString(l_costClass)) & (~jm_has_2__hOT__cGDInstructionVariables(jgetf_variables__cGDInstruction(l_data), jgetf_gdObject__cGDGameLayer(l_adjacent), l_field))) THEN
+                        EXIT
+                    END
+                    l_weight := jif_N92376()
+                    jm_put_2__hOO__cIdentityHashMap(l_toward, l_adjacent, jgetf_layer__cGDLinkedGrid_Node(l_current))
+                    GDLinkedGrid__s_enqueue_2__hOO(l_open, GDLinkedGrid_Node__new_3__hODI(l_adjacent, (jgetf_cost__cGDLinkedGrid_Node(l_current) + l_weight), (jgetf_depth__cGDLinkedGrid_Node(l_current) + 1)))
+                        EXIT
+                    END
+                    IF jbrk_N92050 THEN EXIT END
+                    l_i := l_i + 1
+                END
+            END
+            l_step := l_actor
+            WHILE jm_containsKey_1__hO__cIdentityHashMap(l_toward, l_step) DO
+                l_destination := jm_get_1__hO__cIdentityHashMap(l_toward, l_step)
+                IF ((jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_destination)) # jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_step))) OR (jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_destination)) # jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_step)))) THEN
+                    jm_add_1__hAI__cArrayList(this.f_path, jr_putInt(jr_putInt(jr_newIntArray(2), 0, jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_destination))), 1, jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_destination))))
+                END
+                l_step := l_destination
+            END
+            RETURN GDLinkedGrid_Motion__u_moving_0__h(this)
+    RETURN FALSE
+END m_route_5__pOOOOT_rZ;
+(*jparams GDLinkedGrid_Motion__m_step_7__pOJDDZDD_rV GDGameLayer,_,_,_,_,_,_*)
+PROCEDURE (this: GDLinkedGrid_Motion) m_step_7__pOJDDZDD_rV*(l_actor: Object; l_millis: INT64; l_acceleration: LONGREAL; l_maximum: LONGREAL; l_rotate: BOOLEAN; l_rotationSpeed: LONGREAL; l_offset: LONGREAL);
+  VAR
+    l_dt: LONGREAL
+    l_target: JIntArray
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_remaining: LONGREAL
+    l_travel: LONGREAL
+    l_heading: LONGREAL
+    l_angle: LONGREAL
+    l_turn: LONGREAL
+    l_maxTurn: LONGREAL
+BEGIN
+            IF (~GDLinkedGrid_Motion__u_moving_0__h(this)) THEN
+                RETURN
+            END
+            l_dt := (jr_d(jr_d(l_millis)) / 1000.0D0)
+            this.f_speed := Math__s_min_2__hDD(l_maximum, (this.f_speed + (l_acceleration * l_dt)))
+            l_target := jr_toIntArray(jm_get_1__hI__cArrayList(this.f_path, this.f_next))
+            l_dx := (jr_d(jr_d(l_target.a[0])) - this.f_x)
+            l_dy := (jr_d(jr_d(l_target.a[1])) - this.f_y)
+            l_remaining := Math__s_hypot_2__hDD(l_dx, l_dy)
+            l_travel := (this.f_speed * l_dt)
+            this.f_atNode := (l_remaining <= l_travel)
+            IF this.f_atNode THEN
+                this.f_x := jr_d(l_target.a[0])
+                this.f_y := jr_d(l_target.a[1])
+                this.f_next := this.f_next + 1
+                IF (~GDLinkedGrid_Motion__u_moving_0__h(this)) THEN
+                    this.f_speed := 0.0D0
+                END
+            ELSE
+                this.f_x := (this.f_x + ((l_dx * l_travel) / l_remaining))
+                this.f_y := (this.f_y + ((l_dy * l_travel) / l_remaining))
+            END
+            IF l_rotate THEN
+                l_heading := (Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD(l_dy, l_dx)) + l_offset)
+                l_angle := jr_d(jm_Angle_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_actor)))
+                l_turn := Math__s_IEEEremainder_2__hDI((l_heading - l_angle), 360)
+                l_maxTurn := (l_rotationSpeed * l_dt)
+                jm_setAngle_2__hIO__cGDObject(jgetf_gdObject__cGDGameLayer(l_actor), jr_i16(jr_l2i(Math__s_round_1__hD((l_angle + Math__s_max_2__hDD((-l_maxTurn), Math__s_min_2__hDD(l_maxTurn, l_turn)))))), l_actor)
+            END
+            jm_setPosition_3__hIII__cGDGameLayer(l_actor, jr_l2i(Math__s_round_1__hD(this.f_x)), jr_l2i(Math__s_round_1__hD(this.f_y)), jm_getZP_0__h__cGDGameLayer(l_actor))
+            jm_updateGDObject_1__hI__cGDGameLayer(l_actor, 0)
+END m_step_7__pOJDDZDD_rV;
+

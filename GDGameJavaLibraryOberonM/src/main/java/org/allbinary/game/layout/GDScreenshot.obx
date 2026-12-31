@@ -1,0 +1,58 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDScreenshot extends Object*)
+TYPE
+  GDScreenshot* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDScreenshot__sinit: BOOLEAN
+  GDScreenshot__sv_backend*: Object
+PROCEDURE GDScreenshot__sget_backend*(): Object; BEGIN GDScreenshot__clinit(); RETURN GDScreenshot__sv_backend END GDScreenshot__sget_backend;
+PROCEDURE GDScreenshot__sset_backend*(v: Object): Object; BEGIN GDScreenshot__clinit(); GDScreenshot__sv_backend := v; RETURN v END GDScreenshot__sset_backend;
+PROCEDURE GDScreenshot__clinit*();
+BEGIN
+    IF GDScreenshot__sinit THEN RETURN END
+    GDScreenshot__sinit := TRUE
+    Object__clinit()
+    GDScreenshot__sv_backend := GDScreenshot__new_0__h()
+END GDScreenshot__clinit;
+PROCEDURE GDScreenshot__initFields*(this: GDScreenshot);
+BEGIN
+END GDScreenshot__initFields;
+PROCEDURE GDScreenshot__init_0__p*(this: GDScreenshot);
+BEGIN
+    Object__init_0__h(this)
+    GDScreenshot__initFields(this)
+END GDScreenshot__init_0__p;
+PROCEDURE GDScreenshot__new_0__p*(): Object;
+  VAR this: GDScreenshot
+BEGIN
+    GDScreenshot__clinit()
+    NEW(this)
+    GDScreenshot__init_0__p(this)
+    RETURN this
+END GDScreenshot__new_0__p;
+(*jparams GDScreenshot__s_install_1__pO GDScreenshot*)
+PROCEDURE GDScreenshot__s_install_1__pO*(l_service: Object);
+BEGIN
+    GDScreenshot__clinit()
+        GDScreenshot__sget_backend() := l_service
+END GDScreenshot__s_install_1__pO;
+PROCEDURE GDScreenshot__s_getInstance_0__p*(): Object;
+BEGIN
+    GDScreenshot__clinit()
+        RETURN GDScreenshot__sget_backend()
+    RETURN NIL
+END GDScreenshot__s_getInstance_0__p;
+PROCEDURE (this: GDScreenshot) m_desktopPath_0__p_rT*(): Object;
+BEGIN
+        RETURN jm_getPath_0__h__cFile(File__new_2__hTT(System__s_getProperty_1__hT(jr_str("user.home")), jr_str("Desktop")))
+    RETURN NIL
+END m_desktopPath_0__p_rT;
+(*jparams GDScreenshot__m_save_1__pT_rV String*)
+PROCEDURE (this: GDScreenshot) m_save_1__pT_rV*(l_filename: Object);
+BEGIN
+        jr_throw(UnsupportedOperationException__new_1__hT(jr_str("No screenshot backend installed")))
+END m_save_1__pT_rV;
+

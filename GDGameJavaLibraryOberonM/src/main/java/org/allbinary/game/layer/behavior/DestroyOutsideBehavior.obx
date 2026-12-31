@@ -1,0 +1,82 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.behavior*)
+
+(*jclass DestroyOutsideBehavior extends GDBehavior*)
+TYPE
+  DestroyOutsideBehavior* = POINTER TO RECORD (GDBehavior)
+    f_gdUtil*: Object
+  END
+VAR
+  DestroyOutsideBehavior__sinit: BOOLEAN
+PROCEDURE DestroyOutsideBehavior__clinit*();
+BEGIN
+    IF DestroyOutsideBehavior__sinit THEN RETURN END
+    DestroyOutsideBehavior__sinit := TRUE
+    GDBehavior__clinit()
+END DestroyOutsideBehavior__clinit;
+PROCEDURE DestroyOutsideBehavior__initFields*(this: DestroyOutsideBehavior);
+BEGIN
+    this.f_gdUtil := GDUtil__s_getInstance_0__h()
+END DestroyOutsideBehavior__initFields;
+PROCEDURE DestroyOutsideBehavior__init_0__p*(this: DestroyOutsideBehavior);
+BEGIN
+    GDBehavior__init_0__h(this)
+    DestroyOutsideBehavior__initFields(this)
+END DestroyOutsideBehavior__init_0__p;
+PROCEDURE DestroyOutsideBehavior__new_0__p*(): Object;
+  VAR this: DestroyOutsideBehavior
+BEGIN
+    DestroyOutsideBehavior__clinit()
+    NEW(this)
+    DestroyOutsideBehavior__init_0__p(this)
+    RETURN this
+END DestroyOutsideBehavior__new_0__p;
+(*jparams DestroyOutsideBehavior__m_process_3__pOIO_rZ BasicArrayList,_,Graphics*)
+PROCEDURE (this: DestroyOutsideBehavior) m_process_3__pOIO_rZ*(l_gameLayerList: Object; l_index: INT32; l_graphics: Object): BOOLEAN;
+BEGIN
+        RETURN DestroyOutsideBehavior__u_process_4__hOIOI(this, l_gameLayerList, l_index, l_graphics, 0)
+    RETURN FALSE
+END m_process_3__pOIO_rZ;
+(*jparams DestroyOutsideBehavior__m_process_4__pOIOD_rZ BasicArrayList,_,Graphics,_*)
+PROCEDURE (this: DestroyOutsideBehavior) m_process_4__pOIOD_rZ*(l_gameLayerList: Object; l_index: INT32; l_graphics: Object; l_border: LONGREAL): BOOLEAN;
+BEGIN
+        RETURN DestroyOutsideBehavior__u_process_6__hOIODII(this, l_gameLayerList, l_index, l_graphics, l_border, DestroyOutsideBehavior__u_SceneWindowWidth_0__h(this), DestroyOutsideBehavior__u_SceneWindowHeight_0__h(this))
+    RETURN FALSE
+END m_process_4__pOIOD_rZ;
+(*jparams DestroyOutsideBehavior__m_process_6__pOIODII_rZ BasicArrayList,_,Graphics,_,_,_*)
+PROCEDURE (this: DestroyOutsideBehavior) m_process_6__pOIODII_rZ*(l_gameLayerList: Object; l_index: INT32; l_graphics: Object; l_border: LONGREAL; l_sceneWidth: INT32; l_sceneHeight: INT32): BOOLEAN;
+  VAR
+    l_gameLayer: Object
+    l_gdObject: Object
+BEGIN
+        l_gameLayer := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_gameLayerList, l_index))
+        l_gdObject := jgetf_gdObject__cGDGameLayer(l_gameLayer)
+        IF (l_gdObject = NIL) THEN
+            RETURN FALSE
+        END
+        IF (jr_d(jr_d(jgetf_xP__cGDObject(l_gdObject))) > (jr_d(jr_d((l_sceneWidth + jm_Width_1__hO__cGDObject(l_gdObject, l_graphics)))) + l_border)) THEN
+            RETURN TRUE
+        END
+        IF (jr_d(jr_d(jgetf_yP__cGDObject(l_gdObject))) > (jr_d(jr_d((l_sceneHeight + jm_Height_1__hO__cGDObject(l_gdObject, l_graphics)))) + l_border)) THEN
+            RETURN TRUE
+        END
+        IF (jr_d(jr_d((jgetf_yP__cGDObject(l_gdObject) + jm_Height_1__hO__cGDObject(l_gdObject, l_graphics)))) < (-l_border)) THEN
+            RETURN TRUE
+        END
+        IF (jr_d(jr_d((jgetf_xP__cGDObject(l_gdObject) + jm_Width_1__hO__cGDObject(l_gdObject, l_graphics)))) < (-l_border)) THEN
+            RETURN TRUE
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_process_6__pOIODII_rZ;
+PROCEDURE (this: DestroyOutsideBehavior) m_SceneWindowWidth_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_SceneWindowWidth_0__h__cGDUtil(this.f_gdUtil)
+    RETURN 0
+END m_SceneWindowWidth_0__p_rI;
+PROCEDURE (this: DestroyOutsideBehavior) m_SceneWindowHeight_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_SceneWindowHeight_0__h__cGDUtil(this.f_gdUtil)
+    RETURN 0
+END m_SceneWindowHeight_0__p_rI;
+

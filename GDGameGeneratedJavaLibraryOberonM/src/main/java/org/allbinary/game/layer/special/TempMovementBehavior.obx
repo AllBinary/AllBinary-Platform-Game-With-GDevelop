@@ -1,0 +1,36 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.special*)
+
+(*jclass TempMovementBehavior extends Object*)
+TYPE
+  TempMovementBehavior* = POINTER TO RECORD (Object)
+  END
+VAR
+  TempMovementBehavior__sinit: BOOLEAN
+  TempMovementBehavior__sv_NULL_TEMP_MOVEMENT_BEHAVIOR*: Object
+PROCEDURE TempMovementBehavior__sget_NULL_TEMP_MOVEMENT_BEHAVIOR*(): Object; BEGIN TempMovementBehavior__clinit(); RETURN TempMovementBehavior__sv_NULL_TEMP_MOVEMENT_BEHAVIOR END TempMovementBehavior__sget_NULL_TEMP_MOVEMENT_BEHAVIOR;
+PROCEDURE TempMovementBehavior__sset_NULL_TEMP_MOVEMENT_BEHAVIOR*(v: Object): Object; BEGIN TempMovementBehavior__clinit(); TempMovementBehavior__sv_NULL_TEMP_MOVEMENT_BEHAVIOR := v; RETURN v END TempMovementBehavior__sset_NULL_TEMP_MOVEMENT_BEHAVIOR;
+PROCEDURE TempMovementBehavior__clinit*();
+BEGIN
+    IF TempMovementBehavior__sinit THEN RETURN END
+    TempMovementBehavior__sinit := TRUE
+    Object__clinit()
+    TempMovementBehavior__sv_NULL_TEMP_MOVEMENT_BEHAVIOR := TempMovementBehavior__new_0__h()
+END TempMovementBehavior__clinit;
+PROCEDURE TempMovementBehavior__initFields*(this: TempMovementBehavior);
+BEGIN
+END TempMovementBehavior__initFields;
+PROCEDURE TempMovementBehavior__init_0__p*(this: TempMovementBehavior);
+BEGIN
+    Object__init_0__h(this)
+    TempMovementBehavior__initFields(this)
+END TempMovementBehavior__init_0__p;
+PROCEDURE TempMovementBehavior__new_0__p*(): Object;
+  VAR this: TempMovementBehavior
+BEGIN
+    TempMovementBehavior__clinit()
+    NEW(this)
+    TempMovementBehavior__init_0__p(this)
+    RETURN this
+END TempMovementBehavior__new_0__p;
+

@@ -1,0 +1,99 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDLayer extends Object*)
+TYPE
+  GDLayer* = POINTER TO RECORD (Object)
+    f_name*: Object
+    f_isVisible*: BOOLEAN
+    f_isLightingLayer*: BOOLEAN
+    f_followBaseLayerCamera*: BOOLEAN
+    f_ambientLightBasicColor*: Object
+    f_cameraList*: Object
+    f_effectsList*: Object
+  END
+VAR
+  GDLayer__sinit: BOOLEAN
+PROCEDURE GDLayer__clinit*();
+BEGIN
+    IF GDLayer__sinit THEN RETURN END
+    GDLayer__sinit := TRUE
+    Object__clinit()
+END GDLayer__clinit;
+PROCEDURE GDLayer__initFields*(this: GDLayer);
+BEGIN
+    this.f_cameraList := BasicArrayListD__new_0__h()
+    this.f_effectsList := BasicArrayListD__new_0__h()
+END GDLayer__initFields;
+PROCEDURE GDLayer__init_1__pO*(this: GDLayer; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_name: Object
+    l_isVisible: BOOLEAN
+    l_isLightingLayer: BOOLEAN
+    l_followBaseLayerCamera: BOOLEAN
+    l_ambientLightBasicColor: Object
+    l_camerasJSONArray: Object
+    l_size: INT32
+    l_nextJSONObject: Object
+    l_index: INT32
+BEGIN
+    Object__init_0__h(this)
+    GDLayer__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings)) THEN
+            l_name := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+        ELSE
+            l_name := Integer__s_toHexString_1__hI(GDLayer__u_hashCode_0__h(this))
+        END
+        this.f_name := l_name
+        
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_VISIBILITY__cGDProjectStrings(l_gdProjectStrings)) THEN
+            l_isVisible := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_VISIBILITY__cGDProjectStrings(l_gdProjectStrings))
+        ELSE
+            l_isVisible := FALSE
+        END
+        this.f_isVisible := l_isVisible
+        
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_IS_LIGHTING_LAYER__cGDProjectStrings(l_gdProjectStrings)) THEN
+            l_isLightingLayer := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_IS_LIGHTING_LAYER__cGDProjectStrings(l_gdProjectStrings))
+        ELSE
+            l_isLightingLayer := FALSE
+        END
+        this.f_isLightingLayer := l_isLightingLayer
+        
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_FOLLOW_BASE_LAYER_CAMERA__cGDProjectStrings(l_gdProjectStrings)) THEN
+            l_followBaseLayerCamera := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_FOLLOW_BASE_LAYER_CAMERA__cGDProjectStrings(l_gdProjectStrings))
+        ELSE
+            l_followBaseLayerCamera := FALSE
+        END
+        this.f_followBaseLayerCamera := l_followBaseLayerCamera
+        
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_AMBIENT_LIGHT_COLOR_R__cGDProjectStrings(l_gdProjectStrings)) THEN
+            l_ambientLightBasicColor := jm_createInstanceARGB_5__hIIIIT__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h(), jgetf_ALPHA__cBasicColorUtil(BasicColorUtil__s_getInstance_0__h()), jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_AMBIENT_LIGHT_COLOR_R__cGDProjectStrings(l_gdProjectStrings)), jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_AMBIENT_LIGHT_COLOR_G__cGDProjectStrings(l_gdProjectStrings)), jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_AMBIENT_LIGHT_COLOR_B__cGDProjectStrings(l_gdProjectStrings)), this.f_name)
+        ELSE
+            l_ambientLightBasicColor := jgetf_BLACK__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h())
+        END
+        this.f_ambientLightBasicColor := l_ambientLightBasicColor
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_CAMERAS__cGDProjectStrings(l_gdProjectStrings)) THEN
+            l_camerasJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_CAMERAS__cGDProjectStrings(l_gdProjectStrings))
+            l_size := jm_length_0__h__cJSONArray(l_camerasJSONArray)
+            
+            l_index := 0
+            WHILE (l_index < l_size) DO
+                l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_camerasJSONArray, l_index)
+                jm_add_1__hO__cBasicArrayList(this.f_cameraList, GDLayer__new_1__hO(l_nextJSONObject))
+                l_index := l_index + 1
+            END
+        END
+END GDLayer__init_1__pO;
+PROCEDURE GDLayer__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDLayer
+BEGIN
+    GDLayer__clinit()
+    NEW(this)
+    GDLayer__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDLayer__new_1__pO;
+

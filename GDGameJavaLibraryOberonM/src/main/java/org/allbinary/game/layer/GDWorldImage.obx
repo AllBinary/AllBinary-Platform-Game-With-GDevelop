@@ -1,0 +1,511 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDWorldImage extends Object*)
+TYPE
+  GDWorldImage* = POINTER TO RECORD (Object)
+    f_source*: Object
+    f_width*: INT32
+    f_height*: INT32
+    f_original*: JIntArray
+    f_suppliedFrame*: BOOLEAN
+    f_rotated*: JIntArray
+    f_lastWidth*: INT32
+    f_lastHeight*: INT32
+    f_lastAngle*: INT32
+    f_panelPixels*: JIntArray
+    f_panelWidth*: INT32
+    f_panelHeight*: INT32
+    f_panelBorders*: JIntArray
+    f_tiledPanel*: BOOLEAN
+    f_lastAlpha*: INT32
+    f_translucent*: JObjArray
+    f_repeated*: JObjArray
+    f_lastTint*: INT32
+  END
+VAR
+  GDWorldImage__sinit: BOOLEAN
+  GDWorldImage__sv_loader*: Object
+PROCEDURE GDWorldImage__sget_loader*(): Object; BEGIN GDWorldImage__clinit(); RETURN GDWorldImage__sv_loader END GDWorldImage__sget_loader;
+PROCEDURE GDWorldImage__sset_loader*(v: Object): Object; BEGIN GDWorldImage__clinit(); GDWorldImage__sv_loader := v; RETURN v END GDWorldImage__sset_loader;
+PROCEDURE GDWorldImage__clinit*();
+BEGIN
+    IF GDWorldImage__sinit THEN RETURN END
+    GDWorldImage__sinit := TRUE
+    Object__clinit()
+    GDWorldImage__sv_loader := Source__new_0__h()
+END GDWorldImage__clinit;
+PROCEDURE GDWorldImage__initFields*(this: GDWorldImage);
+BEGIN
+    this.f_original := jr_newIntArray(0)
+    this.f_rotated := jr_newIntArray(0)
+    this.f_lastAngle := (-1)
+    this.f_panelPixels := jr_newIntArray(0)
+    this.f_panelBorders := jr_newIntArray(0)
+    this.f_lastAlpha := 255
+    this.f_translucent := jr_newObjArray(0)
+    this.f_repeated := jr_newObjArray(0)
+    this.f_lastTint := (-1)
+END GDWorldImage__initFields;
+PROCEDURE (this: GDWorldImage) m_setFrame_1__pAI_rV*(l_pixels: JIntArray);
+BEGIN
+        IF (jr_alen(l_pixels) # (this.f_width * this.f_height)) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Incorrect frame dimensions")))
+        END
+        IF (jr_alen(this.f_original) # jr_alen(l_pixels)) THEN
+            this.f_original := jr_newIntArray(jr_alen(l_pixels))
+        END
+        System__s_arraycopy_5__hAIIAIII(l_pixels, 0, this.f_original, 0, jr_alen(l_pixels))
+        this.f_suppliedFrame := TRUE
+        this.f_lastAngle := (-1)
+END m_setFrame_1__pAI_rV;
+(*jparams GDWorldImage__s_install_1__pO Source*)
+PROCEDURE GDWorldImage__s_install_1__pO*(l_loader: Object);
+BEGIN
+    GDWorldImage__clinit()
+        GDWorldImage__sget_loader() := l_loader
+END GDWorldImage__s_install_1__pO;
+(*jparams GDWorldImage__s_load_1__pT String*)
+PROCEDURE GDWorldImage__s_load_1__pT*(l_resource: Object): Object;
+BEGIN
+    GDWorldImage__clinit()
+        RETURN jm_load_1__hT__cSource(GDWorldImage__sget_loader(), l_resource)
+    RETURN NIL
+END GDWorldImage__s_load_1__pT;
+PROCEDURE GDWorldImage__init_1__pT*(this: GDWorldImage; l_resource: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDWorldImage__initFields(this)
+        this.f_source := GDWorldImage__s_load_1__hT(l_resource)
+        this.f_width := jm_getWidth_0__h__cImage(this.f_source)
+        this.f_height := jm_getHeight_0__h__cImage(this.f_source)
+END GDWorldImage__init_1__pT;
+(*jparams GDWorldImage__new_1__pT String*)
+PROCEDURE GDWorldImage__new_1__pT*(l_resource: Object): Object;
+  VAR this: GDWorldImage
+BEGIN
+    GDWorldImage__clinit()
+    NEW(this)
+    GDWorldImage__init_1__pT(this, l_resource)
+    RETURN this
+END GDWorldImage__new_1__pT;
+PROCEDURE (this: GDWorldImage) m_getSource_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_source
+    RETURN NIL
+END m_getSource_0__p_rO;
+PROCEDURE GDWorldImage__init_1__pO*(this: GDWorldImage; l_image: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDWorldImage__initFields(this)
+        this.f_source := l_image
+        this.f_width := jm_getWidth_0__h__cImage(l_image)
+        this.f_height := jm_getHeight_0__h__cImage(l_image)
+END GDWorldImage__init_1__pO;
+(*jparams GDWorldImage__new_1__pO Image*)
+PROCEDURE GDWorldImage__new_1__pO*(l_image: Object): Object;
+  VAR this: GDWorldImage
+BEGIN
+    GDWorldImage__clinit()
+    NEW(this)
+    GDWorldImage__init_1__pO(this, l_image)
+    RETURN this
+END GDWorldImage__new_1__pO;
+(*jparams GDWorldImage__m_filter_3__pTII_rO String,_,_*)
+PROCEDURE (this: GDWorldImage) m_filter_3__pTII_rO*(l_type: Object; l_amount: INT32; l_color: INT32): Object;
+  VAR
+    l_pixels: JIntArray
+    l_result: JIntArray
+    l_size: INT32
+    l_pixelate: BOOLEAN
+    l_index: INT32
+    l_col: INT32
+    l_row: INT32
+    l_sx: INT32
+    l_sy: INT32
+    l_x: INT32
+    l_y: INT32
+BEGIN
+        l_pixels := jr_newIntArray((this.f_width * this.f_height))
+        l_result := jr_newIntArray(jr_alen(l_pixels))
+        jm_getRGB_7__hAIIIIIII__cImage(this.f_source, l_pixels, 0, this.f_width, 0, 0, this.f_width, this.f_height)
+        l_size := Math__s_max_2__hII(1, Math__s_min_2__hII(l_amount, Math__s_max_2__hII(this.f_width, this.f_height)))
+        l_pixelate := jm_equals_1__hT__cString(l_type, jr_str("Pixelate"))
+        l_y := 0
+        WHILE (l_y < this.f_height) DO
+            l_x := 0
+        LOOP
+                IF ~((l_x < this.f_width)) THEN EXIT END
+                LOOP
+                l_index := ((l_y * this.f_width) + l_x)
+                IF l_pixelate THEN
+                    l_sx := Math__s_min_2__hII((this.f_width - 1), ((jr_idiv(l_x, l_size) * l_size) + jr_idiv(l_size, 2)))
+                    l_sy := Math__s_min_2__hII((this.f_height - 1), ((jr_idiv(l_y, l_size) * l_size) + jr_idiv(l_size, 2)))
+                    l_result.a[l_index] := l_pixels.a[((l_sy * this.f_width) + l_sx)]
+                ELSE
+                    l_result.a[l_index] := l_pixels.a[l_index]
+                    IF ((jr_iushr(l_pixels.a[l_index], 24)) > 0) THEN
+                        EXIT
+                    END
+                    l_row := Math__s_max_2__hII(0, (l_y - l_size))
+        LOOP
+                        IF ~((l_row <= Math__s_min_2__hII((this.f_height - 1), (l_y + l_size)))) THEN EXIT END
+                        l_col := Math__s_max_2__hII(0, (l_x - l_size))
+        LOOP
+                            IF ~((l_col <= Math__s_min_2__hII((this.f_width - 1), (l_x + l_size)))) THEN EXIT END
+                            IF ((((((l_col - l_x)) * ((l_col - l_x))) + (((l_row - l_y)) * ((l_row - l_y)))) <= (l_size * l_size)) & ((jr_iushr(l_pixels.a[((l_row * this.f_width) + l_col)], 24)) > 0)) THEN
+                                l_result.a[l_index] := l_color
+                                EXIT
+                            END
+            l_col := l_col + 1
+                        END
+                        IF (l_result.a[l_index] = l_color) THEN
+                            EXIT
+                        END
+            l_row := l_row + 1
+                    END
+                END
+                    EXIT
+                END
+            l_x := l_x + 1
+            END
+            l_y := l_y + 1
+        END
+        RETURN GDWorldImage__new_1__hO(Image__s_createRGBImage_4__hAIIIZ(l_result, this.f_width, this.f_height, TRUE))
+    RETURN NIL
+END m_filter_3__pTII_rO;
+PROCEDURE GDWorldImage__s_panelCoordinate_6__pIIIIIZ*(l_position: INT32; l_span: INT32; l_sourceSpan: INT32; l_start: INT32; l_end: INT32; l_tiled: BOOLEAN): INT32;
+  VAR
+    l_first: INT32
+    l_last: INT32
+    l_center: INT32
+  PROCEDURE jif_N74162(): INT32;
+  BEGIN
+    IF l_tiled THEN RETURN jr_irem(((l_position - l_first)), l_center) ELSE RETURN jr_idiv((((l_position - l_first)) * l_center), (((l_span - l_first) - l_last))) END
+  END jif_N74162;
+BEGIN
+    GDWorldImage__clinit()
+        l_first := Math__s_max_2__hII(0, Math__s_min_2__hII(l_start, Math__s_min_2__hII(l_sourceSpan, l_span)))
+        l_last := Math__s_max_2__hII(0, Math__s_min_2__hII(l_end, (Math__s_min_2__hII(l_sourceSpan, l_span) - l_first)))
+        IF (l_position < l_first) THEN
+            RETURN l_position
+        END
+        IF (l_position >= (l_span - l_last)) THEN
+            RETURN (l_sourceSpan - ((l_span - l_position)))
+        END
+        l_center := ((l_sourceSpan - l_first) - l_last)
+        IF (l_center <= 0) THEN
+            RETURN Math__s_min_2__hII(l_first, (l_sourceSpan - 1))
+        END
+        RETURN (l_first + (jif_N74162()))
+    RETURN 0
+END GDWorldImage__s_panelCoordinate_6__pIIIIIZ;
+(*jparams GDWorldImage__m_panel_7__pOIIIIAIZ_rV Graphics,_,_,_,_,_,_*)
+PROCEDURE (this: GDWorldImage) m_panel_7__pOIIIIAIZ_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_w: INT32; l_h: INT32; l_borders: JIntArray; l_tiled: BOOLEAN);
+  VAR
+    l_sy: INT32
+    l_sx: INT32
+    l_col: INT32
+    l_row: INT32
+BEGIN
+        IF (((l_w <= 0) OR (l_h <= 0)) OR ((l_w * l_h) > 4194304L)) THEN
+            RETURN
+        END
+        IF ((((this.f_panelWidth # l_w) OR (this.f_panelHeight # l_h)) OR (this.f_panelBorders # l_borders)) OR (this.f_tiledPanel # l_tiled)) THEN
+            IF (jr_alen(this.f_original) = 0) THEN
+                this.f_original := jr_newIntArray((this.f_width * this.f_height))
+                jm_getRGB_7__hAIIIIIII__cImage(this.f_source, this.f_original, 0, this.f_width, 0, 0, this.f_width, this.f_height)
+            END
+            IF (jr_alen(this.f_panelPixels) # (l_w * l_h)) THEN
+                this.f_panelPixels := jr_newIntArray((l_w * l_h))
+            END
+            l_row := 0
+            WHILE (l_row < l_h) DO
+                l_sy := GDWorldImage__s_panelCoordinate_6__hIIIIIZ(l_row, l_h, this.f_height, l_borders.a[1], l_borders.a[3], l_tiled)
+                l_col := 0
+            WHILE (l_col < l_w) DO
+                    l_sx := GDWorldImage__s_panelCoordinate_6__hIIIIIZ(l_col, l_w, this.f_width, l_borders.a[0], l_borders.a[2], l_tiled)
+                    this.f_panelPixels.a[((l_row * l_w) + l_col)] := this.f_original.a[((l_sy * this.f_width) + l_sx)]
+                l_col := l_col + 1
+                END
+                l_row := l_row + 1
+            END
+            this.f_panelWidth := l_w
+            this.f_panelHeight := l_h
+            this.f_panelBorders := l_borders
+            this.f_tiledPanel := l_tiled
+        END
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_panelPixels, 0, l_w, l_x, l_y, l_w, l_h, TRUE)
+END m_panel_7__pOIIIIAIZ_rV;
+PROCEDURE (this: GDWorldImage) m_tileImage_1__pI_rO*(l_opacity: INT32): Object;
+  VAR
+    l_tinted: JIntArray
+    l_alpha: INT32
+    l_i: INT32
+BEGIN
+        IF (l_opacity >= 255) THEN
+            RETURN this.f_source
+        END
+        IF (this.f_lastAlpha # l_opacity) THEN
+            l_tinted := jr_newIntArray((this.f_width * this.f_height))
+            jm_getRGB_7__hAIIIIIII__cImage(this.f_source, l_tinted, 0, this.f_width, 0, 0, this.f_width, this.f_height)
+            l_i := 0
+            WHILE (l_i < jr_alen(l_tinted)) DO
+                l_alpha := jr_idiv(((jr_iushr(l_tinted.a[l_i], 24)) * l_opacity), 255)
+                l_tinted.a[l_i] := BITOR((BITAND(l_tinted.a[l_i], 16777215)), (jr_ishl(l_alpha, 24)))
+                l_i := l_i + 1
+            END
+            this.f_translucent := jr_putObj(jr_newObjArray(1), 0, Image__s_createRGBImage_4__hAIIIZ(l_tinted, this.f_width, this.f_height, TRUE))
+            this.f_lastAlpha := l_opacity
+        END
+        RETURN this.f_translucent.a[0]
+    RETURN NIL
+END m_tileImage_1__pI_rO;
+PROCEDURE (this: GDWorldImage) m_repeatedTile_0__p_rO*(): Object;
+  VAR
+    l_width: INT32
+    l_height: INT32
+    l_sourcePixels: JIntArray
+    l_pixels: JIntArray
+    l_x: INT32
+    l_y: INT32
+BEGIN
+        IF (jr_alen(this.f_repeated) = 0) THEN
+            l_width := (jr_idiv(256, this.f_width) * this.f_width)
+            l_height := (jr_idiv(256, this.f_height) * this.f_height)
+            l_sourcePixels := jr_newIntArray((this.f_width * this.f_height))
+            jm_getRGB_7__hAIIIIIII__cImage(this.f_source, l_sourcePixels, 0, this.f_width, 0, 0, this.f_width, this.f_height)
+            l_pixels := jr_newIntArray((l_width * l_height))
+            l_y := 0
+            WHILE (l_y < l_height) DO
+                l_x := 0
+            WHILE (l_x < l_width) DO
+                    System__s_arraycopy_5__hAIIAIII(l_sourcePixels, ((jr_irem(l_y, this.f_height)) * this.f_width), l_pixels, ((l_y * l_width) + l_x), this.f_width)
+                l_x := (l_x + this.f_width)
+                END
+                l_y := l_y + 1
+            END
+            this.f_repeated := jr_putObj(jr_newObjArray(1), 0, Image__s_createRGBImage_4__hAIIIZ(l_pixels, l_width, l_height, TRUE))
+        END
+        RETURN this.f_repeated.a[0]
+    RETURN NIL
+END m_repeatedTile_0__p_rO;
+(*jparams GDWorldImage__m_tile_8__pOIIIIIII_rV Graphics,_,_,_,_,_,_,_*)
+PROCEDURE (this: GDWorldImage) m_tile_8__pOIIIIIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_w: INT32; l_h: INT32; l_offsetX: INT32; l_offsetY: INT32; l_opacity: INT32);
+  VAR
+    l_repeat: BOOLEAN
+    l_tile: Object
+    l_tileWidth: INT32
+    l_tileHeight: INT32
+    l_left: INT32
+    l_top: INT32
+    l_right: INT32
+    l_bottom: INT32
+    l_sy: INT32
+    l_rows: INT32
+    l_sx: INT32
+    l_columns: INT32
+    l_col: INT32
+    l_row: INT32
+  PROCEDURE jif_N77941(): Object;
+  BEGIN
+    IF this.f_suppliedFrame THEN RETURN this.f_source ELSE RETURN jif_N77955() END
+  END jif_N77941;
+  PROCEDURE jif_N77955(): Object;
+  BEGIN
+    IF l_repeat THEN RETURN GDWorldImage__u_repeatedTile_0__h(this) ELSE RETURN GDWorldImage__u_tileImage_1__hI(this, l_opacity) END
+  END jif_N77955;
+BEGIN
+        IF (l_opacity <= 0) THEN
+            RETURN
+        END
+        l_repeat := (((((((~this.f_suppliedFrame) & (l_opacity >= 255)) & (this.f_width > 0)) & (this.f_height > 0)) & (this.f_width <= 128)) & (this.f_height <= 128)) & ((l_w * l_h) > (256L * 256)))
+        l_tile := jif_N77941()
+        l_tileWidth := jm_getWidth_0__h__cImage(l_tile)
+        l_tileHeight := jm_getHeight_0__h__cImage(l_tile)
+        l_left := Math__s_max_2__hII(l_x, jm_getClipX_0__h__cGraphics(l_graphics))
+        l_top := Math__s_max_2__hII(l_y, jm_getClipY_0__h__cGraphics(l_graphics))
+        l_right := Math__s_min_2__hII((l_x + l_w), (jm_getClipX_0__h__cGraphics(l_graphics) + jm_getClipWidth_0__h__cGraphics(l_graphics)))
+        l_bottom := Math__s_min_2__hII((l_y + l_h), (jm_getClipY_0__h__cGraphics(l_graphics) + jm_getClipHeight_0__h__cGraphics(l_graphics)))
+        l_row := l_top
+        WHILE (l_row < l_bottom) DO
+            l_sy := Math__s_floorMod_2__hII(((l_row - l_y) + l_offsetY), l_tileHeight)
+            l_rows := Math__s_min_2__hII((l_tileHeight - l_sy), (l_bottom - l_row))
+            l_col := l_left
+        WHILE (l_col < l_right) DO
+                l_sx := Math__s_floorMod_2__hII(((l_col - l_x) + l_offsetX), l_tileWidth)
+                l_columns := Math__s_min_2__hII((l_tileWidth - l_sx), (l_right - l_col))
+                IF this.f_suppliedFrame THEN
+                    jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_original, ((l_sy * l_tileWidth) + l_sx), l_tileWidth, l_col, l_row, l_columns, l_rows, TRUE)
+                ELSE
+                    jm_drawRegion_9__hOIIIIIIII__cGraphics(l_graphics, l_tile, l_sx, l_sy, l_columns, l_rows, 0, l_col, l_row, BITOR(Graphics__sget_LEFT(), Graphics__sget_TOP()))
+                END
+                l_col := (l_col + l_columns)
+            END
+            l_row := (l_row + l_rows)
+        END
+END m_tile_8__pOIIIIIII_rV;
+(*jparams GDWorldImage__m_region_7__pOIIIIII_rV Graphics,_,_,_,_,_,_*)
+PROCEDURE (this: GDWorldImage) m_region_7__pOIIIIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_maskX: INT32; l_maskY: INT32; l_maskWidth: INT32; l_maskHeight: INT32);
+  VAR
+    l_left: INT32
+    l_top: INT32
+    l_right: INT32
+    l_bottom: INT32
+BEGIN
+        l_left := Math__s_max_2__hII(l_x, l_maskX)
+        l_top := Math__s_max_2__hII(l_y, l_maskY)
+        l_right := Math__s_min_2__hII((l_x + this.f_width), (l_maskX + l_maskWidth))
+        l_bottom := Math__s_min_2__hII((l_y + this.f_height), (l_maskY + l_maskHeight))
+        IF ((l_left < l_right) & (l_top < l_bottom)) THEN
+            jm_drawRegion_9__hOIIIIIIII__cGraphics(l_graphics, this.f_source, (l_left - l_x), (l_top - l_y), (l_right - l_left), (l_bottom - l_top), 0, l_left, l_top, BITOR(Graphics__sget_LEFT(), Graphics__sget_TOP()))
+        END
+END m_region_7__pOIIIIII_rV;
+PROCEDURE GDWorldImage__s_tint_2__pII*(l_pixel: INT32; l_tint: INT32): INT32;
+  VAR
+    l_alpha: INT32
+    l_red: INT32
+    l_green: INT32
+    l_blue: INT32
+BEGIN
+    GDWorldImage__clinit()
+        IF (l_tint = (-1)) THEN
+            RETURN l_pixel
+        END
+        l_alpha := jr_idiv(((jr_iushr(l_pixel, 24)) * (jr_iushr(l_tint, 24))), 255)
+        l_red := jr_idiv(((BITAND(jr_ishr(l_pixel, 16), 255)) * (BITAND(jr_ishr(l_tint, 16), 255))), 255)
+        l_green := jr_idiv(((BITAND(jr_ishr(l_pixel, 8), 255)) * (BITAND(jr_ishr(l_tint, 8), 255))), 255)
+        l_blue := jr_idiv(((BITAND(l_pixel, 255)) * (BITAND(l_tint, 255))), 255)
+        RETURN BITOR(BITOR(BITOR(jr_ishl(l_alpha, 24), jr_ishl(l_red, 16)), jr_ishl(l_green, 8)), l_blue)
+    RETURN 0
+END GDWorldImage__s_tint_2__pII;
+(*jparams GDWorldImage__m_draw_6__pOIIIII_rV Graphics,_,_,_,_,_*)
+PROCEDURE (this: GDWorldImage) m_draw_6__pOIIIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_angle: INT32; l_w: INT32; l_h: INT32);
+BEGIN
+        GDWorldImage__u_draw_7__hOIIIIII(this, l_graphics, l_x, l_y, l_angle, l_w, l_h, (-1))
+END m_draw_6__pOIIIII_rV;
+(*jparams GDWorldImage__m_draw_7__pOIIIIII_rV Graphics,_,_,_,_,_,_*)
+PROCEDURE (this: GDWorldImage) m_draw_7__pOIIIIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_angle: INT32; l_w: INT32; l_h: INT32; l_tint: INT32);
+  VAR
+    l_heading: INT32
+    l_left: INT32
+    l_top: INT32
+    l_right: INT32
+    l_bottom: INT32
+    l_columns: INT32
+    l_rows: INT32
+    l_drawX: INT32
+    l_drawY: INT32
+    l_cos: LONGREAL
+    l_sin: LONGREAL
+    l_dy: LONGREAL
+    l_dx: LONGREAL
+    l_sx: INT32
+    l_sy: INT32
+    l_col: INT32
+    l_row: INT32
+  PROCEDURE jif_N82140(): INT32;
+  BEGIN
+    IF (l_heading = 0) THEN RETURN l_w ELSE RETURN jr_d2i(Math__s_ceil_1__hD(Math__s_hypot_2__hII(l_w, l_h))) END
+  END jif_N82140;
+  PROCEDURE jif_N82261(): INT32;
+  BEGIN
+    IF (l_heading = 0) THEN RETURN l_h ELSE RETURN l_columns END
+  END jif_N82261;
+  PROCEDURE jif_N83782(): INT32;
+  BEGIN
+    IF ((((l_sx < 0) OR (l_sy < 0)) OR (l_sx >= this.f_width)) OR (l_sy >= this.f_height)) THEN RETURN 0 ELSE RETURN GDWorldImage__s_tint_2__hII(this.f_original.a[((l_sy * this.f_width) + l_sx)], l_tint) END
+  END jif_N83782;
+BEGIN
+        IF ((l_w <= 0) OR (l_h <= 0)) THEN
+            RETURN
+        END
+        l_heading := Math__s_floorMod_2__hII(l_angle, 360)
+        IF ((((this.f_suppliedFrame & (l_heading = 0)) & (l_w = this.f_width)) & (l_h = this.f_height)) & (l_tint = (-1))) THEN
+            jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_original, 0, l_w, l_x, l_y, l_w, l_h, TRUE)
+            RETURN
+        END
+        IF ((~this.f_suppliedFrame) & (((((((l_tint = (-1)) & (l_heading = 0)) & (l_w = this.f_width)) & (l_h = this.f_height))) OR ((l_w * l_h) > 1048576)))) THEN
+            l_left := Math__s_max_2__hII(l_x, jm_getClipX_0__h__cGraphics(l_graphics))
+            l_top := Math__s_max_2__hII(l_y, jm_getClipY_0__h__cGraphics(l_graphics))
+            l_right := Math__s_min_2__hII((l_x + this.f_width), (jm_getClipX_0__h__cGraphics(l_graphics) + jm_getClipWidth_0__h__cGraphics(l_graphics)))
+            l_bottom := Math__s_min_2__hII((l_y + this.f_height), (jm_getClipY_0__h__cGraphics(l_graphics) + jm_getClipHeight_0__h__cGraphics(l_graphics)))
+            IF ((l_left < l_right) & (l_top < l_bottom)) THEN
+                jm_drawRegion_9__hOIIIIIIII__cGraphics(l_graphics, this.f_source, (l_left - l_x), (l_top - l_y), (l_right - l_left), (l_bottom - l_top), 0, l_left, l_top, BITOR(Graphics__sget_LEFT(), Graphics__sget_TOP()))
+            END
+            RETURN
+        END
+        l_columns := jif_N82140()
+        l_rows := jif_N82261()
+        l_drawX := (l_x + jr_idiv(((l_w - l_columns)), 2))
+        l_drawY := (l_y + jr_idiv(((l_h - l_rows)), 2))
+        IF (((((l_drawX + l_columns) <= jm_getClipX_0__h__cGraphics(l_graphics)) OR ((l_drawY + l_rows) <= jm_getClipY_0__h__cGraphics(l_graphics))) OR (l_drawX >= (jm_getClipX_0__h__cGraphics(l_graphics) + jm_getClipWidth_0__h__cGraphics(l_graphics)))) OR (l_drawY >= (jm_getClipY_0__h__cGraphics(l_graphics) + jm_getClipHeight_0__h__cGraphics(l_graphics)))) THEN
+            RETURN
+        END
+        IF (jr_alen(this.f_original) = 0) THEN
+            this.f_original := jr_newIntArray((this.f_width * this.f_height))
+            jm_getRGB_7__hAIIIIIII__cImage(this.f_source, this.f_original, 0, this.f_width, 0, 0, this.f_width, this.f_height)
+        END
+        IF (jr_alen(this.f_rotated) # (l_columns * l_rows)) THEN
+            this.f_rotated := jr_newIntArray((l_columns * l_rows))
+        END
+        IF ((((this.f_lastAngle # l_heading) OR (this.f_lastWidth # l_w)) OR (this.f_lastHeight # l_h)) OR (this.f_lastTint # l_tint)) THEN
+            l_cos := Math__s_cos_1__hD(Math__s_toRadians_1__hI(l_heading))
+            l_sin := Math__s_sin_1__hD(Math__s_toRadians_1__hI(l_heading))
+            l_row := 0
+            WHILE (l_row < l_rows) DO
+                l_dy := ((jr_d(jr_d(l_row)) + 0.5D0) - (jr_d(jr_d(l_rows)) * 0.5D0))
+                l_col := 0
+            WHILE (l_col < l_columns) DO
+                    l_dx := ((jr_d(jr_d(l_col)) + 0.5D0) - (jr_d(jr_d(l_columns)) * 0.5D0))
+                    l_sx := jr_d2i(Math__s_floor_1__hD(((jr_d(jr_d(this.f_width)) * 0.5D0) + (((((l_cos * l_dx) + (l_sin * l_dy))) * jr_d(jr_d(this.f_width))) / jr_d(jr_d(l_w))))))
+                    l_sy := jr_d2i(Math__s_floor_1__hD(((jr_d(jr_d(this.f_height)) * 0.5D0) + ((((((-l_sin) * l_dx) + (l_cos * l_dy))) * jr_d(jr_d(this.f_height))) / jr_d(jr_d(l_h))))))
+                    this.f_rotated.a[((l_row * l_columns) + l_col)] := jif_N83782()
+                l_col := l_col + 1
+                END
+                l_row := l_row + 1
+            END
+            this.f_lastWidth := l_w
+            this.f_lastHeight := l_h
+            this.f_lastAngle := l_heading
+            this.f_lastTint := l_tint
+        END
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_rotated, 0, l_columns, l_drawX, l_drawY, l_columns, l_rows, TRUE)
+END m_draw_7__pOIIIIII_rV;
+
+(*jclass Source extends Object*)
+(*jouter Source GDWorldImage static*)
+TYPE
+  Source* = POINTER TO RECORD (Object)
+  END
+VAR
+  Source__sinit: BOOLEAN
+PROCEDURE Source__clinit*();
+BEGIN
+    IF Source__sinit THEN RETURN END
+    Source__sinit := TRUE
+    Object__clinit()
+END Source__clinit;
+PROCEDURE Source__initFields*(this: Source);
+BEGIN
+END Source__initFields;
+PROCEDURE Source__init_0__p*(this: Source);
+BEGIN
+    Object__init_0__h(this)
+    Source__initFields(this)
+END Source__init_0__p;
+PROCEDURE Source__new_0__p*(): Object;
+  VAR this: Source
+BEGIN
+    Source__clinit()
+    NEW(this)
+    Source__init_0__p(this)
+    RETURN this
+END Source__new_0__p;
+(*jparams Source__m_load_1__pT_rO String*)
+PROCEDURE (this: Source) m_load_1__pT_rO*(l_resource: Object): Object;
+BEGIN
+            RETURN Image__s_createImage_1__hT(jr_concat(jr_str("/"), l_resource))
+    RETURN NIL
+END m_load_1__pT_rO;
+

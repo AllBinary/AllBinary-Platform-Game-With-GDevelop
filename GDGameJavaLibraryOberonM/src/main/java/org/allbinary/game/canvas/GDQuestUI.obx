@@ -1,0 +1,602 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDQuestUI extends Object*)
+TYPE
+  GDQuestUI* = POINTER TO RECORD (Object)
+    f_items*: Object
+    f_enabled*: BOOLEAN
+  END
+VAR
+  GDQuestUI__sinit: BOOLEAN
+PROCEDURE GDQuestUI__clinit*();
+BEGIN
+    IF GDQuestUI__sinit THEN RETURN END
+    GDQuestUI__sinit := TRUE
+    Object__clinit()
+END GDQuestUI__clinit;
+PROCEDURE GDQuestUI__initFields*(this: GDQuestUI);
+BEGIN
+    this.f_items := LinkedHashMap__new_0__h()
+END GDQuestUI__initFields;
+PROCEDURE GDQuestUI__init_0__p*(this: GDQuestUI);
+BEGIN
+    Object__init_0__h(this)
+    GDQuestUI__initFields(this)
+END GDQuestUI__init_0__p;
+PROCEDURE GDQuestUI__new_0__p*(): Object;
+  VAR this: GDQuestUI
+BEGIN
+    GDQuestUI__clinit()
+    NEW(this)
+    GDQuestUI__init_0__p(this)
+    RETURN this
+END GDQuestUI__new_0__p;
+(*jparams GDQuestUI__m_panel_5__pTTTII_rO String,String,String,_,_*)
+PROCEDURE (this: GDQuestUI) m_panel_5__pTTTII_rO*(l_type: Object; l_title: Object; l_inventory: Object; l_w: INT32; l_h: INT32): Object;
+BEGIN
+        this.f_enabled := TRUE
+        RETURN Panel__new_6__hOTTTII(this, l_type, l_title, l_inventory, l_w, l_h)
+    RETURN NIL
+END m_panel_5__pTTTII_rO;
+PROCEDURE (this: GDQuestUI) m_reset_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cLinkedHashMap(this.f_items)
+        this.f_enabled := FALSE
+END m_reset_0__p_rV;
+(*jparams GDQuestUI__m_quantity_4__pOTTI_rV GDInstruction,String,String,_*)
+PROCEDURE (this: GDQuestUI) m_quantity_4__pOTTI_rV*(l_data: Object; l_inventory: Object; l_id: Object; l_count: INT32);
+  VAR
+    l_total: INT32
+BEGIN
+        IF (~jm_containsKey_1__hT__cLinkedHashMap(this.f_items, l_id)) THEN
+            jm_put_2__hTO__cLinkedHashMap(this.f_items, l_id, GDQuestUI_Item__new_2__hTZ(l_id, FALSE))
+        END
+        l_total := Math__s_max_2__hII(0, l_count)
+        jgetf_count(jm_get_1__hT__cLinkedHashMap(this.f_items, l_id)) := l_total
+        jm_set_3__hOTI__cGDInstructionVariables(jgetf_variables__cGDInstruction(l_data), jgetf_scene__cGDInstruction(l_data), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Inventories."), l_inventory), jr_str(".")), l_id), jr_str(".Count")), l_total)
+END m_quantity_4__pOTTI_rV;
+(*jparams GDQuestUI__m_process_2__pOT_rZ GDInstruction,String*)
+PROCEDURE (this: GDQuestUI) m_process_2__pOT_rZ*(l_data: Object; l_instruction: Object): BOOLEAN;
+  VAR
+    l_id: Object
+    l_current: INT32
+    l_item: Object
+    l_accepted: BOOLEAN
+    l_operation: Object
+    l_layer: Object
+    jfi_N107932: INT32
+    jfit_N107932: Object
+  PROCEDURE jif_N107261(): INT32;
+  BEGIN
+    IF jm_containsKey_1__hT__cLinkedHashMap(this.f_items, l_id) THEN RETURN jgetf_count(jm_get_1__hT__cLinkedHashMap(this.f_items, l_id)) ELSE RETURN 0 END
+  END jif_N107261;
+  PROCEDURE jif_N107437(): INT32;
+  BEGIN
+    IF jm_endsWith_1__hT__cString(l_instruction, jr_str("RemoveItem")) THEN RETURN (-1) ELSE RETURN jr_d2i(jm_n_1__hI__cGDInstruction(l_data, 3)) END
+  END jif_N107437;
+BEGIN
+        IF jm_equals_1__hT__cString(jr_str("InventoryUI::DefineItem"), l_instruction) THEN
+            jm_put_2__hTO__cLinkedHashMap(this.f_items, jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 1)), GDQuestUI_Item__new_2__hTZ(jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 2)), jm_equals_1__hT__cString(jr_str("Consumable"), jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 5)))))
+            RETURN TRUE
+        END
+        IF jm_equals_1__hT__cString(jr_str("Inventories::SetItemCount"), l_instruction) THEN
+            GDQuestUI__u_quantity_4__hOTTI(this, l_data, jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 3)), jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 4)), jr_d2i(jm_n_1__hI__cGDInstruction(l_data, 2)))
+            RETURN TRUE
+        END
+        IF (jm_equals_1__hT__cString(jr_str("InventoryUI::AddItems"), l_instruction) OR jm_equals_1__hT__cString(jr_str("Inventories::RemoveItem"), l_instruction)) THEN
+            l_id := jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 2))
+            l_current := jif_N107261()
+            GDQuestUI__u_quantity_4__hOTTI(this, l_data, jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 1)), l_id, (l_current + (jif_N107437())))
+            RETURN TRUE
+        END
+        IF jm_equals_1__hT__cString(jr_str("Inventories::SetIsItemEquipped"), l_instruction) THEN
+            l_item := jm_get_1__hT__cLinkedHashMap(this.f_items, jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 2)))
+            IF (l_item = NIL) THEN
+                RETURN FALSE
+            END
+            jgetf_equipped__cGDQuestUI_Item(l_item) := jm_equalsIgnoreCase_1__hT__cString(jr_str("yes"), jm_p_1__hI__cGDInstruction(l_data, 3))
+            RETURN TRUE
+        END
+        jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 0), jgetf_selection__cGDInstruction(l_data))
+        l_accepted := FALSE
+        l_operation := jm_substring_1__hI__cString(l_instruction, (jm_lastIndexOf_1__hT__cString(l_instruction, jr_str("::")) + 2))
+        jfit_N107932 := jm_iterator_0__h(jgetf_selection__cGDInstruction(l_data))
+        jfi_N107932 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N107932) THEN EXIT END
+            l_layer := jm_next_0__h__cIterator(jfit_N107932)
+            IF (jgetf_questPanel__cGDGameLayer(l_layer) # Panel__sget_EMPTY()) THEN
+                l_accepted := (l_accepted OR jm_process_3__hOOT__cPanel(jgetf_questPanel__cGDGameLayer(l_layer), l_data, l_layer, l_operation))
+            END
+        END
+        RETURN l_accepted
+    RETURN FALSE
+END m_process_2__pOT_rZ;
+
+(*jclass Task extends Object*)
+(*jouter Task GDQuestUI static*)
+TYPE
+  Task* = POINTER TO RECORD (Object)
+    f_title*: Object
+    f_target*: INT32
+    f_reward*: INT32
+    f_progress*: INT32
+    f_claimed*: BOOLEAN
+  END
+VAR
+  Task__sinit: BOOLEAN
+PROCEDURE Task__clinit*();
+BEGIN
+    IF Task__sinit THEN RETURN END
+    Task__sinit := TRUE
+    Object__clinit()
+END Task__clinit;
+PROCEDURE Task__initFields*(this: Task);
+BEGIN
+END Task__initFields;
+PROCEDURE Task__init_3__pTII*(this: Task; l_title: Object; l_target: INT32; l_reward: INT32);
+BEGIN
+    Object__init_0__h(this)
+    Task__initFields(this)
+            this.f_title := l_title
+            this.f_target := Math__s_max_2__hII(1, l_target)
+            this.f_reward := l_reward
+END Task__init_3__pTII;
+PROCEDURE Task__new_3__pTII*(l_title: Object; l_target: INT32; l_reward: INT32): Object;
+  VAR this: Task
+BEGIN
+    Task__clinit()
+    NEW(this)
+    Task__init_3__pTII(this, l_title, l_target, l_reward)
+    RETURN this
+END Task__new_3__pTII;
+
+(*jclass GDQuestUI_Item extends Object*)
+(*jouter GDQuestUI_Item GDQuestUI static*)
+TYPE
+  GDQuestUI_Item* = POINTER TO RECORD (Object)
+    f_name*: Object
+    f_consumable*: BOOLEAN
+    f_count*: INT32
+    f_equipped*: BOOLEAN
+  END
+VAR
+  GDQuestUI_Item__sinit: BOOLEAN
+PROCEDURE GDQuestUI_Item__clinit*();
+BEGIN
+    IF GDQuestUI_Item__sinit THEN RETURN END
+    GDQuestUI_Item__sinit := TRUE
+    Object__clinit()
+END GDQuestUI_Item__clinit;
+PROCEDURE GDQuestUI_Item__initFields*(this: GDQuestUI_Item);
+BEGIN
+END GDQuestUI_Item__initFields;
+PROCEDURE GDQuestUI_Item__init_2__pTZ*(this: GDQuestUI_Item; l_name: Object; l_consumable: BOOLEAN);
+BEGIN
+    Object__init_0__h(this)
+    GDQuestUI_Item__initFields(this)
+            this.f_name := l_name
+            this.f_consumable := l_consumable
+END GDQuestUI_Item__init_2__pTZ;
+PROCEDURE GDQuestUI_Item__new_2__pTZ*(l_name: Object; l_consumable: BOOLEAN): Object;
+  VAR this: GDQuestUI_Item
+BEGIN
+    GDQuestUI_Item__clinit()
+    NEW(this)
+    GDQuestUI_Item__init_2__pTZ(this, l_name, l_consumable)
+    RETURN this
+END GDQuestUI_Item__new_2__pTZ;
+
+(*jclass Panel extends Object*)
+(*jouter Panel GDQuestUI static*)
+TYPE
+  Panel* = POINTER TO RECORD (Object)
+    f_ui*: Object
+    f_type*: Object
+    f_title*: Object
+    f_inventory*: Object
+    f_width*: INT32
+    f_height*: INT32
+    f_tasks*: Object
+    f_opened*: BOOLEAN
+    f_interactive*: BOOLEAN
+    f_closed*: INT64
+    f_used*: INT64
+    f_claimed*: INT64
+    f_sampled*: INT64
+    f_banner*: Object
+    f_until*: INT64
+    f_previousScale*: LONGREAL
+    f_markerX*: INT32
+    f_markerY*: INT32
+    f_pointing*: BOOLEAN
+  END
+VAR
+  Panel__sinit: BOOLEAN
+  Panel__sv_EMPTY*: Object
+PROCEDURE Panel__sget_EMPTY*(): Object; BEGIN Panel__clinit(); RETURN Panel__sv_EMPTY END Panel__sget_EMPTY;
+PROCEDURE Panel__sset_EMPTY*(v: Object): Object; BEGIN Panel__clinit(); Panel__sv_EMPTY := v; RETURN v END Panel__sset_EMPTY;
+PROCEDURE Panel__clinit*();
+BEGIN
+    IF Panel__sinit THEN RETURN END
+    Panel__sinit := TRUE
+    Object__clinit()
+    Panel__sv_EMPTY := Panel__new_6__hOTTTII(GDQuestUI__new_0__h(), jr_str(""), jr_str(""), jr_str(""), 0, 0)
+END Panel__clinit;
+PROCEDURE Panel__initFields*(this: Panel);
+BEGIN
+    this.f_tasks := LinkedHashMap__new_0__h()
+    this.f_interactive := TRUE
+    this.f_closed := (-1)
+    this.f_used := (-1)
+    this.f_claimed := (-1)
+    this.f_sampled := (-1)
+    this.f_banner := jr_str("")
+    this.f_previousScale := 1.0D0
+END Panel__initFields;
+PROCEDURE Panel__init_6__pOTTTII*(this: Panel; l_ui: Object; l_type: Object; l_title: Object; l_inventory: Object; l_width: INT32; l_height: INT32);
+BEGIN
+    Object__init_0__h(this)
+    Panel__initFields(this)
+            this.f_ui := l_ui
+            this.f_type := l_type
+            this.f_title := l_title
+            this.f_inventory := l_inventory
+            this.f_width := l_width
+            this.f_height := l_height
+END Panel__init_6__pOTTTII;
+PROCEDURE Panel__new_6__pOTTTII*(l_ui: Object; l_type: Object; l_title: Object; l_inventory: Object; l_width: INT32; l_height: INT32): Object;
+  VAR this: Panel
+BEGIN
+    Panel__clinit()
+    NEW(this)
+    Panel__init_6__pOTTTII(this, l_ui, l_type, l_title, l_inventory, l_width, l_height)
+    RETURN this
+END Panel__new_6__pOTTTII;
+(*jparams Panel__m_show_2__pOZ_rV GDInstructionState,_*)
+PROCEDURE (this: Panel) m_show_2__pOZ_rV*(l_state: Object; l_open: BOOLEAN);
+  PROCEDURE jif_N99175(): LONGREAL;
+  BEGIN
+    IF l_open THEN RETURN 0 ELSE RETURN this.f_previousScale END
+  END jif_N99175;
+BEGIN
+            IF (this.f_opened = l_open) THEN
+                RETURN
+            END
+            IF jm_equals_1__hT__cString(jr_str("PauseDialog"), this.f_type) THEN
+                IF l_open THEN
+                    this.f_previousScale := jgetf_timeScale__cGDInstructionState(l_state)
+                END
+                jgetf_timeScale__cGDInstructionState(l_state) := jif_N99175()
+            END
+            this.f_opened := l_open
+            IF (~l_open) THEN
+                this.f_closed := jm_frameIndex_0__h__cGDInstructionState(l_state)
+            END
+END m_show_2__pOZ_rV;
+(*jparams Panel__m_input_2__pOO_rV GDInstruction,GDGameLayer*)
+PROCEDURE (this: Panel) m_input_2__pOO_rV*(l_data: Object; l_layer: Object);
+  VAR
+    l_state: Object
+    l_frame: INT64
+    l_slot: INT32
+    l_item: Object
+    l_bar: BOOLEAN
+    l_x: INT32
+    l_y: INT32
+    l_w: INT32
+    l_key: Object
+    l_row: INT32
+    l_task: Object
+    jbrk_N99815: BOOLEAN
+    jfi_N99815: INT32
+    jfit_N99815: Object
+    jfi_N100792: INT32
+    jfit_N100792: Object
+  PROCEDURE jif_N100008(): INT32;
+  BEGIN
+    IF l_bar THEN RETURN (l_slot * 84) ELSE RETURN 12 END
+  END jif_N100008;
+  PROCEDURE jif_N100071(): INT32;
+  BEGIN
+    IF l_bar THEN RETURN 8 ELSE RETURN (54 + (l_slot * 44)) END
+  END jif_N100071;
+  PROCEDURE jif_N100143(): INT32;
+  BEGIN
+    IF l_bar THEN RETURN 80 ELSE RETURN (this.f_width - 24) END
+  END jif_N100143;
+  PROCEDURE jif_N100357(): INT32;
+  BEGIN
+    IF l_bar THEN RETURN 88 ELSE RETURN 40 END
+  END jif_N100357;
+BEGIN
+            l_state := jgetf_state__cGDInstruction(l_data)
+            l_frame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+            IF (l_frame = this.f_sampled) THEN
+                RETURN
+            END
+            this.f_sampled := l_frame
+            IF ((this.f_opened & jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Escape"))) & (~jm_equals_1__hT__cString(jr_str("PauseDialog"), this.f_type))) THEN
+                Panel__u_show_2__hOZ(this, l_state, FALSE)
+            END
+            IF ((~this.f_opened) & (~jm_equals_1__hT__cString(jr_str("InventoryBar"), this.f_type))) THEN
+                RETURN
+            END
+            IF jm_equals_1__hT__cString(jr_str("MissionsDialog"), this.f_type) THEN
+                l_row := 0
+                jfit_N100792 := jm_iterator_0__h(jm_values_0__h__cLinkedHashMap(this.f_tasks))
+                jfi_N100792 := 0
+                LOOP
+                    IF ~jm_hasNext_0__h__cIterator(jfit_N100792) THEN EXIT END
+                    l_task := jm_next_0__h__cIterator(jfit_N100792)
+                    IF (((~jgetf_claimed__cTask(l_task)) & (jgetf_progress__cTask(l_task) >= jgetf_target__cTask(l_task))) & (jm_titleHit_2__hOAI__cGDInstructionState(l_state, l_layer, jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_newIntArray(6), 0, this.f_width), 1, this.f_height), 2, 12), 3, (54 + (l_row * 44))), 4, (this.f_width - 24)), 5, 40)) = 0)) THEN
+                        this.f_claimed := l_frame
+                        jgetf_claimed__cTask(l_task) := TRUE
+                        jm_set_3__hOTI__cGDInstructionVariables(jgetf_variables__cGDInstruction(l_data), jgetf_gdObject__cGDGameLayer(l_layer), jr_str("ClaimedAmount"), jgetf_reward__cTask(l_task))
+                    END
+                    l_row := l_row + 1
+                END
+            ELSIF jm_equals_1__hT__cString(jr_str("PauseDialog"), this.f_type) THEN
+                IF (jm_titleHit_2__hOAI__cGDInstructionState(l_state, l_layer, jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_newIntArray(6), 0, this.f_width), 1, this.f_height), 2, 0), 3, 50), 4, this.f_width), 5, (this.f_height - 50))) = 0) THEN
+                    Panel__u_show_2__hOZ(this, l_state, FALSE)
+                END
+            ELSIF this.f_interactive THEN
+                l_slot := 0
+                jfit_N99815 := jm_iterator_0__h(jm_keySet_0__h__cLinkedHashMap(jgetf_items__cGDQuestUI(this.f_ui)))
+                jfi_N99815 := 0
+                jbrk_N99815 := FALSE
+                LOOP
+                    IF ~jm_hasNext_0__h__cIterator(jfit_N99815) THEN EXIT END
+                    LOOP
+                        l_key := jm_next_0__h__cIterator(jfit_N99815)
+                    l_item := jm_get_1__hT__cLinkedHashMap(jgetf_items__cGDQuestUI(this.f_ui), l_key)
+                    IF (jgetf_count__cGDQuestUI_Item(l_item) < 1) THEN
+                        EXIT
+                    END
+                    l_bar := jm_equals_1__hT__cString(jr_str("InventoryBar"), this.f_type)
+                    l_x := jif_N100008()
+                    l_y := jif_N100071()
+                    l_w := jif_N100143()
+                    IF (jgetf_consumable__cGDQuestUI_Item(l_item) & ((jm_justPressed_1__hT__cGDInstructionState(l_state, jr_concat(jr_str("Num"), jr_strI(((l_slot + 1))))) OR (jm_titleHit_2__hOAI__cGDInstructionState(l_state, l_layer, jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_newIntArray(6), 0, this.f_width), 1, this.f_height), 2, l_x), 3, l_y), 4, l_w), 5, jif_N100357())) = 0)))) THEN
+                        jm_quantity_4__hOTTI__cGDQuestUI(this.f_ui, l_data, this.f_inventory, l_key, (jgetf_count__cGDQuestUI_Item(l_item) - 1))
+                        this.f_used := l_frame
+                        jbrk_N99815 := TRUE; EXIT
+                    END
+                    l_slot := l_slot + 1
+                        EXIT
+                    END
+                    IF jbrk_N99815 THEN EXIT END
+                END
+            END
+END m_input_2__pOO_rV;
+(*jparams Panel__m_process_3__pOOT_rZ GDInstruction,GDGameLayer,String*)
+PROCEDURE (this: Panel) m_process_3__pOOT_rZ*(l_data: Object; l_layer: Object; l_op: Object): BOOLEAN;
+  VAR
+    l_state: Object
+    l_mission: BOOLEAN
+    l_task: Object
+    l_targets: Object
+    jsw_N101379: Object
+    jswcont_N101379: BOOLEAN
+  PROCEDURE jif_N102305(): INT32;
+  BEGIN
+    IF l_mission THEN RETURN 4 ELSE RETURN 3 END
+  END jif_N102305;
+  PROCEDURE jif_N102332(): INT32;
+  BEGIN
+    IF l_mission THEN RETURN jr_d2i(jm_n_1__hI__cGDInstruction(l_data, 5)) ELSE RETURN 0 END
+  END jif_N102332;
+BEGIN
+            l_state := jgetf_state__cGDInstruction(l_data)
+            Panel__u_input_2__hOO(this, l_data, l_layer)
+            jswcont_N101379 := FALSE
+            jsw_N101379 := l_op
+            LOOP
+                IF FALSE THEN
+                ELSIF (jsw_N101379 = jr_str("IsOpen")) THEN
+                    RETURN this.f_opened
+                ELSIF (jsw_N101379 = jr_str("WasClosed")) THEN
+                    RETURN (this.f_closed = jm_frameIndex_0__h__cGDInstructionState(l_state))
+                ELSIF (jsw_N101379 = jr_str("WasItemUsed")) THEN
+                    RETURN (this.f_used = jm_frameIndex_0__h__cGDInstructionState(l_state))
+                ELSIF (jsw_N101379 = jr_str("WasRewardClaimed")) THEN
+                    RETURN (this.f_claimed = jm_frameIndex_0__h__cGDInstructionState(l_state))
+                ELSIF (jsw_N101379 = jr_str("Toggle")) THEN
+                    Panel__u_show_2__hOZ(this, l_state, (~this.f_opened))
+                    EXIT
+                ELSIF (jsw_N101379 = jr_str("Open")) THEN
+                    Panel__u_show_2__hOZ(this, l_state, TRUE)
+                    EXIT
+                ELSIF (jsw_N101379 = jr_str("Close")) THEN
+                    Panel__u_show_2__hOZ(this, l_state, FALSE)
+                    EXIT
+                ELSIF (jsw_N101379 = jr_str("SetInteractive")) THEN
+                    this.f_interactive := jm_equalsIgnoreCase_1__hT__cString(jr_str("yes"), jm_p_1__hI__cGDInstruction(l_data, 1))
+                    EXIT
+                ELSIF (jsw_N101379 = jr_str("StartMission")) THEN
+                    this.f_banner := jr_concat(jr_concat(jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 1)), jr_str("  -  ")), jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 2)))
+                    this.f_until := (System__s_currentTimeMillis_0__h() + 4000)
+                    EXIT
+                ELSIF (jsw_N101379 = jr_str("CompleteMission")) THEN
+                    this.f_banner := jr_str("Mission complete!")
+                    this.f_until := (System__s_currentTimeMillis_0__h() + 4000)
+                    EXIT
+                ELSIF (jsw_N101379 = jr_str("AddMission")) OR (jsw_N101379 = jr_str("AddObjective")) THEN
+                    l_mission := jm_equals_1__hT__cString(l_op, jr_str("AddMission"))
+                    jm_put_2__hTO__cLinkedHashMap(this.f_tasks, jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 1)), Task__new_3__hTII(jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 2)), jr_d2i(jm_n_1__hI__cGDInstruction(l_data, jif_N102305())), jif_N102332()))
+                    EXIT
+                ELSIF (jsw_N101379 = jr_str("AddObjectiveProgress")) OR (jsw_N101379 = jr_str("CompleteObjective")) OR (jsw_N101379 = jr_str("SetMissionProgress")) OR (jsw_N101379 = jr_str("AddMissionProgress")) THEN
+                    l_task := jm_get_1__hT__cLinkedHashMap(this.f_tasks, jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 1)))
+                    IF (l_task = NIL) THEN
+                        RETURN FALSE
+                    END
+                    IF jm_equals_1__hT__cString(l_op, jr_str("CompleteObjective")) THEN
+                        jgetf_progress__cTask(l_task) := jgetf_target__cTask(l_task)
+                    ELSIF jm_equals_1__hT__cString(l_op, jr_str("SetMissionProgress")) THEN
+                        jgetf_progress__cTask(l_task) := jr_d2i(jm_n_1__hI__cGDInstruction(l_data, 2))
+                    ELSE
+                        jgetf_progress__cTask(l_task) := (jgetf_progress__cTask(l_task) + jr_d2i(jm_n_1__hI__cGDInstruction(l_data, 2)))
+                    END
+                    EXIT
+                ELSIF (jsw_N101379 = jr_str("PointToObject")) THEN
+                    l_targets := ArrayList__new_0__h()
+                    jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 2), l_targets)
+                    this.f_pointing := (~jm_isEmpty_0__h__cArrayList(l_targets))
+                    IF this.f_pointing THEN
+                        this.f_markerX := jm_CenterX_0__h(jgetf_gdObject__cGDGameLayer(jm_get_1__hI__cArrayList(l_targets, 0)))
+                        this.f_markerY := (jm_Y_0__h(jgetf_gdObject__cGDGameLayer(jm_get_1__hI__cArrayList(l_targets, 0))) - 16)
+                    END
+                    EXIT
+                ELSIF (jsw_N101379 = jr_str("ClearTarget")) THEN
+                    this.f_pointing := FALSE
+                    EXIT
+                ELSE
+                    RETURN FALSE
+                END
+                EXIT
+            END
+            RETURN TRUE
+    RETURN FALSE
+END m_process_3__pOOT_rZ;
+(*jparams Panel__m_paint_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: Panel) m_paint_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_oldFont: Object
+    l_oldColor: INT32
+    l_row: INT32
+    l_progress_j1: Object
+    l_done: BOOLEAN
+    l_claim: BOOLEAN
+    l_task: Object
+    l_slot: INT32
+    l_bar: BOOLEAN
+    l_left: INT32
+    l_top: INT32
+    l_w: INT32
+    l_item: Object
+    jfi_N104239: INT32
+    jfit_N104239: Object
+    jfi_N104857: INT32
+    jfit_N104857: Object
+    jres_N103469: JAny
+    jexc_N103469: Object
+    jtbrk_N103469: BOOLEAN
+    jtcont_N103469: BOOLEAN
+    jret: BOOLEAN
+  PROCEDURE jif_N104583(): Object;
+  BEGIN
+    IF l_claim THEN RETURN jr_concat(jr_str("Claim "), jr_strI(jgetf_reward__cTask(l_task))) ELSE RETURN l_progress_j1 END
+  END jif_N104583;
+  PROCEDURE jif_N104662(): INT32;
+  BEGIN
+    IF this.f_opened THEN RETURN (74 + (44 * l_row)) ELSE RETURN (45 + (25 * l_row)) END
+  END jif_N104662;
+  PROCEDURE jif_N104731(): INT32;
+  BEGIN
+    IF l_done THEN RETURN 9234090 ELSE RETURN 15003124 END
+  END jif_N104731;
+  PROCEDURE jif_N104978(): INT32;
+  BEGIN
+    IF l_bar THEN RETURN ((l_x + (l_slot * 84)) + 2) ELSE RETURN (l_x + 12) END
+  END jif_N104978;
+  PROCEDURE jif_N105076(): INT32;
+  BEGIN
+    IF l_bar THEN RETURN (l_y + 10) ELSE RETURN ((l_y + 54) + (l_slot * 44)) END
+  END jif_N105076;
+  PROCEDURE jif_N105174(): INT32;
+  BEGIN
+    IF l_bar THEN RETURN 80 ELSE RETURN (this.f_width - 24) END
+  END jif_N105174;
+  PROCEDURE jif_N105274(): INT32;
+  BEGIN
+    IF l_bar THEN RETURN 86 ELSE RETURN 40 END
+  END jif_N105274;
+  PROCEDURE jif_N105294(): INT32;
+  BEGIN
+    IF jgetf_equipped__cGDQuestUI_Item(l_item) THEN RETURN 2322034 ELSE RETURN 3428716 END
+  END jif_N105294;
+  PROCEDURE jif_N105414(): INT32;
+  BEGIN
+    IF l_bar THEN RETURN 26 ELSE RETURN 20 END
+  END jif_N105414;
+  PROCEDURE jtry_N103469();
+  BEGIN
+                jm_setFont_1__hO__cGraphics(l_graphics, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), 16))
+                IF jm_equals_1__hT__cString(this.f_type, jr_str("ObjectiveMarker")) THEN
+                    IF this.f_pointing THEN
+                        GDSettingsDialog__s_center_4__hOTII(l_graphics, jr_str("V"), this.f_markerX, this.f_markerY)
+                    END
+                    jret := TRUE; RETURN
+                END
+                IF jm_equals_1__hT__cString(this.f_type, jr_str("MissionBanner")) THEN
+                    IF (System__s_currentTimeMillis_0__h() < this.f_until) THEN
+                        GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_x, l_y, this.f_width, 46, 2506331)
+                        GDSettingsDialog__s_center_4__hOTII(l_graphics, this.f_banner, (l_x + jr_idiv(this.f_width, 2)), (l_y + 23))
+                    END
+                    jret := TRUE; RETURN
+                END
+                GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_x, l_y, this.f_width, this.f_height, 1452096)
+                GDSettingsDialog__s_center_4__hOTII(l_graphics, this.f_title, (l_x + jr_idiv(this.f_width, 2)), (l_y + 18))
+                IF jm_equals_1__hT__cString(this.f_type, jr_str("PauseDialog")) THEN
+                    GDSettingsDialog__s_center_4__hOTII(l_graphics, jr_str("Resume"), (l_x + jr_idiv(this.f_width, 2)), (l_y + jr_idiv(this.f_height, 2)))
+                ELSIF jm_startsWith_1__hT__cString(this.f_type, jr_str("Inventory")) THEN
+                    l_slot := 0
+                    jfit_N104857 := jm_iterator_0__h(jm_values_0__h__cLinkedHashMap(jgetf_items__cGDQuestUI(this.f_ui)))
+                    jfi_N104857 := 0
+                    LOOP
+                        IF ~jm_hasNext_0__h__cIterator(jfit_N104857) THEN EXIT END
+                        LOOP
+                            l_item := jm_next_0__h__cIterator(jfit_N104857)
+                        IF (jgetf_count__cGDQuestUI_Item(l_item) < 1) THEN
+                            EXIT
+                        END
+                        l_bar := jm_equals_1__hT__cString(this.f_type, jr_str("InventoryBar"))
+                        l_left := jif_N104978()
+                        l_top := jif_N105076()
+                        l_w := jif_N105174()
+                        GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_left, l_top, l_w, jif_N105274(), jif_N105294())
+                        GDSettingsDialog__s_center_4__hOTII(l_graphics, jgetf_name__cGDQuestUI_Item(l_item), (l_left + jr_idiv(l_w, 2)), (l_top + (jif_N105414())))
+                        IF l_bar THEN
+                            GDSettingsDialog__s_center_4__hOTII(l_graphics, jr_concat(jr_str("x"), jr_strI(jgetf_count__cGDQuestUI_Item(l_item))), (l_left + jr_idiv(l_w, 2)), (l_top + 60))
+                        END
+                        l_slot := l_slot + 1
+                            EXIT
+                        END
+                    END
+                ELSE
+                    l_row := 0
+                    jfit_N104239 := jm_iterator_0__h(jm_values_0__h__cLinkedHashMap(this.f_tasks))
+                    jfi_N104239 := 0
+                    LOOP
+                        IF ~jm_hasNext_0__h__cIterator(jfit_N104239) THEN EXIT END
+                        l_task := jm_next_0__h__cIterator(jfit_N104239)
+                        l_progress_j1 := jr_concat(jr_concat(jr_strI(Math__s_min_2__hII(jgetf_progress__cTask(l_task), jgetf_target__cTask(l_task))), jr_str(" / ")), jr_strI(jgetf_target__cTask(l_task)))
+                        l_done := (jgetf_progress__cTask(l_task) >= jgetf_target__cTask(l_task))
+                        l_claim := (((~jgetf_claimed__cTask(l_task)) & l_done) & (jgetf_reward__cTask(l_task) > 0))
+                        GDSettingsDialog__s_text_5__hOTIII(l_graphics, jr_concat(jr_concat(jgetf_title__cTask(l_task), jr_str("   ")), (jif_N104583())), (l_x + 15), (l_y + (jif_N104662())), jif_N104731())
+                        l_row := l_row + 1
+                    END
+                END
+  END jtry_N103469;
+BEGIN
+            IF (jm_endsWith_1__hT__cString(this.f_type, jr_str("Dialog")) & (~this.f_opened)) THEN
+                RETURN
+            END
+            l_oldFont := jm_getFont_0__h__cGraphics(l_graphics)
+            l_oldColor := jm_getColor_0__h__cGraphics(l_graphics)
+            jtbrk_N103469 := FALSE; jtcont_N103469 := FALSE; jres_N103469 := NIL
+            PCALL(jres_N103469, jtry_N103469)
+            IF jres_N103469 # NIL THEN
+                jexc_N103469 := jr_excObj(jres_N103469)
+                IF TRUE THEN
+                jm_setFont_1__hO__cGraphics(l_graphics, l_oldFont)
+                jm_setColor_1__hI__cGraphics(l_graphics, l_oldColor)
+                    RAISE(jres_N103469)
+                END
+            END
+                jm_setFont_1__hO__cGraphics(l_graphics, l_oldFont)
+                jm_setColor_1__hI__cGraphics(l_graphics, l_oldColor)
+            IF jret THEN RETURN END
+END m_paint_3__pOII_rV;
+

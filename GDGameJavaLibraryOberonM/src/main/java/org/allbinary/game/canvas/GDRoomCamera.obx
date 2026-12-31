@@ -1,0 +1,124 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDRoomCamera extends Object*)
+TYPE
+  GDRoomCamera* = POINTER TO RECORD (Object)
+    f_active*: Object
+    f_centerX*: LONGREAL
+    f_centerY*: LONGREAL
+    f_changed*: BOOLEAN
+    f_moving*: BOOLEAN
+    f_zooming*: BOOLEAN
+  END
+VAR
+  GDRoomCamera__sinit: BOOLEAN
+PROCEDURE GDRoomCamera__clinit*();
+BEGIN
+    IF GDRoomCamera__sinit THEN RETURN END
+    GDRoomCamera__sinit := TRUE
+    Object__clinit()
+END GDRoomCamera__clinit;
+PROCEDURE GDRoomCamera__initFields*(this: GDRoomCamera);
+BEGIN
+    this.f_active := ArrayList__new_0__h()
+END GDRoomCamera__initFields;
+PROCEDURE GDRoomCamera__init_0__p*(this: GDRoomCamera);
+BEGIN
+    Object__init_0__h(this)
+    GDRoomCamera__initFields(this)
+END GDRoomCamera__init_0__p;
+PROCEDURE GDRoomCamera__new_0__p*(): Object;
+  VAR this: GDRoomCamera
+BEGIN
+    GDRoomCamera__clinit()
+    NEW(this)
+    GDRoomCamera__init_0__p(this)
+    RETURN this
+END GDRoomCamera__new_0__p;
+PROCEDURE (this: GDRoomCamera) m_reset_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cArrayList(this.f_active)
+        this.f_changed := FALSE
+        this.f_moving := FALSE
+        this.f_zooming := FALSE
+END m_reset_0__p_rV;
+PROCEDURE GDRoomCamera__s_target_5__pDIIID*(l_position: LONGREAL; l_start: INT32; l_size: INT32; l_view: INT32; l_margin: LONGREAL): LONGREAL;
+BEGIN
+    GDRoomCamera__clinit()
+        IF ((jr_d(jr_d(l_size)) + (jr_d(2.0D0) * l_margin)) <= jr_d(jr_d(l_view))) THEN
+            RETURN (jr_d(jr_d(l_start)) + (jr_d(jr_d(l_size)) * 0.5D0))
+        END
+        RETURN Math__s_max_2__hDD(((jr_d(jr_d(l_start)) - l_margin) + (jr_d(jr_d(l_view)) * 0.5D0)), Math__s_min_2__hDD(l_position, ((jr_d(jr_d((l_start + l_size))) + l_margin) - (jr_d(jr_d(l_view)) * 0.5D0))))
+    RETURN 0.0D0
+END GDRoomCamera__s_target_5__pDIIID;
+(*jparams GDRoomCamera__m_follow_10__pOOOTDDDDII_rV GDInstructionState,ArrayList,GDObject,String,_,_,_,_,_,_*)
+PROCEDURE (this: GDRoomCamera) m_follow_10__pOOOTDDDDII_rV*(l_state: Object; l_rooms: Object; l_trigger: Object; l_camera: Object; l_speed: LONGREAL; l_maxZoom: LONGREAL; l_minZoom: LONGREAL; l_margin: LONGREAL; l_width: INT32; l_height: INT32);
+  VAR
+    l_x: INT32
+    l_y: INT32
+    l_room: Object
+    l_goalX: LONGREAL
+    l_goalY: LONGREAL
+    l_fit: LONGREAL
+    l_goalZoom: LONGREAL
+    l_ratio: LONGREAL
+    l_zoom: LONGREAL
+    l_nextZoom: LONGREAL
+    l_nextX: LONGREAL
+    l_nextY: LONGREAL
+    l_layer: Object
+    jfi_N90710: INT32
+    jfit_N90710: Object
+  PROCEDURE jif_N91704(): LONGREAL;
+  BEGIN
+    IF (l_maxZoom > jr_d(0.0D0)) THEN RETURN l_maxZoom ELSE RETURN 1 END
+  END jif_N91704;
+  PROCEDURE jif_N91779(): LONGREAL;
+  BEGIN
+    IF (l_speed > jr_d(0.0D0)) THEN RETURN l_speed ELSE RETURN 0.1D0 END
+  END jif_N91779;
+BEGIN
+        this.f_changed := FALSE
+        this.f_moving := FALSE
+        this.f_zooming := FALSE
+        l_x := jm_CenterX_0__h__cGDObject(l_trigger)
+        l_y := jm_CenterY_0__h__cGDObject(l_trigger)
+        jfit_N90710 := jm_iterator_0__h(l_rooms)
+        jfi_N90710 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N90710) THEN EXIT END
+            LOOP
+                l_layer := jm_next_0__h__cIterator(jfit_N90710)
+            l_room := jgetf_gdObject__cGDGameLayer(l_layer)
+            IF ((((jm_isDestroyed_0__h__cGDGameLayer(l_layer) OR (l_x < jm_X_0__h__cGDObject(l_room))) OR (l_x >= (jm_X_0__h__cGDObject(l_room) + jgetf_width__cGDObject(l_room)))) OR (l_y < jm_Y_0__h__cGDObject(l_room))) OR (l_y >= (jm_Y_0__h__cGDObject(l_room) + jgetf_height__cGDObject(l_room)))) THEN
+                EXIT
+            END
+            IF jm_isEmpty_0__h__cArrayList(this.f_active) THEN
+                this.f_centerX := (jr_d(jr_d(jm_cameraLeft_1__hT__cGDInstructionState(l_state, l_camera))) + (jr_d(jr_d(l_width)) * 0.5D0))
+                this.f_centerY := (jr_d(jr_d(jm_cameraTop_1__hT__cGDInstructionState(l_state, l_camera))) + (jr_d(jr_d(l_height)) * 0.5D0))
+            ELSIF (jm_get_1__hI__cArrayList(this.f_active, 0) # l_layer) THEN
+                this.f_changed := TRUE
+            END
+            jm_clear_0__h__cArrayList(this.f_active)
+            jm_add_1__hO__cArrayList(this.f_active, l_layer)
+            l_goalX := GDRoomCamera__s_target_5__hIIIID(l_x, jm_X_0__h__cGDObject(l_room), jgetf_width__cGDObject(l_room), l_width, l_margin)
+            l_goalY := GDRoomCamera__s_target_5__hIIIID(l_y, jm_Y_0__h__cGDObject(l_room), jgetf_height__cGDObject(l_room), l_height, l_margin)
+            l_fit := Math__s_min_2__hDD((jr_d(jr_d(l_width)) / ((jr_d(jr_d(jgetf_width__cGDObject(l_room))) + (jr_d(2.0D0) * l_margin)))), (jr_d(jr_d(l_height)) / ((jr_d(jr_d(jgetf_height__cGDObject(l_room))) + (jr_d(2.0D0) * l_margin)))))
+            l_goalZoom := Math__s_max_2__hDD(l_minZoom, Math__s_min_2__hDD(jif_N91704(), l_fit))
+            l_ratio := jif_N91779()
+            l_zoom := jm_cameraZoom_1__hT__cGDInstructionState(l_state, l_camera)
+            l_nextZoom := (Math__s_ceil_1__hD((((l_zoom + (((l_goalZoom - l_zoom)) * l_ratio))) * jr_d(1000.0D0))) / jr_d(1000.0D0))
+            l_nextX := (Math__s_ceil_1__hD((((this.f_centerX + (((l_goalX - this.f_centerX)) * l_ratio))) * jr_d(100.0D0))) / jr_d(100.0D0))
+            l_nextY := (Math__s_ceil_1__hD((((this.f_centerY + (((l_goalY - this.f_centerY)) * l_ratio))) * jr_d(100.0D0))) / jr_d(100.0D0))
+            this.f_moving := ((l_nextX # this.f_centerX) OR (l_nextY # this.f_centerY))
+            this.f_zooming := (l_nextZoom # l_zoom)
+            this.f_centerX := l_nextX
+            this.f_centerY := l_nextY
+            jm_easeView_5__hTDDDI__cGDInstructionState(l_state, l_camera, (l_nextX - (jr_d(jr_d(l_width)) * 0.5D0)), (l_nextY - (jr_d(jr_d(l_height)) * 0.5D0)), l_nextZoom, 1)
+            RETURN
+                EXIT
+            END
+        END
+END m_follow_10__pOOOTDDDDII_rV;
+

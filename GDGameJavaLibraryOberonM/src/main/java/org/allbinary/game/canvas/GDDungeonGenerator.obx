@@ -1,0 +1,474 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDDungeonGenerator extends Object*)
+TYPE
+  GDDungeonGenerator* = POINTER TO RECORD (Object)
+    f_random*: Object
+    f_width*: INT32
+    f_height*: INT32
+    f_tiles*: JIntArray
+    f_rooms*: Object
+    f_steps*: INT32
+    f_restarts*: INT32
+  END
+VAR
+  GDDungeonGenerator__sinit: BOOLEAN
+  GDDungeonGenerator__sv_CORRIDOR*: INT32
+  GDDungeonGenerator__sv_FLOOR*: INT32
+  GDDungeonGenerator__sv_MAX_CELLS*: INT32
+PROCEDURE GDDungeonGenerator__sget_CORRIDOR*(): INT32; BEGIN GDDungeonGenerator__clinit(); RETURN GDDungeonGenerator__sv_CORRIDOR END GDDungeonGenerator__sget_CORRIDOR;
+PROCEDURE GDDungeonGenerator__sset_CORRIDOR*(v: INT32): INT32; BEGIN GDDungeonGenerator__clinit(); GDDungeonGenerator__sv_CORRIDOR := v; RETURN v END GDDungeonGenerator__sset_CORRIDOR;
+PROCEDURE GDDungeonGenerator__sget_FLOOR*(): INT32; BEGIN GDDungeonGenerator__clinit(); RETURN GDDungeonGenerator__sv_FLOOR END GDDungeonGenerator__sget_FLOOR;
+PROCEDURE GDDungeonGenerator__sset_FLOOR*(v: INT32): INT32; BEGIN GDDungeonGenerator__clinit(); GDDungeonGenerator__sv_FLOOR := v; RETURN v END GDDungeonGenerator__sset_FLOOR;
+PROCEDURE GDDungeonGenerator__sget_MAX_CELLS*(): INT32; BEGIN GDDungeonGenerator__clinit(); RETURN GDDungeonGenerator__sv_MAX_CELLS END GDDungeonGenerator__sget_MAX_CELLS;
+PROCEDURE GDDungeonGenerator__sset_MAX_CELLS*(v: INT32): INT32; BEGIN GDDungeonGenerator__clinit(); GDDungeonGenerator__sv_MAX_CELLS := v; RETURN v END GDDungeonGenerator__sset_MAX_CELLS;
+PROCEDURE GDDungeonGenerator__clinit*();
+BEGIN
+    IF GDDungeonGenerator__sinit THEN RETURN END
+    GDDungeonGenerator__sinit := TRUE
+    Object__clinit()
+    GDDungeonGenerator__sv_CORRIDOR := (-1)
+    GDDungeonGenerator__sv_FLOOR := (-2)
+    GDDungeonGenerator__sv_MAX_CELLS := 65536
+END GDDungeonGenerator__clinit;
+PROCEDURE GDDungeonGenerator__initFields*(this: GDDungeonGenerator);
+BEGIN
+    this.f_rooms := ArrayList__new_0__h()
+END GDDungeonGenerator__initFields;
+PROCEDURE GDDungeonGenerator__init_3__pIIO*(this: GDDungeonGenerator; l_width: INT32; l_height: INT32; l_random: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDDungeonGenerator__initFields(this)
+        IF (((l_width < 3) OR (l_height < 3)) OR (l_width > jr_idiv(GDDungeonGenerator__sget_MAX_CELLS(), l_height))) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Invalid dungeon grid")))
+        END
+        this.f_width := l_width
+        this.f_height := l_height
+        this.f_tiles := jr_newIntArray((l_width * l_height))
+        this.f_random := l_random
+END GDDungeonGenerator__init_3__pIIO;
+PROCEDURE GDDungeonGenerator__new_3__pIIO*(l_width: INT32; l_height: INT32; l_random: Object): Object;
+  VAR this: GDDungeonGenerator
+BEGIN
+    GDDungeonGenerator__clinit()
+    NEW(this)
+    GDDungeonGenerator__init_3__pIIO(this, l_width, l_height, l_random)
+    RETURN this
+END GDDungeonGenerator__new_3__pIIO;
+PROCEDURE (this: GDDungeonGenerator) m_range_2__pII_rI*(l_min: INT32; l_max: INT32): INT32;
+BEGIN
+        RETURN (l_min + jm_nextInt_1__hI__cRandom(this.f_random, Math__s_max_2__hII(1, ((l_max - l_min) + 1))))
+    RETURN 0
+END m_range_2__pII_rI;
+PROCEDURE (this: GDDungeonGenerator) m_free_4__pIIII_rZ*(l_x: INT32; l_y: INT32; l_w: INT32; l_h: INT32): BOOLEAN;
+  VAR
+    l_col: INT32
+    l_row: INT32
+BEGIN
+        l_row := (l_y - 1)
+        WHILE (l_row <= (l_y + l_h)) DO
+            l_col := (l_x - 1)
+        WHILE (l_col <= (l_x + l_w)) DO
+                IF (this.f_tiles.a[((l_row * this.f_width) + l_col)] # 0) THEN
+                    RETURN FALSE
+                END
+            l_col := l_col + 1
+            END
+            l_row := l_row + 1
+        END
+        RETURN TRUE
+    RETURN FALSE
+END m_free_4__pIIII_rZ;
+PROCEDURE (this: GDDungeonGenerator) m_rooms_9__pIIIIIIIZI_rV*(l_count: INT32; l_minW: INT32; l_maxW: INT32; l_minH: INT32; l_maxH: INT32; l_attempts: INT32; l_thickness: INT32; l_loop: BOOLEAN; l_extra: INT32);
+  VAR
+    l_w: INT32
+    l_h: INT32
+    l_x: INT32
+    l_y: INT32
+    l_col: INT32
+    l_row: INT32
+    l_attempt: INT32
+    l_size: INT32
+    l_i: INT32
+    l_start: INT32
+BEGIN
+        IF ((l_minW > (this.f_width - 2)) OR (l_minH > (this.f_height - 2))) THEN
+            RETURN
+        END
+        l_attempt := 0
+        LOOP
+            IF ~(((l_attempt < l_attempts) & (jm_size_0__h__cArrayList(this.f_rooms) < l_count))) THEN EXIT END
+            LOOP
+            l_w := GDDungeonGenerator__u_range_2__hII(this, Math__s_max_2__hII(1, l_minW), Math__s_min_2__hII((this.f_width - 2), l_maxW))
+            l_h := GDDungeonGenerator__u_range_2__hII(this, Math__s_max_2__hII(1, l_minH), Math__s_min_2__hII((this.f_height - 2), l_maxH))
+            l_x := GDDungeonGenerator__u_range_2__hII(this, 1, ((this.f_width - l_w) - 1))
+            l_y := GDDungeonGenerator__u_range_2__hII(this, 1, ((this.f_height - l_h) - 1))
+            IF (~GDDungeonGenerator__u_free_4__hIIII(this, l_x, l_y, l_w, l_h)) THEN
+                EXIT
+            END
+            jm_add_1__hAI__cArrayList(this.f_rooms, jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_newIntArray(4), 0, l_x), 1, l_y), 2, l_w), 3, l_h))
+            l_row := l_y
+        WHILE (l_row < (l_y + l_h)) DO
+                l_col := l_x
+        WHILE (l_col < (l_x + l_w)) DO
+                    this.f_tiles.a[((l_row * this.f_width) + l_col)] := jm_size_0__h__cArrayList(this.f_rooms)
+            l_col := l_col + 1
+                END
+            l_row := l_row + 1
+            END
+                EXIT
+            END
+            l_attempt := l_attempt + 1
+        END
+        l_size := jm_size_0__h__cArrayList(this.f_rooms)
+        IF (l_size < 2) THEN
+            RETURN
+        END
+        l_i := 1
+        WHILE (l_i < l_size) DO
+            GDDungeonGenerator__u_join_3__hIII(this, (l_i - 1), l_i, l_thickness)
+            l_i := l_i + 1
+        END
+        IF (l_loop & (l_size > 2)) THEN
+            GDDungeonGenerator__u_join_3__hIII(this, (l_size - 1), 0, l_thickness)
+        END
+        l_i := 0
+        WHILE (l_i < l_extra) DO
+            l_start := jm_nextInt_1__hI__cRandom(this.f_random, l_size)
+            GDDungeonGenerator__u_join_3__hIII(this, l_start, jr_irem(((l_start + GDDungeonGenerator__u_range_2__hII(this, 1, (l_size - 1)))), l_size), l_thickness)
+            l_i := l_i + 1
+        END
+END m_rooms_9__pIIIIIIIZI_rV;
+PROCEDURE (this: GDDungeonGenerator) m_join_3__pIII_rV*(l_from: INT32; l_to: INT32; l_thickness: INT32);
+  VAR
+    l_a: JIntArray
+    l_b: JIntArray
+    l_x: INT32
+    l_y: INT32
+    l_targetX: INT32
+    l_targetY: INT32
+    l_horizontal: BOOLEAN
+    l_size: INT32
+    l_cell: INT32
+    l_col: INT32
+    l_row: INT32
+  PROCEDURE jif_N97318(): INT32;
+  BEGIN
+    IF (l_y < l_targetY) THEN RETURN 1 ELSE RETURN (-1) END
+  END jif_N97318;
+  PROCEDURE jif_N97380(): INT32;
+  BEGIN
+    IF (l_x < l_targetX) THEN RETURN 1 ELSE RETURN (-1) END
+  END jif_N97380;
+BEGIN
+        l_a := jr_toIntArray(jm_get_1__hI__cArrayList(this.f_rooms, l_from))
+        l_b := jr_toIntArray(jm_get_1__hI__cArrayList(this.f_rooms, l_to))
+        l_x := (l_a.a[0] + jr_idiv(l_a.a[2], 2))
+        l_y := (l_a.a[1] + jr_idiv(l_a.a[3], 2))
+        l_targetX := (l_b.a[0] + jr_idiv(l_b.a[2], 2))
+        l_targetY := (l_b.a[1] + jr_idiv(l_b.a[3], 2))
+        l_horizontal := jm_nextBoolean_0__h__cRandom(this.f_random)
+        l_size := Math__s_max_2__hII(1, Math__s_min_2__hII(l_thickness, Math__s_min_2__hII(this.f_width, this.f_height)))
+        WHILE ((l_x # l_targetX) OR (l_y # l_targetY)) DO
+            IF ((l_x # l_targetX) & ((l_horizontal OR (l_y = l_targetY)))) THEN
+                l_x := (l_x + jif_N97380())
+            ELSE
+                l_y := (l_y + jif_N97318())
+            END
+            l_row := Math__s_max_2__hII(1, (l_y - jr_idiv(l_size, 2)))
+            WHILE (l_row < Math__s_min_2__hII((this.f_height - 1), (l_y + jr_idiv(((l_size + 1)), 2)))) DO
+                l_col := Math__s_max_2__hII(1, (l_x - jr_idiv(l_size, 2)))
+            WHILE (l_col < Math__s_min_2__hII((this.f_width - 1), (l_x + jr_idiv(((l_size + 1)), 2)))) DO
+                    l_cell := ((l_row * this.f_width) + l_col)
+                    IF (this.f_tiles.a[l_cell] = 0) THEN
+                        this.f_tiles.a[l_cell] := GDDungeonGenerator__sget_CORRIDOR()
+                    END
+                l_col := l_col + 1
+                END
+                l_row := l_row + 1
+            END
+            this.f_steps := this.f_steps + 1
+        END
+END m_join_3__pIII_rV;
+PROCEDURE (this: GDDungeonGenerator) m_cave_3__pDII_rV*(l_fraction: LONGREAL; l_brush: INT32; l_border: INT32);
+  VAR
+    l_margin: INT32
+    l_target: INT32
+    l_frontier: JIntArray
+    l_queued: JBoolArray
+    l_center: INT32
+    l_head: INT32
+    l_active: INT32
+    l_carved: INT32
+    l_retraced: INT32
+    l_directions: JIntArray
+    l_size: INT32
+    l_index: INT32
+    l_previous: INT32
+    l_x: INT32
+    l_y: INT32
+    l_cell: INT32
+    l_next: INT32
+    l_nx: INT32
+    l_ny: INT32
+    l_delta: INT32
+    l_col: INT32
+    l_row: INT32
+    jfi_N99714: INT32
+    jfit_N99714: JIntArray
+  PROCEDURE jif_N100631(): INT32;
+  BEGIN
+    IF (l_previous = l_carved) THEN RETURN (l_retraced + 1) ELSE RETURN 0 END
+  END jif_N100631;
+BEGIN
+        l_margin := Math__s_max_2__hII(1, l_border)
+        IF (l_margin > jr_idiv(((Math__s_min_2__hII(this.f_width, this.f_height) - 1)), 2)) THEN
+            RETURN
+        END
+        l_target := Math__s_min_2__hII((((this.f_width - (2 * l_margin))) * ((this.f_height - (2 * l_margin)))), jr_l2i(Math__s_round_1__hD((Math__s_min_2__hID(1, l_fraction) * jr_d(jr_alen(this.f_tiles))))))
+        l_frontier := jr_newIntArray(jr_alen(this.f_tiles))
+        l_queued := jr_newBoolArray(jr_alen(this.f_tiles))
+        l_center := ((jr_idiv(this.f_height, 2) * this.f_width) + jr_idiv(this.f_width, 2))
+        l_head := l_center
+        l_frontier.a[0] := l_head
+        l_queued.a[l_head] := TRUE
+        l_active := 1
+        l_carved := 0
+        l_retraced := 0
+        l_directions := jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_newIntArray(4), 0, 1), 1, (-1)), 2, this.f_width), 3, (-this.f_width))
+        l_size := Math__s_max_2__hII(1, Math__s_min_2__hII(l_brush, Math__s_min_2__hII(this.f_width, this.f_height)))
+        LOOP
+            IF ~(((l_carved < l_target) & (l_active > 0))) THEN EXIT END
+            LOOP
+            IF (l_retraced >= (l_size * 4)) THEN
+                l_index := jm_nextInt_1__hI__cRandom(this.f_random, l_active)
+                l_head := l_frontier.a[l_index]
+                l_frontier.a[l_index] := l_frontier.a[jr_predecI(l_active)]
+                IF (this.f_tiles.a[l_head] # 0) THEN
+                    EXIT
+                END
+                this.f_restarts := this.f_restarts + 1
+            END
+            l_previous := l_carved
+            l_x := jr_irem(l_head, this.f_width)
+            l_y := jr_idiv(l_head, this.f_width)
+            l_row := Math__s_max_2__hII(l_margin, (l_y - jr_idiv(l_size, 2)))
+            WHILE (l_row < Math__s_min_2__hII((this.f_height - l_margin), (l_y + jr_idiv(((l_size + 1)), 2)))) DO
+                l_col := Math__s_max_2__hII(l_margin, (l_x - jr_idiv(l_size, 2)))
+            LOOP
+                    IF ~((l_col < Math__s_min_2__hII((this.f_width - l_margin), (l_x + jr_idiv(((l_size + 1)), 2))))) THEN EXIT END
+                    LOOP
+                    l_cell := ((l_row * this.f_width) + l_col)
+                    IF (this.f_tiles.a[l_cell] # 0) THEN
+                        EXIT
+                    END
+                    this.f_tiles.a[l_cell] := GDDungeonGenerator__sget_FLOOR()
+                    l_carved := l_carved + 1
+                    jfit_N99714 := l_directions
+                    jfi_N99714 := 0
+                    LOOP
+                        IF jfi_N99714 >= jfit_N99714.jlen THEN EXIT END
+                        l_delta := jfit_N99714.a[jfi_N99714]; jfi_N99714 := jfi_N99714 + 1
+                        l_next := (l_cell + l_delta)
+                        l_nx := jr_irem(l_next, this.f_width)
+                        l_ny := jr_idiv(l_next, this.f_width)
+                        IF ((((((~l_queued.a[l_next]) & (this.f_tiles.a[l_next] = 0)) & (l_nx >= l_margin)) & (l_nx < (this.f_width - l_margin))) & (l_ny >= l_margin)) & (l_ny < (this.f_height - l_margin))) THEN
+                            l_frontier.a[jr_postincI(l_active)] := l_next
+                            l_queued.a[l_next] := TRUE
+                        END
+                    END
+                        EXIT
+                    END
+                l_col := l_col + 1
+                END
+                l_row := l_row + 1
+            END
+            this.f_steps := this.f_steps + 1
+            l_retraced := jif_N100631()
+            l_next := (l_head + l_directions.a[jm_nextInt_1__hI__cRandom(this.f_random, 4)])
+            IF ((((jr_irem(l_next, this.f_width) < l_margin) OR (jr_irem(l_next, this.f_width) >= (this.f_width - l_margin))) OR (jr_idiv(l_next, this.f_width) < l_margin)) OR (jr_idiv(l_next, this.f_width) >= (this.f_height - l_margin))) THEN
+                l_head := l_center
+                this.f_restarts := this.f_restarts + 1
+            ELSE
+                l_head := l_next
+            END
+                EXIT
+            END
+        END
+END m_cave_3__pDII_rV;
+PROCEDURE (this: GDDungeonGenerator) m_neighbors_1__pI_rI*(l_cell: INT32): INT32;
+  VAR
+    l_count: INT32
+    l_x: INT32
+    l_y: INT32
+    l_adjacent: INT32
+    l_dx: INT32
+    l_dy: INT32
+BEGIN
+        l_count := 0
+        l_dy := (-1)
+        WHILE (l_dy <= 1) DO
+            l_dx := (-1)
+        LOOP
+                IF ~((l_dx <= 1)) THEN EXIT END
+                LOOP
+                l_x := (jr_irem(l_cell, this.f_width) + l_dx)
+                l_y := (jr_idiv(l_cell, this.f_width) + l_dy)
+                IF (((((((l_dx = 0) & (l_dy = 0))) OR (l_x < 0)) OR (l_y < 0)) OR (l_x >= this.f_width)) OR (l_y >= this.f_height)) THEN
+                    EXIT
+                END
+                l_adjacent := this.f_tiles.a[((l_y * this.f_width) + l_x)]
+                IF (l_adjacent # 0) THEN
+                    l_count := l_count + 1
+                END
+                    EXIT
+                END
+            l_dx := l_dx + 1
+            END
+            l_dy := l_dy + 1
+        END
+        RETURN l_count
+    RETURN 0
+END m_neighbors_1__pI_rI;
+PROCEDURE (this: GDDungeonGenerator) m_entrance_1__pI_rZ*(l_cell: INT32): BOOLEAN;
+BEGIN
+        RETURN ((this.f_tiles.a[l_cell] = GDDungeonGenerator__sget_CORRIDOR()) & (((((this.f_tiles.a[(l_cell - 1)] > 0) OR (this.f_tiles.a[(l_cell + 1)] > 0)) OR (this.f_tiles.a[(l_cell - this.f_width)] > 0)) OR (this.f_tiles.a[(l_cell + this.f_width)] > 0))))
+    RETURN FALSE
+END m_entrance_1__pI_rZ;
+(*jparams GDDungeonGenerator__s_enabled_1__pT String*)
+PROCEDURE GDDungeonGenerator__s_enabled_1__pT*(l_value: Object): BOOLEAN;
+BEGIN
+    GDDungeonGenerator__clinit()
+        RETURN ((jm_equalsIgnoreCase_1__hT__cString(jr_str("yes"), l_value) OR jm_equalsIgnoreCase_1__hT__cString(jr_str("true"), l_value)) OR jm_equals_1__hT__cString(jr_str("1"), l_value))
+    RETURN FALSE
+END GDDungeonGenerator__s_enabled_1__pT;
+(*jparams GDDungeonGenerator__s_generate_4__pOZOO GDInstruction,_,HashMap,HashMap*)
+PROCEDURE GDDungeonGenerator__s_generate_4__pOZOO*(l_call: Object; l_cave: BOOLEAN; l_objects: Object; l_images: Object): BOOLEAN;
+  VAR
+    l_tile: INT32
+    l_width: INT32
+    l_height: INT32
+    l_map: Object
+    l_layer: Object
+    l_clear: BOOLEAN
+    l_floor: Object
+    l_wall: Object
+    l_state: Object
+    l_preview: LONGREAL
+    l_bounds: JIntArray
+    l_room: Object
+    l_i: INT32
+    l_kind: INT32
+    l_name: Object
+    l_item: Object
+    l_cell: INT32
+  PROCEDURE jif_N102782(): INT32;
+  BEGIN
+    IF l_cave THEN RETURN 6 ELSE RETURN 8 END
+  END jif_N102782;
+  PROCEDURE jif_N102874(): INT32;
+  BEGIN
+    IF l_cave THEN RETURN 11 ELSE RETURN 19 END
+  END jif_N102874;
+  PROCEDURE jif_N103002(): INT32;
+  BEGIN
+    IF l_cave THEN RETURN 12 ELSE RETURN 20 END
+  END jif_N103002;
+  PROCEDURE jif_N105757(): INT32;
+  BEGIN
+    IF jm_entrance_1__hI__cGDDungeonGenerator(l_map, l_cell) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N105757;
+BEGIN
+    GDDungeonGenerator__clinit()
+        l_tile := jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 1))
+        l_width := jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 2))
+        l_height := jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 3))
+        IF (((((l_tile <= 0) OR (l_width < 3)) OR (l_height < 3)) OR (l_width > jr_idiv(GDDungeonGenerator__sget_MAX_CELLS(), l_height))) OR (l_tile > jr_idiv(Integer__sget_MAX_VALUE(), Math__s_max_2__hII(l_width, l_height)))) THEN
+            RETURN FALSE
+        END
+        l_map := GDDungeonGenerator__new_3__hIIO(l_width, l_height, jgetf_instanceRandom__cGDInstructionState(jgetf_state__cGDInstruction(l_call)))
+        l_layer := GDInstructionOperands__s_unquote_1__hT(jm_p_1__hI__cGDInstruction(l_call, jif_N102782()))
+        l_clear := GDDungeonGenerator__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_call, jif_N102874()))
+        l_floor := jm_p_1__hI__cGDInstruction(l_call, 5)
+        l_wall := jm_p_1__hI__cGDInstruction(l_call, jif_N103002())
+        IF ((~jm_containsKey_1__hT__cHashMap(l_objects, l_floor)) OR (((~l_cave) & (~jm_containsKey_1__hT__cHashMap(l_objects, jm_p_1__hI__cGDInstruction(l_call, 6)))))) THEN
+            RETURN FALSE
+        END
+        IF l_cave THEN
+            jm_cave_3__hDII__cGDDungeonGenerator(l_map, jm_n_1__hI__cGDInstruction(l_call, 8), jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 9)), jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 10)))
+        ELSE
+            jm_rooms_9__hIIIIIIIZI__cGDDungeonGenerator(l_map, jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 7)), jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 9)), jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 10)), jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 11)), jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 12)), jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 15)), jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 17)), GDDungeonGenerator__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_call, 16)), jr_d2i(jm_n_1__hI__cGDInstruction(l_call, 18)))
+        END
+        jm_set_3__hOTI__cGDInstructionVariables(jgetf_variables__cGDInstruction(l_call), jgetf_scene__cGDInstruction(l_call), jr_str("__DungeonGenerator.StepsTaken"), jgetf_steps__cGDDungeonGenerator(l_map))
+        jm_set_3__hOTI__cGDInstructionVariables(jgetf_variables__cGDInstruction(l_call), jgetf_scene__cGDInstruction(l_call), jr_str("__DungeonGenerator.WalkerRestarts"), jgetf_restarts__cGDDungeonGenerator(l_map))
+        l_state := jgetf_state__cGDInstruction(l_call)
+        IF jm_add_1__hT__cHashSet(jgetf_dungeonLayers__cGDInstructionState(l_state), l_layer) THEN
+            jm_centerWorldView_3__hTII__cGDInstructionState(l_state, l_layer, jr_idiv((((l_width * l_tile) - jm_SceneWindowWidth_0__h__cGDUtil(jgetf_util__cGDInstruction(l_call)))), 2), jr_idiv((((l_height * l_tile) - jm_SceneWindowHeight_0__h__cGDUtil(jgetf_util__cGDInstruction(l_call)))), 2))
+            l_preview := jm_numericVariable_2__hOT__cGDInstruction(l_call, jgetf_scene__cGDInstruction(l_call), jr_str("ZoomTarget"))
+            IF (l_preview > jr_d(0.0D0)) THEN
+                jm_setCameraZoom_2__hTD__cGDInstructionState(l_state, l_layer, l_preview)
+            END
+        END
+        l_i := 0
+        WHILE (l_i < jm_size_0__h__cArrayList(jgetf_rooms__cGDDungeonGenerator(l_map))) DO
+            l_bounds := jr_toIntArray(jm_get_1__hI__cArrayList(jgetf_rooms__cGDDungeonGenerator(l_map), l_i))
+            l_room := GDDungeonGenerator__s_place_8__hOOOTIIII(l_state, jm_get_1__hT__cHashMap(l_objects, l_floor), jm_get_1__hT__cHashMap(l_images, l_floor), l_layer, (l_tile * l_bounds.a[0]), (l_tile * l_bounds.a[1]), (l_tile * l_bounds.a[2]), (l_tile * l_bounds.a[3]))
+            jm_set_3__hOTI__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), jgetf_gdObject__cGDGameLayer(l_room), jr_str("__DungeonGenerator.RoomID"), (l_i + 1))
+            jm_set_3__hOTI__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), jgetf_gdObject__cGDGameLayer(l_room), jr_str("__DungeonGenerator.RoomWidth"), l_bounds.a[2])
+            jm_set_3__hOTI__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), jgetf_gdObject__cGDGameLayer(l_room), jr_str("__DungeonGenerator.RoomHeight"), l_bounds.a[3])
+            jm_set_3__hOTZ__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), jgetf_gdObject__cGDGameLayer(l_room), jr_str("__DungeonGenerator.Visited"), TRUE)
+            l_i := l_i + 1
+        END
+        l_cell := 0
+        LOOP
+            IF ~((l_cell < jr_alen(jgetf_tiles__cGDDungeonGenerator(l_map)))) THEN EXIT END
+            LOOP
+            l_kind := jr_elemIntArray(jgetf_tiles__cGDDungeonGenerator(l_map), l_cell)
+            IF (l_kind > 0) THEN
+                EXIT
+            END
+            
+            IF (l_kind = GDDungeonGenerator__sget_FLOOR()) THEN
+                l_name := l_floor
+            ELSIF (l_kind = GDDungeonGenerator__sget_CORRIDOR()) THEN
+                l_name := jm_p_1__hI__cGDInstruction(l_call, 6)
+            ELSIF (jm_containsKey_1__hT__cHashMap(l_objects, l_wall) & (jm_neighbors_1__hI__cGDDungeonGenerator(l_map, l_cell) # 0)) THEN
+                l_name := l_wall
+            ELSIF ((~l_clear) & jm_containsKey_1__hT__cHashMap(l_objects, jm_p_1__hI__cGDInstruction(l_call, 4))) THEN
+                l_name := jm_p_1__hI__cGDInstruction(l_call, 4)
+            ELSE
+                EXIT
+            END
+            l_item := GDDungeonGenerator__s_place_8__hOOOTIIII(l_state, jm_get_1__hT__cHashMap(l_objects, l_name), jm_get_1__hT__cHashMap(l_images, l_name), l_layer, (l_tile * (jr_irem(l_cell, l_width))), (l_tile * (jr_idiv(l_cell, l_width))), l_tile, l_tile)
+            IF (l_kind = GDDungeonGenerator__sget_CORRIDOR()) THEN
+                jm_set_3__hOTI__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), jgetf_gdObject__cGDGameLayer(l_item), jr_str("__DungeonGenerator.IsRoomEntrance"), jif_N105757())
+            ELSIF ((l_kind = GDDungeonGenerator__sget_FLOOR()) & GDDungeonGenerator__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_call, 13))) THEN
+                jm_set_3__hOTI__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), jgetf_gdObject__cGDGameLayer(l_item), jr_str("__DungeonGenerator.Neighbors"), jm_neighbors_1__hI__cGDDungeonGenerator(l_map, l_cell))
+            END
+                EXIT
+            END
+            l_cell := l_cell + 1
+        END
+        RETURN TRUE
+    RETURN FALSE
+END GDDungeonGenerator__s_generate_4__pOZOO;
+(*jparams GDDungeonGenerator__s_place_8__pOOTTIIII GDInstructionState,GDExtensionObjectList,String,String,_,_,_,_*)
+PROCEDURE GDDungeonGenerator__s_place_8__pOOTTIIII*(l_state: Object; l_factory: Object; l_image: Object; l_layer: Object; l_x: INT32; l_y: INT32; l_width: INT32; l_height: INT32): Object;
+  VAR
+    l_item: Object
+  PROCEDURE jif_N106145(): JObjArray;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(l_image) THEN RETURN GDObject__sget_NO_SHARED_FRAME() ELSE RETURN jm_worldImage_1__hT__cGDInstructionState(l_state, l_image) END
+  END jif_N106145;
+BEGIN
+    GDDungeonGenerator__clinit()
+        l_item := jm_createSized_7__hOIITIIAO__cGDExtensionObjectList(l_factory, l_state, l_x, l_y, l_layer, l_width, l_height, jif_N106145())
+        jm_setTextGeometry_2__hII__cGDGameLayer(l_item, l_width, l_height)
+        jgetf_viewZoom__cGDGameLayer(l_item) := jm_cameraZoom_1__hT__cGDInstructionState(l_state, l_layer)
+        jgetf_viewOriginX__cGDGameLayer(l_item) := jm_cameraLeft_1__hT__cGDInstructionState(l_state, l_layer)
+        jgetf_viewOriginY__cGDGameLayer(l_item) := jm_cameraTop_1__hT__cGDInstructionState(l_state, l_layer)
+        RETURN l_item
+    RETURN NIL
+END GDDungeonGenerator__s_place_8__pOOTTIIII;
+

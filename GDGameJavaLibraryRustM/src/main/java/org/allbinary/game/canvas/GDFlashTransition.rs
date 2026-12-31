@@ -27,6 +27,15 @@ pub struct GDFlashTransition {
     pub direction: String,
     pub row: Vec<i32>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDFlashTransition
+impl crate::java::lang::JavaCycles::JavaTrace for GDFlashTransition {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.clock, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.clock);
+    }
+}
 
 pub static GDFlashTransition_NONE: crate::JavaStatic<Vec<Option<Rc<RefCell<GDFlashTransition>>>>> = crate::JavaStatic::new(|| vec![None; (0) as usize]);
 
@@ -51,16 +60,16 @@ impl GDFlashTransition {
         this.row = vec![0; (0) as usize];
         this.clock = clock.clone();
         this.start = { let java_value = (jcall!(clock).sceneTime()).clone(); java_value };
-        this.duration = { let java_value = ((0_i64).max(((seconds * 1000.0) as f64).round() as i64)).clone(); java_value };
+        this.duration = { let java_value = (((0_i64) as i64).max((((seconds * 1000.0) as f64).round() as i64) as i64)).clone(); java_value };
         this.color = color & 0xffffff;
-        this.opacity = { let java_value = ((if opacity <= 0 { 255 } else { (255).min(opacity) })).clone(); java_value };
+        this.opacity = { let java_value = ((if opacity <= 0 { 255 } else { ((255) as i32).min((opacity) as i32) })).clone(); java_value };
         this.r#type = { let java_value = ((if r#type.is_empty() { String::from("Flash") } else { r#type.clone() })).clone(); java_value };
         this.direction = direction.clone();
         this
     }
 
     pub fn new(mut clock: Option<Rc<RefCell<GDInstructionState>>>, mut color: i32, mut seconds: f64, mut r#type: String, mut direction: String, mut opacity: i32) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(clock, color, seconds, r#type, direction, opacity))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(clock, color, seconds, r#type, direction, opacity))))
     }
     
 
@@ -70,13 +79,13 @@ impl GDFlashTransition {
     
 
     pub fn progress(&mut self) -> f64 {
-        let mut elapsed: i64 = (0_i64).max(jcall!(self.clock).sceneTime() - self.start);
-        let mut t: f64 = (if self.duration == 0_i64 { ((1) as f64) } else { (1.0).min(((elapsed) as f64) / ((self.duration) as f64)) });
+        let mut elapsed: i64 = ((0_i64) as i64).max((jcall!(self.clock).sceneTime() - self.start) as i64);
+        let mut t: f64 = (if self.duration == 0_i64 { ((1) as f64) } else { ((1.0) as f64).min((((elapsed) as f64) / ((self.duration) as f64)) as f64) });
         if (self.direction == String::from("Backward")) {
             return 1.0 - t;
         }
         if (self.direction == String::from("Both")) {
-            return (2.0 * t).min(2.0 * (1.0 - t));
+            return ((2.0 * t) as f64).min((2.0 * (1.0 - t)) as f64);
         }
         return t.clone();
     }
@@ -104,7 +113,7 @@ impl GDFlashTransition {
             return;
         }
         let mut circle: bool = (self.r#type == String::from("Circular")) && progress < 1.0;
-        let mut radius: i32 = (((((((width.clone(), height.clone()) as f64).hypot() * 0.5 + 1.0) * progress) as f64).ceil()) as i32);
+        let mut radius: i32 = (((((((width) as f64).hypot((height) as f64) * 0.5 + 1.0) * progress) as f64).ceil()) as i32);
         if alpha == 255 {
             let mut original: i32 = jcall!(graphics).getColor();
             match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -135,7 +144,7 @@ impl GDFlashTransition {
                     continue;
                 }
                 let mut half: i32 = ((((((radius) as f64) * ((radius) as f64) - ((dy) as f64) * ((dy) as f64)) as f64).sqrt()) as i32);
-                inset = { let java_value = ((0).max(width / 2 - half)).clone(); java_value };
+                inset = { let java_value = (((0) as i32).max((width / 2 - half) as i32)).clone(); java_value };
             }
             jcall!(graphics).drawRGB(self.row.clone(), 0, w.clone(), left + inset, top + y, w - 2 * inset, 1, true);
         }

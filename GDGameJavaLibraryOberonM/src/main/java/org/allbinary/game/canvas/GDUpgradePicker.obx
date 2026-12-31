@@ -1,0 +1,404 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDUpgradePicker extends Object*)
+TYPE
+  GDUpgradePicker* = POINTER TO RECORD (Object)
+    f_cards*: Object
+    f_originalTitle*: Object
+    f_originalSubtitle*: Object
+    f_originalRerollText*: Object
+    f_originalCount*: INT32
+    f_spacing*: INT32
+    f_pause*: BOOLEAN
+    f_darken*: BOOLEAN
+    f_escape*: BOOLEAN
+    f_lastFrame*: INT64
+    f_pickedFrame*: INT64
+    f_rerollFrame*: INT64
+    f_picked*: Object
+    f_focused*: INT32
+    f_bounds*: JIntArray
+    f_opened*: BOOLEAN
+    f_previousScale*: LONGREAL
+    f_title*: Object
+    f_subtitle*: Object
+    f_rerollText*: Object
+    f_rerolls*: INT32
+  END
+VAR
+  GDUpgradePicker__sinit: BOOLEAN
+  GDUpgradePicker__sv_EMPTY*: Object
+PROCEDURE GDUpgradePicker__sget_EMPTY*(): Object; BEGIN GDUpgradePicker__clinit(); RETURN GDUpgradePicker__sv_EMPTY END GDUpgradePicker__sget_EMPTY;
+PROCEDURE GDUpgradePicker__sset_EMPTY*(v: Object): Object; BEGIN GDUpgradePicker__clinit(); GDUpgradePicker__sv_EMPTY := v; RETURN v END GDUpgradePicker__sset_EMPTY;
+PROCEDURE GDUpgradePicker__clinit*();
+BEGIN
+    IF GDUpgradePicker__sinit THEN RETURN END
+    GDUpgradePicker__sinit := TRUE
+    Object__clinit()
+    GDUpgradePicker__sv_EMPTY := GDUpgradePicker__new_8__hTTTIIZZZ(jr_str(""), jr_str(""), jr_str(""), 0, 0, FALSE, FALSE, FALSE)
+END GDUpgradePicker__clinit;
+PROCEDURE GDUpgradePicker__initFields*(this: GDUpgradePicker);
+BEGIN
+    this.f_cards := ArrayList__new_0__h()
+    this.f_lastFrame := (-1)
+    this.f_pickedFrame := (-1)
+    this.f_rerollFrame := (-1)
+    this.f_picked := jr_str("")
+    this.f_bounds := jr_newIntArray(0)
+    this.f_previousScale := 1.0D0
+END GDUpgradePicker__initFields;
+PROCEDURE GDUpgradePicker__init_8__pTTTIIZZZ*(this: GDUpgradePicker; l_title: Object; l_subtitle: Object; l_rerollText: Object; l_rerolls: INT32; l_spacing: INT32; l_pause: BOOLEAN; l_darken: BOOLEAN; l_escape: BOOLEAN);
+BEGIN
+    Object__init_0__h(this)
+    GDUpgradePicker__initFields(this)
+        this.f_originalTitle := l_title
+        this.f_originalSubtitle := l_subtitle
+        this.f_originalRerollText := l_rerollText
+        this.f_originalCount := Math__s_max_2__hII(0, l_rerolls)
+        this.f_spacing := Math__s_max_2__hII(0, l_spacing)
+        this.f_pause := l_pause
+        this.f_darken := l_darken
+        this.f_escape := l_escape
+        GDUpgradePicker__u_reset_0__h(this)
+END GDUpgradePicker__init_8__pTTTIIZZZ;
+PROCEDURE GDUpgradePicker__new_8__pTTTIIZZZ*(l_title: Object; l_subtitle: Object; l_rerollText: Object; l_rerolls: INT32; l_spacing: INT32; l_pause: BOOLEAN; l_darken: BOOLEAN; l_escape: BOOLEAN): Object;
+  VAR this: GDUpgradePicker
+BEGIN
+    GDUpgradePicker__clinit()
+    NEW(this)
+    GDUpgradePicker__init_8__pTTTIIZZZ(this, l_title, l_subtitle, l_rerollText, l_rerolls, l_spacing, l_pause, l_darken, l_escape)
+    RETURN this
+END GDUpgradePicker__new_8__pTTTIIZZZ;
+PROCEDURE (this: GDUpgradePicker) m_reset_0__p_rV*();
+BEGIN
+        GDUpgradePicker__u_clear_0__h(this)
+        this.f_title := this.f_originalTitle
+        this.f_subtitle := this.f_originalSubtitle
+        this.f_rerollText := this.f_originalRerollText
+        this.f_rerolls := this.f_originalCount
+        this.f_opened := FALSE
+        this.f_lastFrame := (-1)
+        this.f_pickedFrame := (-1)
+        this.f_rerollFrame := (-1)
+        this.f_picked := jr_str("")
+END m_reset_0__p_rV;
+PROCEDURE (this: GDUpgradePicker) m_clear_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cArrayList(this.f_cards)
+        this.f_focused := 0
+        this.f_bounds := jr_newIntArray(0)
+END m_clear_0__p_rV;
+(*jparams GDUpgradePicker__m_add_7__pTTTTTTT_rV String,String,String,String,String,String,String*)
+PROCEDURE (this: GDUpgradePicker) m_add_7__pTTTTTTT_rV*(l_id: Object; l_title: Object; l_description: Object; l_icon: Object; l_rarity: Object; l_badge: Object; l_stat: Object);
+BEGIN
+        jm_add_1__hO__cArrayList(this.f_cards, GDUpgradePicker_Card__new_7__hTTTTTTT(l_id, l_title, l_description, l_icon, l_rarity, l_badge, l_stat))
+END m_add_7__pTTTTTTT_rV;
+PROCEDURE (this: GDUpgradePicker) m_count_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_size_0__h__cArrayList(this.f_cards)
+    RETURN 0
+END m_count_0__p_rI;
+PROCEDURE (this: GDUpgradePicker) m_isOpen_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_opened
+    RETURN FALSE
+END m_isOpen_0__p_rZ;
+PROCEDURE (this: GDUpgradePicker) m_rerolled_1__pJ_rZ*(l_frame: INT64): BOOLEAN;
+BEGIN
+        RETURN (this.f_rerollFrame = l_frame)
+    RETURN FALSE
+END m_rerolled_1__pJ_rZ;
+PROCEDURE (this: GDUpgradePicker) m_wasPicked_1__pJ_rZ*(l_frame: INT64): BOOLEAN;
+BEGIN
+        RETURN (this.f_pickedFrame = l_frame)
+    RETURN FALSE
+END m_wasPicked_1__pJ_rZ;
+(*jparams GDUpgradePicker__m_picked_2__pJT_rZ _,String*)
+PROCEDURE (this: GDUpgradePicker) m_picked_2__pJT_rZ*(l_frame: INT64; l_id: Object): BOOLEAN;
+BEGIN
+        RETURN (GDUpgradePicker__u_wasPicked_1__hJ(this, l_frame) & jm_equals_1__hT__cString(this.f_picked, l_id))
+    RETURN FALSE
+END m_picked_2__pJT_rZ;
+(*jparams GDUpgradePicker__m_open_1__pO_rV GDInstructionState*)
+PROCEDURE (this: GDUpgradePicker) m_open_1__pO_rV*(l_state: Object);
+BEGIN
+        IF ((~this.f_opened) & this.f_pause) THEN
+            this.f_previousScale := jgetf_timeScale__cGDInstructionState(l_state)
+            jgetf_timeScale__cGDInstructionState(l_state) := 0.0D0
+        END
+        this.f_opened := TRUE
+        this.f_lastFrame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        this.f_focused := 0
+END m_open_1__pO_rV;
+(*jparams GDUpgradePicker__m_close_1__pO_rV GDInstructionState*)
+PROCEDURE (this: GDUpgradePicker) m_close_1__pO_rV*(l_state: Object);
+BEGIN
+        IF (this.f_opened & this.f_pause) THEN
+            jgetf_timeScale__cGDInstructionState(l_state) := this.f_previousScale
+        END
+        this.f_opened := FALSE
+END m_close_1__pO_rV;
+PROCEDURE (this: GDUpgradePicker) m_layout_2__pII_rV*(l_width: INT32; l_height: INT32);
+  VAR
+    l_count: INT32
+    l_length: INT32
+    l_gap: INT32
+    l_cardWidth: INT32
+    l_start: INT32
+    l_i: INT32
+BEGIN
+        l_count := jm_size_0__h__cArrayList(this.f_cards)
+        l_length := (2 + (4 * ((l_count + 1))))
+        IF (((jr_alen(this.f_bounds) = l_length) & (this.f_bounds.a[0] = l_width)) & (this.f_bounds.a[1] = l_height)) THEN
+            RETURN
+        END
+        this.f_bounds := jr_newIntArray(l_length)
+        this.f_bounds.a[0] := l_width
+        this.f_bounds.a[1] := l_height
+        l_gap := Math__s_min_2__hII(this.f_spacing, jr_idiv(l_width, ((3 * ((l_count + 1))))))
+        l_cardWidth := jr_idiv(((l_width - (((l_count + 1)) * l_gap))), Math__s_max_2__hII(1, l_count))
+        l_i := 0
+        WHILE (l_i < l_count) DO
+            l_start := (2 + (4 * l_i))
+            this.f_bounds.a[l_start] := (l_gap + (l_i * ((l_cardWidth + l_gap))))
+            this.f_bounds.a[(l_start + 1)] := jr_idiv(l_height, 5)
+            this.f_bounds.a[(l_start + 2)] := l_cardWidth
+            this.f_bounds.a[(l_start + 3)] := jr_idiv((l_height * 3), 5)
+            l_i := l_i + 1
+        END
+        this.f_bounds.a[(l_length - 4)] := jr_idiv(l_width, 3)
+        this.f_bounds.a[(l_length - 3)] := jr_idiv((l_height * 5), 6)
+        this.f_bounds.a[(l_length - 2)] := jr_idiv(l_width, 3)
+        this.f_bounds.a[(l_length - 1)] := jr_idiv(l_height, 8)
+END m_layout_2__pII_rV;
+(*jparams GDUpgradePicker__m_input_2__pOO_rV GDInstructionState,GDGameLayer*)
+PROCEDURE (this: GDUpgradePicker) m_input_2__pOO_rV*(l_state: Object; l_layer: Object);
+  VAR
+    l_frame: INT64
+    l_hit: INT32
+    l_count: INT32
+    l_selection: INT32
+    l_i: INT32
+BEGIN
+        l_frame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        IF ((((~this.f_opened) OR (this.f_lastFrame = l_frame)) OR jm_isEmpty_0__h__cArrayList(this.f_cards)) OR (~jm_isVisible_0__h__cGDGameLayer(l_layer))) THEN
+            RETURN
+        END
+        this.f_lastFrame := l_frame
+        GDUpgradePicker__u_layout_2__hII(this, jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)), jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))
+        l_hit := jm_titleHit_2__hOAI__cGDInstructionState(l_state, l_layer, this.f_bounds)
+        l_count := jm_size_0__h__cArrayList(this.f_cards)
+        IF (this.f_escape & jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Escape"))) THEN
+            GDUpgradePicker__u_close_1__hO(this, l_state)
+            RETURN
+        END
+        l_selection := l_hit
+        IF (l_selection < 0) THEN
+            l_i := 0
+            LOOP
+                IF ~((l_i < Math__s_min_2__hII(4, l_count))) THEN EXIT END
+                IF jm_justPressed_1__hT__cGDInstructionState(l_state, jr_concat(jr_str("Num"), jr_strI(((l_i + 1))))) THEN
+                    l_selection := l_i
+                    EXIT
+                END
+                l_i := l_i + 1
+            END
+        END
+        IF ((this.f_rerolls > 0) & (((l_hit = l_count) OR (((l_selection < 0) & jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("r"))))))) THEN
+            this.f_rerolls := this.f_rerolls - 1
+            this.f_rerollFrame := l_frame
+            RETURN
+        END
+        IF (l_selection < 0) THEN
+            IF (jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Right")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("d"))) THEN
+                this.f_focused := jr_irem(((this.f_focused + 1)), l_count)
+            ELSIF (jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Left")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("a"))) THEN
+                this.f_focused := jr_irem((((this.f_focused + l_count) - 1)), l_count)
+            END
+            IF (jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Space")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Return"))) THEN
+                l_selection := this.f_focused
+            END
+        END
+        IF ((l_selection >= 0) & (l_selection < l_count)) THEN
+            this.f_picked := jgetf_id__cGDUpgradePicker_Card(jm_get_1__hI__cArrayList(this.f_cards, l_selection))
+            this.f_pickedFrame := l_frame
+            GDUpgradePicker__u_close_1__hO(this, l_state)
+        END
+END m_input_2__pOO_rV;
+(*jparams GDUpgradePicker__s_description_5__pOTIII Graphics,String,_,_,_*)
+PROCEDURE GDUpgradePicker__s_description_5__pOTIII*(l_graphics: Object; l_text: Object; l_center: INT32; l_y: INT32; l_width: INT32);
+  VAR
+    l_font: Object
+    l_start: INT32
+    l_end: INT32
+    l_space: INT32
+    l_row: INT32
+BEGIN
+    GDUpgradePicker__clinit()
+        l_font := jm_getFont_0__h__cGraphics(l_graphics)
+        l_start := 0
+        l_row := 0
+        WHILE ((l_row < 3) & (l_start < jm_length_0__h__cString(l_text))) DO
+            l_end := jm_length_0__h__cString(l_text)
+            WHILE ((l_end > (l_start + 1)) & (jm_stringWidth_1__hT__cFont(l_font, jm_substring_2__hII__cString(l_text, l_start, l_end)) > l_width)) DO
+                l_end := l_end - 1
+            END
+            IF (l_end < jm_length_0__h__cString(l_text)) THEN
+                l_space := jm_lastIndexOf_2__hCI__cString(l_text, 32, l_end)
+                IF (l_space > l_start) THEN
+                    l_end := l_space
+                END
+            END
+            GDSettingsDialog__s_center_4__hOTII(l_graphics, jm_substring_2__hII__cString(l_text, l_start, l_end), l_center, (l_y + (l_row * jm_getHeight_0__h__cFont(l_font))))
+            l_start := l_end
+            WHILE ((l_start < jm_length_0__h__cString(l_text)) & (jm_charAt_1__hI__cString(l_text, l_start) = 32)) DO
+                l_start := l_start + 1
+            END
+            l_row := l_row + 1
+        END
+END GDUpgradePicker__s_description_5__pOTIII;
+(*jparams GDUpgradePicker__m_paint_5__pOIIII_rV Graphics,_,_,_,_*)
+PROCEDURE (this: GDUpgradePicker) m_paint_5__pOIIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_width: INT32; l_height: INT32);
+  VAR
+    l_font: Object
+    l_color: INT32
+    l_regular: Object
+    l_card: Object
+    l_offset: INT32
+    l_left: INT32
+    l_top: INT32
+    l_w: INT32
+    l_h: INT32
+    l_center: INT32
+    l_i: INT32
+    l_button: INT32
+    jres_N96945: JAny
+    jexc_N96945: Object
+    jtbrk_N96945: BOOLEAN
+    jtcont_N96945: BOOLEAN
+  PROCEDURE jif_N98098(): INT32;
+  BEGIN
+    IF (l_i = this.f_focused) THEN RETURN 16777215 ELSE RETURN jm_color_0__h__cGDUpgradePicker_Card(l_card) END
+  END jif_N98098;
+  PROCEDURE jif_N98245(): INT32;
+  BEGIN
+    IF (l_i = this.f_focused) THEN RETURN 3753333 ELSE RETURN 2634323 END
+  END jif_N98245;
+  PROCEDURE jif_N99302(): INT32;
+  BEGIN
+    IF (this.f_rerolls > 0) THEN RETURN 3759504 ELSE RETURN 4080467 END
+  END jif_N99302;
+  PROCEDURE jtry_N96945();
+  BEGIN
+            IF this.f_darken THEN
+                GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_x, l_y, l_width, l_height, 1317424)
+            END
+            jm_setFont_1__hO__cGraphics(l_graphics, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), Math__s_max_2__hII(12, jr_idiv(l_height, 16))))
+            GDSettingsDialog__s_center_4__hOTII(l_graphics, this.f_title, (l_x + jr_idiv(l_width, 2)), (l_y + jr_idiv(l_height, 15)))
+            l_regular := Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_PLAIN(), Math__s_max_2__hII(10, jr_idiv(l_height, 30)))
+            jm_setFont_1__hO__cGraphics(l_graphics, l_regular)
+            GDSettingsDialog__s_center_4__hOTII(l_graphics, this.f_subtitle, (l_x + jr_idiv(l_width, 2)), (l_y + jr_idiv(l_height, 7)))
+            l_i := 0
+            WHILE (l_i < jm_size_0__h__cArrayList(this.f_cards)) DO
+                l_card := jm_get_1__hI__cArrayList(this.f_cards, l_i)
+                l_offset := (2 + (4 * l_i))
+                l_left := (l_x + this.f_bounds.a[l_offset])
+                l_top := (l_y + this.f_bounds.a[(l_offset + 1)])
+                l_w := this.f_bounds.a[(l_offset + 2)]
+                l_h := this.f_bounds.a[(l_offset + 3)]
+                l_center := (l_left + jr_idiv(l_w, 2))
+                GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_left, l_top, l_w, l_h, jif_N98098())
+                GDSettingsDialog__s_box_6__hOIIIII(l_graphics, (l_left + 4), (l_top + 4), (l_w - 8), (l_h - 8), jif_N98245())
+                GDSettingsDialog__s_text_5__hOTIII(l_graphics, jr_concat(jr_concat(jr_strI(((l_i + 1))), jr_str("  ")), jgetf_rarity__cGDUpgradePicker_Card(l_card)), (l_left + 14), (l_top + jr_idiv(l_h, 10)), jm_color_0__h__cGDUpgradePicker_Card(l_card))
+                GDSettingsDialog__s_center_4__hOTII(l_graphics, jgetf_badge__cGDUpgradePicker_Card(l_card), l_center, (l_top + jr_idiv(l_h, 4)))
+                jm_setFont_1__hO__cGraphics(l_graphics, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), Math__s_max_2__hII(11, Math__s_min_2__hII(jr_idiv(l_w, 10), jr_idiv(l_h, 13)))))
+                GDSettingsDialog__s_center_4__hOTII(l_graphics, jgetf_title__cGDUpgradePicker_Card(l_card), l_center, (l_top + jr_idiv((l_h * 2), 5)))
+                jm_setFont_1__hO__cGraphics(l_graphics, l_regular)
+                GDUpgradePicker__s_description_5__hOTIII(l_graphics, jgetf_description__cGDUpgradePicker_Card(l_card), l_center, (l_top + jr_idiv((l_h * 11), 20)), (l_w - 26))
+                GDSettingsDialog__s_center_4__hOTII(l_graphics, jgetf_stat__cGDUpgradePicker_Card(l_card), l_center, (l_top + jr_idiv((l_h * 7), 8)))
+                l_i := l_i + 1
+            END
+            l_button := (jr_alen(this.f_bounds) - 4)
+            GDSettingsDialog__s_box_6__hOIIIII(l_graphics, (l_x + this.f_bounds.a[l_button]), (l_y + this.f_bounds.a[(l_button + 1)]), this.f_bounds.a[(l_button + 2)], this.f_bounds.a[(l_button + 3)], jif_N99302())
+            GDSettingsDialog__s_center_4__hOTII(l_graphics, jr_concat(jr_concat(jr_concat(this.f_rerollText, jr_str(" (")), jr_strI(this.f_rerolls)), jr_str(")")), (l_x + jr_idiv(l_width, 2)), ((l_y + this.f_bounds.a[(l_button + 1)]) + jr_idiv(this.f_bounds.a[(l_button + 3)], 2)))
+  END jtry_N96945;
+BEGIN
+        IF (((~this.f_opened) OR (l_width <= 0)) OR (l_height <= 0)) THEN
+            RETURN
+        END
+        GDUpgradePicker__u_layout_2__hII(this, l_width, l_height)
+        l_font := jm_getFont_0__h__cGraphics(l_graphics)
+        l_color := jm_getColor_0__h__cGraphics(l_graphics)
+        jtbrk_N96945 := FALSE; jtcont_N96945 := FALSE; jres_N96945 := NIL
+        PCALL(jres_N96945, jtry_N96945)
+        IF jres_N96945 # NIL THEN
+            jexc_N96945 := jr_excObj(jres_N96945)
+            IF TRUE THEN
+            jm_setFont_1__hO__cGraphics(l_graphics, l_font)
+            jm_setColor_1__hI__cGraphics(l_graphics, l_color)
+                RAISE(jres_N96945)
+            END
+        END
+            jm_setFont_1__hO__cGraphics(l_graphics, l_font)
+            jm_setColor_1__hI__cGraphics(l_graphics, l_color)
+END m_paint_5__pOIIII_rV;
+
+(*jclass GDUpgradePicker_Card extends Object*)
+(*jouter GDUpgradePicker_Card GDUpgradePicker static*)
+TYPE
+  GDUpgradePicker_Card* = POINTER TO RECORD (Object)
+    f_id*: Object
+    f_title*: Object
+    f_description*: Object
+    f_icon*: Object
+    f_rarity*: Object
+    f_badge*: Object
+    f_stat*: Object
+  END
+VAR
+  GDUpgradePicker_Card__sinit: BOOLEAN
+PROCEDURE GDUpgradePicker_Card__clinit*();
+BEGIN
+    IF GDUpgradePicker_Card__sinit THEN RETURN END
+    GDUpgradePicker_Card__sinit := TRUE
+    Object__clinit()
+END GDUpgradePicker_Card__clinit;
+PROCEDURE GDUpgradePicker_Card__initFields*(this: GDUpgradePicker_Card);
+BEGIN
+END GDUpgradePicker_Card__initFields;
+PROCEDURE GDUpgradePicker_Card__init_7__pTTTTTTT*(this: GDUpgradePicker_Card; l_id: Object; l_title: Object; l_description: Object; l_icon: Object; l_rarity: Object; l_badge: Object; l_stat: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDUpgradePicker_Card__initFields(this)
+            this.f_id := l_id
+            this.f_title := l_title
+            this.f_description := l_description
+            this.f_icon := l_icon
+            this.f_rarity := l_rarity
+            this.f_badge := l_badge
+            this.f_stat := l_stat
+END GDUpgradePicker_Card__init_7__pTTTTTTT;
+PROCEDURE GDUpgradePicker_Card__new_7__pTTTTTTT*(l_id: Object; l_title: Object; l_description: Object; l_icon: Object; l_rarity: Object; l_badge: Object; l_stat: Object): Object;
+  VAR this: GDUpgradePicker_Card
+BEGIN
+    GDUpgradePicker_Card__clinit()
+    NEW(this)
+    GDUpgradePicker_Card__init_7__pTTTTTTT(this, l_id, l_title, l_description, l_icon, l_rarity, l_badge, l_stat)
+    RETURN this
+END GDUpgradePicker_Card__new_7__pTTTTTTT;
+PROCEDURE (this: GDUpgradePicker_Card) m_color_0__p_rI*(): INT32;
+BEGIN
+            IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Legendary"), this.f_rarity) THEN
+                RETURN 16760130
+            END
+            IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Epic"), this.f_rarity) THEN
+                RETURN 12880639
+            END
+            IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Rare"), this.f_rarity) THEN
+                RETURN 6408703
+            END
+            RETURN 8119218
+    RETURN 0
+END m_color_0__p_rI;
+

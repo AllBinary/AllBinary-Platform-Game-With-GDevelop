@@ -26,6 +26,13 @@ pub struct GDVideoTimeline {
     pub playingAtToggle: bool,
     pub volume: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDVideoTimeline
+impl crate::java::lang::JavaCycles::JavaTrace for GDVideoTimeline {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GDVideoTimeline_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDVideoTimeline>>>> = crate::JavaStatic::new(|| GDVideoTimeline::new(0, 1, 1.0, false, 0.0));
 
@@ -56,7 +63,7 @@ impl GDVideoTimeline {
         this.stripSize = stripSize.clone();
         this.rate = rate.clone();
         this.r#loop = r#loop.clone();
-        this.volume = { let java_value = ((0).max((100).min(volume))).clone(); java_value };
+        this.volume = { let java_value = (((0) as f64).max((((100) as f64).min((volume) as f64)) as f64)).clone(); java_value };
         this
     }
 
@@ -127,7 +134,7 @@ impl GDVideoTimeline {
 
     pub fn volume1(&mut self, mut value: f64) {
         if self.frames > 0 {
-            self.volume = { let java_value = ((0).max((100).min(value))).clone(); java_value };
+            self.volume = { let java_value = (((0) as f64).max((((100) as f64).min((value) as f64)) as f64)).clone(); java_value };
         }
     }
     
@@ -150,7 +157,7 @@ impl GDVideoTimeline {
 
     pub fn seek(&mut self, mut seconds: f64) {
         if self.frames > 0 && !(seconds.clone()).is_nan() {
-            self.time = { let java_value = ((0).max((self.duration()).min(seconds))).clone(); java_value };
+            self.time = { let java_value = (((0) as f64).max(((self.duration()).min(seconds)) as f64)).clone(); java_value };
         }
     }
     

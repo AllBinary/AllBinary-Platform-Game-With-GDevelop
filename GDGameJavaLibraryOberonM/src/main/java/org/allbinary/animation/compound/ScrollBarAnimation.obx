@@ -1,0 +1,180 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.animation.compound*)
+
+(*jclass ScrollBarAnimation extends IndexedAnimation*)
+TYPE
+  ScrollBarAnimation* = POINTER TO RECORD (IndexedAnimation)
+    f_animationInterfaceArray*: JObjArray
+    f_width*: INT32
+    f_height*: INT32
+    f_dy*: INT32
+    f_value*: INT32
+    f_hasFocus*: BOOLEAN
+  END
+VAR
+  ScrollBarAnimation__sinit: BOOLEAN
+PROCEDURE ScrollBarAnimation__clinit*();
+BEGIN
+    IF ScrollBarAnimation__sinit THEN RETURN END
+    ScrollBarAnimation__sinit := TRUE
+    IndexedAnimation__clinit()
+END ScrollBarAnimation__clinit;
+PROCEDURE ScrollBarAnimation__initFields*(this: ScrollBarAnimation);
+BEGIN
+END ScrollBarAnimation__initFields;
+PROCEDURE ScrollBarAnimation__init_4__pAOIIO*(this: ScrollBarAnimation; l_animationInterfaceArray: JObjArray; l_width: INT32; l_height: INT32; l_animationBehavior: Object);
+BEGIN
+        IndexedAnimation__init_1__hO(this, l_animationBehavior)
+        ScrollBarAnimation__initFields(this)
+        this.f_animationInterfaceArray := l_animationInterfaceArray
+        this.f_dy := jm_getDy_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[3])
+        this.f_width := l_width
+        this.f_height := l_height
+END ScrollBarAnimation__init_4__pAOIIO;
+PROCEDURE ScrollBarAnimation__new_4__pAOIIO*(l_animationInterfaceArray: JObjArray; l_width: INT32; l_height: INT32; l_animationBehavior: Object): Object;
+  VAR this: ScrollBarAnimation
+BEGIN
+    ScrollBarAnimation__clinit()
+    NEW(this)
+    ScrollBarAnimation__init_4__pAOIIO(this, l_animationInterfaceArray, l_width, l_height, l_animationBehavior)
+    RETURN this
+END ScrollBarAnimation__new_4__pAOIIO;
+PROCEDURE (this: ScrollBarAnimation) m_dxhack_0__p_rI*(): INT32;
+BEGIN
+        IF J2MEUtil__s_isHTML_0__h() THEN
+            RETURN jr_idiv((this.f_height * 2), 3)
+        ELSE
+            RETURN this.f_height
+        END
+    RETURN 0
+END m_dxhack_0__p_rI;
+PROCEDURE (this: ScrollBarAnimation) m_setFrame_1__pI_rV*(l_frameIndex: INT32);
+  VAR
+    l_index: INT32
+BEGIN
+        l_index := jr_alen(this.f_animationInterfaceArray)
+        WHILE (jr_predecI(l_index) >= 0) DO
+            jm_setFrame_1__hI__cIndexedAnimation(this.f_animationInterfaceArray.a[l_index], l_frameIndex)
+        END
+END m_setFrame_1__pI_rV;
+PROCEDURE (this: ScrollBarAnimation) m_getFrame_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_getFrame_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[0])
+    RETURN 0
+END m_getFrame_0__p_rI;
+PROCEDURE (this: ScrollBarAnimation) m_getSize_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_getSize_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[0])
+    RETURN 0
+END m_getSize_0__p_rI;
+PROCEDURE (this: ScrollBarAnimation) m_previousFrame_0__p_rV*();
+  VAR
+    l_index: INT32
+BEGIN
+        l_index := jr_alen(this.f_animationInterfaceArray)
+        WHILE (jr_predecI(l_index) >= 0) DO
+            jm_previousFrame_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[l_index])
+        END
+END m_previousFrame_0__p_rV;
+PROCEDURE (this: ScrollBarAnimation) m_setSequence_1__pAI_rV*(l_sequence: JIntArray);
+BEGIN
+END m_setSequence_1__pAI_rV;
+PROCEDURE (this: ScrollBarAnimation) m_getSequence_0__p_rAI*(): JIntArray;
+BEGIN
+        RETURN PrimitiveIntUtil__s_getArrayInstance_0__h()
+    RETURN NIL
+END m_getSequence_0__p_rAI;
+PROCEDURE (this: ScrollBarAnimation) m_nextFrame_0__p_rV*();
+  VAR
+    l_index: INT32
+BEGIN
+        l_index := jr_alen(this.f_animationInterfaceArray)
+        WHILE (jr_predecI(l_index) >= 0) DO
+            jm_nextFrame_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[l_index])
+        END
+END m_nextFrame_0__p_rV;
+(*jparams ScrollBarAnimation__m_paintXY_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: ScrollBarAnimation) m_paintXY_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_size: INT32
+    l_index: INT32
+BEGIN
+        l_size := jr_alen(this.f_animationInterfaceArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_paintXY_3__hOII__cIndexedAnimation(this.f_animationInterfaceArray.a[l_index], l_graphics, l_x, l_y)
+            l_index := l_index + 1
+        END
+END m_paintXY_3__pOII_rV;
+(*jparams ScrollBarAnimation__m_paintThreedXYZ_4__pOIII_rV Graphics,_,_,_*)
+PROCEDURE (this: ScrollBarAnimation) m_paintThreedXYZ_4__pOIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_z: INT32);
+  VAR
+    l_size: INT32
+    l_index: INT32
+BEGIN
+        l_size := jr_alen(this.f_animationInterfaceArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_paintThreedXYZ_4__hOIII__cIndexedAnimation(this.f_animationInterfaceArray.a[l_index], l_graphics, l_x, l_y, l_z)
+            l_index := l_index + 1
+        END
+END m_paintThreedXYZ_4__pOIII_rV;
+PROCEDURE (this: ScrollBarAnimation) m_getAnimationInterfaceArray_0__p_rAO*(): JObjArray;
+BEGIN
+        RETURN this.f_animationInterfaceArray
+    RETURN NIL
+END m_getAnimationInterfaceArray_0__p_rAO;
+PROCEDURE (this: ScrollBarAnimation) m_setAnimationInterfaceArray_1__pAO_rV*(l_animationInterfaceArray: JObjArray);
+BEGIN
+        this.f_animationInterfaceArray := l_animationInterfaceArray
+END m_setAnimationInterfaceArray_1__pAO_rV;
+PROCEDURE (this: ScrollBarAnimation) m_setValue_1__pI_rV*(l_value: INT32);
+  VAR
+    l_newDy: INT32
+BEGIN
+        IF ((l_value >= 0) & (l_value < 101)) THEN
+            this.f_value := l_value
+            l_newDy := (this.f_dy + (jr_idiv((l_value * this.f_height), 100)))
+            jm_setDy_1__hI__cIndexedAnimation(this.f_animationInterfaceArray.a[3], l_newDy)
+        END
+END m_setValue_1__pI_rV;
+PROCEDURE (this: ScrollBarAnimation) m_setValue2_1__pI_rV*(l_thumbY: INT32);
+  VAR
+    l_usedThumbX: INT32
+    l_maxY: INT32
+    l_value: INT32
+BEGIN
+        l_usedThumbX := l_thumbY
+        l_maxY := this.f_height
+        IF ((l_thumbY >= this.f_dy) & (l_thumbY < (this.f_dy + this.f_height))) THEN
+        ELSIF (l_thumbY < 0) THEN
+            l_usedThumbX := 0
+        ELSIF (l_thumbY > l_maxY) THEN
+            l_usedThumbX := l_maxY
+        END
+        l_value := (jr_idiv((100 * l_usedThumbX), this.f_height))
+        IF (l_value > 100) THEN
+            l_value := 100
+        END
+        ScrollBarAnimation__u_setValue_1__hI(this, l_value)
+END m_setValue2_1__pI_rV;
+PROCEDURE (this: ScrollBarAnimation) m_getThumbDy_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_getDy_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[3])
+    RETURN 0
+END m_getThumbDy_0__p_rI;
+PROCEDURE (this: ScrollBarAnimation) m_getThumbHeight_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_getHeight_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[3])
+    RETURN 0
+END m_getThumbHeight_0__p_rI;
+PROCEDURE (this: ScrollBarAnimation) m_getValue_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_value
+    RETURN 0
+END m_getValue_0__p_rI;
+PROCEDURE (this: ScrollBarAnimation) m_setFocus_1__pZ_rV*(l_hasFocus: BOOLEAN);
+BEGIN
+        this.f_hasFocus := l_hasFocus
+END m_setFocus_1__pZ_rV;
+

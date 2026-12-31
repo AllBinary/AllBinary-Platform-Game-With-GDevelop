@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDObjectGroups extends Object*)
+TYPE
+  GDObjectGroups* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDObjectGroups__sinit: BOOLEAN
+PROCEDURE GDObjectGroups__clinit*();
+BEGIN
+    IF GDObjectGroups__sinit THEN RETURN END
+    GDObjectGroups__sinit := TRUE
+    Object__clinit()
+END GDObjectGroups__clinit;
+PROCEDURE GDObjectGroups__initFields*(this: GDObjectGroups);
+BEGIN
+END GDObjectGroups__initFields;
+PROCEDURE GDObjectGroups__init_0__p*(this: GDObjectGroups);
+BEGIN
+    Object__init_0__h(this)
+    GDObjectGroups__initFields(this)
+END GDObjectGroups__init_0__p;
+PROCEDURE GDObjectGroups__new_0__p*(): Object;
+  VAR this: GDObjectGroups
+BEGIN
+    GDObjectGroups__clinit()
+    NEW(this)
+    GDObjectGroups__init_0__p(this)
+    RETURN this
+END GDObjectGroups__new_0__p;
+

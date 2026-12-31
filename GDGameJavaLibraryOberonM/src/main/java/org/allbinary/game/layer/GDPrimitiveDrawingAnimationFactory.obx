@@ -1,0 +1,97 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDPrimitiveDrawingAnimationFactory extends Object implements AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface*)
+TYPE
+  GDPrimitiveDrawingAnimationFactory* = POINTER TO RECORD (Object)
+    f_clearBetweenFrames*: BOOLEAN
+    f_absolute*: BOOLEAN
+    f_filled*: BOOLEAN
+    f_outlineSize*: INT32
+    f_outlineColor*: INT32
+    f_fillColor*: INT32
+  END
+VAR
+  GDPrimitiveDrawingAnimationFactory__sinit: BOOLEAN
+PROCEDURE GDPrimitiveDrawingAnimationFactory__clinit*();
+BEGIN
+    IF GDPrimitiveDrawingAnimationFactory__sinit THEN RETURN END
+    GDPrimitiveDrawingAnimationFactory__sinit := TRUE
+    Object__clinit()
+END GDPrimitiveDrawingAnimationFactory__clinit;
+PROCEDURE GDPrimitiveDrawingAnimationFactory__initFields*(this: GDPrimitiveDrawingAnimationFactory);
+BEGIN
+END GDPrimitiveDrawingAnimationFactory__initFields;
+PROCEDURE GDPrimitiveDrawingAnimationFactory__init_0__p*(this: GDPrimitiveDrawingAnimationFactory);
+BEGIN
+        GDPrimitiveDrawingAnimationFactory__init_5__hZZIII(this, FALSE, TRUE, 1, 0, 16777215)
+END GDPrimitiveDrawingAnimationFactory__init_0__p;
+PROCEDURE GDPrimitiveDrawingAnimationFactory__new_0__p*(): Object;
+  VAR this: GDPrimitiveDrawingAnimationFactory
+BEGIN
+    GDPrimitiveDrawingAnimationFactory__clinit()
+    NEW(this)
+    GDPrimitiveDrawingAnimationFactory__init_0__p(this)
+    RETURN this
+END GDPrimitiveDrawingAnimationFactory__new_0__p;
+PROCEDURE GDPrimitiveDrawingAnimationFactory__init_5__pZZIII*(this: GDPrimitiveDrawingAnimationFactory; l_absolute: BOOLEAN; l_filled: BOOLEAN; l_outlineSize: INT32; l_outlineColor: INT32; l_fillColor: INT32);
+BEGIN
+        GDPrimitiveDrawingAnimationFactory__init_6__hZZIIIZ(this, l_absolute, l_filled, l_outlineSize, l_outlineColor, l_fillColor, TRUE)
+END GDPrimitiveDrawingAnimationFactory__init_5__pZZIII;
+PROCEDURE GDPrimitiveDrawingAnimationFactory__new_5__pZZIII*(l_absolute: BOOLEAN; l_filled: BOOLEAN; l_outlineSize: INT32; l_outlineColor: INT32; l_fillColor: INT32): Object;
+  VAR this: GDPrimitiveDrawingAnimationFactory
+BEGIN
+    GDPrimitiveDrawingAnimationFactory__clinit()
+    NEW(this)
+    GDPrimitiveDrawingAnimationFactory__init_5__pZZIII(this, l_absolute, l_filled, l_outlineSize, l_outlineColor, l_fillColor)
+    RETURN this
+END GDPrimitiveDrawingAnimationFactory__new_5__pZZIII;
+PROCEDURE GDPrimitiveDrawingAnimationFactory__init_6__pZZIIIZ*(this: GDPrimitiveDrawingAnimationFactory; l_absolute: BOOLEAN; l_filled: BOOLEAN; l_outlineSize: INT32; l_outlineColor: INT32; l_fillColor: INT32; l_clearBetweenFrames: BOOLEAN);
+BEGIN
+    Object__init_0__h(this)
+    GDPrimitiveDrawingAnimationFactory__initFields(this)
+        this.f_clearBetweenFrames := l_clearBetweenFrames
+        this.f_absolute := l_absolute
+        this.f_filled := l_filled
+        this.f_outlineSize := Math__s_max_2__hII(0, l_outlineSize)
+        this.f_outlineColor := l_outlineColor
+        this.f_fillColor := l_fillColor
+END GDPrimitiveDrawingAnimationFactory__init_6__pZZIIIZ;
+PROCEDURE GDPrimitiveDrawingAnimationFactory__new_6__pZZIIIZ*(l_absolute: BOOLEAN; l_filled: BOOLEAN; l_outlineSize: INT32; l_outlineColor: INT32; l_fillColor: INT32; l_clearBetweenFrames: BOOLEAN): Object;
+  VAR this: GDPrimitiveDrawingAnimationFactory
+BEGIN
+    GDPrimitiveDrawingAnimationFactory__clinit()
+    NEW(this)
+    GDPrimitiveDrawingAnimationFactory__init_6__pZZIIIZ(this, l_absolute, l_filled, l_outlineSize, l_outlineColor, l_fillColor, l_clearBetweenFrames)
+    RETURN this
+END GDPrimitiveDrawingAnimationFactory__new_6__pZZIIIZ;
+PROCEDURE (this: GDPrimitiveDrawingAnimationFactory) m_drawing_0__p_rO*(): Object;
+  VAR
+    l_drawing: Object
+BEGIN
+        l_drawing := GDPrimitiveDrawing__new_0__h()
+        jgetf_clearBetweenFrames__cGDPrimitiveDrawing(l_drawing) := this.f_clearBetweenFrames
+        jgetf_absolute__cGDPrimitiveDrawing(l_drawing) := this.f_absolute
+        jgetf_filled__cGDPrimitiveDrawing(l_drawing) := this.f_filled
+        jgetf_outlineSize__cGDPrimitiveDrawing(l_drawing) := this.f_outlineSize
+        jm_color_2__hZI__cGDPrimitiveDrawing(l_drawing, FALSE, this.f_outlineColor)
+        jm_color_2__hZI__cGDPrimitiveDrawing(l_drawing, TRUE, this.f_fillColor)
+        RETURN l_drawing
+    RETURN NIL
+END m_drawing_0__p_rO;
+PROCEDURE (this: GDPrimitiveDrawingAnimationFactory) m_getInstance_1__pI_rO*(l_instanceId: INT32): Object;
+BEGIN
+        RETURN GDPrimitiveDrawingAnimationFactory__u_drawing_0__h(this)
+    RETURN NIL
+END m_getInstance_1__pI_rO;
+(*jparams GDPrimitiveDrawingAnimationFactory__m_getInstanceAnimation_1__pO_rO Animation*)
+PROCEDURE (this: GDPrimitiveDrawingAnimationFactory) m_getInstanceAnimation_1__pO_rO*(l_animationInterface: Object): Object;
+BEGIN
+        RETURN GDPrimitiveDrawingAnimationFactory__u_drawing_0__h(this)
+    RETURN NIL
+END m_getInstanceAnimation_1__pO_rO;
+(*jparams GDPrimitiveDrawingAnimationFactory__m_setInitialScale_1__pO_rV ScaleProperties*)
+PROCEDURE (this: GDPrimitiveDrawingAnimationFactory) m_setInitialScale_1__pO_rV*(l_scaleProperties: Object);
+BEGIN
+END m_setInitialScale_1__pO_rV;
+

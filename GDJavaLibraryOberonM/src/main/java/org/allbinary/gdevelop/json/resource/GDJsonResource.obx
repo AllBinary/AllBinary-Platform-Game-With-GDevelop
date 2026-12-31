@@ -1,0 +1,37 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.resource*)
+
+(*jclass GDJsonResource extends GDResource*)
+TYPE
+  GDJsonResource* = POINTER TO RECORD (GDResource)
+    f_disablePreload*: BOOLEAN
+  END
+VAR
+  GDJsonResource__sinit: BOOLEAN
+PROCEDURE GDJsonResource__clinit*();
+BEGIN
+    IF GDJsonResource__sinit THEN RETURN END
+    GDJsonResource__sinit := TRUE
+    GDResource__clinit()
+END GDJsonResource__clinit;
+PROCEDURE GDJsonResource__initFields*(this: GDJsonResource);
+BEGIN
+END GDJsonResource__initFields;
+PROCEDURE GDJsonResource__init_2__pTO*(this: GDJsonResource; l_kind: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+BEGIN
+        GDResource__init_2__hTO(this, l_kind, l_jsonObject)
+        GDJsonResource__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_disablePreload := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_DISABLE_PRELOAD__cGDProjectStrings(l_gdProjectStrings))
+END GDJsonResource__init_2__pTO;
+PROCEDURE GDJsonResource__new_2__pTO*(l_kind: Object; l_jsonObject: Object): Object;
+  VAR this: GDJsonResource
+BEGIN
+    GDJsonResource__clinit()
+    NEW(this)
+    GDJsonResource__init_2__pTO(this, l_kind, l_jsonObject)
+    RETURN this
+END GDJsonResource__new_2__pTO;
+

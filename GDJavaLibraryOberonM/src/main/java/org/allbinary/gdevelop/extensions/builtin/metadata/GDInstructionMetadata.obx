@@ -1,0 +1,248 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.metadata*)
+
+(*jclass GDInstructionMetadata extends Object*)
+TYPE
+  GDInstructionMetadata* = POINTER TO RECORD (Object)
+    f_parameterFactory*: Object
+    f_commonSeps*: Object
+    f_stringUtil*: Object
+    f_name*: Object
+    f_fullname*: Object
+    f_description*: Object
+    f_sentence*: Object
+    f_group*: Object
+    f_icon*: Object
+    f_smallIcon*: Object
+    f_extensionNamespace*: Object
+    f_helpPath*: Object
+    f_canHaveSubInstructions*: BOOLEAN
+    f_isPrivate*: BOOLEAN
+    f_objectInstruction*: BOOLEAN
+    f_behaviorInstruction*: BOOLEAN
+    f_codeExtraInformation*: Object
+    f_parameterList*: Object
+    f_hidden*: BOOLEAN
+    f_usageComplexity*: INT32
+  END
+VAR
+  GDInstructionMetadata__sinit: BOOLEAN
+  GDInstructionMetadata__sv__PARAM*: Object
+  GDInstructionMetadata__sv__OF_PARAM0_*: Object
+PROCEDURE GDInstructionMetadata__sget__PARAM*(): Object; BEGIN GDInstructionMetadata__clinit(); RETURN GDInstructionMetadata__sv__PARAM END GDInstructionMetadata__sget__PARAM;
+PROCEDURE GDInstructionMetadata__sset__PARAM*(v: Object): Object; BEGIN GDInstructionMetadata__clinit(); GDInstructionMetadata__sv__PARAM := v; RETURN v END GDInstructionMetadata__sset__PARAM;
+PROCEDURE GDInstructionMetadata__sget__OF_PARAM0_*(): Object; BEGIN GDInstructionMetadata__clinit(); RETURN GDInstructionMetadata__sv__OF_PARAM0_ END GDInstructionMetadata__sget__OF_PARAM0_;
+PROCEDURE GDInstructionMetadata__sset__OF_PARAM0_*(v: Object): Object; BEGIN GDInstructionMetadata__clinit(); GDInstructionMetadata__sv__OF_PARAM0_ := v; RETURN v END GDInstructionMetadata__sset__OF_PARAM0_;
+PROCEDURE GDInstructionMetadata__clinit*();
+BEGIN
+    IF GDInstructionMetadata__sinit THEN RETURN END
+    GDInstructionMetadata__sinit := TRUE
+    Object__clinit()
+    GDInstructionMetadata__sv__PARAM := jr_str("_PARAM")
+    GDInstructionMetadata__sv__OF_PARAM0_ := jr_str(" of _PARAM0_ ")
+END GDInstructionMetadata__clinit;
+PROCEDURE GDInstructionMetadata__initFields*(this: GDInstructionMetadata);
+BEGIN
+    this.f_parameterFactory := GDParameterFactory__s_getInstance_0__h()
+    this.f_commonSeps := CommonSeps__s_getInstance_0__h()
+    this.f_stringUtil := StringUtil__s_getInstance_0__h()
+    this.f_codeExtraInformation := GDExtraInformation__new_0__h()
+    this.f_parameterList := BasicArrayListD__new_0__h()
+    this.f_usageComplexity := 5
+END GDInstructionMetadata__initFields;
+PROCEDURE GDInstructionMetadata__init_8__pTTTTTTTT*(this: GDInstructionMetadata; l_extensionNamespace: Object; l_name: Object; l_fullname: Object; l_description: Object; l_sentence: Object; l_group: Object; l_icon: Object; l_smallIcon: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDInstructionMetadata__initFields(this)
+        this.f_extensionNamespace := l_extensionNamespace
+        this.f_name := l_name
+        this.f_fullname := l_fullname
+        this.f_description := l_description
+        this.f_sentence := l_sentence
+        this.f_group := l_group
+        this.f_icon := l_icon
+        this.f_smallIcon := l_smallIcon
+        this.f_helpPath := jgetf_EMPTY_STRING__cStringUtil(this.f_stringUtil)
+        this.f_canHaveSubInstructions := FALSE
+        this.f_hidden := FALSE
+        this.f_isPrivate := FALSE
+        this.f_objectInstruction := FALSE
+        this.f_behaviorInstruction := FALSE
+END GDInstructionMetadata__init_8__pTTTTTTTT;
+PROCEDURE GDInstructionMetadata__new_8__pTTTTTTTT*(l_extensionNamespace: Object; l_name: Object; l_fullname: Object; l_description: Object; l_sentence: Object; l_group: Object; l_icon: Object; l_smallIcon: Object): Object;
+  VAR this: GDInstructionMetadata
+BEGIN
+    GDInstructionMetadata__clinit()
+    NEW(this)
+    GDInstructionMetadata__init_8__pTTTTTTTT(this, l_extensionNamespace, l_name, l_fullname, l_description, l_sentence, l_group, l_icon, l_smallIcon)
+    RETURN this
+END GDInstructionMetadata__new_8__pTTTTTTTT;
+(*jparams GDInstructionMetadata__m_addParameter_4__pTTTZ_rO String,String,String,_*)
+PROCEDURE (this: GDInstructionMetadata) m_addParameter_4__pTTTZ_rO*(l_type: Object; l_description: Object; l_optionalObjectType: Object; l_parameterIsOptional: BOOLEAN): Object;
+  VAR
+    l_supplementaryInformation: Object
+    l_parameterMetadata: Object
+  PROCEDURE jif_N68406(): Object;
+  BEGIN
+    IF ((jm_isObject_1__hT__cGDParameterFactory(this.f_parameterFactory, l_type) OR jm_isBehavior_1__hT__cGDParameterFactory(this.f_parameterFactory, l_type))) THEN RETURN (jif_N68489()) ELSE RETURN l_optionalObjectType END
+  END jif_N68406;
+  PROCEDURE jif_N68489(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(l_optionalObjectType) THEN RETURN jgetf_EMPTY_STRING__cStringUtil(this.f_stringUtil) ELSE RETURN jr_concat(this.f_extensionNamespace, l_optionalObjectType) END
+  END jif_N68489;
+BEGIN
+        l_supplementaryInformation := jif_N68406()
+        l_parameterMetadata := GDParameterMetadata__new_5__hTTZTZ(l_type, l_supplementaryInformation, l_parameterIsOptional, l_description, FALSE)
+        jm_add_1__hO__cBasicArrayList(this.f_parameterList, l_parameterMetadata)
+        RETURN this
+    RETURN NIL
+END m_addParameter_4__pTTTZ_rO;
+(*jparams GDInstructionMetadata__m_addCodeOnlyParameter_2__pTT_rO String,String*)
+PROCEDURE (this: GDInstructionMetadata) m_addCodeOnlyParameter_2__pTT_rO*(l_type: Object; l_supplementaryInformation: Object): Object;
+  VAR
+    l_parameterMetadata: Object
+BEGIN
+        l_parameterMetadata := GDParameterMetadata__new_5__hTTZTZ(l_type, l_supplementaryInformation, FALSE, jgetf_EMPTY_STRING__cStringUtil(this.f_stringUtil), FALSE)
+        jm_add_1__hO__cBasicArrayList(this.f_parameterList, l_parameterMetadata)
+        RETURN this
+    RETURN NIL
+END m_addCodeOnlyParameter_2__pTT_rO;
+(*jparams GDInstructionMetadata__m_useStandardRelationalOperatorParameters_1__pT_rO String*)
+PROCEDURE (this: GDInstructionMetadata) m_useStandardRelationalOperatorParameters_1__pT_rO*(l_type: Object): Object;
+  VAR
+    l_operatorParamIndex: INT32
+    l_valueParamIndex: INT32
+    l_stringBuilder: Object
+  PROCEDURE jif_N69153(): Object;
+  BEGIN
+    IF (l_type = jgetf_NUMBER__cGDParameterFactory(this.f_parameterFactory)) THEN RETURN jgetf_EXPRESSION__cGDParameterFactory(this.f_parameterFactory) ELSE RETURN l_type END
+  END jif_N69153;
+BEGIN
+        jm_setManipulatedType_1__hT__cGDExtraInformation(this.f_codeExtraInformation, l_type)
+        GDInstructionMetadata__u_addParameter_4__hTTTZ(this, jgetf_RELATIONAL_OPERATOR__cGDParameterFactory(this.f_parameterFactory), jr_str("Sign of the test"), jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), FALSE)
+        GDInstructionMetadata__u_addParameter_4__hTTTZ(this, jif_N69153(), jr_str("Value to compare"), jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), FALSE)
+        l_operatorParamIndex := (jm_size_0__h__cBasicArrayList(this.f_parameterList) - 2)
+        l_valueParamIndex := (jm_size_0__h__cBasicArrayList(this.f_parameterList) - 1)
+        IF (this.f_objectInstruction OR this.f_behaviorInstruction) THEN
+            l_stringBuilder := StringBuilder__new_0__h()
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, this.f_sentence)
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, GDInstructionMetadata__sget__OF_PARAM0_())
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, GDInstructionMetadata__sget__PARAM())
+            jm_append_1__hI__cStringBuilder(l_stringBuilder, l_operatorParamIndex)
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_UNDERSCORE__cCommonSeps(this.f_commonSeps))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_SPACE__cCommonSeps(this.f_commonSeps))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, GDInstructionMetadata__sget__PARAM())
+            jm_append_1__hI__cStringBuilder(l_stringBuilder, l_valueParamIndex)
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_UNDERSCORE__cCommonSeps(this.f_commonSeps))
+            this.f_sentence := jm_toString_0__h__cStringBuilder(l_stringBuilder)
+        ELSE
+            l_stringBuilder := StringBuilder__new_0__h()
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, this.f_sentence)
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_SPACE__cCommonSeps(this.f_commonSeps))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, GDInstructionMetadata__sget__PARAM())
+            jm_append_1__hI__cStringBuilder(l_stringBuilder, l_operatorParamIndex)
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_UNDERSCORE__cCommonSeps(this.f_commonSeps))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_SPACE__cCommonSeps(this.f_commonSeps))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, GDInstructionMetadata__sget__PARAM())
+            jm_append_1__hI__cStringBuilder(l_stringBuilder, l_valueParamIndex)
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_UNDERSCORE__cCommonSeps(this.f_commonSeps))
+            this.f_sentence := jm_toString_0__h__cStringBuilder(l_stringBuilder)
+        END
+        RETURN this
+    RETURN NIL
+END m_useStandardRelationalOperatorParameters_1__pT_rO;
+(*jparams GDInstructionMetadata__m_setParameterLongDescription_1__pT_rO String*)
+PROCEDURE (this: GDInstructionMetadata) m_setParameterLongDescription_1__pT_rO*(l_longDescription: Object): Object;
+  VAR
+    l_gdParameterMetadata: Object
+BEGIN
+        IF (jm_size_0__h__cBasicArrayList(this.f_parameterList) > 0) THEN
+            l_gdParameterMetadata := jcast_GDParameterMetadata(jm_get_1__hI__cBasicArrayList(this.f_parameterList, (jm_size_0__h__cBasicArrayList(this.f_parameterList) - 1)))
+            jm_setLongDescription_1__hT__cGDParameterMetadata(l_gdParameterMetadata, l_longDescription)
+        END
+        RETURN this
+    RETURN NIL
+END m_setParameterLongDescription_1__pT_rO;
+(*jparams GDInstructionMetadata__m_setDefaultValue_1__pT_rO String*)
+PROCEDURE (this: GDInstructionMetadata) m_setDefaultValue_1__pT_rO*(l_defaultValue: Object): Object;
+  VAR
+    l_gdParameterMetadata: Object
+BEGIN
+        IF (jm_size_0__h__cBasicArrayList(this.f_parameterList) > 0) THEN
+            l_gdParameterMetadata := jcast_GDParameterMetadata(jm_get_1__hI__cBasicArrayList(this.f_parameterList, (jm_size_0__h__cBasicArrayList(this.f_parameterList) - 1)))
+            jm_setDefaultValue_1__hT__cGDParameterMetadata(l_gdParameterMetadata, l_defaultValue)
+        END
+        RETURN this
+    RETURN NIL
+END m_setDefaultValue_1__pT_rO;
+PROCEDURE (this: GDInstructionMetadata) m_setHidden_0__p_rO*(): Object;
+BEGIN
+        this.f_hidden := TRUE
+        RETURN this
+    RETURN NIL
+END m_setHidden_0__p_rO;
+(*jparams GDInstructionMetadata__m_useStandardOperatorParameters_1__pT_rO String*)
+PROCEDURE (this: GDInstructionMetadata) m_useStandardOperatorParameters_1__pT_rO*(l_type: Object): Object;
+  VAR
+    l_operatorParamIndex: INT32
+    l_valueParamIndex: INT32
+    l_stringBuilder: Object
+  PROCEDURE jif_N70960(): Object;
+  BEGIN
+    IF (l_type = jgetf_NUMBER__cGDParameterFactory(this.f_parameterFactory)) THEN RETURN jgetf_EXPRESSION__cGDParameterFactory(this.f_parameterFactory) ELSE RETURN l_type END
+  END jif_N70960;
+BEGIN
+        jm_setManipulatedType_1__hT__cGDExtraInformation(this.f_codeExtraInformation, l_type)
+        GDInstructionMetadata__u_addParameter_4__hTTTZ(this, jgetf_OPERATOR__cGDParameterFactory(this.f_parameterFactory), jr_str("Modification's sign"), jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), FALSE)
+        GDInstructionMetadata__u_addParameter_4__hTTTZ(this, jif_N70960(), jr_str("Value"), jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), FALSE)
+        l_operatorParamIndex := (jm_size_0__h__cBasicArrayList(this.f_parameterList) - 2)
+        l_valueParamIndex := (jm_size_0__h__cBasicArrayList(this.f_parameterList) - 1)
+        IF (this.f_objectInstruction OR this.f_behaviorInstruction) THEN
+            l_stringBuilder := StringBuilder__new_0__h()
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jr_str("Change "))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, this.f_sentence)
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jr_str(" of _PARAM0_: "))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, GDInstructionMetadata__sget__PARAM())
+            jm_append_1__hI__cStringBuilder(l_stringBuilder, l_operatorParamIndex)
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_UNDERSCORE__cCommonSeps(this.f_commonSeps))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_SPACE__cCommonSeps(this.f_commonSeps))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, GDInstructionMetadata__sget__PARAM())
+            jm_append_1__hI__cStringBuilder(l_stringBuilder, l_valueParamIndex)
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_UNDERSCORE__cCommonSeps(this.f_commonSeps))
+            this.f_sentence := jm_toString_0__h__cStringBuilder(l_stringBuilder)
+        ELSE
+            l_stringBuilder := StringBuilder__new_0__h()
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jr_str("Change "))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, this.f_sentence)
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jr_str(": "))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, GDInstructionMetadata__sget__PARAM())
+            jm_append_1__hI__cStringBuilder(l_stringBuilder, l_operatorParamIndex)
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_UNDERSCORE__cCommonSeps(this.f_commonSeps))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_SPACE__cCommonSeps(this.f_commonSeps))
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, GDInstructionMetadata__sget__PARAM())
+            jm_append_1__hI__cStringBuilder(l_stringBuilder, l_valueParamIndex)
+            jm_append_1__hT__cStringBuilder(l_stringBuilder, jgetf_UNDERSCORE__cCommonSeps(this.f_commonSeps))
+            this.f_sentence := jm_toString_0__h__cStringBuilder(l_stringBuilder)
+        END
+        RETURN this
+    RETURN NIL
+END m_useStandardOperatorParameters_1__pT_rO;
+PROCEDURE (this: GDInstructionMetadata) m_markAsSimple_0__p_rO*(): Object;
+BEGIN
+        this.f_usageComplexity := 2
+        RETURN this
+    RETURN NIL
+END m_markAsSimple_0__p_rO;
+PROCEDURE (this: GDInstructionMetadata) m_markAsAdvanced_0__p_rO*(): Object;
+BEGIN
+        this.f_usageComplexity := 7
+        RETURN this
+    RETURN NIL
+END m_markAsAdvanced_0__p_rO;
+PROCEDURE (this: GDInstructionMetadata) m_markAsComplex_0__p_rO*(): Object;
+BEGIN
+        this.f_usageComplexity := 9
+        RETURN this
+    RETURN NIL
+END m_markAsComplex_0__p_rO;
+

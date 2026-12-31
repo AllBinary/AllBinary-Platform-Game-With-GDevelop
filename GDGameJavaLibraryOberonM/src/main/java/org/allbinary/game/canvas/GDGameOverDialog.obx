@@ -1,0 +1,120 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDGameOverDialog extends Object*)
+TYPE
+  GDGameOverDialog* = POINTER TO RECORD (Object)
+    f_header*: Object
+    f_highScore*: Object
+    f_retry*: Object
+    f_maximum*: INT32
+    f_bounds*: JIntArray
+    f_ready*: BOOLEAN
+    f_scoreLabel*: Object
+    f_challenge*: Object
+  END
+VAR
+  GDGameOverDialog__sinit: BOOLEAN
+  GDGameOverDialog__sv_EMPTY*: Object
+PROCEDURE GDGameOverDialog__sget_EMPTY*(): Object; BEGIN GDGameOverDialog__clinit(); RETURN GDGameOverDialog__sv_EMPTY END GDGameOverDialog__sget_EMPTY;
+PROCEDURE GDGameOverDialog__sset_EMPTY*(v: Object): Object; BEGIN GDGameOverDialog__clinit(); GDGameOverDialog__sv_EMPTY := v; RETURN v END GDGameOverDialog__sset_EMPTY;
+PROCEDURE GDGameOverDialog__clinit*();
+BEGIN
+    IF GDGameOverDialog__sinit THEN RETURN END
+    GDGameOverDialog__sinit := TRUE
+    Object__clinit()
+    GDGameOverDialog__sv_EMPTY := GDGameOverDialog__new_5__hTTTIAI(jr_str(""), jr_str(""), jr_str(""), 0, jr_newIntArray(0))
+END GDGameOverDialog__clinit;
+PROCEDURE GDGameOverDialog__initFields*(this: GDGameOverDialog);
+BEGIN
+    this.f_scoreLabel := jr_str("")
+    this.f_challenge := jr_str("")
+END GDGameOverDialog__initFields;
+PROCEDURE GDGameOverDialog__init_5__pTTTIAI*(this: GDGameOverDialog; l_header: Object; l_highScore: Object; l_retry: Object; l_maximum: INT32; l_bounds: JIntArray);
+BEGIN
+    Object__init_0__h(this)
+    GDGameOverDialog__initFields(this)
+        this.f_header := l_header
+        this.f_highScore := l_highScore
+        this.f_retry := l_retry
+        this.f_maximum := l_maximum
+        this.f_bounds := l_bounds
+END GDGameOverDialog__init_5__pTTTIAI;
+PROCEDURE GDGameOverDialog__new_5__pTTTIAI*(l_header: Object; l_highScore: Object; l_retry: Object; l_maximum: INT32; l_bounds: JIntArray): Object;
+  VAR this: GDGameOverDialog
+BEGIN
+    GDGameOverDialog__clinit()
+    NEW(this)
+    GDGameOverDialog__init_5__pTTTIAI(this, l_header, l_highScore, l_retry, l_maximum, l_bounds)
+    RETURN this
+END GDGameOverDialog__new_5__pTTTIAI;
+PROCEDURE (this: GDGameOverDialog) m_reset_0__p_rV*();
+BEGIN
+        this.f_ready := FALSE
+END m_reset_0__p_rV;
+PROCEDURE (this: GDGameOverDialog) m_setScore_1__pI_rV*(l_score: INT32);
+  PROCEDURE jif_N87620(): Object;
+  BEGIN
+    IF (l_score < this.f_maximum) THEN RETURN jr_concat(jr_concat(jr_str("Can you get "), jr_strI(this.f_maximum)), jr_str(" points?")) ELSE RETURN this.f_highScore END
+  END jif_N87620;
+BEGIN
+        this.f_scoreLabel := jr_concat(jr_concat(jr_str("You got "), jr_strI(l_score)), jr_str(" points!"))
+        this.f_challenge := jif_N87620()
+        this.f_ready := TRUE
+END m_setScore_1__pI_rV;
+(*jparams GDGameOverDialog__m_retryClicked_2__pOO_rZ GDInstructionState,GDGameLayer*)
+PROCEDURE (this: GDGameOverDialog) m_retryClicked_2__pOO_rZ*(l_state: Object; l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN ((this.f_ready & jm_isVisible_0__h__cGDGameLayer(l_layer)) & (jm_titleHit_2__hOAI__cGDInstructionState(l_state, l_layer, this.f_bounds) = 0))
+    RETURN FALSE
+END m_retryClicked_2__pOO_rZ;
+(*jparams GDGameOverDialog__m_paint_5__pOIIII_rV Graphics,_,_,_,_*)
+PROCEDURE (this: GDGameOverDialog) m_paint_5__pOIIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_width: INT32; l_height: INT32);
+  VAR
+    l_font: Object
+    l_color: INT32
+    l_center: INT32
+    l_left: INT32
+    l_top: INT32
+    l_w: INT32
+    l_h: INT32
+    jres_N88149: JAny
+    jexc_N88149: Object
+    jtbrk_N88149: BOOLEAN
+    jtcont_N88149: BOOLEAN
+  PROCEDURE jtry_N88149();
+  BEGIN
+            l_center := (l_x + jr_idiv(l_width, 2))
+            GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_x, l_y, l_width, l_height, 2105659)
+            jm_setFont_1__hO__cGraphics(l_graphics, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), Math__s_max_2__hII(12, jr_idiv(l_height, 11))))
+            GDSettingsDialog__s_center_4__hOTII(l_graphics, this.f_header, l_center, (l_y + jr_idiv(l_height, 4)))
+            jm_setFont_1__hO__cGraphics(l_graphics, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_PLAIN(), Math__s_max_2__hII(10, jr_idiv(l_height, 16))))
+            GDSettingsDialog__s_center_4__hOTII(l_graphics, this.f_scoreLabel, l_center, (l_y + jr_idiv((l_height * 2), 5)))
+            GDSettingsDialog__s_center_4__hOTII(l_graphics, this.f_challenge, l_center, (l_y + jr_idiv((l_height * 3), 5)))
+            l_left := (l_x + jr_idiv((this.f_bounds.a[2] * l_width), this.f_bounds.a[0]))
+            l_top := (l_y + jr_idiv((this.f_bounds.a[3] * l_height), this.f_bounds.a[1]))
+            l_w := jr_idiv((this.f_bounds.a[4] * l_width), this.f_bounds.a[0])
+            l_h := jr_idiv((this.f_bounds.a[5] * l_height), this.f_bounds.a[1])
+            GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_left, l_top, l_w, l_h, 7879362)
+            GDSettingsDialog__s_center_4__hOTII(l_graphics, this.f_retry, (l_left + jr_idiv(l_w, 2)), (l_top + jr_idiv(l_h, 2)))
+  END jtry_N88149;
+BEGIN
+        IF (((((~this.f_ready) OR (l_width <= 0)) OR (l_height <= 0)) OR (this.f_bounds.a[0] <= 0)) OR (this.f_bounds.a[1] <= 0)) THEN
+            RETURN
+        END
+        l_font := jm_getFont_0__h__cGraphics(l_graphics)
+        l_color := jm_getColor_0__h__cGraphics(l_graphics)
+        jtbrk_N88149 := FALSE; jtcont_N88149 := FALSE; jres_N88149 := NIL
+        PCALL(jres_N88149, jtry_N88149)
+        IF jres_N88149 # NIL THEN
+            jexc_N88149 := jr_excObj(jres_N88149)
+            IF TRUE THEN
+            jm_setFont_1__hO__cGraphics(l_graphics, l_font)
+            jm_setColor_1__hI__cGraphics(l_graphics, l_color)
+                RAISE(jres_N88149)
+            END
+        END
+            jm_setFont_1__hO__cGraphics(l_graphics, l_font)
+            jm_setColor_1__hI__cGraphics(l_graphics, l_color)
+END m_paint_5__pOIIII_rV;
+

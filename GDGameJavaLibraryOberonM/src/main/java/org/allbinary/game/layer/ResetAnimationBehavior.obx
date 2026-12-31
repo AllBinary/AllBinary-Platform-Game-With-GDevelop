@@ -1,0 +1,46 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass ResetAnimationBehavior extends Object*)
+TYPE
+  ResetAnimationBehavior* = POINTER TO RECORD (Object)
+  END
+VAR
+  ResetAnimationBehavior__sinit: BOOLEAN
+  ResetAnimationBehavior__sv_instance*: Object
+PROCEDURE ResetAnimationBehavior__sget_instance*(): Object; BEGIN ResetAnimationBehavior__clinit(); RETURN ResetAnimationBehavior__sv_instance END ResetAnimationBehavior__sget_instance;
+PROCEDURE ResetAnimationBehavior__sset_instance*(v: Object): Object; BEGIN ResetAnimationBehavior__clinit(); ResetAnimationBehavior__sv_instance := v; RETURN v END ResetAnimationBehavior__sset_instance;
+PROCEDURE ResetAnimationBehavior__clinit*();
+BEGIN
+    IF ResetAnimationBehavior__sinit THEN RETURN END
+    ResetAnimationBehavior__sinit := TRUE
+    Object__clinit()
+    ResetAnimationBehavior__sv_instance := ResetAnimationBehavior__new_0__h()
+END ResetAnimationBehavior__clinit;
+PROCEDURE ResetAnimationBehavior__initFields*(this: ResetAnimationBehavior);
+BEGIN
+END ResetAnimationBehavior__initFields;
+PROCEDURE ResetAnimationBehavior__init_0__p*(this: ResetAnimationBehavior);
+BEGIN
+    Object__init_0__h(this)
+    ResetAnimationBehavior__initFields(this)
+END ResetAnimationBehavior__init_0__p;
+PROCEDURE ResetAnimationBehavior__new_0__p*(): Object;
+  VAR this: ResetAnimationBehavior
+BEGIN
+    ResetAnimationBehavior__clinit()
+    NEW(this)
+    ResetAnimationBehavior__init_0__p(this)
+    RETURN this
+END ResetAnimationBehavior__new_0__p;
+PROCEDURE ResetAnimationBehavior__s_getInstance_0__p*(): Object;
+BEGIN
+    ResetAnimationBehavior__clinit()
+        RETURN ResetAnimationBehavior__sget_instance()
+    RETURN NIL
+END ResetAnimationBehavior__s_getInstance_0__p;
+PROCEDURE (this: ResetAnimationBehavior) m_resetAnimation_2__pAOI_rV*(l_indexedAnimationInterfaceArray: JObjArray; l_animationIndex: INT32);
+BEGIN
+        jm_setFrame_1__hI__cIndexedAnimation(l_indexedAnimationInterfaceArray.a[l_animationIndex], 0)
+END m_resetAnimation_2__pAOI_rV;
+

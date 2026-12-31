@@ -1,0 +1,48 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDGameLayerStrings extends Object*)
+TYPE
+  GDGameLayerStrings* = POINTER TO RECORD (Object)
+    f_ADD_FORCE_AL*: Object
+    f_LENGTH*: Object
+    f_MULTIPLE_TIMES*: Object
+  END
+VAR
+  GDGameLayerStrings__sinit: BOOLEAN
+  GDGameLayerStrings__sv_instance*: Object
+PROCEDURE GDGameLayerStrings__sget_instance*(): Object; BEGIN GDGameLayerStrings__clinit(); RETURN GDGameLayerStrings__sv_instance END GDGameLayerStrings__sget_instance;
+PROCEDURE GDGameLayerStrings__sset_instance*(v: Object): Object; BEGIN GDGameLayerStrings__clinit(); GDGameLayerStrings__sv_instance := v; RETURN v END GDGameLayerStrings__sset_instance;
+PROCEDURE GDGameLayerStrings__clinit*();
+BEGIN
+    IF GDGameLayerStrings__sinit THEN RETURN END
+    GDGameLayerStrings__sinit := TRUE
+    Object__clinit()
+    GDGameLayerStrings__sv_instance := GDGameLayerStrings__new_0__h()
+END GDGameLayerStrings__clinit;
+PROCEDURE GDGameLayerStrings__initFields*(this: GDGameLayerStrings);
+BEGIN
+    this.f_ADD_FORCE_AL := jr_str("AddForceUsingPolarCoordinates")
+    this.f_LENGTH := jr_str("length: ")
+    this.f_MULTIPLE_TIMES := jr_str("Attempting to add to cache more than 1 time: ")
+END GDGameLayerStrings__initFields;
+PROCEDURE GDGameLayerStrings__init_0__p*(this: GDGameLayerStrings);
+BEGIN
+    Object__init_0__h(this)
+    GDGameLayerStrings__initFields(this)
+END GDGameLayerStrings__init_0__p;
+PROCEDURE GDGameLayerStrings__new_0__p*(): Object;
+  VAR this: GDGameLayerStrings
+BEGIN
+    GDGameLayerStrings__clinit()
+    NEW(this)
+    GDGameLayerStrings__init_0__p(this)
+    RETURN this
+END GDGameLayerStrings__new_0__p;
+PROCEDURE GDGameLayerStrings__s_getInstance_0__p*(): Object;
+BEGIN
+    GDGameLayerStrings__clinit()
+        RETURN GDGameLayerStrings__sget_instance()
+    RETURN NIL
+END GDGameLayerStrings__s_getInstance_0__p;
+

@@ -1,0 +1,47 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDIndividualAnimationBehaviorFactory extends GDAnimationBehaviorBaseFactory*)
+TYPE
+  GDIndividualAnimationBehaviorFactory* = POINTER TO RECORD (GDAnimationBehaviorBaseFactory)
+  END
+VAR
+  GDIndividualAnimationBehaviorFactory__sinit: BOOLEAN
+  GDIndividualAnimationBehaviorFactory__sv_instance*: Object
+PROCEDURE GDIndividualAnimationBehaviorFactory__sget_instance*(): Object; BEGIN GDIndividualAnimationBehaviorFactory__clinit(); RETURN GDIndividualAnimationBehaviorFactory__sv_instance END GDIndividualAnimationBehaviorFactory__sget_instance;
+PROCEDURE GDIndividualAnimationBehaviorFactory__sset_instance*(v: Object): Object; BEGIN GDIndividualAnimationBehaviorFactory__clinit(); GDIndividualAnimationBehaviorFactory__sv_instance := v; RETURN v END GDIndividualAnimationBehaviorFactory__sset_instance;
+PROCEDURE GDIndividualAnimationBehaviorFactory__clinit*();
+BEGIN
+    IF GDIndividualAnimationBehaviorFactory__sinit THEN RETURN END
+    GDIndividualAnimationBehaviorFactory__sinit := TRUE
+    GDAnimationBehaviorBaseFactory__clinit()
+    GDIndividualAnimationBehaviorFactory__sv_instance := GDIndividualAnimationBehaviorFactory__new_0__h()
+END GDIndividualAnimationBehaviorFactory__clinit;
+PROCEDURE GDIndividualAnimationBehaviorFactory__initFields*(this: GDIndividualAnimationBehaviorFactory);
+BEGIN
+END GDIndividualAnimationBehaviorFactory__initFields;
+PROCEDURE GDIndividualAnimationBehaviorFactory__init_0__p*(this: GDIndividualAnimationBehaviorFactory);
+BEGIN
+    GDAnimationBehaviorBaseFactory__init_0__h(this)
+    GDIndividualAnimationBehaviorFactory__initFields(this)
+END GDIndividualAnimationBehaviorFactory__init_0__p;
+PROCEDURE GDIndividualAnimationBehaviorFactory__new_0__p*(): Object;
+  VAR this: GDIndividualAnimationBehaviorFactory
+BEGIN
+    GDIndividualAnimationBehaviorFactory__clinit()
+    NEW(this)
+    GDIndividualAnimationBehaviorFactory__init_0__p(this)
+    RETURN this
+END GDIndividualAnimationBehaviorFactory__new_0__p;
+PROCEDURE GDIndividualAnimationBehaviorFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDIndividualAnimationBehaviorFactory__clinit()
+        RETURN GDIndividualAnimationBehaviorFactory__sget_instance()
+    RETURN NIL
+END GDIndividualAnimationBehaviorFactory__s_getInstance_0__p;
+PROCEDURE (this: GDIndividualAnimationBehaviorFactory) m_create_0__p_rO*(): Object;
+BEGIN
+        RETURN GDIndividualAnimationBehavior__new_0__h()
+    RETURN NIL
+END m_create_0__p_rO;
+

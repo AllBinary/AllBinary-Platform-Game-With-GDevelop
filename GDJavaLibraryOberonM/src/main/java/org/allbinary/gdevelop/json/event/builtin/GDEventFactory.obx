@@ -1,0 +1,76 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event.builtin*)
+
+(*jclass GDEventFactory extends Object*)
+TYPE
+  GDEventFactory* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDEventFactory__sinit: BOOLEAN
+  GDEventFactory__sv_instance*: Object
+PROCEDURE GDEventFactory__sget_instance*(): Object; BEGIN GDEventFactory__clinit(); RETURN GDEventFactory__sv_instance END GDEventFactory__sget_instance;
+PROCEDURE GDEventFactory__sset_instance*(v: Object): Object; BEGIN GDEventFactory__clinit(); GDEventFactory__sv_instance := v; RETURN v END GDEventFactory__sset_instance;
+PROCEDURE GDEventFactory__clinit*();
+BEGIN
+    IF GDEventFactory__sinit THEN RETURN END
+    GDEventFactory__sinit := TRUE
+    Object__clinit()
+    GDEventFactory__sv_instance := GDEventFactory__new_0__h()
+END GDEventFactory__clinit;
+PROCEDURE GDEventFactory__initFields*(this: GDEventFactory);
+BEGIN
+END GDEventFactory__initFields;
+PROCEDURE GDEventFactory__init_0__p*(this: GDEventFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDEventFactory__initFields(this)
+END GDEventFactory__init_0__p;
+PROCEDURE GDEventFactory__new_0__p*(): Object;
+  VAR this: GDEventFactory
+BEGIN
+    GDEventFactory__clinit()
+    NEW(this)
+    GDEventFactory__init_0__p(this)
+    RETURN this
+END GDEventFactory__new_0__p;
+PROCEDURE GDEventFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDEventFactory__clinit()
+        RETURN GDEventFactory__sget_instance()
+    RETURN NIL
+END GDEventFactory__s_getInstance_0__p;
+(*jparams GDEventFactory__m_create_1__pO_rO JSONObject*)
+PROCEDURE (this: GDEventFactory) m_create_1__pO_rO*(l_jsonObject: Object): Object;
+  VAR
+    l_gdProjectStrings: Object
+    l_eventTypeFactory: Object
+    l_type: Object
+BEGIN
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        l_eventTypeFactory := GDEventTypeFactory__s_getInstance_0__h()
+        l_type := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_TYPE__cGDProjectStrings(l_gdProjectStrings))
+        IF jm_equals_1__hT__cString(jr_str("BuiltinCommonInstructions::JsCode"), l_type) THEN
+            RETURN GDEvent__new_2__hTO(l_type, l_jsonObject)
+        END
+        l_type := jm_get_1__hT__cGDEventTypeFactory(l_eventTypeFactory, l_type)
+        IF (l_type = jgetf_COMMENT__cGDEventTypeFactory(l_eventTypeFactory)) THEN
+            RETURN GDCommentEvent__new_2__hTO(l_type, l_jsonObject)
+        ELSIF (l_type = jgetf_FOR_EACH__cGDEventTypeFactory(l_eventTypeFactory)) THEN
+            RETURN GDForEachEvent__new_2__hTO(l_type, l_jsonObject)
+        ELSIF (l_type = jgetf_FOR_EACH_CHILD__cGDEventTypeFactory(l_eventTypeFactory)) THEN
+            RETURN GDForEachChildVariableEvent__new_2__hTO(l_type, l_jsonObject)
+        ELSIF (l_type = jgetf_GROUP__cGDEventTypeFactory(l_eventTypeFactory)) THEN
+            RETURN GDGroupEvent__new_2__hTO(l_type, l_jsonObject)
+        ELSIF (l_type = jgetf_LINK__cGDEventTypeFactory(l_eventTypeFactory)) THEN
+            RETURN GDLinkEvent__new_2__hTO(l_type, l_jsonObject)
+        ELSIF (l_type = jgetf_REPEAT__cGDEventTypeFactory(l_eventTypeFactory)) THEN
+            RETURN GDRepeatEvent__new_2__hTO(l_type, l_jsonObject)
+        ELSIF (l_type = jgetf_STANDARD__cGDEventTypeFactory(l_eventTypeFactory)) THEN
+            RETURN GDStandardEvent__new_2__hTO(l_type, l_jsonObject)
+        ELSIF (l_type = jgetf_WHILE__cGDEventTypeFactory(l_eventTypeFactory)) THEN
+            RETURN GDWhileEvent__new_2__hTO(l_type, l_jsonObject)
+        END
+        RETURN GDEvent__sget_NULL_GDEVENT()
+    RETURN NIL
+END m_create_1__pO_rO;
+

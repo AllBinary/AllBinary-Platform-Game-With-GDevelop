@@ -69,7 +69,7 @@ public class GDLanguageFactory {
     public final GDLanguage RACKET = new GDLanguage(this.commonDataFileStrings.RACKET, this.commonDataFileStrings.RKT_SHORT_NAME, this.commonDataFileStrings._RKT, NO_ALIASES, new String[] {}, "Racket");
     public final GDLanguage SCHEME = new GDLanguage(this.commonDataFileStrings.SCHEME, this.commonDataFileStrings.SCM_SHORT_NAME, this.commonDataFileStrings._SCM, NO_ALIASES);
     public final GDLanguage ACTIONSCRIPT = new GDLanguage(this.commonDataFileStrings.ACTIONSCRIPT, this.commonDataFileStrings.AS_SHORT_NAME, this.commonDataFileStrings._AS, NO_ALIASES);
-    public final GDLanguage OBERON_PLUS = new GDLanguage(this.commonDataFileStrings.OBERON_PLUS, this.commonDataFileStrings.OBX_SHORT_NAME, this.commonDataFileStrings._OBX, new String[] {this.commonDataFileStrings.OBERON, this.commonDataFileStrings.OBERON_PLUS_ALIAS});
+    public final GDLanguage OBERON_PLUS = new GDLanguage(this.commonDataFileStrings.OBERON_PLUS, this.commonDataFileStrings.OBX_SHORT_NAME, this.commonDataFileStrings._OBX, new String[] {this.commonDataFileStrings.OBERON, this.commonDataFileStrings.OBERON_PLUS_ALIAS}, new String[] {}, "Oberon");
     public final GDLanguage SCALA = new GDLanguage(this.commonDataFileStrings.SCALA, this.commonDataFileStrings.SCALA_SHORT_NAME, this.commonDataFileStrings._SCALA, NO_ALIASES);
     public final GDLanguage GROOVY = new GDLanguage(this.commonDataFileStrings.GROOVY, this.commonDataFileStrings.GROOVY_SHORT_NAME, this.commonDataFileStrings._GROOVY, NO_ALIASES);
     public final GDLanguage JULIA = new GDLanguage(this.commonDataFileStrings.JULIA, "Julia", this.commonDataFileStrings._JL, new String[] {this.commonDataFileStrings.JL_SHORT_NAME});
@@ -93,6 +93,7 @@ public class GDLanguageFactory {
     public final GDLanguage ASSEMBLYSCRIPT = new GDLanguage("assemblyscript", "AssemblyScript", ".ts", NO_ALIASES);
     public final GDLanguage ODIN = new GDLanguage("odin", "Odin", ".odin", NO_ALIASES);
     public final GDLanguage LUAU = new GDLanguage("luau", "Luau", ".luau", NO_ALIASES);
+    public final GDLanguage OBERON2 = new GDLanguage("oberon2", "Oberon2", ".Mod", new String[] {"oberon-2"});
 
     public final GDLanguage[] LANGUAGE_ARRAY = {
         JAVA, KOTLIN, TYPESCRIPT, JAVASCRIPT, CPP, PYTHON, GO, CSHARP, ADA, RUST,
@@ -100,7 +101,7 @@ public class GDLanguageFactory {
         COBOL, FORTRAN, DART, ELIXIR, OBJECTIVE_C, SWIFT, ASM, NIM, VALA, LISP,
         RACKET, SCHEME, ACTIONSCRIPT, OBERON_PLUS, SCALA, GROOVY, JULIA, TCL, WREN, JANET,
         GRAIN, ELM, ANGELSCRIPT, D, FSHARP, GDSCRIPT, ODIN, LUAU, CLOJURE,
-        SQUIRREL, QUIRREL, GLEAM, LEAN, ASSEMBLYSCRIPT,
+        SQUIRREL, QUIRREL, GLEAM, LEAN, ASSEMBLYSCRIPT, OBERON2,
     };
 
     /**

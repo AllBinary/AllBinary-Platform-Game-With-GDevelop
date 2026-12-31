@@ -1,0 +1,95 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass CallStackGDNodeStats extends Object*)
+TYPE
+  CallStackGDNodeStats* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_SIZE*: INT32
+    f_callStack*: JObjArray
+    f_total*: INT32
+  END
+VAR
+  CallStackGDNodeStats__sinit: BOOLEAN
+PROCEDURE CallStackGDNodeStats__clinit*();
+BEGIN
+    IF CallStackGDNodeStats__sinit THEN RETURN END
+    CallStackGDNodeStats__sinit := TRUE
+    Object__clinit()
+END CallStackGDNodeStats__clinit;
+PROCEDURE CallStackGDNodeStats__initFields*(this: CallStackGDNodeStats);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_SIZE := 16
+    this.f_callStack := jr_newIntArray2(this.f_SIZE, 6000)
+    this.f_total := 0
+END CallStackGDNodeStats__initFields;
+PROCEDURE CallStackGDNodeStats__init_0__p*(this: CallStackGDNodeStats);
+BEGIN
+    Object__init_0__h(this)
+    CallStackGDNodeStats__initFields(this)
+END CallStackGDNodeStats__init_0__p;
+PROCEDURE CallStackGDNodeStats__new_0__p*(): Object;
+  VAR this: CallStackGDNodeStats
+BEGIN
+    CallStackGDNodeStats__clinit()
+    NEW(this)
+    CallStackGDNodeStats__init_0__p(this)
+    RETURN this
+END CallStackGDNodeStats__new_0__p;
+PROCEDURE (this: CallStackGDNodeStats) m_reset_0__p_rV*();
+  VAR
+    l_index: INT32
+    l_index2: INT32
+BEGIN
+        l_index2 := 0
+        WHILE (l_index2 < this.f_SIZE) DO
+            l_index := 0
+        WHILE (l_index < this.f_total) DO
+                this.f_callStack.a[l_index2](JIntArray).a[l_index] := 0
+            l_index := l_index + 1
+            END
+            l_index2 := l_index2 + 1
+        END
+        this.f_total := 0
+END m_reset_0__p_rV;
+PROCEDURE (this: CallStackGDNodeStats) m_push_2__pII_rV*(l_index: INT32; l_name: INT32);
+BEGIN
+        this.f_callStack.a[l_index](JIntArray).a[jr_postincI(this.f_total)] := l_name
+END m_push_2__pII_rV;
+(*jparams CallStackGDNodeStats__m_log_2__pOO_rV StringMaker,Object*)
+PROCEDURE (this: CallStackGDNodeStats) m_log_2__pOO_rV*(l_stringBuilder: Object; l_anyType: Object);
+  VAR
+    l_commonStrings: Object
+    l_commonSeps: Object
+    l_index: INT32
+    l_index2: INT32
+BEGIN
+        l_commonStrings := CommonStrings__s_getInstance_0__h()
+        l_commonSeps := CommonSeps__s_getInstance_0__h()
+        jm_delete_2__hII__cStringMaker(l_stringBuilder, 0, jm_length_0__h__cStringMaker(l_stringBuilder))
+        l_index2 := 0
+        WHILE (l_index2 < this.f_total) DO
+            l_index := 0
+        WHILE (l_index < this.f_SIZE) DO
+                IF (this.f_callStack.a[l_index](JIntArray).a[l_index2] # 0) THEN
+                    jm_appendint_1__hI__cStringMaker(l_stringBuilder, l_index2)
+                    jm_append_1__hT__cStringMaker(l_stringBuilder, jgetf_COLON__cCommonSeps(l_commonSeps))
+                    jm_appendint_1__hI__cStringMaker(l_stringBuilder, l_index)
+                    jm_append_1__hT__cStringMaker(l_stringBuilder, jgetf_COLON__cCommonSeps(l_commonSeps))
+                    jm_appendint_1__hI__cStringMaker(l_stringBuilder, this.f_callStack.a[l_index](JIntArray).a[l_index2])
+                    jm_append_1__hT__cStringMaker(l_stringBuilder, jgetf_SEMICOLON__cCommonSeps(l_commonSeps))
+                    IF (jm_length_0__h__cStringMaker(l_stringBuilder) > 256) THEN
+                        jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jm_toString_0__h__cStringMaker(l_stringBuilder), l_anyType, jgetf_PROCESS__cCommonStrings(l_commonStrings))
+                        jm_delete_2__hII__cStringMaker(l_stringBuilder, 0, jm_length_0__h__cStringMaker(l_stringBuilder))
+                    END
+                END
+            l_index := l_index + 1
+            END
+            l_index2 := l_index2 + 1
+        END
+        IF (jm_length_0__h__cStringMaker(l_stringBuilder) > 0) THEN
+            jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jm_toString_0__h__cStringMaker(l_stringBuilder), l_anyType, jgetf_PROCESS__cCommonStrings(l_commonStrings))
+        END
+END m_log_2__pOO_rV;
+

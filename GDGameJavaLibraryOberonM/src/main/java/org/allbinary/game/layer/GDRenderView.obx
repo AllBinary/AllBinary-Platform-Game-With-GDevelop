@@ -1,0 +1,129 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDRenderView extends Object*)
+TYPE
+  GDRenderView* = POINTER TO RECORD (Object)
+    f_layers*: Object
+    f_left*: INT32
+    f_top*: INT32
+    f_width*: INT32
+    f_height*: INT32
+    f_excluded*: Object
+  END
+VAR
+  GDRenderView__sinit: BOOLEAN
+  GDRenderView__sv_EMPTY*: Object
+PROCEDURE GDRenderView__sget_EMPTY*(): Object; BEGIN GDRenderView__clinit(); RETURN GDRenderView__sv_EMPTY END GDRenderView__sget_EMPTY;
+PROCEDURE GDRenderView__sset_EMPTY*(v: Object): Object; BEGIN GDRenderView__clinit(); GDRenderView__sv_EMPTY := v; RETURN v END GDRenderView__sset_EMPTY;
+PROCEDURE GDRenderView__clinit*();
+BEGIN
+    IF GDRenderView__sinit THEN RETURN END
+    GDRenderView__sinit := TRUE
+    Object__clinit()
+    GDRenderView__sv_EMPTY := GDRenderView__new_0__h()
+END GDRenderView__clinit;
+PROCEDURE GDRenderView__initFields*(this: GDRenderView);
+BEGIN
+    this.f_layers := AllBinaryGameLayerManager__s_getNullInstance_0__h()
+    this.f_excluded := jr_str("")
+END GDRenderView__initFields;
+PROCEDURE GDRenderView__init_0__p*(this: GDRenderView);
+BEGIN
+    Object__init_0__h(this)
+    GDRenderView__initFields(this)
+END GDRenderView__init_0__p;
+PROCEDURE GDRenderView__new_0__p*(): Object;
+  VAR this: GDRenderView
+BEGIN
+    GDRenderView__clinit()
+    NEW(this)
+    GDRenderView__init_0__p(this)
+    RETURN this
+END GDRenderView__new_0__p;
+(*jparams GDRenderView__m_capture_6__pOIIIIT_rV AllBinaryGameLayerManager,_,_,_,_,String*)
+PROCEDURE (this: GDRenderView) m_capture_6__pOIIIIT_rV*(l_layers: Object; l_left: INT32; l_top: INT32; l_width: INT32; l_height: INT32; l_excluded: Object);
+BEGIN
+        this.f_layers := l_layers
+        this.f_left := l_left
+        this.f_top := l_top
+        this.f_width := l_width
+        this.f_height := l_height
+        this.f_excluded := l_excluded
+END m_capture_6__pOIIIIT_rV;
+(*jparams GDRenderView__m_paint_5__pOIIII_rZ Graphics,_,_,_,_*)
+PROCEDURE (this: GDRenderView) m_paint_5__pOIIII_rZ*(l_graphics: Object; l_x: INT32; l_y: INT32; l_width: INT32; l_height: INT32): BOOLEAN;
+  VAR
+    l_clipX: INT32
+    l_clipY: INT32
+    l_clipW: INT32
+    l_clipH: INT32
+    l_projection: Object
+    l_saved: INT32
+    l_mapped: BOOLEAN
+    l_item: Object
+    l_i: INT32
+    jres_N82101: JAny
+    jexc_N82101: Object
+    jtbrk_N82101: BOOLEAN
+    jtcont_N82101: BOOLEAN
+    jret: BOOLEAN
+    jretv: BOOLEAN
+  PROCEDURE jtry_N82101();
+  BEGIN
+            l_mapped := jm_viewport_5__hOIIFF__cGDCameraProjection(l_projection, l_graphics, l_x, l_y, (jr_d2f(l_width) / jr_d2f(jr_d(jr_d2f(this.f_width)))), (jr_d2f(l_height) / jr_d2f(jr_d(jr_d2f(this.f_height)))))
+            IF (~l_mapped) THEN
+                jretv := FALSE; jret := TRUE; RETURN
+            END
+            l_i := (jm_getSize_0__h__cAllBinaryGameLayerManager(this.f_layers) - 1)
+            LOOP
+                IF ~((l_i >= 0)) THEN EXIT END
+                LOOP
+                IF (~(jisa_GDGameLayer(jm_getLayerAt_1__hI__cAllBinaryGameLayerManager(this.f_layers, l_i)))) THEN
+                    EXIT
+                END
+                l_item := jcast_GDGameLayer(jm_getLayerAt_1__hI__cAllBinaryGameLayerManager(this.f_layers, l_i))
+                IF ((((~jm_isVisible_0__h__cGDGameLayer(l_item)) OR jm_isDestroyed_0__h__cGDGameLayer(l_item)) OR (jgetf_renderView__cGDGameLayer(l_item) # GDRenderView__sget_EMPTY())) OR jm_equals_1__hT__cString(this.f_excluded, jgetf_name__cGDObject(jgetf_gdObject__cGDGameLayer(l_item)))) THEN
+                    EXIT
+                END
+                jm_paintView_4__hOIIZ__cGDGameLayer(l_item, l_graphics, this.f_left, this.f_top, TRUE)
+                    EXIT
+                END
+                l_i := l_i - 1
+            END
+  END jtry_N82101;
+BEGIN
+        IF ((((this.f_width <= 0) OR (this.f_height <= 0)) OR (l_width <= 0)) OR (l_height <= 0)) THEN
+            RETURN FALSE
+        END
+        l_clipX := jm_getClipX_0__h__cGraphics(l_graphics)
+        l_clipY := jm_getClipY_0__h__cGraphics(l_graphics)
+        l_clipW := jm_getClipWidth_0__h__cGraphics(l_graphics)
+        l_clipH := jm_getClipHeight_0__h__cGraphics(l_graphics)
+        IF ((((l_x >= (l_clipX + l_clipW)) OR (l_y >= (l_clipY + l_clipH))) OR ((l_x + l_width) <= l_clipX)) OR ((l_y + l_height) <= l_clipY)) THEN
+            RETURN TRUE
+        END
+        l_projection := GDCameraProjection__s_getInstance_0__h()
+        l_saved := jm_clipViewport_5__hOIIII__cGDCameraProjection(l_projection, l_graphics, l_x, l_y, l_width, l_height)
+        l_mapped := FALSE
+        jtbrk_N82101 := FALSE; jtcont_N82101 := FALSE; jres_N82101 := NIL
+        PCALL(jres_N82101, jtry_N82101)
+        IF jres_N82101 # NIL THEN
+            jexc_N82101 := jr_excObj(jres_N82101)
+            IF TRUE THEN
+            IF l_mapped THEN
+                jm_transform_2__hOD__cGDCameraProjection(l_projection, l_graphics, 1.0D0)
+            END
+            jm_restoreViewport_6__hOIIIII__cGDCameraProjection(l_projection, l_graphics, l_saved, l_clipX, l_clipY, l_clipW, l_clipH)
+                RAISE(jres_N82101)
+            END
+        END
+            IF l_mapped THEN
+                jm_transform_2__hOD__cGDCameraProjection(l_projection, l_graphics, 1.0D0)
+            END
+            jm_restoreViewport_6__hOIIIII__cGDCameraProjection(l_projection, l_graphics, l_saved, l_clipX, l_clipY, l_clipW, l_clipH)
+        IF jret THEN RETURN jretv END
+        RETURN TRUE
+    RETURN FALSE
+END m_paint_5__pOIIII_rZ;
+

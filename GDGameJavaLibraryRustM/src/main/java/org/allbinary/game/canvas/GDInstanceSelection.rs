@@ -21,6 +21,25 @@ impl Random {
         self.seed = self.seed.wrapping_mul(0x5DEECE66D).wrapping_add(11) & ((1u64 << 48) - 1);
         (self.seed >> 16) as u32 as i32
     }
+    pub fn nextIntBounded(&mut self, bound: i32) -> i32 {
+        assert!(bound > 0, "IllegalArgumentException: bound must be positive");
+        let mask = bound - 1;
+        loop {
+            let bits = (self.nextInt() as u32 >> 1) as i32;
+            if bound & mask == 0 {
+                return ((bits as i64 * bound as i64) >> 31) as i32;
+            }
+            let value = bits % bound;
+            if (bits - value).checked_add(mask).is_some() {
+                return value;
+            }
+        }
+    }
+    pub fn nextDouble(&mut self) -> f64 {
+        let high = (self.nextInt() as u32 >> 6) as u64;
+        let low = (self.nextInt() as u32 >> 5) as u64;
+        ((high << 27) | low) as f64 / 9007199254740992.0
+    }
     // Java nextBytes(bytes) fills the array: the converted code assigns the array these count random bytes
     pub fn java_next_bytes(&mut self, count: usize) -> Vec<i8> {
         let mut bytes: Vec<i8> = Vec::with_capacity(count);
@@ -44,6 +63,15 @@ macro_rules! jcall {
 pub struct GDInstanceSelection {
     pub members: Option<Rc<RefCell<IdentityHashMap<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, Option<bool>>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDInstanceSelection
+impl crate::java::lang::JavaCycles::JavaTrace for GDInstanceSelection {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.members, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.members);
+    }
+}
 
 
 impl GDInstanceSelection {
@@ -61,7 +89,7 @@ impl GDInstanceSelection {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -113,7 +141,7 @@ impl GDInstanceSelection {
         if live == 0 {
             return false;
         }
-        let mut index: i32 = jcall!(random).nextInt(live.clone());
+        let mut index: i32 = { let java_random = (random).clone(); let java_bound = live.clone(); jcall!(java_random).nextIntBounded(java_bound) };
         {
             let java_list = (layers).clone();
             for java_index in 0..jcall!(java_list).size() {
@@ -163,7 +191,7 @@ impl GDInstanceSelection {
                 let mut dx: f64 = ((jcall!(target).X()) as f64) + ((({ let java_field = jcall!(target).as_GDObject_mut().width.clone(); java_field })) as f64) * 0.5 - x;
                 let mut dy: f64 = ((jcall!(target).Y()) as f64) + ((({ let java_field = jcall!(target).as_GDObject_mut().height.clone(); java_field })) as f64) * 0.5 - y;
                 let mut angle: f64 = ((((dy) as f64).atan2((dx) as f64)) as f64).to_degrees();
-                let mut delta: f64 = ((((jcall!(subject).Angle()) as f64) - angle, 360.0) as f64).IEEEremainder();
+                let mut delta: f64 = { let x = (((jcall!(subject).Angle()) as f64) - angle) as f64; let d = ((360.0) as f64).abs(); let r = x % d; let other = d - r.abs(); if r.abs() > other || (r.abs() == other && (x % (2.0*d)).abs() >= d) { r - d.copysign(r) } else { r } };
                 if (delta.clone()).abs() <= tolerance * 0.5 {
                     any = true;
                     if !inverted {

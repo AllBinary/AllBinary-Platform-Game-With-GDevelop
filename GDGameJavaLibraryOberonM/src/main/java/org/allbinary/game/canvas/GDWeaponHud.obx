@@ -1,0 +1,295 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDWeaponHud extends Object*)
+TYPE
+  GDWeaponHud* = POINTER TO RECORD (Object)
+    f_slots*: Object
+    f_hotkeys*: BOOLEAN
+    f_width*: INT32
+    f_height*: INT32
+    f_bounds*: JIntArray
+    f_selected*: INT32
+    f_changedFrame*: INT64
+    f_lastInput*: INT64
+    f_flashUntil*: INT64
+    f_flashColor*: INT32
+    f_remaining*: LONGREAL
+    f_duration*: LONGREAL
+  END
+VAR
+  GDWeaponHud__sinit: BOOLEAN
+  GDWeaponHud__sv_EMPTY*: Object
+  GDWeaponHud__sv_PANEL*: INT32
+  GDWeaponHud__sv_TEXT*: INT32
+  GDWeaponHud__sv_ACTIVE*: INT32
+  GDWeaponHud__sv_LOW*: INT32
+  GDWeaponHud__sv_DISABLED*: INT32
+  GDWeaponHud__sv_FLASH_MILLIS*: INT32
+PROCEDURE GDWeaponHud__sget_EMPTY*(): Object; BEGIN GDWeaponHud__clinit(); RETURN GDWeaponHud__sv_EMPTY END GDWeaponHud__sget_EMPTY;
+PROCEDURE GDWeaponHud__sset_EMPTY*(v: Object): Object; BEGIN GDWeaponHud__clinit(); GDWeaponHud__sv_EMPTY := v; RETURN v END GDWeaponHud__sset_EMPTY;
+PROCEDURE GDWeaponHud__sget_PANEL*(): INT32; BEGIN GDWeaponHud__clinit(); RETURN GDWeaponHud__sv_PANEL END GDWeaponHud__sget_PANEL;
+PROCEDURE GDWeaponHud__sset_PANEL*(v: INT32): INT32; BEGIN GDWeaponHud__clinit(); GDWeaponHud__sv_PANEL := v; RETURN v END GDWeaponHud__sset_PANEL;
+PROCEDURE GDWeaponHud__sget_TEXT*(): INT32; BEGIN GDWeaponHud__clinit(); RETURN GDWeaponHud__sv_TEXT END GDWeaponHud__sget_TEXT;
+PROCEDURE GDWeaponHud__sset_TEXT*(v: INT32): INT32; BEGIN GDWeaponHud__clinit(); GDWeaponHud__sv_TEXT := v; RETURN v END GDWeaponHud__sset_TEXT;
+PROCEDURE GDWeaponHud__sget_ACTIVE*(): INT32; BEGIN GDWeaponHud__clinit(); RETURN GDWeaponHud__sv_ACTIVE END GDWeaponHud__sget_ACTIVE;
+PROCEDURE GDWeaponHud__sset_ACTIVE*(v: INT32): INT32; BEGIN GDWeaponHud__clinit(); GDWeaponHud__sv_ACTIVE := v; RETURN v END GDWeaponHud__sset_ACTIVE;
+PROCEDURE GDWeaponHud__sget_LOW*(): INT32; BEGIN GDWeaponHud__clinit(); RETURN GDWeaponHud__sv_LOW END GDWeaponHud__sget_LOW;
+PROCEDURE GDWeaponHud__sset_LOW*(v: INT32): INT32; BEGIN GDWeaponHud__clinit(); GDWeaponHud__sv_LOW := v; RETURN v END GDWeaponHud__sset_LOW;
+PROCEDURE GDWeaponHud__sget_DISABLED*(): INT32; BEGIN GDWeaponHud__clinit(); RETURN GDWeaponHud__sv_DISABLED END GDWeaponHud__sget_DISABLED;
+PROCEDURE GDWeaponHud__sset_DISABLED*(v: INT32): INT32; BEGIN GDWeaponHud__clinit(); GDWeaponHud__sv_DISABLED := v; RETURN v END GDWeaponHud__sset_DISABLED;
+PROCEDURE GDWeaponHud__sget_FLASH_MILLIS*(): INT32; BEGIN GDWeaponHud__clinit(); RETURN GDWeaponHud__sv_FLASH_MILLIS END GDWeaponHud__sget_FLASH_MILLIS;
+PROCEDURE GDWeaponHud__sset_FLASH_MILLIS*(v: INT32): INT32; BEGIN GDWeaponHud__clinit(); GDWeaponHud__sv_FLASH_MILLIS := v; RETURN v END GDWeaponHud__sset_FLASH_MILLIS;
+PROCEDURE GDWeaponHud__clinit*();
+BEGIN
+    IF GDWeaponHud__sinit THEN RETURN END
+    GDWeaponHud__sinit := TRUE
+    Object__clinit()
+    GDWeaponHud__sv_EMPTY := GDWeaponHud__new_3__hIIZ(0, 0, FALSE)
+    GDWeaponHud__sv_PANEL := 1319473
+    GDWeaponHud__sv_TEXT := 15988479
+    GDWeaponHud__sv_ACTIVE := 5430527
+    GDWeaponHud__sv_LOW := 16749653
+    GDWeaponHud__sv_DISABLED := 4214883
+    GDWeaponHud__sv_FLASH_MILLIS := 120
+END GDWeaponHud__clinit;
+PROCEDURE GDWeaponHud__initFields*(this: GDWeaponHud);
+BEGIN
+    this.f_slots := ArrayList__new_0__h()
+    this.f_bounds := jr_newIntArray(2)
+    this.f_changedFrame := (-1)
+    this.f_lastInput := (-1)
+END GDWeaponHud__initFields;
+PROCEDURE GDWeaponHud__init_3__pIIZ*(this: GDWeaponHud; l_width: INT32; l_height: INT32; l_hotkeys: BOOLEAN);
+BEGIN
+    Object__init_0__h(this)
+    GDWeaponHud__initFields(this)
+        this.f_width := l_width
+        this.f_height := l_height
+        this.f_hotkeys := l_hotkeys
+END GDWeaponHud__init_3__pIIZ;
+PROCEDURE GDWeaponHud__new_3__pIIZ*(l_width: INT32; l_height: INT32; l_hotkeys: BOOLEAN): Object;
+  VAR this: GDWeaponHud
+BEGIN
+    GDWeaponHud__clinit()
+    NEW(this)
+    GDWeaponHud__init_3__pIIZ(this, l_width, l_height, l_hotkeys)
+    RETURN this
+END GDWeaponHud__new_3__pIIZ;
+(*jparams GDWeaponHud__m_setSlot_6__pITIIIZ_rV _,String,_,_,_,_*)
+PROCEDURE (this: GDWeaponHud) m_setSlot_6__pITIIIZ_rV*(l_index: INT32; l_name: Object; l_magazine: INT32; l_capacity: INT32; l_reserve: INT32; l_locked: BOOLEAN);
+  VAR
+    l_slot: Object
+    l_step: INT32
+    l_at: INT32
+    l_i: INT32
+BEGIN
+        IF ((l_index < 1) OR (l_index > 64)) THEN
+            RETURN
+        END
+        WHILE (jm_size_0__h__cArrayList(this.f_slots) < l_index) DO
+            jm_add_1__hO__cArrayList(this.f_slots, GDWeaponHud_Slot__new_0__h())
+        END
+        l_slot := jm_get_1__hI__cArrayList(this.f_slots, (l_index - 1))
+        jgetf_name__cGDWeaponHud_Slot(l_slot) := l_name
+        jgetf_locked__cGDWeaponHud_Slot(l_slot) := l_locked
+        GDWeaponHud__s_ammo_4__hOIII(l_slot, l_magazine, l_capacity, l_reserve)
+        IF ((this.f_selected = 0) & (~l_locked)) THEN
+            this.f_selected := l_index
+        END
+        this.f_bounds := jr_newIntArray((2 + (jm_size_0__h__cArrayList(this.f_slots) * 4)))
+        l_step := jr_idiv(this.f_width, jm_size_0__h__cArrayList(this.f_slots))
+        l_i := 0
+        WHILE (l_i < jm_size_0__h__cArrayList(this.f_slots)) DO
+            l_at := (2 + (4 * l_i))
+            this.f_bounds.a[l_at] := (l_step * l_i)
+            this.f_bounds.a[(l_at + 1)] := jr_idiv((this.f_height * 2), 3)
+            this.f_bounds.a[(l_at + 2)] := (l_step - 2)
+            this.f_bounds.a[(l_at + 3)] := jr_idiv(this.f_height, 3)
+            l_i := l_i + 1
+        END
+END m_setSlot_6__pITIIIZ_rV;
+(*jparams GDWeaponHud__s_ammo_4__pOIII GDWeaponHud_Slot,_,_,_*)
+PROCEDURE GDWeaponHud__s_ammo_4__pOIII*(l_slot: Object; l_magazine: INT32; l_capacity: INT32; l_reserve: INT32);
+BEGIN
+    GDWeaponHud__clinit()
+        jgetf_capacity__cGDWeaponHud_Slot(l_slot) := Math__s_max_2__hII(1, l_capacity)
+        jgetf_magazine__cGDWeaponHud_Slot(l_slot) := Math__s_min_2__hII(jgetf_capacity__cGDWeaponHud_Slot(l_slot), l_magazine)
+        jgetf_reserve__cGDWeaponHud_Slot(l_slot) := l_reserve
+END GDWeaponHud__s_ammo_4__pOIII;
+PROCEDURE (this: GDWeaponHud) m_select_2__pIJ_rV*(l_index: INT32; l_frame: INT64);
+BEGIN
+        IF ((((l_index < 1) OR (l_index > jm_size_0__h__cArrayList(this.f_slots))) OR (this.f_selected = l_index)) OR jgetf_locked__cGDWeaponHud_Slot(jm_get_1__hI__cArrayList(this.f_slots, (l_index - 1)))) THEN
+            RETURN
+        END
+        this.f_selected := l_index
+        this.f_changedFrame := l_frame
+END m_select_2__pIJ_rV;
+PROCEDURE (this: GDWeaponHud) m_selected_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_selected
+    RETURN 0
+END m_selected_0__p_rI;
+(*jparams GDWeaponHud__m_changed_2__pOO_rZ GDInstructionState,GDGameLayer*)
+PROCEDURE (this: GDWeaponHud) m_changed_2__pOO_rZ*(l_state: Object; l_layer: Object): BOOLEAN;
+  VAR
+    l_frame: INT64
+    l_hit: INT32
+    l_i: INT32
+BEGIN
+        l_frame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        IF ((this.f_lastInput # l_frame) & jm_layerVisible_1__hT__cGDInstructionState(l_state, jgetf_gdLayerName__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))) THEN
+            this.f_lastInput := l_frame
+            l_hit := jm_titleHit_2__hOAI__cGDInstructionState(l_state, l_layer, this.f_bounds)
+            IF (l_hit >= 0) THEN
+                GDWeaponHud__u_select_2__hIJ(this, (l_hit + 1), l_frame)
+            ELSIF this.f_hotkeys THEN
+                IF (jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("q")) & (~jm_isEmpty_0__h__cArrayList(this.f_slots))) THEN
+                    GDWeaponHud__u_select_2__hIJ(this, (jr_irem(this.f_selected, jm_size_0__h__cArrayList(this.f_slots)) + 1), l_frame)
+                END
+                l_i := 1
+                WHILE (l_i <= jm_size_0__h__cArrayList(this.f_slots)) DO
+                    IF jm_justPressed_1__hT__cGDInstructionState(l_state, jr_concat(jr_str("Num"), jr_strI(l_i))) THEN
+                        GDWeaponHud__u_select_2__hIJ(this, l_i, l_frame)
+                    END
+                    l_i := l_i + 1
+                END
+            END
+        END
+        RETURN (this.f_changedFrame = l_frame)
+    RETURN FALSE
+END m_changed_2__pOO_rZ;
+PROCEDURE (this: GDWeaponHud) m_ammo_3__pIII_rV*(l_magazine: INT32; l_capacity: INT32; l_reserve: INT32);
+BEGIN
+        IF (this.f_selected > 0) THEN
+            GDWeaponHud__s_ammo_4__hOIII(jm_get_1__hI__cArrayList(this.f_slots, (this.f_selected - 1)), l_magazine, l_capacity, l_reserve)
+        END
+END m_ammo_3__pIII_rV;
+PROCEDURE (this: GDWeaponHud) m_reload_2__pDD_rV*(l_remaining: LONGREAL; l_duration: LONGREAL);
+BEGIN
+        this.f_remaining := Math__s_max_2__hID(0, l_remaining)
+        this.f_duration := Math__s_max_2__hID(0, l_duration)
+END m_reload_2__pDD_rV;
+PROCEDURE (this: GDWeaponHud) m_flash_2__pJZ_rV*(l_now: INT64; l_empty: BOOLEAN);
+  PROCEDURE jif_N93320(): INT32;
+  BEGIN
+    IF l_empty THEN RETURN GDWeaponHud__sget_LOW() ELSE RETURN GDWeaponHud__sget_TEXT() END
+  END jif_N93320;
+BEGIN
+        this.f_flashUntil := (l_now + GDWeaponHud__sget_FLASH_MILLIS())
+        this.f_flashColor := jif_N93320()
+END m_flash_2__pJZ_rV;
+(*jparams GDWeaponHud__m_paint_4__pOIIJ_rV Graphics,_,_,_*)
+PROCEDURE (this: GDWeaponHud) m_paint_4__pOIIJ_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_now: INT64);
+  VAR
+    l_slot: Object
+    l_color: INT32
+    l_accent: INT32
+    l_label: Object
+    l_fill: LONGREAL
+    l_at: INT32
+    l_left: INT32
+    l_top: INT32
+    l_w: INT32
+    l_h: INT32
+    l_i: INT32
+  PROCEDURE jif_N93601(): INT32;
+  BEGIN
+    IF (l_now < this.f_flashUntil) THEN RETURN this.f_flashColor ELSE RETURN jif_N93628() END
+  END jif_N93601;
+  PROCEDURE jif_N93628(): INT32;
+  BEGIN
+    IF ((jgetf_magazine__cGDWeaponHud_Slot(l_slot) >= 0) & ((jgetf_magazine__cGDWeaponHud_Slot(l_slot) * 4) <= jgetf_capacity__cGDWeaponHud_Slot(l_slot))) THEN RETURN GDWeaponHud__sget_LOW() ELSE RETURN GDWeaponHud__sget_ACTIVE() END
+  END jif_N93628;
+  PROCEDURE jif_N93867(): Object;
+  BEGIN
+    IF (jgetf_magazine__cGDWeaponHud_Slot(l_slot) < 0) THEN RETURN jr_str("Unlimited") ELSE RETURN jr_concat(jr_concat(jr_strI(jgetf_magazine__cGDWeaponHud_Slot(l_slot)), jr_str(" / ")), (jif_N93927())) END
+  END jif_N93867;
+  PROCEDURE jif_N93927(): Object;
+  BEGIN
+    IF (jgetf_reserve__cGDWeaponHud_Slot(l_slot) < 0) THEN RETURN jr_str("Unlimited") ELSE RETURN Integer__s_valueOf_1__hI(jgetf_reserve__cGDWeaponHud_Slot(l_slot)) END
+  END jif_N93927;
+  PROCEDURE jif_N94236(): LONGREAL;
+  BEGIN
+    IF ((this.f_remaining > jr_d(0.0D0)) & (this.f_duration > jr_d(0.0D0))) THEN RETURN Math__s_max_2__hID(0, (jr_d(1.0D0) - (this.f_remaining / this.f_duration))) ELSE RETURN jif_N94284() END
+  END jif_N94236;
+  PROCEDURE jif_N94284(): LONGREAL;
+  BEGIN
+    IF (jgetf_magazine__cGDWeaponHud_Slot(l_slot) < 0) THEN RETURN 1 ELSE RETURN (jr_d(jgetf_magazine__cGDWeaponHud_Slot(l_slot)) / jr_d(jgetf_capacity__cGDWeaponHud_Slot(l_slot))) END
+  END jif_N94284;
+  PROCEDURE jif_N94998(): INT32;
+  BEGIN
+    IF (this.f_selected = (l_i + 1)) THEN RETURN l_accent ELSE RETURN GDWeaponHud__sget_DISABLED() END
+  END jif_N94998;
+  PROCEDURE jif_N95090(): Object;
+  BEGIN
+    IF jgetf_locked__cGDWeaponHud_Slot(jm_get_1__hI__cArrayList(this.f_slots, l_i)) THEN RETURN jr_str("-") ELSE RETURN Integer__s_toString_1__hI((l_i + 1)) END
+  END jif_N95090;
+  PROCEDURE jif_N95241(): INT32;
+  BEGIN
+    IF (this.f_selected = (l_i + 1)) THEN RETURN GDWeaponHud__sget_PANEL() ELSE RETURN GDWeaponHud__sget_TEXT() END
+  END jif_N95241;
+BEGIN
+        IF (this.f_selected = 0) THEN
+            RETURN
+        END
+        l_slot := jm_get_1__hI__cArrayList(this.f_slots, (this.f_selected - 1))
+        l_color := jm_getColor_0__h__cGraphics(l_graphics)
+        l_accent := jif_N93601()
+        GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_x, l_y, this.f_width, this.f_height, GDWeaponHud__sget_PANEL())
+        l_label := jif_N93867()
+        GDSettingsDialog__s_text_5__hOTIII(l_graphics, jgetf_name__cGDWeaponHud_Slot(l_slot), (l_x + 8), (l_y + jr_idiv(this.f_height, 6)), GDWeaponHud__sget_TEXT())
+        GDSettingsDialog__s_text_5__hOTIII(l_graphics, l_label, (l_x + 8), (l_y + jr_idiv((this.f_height * 2), 5)), l_accent)
+        l_fill := jif_N94236()
+        jm_setColor_1__hI__cGraphics(l_graphics, BITOR((-16777216), l_accent))
+        jm_fillRect_4__hIIII__cGraphics(l_graphics, (l_x + 8), (l_y + jr_idiv((this.f_height * 11), 20)), jr_d2i(((jr_d(jr_d(((this.f_width - 16)))) * l_fill))), 4)
+        l_i := 0
+        WHILE (l_i < jm_size_0__h__cArrayList(this.f_slots)) DO
+            l_at := (2 + (4 * l_i))
+            l_left := (l_x + this.f_bounds.a[l_at])
+            l_top := (l_y + this.f_bounds.a[(l_at + 1)])
+            l_w := this.f_bounds.a[(l_at + 2)]
+            l_h := this.f_bounds.a[(l_at + 3)]
+            GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_left, l_top, l_w, l_h, jif_N94998())
+            GDSettingsDialog__s_text_5__hOTIII(l_graphics, jif_N95090(), ((l_left + jr_idiv(l_w, 2)) - 4), (l_top + jr_idiv(l_h, 2)), jif_N95241())
+            l_i := l_i + 1
+        END
+        jm_setColor_1__hI__cGraphics(l_graphics, l_color)
+END m_paint_4__pOIIJ_rV;
+
+(*jclass GDWeaponHud_Slot extends Object*)
+(*jouter GDWeaponHud_Slot GDWeaponHud static*)
+TYPE
+  GDWeaponHud_Slot* = POINTER TO RECORD (Object)
+    f_name*: Object
+    f_magazine*: INT32
+    f_capacity*: INT32
+    f_reserve*: INT32
+    f_locked*: BOOLEAN
+  END
+VAR
+  GDWeaponHud_Slot__sinit: BOOLEAN
+PROCEDURE GDWeaponHud_Slot__clinit*();
+BEGIN
+    IF GDWeaponHud_Slot__sinit THEN RETURN END
+    GDWeaponHud_Slot__sinit := TRUE
+    Object__clinit()
+END GDWeaponHud_Slot__clinit;
+PROCEDURE GDWeaponHud_Slot__initFields*(this: GDWeaponHud_Slot);
+BEGIN
+    this.f_name := jr_str("")
+END GDWeaponHud_Slot__initFields;
+PROCEDURE GDWeaponHud_Slot__init_0__p*(this: GDWeaponHud_Slot);
+BEGIN
+    Object__init_0__h(this)
+    GDWeaponHud_Slot__initFields(this)
+END GDWeaponHud_Slot__init_0__p;
+PROCEDURE GDWeaponHud_Slot__new_0__p*(): Object;
+  VAR this: GDWeaponHud_Slot
+BEGIN
+    GDWeaponHud_Slot__clinit()
+    NEW(this)
+    GDWeaponHud_Slot__init_0__p(this)
+    RETURN this
+END GDWeaponHud_Slot__new_0__p;
+

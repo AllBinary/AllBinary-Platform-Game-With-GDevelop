@@ -1,0 +1,260 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDTiledScene extends Object*)
+TYPE
+  GDTiledScene* = POINTER TO RECORD (Object)
+    f_maps*: Object
+    f_atlas*: JIntArray
+    f_frame*: JIntArray
+    f_stride*: INT32
+    f_width*: INT32
+    f_height*: INT32
+    f_fps*: LONGREAL
+    f_elapsed*: LONGREAL
+    f_lastIndex*: INT32
+    f_lastMode*: Object
+    f_lastFile*: Object
+    f_lastFrame*: INT32
+    f_tick*: INT32
+    f_file*: Object
+    f_mode*: Object
+    f_index*: INT32
+    f_speed*: LONGREAL
+  END
+VAR
+  GDTiledScene__sinit: BOOLEAN
+  GDTiledScene__sv_EMPTY*: Object
+PROCEDURE GDTiledScene__sget_EMPTY*(): Object; BEGIN GDTiledScene__clinit(); RETURN GDTiledScene__sv_EMPTY END GDTiledScene__sget_EMPTY;
+PROCEDURE GDTiledScene__sset_EMPTY*(v: Object): Object; BEGIN GDTiledScene__clinit(); GDTiledScene__sv_EMPTY := v; RETURN v END GDTiledScene__sset_EMPTY;
+PROCEDURE GDTiledScene__clinit*();
+BEGIN
+    IF GDTiledScene__sinit THEN RETURN END
+    GDTiledScene__sinit := TRUE
+    Object__clinit()
+    GDTiledScene__sv_EMPTY := GDTiledScene__new_0__h()
+END GDTiledScene__clinit;
+PROCEDURE GDTiledScene__initFields*(this: GDTiledScene);
+BEGIN
+    this.f_maps := HashMap__new_0__h()
+    this.f_atlas := jr_newIntArray(0)
+    this.f_frame := jr_newIntArray(0)
+    this.f_lastIndex := (-1)
+    this.f_lastMode := jr_str("")
+    this.f_lastFile := jr_str("")
+    this.f_lastFrame := (-1)
+    this.f_file := jr_str("")
+    this.f_mode := jr_str("")
+END GDTiledScene__initFields;
+PROCEDURE GDTiledScene__init_0__p*(this: GDTiledScene);
+BEGIN
+    Object__init_0__h(this)
+    GDTiledScene__initFields(this)
+END GDTiledScene__init_0__p;
+PROCEDURE GDTiledScene__new_0__p*(): Object;
+  VAR this: GDTiledScene
+BEGIN
+    GDTiledScene__clinit()
+    NEW(this)
+    GDTiledScene__init_0__p(this)
+    RETURN this
+END GDTiledScene__new_0__p;
+PROCEDURE GDTiledScene__init_5__pTTIDD*(this: GDTiledScene; l_file: Object; l_mode: Object; l_index: INT32; l_fps: LONGREAL; l_speed: LONGREAL);
+BEGIN
+    Object__init_0__h(this)
+    GDTiledScene__initFields(this)
+        this.f_file := l_file
+        this.f_mode := l_mode
+        this.f_index := l_index
+        this.f_fps := l_fps
+        this.f_speed := l_speed
+END GDTiledScene__init_5__pTTIDD;
+PROCEDURE GDTiledScene__new_5__pTTIDD*(l_file: Object; l_mode: Object; l_index: INT32; l_fps: LONGREAL; l_speed: LONGREAL): Object;
+  VAR this: GDTiledScene
+BEGIN
+    GDTiledScene__clinit()
+    NEW(this)
+    GDTiledScene__init_5__pTTIDD(this, l_file, l_mode, l_index, l_fps, l_speed)
+    RETURN this
+END GDTiledScene__new_5__pTTIDD;
+(*jparams GDTiledScene__m_add_7__pTTIIIZAT_rV String,String,_,_,_,_,_*)
+PROCEDURE (this: GDTiledScene) m_add_7__pTTIIIZAT_rV*(l_file: Object; l_texture: Object; l_w: INT32; l_h: INT32; l_tileSize: INT32; l_animated: BOOLEAN; l_layers_j1: JObjArray);
+  VAR
+    l_source: Object
+BEGIN
+        IF (jr_alen(this.f_atlas) = 0) THEN
+            l_source := GDWorldImage__s_load_1__hT(l_texture)
+            this.f_stride := jm_getWidth_0__h__cImage(l_source)
+            this.f_atlas := jr_newIntArray((this.f_stride * jm_getHeight_0__h__cImage(l_source)))
+            jm_getRGB_7__hAIIIIIII__cImage(l_source, this.f_atlas, 0, this.f_stride, 0, 0, this.f_stride, jm_getHeight_0__h__cImage(l_source))
+            this.f_width := l_w
+            this.f_height := l_h
+            this.f_frame := jr_newIntArray((l_w * l_h))
+        END
+        IF ((this.f_width # l_w) OR (this.f_height # l_h)) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Inconsistent map size "), l_file)))
+        END
+        jm_put_2__hTO__cHashMap(this.f_maps, l_file, GDTiledScene_MapData__new_3__hIZAT(l_tileSize, l_animated, l_layers_j1))
+END m_add_7__pTTIIIZAT_rV;
+(*jparams GDTiledScene__m_update_2__pOJ_rV GDWorldImage,_*)
+PROCEDURE (this: GDTiledScene) m_update_2__pOJ_rV*(l_image: Object; l_milliseconds: INT64);
+  VAR
+    l_map: Object
+    l_frames: INT32
+    l_layer: JIntArray
+    l_size: INT32
+    l_offset: INT32
+    l_x: INT32
+    l_y: INT32
+    l_flags: INT32
+    l_count: INT32
+    l_sample: INT32
+    l_u: INT32
+    l_v: INT32
+    l_iy: INT32
+    l_ix: INT32
+    l_pixel: INT32
+    l_dx: INT32
+    l_dy: INT32
+    l_i: INT32
+  PROCEDURE jif_N75221(): BOOLEAN;
+  BEGIN
+    IF jm_equals_1__hT__cString(jr_str("index"), this.f_mode) THEN RETURN (l_i # this.f_index) ELSE RETURN (jm_equals_1__hT__cString(jr_str("visible"), this.f_mode) & (l_layer.a[0] = 0)) END
+  END jif_N75221;
+  PROCEDURE jif_N75988(): INT32;
+  BEGIN
+    IF ((BITAND(l_flags, 2)) = 0) THEN RETURN l_dy ELSE RETURN ((l_size - 1) - l_dy) END
+  END jif_N75988;
+  PROCEDURE jif_N76184(): INT32;
+  BEGIN
+    IF ((BITAND(l_flags, 4)) = 0) THEN RETURN l_dx ELSE RETURN ((l_size - 1) - l_dx) END
+  END jif_N76184;
+  PROCEDURE jif_N76286(): INT32;
+  BEGIN
+    IF ((BITAND(l_flags, 1)) = 0) THEN RETURN this.f_atlas.a[(((((l_v + l_iy)) * this.f_stride) + l_u) + l_ix)] ELSE RETURN this.f_atlas.a[(((((l_v + l_ix)) * this.f_stride) + l_u) + l_iy)] END
+  END jif_N76286;
+BEGIN
+        l_map := jm_get_1__hT__cHashMap(this.f_maps, this.f_file)
+        IF (l_map = NIL) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Unknown Tiled map "), this.f_file)))
+        END
+        IF ((jgetf_animated__cGDTiledScene_MapData(l_map) & (this.f_speed > jr_d(0.0D0))) & (this.f_fps > jr_d(0.0D0))) THEN
+            this.f_elapsed := (this.f_elapsed + (((jr_d(jr_d(l_milliseconds)) * 0.001D0) * this.f_fps) * this.f_speed))
+            l_frames := jr_d2i(this.f_elapsed)
+            this.f_tick := (this.f_tick + l_frames)
+            this.f_elapsed := (this.f_elapsed - jr_d(jr_d(l_frames)))
+        END
+        IF ((((this.f_tick = this.f_lastFrame) & (this.f_index = this.f_lastIndex)) & jm_equals_1__hT__cString(this.f_mode, this.f_lastMode)) & jm_equals_1__hT__cString(this.f_file, this.f_lastFile)) THEN
+            RETURN
+        END
+        Arrays__s_fill_2__hAII(this.f_frame, 0)
+        l_i := 0
+        LOOP
+            IF ~((l_i < jr_alen(jgetf_layers__cGDTiledScene_MapData(l_map)))) THEN EXIT END
+            LOOP
+            l_layer := jr_toIntArray(jr_elemObjArray(jgetf_layers__cGDTiledScene_MapData(l_map), l_i))
+            IF jif_N75221() THEN
+                EXIT
+            END
+            l_size := jgetf_tileSize__cGDTiledScene_MapData(l_map)
+            l_offset := 1
+            WHILE (l_offset < jr_alen(l_layer)) DO
+                l_x := l_layer.a[jr_postincI(l_offset)]
+                l_y := l_layer.a[jr_postincI(l_offset)]
+                l_flags := l_layer.a[jr_postincI(l_offset)]
+                l_count := l_layer.a[jr_postincI(l_offset)]
+                l_sample := (l_offset + (Math__s_floorMod_2__hII(this.f_tick, l_count) * 2))
+                l_u := l_layer.a[l_sample]
+                l_v := l_layer.a[(l_sample + 1)]
+                l_offset := (l_offset + (l_count * 2))
+                l_dy := 0
+        LOOP
+                    IF ~((l_dy < l_size)) THEN EXIT END
+                    LOOP
+                    IF (((l_y + l_dy) < 0) OR ((l_y + l_dy) >= this.f_height)) THEN
+                        EXIT
+                    END
+                    l_iy := jif_N75988()
+                    l_dx := 0
+        LOOP
+                        IF ~((l_dx < l_size)) THEN EXIT END
+                        LOOP
+                        IF (((l_x + l_dx) < 0) OR ((l_x + l_dx) >= this.f_width)) THEN
+                            EXIT
+                        END
+                        l_ix := jif_N76184()
+                        l_pixel := jif_N76286()
+                        IF (jr_iushr(l_pixel, 24) # 0) THEN
+                            this.f_frame.a[(((((l_y + l_dy)) * this.f_width) + l_x) + l_dx)] := l_pixel
+                        END
+                            EXIT
+                        END
+            l_dx := l_dx + 1
+                    END
+                        EXIT
+                    END
+            l_dy := l_dy + 1
+                END
+            END
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+        this.f_lastFrame := this.f_tick
+        this.f_lastIndex := this.f_index
+        this.f_lastMode := this.f_mode
+        this.f_lastFile := this.f_file
+        jm_setFrame_1__hAI__cGDWorldImage(l_image, this.f_frame)
+END m_update_2__pOJ_rV;
+
+(*jclass GDTiledScene_MapData extends Object*)
+(*jouter GDTiledScene_MapData GDTiledScene static*)
+TYPE
+  GDTiledScene_MapData* = POINTER TO RECORD (Object)
+    f_layers*: JObjArray
+    f_animated*: BOOLEAN
+    f_tileSize*: INT32
+  END
+VAR
+  GDTiledScene_MapData__sinit: BOOLEAN
+PROCEDURE GDTiledScene_MapData__clinit*();
+BEGIN
+    IF GDTiledScene_MapData__sinit THEN RETURN END
+    GDTiledScene_MapData__sinit := TRUE
+    Object__clinit()
+END GDTiledScene_MapData__clinit;
+PROCEDURE GDTiledScene_MapData__initFields*(this: GDTiledScene_MapData);
+BEGIN
+END GDTiledScene_MapData__initFields;
+PROCEDURE GDTiledScene_MapData__init_3__pIZAT*(this: GDTiledScene_MapData; l_tileSize: INT32; l_animated: BOOLEAN; l_layers_j1: JObjArray);
+  VAR
+    l_tokens: JObjArray
+    l_k: INT32
+    l_i: INT32
+BEGIN
+    Object__init_0__h(this)
+    GDTiledScene_MapData__initFields(this)
+            this.f_tileSize := l_tileSize
+            this.f_animated := l_animated
+            this.f_layers := jr_newObjArray(jr_alen(l_layers_j1))
+            l_i := 0
+            WHILE (l_i < jr_alen(l_layers_j1)) DO
+                l_tokens := jr_toObjArray(jm_split_1__hT__cString(l_layers_j1.a[l_i], jr_str(",")))
+                this.f_layers.a[l_i] := jr_newIntArray(jr_alen(l_tokens))
+                l_k := 0
+            WHILE (l_k < jr_alen(l_tokens)) DO
+                    this.f_layers.a[l_i](JIntArray).a[l_k] := Integer__s_parseInt_1__hT(l_tokens.a[l_k])
+                l_k := l_k + 1
+                END
+                l_i := l_i + 1
+            END
+END GDTiledScene_MapData__init_3__pIZAT;
+PROCEDURE GDTiledScene_MapData__new_3__pIZAT*(l_tileSize: INT32; l_animated: BOOLEAN; l_layers_j1: JObjArray): Object;
+  VAR this: GDTiledScene_MapData
+BEGIN
+    GDTiledScene_MapData__clinit()
+    NEW(this)
+    GDTiledScene_MapData__init_3__pIZAT(this, l_tileSize, l_animated, l_layers_j1)
+    RETURN this
+END GDTiledScene_MapData__new_3__pIZAT;
+

@@ -1,0 +1,36 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event.builtin*)
+
+(*jclass GDForEachEvent extends GDStandardEvent*)
+TYPE
+  GDForEachEvent* = POINTER TO RECORD (GDStandardEvent)
+    f_objectsToPickExpression*: Object
+    f_objectsToPickSelected*: BOOLEAN
+  END
+VAR
+  GDForEachEvent__sinit: BOOLEAN
+PROCEDURE GDForEachEvent__clinit*();
+BEGIN
+    IF GDForEachEvent__sinit THEN RETURN END
+    GDForEachEvent__sinit := TRUE
+    GDStandardEvent__clinit()
+END GDForEachEvent__clinit;
+PROCEDURE GDForEachEvent__initFields*(this: GDForEachEvent);
+BEGIN
+END GDForEachEvent__initFields;
+PROCEDURE GDForEachEvent__init_2__pTO*(this: GDForEachEvent; l_type: Object; l_jsonObject: Object);
+BEGIN
+        GDStandardEvent__init_2__hTO(this, l_type, l_jsonObject)
+        GDForEachEvent__initFields(this)
+        this.f_objectsToPickExpression := GDExpression__new_1__hT(jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()))
+        this.f_objectsToPickSelected := FALSE
+END GDForEachEvent__init_2__pTO;
+PROCEDURE GDForEachEvent__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDForEachEvent
+BEGIN
+    GDForEachEvent__clinit()
+    NEW(this)
+    GDForEachEvent__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDForEachEvent__new_2__pTO;
+

@@ -1,0 +1,51 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.sprite*)
+
+(*jclass GDAnimation extends Object*)
+TYPE
+  GDAnimation* = POINTER TO RECORD (Object)
+    f_name*: Object
+    f_useMultipleDirections*: BOOLEAN
+    f_directionList*: Object
+  END
+VAR
+  GDAnimation__sinit: BOOLEAN
+PROCEDURE GDAnimation__clinit*();
+BEGIN
+    IF GDAnimation__sinit THEN RETURN END
+    GDAnimation__sinit := TRUE
+    Object__clinit()
+END GDAnimation__clinit;
+PROCEDURE GDAnimation__initFields*(this: GDAnimation);
+BEGIN
+    this.f_directionList := BasicArrayListD__new_0__h()
+END GDAnimation__initFields;
+PROCEDURE GDAnimation__init_1__pO*(this: GDAnimation; l_jsonObject: Object);
+  VAR
+    l_projectStrings: Object
+    l_jsonArray: Object
+    l_size: INT32
+    l_index: INT32
+BEGIN
+    Object__init_0__h(this)
+    GDAnimation__initFields(this)
+        l_projectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_name := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_projectStrings))
+        this.f_useMultipleDirections := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_USE_MULTIPLE_DIRECTIONS__cGDProjectStrings(l_projectStrings))
+        l_jsonArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_DIRECTIONS__cGDProjectStrings(l_projectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_jsonArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_add_1__hO__cBasicArrayList(this.f_directionList, GDDirection__new_1__hO(jm_getJSONObject_1__hI__cJSONArray(l_jsonArray, l_index)))
+            l_index := l_index + 1
+        END
+END GDAnimation__init_1__pO;
+PROCEDURE GDAnimation__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDAnimation
+BEGIN
+    GDAnimation__clinit()
+    NEW(this)
+    GDAnimation__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDAnimation__new_1__pO;
+

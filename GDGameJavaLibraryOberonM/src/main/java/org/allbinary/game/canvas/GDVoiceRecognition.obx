@@ -1,0 +1,93 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDVoiceRecognition extends Object*)
+TYPE
+  GDVoiceRecognition* = POINTER TO RECORD (Object)
+    f_status*: Object
+    f_error*: Object
+    f_result*: Object
+    f_success*: BOOLEAN
+    f_failed*: BOOLEAN
+  END
+VAR
+  GDVoiceRecognition__sinit: BOOLEAN
+PROCEDURE GDVoiceRecognition__clinit*();
+BEGIN
+    IF GDVoiceRecognition__sinit THEN RETURN END
+    GDVoiceRecognition__sinit := TRUE
+    Object__clinit()
+END GDVoiceRecognition__clinit;
+PROCEDURE GDVoiceRecognition__initFields*(this: GDVoiceRecognition);
+BEGIN
+    this.f_status := jr_str("")
+    this.f_error := jr_str("")
+    this.f_result := jr_str("")
+END GDVoiceRecognition__initFields;
+PROCEDURE GDVoiceRecognition__init_0__p*(this: GDVoiceRecognition);
+BEGIN
+    Object__init_0__h(this)
+    GDVoiceRecognition__initFields(this)
+END GDVoiceRecognition__init_0__p;
+PROCEDURE GDVoiceRecognition__new_0__p*(): Object;
+  VAR this: GDVoiceRecognition
+BEGIN
+    GDVoiceRecognition__clinit()
+    NEW(this)
+    GDVoiceRecognition__init_0__p(this)
+    RETURN this
+END GDVoiceRecognition__new_0__p;
+(*jparams GDVoiceRecognition__m_listen_1__pT_rV String*)
+PROCEDURE (this: GDVoiceRecognition) m_listen_1__pT_rV*(l_language: Object);
+BEGIN
+        GDVoiceRecognition__u_reject_1__hT(this, jr_str("Speech recognition unavailable"))
+END m_listen_1__pT_rV;
+(*jparams GDVoiceRecognition__m_begin_1__pT_rV String*)
+PROCEDURE (this: GDVoiceRecognition) m_begin_1__pT_rV*(l_message: Object);
+BEGIN
+        this.f_success := FALSE
+        this.f_failed := FALSE
+        this.f_error := jr_str("")
+        this.f_result := jr_str("")
+        this.f_status := l_message
+END m_begin_1__pT_rV;
+(*jparams GDVoiceRecognition__m_reject_1__pT_rV String*)
+PROCEDURE (this: GDVoiceRecognition) m_reject_1__pT_rV*(l_message: Object);
+BEGIN
+        GDVoiceRecognition__u_begin_1__hT(this, l_message)
+        this.f_error := l_message
+        this.f_failed := TRUE
+END m_reject_1__pT_rV;
+(*jparams GDVoiceRecognition__m_recognized_1__pT_rV String*)
+PROCEDURE (this: GDVoiceRecognition) m_recognized_1__pT_rV*(l_text: Object);
+BEGIN
+        GDVoiceRecognition__u_begin_1__hT(this, jr_str("Recognized"))
+        this.f_result := l_text
+        this.f_success := TRUE
+END m_recognized_1__pT_rV;
+PROCEDURE (this: GDVoiceRecognition) m_success_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_success
+    RETURN FALSE
+END m_success_0__p_rZ;
+PROCEDURE (this: GDVoiceRecognition) m_failed_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_failed
+    RETURN FALSE
+END m_failed_0__p_rZ;
+PROCEDURE (this: GDVoiceRecognition) m_status_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_status
+    RETURN NIL
+END m_status_0__p_rT;
+PROCEDURE (this: GDVoiceRecognition) m_error_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_error
+    RETURN NIL
+END m_error_0__p_rT;
+PROCEDURE (this: GDVoiceRecognition) m_result_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_result
+    RETURN NIL
+END m_result_0__p_rT;
+

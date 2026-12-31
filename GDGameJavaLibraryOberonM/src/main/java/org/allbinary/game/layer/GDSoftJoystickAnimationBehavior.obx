@@ -1,0 +1,75 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDSoftJoystickAnimationBehavior extends GDAnimationBehaviorBase*)
+TYPE
+  GDSoftJoystickAnimationBehavior* = POINTER TO RECORD (GDAnimationBehaviorBase)
+    f_touchMotionGestureFactory*: Object
+    f_initialX*: INT32
+    f_initialY*: INT32
+  END
+VAR
+  GDSoftJoystickAnimationBehavior__sinit: BOOLEAN
+PROCEDURE GDSoftJoystickAnimationBehavior__clinit*();
+BEGIN
+    IF GDSoftJoystickAnimationBehavior__sinit THEN RETURN END
+    GDSoftJoystickAnimationBehavior__sinit := TRUE
+    GDAnimationBehaviorBase__clinit()
+END GDSoftJoystickAnimationBehavior__clinit;
+PROCEDURE GDSoftJoystickAnimationBehavior__initFields*(this: GDSoftJoystickAnimationBehavior);
+BEGIN
+    this.f_touchMotionGestureFactory := TouchMotionGestureFactory__s_getInstance_0__h()
+END GDSoftJoystickAnimationBehavior__initFields;
+PROCEDURE GDSoftJoystickAnimationBehavior__init_0__p*(this: GDSoftJoystickAnimationBehavior);
+BEGIN
+    GDAnimationBehaviorBase__init_0__h(this)
+    GDSoftJoystickAnimationBehavior__initFields(this)
+END GDSoftJoystickAnimationBehavior__init_0__p;
+PROCEDURE GDSoftJoystickAnimationBehavior__new_0__p*(): Object;
+  VAR this: GDSoftJoystickAnimationBehavior
+BEGIN
+    GDSoftJoystickAnimationBehavior__clinit()
+    NEW(this)
+    GDSoftJoystickAnimationBehavior__init_0__p(this)
+    RETURN this
+END GDSoftJoystickAnimationBehavior__new_0__p;
+(*jparams GDSoftJoystickAnimationBehavior__m_init_2__pOAO_rAO GDObject,_*)
+PROCEDURE (this: GDSoftJoystickAnimationBehavior) m_init_2__pOAO_rAO*(l_gdObject: Object; l_animationInterfaceFactoryInterfaceArray: JObjArray): JObjArray;
+  VAR
+    l_indexedAnimationArray: JObjArray
+    l_simultaneousCompoundIndexedAnimation: Object
+    l_animation: Object
+BEGIN
+        l_indexedAnimationArray := jr_toObjArray(GDSoftJoystickAnimationBehavior__super_init_2__hOAO(this, l_gdObject, l_animationInterfaceFactoryInterfaceArray))
+        l_simultaneousCompoundIndexedAnimation := jcast_SimultaneousCompoundIndexedAnimation(l_indexedAnimationArray.a[0])
+        l_animation := jr_elemObjArray(jm_getAnimationInterfaceArray_0__h__cSimultaneousCompoundIndexedAnimation(l_simultaneousCompoundIndexedAnimation), 1)
+        IF jm_isFingerControls_0__h__cGDConfig(GDConfig__s_getInstance_0__h()) THEN
+            jm_setDx_1__hI__cAnimation(l_animation, jr_ishr(jgetf_width__cGDObject(l_gdObject), 2))
+            jm_setDy_1__hI__cAnimation(l_animation, jr_ishr(jgetf_height__cGDObject(l_gdObject), 2))
+        END
+        this.f_initialX := jm_getDx_0__h__cAnimation(l_animation)
+        this.f_initialY := jm_getDy_0__h__cAnimation(l_animation)
+        RETURN l_indexedAnimationArray
+    RETURN NIL
+END m_init_2__pOAO_rAO;
+(*jparams GDSoftJoystickAnimationBehavior__m_set_2__pOO_rV GDGameLayer,GDObject*)
+PROCEDURE (this: GDSoftJoystickAnimationBehavior) m_set_2__pOO_rV*(l_gameLayer: Object; l_gdObject: Object);
+  VAR
+    l_simultaneousCompoundIndexedAnimation: Object
+    l_animation: Object
+    l_softJoystickInterface: Object
+    l_point: Object
+BEGIN
+        l_simultaneousCompoundIndexedAnimation := jcast_SimultaneousCompoundIndexedAnimation(jr_elemObjArray(jm_getIndexedAnimationInterfaceArray_0__h__cGDGameLayer(l_gameLayer), 0))
+        l_animation := jr_elemObjArray(jm_getAnimationInterfaceArray_0__h__cSimultaneousCompoundIndexedAnimation(l_simultaneousCompoundIndexedAnimation), 1)
+        l_softJoystickInterface := jcast_SoftJoystickInterface(l_gdObject)
+        l_point := jm_getPoint_0__h__cSoftJoystickInterface(l_softJoystickInterface)
+        IF (l_point = jgetf_ZERO_ZERO__cPointFactory(PointFactory__s_getInstance_0__h())) THEN
+            jm_setDx_1__hI__cAnimation(l_animation, this.f_initialX)
+            jm_setDy_1__hI__cAnimation(l_animation, this.f_initialY)
+        ELSE
+            jm_setDx_1__hI__cAnimation(l_animation, ((jm_getX_0__h__cGPoint(l_point) - jm_getXP_0__h__cGDGameLayer(l_gameLayer)) - (jr_ishr(jm_getWidth_0__h__cGDGameLayer(l_gameLayer), 2))))
+            jm_setDy_1__hI__cAnimation(l_animation, ((jm_getY_0__h__cGPoint(l_point) - jm_getYP_0__h__cGDGameLayer(l_gameLayer)) - (jr_ishr(jm_getHeight_0__h__cGDGameLayer(l_gameLayer), 2))))
+        END
+END m_set_2__pOO_rV;
+

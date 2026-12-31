@@ -29,6 +29,13 @@ pub struct GDRectanglePath {
     pub previousY: i32,
     pub clockwise: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDRectanglePath
+impl crate::java::lang::JavaCycles::JavaTrace for GDRectanglePath {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GDRectanglePath_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDRectanglePath>>>> = crate::JavaStatic::new(|| GDRectanglePath::new());
 
@@ -74,8 +81,8 @@ impl GDRectanglePath {
         this.top = { let java_value = (this.previousY - ((if corner.starts_with(&String::from("Bottom")) { height.clone() } else { ((0) as f64) }))).clone(); java_value };
         this.right = this.left + width;
         this.bottom = this.top + height;
-        this.horizontal = { let java_value = ((0.001).max(horizontal)).clone(); java_value };
-        this.vertical = { let java_value = ((0.001).max(vertical)).clone(); java_value };
+        this.horizontal = { let java_value = (((0.001) as f64).max((horizontal) as f64)).clone(); java_value };
+        this.vertical = { let java_value = (((0.001) as f64).max((vertical) as f64)).clone(); java_value };
         this.clockwise = clockwise.clone();
         this.easing = easing.clone();
         { let java_arguments = (corner.clone(),); this.corner(java_arguments.0) };
@@ -241,11 +248,11 @@ impl GDRectanglePath {
                 
             }
             switch_value if switch_value == String::from("SetHorizontalEdgeDuration") => {
-                self.horizontal = { let java_value = ((0.001).max(value)).clone(); java_value };
+                self.horizontal = { let java_value = (((0.001) as f64).max((value) as f64)).clone(); java_value };
                 
             }
             switch_value if switch_value == String::from("SetVerticalEdgeDuration") => {
-                self.vertical = { let java_value = ((0.001).max(value)).clone(); java_value };
+                self.vertical = { let java_value = (((0.001) as f64).max((value) as f64)).clone(); java_value };
                 
             }
             _ => {
@@ -276,8 +283,8 @@ impl GDRectanglePath {
         if match &(GDRectanglePath_EMPTY.with(Clone::clone)) { Some(reference) => crate::java::lang::JavaSelf::java_self_object_address(crate::java::lang::JavaSelf::java_self_address(&*self)) == crate::java::lang::JavaSelf::java_self_object_address(reference.as_ptr() as *const u8 as usize), None => false } {
             return;
         }
-        let mut dx: i32 = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) } - self.previousX;
-        let mut dy: i32 = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) } - self.previousY;
+        let mut dx: i32 = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) }) - self.previousX;
+        let mut dy: i32 = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) }) - self.previousY;
         self.left += ((dx) as f64).clone();
         self.right += ((dx) as f64).clone();
         self.top += ((dy) as f64).clone();

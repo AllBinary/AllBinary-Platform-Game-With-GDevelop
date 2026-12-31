@@ -1,0 +1,169 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDVideoTimeline extends Object*)
+TYPE
+  GDVideoTimeline* = POINTER TO RECORD (Object)
+    f_frames*: INT32
+    f_stripSize*: INT32
+    f_rate*: LONGREAL
+    f_time*: LONGREAL
+    f_playing*: BOOLEAN
+    f_loop*: BOOLEAN
+    f_muted*: BOOLEAN
+    f_toggleHeld*: BOOLEAN
+    f_playingAtToggle*: BOOLEAN
+    f_volume*: LONGREAL
+  END
+VAR
+  GDVideoTimeline__sinit: BOOLEAN
+  GDVideoTimeline__sv_EMPTY*: Object
+PROCEDURE GDVideoTimeline__sget_EMPTY*(): Object; BEGIN GDVideoTimeline__clinit(); RETURN GDVideoTimeline__sv_EMPTY END GDVideoTimeline__sget_EMPTY;
+PROCEDURE GDVideoTimeline__sset_EMPTY*(v: Object): Object; BEGIN GDVideoTimeline__clinit(); GDVideoTimeline__sv_EMPTY := v; RETURN v END GDVideoTimeline__sset_EMPTY;
+PROCEDURE GDVideoTimeline__clinit*();
+BEGIN
+    IF GDVideoTimeline__sinit THEN RETURN END
+    GDVideoTimeline__sinit := TRUE
+    Object__clinit()
+    GDVideoTimeline__sv_EMPTY := GDVideoTimeline__new_5__hIIIZI(0, 1, 1, FALSE, 0)
+END GDVideoTimeline__clinit;
+PROCEDURE GDVideoTimeline__initFields*(this: GDVideoTimeline);
+BEGIN
+END GDVideoTimeline__initFields;
+PROCEDURE GDVideoTimeline__init_5__pIIDZD*(this: GDVideoTimeline; l_frames: INT32; l_stripSize: INT32; l_rate: LONGREAL; l_loop: BOOLEAN; l_volume: LONGREAL);
+BEGIN
+    Object__init_0__h(this)
+    GDVideoTimeline__initFields(this)
+        IF (((l_frames < 0) OR (l_stripSize < 1)) OR (~((l_rate > jr_d(0.0D0))))) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Invalid video dimensions")))
+        END
+        this.f_frames := l_frames
+        this.f_stripSize := l_stripSize
+        this.f_rate := l_rate
+        this.f_loop := l_loop
+        this.f_volume := Math__s_max_2__hID(0, Math__s_min_2__hID(100, l_volume))
+END GDVideoTimeline__init_5__pIIDZD;
+PROCEDURE GDVideoTimeline__new_5__pIIDZD*(l_frames: INT32; l_stripSize: INT32; l_rate: LONGREAL; l_loop: BOOLEAN; l_volume: LONGREAL): Object;
+  VAR this: GDVideoTimeline
+BEGIN
+    GDVideoTimeline__clinit()
+    NEW(this)
+    GDVideoTimeline__init_5__pIIDZD(this, l_frames, l_stripSize, l_rate, l_loop, l_volume)
+    RETURN this
+END GDVideoTimeline__new_5__pIIDZD;
+PROCEDURE (this: GDVideoTimeline) m_toggleRequested_1__pZ_rZ*(l_down: BOOLEAN): BOOLEAN;
+  VAR
+    l_edge: BOOLEAN
+BEGIN
+        l_edge := ((l_down & (~this.f_toggleHeld)) & (this.f_frames > 0))
+        IF l_edge THEN
+            this.f_playingAtToggle := this.f_playing
+        END
+        this.f_toggleHeld := (l_down & (this.f_frames > 0))
+        RETURN l_edge
+    RETURN FALSE
+END m_toggleRequested_1__pZ_rZ;
+PROCEDURE (this: GDVideoTimeline) m_play_0__p_rV*();
+BEGIN
+        IF (this.f_frames = 0) THEN
+            RETURN
+        END
+        IF (this.f_time >= GDVideoTimeline__u_duration_0__h(this)) THEN
+            this.f_time := 0.0D0
+        END
+        this.f_playing := TRUE
+END m_play_0__p_rV;
+PROCEDURE (this: GDVideoTimeline) m_pause_0__p_rV*();
+BEGIN
+        this.f_playing := FALSE
+END m_pause_0__p_rV;
+PROCEDURE (this: GDVideoTimeline) m_playing_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_playing
+    RETURN FALSE
+END m_playing_0__p_rZ;
+PROCEDURE (this: GDVideoTimeline) m_wasPlaying_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_playingAtToggle
+    RETURN FALSE
+END m_wasPlaying_0__p_rZ;
+PROCEDURE (this: GDVideoTimeline) m_looping_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_loop
+    RETURN FALSE
+END m_looping_0__p_rZ;
+PROCEDURE (this: GDVideoTimeline) m_muted_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_muted
+    RETURN FALSE
+END m_muted_0__p_rZ;
+PROCEDURE (this: GDVideoTimeline) m_loop_1__pZ_rV*(l_enabled: BOOLEAN);
+BEGIN
+        IF (this.f_frames > 0) THEN
+            this.f_loop := l_enabled
+        END
+END m_loop_1__pZ_rV;
+PROCEDURE (this: GDVideoTimeline) m_mute_1__pZ_rV*(l_enabled: BOOLEAN);
+BEGIN
+        IF (this.f_frames > 0) THEN
+            this.f_muted := l_enabled
+        END
+END m_mute_1__pZ_rV;
+PROCEDURE (this: GDVideoTimeline) m_volume_1__pD_rV*(l_value: LONGREAL);
+BEGIN
+        IF (this.f_frames > 0) THEN
+            this.f_volume := Math__s_max_2__hID(0, Math__s_min_2__hID(100, l_value))
+        END
+END m_volume_1__pD_rV;
+PROCEDURE (this: GDVideoTimeline) m_volume_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_volume
+    RETURN 0.0D0
+END m_volume_0__p_rD;
+PROCEDURE (this: GDVideoTimeline) m_duration_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN (jr_d(jr_d(this.f_frames)) / this.f_rate)
+    RETURN 0.0D0
+END m_duration_0__p_rD;
+PROCEDURE (this: GDVideoTimeline) m_time_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_time
+    RETURN 0.0D0
+END m_time_0__p_rD;
+PROCEDURE (this: GDVideoTimeline) m_seek_1__pD_rV*(l_seconds: LONGREAL);
+BEGIN
+        IF ((this.f_frames > 0) & (~Double__s_isNaN_1__hD(l_seconds))) THEN
+            this.f_time := Math__s_max_2__hID(0, Math__s_min_2__hDD(GDVideoTimeline__u_duration_0__h(this), l_seconds))
+        END
+END m_seek_1__pD_rV;
+PROCEDURE (this: GDVideoTimeline) m_advance_1__pJ_rV*(l_milliseconds: INT64);
+BEGIN
+        IF ((~this.f_playing) OR (l_milliseconds <= 0)) THEN
+            RETURN
+        END
+        this.f_time := (this.f_time + (jr_d(jr_d(l_milliseconds)) * 0.001D0))
+        IF (this.f_time >= GDVideoTimeline__u_duration_0__h(this)) THEN
+            IF this.f_loop THEN
+                this.f_time := jr_drem(this.f_time, GDVideoTimeline__u_duration_0__h(this))
+            ELSE
+                this.f_time := GDVideoTimeline__u_duration_0__h(this)
+                this.f_playing := FALSE
+            END
+        END
+END m_advance_1__pJ_rV;
+PROCEDURE (this: GDVideoTimeline) m_frame_0__p_rI*(): INT32;
+BEGIN
+        RETURN Math__s_max_2__hII(0, Math__s_min_2__hII((this.f_frames - 1), jr_d2i(((this.f_time * this.f_rate)))))
+    RETURN 0
+END m_frame_0__p_rI;
+PROCEDURE (this: GDVideoTimeline) m_strip_0__p_rI*(): INT32;
+BEGIN
+        RETURN jr_idiv(GDVideoTimeline__u_frame_0__h(this), this.f_stripSize)
+    RETURN 0
+END m_strip_0__p_rI;
+PROCEDURE (this: GDVideoTimeline) m_offset_0__p_rI*(): INT32;
+BEGIN
+        RETURN jr_irem(GDVideoTimeline__u_frame_0__h(this), this.f_stripSize)
+    RETURN 0
+END m_offset_0__p_rI;
+

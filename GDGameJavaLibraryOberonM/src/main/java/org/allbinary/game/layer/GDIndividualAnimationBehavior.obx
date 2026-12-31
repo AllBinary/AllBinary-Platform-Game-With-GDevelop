@@ -1,0 +1,136 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDIndividualAnimationBehavior extends GDAnimationBehaviorBase*)
+TYPE
+  GDIndividualAnimationBehavior* = POINTER TO RECORD (GDAnimationBehaviorBase)
+  END
+VAR
+  GDIndividualAnimationBehavior__sinit: BOOLEAN
+  GDIndividualAnimationBehavior__sv_instance*: Object
+PROCEDURE GDIndividualAnimationBehavior__sget_instance*(): Object; BEGIN GDIndividualAnimationBehavior__clinit(); RETURN GDIndividualAnimationBehavior__sv_instance END GDIndividualAnimationBehavior__sget_instance;
+PROCEDURE GDIndividualAnimationBehavior__sset_instance*(v: Object): Object; BEGIN GDIndividualAnimationBehavior__clinit(); GDIndividualAnimationBehavior__sv_instance := v; RETURN v END GDIndividualAnimationBehavior__sset_instance;
+PROCEDURE GDIndividualAnimationBehavior__clinit*();
+BEGIN
+    IF GDIndividualAnimationBehavior__sinit THEN RETURN END
+    GDIndividualAnimationBehavior__sinit := TRUE
+    GDAnimationBehaviorBase__clinit()
+    GDIndividualAnimationBehavior__sv_instance := GDIndividualAnimationBehavior__new_0__h()
+END GDIndividualAnimationBehavior__clinit;
+PROCEDURE GDIndividualAnimationBehavior__initFields*(this: GDIndividualAnimationBehavior);
+BEGIN
+END GDIndividualAnimationBehavior__initFields;
+PROCEDURE GDIndividualAnimationBehavior__init_0__p*(this: GDIndividualAnimationBehavior);
+BEGIN
+    GDAnimationBehaviorBase__init_0__h(this)
+    GDIndividualAnimationBehavior__initFields(this)
+END GDIndividualAnimationBehavior__init_0__p;
+PROCEDURE GDIndividualAnimationBehavior__new_0__p*(): Object;
+  VAR this: GDIndividualAnimationBehavior
+BEGIN
+    GDIndividualAnimationBehavior__clinit()
+    NEW(this)
+    GDIndividualAnimationBehavior__init_0__p(this)
+    RETURN this
+END GDIndividualAnimationBehavior__new_0__p;
+PROCEDURE GDIndividualAnimationBehavior__s_getInstance_0__p*(): Object;
+BEGIN
+    GDIndividualAnimationBehavior__clinit()
+        RETURN GDIndividualAnimationBehavior__sget_instance()
+    RETURN NIL
+END GDIndividualAnimationBehavior__s_getInstance_0__p;
+(*jparams GDIndividualAnimationBehavior__s_hasAnimationEnded_1__pO IndexedAnimation*)
+PROCEDURE GDIndividualAnimationBehavior__s_hasAnimationEnded_1__pO*(l_current: Object): BOOLEAN;
+  VAR
+    l_behavior: Object
+BEGIN
+    GDIndividualAnimationBehavior__clinit()
+        IF ((~jm_isLastFrame_0__h__cIndexedAnimation(l_current)) OR (~(jisa_IndexedAnimationBehavior(jm_getAnimationBehavior_0__h__cIndexedAnimation(l_current))))) THEN
+            RETURN FALSE
+        END
+        l_behavior := jcast_IndexedAnimationBehavior(jm_getAnimationBehavior_0__h__cIndexedAnimation(l_current))
+        RETURN ((jgetf_loopTotal__cIndexedAnimationBehavior(l_behavior) >= 0) & (jgetf_elapsedTime__cIndexedAnimationBehavior(l_behavior) >= jgetf_frameDelayTime__cIndexedAnimationBehavior(l_behavior)))
+    RETURN FALSE
+END GDIndividualAnimationBehavior__s_hasAnimationEnded_1__pO;
+(*jparams GDIndividualAnimationBehavior__m_animate_3__pOAOJ_rV GDObject,_,_*)
+PROCEDURE (this: GDIndividualAnimationBehavior) m_animate_3__pOAOJ_rV*(l_gdObject: Object; l_initIndexedAnimationInterfaceArray: JObjArray; l_timeDelta: INT64);
+  VAR
+    l_indexedAnimation: Object
+    l_expected: INT32
+    l_timing: Object
+    l_forward: BOOLEAN
+    l_looping: BOOLEAN
+    l_delay: INT64
+    l_scaledDelta: INT64
+    l_elapsed: INT64
+    l_steps: INT64
+    l_size: INT32
+    l_commonStrings: Object
+    l_e: Object
+    jres_N69864: JAny
+    jexc_N69864: Object
+    jtbrk_N69864: BOOLEAN
+    jtcont_N69864: BOOLEAN
+    jret: BOOLEAN
+  PROCEDURE jif_N70551(): INT64;
+  BEGIN
+    IF (l_delay > 0) THEN RETURN jr_ldiv(l_elapsed, l_delay) ELSE RETURN 1 END
+  END jif_N70551;
+  PROCEDURE jif_N70636(): INT64;
+  BEGIN
+    IF (l_delay > 0) THEN RETURN jr_lrem(l_elapsed, l_delay) ELSE RETURN 0 END
+  END jif_N70636;
+  PROCEDURE jtry_N69864();
+  BEGIN
+            IF ((l_timeDelta <= 0) OR (jgetf_timeScale__cGDObject(l_gdObject) = jr_d2f(jr_d(0.0S0)))) THEN
+                jret := TRUE; RETURN
+            END
+            l_indexedAnimation := l_initIndexedAnimationInterfaceArray.a[jgetf_animation__cGDObject(l_gdObject)]
+            l_expected := jm_animationFrameCount_0__h__cGDObject(l_gdObject)
+            IF ((l_expected > 0) & (l_expected # jm_getSize_0__h__cIndexedAnimation(l_indexedAnimation))) THEN
+                jret := TRUE; RETURN
+            END
+            l_timing := jcast_IndexedAnimationBehavior(jm_getAnimationBehavior_0__h__cIndexedAnimation(l_indexedAnimation))
+            l_forward := (jgetf_timeScale__cGDObject(l_gdObject) > jr_d2f(jr_d(0.0S0)))
+            l_looping := (jgetf_loopTotal__cIndexedAnimationBehavior(l_timing) < 0)
+            l_delay := jgetf_frameDelayTime__cIndexedAnimationBehavior(l_timing)
+            l_scaledDelta := Math__s_round_1__hD((jr_d(l_timeDelta) * Math__s_abs_1__hD(jr_d(jgetf_timeScale__cGDObject(l_gdObject)))))
+            l_elapsed := (Math__s_min_2__hJJ(jgetf_elapsedTime__cIndexedAnimationBehavior(l_timing), (Long__sget_MAX_VALUE() - l_scaledDelta)) + l_scaledDelta)
+            l_steps := jif_N70551()
+            jgetf_elapsedTime__cIndexedAnimationBehavior(l_timing) := jif_N70636()
+            l_size := jm_getSize_0__h__cIndexedAnimation(l_indexedAnimation)
+            IF (l_looping & (l_size > 0)) THEN
+                l_steps := jr_lrem(l_steps, l_size)
+            ELSE
+                l_steps := Math__s_min_2__hJI(l_steps, Math__s_max_2__hII(1, l_size))
+            END
+            LOOP
+                IF ~((l_steps > 0)) THEN EXIT END
+                IF (((~l_looping) & l_forward) & jm_isLastFrame_0__h__cIndexedAnimation(l_indexedAnimation)) THEN
+                    jgetf_elapsedTime__cIndexedAnimationBehavior(l_timing) := l_delay
+                    EXIT
+                END
+                IF l_forward THEN
+                    jm_nextFrame_0__h__cIndexedAnimation(l_indexedAnimation)
+                ELSE
+                    jm_previousFrame_0__h__cIndexedAnimation(l_indexedAnimation)
+                END
+                l_steps := l_steps - 1
+            END
+  END jtry_N69864;
+BEGIN
+        jtbrk_N69864 := FALSE; jtcont_N69864 := FALSE; jres_N69864 := NIL
+        PCALL(jres_N69864, jtry_N69864)
+        IF jres_N69864 # NIL THEN
+            jexc_N69864 := jr_excObj(jres_N69864)
+            IF jisa_Exception(jexc_N69864) THEN
+                l_e := jexc_N69864
+            l_commonStrings := CommonStrings__s_getInstance_0__h()
+            jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jgetf_EXCEPTION__cCommonStrings(l_commonStrings), this, jr_str("animate"), l_e)
+            ELSE
+                RAISE(jres_N69864)
+            END
+        END
+        IF jret THEN RETURN END
+END m_animate_3__pOAOJ_rV;
+

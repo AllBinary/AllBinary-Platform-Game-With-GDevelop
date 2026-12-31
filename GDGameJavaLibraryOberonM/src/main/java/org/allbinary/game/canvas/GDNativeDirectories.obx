@@ -1,0 +1,169 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDNativeDirectories extends GDDirectories*)
+TYPE
+  GDNativeDirectories* = POINTER TO RECORD (GDDirectories)
+    f_desktop*: Object
+    f_documents*: Object
+  END
+VAR
+  GDNativeDirectories__sinit: BOOLEAN
+PROCEDURE GDNativeDirectories__clinit*();
+BEGIN
+    IF GDNativeDirectories__sinit THEN RETURN END
+    GDNativeDirectories__sinit := TRUE
+    GDDirectories__clinit()
+END GDNativeDirectories__clinit;
+PROCEDURE GDNativeDirectories__initFields*(this: GDNativeDirectories);
+BEGIN
+END GDNativeDirectories__initFields;
+PROCEDURE GDNativeDirectories__s_installConfigured_0__p*();
+  VAR
+    l_root: Object
+    l_invalidRoot: Object
+    jres_N67664: JAny
+    jexc_N67664: Object
+    jtbrk_N67664: BOOLEAN
+    jtcont_N67664: BOOLEAN
+  PROCEDURE jtry_N67664();
+  BEGIN
+            GDDirectories__s_install_1__hO(GDNativeDirectories__new_1__hO(File__new_1__hT(l_root)))
+  END jtry_N67664;
+BEGIN
+    GDNativeDirectories__clinit()
+        l_root := System__s_getProperty_2__hTT(jr_str("allbinary.gd.directoryRoot"), jr_str(""))
+        IF jm_isEmpty_0__h__cString(l_root) THEN
+            RETURN
+        END
+        jtbrk_N67664 := FALSE; jtcont_N67664 := FALSE; jres_N67664 := NIL
+        PCALL(jres_N67664, jtry_N67664)
+        IF jres_N67664 # NIL THEN
+            jexc_N67664 := jr_excObj(jres_N67664)
+            IF jisa_IOException(jexc_N67664) OR jisa_SecurityException(jexc_N67664) THEN
+                l_invalidRoot := jexc_N67664
+            GDDirectories__s_install_1__hO(GDDirectories__new_0__h())
+            ELSE
+                RAISE(jres_N67664)
+            END
+        END
+END GDNativeDirectories__s_installConfigured_0__p;
+PROCEDURE GDNativeDirectories__init_1__pO*(this: GDNativeDirectories; l_root_j1: Object);
+  VAR
+    l_approved: Object
+BEGIN
+    GDDirectories__init_0__h(this)
+    GDNativeDirectories__initFields(this)
+        l_approved := GDNativeDirectories__s_existing_1__hO(l_root_j1)
+        this.f_desktop := GDNativeDirectories__s_existing_1__hO(File__new_2__hOT(l_approved, jr_str("Desktop")))
+        this.f_documents := GDNativeDirectories__s_existing_1__hO(File__new_2__hOT(l_approved, jr_str("Documents")))
+END GDNativeDirectories__init_1__pO;
+PROCEDURE GDNativeDirectories__new_1__pO*(l_root_j1: Object): Object;
+  VAR this: GDNativeDirectories
+BEGIN
+    GDNativeDirectories__clinit()
+    NEW(this)
+    GDNativeDirectories__init_1__pO(this, l_root_j1)
+    RETURN this
+END GDNativeDirectories__new_1__pO;
+(*jparams GDNativeDirectories__s_existing_1__pO File*)
+PROCEDURE GDNativeDirectories__s_existing_1__pO*(l_directory: Object): Object;
+BEGIN
+    GDNativeDirectories__clinit()
+        IF ((((~jm_isAbsolute_0__h__cFile(l_directory)) OR (jm_getParentFile_0__h__cFile(l_directory) = NIL)) OR (~jm_isDirectory_1__hT__cAbFileSystem(AbFileSystem__s_getInstance_0__h(), jm_getPath_0__h__cFile(l_directory)))) OR (~jm_equals_1__hU__cFile(l_directory, jm_getCanonicalFile_0__h__cFile(l_directory)))) THEN
+            jr_throw(IOException__new_1__hT(jr_str("Expected an existing, canonical directory")))
+        END
+        RETURN l_directory
+    RETURN NIL
+END GDNativeDirectories__s_existing_1__pO;
+PROCEDURE (this: GDNativeDirectories) m_desktopPath_0__p_rT*(): Object;
+BEGIN
+        RETURN jm_getPath_0__h__cFile(this.f_desktop)
+    RETURN NIL
+END m_desktopPath_0__p_rT;
+PROCEDURE (this: GDNativeDirectories) m_documentsPath_0__p_rT*(): Object;
+BEGIN
+        RETURN jm_getPath_0__h__cFile(this.f_documents)
+    RETURN NIL
+END m_documentsPath_0__p_rT;
+(*jparams GDNativeDirectories__s_validLeaf_1__pT String*)
+PROCEDURE GDNativeDirectories__s_validLeaf_1__pT*(l_name: Object): BOOLEAN;
+  VAR
+    l_c: INT32
+    l_index: INT32
+    l_dot: INT32
+    l_base: Object
+  PROCEDURE jif_N68997(): Object;
+  BEGIN
+    IF (l_dot < 0) THEN RETURN l_name ELSE RETURN jm_substring_2__hII__cString(l_name, 0, l_dot) END
+  END jif_N68997;
+BEGIN
+    GDNativeDirectories__clinit()
+        IF (((jm_isEmpty_0__h__cString(l_name) OR (jm_length_0__h__cString(l_name) > 255)) OR (~jm_equals_1__hT__cString(l_name, jm_trim_0__h__cString(l_name)))) OR jm_endsWith_1__hT__cString(l_name, jr_str("."))) THEN
+            RETURN FALSE
+        END
+        l_index := 0
+        WHILE (l_index < jm_length_0__h__cString(l_name)) DO
+            l_c := jm_charAt_1__hI__cString(l_name, l_index)
+            IF (((((~Character__s_isLetterOrDigit_1__hC(l_c)) & (l_c # 32)) & (l_c # 95)) & (l_c # 45)) & (l_c # 46)) THEN
+                RETURN FALSE
+            END
+            l_index := l_index + 1
+        END
+        l_dot := jm_indexOf_1__hC__cString(l_name, 46)
+        l_base := jm_trim_0__h((jif_N68997()))
+        IF ((((jm_isEmpty_0__h__cString(l_base) OR jm_equalsIgnoreCase_1__hT__cString(l_base, jr_str("con"))) OR jm_equalsIgnoreCase_1__hT__cString(l_base, jr_str("prn"))) OR jm_equalsIgnoreCase_1__hT__cString(l_base, jr_str("aux"))) OR jm_equalsIgnoreCase_1__hT__cString(l_base, jr_str("nul"))) THEN
+            RETURN FALSE
+        END
+        RETURN (((jm_length_0__h__cString(l_base) # 4) OR (~Character__s_isDigit_1__hU(jm_charAt_1__hI__cString(l_base, 3)))) OR (((~DesktopStringSupport__s_region_6__hTZITII(l_base, TRUE, 0, jr_str("com"), 0, 3)) & (~DesktopStringSupport__s_region_6__hTZITII(l_base, TRUE, 0, jr_str("lpt"), 0, 3)))))
+    RETURN FALSE
+END GDNativeDirectories__s_validLeaf_1__pT;
+(*jparams GDNativeDirectories__m_makeDirectory_1__pT_rZ String*)
+PROCEDURE (this: GDNativeDirectories) m_makeDirectory_1__pT_rZ*(l_path: Object): BOOLEAN;
+  VAR
+    l_parent: Object
+    l_leaf: Object
+    l_child: Object
+    l_invalidDirectory: Object
+    jres_N69462: JAny
+    jexc_N69462: Object
+    jtbrk_N69462: BOOLEAN
+    jtcont_N69462: BOOLEAN
+    jret: BOOLEAN
+    jretv: BOOLEAN
+  PROCEDURE jtry_N69462();
+  BEGIN
+            
+            IF jm_startsWith_1__hT__cString(l_path, jr_concat(GDNativeDirectories__u_desktopPath_0__h(this), jr_strC(FileSystem__s_PathDelimiter_0__h()))) THEN
+                l_parent := this.f_desktop
+            ELSIF jm_startsWith_1__hT__cString(l_path, jr_concat(GDNativeDirectories__u_documentsPath_0__h(this), jr_strC(FileSystem__s_PathDelimiter_0__h()))) THEN
+                l_parent := this.f_documents
+            ELSE
+                jretv := FALSE; jret := TRUE; RETURN
+            END
+            l_leaf := jm_substring_1__hI__cString(l_path, (jm_length_0__h__cString(jm_getPath_0__h__cFile(l_parent)) + 1))
+            IF (~GDNativeDirectories__s_validLeaf_1__hT(l_leaf)) THEN
+                jretv := FALSE; jret := TRUE; RETURN
+            END
+            l_child := File__new_2__hOT(GDNativeDirectories__s_existing_1__hO(l_parent), l_leaf)
+            IF ((~jm_equals_1__hU__cFile(l_child, jm_getCanonicalFile_0__h__cFile(l_child))) OR jm_isDirectoryOrFile_1__hT__cAbFileSystem(AbFileSystem__s_getInstance_0__h(), jm_getPath_0__h__cFile(l_child))) THEN
+                jretv := FALSE; jret := TRUE; RETURN
+            END
+            jretv := jm_mkdir_0__h__cFile(l_child); jret := TRUE; RETURN
+  END jtry_N69462;
+BEGIN
+        jtbrk_N69462 := FALSE; jtcont_N69462 := FALSE; jres_N69462 := NIL
+        PCALL(jres_N69462, jtry_N69462)
+        IF jres_N69462 # NIL THEN
+            jexc_N69462 := jr_excObj(jres_N69462)
+            IF jisa_IOException(jexc_N69462) OR jisa_SecurityException(jexc_N69462) THEN
+                l_invalidDirectory := jexc_N69462
+            RETURN FALSE
+            ELSE
+                RAISE(jres_N69462)
+            END
+        END
+        IF jret THEN RETURN jretv END
+    RETURN FALSE
+END m_makeDirectory_1__pT_rZ;
+

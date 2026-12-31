@@ -1,0 +1,414 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDFlock extends Object*)
+TYPE
+  GDFlock* = POINTER TO RECORD (Object)
+    f_flock*: Object
+    f_stepped*: Object
+    f_birds*: JObjArray
+  END
+VAR
+  GDFlock__sinit: BOOLEAN
+PROCEDURE GDFlock__clinit*();
+BEGIN
+    IF GDFlock__sinit THEN RETURN END
+    GDFlock__sinit := TRUE
+    Object__clinit()
+END GDFlock__clinit;
+PROCEDURE GDFlock__initFields*(this: GDFlock);
+BEGIN
+    this.f_flock := WeakHashMap__new_0__h()
+    this.f_stepped := IdentityHashMap__new_0__h()
+    this.f_birds := jr_newObjArray(0)
+END GDFlock__initFields;
+PROCEDURE GDFlock__init_0__p*(this: GDFlock);
+BEGIN
+    Object__init_0__h(this)
+    GDFlock__initFields(this)
+END GDFlock__init_0__p;
+PROCEDURE GDFlock__new_0__p*(): Object;
+  VAR this: GDFlock
+BEGIN
+    GDFlock__clinit()
+    NEW(this)
+    GDFlock__init_0__p(this)
+    RETURN this
+END GDFlock__new_0__p;
+(*jparams GDFlock__m_bird_1__pO_rO GDGameLayer*)
+PROCEDURE (this: GDFlock) m_bird_1__pO_rO*(l_layer: Object): Object;
+  VAR
+    l_bird: Object
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_flock, l_layer)) THEN
+            l_bird := Bird__new_0__h()
+            jgetf_x__cBird(l_bird) := jm_getXP_0__h__cGDGameLayer(l_layer)
+            jgetf_y__cBird(l_bird) := jm_getYP_0__h__cGDGameLayer(l_layer)
+            jm_put_2__hOO__cWeakHashMap(this.f_flock, l_layer, l_bird)
+        END
+        RETURN jm_get_1__hO__cWeakHashMap(this.f_flock, l_layer)
+    RETURN NIL
+END m_bird_1__pO_rO;
+(*jparams GDFlock__m_set_3__pOTD_rV GDGameLayer,String,_*)
+PROCEDURE (this: GDFlock) m_set_3__pOTD_rV*(l_layer: Object; l_key: Object; l_value: LONGREAL);
+  VAR
+    l_bird: Object
+BEGIN
+        l_bird := GDFlock__u_bird_1__hO(this, l_layer)
+        jgetf_changed__cBird(l_bird) := BITOR(jgetf_changed__cBird(l_bird), GDFlock__s_settingMask_1__hT(l_key))
+        GDFlock__s_apply_3__hOTD(l_bird, l_key, l_value)
+END m_set_3__pOTD_rV;
+(*jparams GDFlock__s_settingMask_1__pT String*)
+PROCEDURE GDFlock__s_settingMask_1__pT*(l_key: Object): INT32;
+  VAR
+    jsw_N84460: Object
+    jswcont_N84460: BOOLEAN
+BEGIN
+    GDFlock__clinit()
+        jswcont_N84460 := FALSE
+        jsw_N84460 := l_key
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N84460 = jr_str("MaxSpeed")) THEN
+                RETURN 1
+            ELSIF (jsw_N84460 = jr_str("MaxAcceleration")) THEN
+                RETURN 2
+            ELSIF (jsw_N84460 = jr_str("AlignmentWeight")) THEN
+                RETURN 4
+            ELSIF (jsw_N84460 = jr_str("SeparationWeight")) THEN
+                RETURN 8
+            ELSIF (jsw_N84460 = jr_str("CohesionWeight")) THEN
+                RETURN 16
+            ELSIF (jsw_N84460 = jr_str("AlignmentRadius")) THEN
+                RETURN 32
+            ELSIF (jsw_N84460 = jr_str("SeparationRadius")) THEN
+                RETURN 64
+            ELSIF (jsw_N84460 = jr_str("CohesionRadius")) THEN
+                RETURN 128
+            ELSE
+                RETURN 0
+            END
+            EXIT
+        END
+    RETURN 0
+END GDFlock__s_settingMask_1__pT;
+(*jparams GDFlock__m_needsConfiguration_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDFlock) m_needsConfiguration_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN (~jgetf_configured__cBird(GDFlock__u_bird_1__hO(this, l_layer)))
+    RETURN FALSE
+END m_needsConfiguration_1__pO_rZ;
+(*jparams GDFlock__m_initial_3__pOTD_rV GDGameLayer,String,_*)
+PROCEDURE (this: GDFlock) m_initial_3__pOTD_rV*(l_layer: Object; l_key: Object; l_value: LONGREAL);
+  VAR
+    l_bird: Object
+BEGIN
+        l_bird := GDFlock__u_bird_1__hO(this, l_layer)
+        IF ((BITAND(jgetf_changed__cBird(l_bird), GDFlock__s_settingMask_1__hT(l_key))) = 0) THEN
+            GDFlock__s_apply_3__hOTD(l_bird, l_key, l_value)
+        END
+END m_initial_3__pOTD_rV;
+(*jparams GDFlock__s_apply_3__pOTD Bird,String,_*)
+PROCEDURE GDFlock__s_apply_3__pOTD*(l_bird: Object; l_key: Object; l_value: LONGREAL);
+  VAR
+    jsw_N85104: Object
+    jswcont_N85104: BOOLEAN
+BEGIN
+    GDFlock__clinit()
+        jswcont_N85104 := FALSE
+        jsw_N85104 := l_key
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N85104 = jr_str("MaxSpeed")) THEN
+                jgetf_speed__cBird(l_bird) := Math__s_max_2__hID(0, l_value)
+                EXIT
+            ELSIF (jsw_N85104 = jr_str("MaxAcceleration")) THEN
+                jgetf_acceleration__cBird(l_bird) := Math__s_max_2__hID(0, l_value)
+                EXIT
+            ELSIF (jsw_N85104 = jr_str("AlignmentWeight")) THEN
+                jgetf_alignment__cBird(l_bird) := l_value
+                EXIT
+            ELSIF (jsw_N85104 = jr_str("SeparationWeight")) THEN
+                jgetf_separation__cBird(l_bird) := l_value
+                EXIT
+            ELSIF (jsw_N85104 = jr_str("CohesionWeight")) THEN
+                jgetf_cohesion__cBird(l_bird) := l_value
+                EXIT
+            ELSIF (jsw_N85104 = jr_str("AlignmentRadius")) THEN
+                jgetf_alignmentRadius__cBird(l_bird) := Math__s_max_2__hID(0, l_value)
+                EXIT
+            ELSIF (jsw_N85104 = jr_str("SeparationRadius")) THEN
+                jgetf_separationRadius__cBird(l_bird) := Math__s_max_2__hID(0, l_value)
+                EXIT
+            ELSIF (jsw_N85104 = jr_str("CohesionRadius")) THEN
+                jgetf_cohesionRadius__cBird(l_bird) := Math__s_max_2__hID(0, l_value)
+                EXIT
+            END
+            EXIT
+        END
+END GDFlock__s_apply_3__pOTD;
+(*jparams GDFlock__m_seek_3__pOOD_rV GDGameLayer,GDGameLayer,_*)
+PROCEDURE (this: GDFlock) m_seek_3__pOOD_rV*(l_layer: Object; l_target: Object; l_weight: LONGREAL);
+BEGIN
+        GDFlock__u_seek_4__hOIID(this, l_layer, jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_target)), jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_target)), l_weight)
+END m_seek_3__pOOD_rV;
+(*jparams GDFlock__m_seek_4__pODDD_rV GDGameLayer,_,_,_*)
+PROCEDURE (this: GDFlock) m_seek_4__pODDD_rV*(l_layer: Object; l_x: LONGREAL; l_y: LONGREAL; l_weight: LONGREAL);
+BEGIN
+        jm_point_3__hDDD__cBird(GDFlock__u_bird_1__hO(this, l_layer), (l_x - jr_d(jr_d(jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))), (l_y - jr_d(jr_d(jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))), l_weight)
+END m_seek_4__pODDD_rV;
+(*jparams GDFlock__m_avoid_5__pODDDD_rV GDGameLayer,_,_,_,_*)
+PROCEDURE (this: GDFlock) m_avoid_5__pODDDD_rV*(l_layer: Object; l_x: LONGREAL; l_y: LONGREAL; l_radius: LONGREAL; l_weight: LONGREAL);
+  VAR
+    l_bird: Object
+    l_speed: LONGREAL
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_distance: LONGREAL
+BEGIN
+        l_bird := GDFlock__u_bird_1__hO(this, l_layer)
+        l_speed := Math__s_hypot_2__hDD(jgetf_vx__cBird(l_bird), jgetf_vy__cBird(l_bird))
+        IF ((l_speed = jr_d(0.0D0)) OR (l_radius <= jr_d(0.0D0))) THEN
+            RETURN
+        END
+        l_dx := (l_x - jr_d(jr_d(jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))))
+        l_dy := (l_y - jr_d(jr_d(jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))))
+        l_distance := ((((jgetf_vy__cBird(l_bird) * l_dx) - (jgetf_vx__cBird(l_bird) * l_dy))) / l_speed)
+        IF ((l_distance > jr_d(0.0D0)) & (l_distance < l_radius)) THEN
+            jm_point_3__hDDD__cBird(l_bird, (-l_dy), l_dx, l_weight)
+        ELSIF ((l_distance < jr_d(0.0D0)) & (l_distance > (-l_radius))) THEN
+            jm_point_3__hDDD__cBird(l_bird, l_dy, (-l_dx), l_weight)
+        END
+END m_avoid_5__pODDDD_rV;
+(*jparams GDFlock__m_step_4__pOJJZ_rV BasicArrayList,_,_,_*)
+PROCEDURE (this: GDFlock) m_step_4__pOJJZ_rV*(l_layers: Object; l_frame: INT64; l_elapsed: INT64; l_rotate: BOOLEAN);
+  VAR
+    l_size: INT32
+    l_layer: Object
+    l_bird: Object
+    l_i: INT32
+    l_seconds: LONGREAL
+BEGIN
+        IF (jm_containsKey_1__hO__cIdentityHashMap(this.f_stepped, l_layers) & (jm_longValue_0__h__cNumber(jm_get_1__hO__cIdentityHashMap(this.f_stepped, l_layers)) = l_frame)) THEN
+            RETURN
+        END
+        jm_put_2__hOJ__cIdentityHashMap(this.f_stepped, l_layers, l_frame)
+        l_size := jm_size_0__h__cBasicArrayList(l_layers)
+        IF (jr_alen(this.f_birds) < l_size) THEN
+            this.f_birds := jr_newObjArray(l_size)
+        END
+        l_i := 0
+        WHILE (l_i < l_size) DO
+            l_layer := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_layers, l_i))
+            l_bird := GDFlock__u_bird_1__hO(this, l_layer)
+            IF (jm_getXP_0__h__cGDGameLayer(l_layer) # Math__s_round_1__hD(jgetf_x__cBird(l_bird))) THEN
+                jgetf_x__cBird(l_bird) := jm_getXP_0__h__cGDGameLayer(l_layer)
+            END
+            IF (jm_getYP_0__h__cGDGameLayer(l_layer) # Math__s_round_1__hD(jgetf_y__cBird(l_bird))) THEN
+                jgetf_y__cBird(l_bird) := jm_getYP_0__h__cGDGameLayer(l_layer)
+            END
+            jgetf_rotate__cBird(l_bird) := l_rotate
+            jgetf_configured__cBird(l_bird) := TRUE
+            this.f_birds.a[l_i] := l_bird
+            l_i := l_i + 1
+        END
+        l_i := 0
+        WHILE (l_i < l_size) DO
+            jm_steer_2__hAOI__cBird(this.f_birds.a[l_i], this.f_birds, l_size)
+            l_i := l_i + 1
+        END
+        l_seconds := (jr_d(Math__s_max_2__hIJ(0, l_elapsed)) * 0.001D0)
+        l_i := 0
+        WHILE (l_i < l_size) DO
+            jm_move_2__hOD__cBird(this.f_birds.a[l_i], jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_layers, l_i)), l_seconds)
+            l_i := l_i + 1
+        END
+END m_step_4__pOJJZ_rV;
+(*jparams GDFlock__m_remove_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDFlock) m_remove_1__pO_rV*(l_layer: Object);
+BEGIN
+        jm_remove_1__hO__cWeakHashMap(this.f_flock, l_layer)
+END m_remove_1__pO_rV;
+PROCEDURE (this: GDFlock) m_clear_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cWeakHashMap(this.f_flock)
+        jm_clear_0__h__cIdentityHashMap(this.f_stepped)
+        this.f_birds := jr_newObjArray(0)
+END m_clear_0__p_rV;
+
+(*jclass Bird extends Object*)
+(*jouter Bird GDFlock static*)
+TYPE
+  Bird* = POINTER TO RECORD (Object)
+    f_x*: LONGREAL
+    f_y*: LONGREAL
+    f_vx*: LONGREAL
+    f_vy*: LONGREAL
+    f_ax*: LONGREAL
+    f_ay*: LONGREAL
+    f_requestX*: LONGREAL
+    f_requestY*: LONGREAL
+    f_speed*: LONGREAL
+    f_acceleration*: LONGREAL
+    f_cohesion*: LONGREAL
+    f_separation*: LONGREAL
+    f_alignment*: LONGREAL
+    f_cohesionRadius*: LONGREAL
+    f_separationRadius*: LONGREAL
+    f_alignmentRadius*: LONGREAL
+    f_rotate*: BOOLEAN
+    f_configured*: BOOLEAN
+    f_changed*: INT32
+  END
+VAR
+  Bird__sinit: BOOLEAN
+PROCEDURE Bird__clinit*();
+BEGIN
+    IF Bird__sinit THEN RETURN END
+    Bird__sinit := TRUE
+    Object__clinit()
+END Bird__clinit;
+PROCEDURE Bird__initFields*(this: Bird);
+BEGIN
+    this.f_speed := 360.0D0
+    this.f_acceleration := 360.0D0
+    this.f_cohesion := 1.0D0
+    this.f_separation := 10.0D0
+    this.f_alignment := 1.0D0
+    this.f_cohesionRadius := 64.0D0
+    this.f_separationRadius := 32.0D0
+    this.f_alignmentRadius := 48.0D0
+    this.f_rotate := TRUE
+END Bird__initFields;
+PROCEDURE Bird__init_0__p*(this: Bird);
+BEGIN
+    Object__init_0__h(this)
+    Bird__initFields(this)
+END Bird__init_0__p;
+PROCEDURE Bird__new_0__p*(): Object;
+  VAR this: Bird
+BEGIN
+    Bird__clinit()
+    NEW(this)
+    Bird__init_0__p(this)
+    RETURN this
+END Bird__new_0__p;
+PROCEDURE (this: Bird) m_point_3__pDDD_rV*(l_dx: LONGREAL; l_dy: LONGREAL; l_weight: LONGREAL);
+  VAR
+    l_length: LONGREAL
+BEGIN
+            l_length := Math__s_hypot_2__hDD(l_dx, l_dy)
+            IF (l_length > jr_d(0.0D0)) THEN
+                this.f_requestX := (this.f_requestX + ((l_weight * l_dx) / l_length))
+                this.f_requestY := (this.f_requestY + ((l_weight * l_dy) / l_length))
+            END
+END m_point_3__pDDD_rV;
+PROCEDURE (this: Bird) m_steer_2__pAOI_rV*(l_neighbors: JObjArray; l_size: INT32);
+  VAR
+    l_separateX: LONGREAL
+    l_separateY: LONGREAL
+    l_alignX: LONGREAL
+    l_alignY: LONGREAL
+    l_gatherX: LONGREAL
+    l_gatherY: LONGREAL
+    l_close: LONGREAL
+    l_parallel: LONGREAL
+    l_gather: LONGREAL
+    l_other: Object
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_distance: LONGREAL
+    l_i: INT32
+    l_desired: LONGREAL
+    l_factor: LONGREAL
+    l_length: LONGREAL
+  PROCEDURE jif_N82310(): LONGREAL;
+  BEGIN
+    IF (l_desired > jr_d(0.0D0)) THEN RETURN (this.f_speed / l_desired) ELSE RETURN 0 END
+  END jif_N82310;
+BEGIN
+            l_separateX := 0.0D0
+            l_separateY := 0.0D0
+            l_alignX := 0.0D0
+            l_alignY := 0.0D0
+            l_gatherX := 0.0D0
+            l_gatherY := 0.0D0
+            l_close := (this.f_separationRadius * this.f_separationRadius)
+            l_parallel := (this.f_alignmentRadius * this.f_alignmentRadius)
+            l_gather := (this.f_cohesionRadius * this.f_cohesionRadius)
+            l_i := 0
+            LOOP
+                IF ~((l_i < l_size)) THEN EXIT END
+                LOOP
+                l_other := l_neighbors.a[l_i]
+                IF (l_other = this) THEN
+                    EXIT
+                END
+                l_dx := (jgetf_x__cBird(l_other) - this.f_x)
+                l_dy := (jgetf_y__cBird(l_other) - this.f_y)
+                l_distance := ((l_dx * l_dx) + (l_dy * l_dy))
+                IF ((l_distance < l_close) & (l_distance > jr_d(0.0D0))) THEN
+                    l_separateX := (l_separateX - (l_dx / l_distance))
+                    l_separateY := (l_separateY - (l_dy / l_distance))
+                END
+                IF (l_distance < l_parallel) THEN
+                    l_alignX := (l_alignX + jgetf_vx__cBird(l_other))
+                    l_alignY := (l_alignY + jgetf_vy__cBird(l_other))
+                END
+                IF (l_distance < l_gather) THEN
+                    l_gatherX := (l_gatherX + l_dx)
+                    l_gatherY := (l_gatherY + l_dy)
+                END
+                    EXIT
+                END
+                l_i := l_i + 1
+            END
+            Bird__u_point_3__hDDD(this, l_separateX, l_separateY, this.f_separation)
+            Bird__u_point_3__hDDD(this, l_alignX, l_alignY, this.f_alignment)
+            Bird__u_point_3__hDDD(this, l_gatherX, l_gatherY, this.f_cohesion)
+            l_desired := Math__s_hypot_2__hDD(this.f_requestX, this.f_requestY)
+            l_factor := jif_N82310()
+            this.f_ax := ((this.f_requestX * l_factor) - this.f_vx)
+            this.f_ay := ((this.f_requestY * l_factor) - this.f_vy)
+            l_length := Math__s_hypot_2__hDD(this.f_ax, this.f_ay)
+            IF (l_length > this.f_acceleration) THEN
+                this.f_ax := (this.f_ax * (this.f_acceleration / l_length))
+                this.f_ay := (this.f_ay * (this.f_acceleration / l_length))
+            END
+            this.f_requestX := 0.0D0
+            this.f_requestY := 0.0D0
+END m_steer_2__pAOI_rV;
+(*jparams Bird__m_move_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: Bird) m_move_2__pOD_rV*(l_layer: Object; l_seconds: LONGREAL);
+  VAR
+    l_oldX: LONGREAL
+    l_oldY: LONGREAL
+    l_length: LONGREAL
+    l_anyType: Object
+    l_heading: INT32
+BEGIN
+            l_oldX := this.f_vx
+            l_oldY := this.f_vy
+            this.f_vx := (this.f_vx + (this.f_ax * l_seconds))
+            this.f_vy := (this.f_vy + (this.f_ay * l_seconds))
+            l_length := Math__s_hypot_2__hDD(this.f_vx, this.f_vy)
+            IF (l_length > this.f_speed) THEN
+                this.f_vx := (this.f_vx * (this.f_speed / l_length))
+                this.f_vy := (this.f_vy * (this.f_speed / l_length))
+            END
+            this.f_x := (this.f_x + ((((l_oldX + this.f_vx)) * l_seconds) * 0.5D0))
+            this.f_y := (this.f_y + ((((l_oldY + this.f_vy)) * l_seconds) * 0.5D0))
+            l_anyType := jgetf_gdObject__cGDGameLayer(l_layer)
+            jm_setX_1__hI__cGDObject(l_anyType, jr_l2i(Math__s_round_1__hD(this.f_x)))
+            jm_setY_1__hI__cGDObject(l_anyType, jr_l2i(Math__s_round_1__hD(this.f_y)))
+            IF (this.f_rotate & (l_length > jr_d(0.0D0))) THEN
+                l_heading := jr_i16(jr_l2i(Math__s_floorMod_2__hII(jr_l2i(Math__s_round_1__hD(Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD(this.f_vy, this.f_vx)))), 360)))
+                IF (jr_alen(jgetf_worldImage__cGDGameLayer(l_layer)) > 0) THEN
+                    jm_setAngle_1__hI__cGDObject(l_anyType, l_heading)
+                ELSE
+                    jm_setAngle_2__hIO__cGDObject(l_anyType, l_heading, l_layer)
+                END
+            END
+            jm_updatePosition_0__h__cGDGameLayer(l_layer)
+END m_move_2__pOD_rV;
+

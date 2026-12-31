@@ -1,0 +1,45 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.graphics.threed.min3d*)
+
+(*jclass PlatformAppShaderResources extends Object*)
+TYPE
+  PlatformAppShaderResources* = POINTER TO RECORD (Object)
+  END
+VAR
+  PlatformAppShaderResources__sinit: BOOLEAN
+  PlatformAppShaderResources__sv_instance*: Object
+PROCEDURE PlatformAppShaderResources__sget_instance*(): Object; BEGIN PlatformAppShaderResources__clinit(); RETURN PlatformAppShaderResources__sv_instance END PlatformAppShaderResources__sget_instance;
+PROCEDURE PlatformAppShaderResources__sset_instance*(v: Object): Object; BEGIN PlatformAppShaderResources__clinit(); PlatformAppShaderResources__sv_instance := v; RETURN v END PlatformAppShaderResources__sset_instance;
+PROCEDURE PlatformAppShaderResources__clinit*();
+BEGIN
+    IF PlatformAppShaderResources__sinit THEN RETURN END
+    PlatformAppShaderResources__sinit := TRUE
+    Object__clinit()
+    PlatformAppShaderResources__sv_instance := PlatformAppShaderResources__new_0__h()
+END PlatformAppShaderResources__clinit;
+PROCEDURE PlatformAppShaderResources__initFields*(this: PlatformAppShaderResources);
+BEGIN
+END PlatformAppShaderResources__initFields;
+PROCEDURE PlatformAppShaderResources__init_0__p*(this: PlatformAppShaderResources);
+BEGIN
+    Object__init_0__h(this)
+    PlatformAppShaderResources__initFields(this)
+END PlatformAppShaderResources__init_0__p;
+PROCEDURE PlatformAppShaderResources__new_0__p*(): Object;
+  VAR this: PlatformAppShaderResources
+BEGIN
+    PlatformAppShaderResources__clinit()
+    NEW(this)
+    PlatformAppShaderResources__init_0__p(this)
+    RETURN this
+END PlatformAppShaderResources__new_0__p;
+PROCEDURE PlatformAppShaderResources__s_getInstance_0__p*(): Object;
+BEGIN
+    PlatformAppShaderResources__clinit()
+        RETURN PlatformAppShaderResources__sget_instance()
+    RETURN NIL
+END PlatformAppShaderResources__s_getInstance_0__p;
+PROCEDURE (this: PlatformAppShaderResources) m_add_0__p_rV*();
+BEGIN
+END m_add_0__p_rV;
+

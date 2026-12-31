@@ -117,6 +117,7 @@ impl GD0GameMusicFactory {
     }
 }
 
+
 </xsl:text>
 </xsl:template>
 
@@ -216,6 +217,7 @@ impl GD1GameMusicFactory {
         }
     }
 }
+
 
 </xsl:text>
 </xsl:template>

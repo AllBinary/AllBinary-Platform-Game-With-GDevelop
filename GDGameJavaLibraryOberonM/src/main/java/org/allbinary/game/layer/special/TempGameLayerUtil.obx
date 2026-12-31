@@ -1,0 +1,58 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.special*)
+
+(*jclass TempGameLayerUtil extends Object*)
+TYPE
+  TempGameLayerUtil* = POINTER TO RECORD (Object)
+    f_gameLayerArray*: JObjArray
+  END
+VAR
+  TempGameLayerUtil__sinit: BOOLEAN
+  TempGameLayerUtil__sv_instance*: Object
+PROCEDURE TempGameLayerUtil__sget_instance*(): Object; BEGIN TempGameLayerUtil__clinit(); RETURN TempGameLayerUtil__sv_instance END TempGameLayerUtil__sget_instance;
+PROCEDURE TempGameLayerUtil__sset_instance*(v: Object): Object; BEGIN TempGameLayerUtil__clinit(); TempGameLayerUtil__sv_instance := v; RETURN v END TempGameLayerUtil__sset_instance;
+PROCEDURE TempGameLayerUtil__clinit*();
+BEGIN
+    IF TempGameLayerUtil__sinit THEN RETURN END
+    TempGameLayerUtil__sinit := TRUE
+    Object__clinit()
+    TempGameLayerUtil__sv_instance := TempGameLayerUtil__new_0__h()
+END TempGameLayerUtil__clinit;
+PROCEDURE TempGameLayerUtil__initFields*(this: TempGameLayerUtil);
+BEGIN
+    this.f_gameLayerArray := jr_newObjArray(5)
+END TempGameLayerUtil__initFields;
+PROCEDURE TempGameLayerUtil__init_0__p*(this: TempGameLayerUtil);
+BEGIN
+    Object__init_0__h(this)
+    TempGameLayerUtil__initFields(this)
+END TempGameLayerUtil__init_0__p;
+PROCEDURE TempGameLayerUtil__new_0__p*(): Object;
+  VAR this: TempGameLayerUtil
+BEGIN
+    TempGameLayerUtil__clinit()
+    NEW(this)
+    TempGameLayerUtil__init_0__p(this)
+    RETURN this
+END TempGameLayerUtil__new_0__p;
+PROCEDURE TempGameLayerUtil__s_getInstance_0__p*(): Object;
+BEGIN
+    TempGameLayerUtil__clinit()
+        RETURN TempGameLayerUtil__sget_instance()
+    RETURN NIL
+END TempGameLayerUtil__s_getInstance_0__p;
+PROCEDURE (this: TempGameLayerUtil) m_clear_0__p_rV*();
+  VAR
+    l_index: INT32
+BEGIN
+        l_index := 0
+        WHILE (l_index < 5) DO
+            this.f_gameLayerArray.a[l_index] := NIL
+            l_index := l_index + 1
+        END
+END m_clear_0__p_rV;
+PROCEDURE (this: TempGameLayerUtil) m_clear2_0__p_rV*();
+BEGIN
+        TempGameLayerUtil__u_clear_0__h(this)
+END m_clear2_0__p_rV;
+

@@ -97,7 +97,7 @@
                             <executable>${racket.executable}</executable>
                             <workingDirectory>${app}/resources</workingDirectory>
                             <environmentVariables><SWT_LIBRARY_PATH>${app}/native</SWT_LIBRARY_PATH></environmentVariables>
-                            <arguments><argument>${app}/racket/run.rkt</argument></arguments>
+                            <arguments><argument>-y</argument><argument>${app}/racket/run.rkt</argument></arguments>
                         </configuration>
                     </execution>
                 </executions>

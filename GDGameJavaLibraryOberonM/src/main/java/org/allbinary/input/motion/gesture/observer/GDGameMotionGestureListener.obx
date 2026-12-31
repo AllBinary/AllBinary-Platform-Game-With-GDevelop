@@ -1,0 +1,203 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.input.motion.gesture.observer*)
+
+(*jclass GDGameMotionGestureListener extends Object implements MotionGestureEventListener*)
+TYPE
+  GDGameMotionGestureListener* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_commonStrings*: Object
+    f_rectangleCollisionUtil*: Object
+    f_gameLayerDraggedList*: Object
+  END
+VAR
+  GDGameMotionGestureListener__sinit: BOOLEAN
+PROCEDURE GDGameMotionGestureListener__clinit*();
+BEGIN
+    IF GDGameMotionGestureListener__sinit THEN RETURN END
+    GDGameMotionGestureListener__sinit := TRUE
+    Object__clinit()
+END GDGameMotionGestureListener__clinit;
+PROCEDURE GDGameMotionGestureListener__initFields*(this: GDGameMotionGestureListener);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_commonStrings := CommonStrings__s_getInstance_0__h()
+    this.f_rectangleCollisionUtil := RectangleCollisionUtil__s_getInstance_0__h()
+    this.f_gameLayerDraggedList := BasicArrayListD__new_0__h()
+END GDGameMotionGestureListener__initFields;
+PROCEDURE GDGameMotionGestureListener__init_0__p*(this: GDGameMotionGestureListener);
+BEGIN
+    Object__init_0__h(this)
+    GDGameMotionGestureListener__initFields(this)
+        jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jgetf_START__cCommonStrings(this.f_commonStrings), this, jgetf_CONSTRUCTOR__cCommonStrings(this.f_commonStrings))
+END GDGameMotionGestureListener__init_0__p;
+PROCEDURE GDGameMotionGestureListener__new_0__p*(): Object;
+  VAR this: GDGameMotionGestureListener
+BEGIN
+    GDGameMotionGestureListener__clinit()
+    NEW(this)
+    GDGameMotionGestureListener__init_0__p(this)
+    RETURN this
+END GDGameMotionGestureListener__new_0__p;
+(*jparams GDGameMotionGestureListener__m_onEvent_1__pO_rV AllBinaryEventObject*)
+PROCEDURE (this: GDGameMotionGestureListener) m_onEvent_1__pO_rV*(l_eventObject: Object);
+BEGIN
+        ForcedLogUtil__s_log_2__hTO(jgetf_NOT_IMPLEMENTED__cCommonStrings(this.f_commonStrings), this)
+END m_onEvent_1__pO_rV;
+(*jparams GDGameMotionGestureListener__m_onUpMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDGameMotionGestureListener) m_onUpMotionGestureEvent_1__pO_rV*(l_ev: Object);
+BEGIN
+        GDGameMotionGestureListener__u_onMotionGestureEvent_1__hO(this, l_ev)
+END m_onUpMotionGestureEvent_1__pO_rV;
+(*jparams GDGameMotionGestureListener__m_onDownMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDGameMotionGestureListener) m_onDownMotionGestureEvent_1__pO_rV*(l_ev: Object);
+BEGIN
+        GDGameMotionGestureListener__u_onMotionGestureEvent_1__hO(this, l_ev)
+END m_onDownMotionGestureEvent_1__pO_rV;
+(*jparams GDGameMotionGestureListener__m_onLeftMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDGameMotionGestureListener) m_onLeftMotionGestureEvent_1__pO_rV*(l_ev: Object);
+BEGIN
+        GDGameMotionGestureListener__u_onMotionGestureEvent_1__hO(this, l_ev)
+END m_onLeftMotionGestureEvent_1__pO_rV;
+(*jparams GDGameMotionGestureListener__m_onRightMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDGameMotionGestureListener) m_onRightMotionGestureEvent_1__pO_rV*(l_ev: Object);
+BEGIN
+        GDGameMotionGestureListener__u_onMotionGestureEvent_1__hO(this, l_ev)
+END m_onRightMotionGestureEvent_1__pO_rV;
+(*jparams GDGameMotionGestureListener__m_onDiagonalDownRightMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDGameMotionGestureListener) m_onDiagonalDownRightMotionGestureEvent_1__pO_rV*(l_ev: Object);
+BEGIN
+        GDGameMotionGestureListener__u_onMotionGestureEvent_1__hO(this, l_ev)
+END m_onDiagonalDownRightMotionGestureEvent_1__pO_rV;
+(*jparams GDGameMotionGestureListener__m_onDiagonalDownLeftMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDGameMotionGestureListener) m_onDiagonalDownLeftMotionGestureEvent_1__pO_rV*(l_ev: Object);
+BEGIN
+        GDGameMotionGestureListener__u_onMotionGestureEvent_1__hO(this, l_ev)
+END m_onDiagonalDownLeftMotionGestureEvent_1__pO_rV;
+(*jparams GDGameMotionGestureListener__m_onDiagonalUpRightMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDGameMotionGestureListener) m_onDiagonalUpRightMotionGestureEvent_1__pO_rV*(l_ev: Object);
+BEGIN
+        GDGameMotionGestureListener__u_onMotionGestureEvent_1__hO(this, l_ev)
+END m_onDiagonalUpRightMotionGestureEvent_1__pO_rV;
+(*jparams GDGameMotionGestureListener__m_onDiagonalUpLeftMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDGameMotionGestureListener) m_onDiagonalUpLeftMotionGestureEvent_1__pO_rV*(l_ev: Object);
+BEGIN
+        GDGameMotionGestureListener__u_onMotionGestureEvent_1__hO(this, l_ev)
+END m_onDiagonalUpLeftMotionGestureEvent_1__pO_rV;
+(*jparams GDGameMotionGestureListener__m_onScrolledMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDGameMotionGestureListener) m_onScrolledMotionGestureEvent_1__pO_rV*(l_motionGestureEvent: Object);
+BEGIN
+END m_onScrolledMotionGestureEvent_1__pO_rV;
+(*jparams GDGameMotionGestureListener__m_onPressedMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDGameMotionGestureListener) m_onPressedMotionGestureEvent_1__pO_rV*(l_ev: Object);
+  VAR
+    l_abToGBUtil: Object
+    l_allBinaryGameLayerManager: Object
+    l_point: Object
+    l_size: INT32
+    l_draggableGameLayer: Object
+    l_index: INT32
+BEGIN
+        l_abToGBUtil := ABToGBUtil__s_getInstance_0__h()
+        l_allBinaryGameLayerManager := jgetf_allBinaryGameLayerManager__cABToGBUtil(l_abToGBUtil)
+        l_point := jm_getCurrentPoint_0__h__cMotionGestureEvent(l_ev)
+        l_size := jm_getSize_0__h__cAllBinaryGameLayerManager(l_allBinaryGameLayerManager)
+        
+        l_index := 0
+        LOOP
+            IF ~((l_index < l_size)) THEN EXIT END
+            LOOP
+            IF (~(jisa_CollidableDestroyableDamageableLayer(jm_getLayerAt_1__hI__cAllBinaryGameLayerManager(l_allBinaryGameLayerManager, l_index)))) THEN
+                EXIT
+            END
+            l_draggableGameLayer := jcast_CollidableDestroyableDamageableLayer(jm_getLayerAt_1__hI__cAllBinaryGameLayerManager(l_allBinaryGameLayerManager, l_index))
+            IF (jm_size_0__h__cBasicArrayList(this.f_gameLayerDraggedList) = 0) THEN
+                IF jgetf_isDraggable__cCollidableDestroyableDamageableLayer(l_draggableGameLayer) THEN
+                    IF jm_isInside_6__hIIIIII__cRectangleCollisionUtil(this.f_rectangleCollisionUtil, jm_getXP_0__h__cCollidableDestroyableDamageableLayer(l_draggableGameLayer), jm_getYP_0__h__cCollidableDestroyableDamageableLayer(l_draggableGameLayer), jm_getX2_0__h__cCollidableDestroyableDamageableLayer(l_draggableGameLayer), jm_getY2_0__h__cCollidableDestroyableDamageableLayer(l_draggableGameLayer), jm_getX_0__h__cGPoint(l_point), jm_getY_0__h__cGPoint(l_point)) THEN
+                        jgetf_isDropped__cCollidableDestroyableDamageableLayer(l_draggableGameLayer) := FALSE
+                        jgetf_isDragged__cCollidableDestroyableDamageableLayer(l_draggableGameLayer) := TRUE
+                        jm_add_1__hO__cBasicArrayList(this.f_gameLayerDraggedList, l_draggableGameLayer)
+                    END
+                END
+            END
+                EXIT
+            END
+            l_index := l_index + 1
+        END
+END m_onPressedMotionGestureEvent_1__pO_rV;
+(*jparams GDGameMotionGestureListener__m_released_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDGameMotionGestureListener) m_released_1__pO_rV*(l_ev: Object);
+  VAR
+    l_size: INT32
+    l_draggableGameLayer: Object
+    l_index: INT32
+    l_stringBuffer: Object
+    l_e: Object
+    jres_N75321: JAny
+    jexc_N75321: Object
+    jtbrk_N75321: BOOLEAN
+    jtcont_N75321: BOOLEAN
+  PROCEDURE jtry_N75321();
+  BEGIN
+            l_size := jm_size_0__h__cBasicArrayList(this.f_gameLayerDraggedList)
+            
+            l_index := 0
+            WHILE (l_index < l_size) DO
+                l_draggableGameLayer := jcast_CollidableDestroyableDamageableLayer(jm_get_1__hI__cBasicArrayList(this.f_gameLayerDraggedList, l_index))
+                jgetf_isDragged__cCollidableDestroyableDamageableLayer(l_draggableGameLayer) := FALSE
+                jgetf_isDropped__cCollidableDestroyableDamageableLayer(l_draggableGameLayer) := TRUE
+                l_index := l_index + 1
+            END
+            jm_clear_0__h__cBasicArrayList(this.f_gameLayerDraggedList)
+  END jtry_N75321;
+BEGIN
+        jtbrk_N75321 := FALSE; jtcont_N75321 := FALSE; jres_N75321 := NIL
+        PCALL(jres_N75321, jtry_N75321)
+        IF jres_N75321 # NIL THEN
+            jexc_N75321 := jr_excObj(jres_N75321)
+            IF jisa_Exception(jexc_N75321) THEN
+                l_e := jexc_N75321
+            l_stringBuffer := StringMaker__new_0__h()
+            jm_append_1__hT__cStringMaker(l_stringBuffer, jgetf_EXCEPTION_LABEL__cCommonStrings(this.f_commonStrings))
+            jm_append_1__hT__cStringMaker(l_stringBuffer, jm_toString_1__hO__cStringUtil(StringUtil__s_getInstance_0__h(), jm_getMotionGesture_0__h__cMotionGestureEvent(l_ev)))
+            jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jm_toString_0__h__cStringMaker(l_stringBuffer), this, jr_str("release"), l_e)
+            ELSE
+                RAISE(jres_N75321)
+            END
+        END
+END m_released_1__pO_rV;
+(*jparams GDGameMotionGestureListener__m_onMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDGameMotionGestureListener) m_onMotionGestureEvent_1__pO_rV*(l_ev: Object);
+  VAR
+    l_motionGestureInput: Object
+    l_stringBuffer: Object
+    l_e: Object
+    jres_N75924: JAny
+    jexc_N75924: Object
+    jtbrk_N75924: BOOLEAN
+    jtcont_N75924: BOOLEAN
+  PROCEDURE jtry_N75924();
+  BEGIN
+            l_motionGestureInput := jm_getMotionGesture_0__h__cMotionGestureEvent(l_ev)
+            IF (l_motionGestureInput = jgetf_PRESSED__cTouchMotionGestureFactory(TouchMotionGestureFactory__s_getInstance_0__h())) THEN
+                GDGameMotionGestureListener__u_onPressedMotionGestureEvent_1__hO(this, l_ev)
+            ELSIF (l_motionGestureInput = jgetf_RELEASED__cTouchMotionGestureFactory(TouchMotionGestureFactory__s_getInstance_0__h())) THEN
+                GDGameMotionGestureListener__u_released_1__hO(this, l_ev)
+            END
+  END jtry_N75924;
+BEGIN
+        jtbrk_N75924 := FALSE; jtcont_N75924 := FALSE; jres_N75924 := NIL
+        PCALL(jres_N75924, jtry_N75924)
+        IF jres_N75924 # NIL THEN
+            jexc_N75924 := jr_excObj(jres_N75924)
+            IF jisa_Exception(jexc_N75924) THEN
+                l_e := jexc_N75924
+            l_stringBuffer := StringMaker__new_0__h()
+            jm_append_1__hT__cStringMaker(l_stringBuffer, jgetf_EXCEPTION_LABEL__cCommonStrings(this.f_commonStrings))
+            jm_append_1__hT__cStringMaker(l_stringBuffer, jm_toString_1__hO__cStringUtil(StringUtil__s_getInstance_0__h(), jm_getMotionGesture_0__h__cMotionGestureEvent(l_ev)))
+            jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jm_toString_0__h__cStringMaker(l_stringBuffer), this, jr_str("onMotionGestureEvent"), l_e)
+            ELSE
+                RAISE(jres_N75924)
+            END
+        END
+END m_onMotionGestureEvent_1__pO_rV;
+

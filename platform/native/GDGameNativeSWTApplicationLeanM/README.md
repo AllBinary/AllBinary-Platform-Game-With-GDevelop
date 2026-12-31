@@ -29,6 +29,8 @@ opaque SWT image scaling. Keep `ImageScale.lean` ahead of `ImageData.lean`
 in the desktop source list so its runtime handler registers first.
 Unsupported pixel layouts use SWT's converted implementation.
 
-The first round renders at 1280 × 720 and accepts movement and firing.
-The transition back to the title exhausted the 5,300 MiB test process
-limit after a score of 22. Restart and performance parity remain open.
+With the reference-counted Lean runtime, a muted 1280 × 720 test returned
+to the title and restarted under the 5,300 MiB per-process limit. After
+restart the ship moved in both directions and scored 6. The application
+logged a caught `getViewPosition_0` null reference during scene shutdown.
+Startup and active gameplay remain slower than the J2SE SWT build.

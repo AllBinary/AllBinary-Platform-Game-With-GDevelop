@@ -1,0 +1,192 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDAbsorbus extends Object*)
+TYPE
+  GDAbsorbus* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDAbsorbus__sinit: BOOLEAN
+  GDAbsorbus__sv_REFERENCE_DIAMETER*: REAL
+PROCEDURE GDAbsorbus__sget_REFERENCE_DIAMETER*(): REAL; BEGIN GDAbsorbus__clinit(); RETURN GDAbsorbus__sv_REFERENCE_DIAMETER END GDAbsorbus__sget_REFERENCE_DIAMETER;
+PROCEDURE GDAbsorbus__sset_REFERENCE_DIAMETER*(v: REAL): REAL; BEGIN GDAbsorbus__clinit(); GDAbsorbus__sv_REFERENCE_DIAMETER := v; RETURN v END GDAbsorbus__sset_REFERENCE_DIAMETER;
+PROCEDURE GDAbsorbus__clinit*();
+BEGIN
+    IF GDAbsorbus__sinit THEN RETURN END
+    GDAbsorbus__sinit := TRUE
+    Object__clinit()
+    GDAbsorbus__sv_REFERENCE_DIAMETER := 124.0S0
+END GDAbsorbus__clinit;
+PROCEDURE GDAbsorbus__initFields*(this: GDAbsorbus);
+BEGIN
+END GDAbsorbus__initFields;
+PROCEDURE GDAbsorbus__init_0__p*(this: GDAbsorbus);
+BEGIN
+    Object__init_0__h(this)
+    GDAbsorbus__initFields(this)
+END GDAbsorbus__init_0__p;
+PROCEDURE GDAbsorbus__new_0__p*(): Object;
+  VAR this: GDAbsorbus
+BEGIN
+    GDAbsorbus__clinit()
+    NEW(this)
+    GDAbsorbus__init_0__p(this)
+    RETURN this
+END GDAbsorbus__new_0__p;
+(*jparams GDAbsorbus__s_selected_4__pOAOIZ ArrayList,_,_,_*)
+PROCEDURE GDAbsorbus__s_selected_4__pOAOIZ*(l_candidates: Object; l_picked: JObjArray; l_slot: INT32; l_newest: BOOLEAN): Object;
+  VAR
+    l_candidate: Object
+    jfi_N92443: INT32
+    jfit_N92443: JObjArray
+  PROCEDURE jif_N92583(): INT32;
+  BEGIN
+    IF l_newest THEN RETURN (jm_size_0__h__cArrayList(l_candidates) - 1) ELSE RETURN 0 END
+  END jif_N92583;
+BEGIN
+    GDAbsorbus__clinit()
+        IF (((l_slot >= 0) & (l_slot < jr_alen(l_picked))) & jm_contains_1__hO__cArrayList(l_candidates, l_picked.a[l_slot])) THEN
+            RETURN l_picked.a[l_slot]
+        END
+        jfit_N92443 := l_picked
+        jfi_N92443 := 0
+        LOOP
+            IF jfi_N92443 >= jfit_N92443.jlen THEN EXIT END
+            l_candidate := jfit_N92443.a[jfi_N92443]; jfi_N92443 := jfi_N92443 + 1
+            IF ((l_candidate # NIL) & jm_contains_1__hO__cArrayList(l_candidates, l_candidate)) THEN
+                RETURN l_candidate
+            END
+        END
+        RETURN jm_get_1__hI__cArrayList(l_candidates, jif_N92583())
+    RETURN NIL
+END GDAbsorbus__s_selected_4__pOAOIZ;
+(*jparams GDAbsorbus__s_execute_5__pOTAOII GDInstruction,String,_,_,_*)
+PROCEDURE GDAbsorbus__s_execute_5__pOTAOII*(l_data: Object; l_action: Object; l_picked: JObjArray; l_sourceSlot: INT32; l_targetSlot: INT32): BOOLEAN;
+  VAR
+    l_place: BOOLEAN
+    l_remove: BOOLEAN
+    l_sources: Object
+    l_targets: Object
+    l_first: Object
+    l_attached: BOOLEAN
+    l_image: Object
+    l_second: Object
+    l_scale: REAL
+    l_physics: Object
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_vx: LONGREAL
+    l_vy: LONGREAL
+    l_otherX: LONGREAL
+    l_otherY: LONGREAL
+    l_diameter: LONGREAL
+    l_other: LONGREAL
+    l_reduced: LONGREAL
+    l_original: LONGREAL
+    l_transferred: LONGREAL
+    l_total: LONGREAL
+    jfi_N93348: INT32
+    jfit_N93348: Object
+  PROCEDURE jif_N93083(): INT32;
+  BEGIN
+    IF (l_place OR l_remove) THEN RETURN 2 ELSE RETURN 3 END
+  END jif_N93083;
+BEGIN
+    GDAbsorbus__clinit()
+        l_place := jm_equals_1__hT__cString(l_action, jr_str("Absorbus::PlaceImage"))
+        l_remove := jm_equals_1__hT__cString(l_action, jr_str("Absorbus::RemoveWithImage"))
+        l_sources := ArrayList__new_0__h()
+        l_targets := ArrayList__new_0__h()
+        jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 1), l_sources)
+        jm_collect_2__hTO__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, jif_N93083()), l_targets)
+        IF (jm_isEmpty_0__h__cArrayList(l_sources) OR jm_isEmpty_0__h__cArrayList(l_targets)) THEN
+            RETURN FALSE
+        END
+        l_first := GDAbsorbus__s_selected_4__hOAOIZ(l_sources, l_picked, l_sourceSlot, l_place)
+        IF jm_isDestroyed_0__h__cGDGameLayer(l_first) THEN
+            RETURN FALSE
+        END
+        IF l_remove THEN
+            l_attached := FALSE
+            jfit_N93348 := jm_iterator_0__h(l_targets)
+            jfi_N93348 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N93348) THEN EXIT END
+                l_image := jm_next_0__h__cIterator(jfit_N93348)
+                IF ((~jm_isDestroyed_0__h__cGDGameLayer(l_image)) & jm_attached_2__hOO__cGDInstructionState(jgetf_state__cGDInstruction(l_data), l_image, l_first)) THEN
+                    jm_setDestroyed_1__hZ__cGDGameLayer(l_image, TRUE)
+                    l_attached := TRUE
+                END
+            END
+            IF l_attached THEN
+                jm_setDestroyed_1__hZ__cGDGameLayer(l_first, TRUE)
+            END
+            RETURN l_attached
+        END
+        l_second := GDAbsorbus__s_selected_4__hOAOIZ(l_targets, l_picked, l_targetSlot, l_place)
+        IF ((l_second = l_first) OR jm_isDestroyed_0__h__cGDGameLayer(l_second)) THEN
+            RETURN FALSE
+        END
+        IF l_place THEN
+            l_scale := (jr_d2f(jr_d(jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_first)))) / GDAbsorbus__sget_REFERENCE_DIAMETER())
+            jgetf_scaleX__cGDObject(jgetf_gdObject__cGDGameLayer(l_second)) := l_scale
+            jgetf_scaleY__cGDObject(jgetf_gdObject__cGDGameLayer(l_second)) := l_scale
+            jm_setScalable_0__h__cGDGameLayer(l_second)
+            GDAbsorbus__s_center_3__hOII(l_second, jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_first)), jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_first)))
+            RETURN TRUE
+        END
+        l_physics := jm_physics_0__h__cGDInstructionState(jgetf_state__cGDInstruction(l_data))
+        IF (~jm_ready_0__h__cGDPhysicsWorld(l_physics)) THEN
+            RETURN FALSE
+        END
+        l_dx := jr_d((jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_second)) - jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_first))))
+        l_dy := jr_d((jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_second)) - jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_first))))
+        l_vx := jm_velocity_2__hOZ__cGDPhysicsWorld(l_physics, l_first, TRUE)
+        l_vy := jm_velocity_2__hOZ__cGDPhysicsWorld(l_physics, l_first, FALSE)
+        l_otherX := jm_velocity_2__hOZ__cGDPhysicsWorld(l_physics, l_second, TRUE)
+        l_otherY := jm_velocity_2__hOZ__cGDPhysicsWorld(l_physics, l_second, FALSE)
+        IF jm_equals_1__hT__cString(l_action, jr_str("Absorbus::AreGoingNearer")) THEN
+            RETURN (((l_dx * ((l_vx - l_otherX))) + (l_dy * ((l_vy - l_otherY)))) > jr_d(0.0D0))
+        END
+        l_diameter := jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_first))
+        l_other := jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_second))
+        l_reduced := Math__s_max_2__hID(0, ((jr_d(2.0D0) * Math__s_hypot_2__hDD(l_dx, l_dy)) - l_diameter))
+        IF ((l_reduced >= l_other) OR (l_diameter <= jr_d(0.0D0))) THEN
+            RETURN FALSE
+        END
+        l_original := (l_diameter * l_diameter)
+        l_transferred := ((l_other * l_other) - (l_reduced * l_reduced))
+        l_total := (l_original + l_transferred)
+        GDAbsorbus__s_resize_3__hOOI(l_physics, l_first, jr_l2i(Math__s_round_1__hD(Math__s_sqrt_1__hD(l_total))))
+        GDAbsorbus__s_resize_3__hOOI(l_physics, l_second, jr_l2i(Math__s_round_1__hD(l_reduced)))
+        jm_velocity_3__hODD__cGDPhysicsWorld(l_physics, l_first, ((((l_vx * l_original) + (l_otherX * l_transferred))) / l_total), ((((l_vy * l_original) + (l_otherY * l_transferred))) / l_total))
+        RETURN TRUE
+    RETURN FALSE
+END GDAbsorbus__s_execute_5__pOTAOII;
+(*jparams GDAbsorbus__s_center_3__pOII GDGameLayer,_,_*)
+PROCEDURE GDAbsorbus__s_center_3__pOII*(l_layer: Object; l_x: INT32; l_y: INT32);
+BEGIN
+    GDAbsorbus__clinit()
+        jm_setPosition_3__hIII__cGDGameLayer(l_layer, ((jm_getXP_0__h__cGDGameLayer(l_layer) + l_x) - jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))), ((jm_getYP_0__h__cGDGameLayer(l_layer) + l_y) - jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))), jm_getZP_0__h__cGDGameLayer(l_layer))
+        jm_updateGDObject_1__hI__cGDGameLayer(l_layer, 0)
+END GDAbsorbus__s_center_3__pOII;
+(*jparams GDAbsorbus__s_resize_3__pOOI GDPhysicsWorld,GDGameLayer,_*)
+PROCEDURE GDAbsorbus__s_resize_3__pOOI*(l_physics: Object; l_layer: Object; l_size: INT32);
+  VAR
+    l_anyType: Object
+    l_x: INT32
+    l_y: INT32
+BEGIN
+    GDAbsorbus__clinit()
+        l_anyType := jgetf_gdObject__cGDGameLayer(l_layer)
+        l_x := jm_CenterX_0__h__cGDObject(l_anyType)
+        l_y := jm_CenterY_0__h__cGDObject(l_anyType)
+        jgetf_scaleX__cGDObject(l_anyType) := (jgetf_scaleX__cGDObject(l_anyType) * (jr_d2f(l_size) / jr_d2f(jr_d(Math__s_max_2__hII(1, jgetf_width__cGDObject(l_anyType))))))
+        jgetf_scaleY__cGDObject(l_anyType) := (jgetf_scaleY__cGDObject(l_anyType) * (jr_d2f(l_size) / jr_d2f(jr_d(Math__s_max_2__hII(1, jgetf_height__cGDObject(l_anyType))))))
+        jm_updateSize_2__hII__cGDObject(l_anyType, l_size, l_size)
+        jm_updateSize_0__h__cGDGameLayer(l_layer)
+        jm_setScalable_0__h__cGDGameLayer(l_layer)
+        GDAbsorbus__s_center_3__hOII(l_layer, l_x, l_y)
+        jm_resizeCircle_2__hOI__cGDPhysicsWorld(l_physics, l_layer, l_size)
+END GDAbsorbus__s_resize_3__pOOI;
+

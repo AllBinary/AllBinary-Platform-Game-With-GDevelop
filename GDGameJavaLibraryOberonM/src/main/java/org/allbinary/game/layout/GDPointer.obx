@@ -1,0 +1,74 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDPointer extends Object*)
+TYPE
+  GDPointer* = POINTER TO RECORD (Object)
+    f_visible*: BOOLEAN
+    f_latestButton*: INT32
+  END
+VAR
+  GDPointer__sinit: BOOLEAN
+  GDPointer__sv_instance*: Object
+PROCEDURE GDPointer__sget_instance*(): Object; BEGIN GDPointer__clinit(); RETURN GDPointer__sv_instance END GDPointer__sget_instance;
+PROCEDURE GDPointer__sset_instance*(v: Object): Object; BEGIN GDPointer__clinit(); GDPointer__sv_instance := v; RETURN v END GDPointer__sset_instance;
+PROCEDURE GDPointer__clinit*();
+BEGIN
+    IF GDPointer__sinit THEN RETURN END
+    GDPointer__sinit := TRUE
+    Object__clinit()
+    GDPointer__sv_instance := GDPointer__new_0__h()
+END GDPointer__clinit;
+PROCEDURE GDPointer__initFields*(this: GDPointer);
+BEGIN
+    this.f_visible := TRUE
+    this.f_latestButton := 1
+END GDPointer__initFields;
+PROCEDURE GDPointer__init_0__p*(this: GDPointer);
+BEGIN
+    Object__init_0__h(this)
+    GDPointer__initFields(this)
+END GDPointer__init_0__p;
+PROCEDURE GDPointer__new_0__p*(): Object;
+  VAR this: GDPointer
+BEGIN
+    GDPointer__clinit()
+    NEW(this)
+    GDPointer__init_0__p(this)
+    RETURN this
+END GDPointer__new_0__p;
+PROCEDURE (this: GDPointer) m_watchButtons_0__p_rV*();
+BEGIN
+END m_watchButtons_0__p_rV;
+PROCEDURE (this: GDPointer) m_recordButton_1__pI_rV*(l_button: INT32);
+BEGIN
+        this.f_latestButton := l_button
+END m_recordButton_1__pI_rV;
+PROCEDURE (this: GDPointer) m_latestButton_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_latestButton
+    RETURN 0
+END m_latestButton_0__p_rI;
+PROCEDURE GDPointer__s_getInstance_0__p*(): Object;
+BEGIN
+    GDPointer__clinit()
+        RETURN GDPointer__sget_instance()
+    RETURN NIL
+END GDPointer__s_getInstance_0__p;
+(*jparams GDPointer__s_install_1__pO GDPointer*)
+PROCEDURE GDPointer__s_install_1__pO*(l_pointer: Object);
+BEGIN
+    GDPointer__clinit()
+        GDPointer__sget_instance() := l_pointer
+END GDPointer__s_install_1__pO;
+PROCEDURE (this: GDPointer) m_setVisible_1__pZ_rV*(l_show: BOOLEAN);
+BEGIN
+        IF (this.f_visible # l_show) THEN
+            this.f_visible := l_show
+            GDPointer__u_updateCursor_1__hZ(this, l_show)
+        END
+END m_setVisible_1__pZ_rV;
+PROCEDURE (this: GDPointer) m_updateCursor_1__pZ_rV*(l_show: BOOLEAN);
+BEGIN
+END m_updateCursor_1__pZ_rV;
+

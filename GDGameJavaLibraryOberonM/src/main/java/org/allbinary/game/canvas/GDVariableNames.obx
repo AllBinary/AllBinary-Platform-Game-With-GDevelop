@@ -1,0 +1,14 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jinterface GDVariableNames*)
+(*jabstract GDVariableNames m_getVariableByName_1__pT_rO*)
+(*jabstract GDVariableNames m_setVariableByName_2__pTO_rZ*)
+VAR
+  GDVariableNames__sinit: BOOLEAN
+PROCEDURE GDVariableNames__clinit*();
+BEGIN
+    IF GDVariableNames__sinit THEN RETURN END
+    GDVariableNames__sinit := TRUE
+END GDVariableNames__clinit;
+

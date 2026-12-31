@@ -1,0 +1,132 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDRtsSelection extends Object*)
+TYPE
+  GDRtsSelection* = POINTER TO RECORD (Object)
+    f_selected*: Object
+    f_preview*: Object
+    f_startX*: INT32
+    f_startY*: INT32
+    f_dragging*: BOOLEAN
+    f_additive*: BOOLEAN
+    f_subtractive*: BOOLEAN
+  END
+VAR
+  GDRtsSelection__sinit: BOOLEAN
+PROCEDURE GDRtsSelection__clinit*();
+BEGIN
+    IF GDRtsSelection__sinit THEN RETURN END
+    GDRtsSelection__sinit := TRUE
+    Object__clinit()
+END GDRtsSelection__clinit;
+PROCEDURE GDRtsSelection__initFields*(this: GDRtsSelection);
+BEGIN
+    this.f_selected := HashSet__new_0__h()
+    this.f_preview := HashSet__new_0__h()
+END GDRtsSelection__initFields;
+PROCEDURE GDRtsSelection__init_0__p*(this: GDRtsSelection);
+BEGIN
+    Object__init_0__h(this)
+    GDRtsSelection__initFields(this)
+END GDRtsSelection__init_0__p;
+PROCEDURE GDRtsSelection__new_0__p*(): Object;
+  VAR this: GDRtsSelection
+BEGIN
+    GDRtsSelection__clinit()
+    NEW(this)
+    GDRtsSelection__init_0__p(this)
+    RETURN this
+END GDRtsSelection__new_0__p;
+PROCEDURE (this: GDRtsSelection) m_reset_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cHashSet(this.f_selected)
+        jm_clear_0__h__cHashSet(this.f_preview)
+        this.f_dragging := FALSE
+END m_reset_0__p_rV;
+(*jparams GDRtsSelection__m_contains_2__pOZ_rZ GDGameLayer,_*)
+PROCEDURE (this: GDRtsSelection) m_contains_2__pOZ_rZ*(l_unit: Object; l_pending: BOOLEAN): BOOLEAN;
+  PROCEDURE jif_N90264(): Object;
+  BEGIN
+    IF l_pending THEN RETURN this.f_preview ELSE RETURN this.f_selected END
+  END jif_N90264;
+BEGIN
+        RETURN jm_contains_1__hO((jif_N90264()), l_unit)
+    RETURN FALSE
+END m_contains_2__pOZ_rZ;
+(*jparams GDRtsSelection__m_update_9__pOOOIITTTI_rV GDInstructionState,ArrayList,GDGameLayer,_,_,String,String,String,_*)
+PROCEDURE (this: GDRtsSelection) m_update_9__pOOOIITTTI_rV*(l_state: Object; l_units: Object; l_painter: Object; l_x: INT32; l_y: INT32; l_button: Object; l_add: Object; l_subtract: Object; l_color: INT32);
+  VAR
+    l_pressed: BOOLEAN
+    l_left: INT32
+    l_right: INT32
+    l_top: INT32
+    l_bottom: INT32
+    l_box: BOOLEAN
+    l_anyType: Object
+    l_centerX: INT32
+    l_centerY: INT32
+    l_contains: BOOLEAN
+    l_unit: Object
+    jfi_N91253: INT32
+    jfit_N91253: Object
+  PROCEDURE jif_N91527(): BOOLEAN;
+  BEGIN
+    IF l_box THEN RETURN ((((l_centerX >= l_left) & (l_centerX <= l_right)) & (l_centerY >= l_top)) & (l_centerY <= l_bottom)) ELSE RETURN jm_pathContains_2__hII__cGDGameLayer(l_unit, l_x, l_y) END
+  END jif_N91527;
+BEGIN
+        jm_beginFrame_0__h__cGDViewControl(jm_control_0__h__cGDGameLayer(l_painter))
+        l_pressed := jm_pointerDown_1__hT__cGDInstructionState(l_state, l_button)
+        IF (l_pressed & (~this.f_dragging)) THEN
+            this.f_dragging := TRUE
+            this.f_startX := l_x
+            this.f_startY := l_y
+            this.f_additive := jm_held_1__hT__cGDInstructionState(l_state, l_add)
+            this.f_subtractive := jm_held_1__hT__cGDInstructionState(l_state, l_subtract)
+            IF ((~this.f_additive) & (~this.f_subtractive)) THEN
+                jm_clear_0__h__cHashSet(this.f_selected)
+            END
+        END
+        IF (~this.f_dragging) THEN
+            RETURN
+        END
+        l_left := Math__s_min_2__hII(this.f_startX, l_x)
+        l_right := Math__s_max_2__hII(this.f_startX, l_x)
+        l_top := Math__s_min_2__hII(this.f_startY, l_y)
+        l_bottom := Math__s_max_2__hII(this.f_startY, l_y)
+        l_box := ((l_left # l_right) & (l_top # l_bottom))
+        IF (l_pressed & l_box) THEN
+            jm_rectangle_5__hIIIII__cGDViewControl(jm_control_0__h__cGDGameLayer(l_painter), l_left, l_top, l_right, l_bottom, l_color)
+        END
+        jm_clear_0__h__cHashSet(this.f_preview)
+        jfit_N91253 := jm_iterator_0__h(l_units)
+        jfi_N91253 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N91253) THEN EXIT END
+            LOOP
+                l_unit := jm_next_0__h__cIterator(jfit_N91253)
+            IF jm_isDestroyed_0__h__cGDGameLayer(l_unit) THEN
+                jm_remove_1__hO__cHashSet(this.f_selected, l_unit)
+                EXIT
+            END
+            l_anyType := jgetf_gdObject__cGDGameLayer(l_unit)
+            l_centerX := (jm_CenterX_0__h__cGDObject(l_anyType) - jm_spriteOriginX_0__h__cGDGameLayer(l_unit))
+            l_centerY := (jm_CenterY_0__h__cGDObject(l_anyType) - jm_spriteOriginY_0__h__cGDGameLayer(l_unit))
+            l_contains := jif_N91527()
+            IF l_contains THEN
+                jm_add_1__hO__cHashSet(this.f_preview, l_unit)
+            END
+                EXIT
+            END
+        END
+        IF (~l_pressed) THEN
+            IF this.f_subtractive THEN
+                jm_removeAll_1__hO__cHashSet(this.f_selected, this.f_preview)
+            ELSE
+                jm_addAll_1__hO__cHashSet(this.f_selected, this.f_preview)
+            END
+            jm_clear_0__h__cHashSet(this.f_preview)
+            this.f_dragging := FALSE
+        END
+END m_update_9__pOOOIITTTI_rV;
+

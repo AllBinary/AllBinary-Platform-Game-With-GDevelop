@@ -206,6 +206,7 @@ impl GDGamePhase1LevelBuilder {
     }
 }
 
+
 </xsl:text>
 </xsl:template>
 
@@ -394,6 +395,7 @@ impl GDGameTitleLevelBuilder {
         }
     }
 }
+
 
 </xsl:text>
 </xsl:template>

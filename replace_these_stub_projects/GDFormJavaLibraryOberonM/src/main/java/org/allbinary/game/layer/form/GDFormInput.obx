@@ -1,0 +1,82 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.form*)
+
+(*jclass GDFormInput extends Object implements KeyInterface DownGameKeyEventListenerInterface BaseMotionGestureEventListener RawKeyEventListener DownKeyEventListenerInterface*)
+TYPE
+  GDFormInput* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDFormInput__sinit: BOOLEAN
+PROCEDURE GDFormInput__clinit*();
+BEGIN
+    IF GDFormInput__sinit THEN RETURN END
+    GDFormInput__sinit := TRUE
+    Object__clinit()
+END GDFormInput__clinit;
+PROCEDURE GDFormInput__initFields*(this: GDFormInput);
+BEGIN
+END GDFormInput__initFields;
+PROCEDURE GDFormInput__init_0__p*(this: GDFormInput);
+BEGIN
+    Object__init_0__h(this)
+    GDFormInput__initFields(this)
+END GDFormInput__init_0__p;
+PROCEDURE GDFormInput__new_0__p*(): Object;
+  VAR this: GDFormInput
+BEGIN
+    GDFormInput__clinit()
+    NEW(this)
+    GDFormInput__init_0__p(this)
+    RETURN this
+END GDFormInput__new_0__p;
+PROCEDURE (this: GDFormInput) m_onEventRaw_3__pIIZ_rV*(l_keyCode: INT32; l_deviceId: INT32; l_repeated: BOOLEAN);
+BEGIN
+END m_onEventRaw_3__pIIZ_rV;
+(*jparams GDFormInput__m_onEvent_1__pO_rV AllBinaryEventObject*)
+PROCEDURE (this: GDFormInput) m_onEvent_1__pO_rV*(l_eventObject: Object);
+BEGIN
+END m_onEvent_1__pO_rV;
+(*jparams GDFormInput__m_onPressGameKeyEvent_1__pO_rV GameKeyEvent*)
+PROCEDURE (this: GDFormInput) m_onPressGameKeyEvent_1__pO_rV*(l_gameKeyEvent: Object);
+BEGIN
+END m_onPressGameKeyEvent_1__pO_rV;
+(*jparams GDFormInput__m_onDownGameKeyEvent_1__pO_rV GameKeyEvent*)
+PROCEDURE (this: GDFormInput) m_onDownGameKeyEvent_1__pO_rV*(l_gameKeyEvent: Object);
+BEGIN
+END m_onDownGameKeyEvent_1__pO_rV;
+(*jparams GDFormInput__m_onDownKeyEvent_1__pO_rV GameKeyEvent*)
+PROCEDURE (this: GDFormInput) m_onDownKeyEvent_1__pO_rV*(l_keyInteger: Object);
+BEGIN
+END m_onDownKeyEvent_1__pO_rV;
+(*jparams GDFormInput__m_onDownKey_1__pO_rV Integer*)
+PROCEDURE (this: GDFormInput) m_onDownKey_1__pO_rV*(l_keyInteger_j1: Object);
+BEGIN
+END m_onDownKey_1__pO_rV;
+(*jparams GDFormInput__m_onUpGameKeyEvent_1__pO_rV GameKeyEvent*)
+PROCEDURE (this: GDFormInput) m_onUpGameKeyEvent_1__pO_rV*(l_gameKeyEvent: Object);
+BEGIN
+END m_onUpGameKeyEvent_1__pO_rV;
+(*jparams GDFormInput__m_onMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDFormInput) m_onMotionGestureEvent_1__pO_rV*(l_motionGestureEvent: Object);
+BEGIN
+END m_onMotionGestureEvent_1__pO_rV;
+(*jparams GDFormInput__m_onScrolledMotionGestureEvent_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDFormInput) m_onScrolledMotionGestureEvent_1__pO_rV*(l_motionGestureEvent: Object);
+BEGIN
+END m_onScrolledMotionGestureEvent_1__pO_rV;
+PROCEDURE (this: GDFormInput) m_keyPressed_1__pI_rV*(l_keyCode: INT32);
+BEGIN
+END m_keyPressed_1__pI_rV;
+PROCEDURE (this: GDFormInput) m_keyReleased_1__pI_rV*(l_keyCode: INT32);
+BEGIN
+END m_keyReleased_1__pI_rV;
+PROCEDURE (this: GDFormInput) m_keyPressedByDevice_2__pII_rV*(l_keyCode: INT32; l_deviceId: INT32);
+BEGIN
+END m_keyPressedByDevice_2__pII_rV;
+PROCEDURE (this: GDFormInput) m_keyReleasedByDevice_2__pII_rV*(l_keyCode: INT32; l_deviceId: INT32);
+BEGIN
+END m_keyReleasedByDevice_2__pII_rV;
+PROCEDURE (this: GDFormInput) m_reset_0__p_rV*();
+BEGIN
+END m_reset_0__p_rV;
+

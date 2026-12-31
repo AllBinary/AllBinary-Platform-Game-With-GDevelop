@@ -1,0 +1,203 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDDeviceVibration extends Object*)
+TYPE
+  GDDeviceVibration* = POINTER TO RECORD (Object)
+    f_pattern*: JIntArray
+    f_index*: INT32
+    f_remaining*: INT32
+    f_pulseCount*: INT32
+    f_lastPulse*: INT32
+  END
+VAR
+  GDDeviceVibration__sinit: BOOLEAN
+  GDDeviceVibration__sv_output*: Object
+  GDDeviceVibration__sv_platformInstalled*: BOOLEAN
+  GDDeviceVibration__sv_EMPTY*: JIntArray
+PROCEDURE GDDeviceVibration__sget_output*(): Object; BEGIN GDDeviceVibration__clinit(); RETURN GDDeviceVibration__sv_output END GDDeviceVibration__sget_output;
+PROCEDURE GDDeviceVibration__sset_output*(v: Object): Object; BEGIN GDDeviceVibration__clinit(); GDDeviceVibration__sv_output := v; RETURN v END GDDeviceVibration__sset_output;
+PROCEDURE GDDeviceVibration__sget_platformInstalled*(): BOOLEAN; BEGIN GDDeviceVibration__clinit(); RETURN GDDeviceVibration__sv_platformInstalled END GDDeviceVibration__sget_platformInstalled;
+PROCEDURE GDDeviceVibration__sset_platformInstalled*(v: BOOLEAN): BOOLEAN; BEGIN GDDeviceVibration__clinit(); GDDeviceVibration__sv_platformInstalled := v; RETURN v END GDDeviceVibration__sset_platformInstalled;
+PROCEDURE GDDeviceVibration__sget_EMPTY*(): JIntArray; BEGIN GDDeviceVibration__clinit(); RETURN GDDeviceVibration__sv_EMPTY END GDDeviceVibration__sget_EMPTY;
+PROCEDURE GDDeviceVibration__sset_EMPTY*(v: JIntArray): JIntArray; BEGIN GDDeviceVibration__clinit(); GDDeviceVibration__sv_EMPTY := v; RETURN v END GDDeviceVibration__sset_EMPTY;
+PROCEDURE GDDeviceVibration__clinit*();
+BEGIN
+    IF GDDeviceVibration__sinit THEN RETURN END
+    GDDeviceVibration__sinit := TRUE
+    Object__clinit()
+    GDDeviceVibration__sv_output := Output__new_0__h()
+    GDDeviceVibration__sv_EMPTY := jr_newIntArray(0)
+END GDDeviceVibration__clinit;
+PROCEDURE GDDeviceVibration__initFields*(this: GDDeviceVibration);
+BEGIN
+    this.f_pattern := GDDeviceVibration__sget_EMPTY()
+END GDDeviceVibration__initFields;
+PROCEDURE GDDeviceVibration__init_0__p*(this: GDDeviceVibration);
+BEGIN
+    Object__init_0__h(this)
+    GDDeviceVibration__initFields(this)
+END GDDeviceVibration__init_0__p;
+PROCEDURE GDDeviceVibration__new_0__p*(): Object;
+  VAR this: GDDeviceVibration
+BEGIN
+    GDDeviceVibration__clinit()
+    NEW(this)
+    GDDeviceVibration__init_0__p(this)
+    RETURN this
+END GDDeviceVibration__new_0__p;
+(*jparams GDDeviceVibration__s_installPlatform_1__pO Output*)
+PROCEDURE GDDeviceVibration__s_installPlatform_1__pO*(l_output: Object);
+BEGIN
+    GDDeviceVibration__clinit()
+        GDDeviceVibration__sget_output() := l_output
+        GDDeviceVibration__sget_platformInstalled() := TRUE
+END GDDeviceVibration__s_installPlatform_1__pO;
+(*jparams GDDeviceVibration__s_installDisplay_1__pO Output*)
+PROCEDURE GDDeviceVibration__s_installDisplay_1__pO*(l_output: Object);
+BEGIN
+    GDDeviceVibration__clinit()
+        IF (~GDDeviceVibration__sget_platformInstalled()) THEN
+            GDDeviceVibration__sget_output() := l_output
+        END
+END GDDeviceVibration__s_installDisplay_1__pO;
+PROCEDURE (this: GDDeviceVibration) m_pulseCount_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_pulseCount
+    RETURN 0
+END m_pulseCount_0__p_rI;
+PROCEDURE (this: GDDeviceVibration) m_lastPulse_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_lastPulse
+    RETURN 0
+END m_lastPulse_0__p_rI;
+PROCEDURE (this: GDDeviceVibration) m_active_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN (this.f_index < jr_alen(this.f_pattern))
+    RETURN FALSE
+END m_active_0__p_rZ;
+PROCEDURE (this: GDDeviceVibration) m_stop_0__p_rV*();
+BEGIN
+        IF GDDeviceVibration__u_active_0__h(this) THEN
+            jm_vibrate_1__hI__cOutput(GDDeviceVibration__sget_output(), 0)
+        END
+        this.f_pattern := GDDeviceVibration__sget_EMPTY()
+        this.f_index := 0
+        this.f_remaining := 0
+END m_stop_0__p_rV;
+PROCEDURE (this: GDDeviceVibration) m_start_1__pI_rV*(l_duration: INT32);
+BEGIN
+        GDDeviceVibration__u_stop_0__h(this)
+        IF (l_duration > 0) THEN
+            GDDeviceVibration__u_play_1__hAI(this, jr_putInt(jr_newIntArray(1), 0, l_duration))
+        END
+END m_start_1__pI_rV;
+(*jparams GDDeviceVibration__m_startPattern_1__pT_rV String*)
+PROCEDURE (this: GDDeviceVibration) m_startPattern_1__pT_rV*(l_text: Object);
+  VAR
+    l_parts: JObjArray
+    l_values: JIntArray
+    l_invalid: Object
+    l_i: INT32
+    jres_N67878: JAny
+    jexc_N67878: Object
+    jtbrk_N67878: BOOLEAN
+    jtcont_N67878: BOOLEAN
+  PROCEDURE jtry_N67878();
+  BEGIN
+                l_values.a[l_i] := Math__s_max_2__hII(0, Integer__s_parseInt_1__hT(jm_trim_0__h__cString(l_parts.a[l_i])))
+  END jtry_N67878;
+BEGIN
+        l_parts := jr_toObjArray(DesktopStringSupport__s_split_3__hTTI(l_text, jr_str(","), (-1)))
+        l_values := jr_newIntArray(jr_alen(l_parts))
+        l_i := 0
+        WHILE (l_i < jr_alen(l_parts)) DO
+            jtbrk_N67878 := FALSE; jtcont_N67878 := FALSE; jres_N67878 := NIL
+            PCALL(jres_N67878, jtry_N67878)
+            IF jres_N67878 # NIL THEN
+                jexc_N67878 := jr_excObj(jres_N67878)
+                IF jisa_NumberFormatException(jexc_N67878) THEN
+                    l_invalid := jexc_N67878
+                RETURN
+                ELSE
+                    RAISE(jres_N67878)
+                END
+            END
+            l_i := l_i + 1
+        END
+        GDDeviceVibration__u_stop_0__h(this)
+        GDDeviceVibration__u_play_1__hAI(this, l_values)
+END m_startPattern_1__pT_rV;
+PROCEDURE (this: GDDeviceVibration) m_play_1__pAI_rV*(l_values: JIntArray);
+BEGIN
+        this.f_pattern := l_values
+        this.f_remaining := l_values.a[0]
+        GDDeviceVibration__u_advance_2__hIZ(this, 0, TRUE)
+END m_play_1__pAI_rV;
+PROCEDURE (this: GDDeviceVibration) m_advance_1__pJ_rV*(l_elapsed: INT64);
+BEGIN
+        IF (l_elapsed > 0) THEN
+            GDDeviceVibration__u_advance_2__hJZ(this, l_elapsed, FALSE)
+        END
+END m_advance_1__pJ_rV;
+PROCEDURE (this: GDDeviceVibration) m_advance_2__pJZ_rV*(l_elapsed: INT64; l_starting: BOOLEAN);
+  VAR
+    l_previous: INT32
+    l_delta: INT64
+BEGIN
+        IF (~GDDeviceVibration__u_active_0__h(this)) THEN
+            RETURN
+        END
+        l_previous := this.f_index
+        l_delta := Math__s_max_2__hJJ(0L, l_elapsed)
+        WHILE (GDDeviceVibration__u_active_0__h(this) & (l_delta >= this.f_remaining)) DO
+            l_delta := (l_delta - this.f_remaining)
+            this.f_index := this.f_index + 1
+            IF GDDeviceVibration__u_active_0__h(this) THEN
+                this.f_remaining := this.f_pattern.a[this.f_index]
+            END
+        END
+        IF (~GDDeviceVibration__u_active_0__h(this)) THEN
+            RETURN
+        END
+        this.f_remaining := (this.f_remaining - jr_l2i(l_delta))
+        IF (((BITAND(this.f_index, 1)) = 0) & (((l_previous # this.f_index) OR l_starting))) THEN
+            this.f_pulseCount := this.f_pulseCount + 1
+            this.f_lastPulse := this.f_pattern.a[this.f_index]
+            jm_vibrate_1__hI__cOutput(GDDeviceVibration__sget_output(), this.f_remaining)
+        END
+END m_advance_2__pJZ_rV;
+
+(*jclass Output extends Object*)
+(*jouter Output GDDeviceVibration static*)
+TYPE
+  Output* = POINTER TO RECORD (Object)
+  END
+VAR
+  Output__sinit: BOOLEAN
+PROCEDURE Output__clinit*();
+BEGIN
+    IF Output__sinit THEN RETURN END
+    Output__sinit := TRUE
+    Object__clinit()
+END Output__clinit;
+PROCEDURE Output__initFields*(this: Output);
+BEGIN
+END Output__initFields;
+PROCEDURE Output__init_0__p*(this: Output);
+BEGIN
+    Object__init_0__h(this)
+    Output__initFields(this)
+END Output__init_0__p;
+PROCEDURE Output__new_0__p*(): Object;
+  VAR this: Output
+BEGIN
+    Output__clinit()
+    NEW(this)
+    Output__init_0__p(this)
+    RETURN this
+END Output__new_0__p;
+PROCEDURE (this: Output) m_vibrate_1__pI_rV*(l_milliseconds: INT32);
+BEGIN
+END m_vibrate_1__pI_rV;
+

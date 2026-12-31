@@ -37,6 +37,15 @@ pub struct GDBitmapText {
     pub buttonColor: i32,
     pub buttonPixels: Vec<i32>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDBitmapText
+impl crate::java::lang::JavaCycles::JavaTrace for GDBitmapText {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.glyphs, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.glyphs);
+    }
+}
 
 pub static GDBitmapText_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDBitmapText>>>> = crate::JavaStatic::new(|| GDBitmapText::new());
 
@@ -81,7 +90,7 @@ impl GDBitmapText {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }
@@ -134,7 +143,7 @@ impl GDBitmapText {
     }
 
     pub fn new6(mut asset: String, mut metrics: String, mut scale: f64, mut wrap: i32, mut tint: i32, mut initial: String) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct6(asset, metrics, scale, wrap, tint, initial);
         this
     }
@@ -173,7 +182,7 @@ impl GDBitmapText {
         {
             let mut i: i32 = start.clone();
             while ({ let java_value = i < (self.text.chars().count() as i32); java_value }) && !(self.text.chars().nth((i.clone()) as usize).unwrap()).is_whitespace() {
-            let mut glyph: Vec<i32> = { let java_receiver = self.glyphs.clone(); let java_arguments = (crate::java_into_object(((self.text.chars().nth((i.clone()) as usize).unwrap()) as i32)),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result };
+            let mut glyph: Vec<i32> = crate::java::lang::JavaSelf::java_for_each_value::<Vec<i32>>({ let java_receiver = self.glyphs.clone(); let java_arguments = (crate::java_into_object(((self.text.chars().nth((i.clone()) as usize).unwrap()) as i32)),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result });
             if !glyph.is_empty() {
                 length += glyph[(6) as usize].clone();
             }
@@ -187,7 +196,7 @@ impl GDBitmapText {
     pub fn colorGlyphs(&mut self, mut symbols: String, mut rgb: i32) {
         self.outlined = (if (rgb & 0xffffff) == 0xffffff { symbols.clone() } else { String::from("") });
         for i in (0..(symbols.chars().count() as i32)) {
-            let mut glyph: Vec<i32> = { let java_receiver = self.glyphs.clone(); let java_arguments = (crate::java_into_object(((symbols.chars().nth((i.clone()) as usize).unwrap()) as i32)),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result };
+            let mut glyph: Vec<i32> = crate::java::lang::JavaSelf::java_for_each_value::<Vec<i32>>({ let java_receiver = self.glyphs.clone(); let java_arguments = (crate::java_into_object(((symbols.chars().nth((i.clone()) as usize).unwrap()) as i32)),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result });
             if glyph.is_empty() {
                 continue;
             }
@@ -217,7 +226,7 @@ impl GDBitmapText {
                     y += self.lineHeight.clone();
                     continue;
                 }
-                let mut glyph: Vec<i32> = jcall!(self.glyphs).get(crate::java_into_object(((letter) as i32)));
+                let mut glyph: Vec<i32> = crate::java::lang::JavaSelf::java_for_each_value::<Vec<i32>>(jcall!(self.glyphs).get(crate::java_into_object(((letter) as i32))));
                 if glyph.is_empty() {
                     continue;
                 }
@@ -231,12 +240,12 @@ impl GDBitmapText {
                     }
                     self.drawGlyph(glyph.clone(), x + glyph[(4) as usize], y + glyph[(5) as usize]);
                 }
-                maxWidth = { let java_value = ((maxWidth).max(x + glyph[(4) as usize] + glyph[(2) as usize])).clone(); java_value };
+                maxWidth = { let java_value = (((maxWidth) as i32).max((x + glyph[(4) as usize] + glyph[(2) as usize]) as i32)).clone(); java_value };
                 x += glyph[(6) as usize].clone();
             }
             if pass == 0 {
-                self.width = { let java_value = ((1).max(((((((maxWidth) as f64) * self.scale) as f64).ceil()) as i32))).clone(); java_value };
-                self.height = { let java_value = ((1).max((((((((y + self.lineHeight)) as f64) * self.scale) as f64).ceil()) as i32))).clone(); java_value };
+                self.width = { let java_value = (((1) as i32).max((((((((maxWidth) as f64) * self.scale) as f64).ceil()) as i32)) as i32)).clone(); java_value };
+                self.height = { let java_value = (((1) as i32).max(((((((((y + self.lineHeight)) as f64) * self.scale) as f64).ceil()) as i32)) as i32)).clone(); java_value };
                 self.mask = vec![0; (self.width * self.height) as usize];
                 self.pixels = { let java_value = (vec![0; ((self.mask.len() as i32)) as usize]).clone(); java_value };
             }
@@ -251,16 +260,16 @@ impl GDBitmapText {
         {
             let mut y: i32 = 0;
             while ((y) as f64) < ((glyph[(3) as usize]) as f64) * self.scale && top + y < self.height {
-                'java_next_N68886: {
+                'java_next_N68913: {
             if top + y < 0 {
-                break 'java_next_N68886;
+                break 'java_next_N68913;
             }
             {
                 let mut x: i32 = 0;
                 while ((x) as f64) < ((glyph[(2) as usize]) as f64) * self.scale && left + x < self.width {
-                    'java_next_N68917: {
+                    'java_next_N68944: {
                 if left + x < 0 {
-                    break 'java_next_N68917;
+                    break 'java_next_N68944;
                 }
                 let mut pixel: i32 = self.atlas[((glyph[(1) as usize] + (((((y) as f64) / self.scale)) as i32)) * self.atlasWidth + glyph[(0) as usize] + (((((x) as f64) / self.scale)) as i32)) as usize].clone();
                 if (((((pixel) as u32) >> (24)) as i32)) != 0 {
@@ -286,8 +295,8 @@ impl GDBitmapText {
                 if (((((pixel) as u32) >> (24)) as i32)) < 128 {
                     continue;
                 }
-                for row in ((0).max(top + y - 1)..=(self.height - 1).min(top + y + 1)) {
-                    for col in ((0).max(left + x - 1)..=(self.width - 1).min(left + x + 1)) {
+                for row in (((0) as i32).max((top + y - 1) as i32)..=((self.height - 1) as i32).min((top + y + 1) as i32)) {
+                    for col in (((0) as i32).max((left + x - 1) as i32)..=((self.width - 1) as i32).min((left + x + 1) as i32)) {
                         let mut index: i32 = row * self.width + col;
                         if self.mask[(index) as usize] == 0 {
                             { let java_index = (index) as usize; self.mask[java_index] = 0xff202020_u32 as i32; };

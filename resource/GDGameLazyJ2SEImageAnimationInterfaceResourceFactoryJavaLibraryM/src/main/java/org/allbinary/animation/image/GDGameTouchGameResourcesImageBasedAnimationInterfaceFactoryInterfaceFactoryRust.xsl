@@ -228,6 +228,7 @@ impl crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceF
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
@@ -437,6 +438,7 @@ impl crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceF
     fn isFeature(&amp;mut self) -&gt; bool { Self::isFeature(self) }
     fn isLoadingLevel(&amp;mut self, mut level: i32) -&gt; bool { Self::isLoadingLevel(self, level) }
 }
+
 
 
 </xsl:text>

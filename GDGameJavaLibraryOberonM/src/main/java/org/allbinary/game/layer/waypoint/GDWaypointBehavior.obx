@@ -1,0 +1,358 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.waypoint*)
+
+(*jclass GDWaypointBehavior extends WaypointBehaviorBase implements WaypointEventListenerInterface*)
+TYPE
+  GDWaypointBehavior* = POINTER TO RECORD (WaypointBehaviorBase)
+    f_logUtil*: Object
+    f_unitWaypointStrings*: Object
+    f_longWeaponRange*: INT32
+    f_sensorAction*: Object
+    f_completeTimeDelayHelper*: Object
+    f_currentGeographicMapCellHistoryP*: Object
+    f_lastPathGeographicMapCellPosition*: Object
+    f_currentPathGeographicMapCellPosition*: Object
+    f_FAKE_WAYPOINT_LAYER*: Object
+    f_targetListP*: Object
+    f_moving*: BOOLEAN
+    f_movingFromStopped*: BOOLEAN
+    f_waypointPathsListP*: Object
+    f_possibleTargetList*: Object
+    f_currentTargetDistance*: INT32
+    f_currentTargetLayerInterfaceP*: Object
+    f_currentTargetGeographicMapCellPosition*: Object
+    f_trackingWaypoint*: BOOLEAN
+    f_associatedAdvancedRTSGameLayer*: Object
+    f_repeatedToLong*: Object
+  END
+VAR
+  GDWaypointBehavior__sinit: BOOLEAN
+  GDWaypointBehavior__sv_DEFAULT*: Object
+PROCEDURE GDWaypointBehavior__sget_DEFAULT*(): Object; BEGIN GDWaypointBehavior__clinit(); RETURN GDWaypointBehavior__sv_DEFAULT END GDWaypointBehavior__sget_DEFAULT;
+PROCEDURE GDWaypointBehavior__sset_DEFAULT*(v: Object): Object; BEGIN GDWaypointBehavior__clinit(); GDWaypointBehavior__sv_DEFAULT := v; RETURN v END GDWaypointBehavior__sset_DEFAULT;
+PROCEDURE GDWaypointBehavior__clinit*();
+BEGIN
+    IF GDWaypointBehavior__sinit THEN RETURN END
+    GDWaypointBehavior__sinit := TRUE
+    WaypointBehaviorBase__clinit()
+    GDWaypointBehavior__sv_DEFAULT := ImmutableBasicArrayList__new_2__hTI(jr_str("DefaultAndImmutable"), 0)
+END GDWaypointBehavior__clinit;
+PROCEDURE GDWaypointBehavior__initFields*(this: GDWaypointBehavior);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_unitWaypointStrings := UnitWaypointStrings__s_getInstance_0__h()
+    this.f_longWeaponRange := 0
+    this.f_sensorAction := jgetf_ATTACK__cSensorActionFactory(SensorActionFactory__s_getInstance_0__h())
+    this.f_lastPathGeographicMapCellPosition := SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+    this.f_currentPathGeographicMapCellPosition := SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+    this.f_moving := FALSE
+    this.f_movingFromStopped := FALSE
+    this.f_waypointPathsListP := jm_getImmutableInstance_0__h__cBasicArrayListUtil(BasicArrayListUtil__s_getInstance_0__h())
+    this.f_currentTargetDistance := Integer__sget_MAX_VALUE()
+    this.f_currentTargetLayerInterfaceP := CollidableDestroyableDamageableLayer__s_getNullInstance_0__h()
+    this.f_currentTargetGeographicMapCellPosition := SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+    this.f_repeatedToLong := TimeDelayHelper__new_1__hI(22000)
+END GDWaypointBehavior__initFields;
+PROCEDURE GDWaypointBehavior__init_2__pOO*(this: GDWaypointBehavior; l_associatedAdvancedRTSGameLayer: Object; l_fakeWaypoint: Object);
+BEGIN
+    WaypointBehaviorBase__init_0__h(this)
+    GDWaypointBehavior__initFields(this)
+        this.f_associatedAdvancedRTSGameLayer := l_associatedAdvancedRTSGameLayer
+        this.f_completeTimeDelayHelper := TimeDelayHelper__new_1__hI(30000)
+        this.f_targetListP := BasicArrayListD__new_0__h()
+        this.f_possibleTargetList := BasicArrayListD__new_0__h()
+        GDWaypointBehavior__u_setWaypointPathsList_1__hO(this, GDWaypointBehavior__sget_DEFAULT())
+        this.f_currentGeographicMapCellHistoryP := GeographicMapCellHistory__new_0__h()
+        this.f_FAKE_WAYPOINT_LAYER := l_fakeWaypoint
+END GDWaypointBehavior__init_2__pOO;
+PROCEDURE GDWaypointBehavior__new_2__pOO*(l_associatedAdvancedRTSGameLayer: Object; l_fakeWaypoint: Object): Object;
+  VAR this: GDWaypointBehavior
+BEGIN
+    GDWaypointBehavior__clinit()
+    NEW(this)
+    GDWaypointBehavior__init_2__pOO(this, l_associatedAdvancedRTSGameLayer, l_fakeWaypoint)
+    RETURN this
+END GDWaypointBehavior__new_2__pOO;
+PROCEDURE (this: GDWaypointBehavior) m_initRange_1__pI_rV*(l_weaponRange: INT32);
+BEGIN
+        this.f_longWeaponRange := jr_idiv(l_weaponRange, 2)
+END m_initRange_1__pI_rV;
+(*jparams GDWaypointBehavior__m_onEvent_1__pO_rV AllBinaryEventObject*)
+PROCEDURE (this: GDWaypointBehavior) m_onEvent_1__pO_rV*(l_eventObject: Object);
+BEGIN
+        ForcedLogUtil__s_log_2__hTO(jgetf_PERFORMANCE_MESSAGE__cEventStrings(EventStrings__s_getInstance_0__h()), this)
+END m_onEvent_1__pO_rV;
+(*jparams GDWaypointBehavior__m_onWaypointEvent_1__pO_rV RTSLayerEvent*)
+PROCEDURE (this: GDWaypointBehavior) m_onWaypointEvent_1__pO_rV*(l_event: Object);
+  VAR
+    l_advancedRTSGameLayer: Object
+BEGIN
+        l_advancedRTSGameLayer := jcast_PathFindingLayerInterface(jm_getRtsLayer_0__h__cRTSLayerEvent(l_event))
+        jm_onWaypointEvent_2__hOO(jm_getWaypointLogHelper_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer), this.f_associatedAdvancedRTSGameLayer, l_advancedRTSGameLayer)
+        IF jm_isSelected_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer) THEN
+            GDWaypointBehavior__u_addWaypointFromUser_1__hO(this, l_advancedRTSGameLayer)
+        ELSIF jm_shouldAddWaypointFromBuilding_0__h__cPathFindingLayerInterface(l_advancedRTSGameLayer) THEN
+            GDWaypointBehavior__u_addWaypointFromBuilding_1__hO(this, l_advancedRTSGameLayer)
+        END
+END m_onWaypointEvent_1__pO_rV;
+(*jparams GDWaypointBehavior__m_addWaypointFromUser_1__pO_rV PathFindingLayerInterface*)
+PROCEDURE (this: GDWaypointBehavior) m_addWaypointFromUser_1__pO_rV*(l_advancedRTSGameLayer: Object);
+BEGIN
+END m_addWaypointFromUser_1__pO_rV;
+(*jparams GDWaypointBehavior__m_addWaypointFromBuilding_1__pO_rV PathFindingLayerInterface*)
+PROCEDURE (this: GDWaypointBehavior) m_addWaypointFromBuilding_1__pO_rV*(l_advancedRTSGameLayer: Object);
+BEGIN
+        IF ((l_advancedRTSGameLayer = jm_getWaypointLayer_0__h__cPrimaryWaypointHelper(PrimaryWaypointHelper__s_getInstance_0__h())) OR (jm_getParentLayer_0__h__cPathFindingLayerInterface(l_advancedRTSGameLayer) = jm_getParentLayer_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer))) THEN
+            IF (~jm_contains_1__hO__cBasicArrayList(this.f_targetListP, l_advancedRTSGameLayer)) THEN
+                jm_addWaypointFromBuilding_2__hOO(jm_getWaypointLogHelper_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer), this.f_associatedAdvancedRTSGameLayer, l_advancedRTSGameLayer)
+                IF jm_isDestroyed_0__h__cPathFindingLayerInterface(l_advancedRTSGameLayer) THEN
+                    jr_throw(Exception__new_1__hT(jr_concat(jr_str("Trying to add a dead: "), jr_strO(l_advancedRTSGameLayer))))
+                END
+                jm_add_1__hO__cBasicArrayList(this.f_targetListP, l_advancedRTSGameLayer)
+                jm_addWaypointFromBuildingList_3__hOOO(jm_getWaypointLogHelper_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer), this.f_associatedAdvancedRTSGameLayer, l_advancedRTSGameLayer, this.f_targetListP)
+            END
+        END
+END m_addWaypointFromBuilding_1__pO_rV;
+PROCEDURE (this: GDWaypointBehavior) m_isWaypointListEmptyOrOnlyTargets_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_isWaypointListEmptyOrOnlyTargets_0__p_rZ;
+(*jparams GDWaypointBehavior__m_insertWaypoint_2__pIO_rZ _,CollidableDestroyableDamageableLayer*)
+PROCEDURE (this: GDWaypointBehavior) m_insertWaypoint_2__pIO_rZ*(l_index: INT32; l_rtsLayer: Object): BOOLEAN;
+BEGIN
+        IF GDWaypointBehavior__u_canInsertWaypoint_2__hIO(this, l_index, l_rtsLayer) THEN
+            jm_insertWaypoint_4__hOIOT(jm_getWaypointLogHelper_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer), this.f_associatedAdvancedRTSGameLayer, l_index, l_rtsLayer, GDWaypointBehavior__u_getName_0__h(this))
+            IF jm_isDestroyed_0__h__cCollidableDestroyableDamageableLayer(l_rtsLayer) THEN
+                jr_throw(Exception__new_1__hT(jr_concat(jr_str("Trying to add a dead: "), jr_strO(l_rtsLayer))))
+            END
+            jm_addAt_2__hIO__cBasicArrayList(this.f_targetListP, l_index, l_rtsLayer)
+            jm_insertWaypointList_5__hOIOTO(jm_getWaypointLogHelper_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer), this.f_associatedAdvancedRTSGameLayer, l_index, l_rtsLayer, GDWaypointBehavior__u_getName_0__h(this), this.f_targetListP)
+            RETURN TRUE
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_insertWaypoint_2__pIO_rZ;
+PROCEDURE (this: GDWaypointBehavior) m_move_0__p_rV*();
+BEGIN
+        IF GDWaypointBehavior__u_isMoving_0__h(this) THEN
+            GDWaypointBehavior__u_setMovingFromStopped_1__hZ(this, FALSE)
+        ELSE
+            GDWaypointBehavior__u_setMovingFromStopped_1__hZ(this, TRUE)
+        END
+        GDWaypointBehavior__u_setMoving_1__hZ(this, FALSE)
+END m_move_0__p_rV;
+(*jparams GDWaypointBehavior__m_setRandomGeographicMapCellHistory_1__pO_rV BasicArrayList*)
+PROCEDURE (this: GDWaypointBehavior) m_setRandomGeographicMapCellHistory_1__pO_rV*(l_pathsList: Object);
+  VAR
+    l_size: INT32
+    l_geographicMapCellPositionBasicArrayList: Object
+BEGIN
+        IF (l_pathsList = jm_getImmutableInstance_0__h__cBasicArrayListUtil(BasicArrayListUtil__s_getInstance_0__h())) THEN
+            jm_setRandomGeographicMapCellHistory_1__hO(jm_getWaypointLogHelper_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer), this.f_associatedAdvancedRTSGameLayer)
+            RETURN
+        END
+        l_size := jm_size_0__h__cBasicArrayList(l_pathsList)
+        jm_setRandomGeographicMapCellHistoryList_2__hOO(jm_getWaypointLogHelper_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer), this.f_associatedAdvancedRTSGameLayer, l_pathsList)
+        IF (l_size > 0) THEN
+            l_geographicMapCellPositionBasicArrayList := jcast_BasicArrayList(jm_getRandom_1__hO__cBasicArrayListUtil(BasicArrayListUtil__s_getInstance_0__h(), l_pathsList))
+            GDWaypointBehavior__u_setGeographicMapCellHistoryPath_1__hO(this, l_geographicMapCellPositionBasicArrayList)
+        END
+END m_setRandomGeographicMapCellHistory_1__pO_rV;
+(*jparams GDWaypointBehavior__m_setGeographicMapCellHistoryPath_1__pO_rV BasicArrayList*)
+PROCEDURE (this: GDWaypointBehavior) m_setGeographicMapCellHistoryPath_1__pO_rV*(l_geographicMapCellPositionBasicArrayList: Object);
+BEGIN
+        this.f_lastPathGeographicMapCellPosition := SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+        IF jm_isShowMoreCaptionStates_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer) THEN
+            jm_update_2__hTO(jm_getCaptionAnimationHelper_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer), jgetf_PATHING__cUnitWaypointStrings(this.f_unitWaypointStrings), jgetf_GREEN__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h()))
+        END
+        jm_init_0__h__cGeographicMapCellHistory(this.f_currentGeographicMapCellHistoryP)
+        jm_init_2__hOO__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer, this.f_currentGeographicMapCellHistoryP, l_geographicMapCellPositionBasicArrayList)
+        GDWaypointBehavior__u_setTrackingWaypoint_1__hZ(this, TRUE)
+        jm_setStartTimeTNT_0__h__cTimeDelayHelper(GDWaypointBehavior__u_getCompleteTimeDelayHelper_0__h(this))
+END m_setGeographicMapCellHistoryPath_1__pO_rV;
+(*jparams GDWaypointBehavior__m_canInsertWaypoint_2__pIO_rZ _,CollidableDestroyableDamageableLayer*)
+PROCEDURE (this: GDWaypointBehavior) m_canInsertWaypoint_2__pIO_rZ*(l_index: INT32; l_rtsLayer: Object): BOOLEAN;
+BEGIN
+        IF (jm_size_0__h__cBasicArrayList(this.f_targetListP) > 4) THEN
+        ELSIF jm_contains_1__hO__cBasicArrayList(this.f_targetListP, l_rtsLayer) THEN
+        ELSE
+            RETURN TRUE
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_canInsertWaypoint_2__pIO_rZ;
+(*jparams GDWaypointBehavior__m_addBuildingChase_2__pOO_rV AllBinaryLayer,GeographicMapCellPosition*)
+PROCEDURE (this: GDWaypointBehavior) m_addBuildingChase_2__pOO_rV*(l_allbinaryLayer: Object; l_cellPosition: Object);
+BEGIN
+END m_addBuildingChase_2__pOO_rV;
+(*jparams GDWaypointBehavior__m_moveAwayFromBuilding_1__pO_rV PathFindingLayerInterface*)
+PROCEDURE (this: GDWaypointBehavior) m_moveAwayFromBuilding_1__pO_rV*(l_buildingLayer: Object);
+  VAR
+    l_geographicMapCellPosition: Object
+    l_list: Object
+    l_pathsList: Object
+BEGIN
+        l_geographicMapCellPosition := jm_getCurrentGeographicMapCellPosition_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer)
+        IF (l_geographicMapCellPosition = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) THEN
+            RETURN
+        END
+        l_list := jm_getOccupyingGeographicMapCellPositionList_0__h__cGeographicMapCellPositionAreaBase(jm_getGeographicMapCellPositionArea_0__h__cPathFindingLayerInterface(l_buildingLayer))
+        IF jm_contains_1__hO__cBasicArrayList(l_list, l_geographicMapCellPosition) THEN
+            IF GDWaypointBehavior__u_insertWaypoint_2__hIO(this, 0, this.f_FAKE_WAYPOINT_LAYER) THEN
+                jm_moveAwayFromBuilding_1__hO(jm_getWaypointLogHelper_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer), this.f_associatedAdvancedRTSGameLayer)
+                GDWaypointBehavior__u_setCurrentTargetLayerInterface_1__hO(this, jcast_CollidableDestroyableDamageableLayer(this.f_FAKE_WAYPOINT_LAYER))
+                l_pathsList := jm_getMoveOutOfBuildAreaPath_1__hO__cPathFindingLayerInterface(l_buildingLayer, l_geographicMapCellPosition)
+                jm_setClosestGeographicMapCellHistory_1__hO__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer, l_pathsList)
+            END
+        END
+END m_moveAwayFromBuilding_1__pO_rV;
+PROCEDURE (this: GDWaypointBehavior) m_needToMove_0__p_rZ*(): BOOLEAN;
+  VAR
+    l_message: Object
+BEGIN
+        jm_needToMove_2__hOO(jm_getWaypointLogHelper_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer), this.f_associatedAdvancedRTSGameLayer, this)
+        IF ((GDWaypointBehavior__u_isTrackingWaypoint_0__h(this) OR (this.f_sensorAction = jgetf_EVADE__cSensorActionFactory(SensorActionFactory__s_getInstance_0__h()))) OR (((this.f_currentTargetLayerInterfaceP # CollidableDestroyableDamageableLayer__s_getNullInstance_0__h()) & (GDWaypointBehavior__u_getCurrentTargetDistance_0__h(this) >= (this.f_longWeaponRange + jm_getHalfHeight_0__h__cCollidableDestroyableDamageableLayer(this.f_currentTargetLayerInterfaceP)))))) THEN
+            jm_setStartTimeTNT_0__h__cTimeDelayHelper(this.f_repeatedToLong)
+            RETURN TRUE
+        END
+        IF jm_isTimeTNT_0__h__cTimeDelayHelper(this.f_repeatedToLong) THEN
+            l_message := jr_concat(jr_str("Repeating too long: "), GDWaypointBehavior__u_getMovementLogicAsString_0__h(this))
+            ForcedLogUtil__s_log_2__hTO(l_message, this.f_associatedAdvancedRTSGameLayer)
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_needToMove_0__p_rZ;
+PROCEDURE (this: GDWaypointBehavior) m_getMovementLogicAsString_0__p_rT*(): Object;
+  VAR
+    l_stringBuffer: Object
+BEGIN
+        l_stringBuffer := StringMaker__new_0__h()
+        jm_append_1__hT__cStringMaker(l_stringBuffer, jr_str("isTrackingWaypoint: "))
+        jm_appendboolean_1__hZ__cStringMaker(l_stringBuffer, GDWaypointBehavior__u_isTrackingWaypoint_0__h(this))
+        jm_append_1__hT__cStringMaker(l_stringBuffer, jr_str(" sensorAction: "))
+        jm_append_1__hT__cStringMaker(l_stringBuffer, jgetf_name__cSensorAction(this.f_sensorAction))
+        jm_append_1__hT__cStringMaker(l_stringBuffer, jr_str(" getCurrentTargetLayerInterface: "))
+        jm_append_1__hT__cStringMaker(l_stringBuffer, jm_toString_1__hO__cStringUtil(StringUtil__s_getInstance_0__h(), this.f_currentTargetLayerInterfaceP))
+        IF (this.f_currentTargetLayerInterfaceP # CollidableDestroyableDamageableLayer__s_getNullInstance_0__h()) THEN
+            jm_append_1__hT__cStringMaker(l_stringBuffer, jr_str(" Target Range: "))
+            jm_appendint_1__hI__cStringMaker(l_stringBuffer, GDWaypointBehavior__u_getCurrentTargetDistance_0__h(this))
+            jm_append_1__hT__cStringMaker(l_stringBuffer, jr_str(" >= "))
+            jm_appendint_1__hI__cStringMaker(l_stringBuffer, (this.f_longWeaponRange + jm_getHalfHeight_0__h__cCollidableDestroyableDamageableLayer(this.f_currentTargetLayerInterfaceP)))
+        END
+        RETURN jm_toString_0__h__cStringMaker(l_stringBuffer)
+    RETURN NIL
+END m_getMovementLogicAsString_0__p_rT;
+PROCEDURE (this: GDWaypointBehavior) m_isMovingFromStopped_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_movingFromStopped
+    RETURN FALSE
+END m_isMovingFromStopped_0__p_rZ;
+PROCEDURE (this: GDWaypointBehavior) m_setMovingFromStopped_1__pZ_rV*(l_movingFromStopped: BOOLEAN);
+BEGIN
+        this.f_movingFromStopped := l_movingFromStopped
+END m_setMovingFromStopped_1__pZ_rV;
+(*jparams GDWaypointBehavior__m_setWaypointPathsList_1__pO_rV BasicArrayList*)
+PROCEDURE (this: GDWaypointBehavior) m_setWaypointPathsList_1__pO_rV*(l_waypointPathsList: Object);
+BEGIN
+        this.f_waypointPathsListP := l_waypointPathsList
+END m_setWaypointPathsList_1__pO_rV;
+PROCEDURE (this: GDWaypointBehavior) m_getWaypointPathsList_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_waypointPathsListP
+    RETURN NIL
+END m_getWaypointPathsList_0__p_rO;
+PROCEDURE (this: GDWaypointBehavior) m_isMoving_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_moving
+    RETURN FALSE
+END m_isMoving_0__p_rZ;
+PROCEDURE (this: GDWaypointBehavior) m_setMoving_1__pZ_rV*(l_moving: BOOLEAN);
+BEGIN
+        this.f_moving := l_moving
+END m_setMoving_1__pZ_rV;
+PROCEDURE (this: GDWaypointBehavior) m_isTrackingWaypoint_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_trackingWaypoint
+    RETURN FALSE
+END m_isTrackingWaypoint_0__p_rZ;
+PROCEDURE (this: GDWaypointBehavior) m_getPossibleTargetList_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_possibleTargetList
+    RETURN NIL
+END m_getPossibleTargetList_0__p_rO;
+(*jparams GDWaypointBehavior__m_setLastPathGeographicMapCellPosition_1__pO_rV GeographicMapCellPosition*)
+PROCEDURE (this: GDWaypointBehavior) m_setLastPathGeographicMapCellPosition_1__pO_rV*(l_lastPathGeographicMapCellPosition: Object);
+BEGIN
+        this.f_lastPathGeographicMapCellPosition := l_lastPathGeographicMapCellPosition
+END m_setLastPathGeographicMapCellPosition_1__pO_rV;
+PROCEDURE (this: GDWaypointBehavior) m_getLastPathGeographicMapCellPosition_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_lastPathGeographicMapCellPosition
+    RETURN NIL
+END m_getLastPathGeographicMapCellPosition_0__p_rO;
+(*jparams GDWaypointBehavior__m_setCurrentPathGeographicMapCellPosition_1__pO_rV GeographicMapCellPosition*)
+PROCEDURE (this: GDWaypointBehavior) m_setCurrentPathGeographicMapCellPosition_1__pO_rV*(l_currentPathGeographicMapCellPosition: Object);
+BEGIN
+        jm_setCurrentPathGeographicMapCellPosition_3__hOOO(jm_getWaypointLogHelper_0__h__cPathFindingLayerInterface(this.f_associatedAdvancedRTSGameLayer), this.f_associatedAdvancedRTSGameLayer, this.f_currentPathGeographicMapCellPosition, l_currentPathGeographicMapCellPosition)
+        this.f_currentPathGeographicMapCellPosition := l_currentPathGeographicMapCellPosition
+END m_setCurrentPathGeographicMapCellPosition_1__pO_rV;
+PROCEDURE (this: GDWaypointBehavior) m_getCurrentPathGeographicMapCellPosition_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_currentPathGeographicMapCellPosition
+    RETURN NIL
+END m_getCurrentPathGeographicMapCellPosition_0__p_rO;
+(*jparams GDWaypointBehavior__m_setSensorAction_1__pO_rV SensorAction*)
+PROCEDURE (this: GDWaypointBehavior) m_setSensorAction_1__pO_rV*(l_sensorAction: Object);
+BEGIN
+        this.f_sensorAction := l_sensorAction
+END m_setSensorAction_1__pO_rV;
+PROCEDURE (this: GDWaypointBehavior) m_getSensorAction_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_sensorAction
+    RETURN NIL
+END m_getSensorAction_0__p_rO;
+PROCEDURE (this: GDWaypointBehavior) m_getTargetList_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_targetListP
+    RETURN NIL
+END m_getTargetList_0__p_rO;
+(*jparams GDWaypointBehavior__m_setCurrentTargetLayerInterface_1__pO_rV CollidableDestroyableDamageableLayer*)
+PROCEDURE (this: GDWaypointBehavior) m_setCurrentTargetLayerInterface_1__pO_rV*(l_currentTargetLayerInterface: Object);
+BEGIN
+        this.f_currentTargetLayerInterfaceP := l_currentTargetLayerInterface
+        IF (this.f_currentTargetLayerInterfaceP # CollidableDestroyableDamageableLayer__s_getNullInstance_0__h()) THEN
+            this.f_currentTargetGeographicMapCellPosition := jm_getCurrentGeographicMapCellPosition_0__h__cPathFindingLayerInterface((jcast_PathFindingLayerInterface(this.f_currentTargetLayerInterfaceP)))
+        ELSE
+            this.f_currentTargetGeographicMapCellPosition := SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+        END
+END m_setCurrentTargetLayerInterface_1__pO_rV;
+PROCEDURE (this: GDWaypointBehavior) m_getCurrentTargetLayerInterface_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_currentTargetLayerInterfaceP
+    RETURN NIL
+END m_getCurrentTargetLayerInterface_0__p_rO;
+PROCEDURE (this: GDWaypointBehavior) m_setCurrentTargetDistance_1__pI_rV*(l_currentTargetDistance: INT32);
+BEGIN
+        this.f_currentTargetDistance := l_currentTargetDistance
+END m_setCurrentTargetDistance_1__pI_rV;
+PROCEDURE (this: GDWaypointBehavior) m_getCurrentTargetDistance_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_currentTargetDistance
+    RETURN 0
+END m_getCurrentTargetDistance_0__p_rI;
+PROCEDURE (this: GDWaypointBehavior) m_getCompleteTimeDelayHelper_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_completeTimeDelayHelper
+    RETURN NIL
+END m_getCompleteTimeDelayHelper_0__p_rO;
+PROCEDURE (this: GDWaypointBehavior) m_getCurrentGeographicMapCellHistory_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_currentGeographicMapCellHistoryP
+    RETURN NIL
+END m_getCurrentGeographicMapCellHistory_0__p_rO;
+PROCEDURE (this: GDWaypointBehavior) m_setTrackingWaypoint_1__pZ_rV*(l_trackingWaypoint: BOOLEAN);
+BEGIN
+        this.f_trackingWaypoint := l_trackingWaypoint
+END m_setTrackingWaypoint_1__pZ_rV;
+

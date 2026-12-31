@@ -1,0 +1,47 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDAnimationBehaviorBaseFactory extends Object*)
+TYPE
+  GDAnimationBehaviorBaseFactory* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDAnimationBehaviorBaseFactory__sinit: BOOLEAN
+  GDAnimationBehaviorBaseFactory__sv_instance*: Object
+PROCEDURE GDAnimationBehaviorBaseFactory__sget_instance*(): Object; BEGIN GDAnimationBehaviorBaseFactory__clinit(); RETURN GDAnimationBehaviorBaseFactory__sv_instance END GDAnimationBehaviorBaseFactory__sget_instance;
+PROCEDURE GDAnimationBehaviorBaseFactory__sset_instance*(v: Object): Object; BEGIN GDAnimationBehaviorBaseFactory__clinit(); GDAnimationBehaviorBaseFactory__sv_instance := v; RETURN v END GDAnimationBehaviorBaseFactory__sset_instance;
+PROCEDURE GDAnimationBehaviorBaseFactory__clinit*();
+BEGIN
+    IF GDAnimationBehaviorBaseFactory__sinit THEN RETURN END
+    GDAnimationBehaviorBaseFactory__sinit := TRUE
+    Object__clinit()
+    GDAnimationBehaviorBaseFactory__sv_instance := GDAnimationBehaviorBaseFactory__new_0__h()
+END GDAnimationBehaviorBaseFactory__clinit;
+PROCEDURE GDAnimationBehaviorBaseFactory__initFields*(this: GDAnimationBehaviorBaseFactory);
+BEGIN
+END GDAnimationBehaviorBaseFactory__initFields;
+PROCEDURE GDAnimationBehaviorBaseFactory__init_0__p*(this: GDAnimationBehaviorBaseFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDAnimationBehaviorBaseFactory__initFields(this)
+END GDAnimationBehaviorBaseFactory__init_0__p;
+PROCEDURE GDAnimationBehaviorBaseFactory__new_0__p*(): Object;
+  VAR this: GDAnimationBehaviorBaseFactory
+BEGIN
+    GDAnimationBehaviorBaseFactory__clinit()
+    NEW(this)
+    GDAnimationBehaviorBaseFactory__init_0__p(this)
+    RETURN this
+END GDAnimationBehaviorBaseFactory__new_0__p;
+PROCEDURE GDAnimationBehaviorBaseFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDAnimationBehaviorBaseFactory__clinit()
+        RETURN GDAnimationBehaviorBaseFactory__sget_instance()
+    RETURN NIL
+END GDAnimationBehaviorBaseFactory__s_getInstance_0__p;
+PROCEDURE (this: GDAnimationBehaviorBaseFactory) m_create_0__p_rO*(): Object;
+BEGIN
+        RETURN GDAnimationBehaviorBase__s_getInstance_0__h()
+    RETURN NIL
+END m_create_0__p_rO;
+

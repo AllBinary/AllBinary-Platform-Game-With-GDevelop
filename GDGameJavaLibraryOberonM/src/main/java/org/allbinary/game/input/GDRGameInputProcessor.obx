@@ -1,0 +1,38 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.input*)
+
+(*jclass GDRGameInputProcessor extends GameInputProcessor*)
+TYPE
+  GDRGameInputProcessor* = POINTER TO RECORD (GameInputProcessor)
+    f_releasedGameInputProcessor*: Object
+  END
+VAR
+  GDRGameInputProcessor__sinit: BOOLEAN
+PROCEDURE GDRGameInputProcessor__clinit*();
+BEGIN
+    IF GDRGameInputProcessor__sinit THEN RETURN END
+    GDRGameInputProcessor__sinit := TRUE
+    GameInputProcessor__clinit()
+END GDRGameInputProcessor__clinit;
+PROCEDURE GDRGameInputProcessor__initFields*(this: GDRGameInputProcessor);
+BEGIN
+    this.f_releasedGameInputProcessor := GameInputProcessor__s_getInstance_0__h()
+END GDRGameInputProcessor__initFields;
+PROCEDURE GDRGameInputProcessor__init_0__p*(this: GDRGameInputProcessor);
+BEGIN
+    GameInputProcessor__init_0__h(this)
+    GDRGameInputProcessor__initFields(this)
+END GDRGameInputProcessor__init_0__p;
+PROCEDURE GDRGameInputProcessor__new_0__p*(): Object;
+  VAR this: GDRGameInputProcessor
+BEGIN
+    GDRGameInputProcessor__clinit()
+    NEW(this)
+    GDRGameInputProcessor__init_0__p(this)
+    RETURN this
+END GDRGameInputProcessor__new_0__p;
+(*jparams GDRGameInputProcessor__m_processReleasedEvent_2__pOO_rV AllBinaryLayerManager,GameKeyEvent*)
+PROCEDURE (this: GDRGameInputProcessor) m_processReleasedEvent_2__pOO_rV*(l_allbinaryLayerManager: Object; l_gameKeyEvent: Object);
+BEGIN
+END m_processReleasedEvent_2__pOO_rV;
+

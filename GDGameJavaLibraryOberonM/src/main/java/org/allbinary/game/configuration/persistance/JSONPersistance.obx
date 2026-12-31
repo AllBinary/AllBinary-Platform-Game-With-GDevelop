@@ -1,0 +1,165 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.configuration.persistance*)
+
+(*jclass JSONPersistance extends BasicPersitance*)
+TYPE
+  JSONPersistance* = POINTER TO RECORD (BasicPersitance)
+    f_tsUtil*: Object
+  END
+VAR
+  JSONPersistance__sinit: BOOLEAN
+  JSONPersistance__sv_JSON_*: Object
+PROCEDURE JSONPersistance__sget_JSON_*(): Object; BEGIN JSONPersistance__clinit(); RETURN JSONPersistance__sv_JSON_ END JSONPersistance__sget_JSON_;
+PROCEDURE JSONPersistance__sset_JSON_*(v: Object): Object; BEGIN JSONPersistance__clinit(); JSONPersistance__sv_JSON_ := v; RETURN v END JSONPersistance__sset_JSON_;
+PROCEDURE JSONPersistance__clinit*();
+BEGIN
+    IF JSONPersistance__sinit THEN RETURN END
+    JSONPersistance__sinit := TRUE
+    BasicPersitance__clinit()
+    JSONPersistance__sv_JSON_ := jr_str("JSON ")
+END JSONPersistance__clinit;
+PROCEDURE JSONPersistance__initFields*(this: JSONPersistance);
+BEGIN
+    this.f_tsUtil := TsUtil__s_getInstance_0__h()
+END JSONPersistance__initFields;
+PROCEDURE JSONPersistance__init_1__pT*(this: JSONPersistance; l_recordId: Object);
+BEGIN
+        BasicPersitance__init_1__hT(this, l_recordId)
+        JSONPersistance__initFields(this)
+END JSONPersistance__init_1__pT;
+PROCEDURE JSONPersistance__new_1__pT*(l_recordId: Object): Object;
+  VAR this: JSONPersistance
+BEGIN
+    JSONPersistance__clinit()
+    NEW(this)
+    JSONPersistance__init_1__pT(this, l_recordId)
+    RETURN this
+END JSONPersistance__new_1__pT;
+(*jparams JSONPersistance__m_getRecordId_1__pO_rT AbeClientInformationInterface*)
+PROCEDURE (this: JSONPersistance) m_getRecordId_1__pO_rT*(l_client: Object): Object;
+BEGIN
+        RETURN JSONPersistance__s_recordName_1__hT(JSONPersistance__super_getRecordId_1__hO(this, l_client))
+    RETURN NIL
+END m_getRecordId_1__pO_rT;
+(*jparams JSONPersistance__s_recordName_1__pT String*)
+PROCEDURE JSONPersistance__s_recordName_1__pT*(l_fullName: Object): Object;
+  VAR
+    l_suffix: Object
+BEGIN
+    JSONPersistance__clinit()
+        IF (jm_length_0__h__cString(l_fullName) <= 32) THEN
+            RETURN l_fullName
+        END
+        l_suffix := Integer__s_toHexString_1__hI(jm_hashCode_0__h__cString(l_fullName))
+        RETURN jr_concat(jr_concat(jm_substring_2__hII__cString(l_fullName, 0, (31 - jm_length_0__h__cString(l_suffix))), jr_str("_")), l_suffix)
+    RETURN NIL
+END JSONPersistance__s_recordName_1__pT;
+(*jparams JSONPersistance__m_loadAll_1__pO_rV AbeClientInformationInterface*)
+PROCEDURE (this: JSONPersistance) m_loadAll_1__pO_rV*(l_abeClientInformation: Object);
+BEGIN
+        JSONPersistance__u_loadAll_2__hOI(this, l_abeClientInformation, 1)
+END m_loadAll_1__pO_rV;
+(*jparams JSONPersistance__m_loadAll_2__pOI_rV AbeClientInformationInterface,_*)
+PROCEDURE (this: JSONPersistance) m_loadAll_2__pOI_rV*(l_abeClientInformation: Object; l_size: INT32);
+  VAR
+    l_recordStore: Object
+    l_recordEnum: Object
+    l_smallIntegerSingletonFactory: Object
+    l_stringBuffer: Object
+    l_byteArrayInputStream: Object
+    l_inputStream: Object
+    l_value: Object
+    l_id: INT32
+    l_index: INT32
+BEGIN
+        l_recordStore := RecordStore__s_openRecordStore_2__hOZ(JSONPersistance__u_getRecordId_1__hO(this, l_abeClientInformation), TRUE)
+        l_recordEnum := jm_enumerateRecords_3__hOOZ__cRecordStore(l_recordStore, NullRecordFilter__sget_NULL_RECORD_FILTER(), NullRecordComparator__sget_NULL_RECORD_COMPARATOR(), TRUE)
+        jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jm_toString_0__h__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(StringMaker__new_0__h(), jgetf_NUMBER_OF_RECORDS__cPersistanceStrings(this.f_persistanceStrings)), jm_numRecords_0__h__cRecordEnumeration(l_recordEnum))), this, jgetf_LOAD_ALL__cPersistanceStrings(this.f_persistanceStrings))
+        l_smallIntegerSingletonFactory := SmallIntegerSingletonFactory__s_getInstance_0__h()
+        l_stringBuffer := StringMaker__new_0__h()
+        
+        
+        
+        
+        WHILE jm_hasNextElement_0__h__cRecordEnumeration(l_recordEnum) DO
+            l_id := jm_nextRecordId_0__h__cRecordEnumeration(l_recordEnum)
+            jm_delete_2__hII__cStringMaker(l_stringBuffer, 0, jm_length_0__h__cStringMaker(l_stringBuffer))
+            jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jm_toString_0__h__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(l_stringBuffer, JSONPersistance__sget_JSON_()), jgetf_LOADING_ID__cPersistanceStrings(this.f_persistanceStrings)), l_id)), this, jgetf_LOAD_ALL__cPersistanceStrings(this.f_persistanceStrings))
+            l_byteArrayInputStream := ByteArrayInputStream__new_1__hAB(jm_getRecord_2__hOI__cTsUtil(this.f_tsUtil, l_recordStore, l_id))
+            l_inputStream := DataInputStream__new_1__hO(l_byteArrayInputStream)
+            l_index := 0
+            WHILE (l_index < l_size) DO
+                l_value := jm_readUTF_0__h__cDataInputStream(l_inputStream)
+                jm_putF_3__hTOT__cLogUtil(this.f_logUtil, l_value, this, jgetf_LOAD_ALL__cPersistanceStrings(this.f_persistanceStrings))
+                jm_add_1__hT__cBasicArrayList(this.f_valueList, l_value)
+                l_index := l_index + 1
+            END
+            jm_add_1__hO__cBasicArrayList(this.f_idList, jm_getAt_1__hI__cSmallIntegerSingletonFactory(l_smallIntegerSingletonFactory, l_id))
+        END
+        jm_closeRecordStore_0__h__cRecordStore(l_recordStore)
+END m_loadAll_2__pOI_rV;
+(*jparams JSONPersistance__m_save_2__pOT_rV AbeClientInformationInterface,String*)
+PROCEDURE (this: JSONPersistance) m_save_2__pOT_rV*(l_abeClientInformation: Object; l_stringAsJSON: Object);
+  VAR
+    l_recordStore: Object
+    l_byteArrayOutputStream: Object
+    l_outputStream: Object
+    l_savedGameBytes: JIntArray
+    l_records: Object
+    jres_N72320: JAny
+    jexc_N72320: Object
+    jtbrk_N72320: BOOLEAN
+    jtcont_N72320: BOOLEAN
+    jres_N72444: JAny
+    jexc_N72444: Object
+    jtbrk_N72444: BOOLEAN
+    jtcont_N72444: BOOLEAN
+  PROCEDURE jtry_N72320();
+  BEGIN
+            l_records := jm_enumerateRecords_3__hOOZ__cRecordStore(l_recordStore, NullRecordFilter__sget_NULL_RECORD_FILTER(), NullRecordComparator__sget_NULL_RECORD_COMPARATOR(), FALSE)
+            jtbrk_N72444 := FALSE; jtcont_N72444 := FALSE; jres_N72444 := NIL
+            PCALL(jres_N72444, jtry_N72444)
+            IF jres_N72444 # NIL THEN
+                jexc_N72444 := jr_excObj(jres_N72444)
+            IF TRUE THEN
+                jm_destroy_0__h__cRecordEnumeration(l_records)
+                    RAISE(jres_N72444)
+                END
+            END
+                jm_destroy_0__h__cRecordEnumeration(l_records)
+  END jtry_N72320;
+  PROCEDURE jtry_N72444();
+  BEGIN
+                IF jm_hasNextElement_0__h__cRecordEnumeration(l_records) THEN
+                    jm_setRecord_4__hIABII__cRecordStore(l_recordStore, jm_nextRecordId_0__h__cRecordEnumeration(l_records), l_savedGameBytes, 0, jr_alen(l_savedGameBytes))
+                ELSE
+                    jm_addRecord_3__hABII__cRecordStore(l_recordStore, l_savedGameBytes, 0, jr_alen(l_savedGameBytes))
+                END
+  END jtry_N72444;
+BEGIN
+        jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jm_toString_0__h__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(StringMaker__new_0__h(), JSONPersistance__sget_JSON_()), jgetf_SAVING__cPersistanceStrings(this.f_persistanceStrings)), l_stringAsJSON)), this, jgetf_SAVE__cCommonStrings(this.f_commonStrings))
+        l_recordStore := RecordStore__s_openRecordStore_2__hOZ(JSONPersistance__u_getRecordId_1__hO(this, l_abeClientInformation), TRUE)
+        l_byteArrayOutputStream := ByteArrayOutputStream__new_0__h()
+        l_outputStream := DataOutputStream__new_1__hO(l_byteArrayOutputStream)
+        jm_writeUTF_1__hT__cDataOutputStream(l_outputStream, jcast_String(l_stringAsJSON))
+        l_savedGameBytes := jm_toByteArray_0__h__cByteArrayOutputStream(l_byteArrayOutputStream)
+        jtbrk_N72320 := FALSE; jtcont_N72320 := FALSE; jres_N72320 := NIL
+        PCALL(jres_N72320, jtry_N72320)
+        IF jres_N72320 # NIL THEN
+            jexc_N72320 := jr_excObj(jres_N72320)
+            IF TRUE THEN
+            jm_closeRecordStore_0__h__cRecordStore(l_recordStore)
+                RAISE(jres_N72320)
+            END
+        END
+            jm_closeRecordStore_0__h__cRecordStore(l_recordStore)
+END m_save_2__pOT_rV;
+PROCEDURE (this: JSONPersistance) m_getJSONAsString_0__p_rT*(): Object;
+BEGIN
+        IF (jm_size_0__h__cBasicArrayList(this.f_valueList) > 0) THEN
+            RETURN jcast_String(jm_get_1__hI__cBasicArrayList(this.f_valueList, 0))
+        END
+        RETURN jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    RETURN NIL
+END m_getJSONAsString_0__p_rT;
+

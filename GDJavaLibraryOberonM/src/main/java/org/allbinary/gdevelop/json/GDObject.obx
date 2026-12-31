@@ -1,0 +1,89 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDObject extends Object*)
+TYPE
+  GDObject* = POINTER TO RECORD (Object)
+    f_jsonObject*: Object
+    f_type*: Object
+    f_name*: Object
+    f_tags*: Object
+    f_variableList*: Object
+    f_effectsList*: Object
+    f_behaviorContentList*: Object
+  END
+VAR
+  GDObject__sinit: BOOLEAN
+PROCEDURE GDObject__clinit*();
+BEGIN
+    IF GDObject__sinit THEN RETURN END
+    GDObject__sinit := TRUE
+    Object__clinit()
+END GDObject__clinit;
+PROCEDURE GDObject__initFields*(this: GDObject);
+BEGIN
+    this.f_variableList := BasicArrayListD__new_0__h()
+    this.f_effectsList := BasicArrayListD__new_0__h()
+    this.f_behaviorContentList := BasicArrayListD__new_0__h()
+END GDObject__initFields;
+PROCEDURE GDObject__init_2__pTO*(this: GDObject; l_type: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_variableJSONArray: Object
+    l_size: INT32
+    l_index: INT32
+    l_effectsJSONArray: Object
+    l_behaviorsJSONArray: Object
+  PROCEDURE jif_N69629(): Object;
+  BEGIN
+    IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_VARIABLES__cGDProjectStrings(l_gdProjectStrings)) THEN RETURN jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_VARIABLES__cGDProjectStrings(l_gdProjectStrings)) ELSE RETURN JSONArray__new_0__h() END
+  END jif_N69629;
+  PROCEDURE jif_N70220(): Object;
+  BEGIN
+    IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_BEHAVIORS__cGDProjectStrings(l_gdProjectStrings)) THEN RETURN jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_BEHAVIORS__cGDProjectStrings(l_gdProjectStrings)) ELSE RETURN JSONArray__new_0__h() END
+  END jif_N70220;
+BEGIN
+    Object__init_0__h(this)
+    GDObject__initFields(this)
+        this.f_jsonObject := l_jsonObject
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_type := l_type
+        this.f_name := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_TAGS__cGDProjectStrings(l_gdProjectStrings)) THEN
+            this.f_tags := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_TAGS__cGDProjectStrings(l_gdProjectStrings))
+        ELSE
+            this.f_tags := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+        END
+        l_variableJSONArray := jif_N69629()
+        l_size := jm_length_0__h__cJSONArray(l_variableJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_add_1__hO__cBasicArrayList(this.f_variableList, GDVariable__new_1__hO(jm_getJSONObject_1__hI__cJSONArray(l_variableJSONArray, l_index)))
+            l_index := l_index + 1
+        END
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_EFFECTS__cGDProjectStrings(l_gdProjectStrings)) THEN
+            l_effectsJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_EFFECTS__cGDProjectStrings(l_gdProjectStrings))
+            l_size := jm_length_0__h__cJSONArray(l_effectsJSONArray)
+            l_index := 0
+            WHILE (l_index < l_size) DO
+                jm_add_1__hO__cBasicArrayList(this.f_effectsList, GDEffect__new_1__hO(jm_getJSONObject_1__hI__cJSONArray(l_effectsJSONArray, l_index)))
+                l_index := l_index + 1
+            END
+        END
+        l_behaviorsJSONArray := jif_N70220()
+        l_size := jm_length_0__h__cJSONArray(l_behaviorsJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_add_1__hO__cBasicArrayList(this.f_behaviorContentList, GDBehavior__new_1__hO(jm_getJSONObject_1__hI__cJSONArray(l_behaviorsJSONArray, l_index)))
+            l_index := l_index + 1
+        END
+END GDObject__init_2__pTO;
+PROCEDURE GDObject__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDObject
+BEGIN
+    GDObject__clinit()
+    NEW(this)
+    GDObject__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDObject__new_2__pTO;
+

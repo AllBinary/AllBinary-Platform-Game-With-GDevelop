@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDSourceFile extends Object*)
+TYPE
+  GDSourceFile* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDSourceFile__sinit: BOOLEAN
+PROCEDURE GDSourceFile__clinit*();
+BEGIN
+    IF GDSourceFile__sinit THEN RETURN END
+    GDSourceFile__sinit := TRUE
+    Object__clinit()
+END GDSourceFile__clinit;
+PROCEDURE GDSourceFile__initFields*(this: GDSourceFile);
+BEGIN
+END GDSourceFile__initFields;
+PROCEDURE GDSourceFile__init_0__p*(this: GDSourceFile);
+BEGIN
+    Object__init_0__h(this)
+    GDSourceFile__initFields(this)
+END GDSourceFile__init_0__p;
+PROCEDURE GDSourceFile__new_0__p*(): Object;
+  VAR this: GDSourceFile
+BEGIN
+    GDSourceFile__clinit()
+    NEW(this)
+    GDSourceFile__init_0__p(this)
+    RETURN this
+END GDSourceFile__new_0__p;
+

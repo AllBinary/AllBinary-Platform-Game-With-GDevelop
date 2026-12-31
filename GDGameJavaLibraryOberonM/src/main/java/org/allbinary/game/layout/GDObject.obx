@@ -1,0 +1,664 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDObject extends Object*)
+TYPE
+  GDObject* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_noDecimalTrigTable*: Object
+    f_initialVariables*: Object
+    f_name*: Object
+    f_type*: Object
+    f_behaviorArray*: JObjArray
+    f_isBehaviorEnabledArray*: JBoolArray
+    f_hasBehaviorArray*: JBoolArray
+    f_offsetBehavior*: Object
+    f_xP*: INT32
+    f_yP*: INT32
+    f_zOrder*: INT32
+    f_placementDepthBase*: INT32
+    f_gdLayerName*: Object
+    f_sharedFrame*: JObjArray
+    f_rotationP*: REAL
+    f_rotationZP*: REAL
+    f_angleP*: INT32
+    f_movement_angle*: INT32
+    f_scaleX*: REAL
+    f_scaleY*: REAL
+    f_initScaleX*: REAL
+    f_initScaleY*: REAL
+    f_customScale*: REAL
+    f_maskAnchorX*: LONGREAL
+    f_maskAnchorY*: LONGREAL
+    f_animation*: INT32
+    f_video*: Object
+    f_turrets*: JObjArray
+    f_timeScale*: REAL
+    f_animationMixingDuration*: REAL
+    f_opacity*: REAL
+    f_basicColor*: Object
+    f_widthAtInitialScale*: INT32
+    f_heightAtInitialScale*: INT32
+    f_width*: INT32
+    f_height*: INT32
+    f_halfWidth*: INT32
+    f_halfHeight*: INT32
+    f_updateSinceSetAngle*: BOOLEAN
+    f_forceAngle*: INT32
+    f_remainderX*: LONGREAL
+    f_remainderY*: LONGREAL
+    f_centeredParts*: JObjArray
+    f_animationParts*: JObjArray
+    f_orbitSurface*: BOOLEAN
+    f_boxOriginX*: LONGREAL
+    f_boxOriginY*: LONGREAL
+    f_centerAtOrigin*: BOOLEAN
+    f_offsetX*: REAL
+    f_offsetY*: REAL
+  END
+VAR
+  GDObject__sinit: BOOLEAN
+  GDObject__sv_NO_SHARED_FRAME*: JObjArray
+  GDObject__sv_NO_TURRETS*: JObjArray
+  GDObject__sv_NO_PARTS*: JObjArray
+  GDObject__sv_NO_ANIMATION_PARTS*: JObjArray
+PROCEDURE GDObject__sget_NO_SHARED_FRAME*(): JObjArray; BEGIN GDObject__clinit(); RETURN GDObject__sv_NO_SHARED_FRAME END GDObject__sget_NO_SHARED_FRAME;
+PROCEDURE GDObject__sset_NO_SHARED_FRAME*(v: JObjArray): JObjArray; BEGIN GDObject__clinit(); GDObject__sv_NO_SHARED_FRAME := v; RETURN v END GDObject__sset_NO_SHARED_FRAME;
+PROCEDURE GDObject__sget_NO_TURRETS*(): JObjArray; BEGIN GDObject__clinit(); RETURN GDObject__sv_NO_TURRETS END GDObject__sget_NO_TURRETS;
+PROCEDURE GDObject__sset_NO_TURRETS*(v: JObjArray): JObjArray; BEGIN GDObject__clinit(); GDObject__sv_NO_TURRETS := v; RETURN v END GDObject__sset_NO_TURRETS;
+PROCEDURE GDObject__sget_NO_PARTS*(): JObjArray; BEGIN GDObject__clinit(); RETURN GDObject__sv_NO_PARTS END GDObject__sget_NO_PARTS;
+PROCEDURE GDObject__sset_NO_PARTS*(v: JObjArray): JObjArray; BEGIN GDObject__clinit(); GDObject__sv_NO_PARTS := v; RETURN v END GDObject__sset_NO_PARTS;
+PROCEDURE GDObject__sget_NO_ANIMATION_PARTS*(): JObjArray; BEGIN GDObject__clinit(); RETURN GDObject__sv_NO_ANIMATION_PARTS END GDObject__sget_NO_ANIMATION_PARTS;
+PROCEDURE GDObject__sset_NO_ANIMATION_PARTS*(v: JObjArray): JObjArray; BEGIN GDObject__clinit(); GDObject__sv_NO_ANIMATION_PARTS := v; RETURN v END GDObject__sset_NO_ANIMATION_PARTS;
+PROCEDURE GDObject__clinit*();
+BEGIN
+    IF GDObject__sinit THEN RETURN END
+    GDObject__sinit := TRUE
+    Object__clinit()
+    GDObject__sv_NO_SHARED_FRAME := jr_newObjArray(0)
+    GDObject__sv_NO_TURRETS := jr_newObjArray(0)
+    GDObject__sv_NO_PARTS := jr_newObjArray(0)
+    GDObject__sv_NO_ANIMATION_PARTS := jr_newObjArray(0)
+END GDObject__clinit;
+PROCEDURE GDObject__initFields*(this: GDObject);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_noDecimalTrigTable := NoDecimalTrigTable__s_getInstance_0__h()
+    this.f_initialVariables := GDInitialVariables__s_getInstance_0__h()
+    this.f_behaviorArray := jr_newObjArray(jgetf_MAX__cGDBehaviorUtil(GDBehaviorUtil__s_getInstance_0__h()))
+    this.f_isBehaviorEnabledArray := jr_newBoolArray(10)
+    this.f_hasBehaviorArray := jr_newBoolArray(10)
+    this.f_gdLayerName := jr_str("")
+    this.f_sharedFrame := GDObject__sget_NO_SHARED_FRAME()
+    this.f_scaleX := 1.0S0
+    this.f_scaleY := 1.0S0
+    this.f_initScaleX := 1.0S0
+    this.f_initScaleY := 1.0S0
+    this.f_customScale := 1.0S0
+    this.f_video := GDVideoTimeline__sget_EMPTY()
+    this.f_turrets := GDObject__sget_NO_TURRETS()
+    this.f_timeScale := 1.0S0
+    this.f_opacity := 255.0S0
+    this.f_basicColor := jgetf_NULL_COLOR__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h())
+    this.f_forceAngle := 0
+    this.f_centeredParts := GDObject__sget_NO_PARTS()
+    this.f_animationParts := GDObject__sget_NO_ANIMATION_PARTS()
+    this.f_offsetX := jm_getInverseScale_0__h__cGDConfig(GDConfig__s_getInstance_0__h())
+    this.f_offsetY := 1.00S0
+END GDObject__initFields;
+(*jparams GDObject__m_configureTurret_7__pTDDDDDZ_rV String,_,_,_,_,_,_*)
+PROCEDURE (this: GDObject) m_configureTurret_7__pTDDDDDZ_rV*(l_name: Object; l_minimum: LONGREAL; l_maximum: LONGREAL; l_speedMax: LONGREAL; l_acceleration: LONGREAL; l_deceleration: LONGREAL; l_rotate: BOOLEAN);
+  VAR
+    l_configured: JObjArray
+BEGIN
+        l_configured := jr_newObjArray((jr_alen(this.f_turrets) + 1))
+        System__s_arraycopy_5__hAOIAOII(this.f_turrets, 0, l_configured, 0, jr_alen(this.f_turrets))
+        l_configured.a[jr_alen(this.f_turrets)] := GDTurret__new_7__hTDDDDDZ(l_name, l_minimum, l_maximum, l_speedMax, l_acceleration, l_deceleration, l_rotate)
+        this.f_turrets := l_configured
+END m_configureTurret_7__pTDDDDDZ_rV;
+(*jparams GDObject__m_turret_1__pT_rO String*)
+PROCEDURE (this: GDObject) m_turret_1__pT_rO*(l_name: Object): Object;
+  VAR
+    l_turret: Object
+    jfi_N84683: INT32
+    jfit_N84683: JObjArray
+BEGIN
+        jfit_N84683 := this.f_turrets
+        jfi_N84683 := 0
+        LOOP
+            IF jfi_N84683 >= jfit_N84683.jlen THEN EXIT END
+            l_turret := jfit_N84683.a[jfi_N84683]; jfi_N84683 := jfi_N84683 + 1
+            IF jm_equals_1__hT__cString(jgetf_name__cGDTurret(l_turret), l_name) THEN
+                RETURN l_turret
+            END
+        END
+        jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Unknown turret "), l_name)))
+    RETURN NIL
+END m_turret_1__pT_rO;
+PROCEDURE (this: GDObject) m_configureClip_5__pIIDZD_rV*(l_frames: INT32; l_strip: INT32; l_rate: LONGREAL; l_loop: BOOLEAN; l_volume: LONGREAL);
+BEGIN
+        this.f_video := GDVideoTimeline__new_5__hIIDZD(l_frames, l_strip, l_rate, l_loop, l_volume)
+END m_configureClip_5__pIIDZD_rV;
+PROCEDURE GDObject__init_4__pIITT*(this: GDObject; l_width: INT32; l_height: INT32; l_name: Object; l_type: Object);
+  VAR
+    l_features: Object
+    l_openGLFeatureFactory: Object
+BEGIN
+    Object__init_0__h(this)
+    GDObject__initFields(this)
+        this.f_name := l_name
+        this.f_type := l_type
+        GDObject__u_updateSize_2__hII(this, l_width, l_height)
+        l_features := Features__s_getInstance_0__h()
+        l_openGLFeatureFactory := OpenGLFeatureFactory__s_getInstance_0__h()
+        IF (jm_isFeature_1__hO__cFeatures(l_features, jgetf_OPENGL_2D_AND_3D__cOpenGLFeatureFactory(l_openGLFeatureFactory)) OR jm_isFeature_1__hO__cFeatures(l_features, jgetf_OPENGL_3D__cOpenGLFeatureFactory(l_openGLFeatureFactory))) THEN
+            this.f_offsetBehavior := BaseOffsetBehavior__s_getInstance_0__h()
+        ELSE
+            this.f_offsetBehavior := OffsetBehavior__s_getInstance_0__h()
+        END
+END GDObject__init_4__pIITT;
+PROCEDURE GDObject__new_4__pIITT*(l_width: INT32; l_height: INT32; l_name: Object; l_type: Object): Object;
+  VAR this: GDObject
+BEGIN
+    GDObject__clinit()
+    NEW(this)
+    GDObject__init_4__pIITT(this, l_width, l_height, l_name, l_type)
+    RETURN this
+END GDObject__new_4__pIITT;
+(*jparams GDObject__m_set_4__pTDDI_rV String,_,_,_*)
+PROCEDURE (this: GDObject) m_set_4__pTDDI_rV*(l_unknown: Object; l_x: LONGREAL; l_y: LONGREAL; l_zOrder: INT32);
+BEGIN
+        GDObject__u_set_4__hTIII(this, l_unknown, jr_d2i(l_x), jr_d2i(l_y), l_zOrder)
+END m_set_4__pTDDI_rV;
+(*jparams GDObject__m_set_4__pTIII_rV String,_,_,_*)
+PROCEDURE (this: GDObject) m_set_4__pTIII_rV*(l_unknown: Object; l_x_j1: INT32; l_y_j1: INT32; l_zOrder: INT32);
+BEGIN
+        this.f_xP := l_x_j1
+        this.f_yP := l_y_j1
+        this.f_remainderX := 0.0D0
+        this.f_remainderY := 0.0D0
+        this.f_zOrder := l_zOrder
+        this.f_placementDepthBase := 0
+END m_set_4__pTIII_rV;
+PROCEDURE (this: GDObject) m_updateScale_2__pFF_rV*(l_scaleX: REAL; l_scaleY: REAL);
+BEGIN
+        this.f_initScaleX := l_scaleX
+        this.f_initScaleY := l_scaleY
+        GDObject__u_updateSize_2__hII(this, jr_d2i(((jr_d2f(jr_d(jr_d2f(this.f_width))) * l_scaleX))), jr_d2i(((jr_d2f(jr_d(jr_d2f(this.f_height))) * l_scaleY))))
+END m_updateScale_2__pFF_rV;
+PROCEDURE (this: GDObject) m_updateSize_2__pII_rV*(l_width: INT32; l_height: INT32);
+BEGIN
+        this.f_width := l_width
+        this.f_height := l_height
+        this.f_halfWidth := jr_idiv(l_width, 2)
+        this.f_halfHeight := jr_idiv(l_height, 2)
+END m_updateSize_2__pII_rV;
+(*jparams GDObject__m_hasEffect_1__pT_rZ String*)
+PROCEDURE (this: GDObject) m_hasEffect_1__pT_rZ*(l_name: Object): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_hasEffect_1__pT_rZ;
+PROCEDURE (this: GDObject) m_usesMultipleDirections_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_usesMultipleDirections_0__p_rZ;
+PROCEDURE (this: GDObject) m_Direction_0__p_rI*(): INT32;
+BEGIN
+        RETURN GDObject__u_directionOrAngle_0__h(this)
+    RETURN 0
+END m_Direction_0__p_rI;
+PROCEDURE (this: GDObject) m_Animation_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_animation
+    RETURN 0
+END m_Animation_0__p_rI;
+PROCEDURE (this: GDObject) m_directionOrAngle_0__p_rI*(): INT32;
+  VAR
+    l_angle: INT32
+    l_normalized: INT32
+BEGIN
+        l_angle := GDObject__u_Angle_0__h(this)
+        IF GDObject__u_usesMultipleDirections_0__h(this) THEN
+            l_normalized := jr_irem((((jr_irem(l_angle, 360)) + 360)), 360)
+            RETURN jr_irem((jr_idiv(((l_normalized + 22)), 45)), 8)
+        END
+        RETURN l_angle
+    RETURN 0
+END m_directionOrAngle_0__p_rI;
+PROCEDURE (this: GDObject) m_ForceAngle_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_forceAngle
+    RETURN 0
+END m_ForceAngle_0__p_rI;
+PROCEDURE (this: GDObject) m_animationFrameCount_0__p_rI*(): INT32;
+BEGIN
+        RETURN 0
+    RETURN 0
+END m_animationFrameCount_0__p_rI;
+PROCEDURE (this: GDObject) m_setAnimationByIndex_1__pI_rZ*(l_index: INT32): BOOLEAN;
+BEGIN
+        RETURN GDObject__u_setAnimation_1__hO(this, GDObject__u_getAnimationFromIndex_1__hI(this, l_index))
+    RETURN FALSE
+END m_setAnimationByIndex_1__pI_rZ;
+PROCEDURE (this: GDObject) m_getAnimationFromIndex_1__pI_rT*(l_index: INT32): Object;
+BEGIN
+        RETURN jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    RETURN NIL
+END m_getAnimationFromIndex_1__pI_rT;
+(*jparams GDObject__m_getAnimation_1__pT_rT String*)
+PROCEDURE (this: GDObject) m_getAnimation_1__pT_rT*(l_animationName: Object): Object;
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+    RETURN NIL
+END m_getAnimation_1__pT_rT;
+(*jparams GDObject__m_setAnimation_1__pT_rZ String*)
+PROCEDURE (this: GDObject) m_setAnimation_1__pT_rZ*(l_animationName: Object): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_setAnimation_1__pT_rZ;
+(*jparams GDObject__m_Width_1__pO_rI Graphics*)
+PROCEDURE (this: GDObject) m_Width_1__pO_rI*(l_graphicsCanBeNull: Object): INT32;
+BEGIN
+        RETURN this.f_width
+    RETURN 0
+END m_Width_1__pO_rI;
+(*jparams GDObject__m_Height_1__pO_rI Graphics*)
+PROCEDURE (this: GDObject) m_Height_1__pO_rI*(l_graphicsCanBeNull: Object): INT32;
+BEGIN
+        RETURN this.f_height
+    RETURN 0
+END m_Height_1__pO_rI;
+PROCEDURE (this: GDObject) m_addX_1__pD_rV*(l_change: LONGREAL);
+  VAR
+    l_delta: INT32
+BEGIN
+        this.f_remainderX := (this.f_remainderX + l_change)
+        l_delta := jr_l2i(Math__s_round_1__hD(this.f_remainderX))
+        this.f_remainderX := (this.f_remainderX - jr_d(jr_d(l_delta)))
+        this.f_xP := (this.f_xP + l_delta)
+END m_addX_1__pD_rV;
+PROCEDURE (this: GDObject) m_setX_1__pD_rV*(l_x: LONGREAL);
+BEGIN
+        GDObject__u_setX_1__hI(this, jr_d2i(l_x))
+END m_setX_1__pD_rV;
+PROCEDURE (this: GDObject) m_setX_1__pI_rV*(l_x_j1: INT32);
+BEGIN
+        this.f_xP := l_x_j1
+END m_setX_1__pI_rV;
+PROCEDURE (this: GDObject) m_addY_1__pD_rV*(l_change: LONGREAL);
+  VAR
+    l_delta: INT32
+BEGIN
+        this.f_remainderY := (this.f_remainderY + l_change)
+        l_delta := jr_l2i(Math__s_round_1__hD(this.f_remainderY))
+        this.f_remainderY := (this.f_remainderY - jr_d(jr_d(l_delta)))
+        this.f_yP := (this.f_yP + l_delta)
+END m_addY_1__pD_rV;
+PROCEDURE (this: GDObject) m_setY_1__pD_rV*(l_y: LONGREAL);
+BEGIN
+        GDObject__u_setY_1__hI(this, jr_d2i(l_y))
+END m_setY_1__pD_rV;
+PROCEDURE (this: GDObject) m_setY_1__pI_rV*(l_y_j1: INT32);
+BEGIN
+        this.f_yP := l_y_j1
+END m_setY_1__pI_rV;
+PROCEDURE (this: GDObject) m_X_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_xP
+    RETURN 0
+END m_X_0__p_rI;
+PROCEDURE (this: GDObject) m_Y_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_yP
+    RETURN 0
+END m_Y_0__p_rI;
+(*jparams GDObject__m_AngleToObject_1__pO_rI GDObject*)
+PROCEDURE (this: GDObject) m_AngleToObject_1__pO_rI*(l_other: Object): INT32;
+BEGIN
+        RETURN GDObject__u_AngleToPosition_2__hII(this, jm_CenterX_0__h__cGDObject(l_other), jm_CenterY_0__h__cGDObject(l_other))
+    RETURN 0
+END m_AngleToObject_1__pO_rI;
+PROCEDURE (this: GDObject) m_AngleToPosition_2__pII_rI*(l_x_j1: INT32; l_y_j1: INT32): INT32;
+BEGIN
+        RETURN jr_l2i(Math__s_round_1__hD(Math__s_toDegrees_1__hD(Math__s_atan2_2__hII((l_y_j1 - GDObject__u_CenterY_0__h(this)), (l_x_j1 - GDObject__u_CenterX_0__h(this))))))
+    RETURN 0
+END m_AngleToPosition_2__pII_rI;
+PROCEDURE (this: GDObject) m_BoundingBoxLeft_0__p_rI*(): INT32;
+BEGIN
+        RETURN GDObject__u_X_0__h(this)
+    RETURN 0
+END m_BoundingBoxLeft_0__p_rI;
+PROCEDURE (this: GDObject) m_BoundingBoxBottom_0__p_rI*(): INT32;
+BEGIN
+        RETURN GDObject__u_Y2_0__h(this)
+    RETURN 0
+END m_BoundingBoxBottom_0__p_rI;
+PROCEDURE (this: GDObject) m_BoundingBoxTop_0__p_rI*(): INT32;
+BEGIN
+        RETURN GDObject__u_Y_0__h(this)
+    RETURN 0
+END m_BoundingBoxTop_0__p_rI;
+PROCEDURE (this: GDObject) m_XFromAngleAndDistance_2__pDD_rD*(l_degrees: LONGREAL; l_distance: LONGREAL): LONGREAL;
+BEGIN
+        RETURN (jr_d(jr_d(GDObject__u_CenterX_0__h(this))) + (l_distance * Math__s_cos_1__hD(Math__s_toRadians_1__hD(l_degrees))))
+    RETURN 0.0D0
+END m_XFromAngleAndDistance_2__pDD_rD;
+PROCEDURE (this: GDObject) m_YFromAngleAndDistance_2__pDD_rD*(l_degrees: LONGREAL; l_distance: LONGREAL): LONGREAL;
+BEGIN
+        RETURN (jr_d(jr_d(GDObject__u_CenterY_0__h(this))) + (l_distance * Math__s_sin_1__hD(Math__s_toRadians_1__hD(l_degrees))))
+    RETURN 0.0D0
+END m_YFromAngleAndDistance_2__pDD_rD;
+PROCEDURE (this: GDObject) m_BoundingBoxCenterX_0__p_rI*(): INT32;
+BEGIN
+        RETURN GDObject__u_CenterX_0__h(this)
+    RETURN 0
+END m_BoundingBoxCenterX_0__p_rI;
+PROCEDURE (this: GDObject) m_BoundingBoxCenterY_0__p_rI*(): INT32;
+BEGIN
+        RETURN GDObject__u_CenterY_0__h(this)
+    RETURN 0
+END m_BoundingBoxCenterY_0__p_rI;
+PROCEDURE (this: GDObject) m_BoundingBoxRight_0__p_rI*(): INT32;
+BEGIN
+        RETURN GDObject__u_X2_0__h(this)
+    RETURN 0
+END m_BoundingBoxRight_0__p_rI;
+PROCEDURE (this: GDObject) m_ScaleX_0__p_rF*(): REAL;
+BEGIN
+        RETURN this.f_scaleX
+    RETURN 0.0S0
+END m_ScaleX_0__p_rF;
+PROCEDURE (this: GDObject) m_ScaleY_0__p_rF*(): REAL;
+BEGIN
+        RETURN this.f_scaleY
+    RETURN 0.0S0
+END m_ScaleY_0__p_rF;
+PROCEDURE (this: GDObject) m_collisionParts_0__p_rAD2*(): JObjArray;
+  PROCEDURE jif_N89797(): JObjArray;
+  BEGIN
+    IF ((this.f_animation >= 0) & (this.f_animation < jr_alen(this.f_animationParts))) THEN RETURN jr_toObjArray(this.f_animationParts.a[this.f_animation]) ELSE RETURN this.f_centeredParts END
+  END jif_N89797;
+BEGIN
+        RETURN jif_N89797()
+    RETURN NIL
+END m_collisionParts_0__p_rAD2;
+(*jparams GDObject__m_intersectsCenteredParts_1__pO_rZ GDObject*)
+PROCEDURE (this: GDObject) m_intersectsCenteredParts_1__pO_rZ*(l_box: Object): BOOLEAN;
+  VAR
+    l_cx: LONGREAL
+    l_cy: LONGREAL
+    l_halfWidth_j1: LONGREAL
+    l_halfHeight_j1: LONGREAL
+    l_separated: BOOLEAN
+    l_next: INT32
+    l_nx: LONGREAL
+    l_ny: LONGREAL
+    l_radius: LONGREAL
+    l_min: LONGREAL
+    l_max: LONGREAL
+    l_distance: LONGREAL
+    l_point: INT32
+    l_edge: INT32
+    l_vertices: JDoubleArray
+    jfi_N90525: INT32
+    jfit_N90525: JObjArray
+    jbrk_N90560: BOOLEAN
+  PROCEDURE jif_N90586(): INT32;
+  BEGIN
+    IF ((l_edge + 2) = jr_alen(l_vertices)) THEN RETURN 0 ELSE RETURN (l_edge + 2) END
+  END jif_N90586;
+  PROCEDURE jif_N90679(): LONGREAL;
+  BEGIN
+    IF (l_edge < 0) THEN RETURN (jif_N90765()) ELSE RETURN (l_vertices.a[(l_next + 1)] - l_vertices.a[(l_edge + 1)]) END
+  END jif_N90679;
+  PROCEDURE jif_N90765(): INT32;
+  BEGIN
+    IF (l_edge = (-4)) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N90765;
+  PROCEDURE jif_N90831(): LONGREAL;
+  BEGIN
+    IF (l_edge < 0) THEN RETURN (jif_N90899()) ELSE RETURN (l_vertices.a[l_edge] - l_vertices.a[l_next]) END
+  END jif_N90831;
+  PROCEDURE jif_N90899(): INT32;
+  BEGIN
+    IF (l_edge = (-2)) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N90899;
+BEGIN
+        IF ((this.f_scaleX = jr_d2f(jr_d(0.0S0))) OR (this.f_scaleY = jr_d2f(jr_d(0.0S0)))) THEN
+            RETURN FALSE
+        END
+        l_cx := (((((jr_d(jm_X_0__h__cGDObject(l_box)) + (jr_d(jgetf_width__cGDObject(l_box)) * 0.5D0)) - (jgetf_boxOriginX__cGDObject(l_box) * Math__s_abs_1__hF(jgetf_scaleX__cGDObject(l_box)))) - jr_d(GDObject__u_X_0__h(this)))) / this.f_scaleX)
+        l_cy := (((((jr_d(jm_Y_0__h__cGDObject(l_box)) + (jr_d(jgetf_height__cGDObject(l_box)) * 0.5D0)) - (jgetf_boxOriginY__cGDObject(l_box) * Math__s_abs_1__hF(jgetf_scaleY__cGDObject(l_box)))) - jr_d(GDObject__u_Y_0__h(this)))) / this.f_scaleY)
+        l_halfWidth_j1 := Math__s_abs_1__hD(((jr_d(jgetf_width__cGDObject(l_box)) * 0.5D0) / this.f_scaleX))
+        l_halfHeight_j1 := Math__s_abs_1__hD(((jr_d(jgetf_height__cGDObject(l_box)) * 0.5D0) / this.f_scaleY))
+        jfit_N90525 := GDObject__u_collisionParts_0__h(this)
+        jfi_N90525 := 0
+        LOOP
+            IF jfi_N90525 >= jfit_N90525.jlen THEN EXIT END
+            l_vertices := jr_toDoubleArray(jfit_N90525.a[jfi_N90525]); jfi_N90525 := jfi_N90525 + 1
+            l_separated := FALSE
+            l_edge := (-4)
+            jbrk_N90560 := FALSE
+            LOOP
+                IF ~((l_edge < jr_alen(l_vertices))) THEN EXIT END
+                LOOP
+                l_next := jif_N90586()
+                l_nx := jif_N90679()
+                l_ny := jif_N90831()
+                IF ((l_nx = jr_d(0.0D0)) & (l_ny = jr_d(0.0D0))) THEN
+                    EXIT
+                END
+                l_radius := ((l_halfWidth_j1 * Math__s_abs_1__hD(l_nx)) + (l_halfHeight_j1 * Math__s_abs_1__hD(l_ny)))
+                l_min := Double__sget_POSITIVE_INFINITY()
+                l_max := Double__sget_NEGATIVE_INFINITY()
+                l_point := 0
+            WHILE (l_point < jr_alen(l_vertices)) DO
+                    l_distance := ((((l_vertices.a[l_point] - l_cx)) * l_nx) + (((l_vertices.a[(l_point + 1)] - l_cy)) * l_ny))
+                    l_min := Math__s_min_2__hDD(l_min, l_distance)
+                    l_max := Math__s_max_2__hDD(l_max, l_distance)
+                l_point := (l_point + 2)
+                END
+                IF ((l_min > l_radius) OR (l_max < (-l_radius))) THEN
+                    l_separated := TRUE
+                    jbrk_N90560 := TRUE; EXIT
+                END
+                    EXIT
+                END
+                IF jbrk_N90560 THEN EXIT END
+                l_edge := (l_edge + 2)
+            END
+            IF (~l_separated) THEN
+                RETURN TRUE
+            END
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_intersectsCenteredParts_1__pO_rZ;
+PROCEDURE (this: GDObject) m_rotateAboutOrigin_2__pDD_rV*(l_originX: LONGREAL; l_originY: LONGREAL);
+  VAR
+    l_radians: LONGREAL
+    l_cosine: LONGREAL
+    l_sine: LONGREAL
+    l_x: LONGREAL
+    l_y: LONGREAL
+BEGIN
+        this.f_centerAtOrigin := TRUE
+        l_radians := Math__s_toRadians_1__hI(GDObject__u_Angle_0__h(this))
+        l_cosine := Math__s_cos_1__hD(l_radians)
+        l_sine := Math__s_sin_1__hD(l_radians)
+        l_x := ((jr_d(jr_d(this.f_width)) * 0.5D0) - l_originX)
+        l_y := ((jr_d(jr_d(this.f_height)) * 0.5D0) - l_originY)
+        this.f_boxOriginX := ((jr_d(jr_d(this.f_width)) * 0.5D0) - (((l_x * l_cosine) - (l_y * l_sine))))
+        this.f_boxOriginY := ((jr_d(jr_d(this.f_height)) * 0.5D0) - (((l_x * l_sine) + (l_y * l_cosine))))
+END m_rotateAboutOrigin_2__pDD_rV;
+PROCEDURE (this: GDObject) m_CenterX_0__p_rI*(): INT32;
+  PROCEDURE jif_N92456(): INT32;
+  BEGIN
+    IF this.f_centerAtOrigin THEN RETURN GDObject__u_X_0__h(this) ELSE RETURN ((GDObject__u_X_0__h(this) + jr_idiv(this.f_width, 2)) - jr_d2i(((jr_d(jr_d(this.f_width)) * this.f_maskAnchorX)))) END
+  END jif_N92456;
+BEGIN
+        RETURN jif_N92456()
+    RETURN 0
+END m_CenterX_0__p_rI;
+PROCEDURE (this: GDObject) m_CenterY_0__p_rI*(): INT32;
+  PROCEDURE jif_N92592(): INT32;
+  BEGIN
+    IF this.f_centerAtOrigin THEN RETURN GDObject__u_Y_0__h(this) ELSE RETURN ((GDObject__u_Y_0__h(this) + jr_idiv(this.f_height, 2)) - jr_d2i(((jr_d(jr_d(this.f_height)) * this.f_maskAnchorY)))) END
+  END jif_N92592;
+BEGIN
+        RETURN jif_N92592()
+    RETURN 0
+END m_CenterY_0__p_rI;
+PROCEDURE (this: GDObject) m_X2_0__p_rI*(): INT32;
+BEGIN
+        RETURN (this.f_xP + this.f_width)
+    RETURN 0
+END m_X2_0__p_rI;
+PROCEDURE (this: GDObject) m_Y2_0__p_rI*(): INT32;
+BEGIN
+        RETURN (this.f_yP + this.f_height)
+    RETURN 0
+END m_Y2_0__p_rI;
+(*jparams GDObject__m_PointX_1__pO_rI GPoint*)
+PROCEDURE (this: GDObject) m_PointX_1__pO_rI*(l_point_j1: Object): INT32;
+  VAR
+    l_adjustedAngle: INT32
+    l_x_j1: INT32
+BEGIN
+        l_adjustedAngle := this.f_angleP
+        WHILE (l_adjustedAngle > 359) DO
+            l_adjustedAngle := (l_adjustedAngle - 360)
+        END
+        WHILE (l_adjustedAngle < 0) DO
+            l_adjustedAngle := (l_adjustedAngle + 360)
+        END
+        l_x_j1 := jr_idiv(jr_l2i(((jm_cos_1__hI__cNoDecimalTrigTable(this.f_noDecimalTrigTable, l_adjustedAngle) * (((jm_getX_0__h__cGPoint(l_point_j1) - this.f_halfWidth) - (jr_idiv(this.f_halfWidth, 2))))))), jgetf_SCALE__cNoDecimalTrigTable(this.f_noDecimalTrigTable))
+        RETURN jr_d2i((((jr_d2f(jr_d(jr_d2f(this.f_xP))) + ((jr_d2f(jr_d(jr_d2f(l_x_j1))) * this.f_offsetX))) + jr_d2f(jr_d(jm_PointX_1__hI__cBaseOffsetBehavior(this.f_offsetBehavior, this.f_halfWidth))))))
+    RETURN 0
+END m_PointX_1__pO_rI;
+(*jparams GDObject__m_PointY_1__pO_rI GPoint*)
+PROCEDURE (this: GDObject) m_PointY_1__pO_rI*(l_point_j1: Object): INT32;
+  VAR
+    l_adjustedAngle: INT32
+    l_y_j1: INT32
+BEGIN
+        l_adjustedAngle := this.f_angleP
+        WHILE (l_adjustedAngle > 359) DO
+            l_adjustedAngle := (l_adjustedAngle - 360)
+        END
+        WHILE (l_adjustedAngle < 0) DO
+            l_adjustedAngle := (l_adjustedAngle + 360)
+        END
+        IF (jm_getX_0__h__cGPoint(l_point_j1) > this.f_halfWidth) THEN
+            l_y_j1 := jr_idiv(jr_l2i(((jm_sin_1__hI__cNoDecimalTrigTable(this.f_noDecimalTrigTable, l_adjustedAngle) * ((jm_getY_0__h__cGPoint(l_point_j1) - (jr_idiv(this.f_halfHeight, 2))))))), jgetf_SCALE__cNoDecimalTrigTable(this.f_noDecimalTrigTable))
+            RETURN jr_d2i((((jr_d2f(jr_d(jr_d2f(this.f_yP))) + ((jr_d2f(jr_d(jr_d2f(l_y_j1))) * this.f_offsetY))) + jr_d2f(jr_d(jm_PointY_1__hI__cBaseOffsetBehavior(this.f_offsetBehavior, this.f_halfHeight))))))
+        ELSE
+            l_y_j1 := jr_idiv(jr_l2i(((jm_sin_1__hI__cNoDecimalTrigTable(this.f_noDecimalTrigTable, l_adjustedAngle) * (-((jm_getY_0__h__cGPoint(l_point_j1) - (jr_idiv(this.f_halfHeight, 2)))))))), jgetf_SCALE__cNoDecimalTrigTable(this.f_noDecimalTrigTable))
+            RETURN jr_d2i((((jr_d2f(jr_d(jr_d2f(this.f_yP))) + ((jr_d2f(jr_d(jr_d2f(l_y_j1))) * this.f_offsetY))) + jr_d2f(jr_d(jm_PointY_1__hI__cBaseOffsetBehavior(this.f_offsetBehavior, this.f_halfHeight))))))
+        END
+    RETURN 0
+END m_PointY_1__pO_rI;
+PROCEDURE (this: GDObject) m_setAngle_1__pI_rV*(l_angle_j1: INT32);
+BEGIN
+        this.f_angleP := l_angle_j1
+END m_setAngle_1__pI_rV;
+(*jparams GDObject__m_setAngle_2__pIO_rV _,GDGameLayer*)
+PROCEDURE (this: GDObject) m_setAngle_2__pIO_rV*(l_angle_j1: INT32; l_gameLayer: Object);
+  VAR
+    l_adjustedAngle_j1: INT32
+    l_change_j1: INT32
+BEGIN
+        this.f_updateSinceSetAngle := FALSE
+        l_adjustedAngle_j1 := l_angle_j1
+        WHILE (l_adjustedAngle_j1 > 359) DO
+            l_adjustedAngle_j1 := jr_i16((l_adjustedAngle_j1 - 360))
+        END
+        WHILE (l_adjustedAngle_j1 < 0) DO
+            l_adjustedAngle_j1 := jr_i16((l_adjustedAngle_j1 + 360))
+        END
+        l_change_j1 := jr_i16(((l_adjustedAngle_j1 - this.f_angleP)))
+        this.f_angleP := l_adjustedAngle_j1
+        jm_setRotation_1__hI__cGDGameLayer(l_gameLayer, l_change_j1)
+END m_setAngle_2__pIO_rV;
+(*jparams GDObject__m_Angle_1__pO_rI GDGameLayer*)
+PROCEDURE (this: GDObject) m_Angle_1__pO_rI*(l_gameLayer: Object): INT32;
+BEGIN
+        RETURN this.f_angleP
+    RETURN 0
+END m_Angle_1__pO_rI;
+PROCEDURE (this: GDObject) m_Angle_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_angleP
+    RETURN 0
+END m_Angle_0__p_rI;
+PROCEDURE (this: GDObject) m_Variable_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN l_value
+    RETURN 0
+END m_Variable_1__pI_rI;
+PROCEDURE (this: GDObject) m_Variable_1__pF_rF*(l_value_j1: REAL): REAL;
+BEGIN
+        RETURN l_value_j1
+    RETURN 0.0S0
+END m_Variable_1__pF_rF;
+PROCEDURE (this: GDObject) m_VariableChildCount_1__pAI_rI*(l_array: JIntArray): INT32;
+BEGIN
+        RETURN jr_alen(l_array)
+    RETURN 0
+END m_VariableChildCount_1__pAI_rI;
+PROCEDURE (this: GDObject) m_VariableChildCount_1__pAT_rI*(l_array_j1: JObjArray): INT32;
+BEGIN
+        RETURN jr_alen(l_array_j1)
+    RETURN 0
+END m_VariableChildCount_1__pAT_rI;
+PROCEDURE (this: GDObject) m_ObjectName_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_name
+    RETURN NIL
+END m_ObjectName_0__p_rT;
+PROCEDURE (this: GDObject) m_reset_0__p_rV*();
+BEGIN
+END m_reset_0__p_rV;
+PROCEDURE (this: GDObject) m_getBehavior_1__pI_rO*(l_index: INT32): Object;
+BEGIN
+        RETURN jcast_GDBehavior(this.f_behaviorArray.a[l_index])
+    RETURN NIL
+END m_getBehavior_1__pI_rO;
+PROCEDURE (this: GDObject) m_toShortString_0__p_rT*(): Object;
+  VAR
+    l_commonSeps: Object
+    l_gdObjectStrings: Object
+    l_positionStrings: Object
+    l_commonLabels: Object
+    l_stringBuilder: Object
+BEGIN
+        l_commonSeps := CommonSeps__s_getInstance_0__h()
+        l_gdObjectStrings := GDObjectStrings__s_getInstance_0__h()
+        l_positionStrings := PositionStrings__s_getInstance_0__h()
+        l_commonLabels := CommonLabels__s_getInstance_0__h()
+        l_stringBuilder := StringMaker__new_0__h()
+        RETURN jm_toString_0__h__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(l_stringBuilder, jgetf_GDOBJECT__cGDObjectStrings(l_gdObjectStrings)), jgetf_COLON__cCommonSeps(CommonSeps__s_getInstance_0__h())), this.f_name), jgetf_SPACE__cCommonSeps(l_commonSeps)), jgetf_X_LABEL__cPositionStrings(l_positionStrings)), this.f_xP), jgetf_Y_LABEL__cPositionStrings(l_positionStrings)), this.f_yP), jgetf_WIDTH_LABEL__cCommonLabels(l_commonLabels)), this.f_width), jgetf_HEIGHT_LABEL__cCommonLabels(l_commonLabels)), this.f_height))
+    RETURN NIL
+END m_toShortString_0__p_rT;
+PROCEDURE (this: GDObject) m_toString_0__p_rT*(): Object;
+  VAR
+    l_commonSeps: Object
+    l_graphicsStrings: Object
+    l_positionStrings: Object
+    l_commonLabels: Object
+    l_gdObjectStrings: Object
+    l_stringBuilder: Object
+BEGIN
+        l_commonSeps := CommonSeps__s_getInstance_0__h()
+        l_graphicsStrings := GraphicsStrings__s_getInstance_0__h()
+        l_positionStrings := PositionStrings__s_getInstance_0__h()
+        l_commonLabels := CommonLabels__s_getInstance_0__h()
+        l_gdObjectStrings := GDObjectStrings__s_getInstance_0__h()
+        l_stringBuilder := StringMaker__new_0__h()
+        RETURN jm_toString_0__h__cStringMaker(jm_appendfloat_1__hF__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendfloat_1__hF__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(l_stringBuilder, jgetf_GDOBJECT__cGDObjectStrings(l_gdObjectStrings)), jgetf_COLON__cCommonSeps(CommonSeps__s_getInstance_0__h())), this.f_name), GDObject__u_hashCode_0__h(this)), jgetf_SPACE__cCommonSeps(l_commonSeps)), jgetf_X_LABEL__cPositionStrings(l_positionStrings)), this.f_xP), jgetf_Y_LABEL__cPositionStrings(l_positionStrings)), this.f_yP), jgetf_SPACE__cCommonSeps(l_commonSeps)), jgetf_Z_LABEL__cPositionStrings(l_positionStrings)), this.f_zOrder), jgetf_SPACE__cCommonSeps(l_commonSeps)), jgetf_WIDTH_LABEL__cCommonLabels(l_commonLabels)), this.f_width), jgetf_SPACE__cCommonSeps(l_commonSeps)), jgetf_HEIGHT_LABEL__cCommonLabels(l_commonLabels)), this.f_height), jgetf_SPACE__cCommonSeps(l_commonSeps)), jgetf_WIDTH_LABEL__cCommonLabels(l_commonLabels)), this.f_halfWidth), jgetf_SPACE__cCommonSeps(l_commonSeps)), jgetf_HEIGHT_LABEL__cCommonLabels(l_commonLabels)), this.f_halfHeight), jgetf_SPACE__cCommonSeps(l_commonSeps)), jgetf_ANIMATION__cGraphicsStrings(l_graphicsStrings)), this.f_animation), jgetf_SPACE__cCommonSeps(l_commonSeps)), jgetf_ANGLE__cGraphicsStrings(l_graphicsStrings)), jgetf_COLON__cCommonSeps(l_commonSeps)), this.f_angleP), jgetf_SPACE__cCommonSeps(l_commonSeps)), jgetf_MOVEMENT_ANGLE__cGraphicsStrings(l_graphicsStrings)), jgetf_COLON__cCommonSeps(l_commonSeps)), this.f_movement_angle), jgetf_SPACE__cCommonSeps(l_commonSeps)), jgetf_ROTATION__cGraphicsStrings(l_graphicsStrings)), jgetf_COLON__cCommonSeps(l_commonSeps)), this.f_rotationP), jgetf_SPACE__cCommonSeps(l_commonSeps)), jgetf_OPACITY__cGraphicsStrings(l_graphicsStrings)), jgetf_COLON__cCommonSeps(l_commonSeps)), this.f_opacity))
+    RETURN NIL
+END m_toString_0__p_rT;
+

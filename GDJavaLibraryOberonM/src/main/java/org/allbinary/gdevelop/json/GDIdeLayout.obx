@@ -1,0 +1,39 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDIdeLayout extends Object*)
+TYPE
+  GDIdeLayout* = POINTER TO RECORD (Object)
+    f_editorSettings*: Object
+    f_objectsGroups*: Object
+  END
+VAR
+  GDIdeLayout__sinit: BOOLEAN
+PROCEDURE GDIdeLayout__clinit*();
+BEGIN
+    IF GDIdeLayout__sinit THEN RETURN END
+    GDIdeLayout__sinit := TRUE
+    Object__clinit()
+END GDIdeLayout__clinit;
+PROCEDURE GDIdeLayout__initFields*(this: GDIdeLayout);
+BEGIN
+END GDIdeLayout__initFields;
+PROCEDURE GDIdeLayout__init_1__pO*(this: GDIdeLayout; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+BEGIN
+    Object__init_0__h(this)
+    GDIdeLayout__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_editorSettings := GDEditorSettings__new_1__hO(jm_getJSONObject_1__hT__cJSONObject(l_jsonObject, jgetf_EDITOR_SETTINGS__cGDProjectStrings(l_gdProjectStrings)))
+        this.f_objectsGroups := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_OBJECT_GROUPS__cGDProjectStrings(l_gdProjectStrings))
+END GDIdeLayout__init_1__pO;
+PROCEDURE GDIdeLayout__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDIdeLayout
+BEGIN
+    GDIdeLayout__clinit()
+    NEW(this)
+    GDIdeLayout__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDIdeLayout__new_1__pO;
+

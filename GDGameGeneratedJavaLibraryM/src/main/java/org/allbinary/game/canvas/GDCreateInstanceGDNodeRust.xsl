@@ -100,6 +100,31 @@ pub struct GD0Game0CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0Game0CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD0Game0CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD0Game0CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -143,7 +168,7 @@ impl GD0Game0CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -163,21 +188,21 @@ impl GD0Game0CreateInstance {
                 let mut tempY: f32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0_f32 * baseLayerScale;
                 let mut ShipX: i32 = ((tempX) as i32);
                 let mut ShipY: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).ShipGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).ShipGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).ShipGDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut Ship: Option&lt;Rc&lt;RefCell&lt;Ship&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).ShipGDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).SHIP_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Ship&gt;() }, "ClassCastException: not a Ship"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Ship&gt;) } });
                 { let java_receiver = Ship.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), ShipX.clone(), ShipY.clone(), 201,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(Ship).customScale = customScale.clone();
-                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).ShipGDGameLayerList.clone(); java_field }))) };
-                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
-                let mut ShipGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).ShipGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).SHIP_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Ship.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
-                jcall!(ShipGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment1">
-<xsl:text>                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(ShipGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).ShipGDGameLayerList.clone(); java_field })), java_arguments.0) };
+<xsl:text>                jcall!(Ship).customScale = customScale.clone();
+                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).ShipGDGameLayerList.clone(); java_field }))) };
+                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
+                let mut ShipGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).ShipGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).SHIP_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Ship.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
+                jcall!(ShipGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
+                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(ShipGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).ShipGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(ShipGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).ShipGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(ShipGDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
                 jcall!(allBinaryGameLayerManager).insert(ShipGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;));
@@ -288,6 +313,31 @@ pub struct GD0Game1CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0Game1CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD0Game1CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD0Game1CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -331,7 +381,7 @@ impl GD0Game1CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -351,22 +401,22 @@ impl GD0Game1CreateInstance {
                 let mut tempY: f32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0_f32 * baseLayerScale;
                 let mut LeftX: i32 = ((tempX) as i32);
                 let mut LeftY: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).LeftGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).LeftGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).LeftGDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut Left: Option&lt;Rc&lt;RefCell&lt;Left&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).LeftGDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).LEFT_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Left&gt;() }, "ClassCastException: not a Left"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Left&gt;) } });
                 { let java_receiver = Left.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), LeftX.clone(), LeftY.clone(), 604,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(Left).customScale = customScale.clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>                jcall!(Left).customScale = customScale.clone();
                 let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).LeftGDGameLayerList.clone(); java_field }))) };
                 let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
                 let mut LeftGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).LeftGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).LEFT_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Left.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
                 jcall!(LeftGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(LeftGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).LeftGDGameLayerList.clone(); java_field })), java_arguments.0) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(LeftGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).LeftGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
+                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(LeftGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).LeftGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(LeftGDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
                 jcall!(allBinaryGameLayerManager).insert(LeftGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;));
             }
@@ -476,6 +526,31 @@ pub struct GD0Game2CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0Game2CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD0Game2CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD0Game2CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -519,7 +594,7 @@ impl GD0Game2CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -539,22 +614,22 @@ impl GD0Game2CreateInstance {
                 let mut tempY: f32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0_f32 * baseLayerScale;
                 let mut RightX: i32 = ((tempX) as i32);
                 let mut RightY: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).RightGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).RightGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).RightGDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut Right: Option&lt;Rc&lt;RefCell&lt;Right&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).RightGDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).RIGHT_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Right&gt;() }, "ClassCastException: not a Right"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Right&gt;) } });
                 { let java_receiver = Right.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), RightX.clone(), RightY.clone(), 604,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(Right).customScale = customScale.clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>                jcall!(Right).customScale = customScale.clone();
                 let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).RightGDGameLayerList.clone(); java_field }))) };
                 let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
                 let mut RightGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).RightGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).RIGHT_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Right.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
                 jcall!(RightGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(RightGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).RightGDGameLayerList.clone(); java_field })), java_arguments.0) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(RightGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).RightGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
+                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(RightGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).RightGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(RightGDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
                 jcall!(allBinaryGameLayerManager).insert(RightGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;));
             }
@@ -664,6 +739,31 @@ pub struct GD0Game3CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0Game3CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD0Game3CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD0Game3CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -707,7 +807,7 @@ impl GD0Game3CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -727,22 +827,22 @@ impl GD0Game3CreateInstance {
                 let mut tempY: f32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0_f32 * baseLayerScale;
                 let mut FireX: i32 = ((tempX) as i32);
                 let mut FireY: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).FireGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).FireGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).FireGDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut Fire: Option&lt;Rc&lt;RefCell&lt;Fire&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).FireGDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).FIRE_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Fire&gt;() }, "ClassCastException: not a Fire"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Fire&gt;) } });
                 { let java_receiver = Fire.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), FireX.clone(), FireY.clone(), 604,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(Fire).customScale = customScale.clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>                jcall!(Fire).customScale = customScale.clone();
                 let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).FireGDGameLayerList.clone(); java_field }))) };
                 let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
                 let mut FireGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).FireGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).FIRE_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Fire.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
                 jcall!(FireGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(FireGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).FireGDGameLayerList.clone(); java_field })), java_arguments.0) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(FireGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).FireGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
+                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(FireGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).FireGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(FireGDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
                 jcall!(allBinaryGameLayerManager).insert(FireGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;));
             }
@@ -852,6 +952,31 @@ pub struct GD0Game4CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0Game4CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD0Game4CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD0Game4CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -895,7 +1020,7 @@ impl GD0Game4CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -915,21 +1040,21 @@ impl GD0Game4CreateInstance {
                 let mut tempY: f32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0_f32 * baseLayerScale;
                 let mut CountX: i32 = ((tempX) as i32);
                 let mut CountY: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).CountGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).CountGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).CountGDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut Count: Option&lt;Rc&lt;RefCell&lt;Count&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).CountGDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).COUNT_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Count&gt;() }, "ClassCastException: not a Count"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Count&gt;) } });
                 { let java_receiver = Count.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), CountX.clone(), CountY.clone(), 202,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(Count).customScale = customScale.clone();
-                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).CountGDGameLayerList.clone(); java_field }))) };
-                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
-                let mut CountGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).CountGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).COUNT_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Count.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
-                jcall!(CountGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment9">
-<xsl:text>                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(CountGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).CountGDGameLayerList.clone(); java_field })), java_arguments.0) };
+<xsl:text>                jcall!(Count).customScale = customScale.clone();
+                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).CountGDGameLayerList.clone(); java_field }))) };
+                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
+                let mut CountGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).CountGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).COUNT_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Count.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
+                jcall!(CountGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
+                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(CountGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).CountGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(CountGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).CountGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(CountGDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
                 jcall!(allBinaryGameLayerManager).insert(CountGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;));
@@ -1040,6 +1165,31 @@ pub struct GD0Game5CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0Game5CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD0Game5CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD0Game5CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -1083,7 +1233,7 @@ impl GD0Game5CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -1103,22 +1253,22 @@ impl GD0Game5CreateInstance {
                 let mut tempY: f32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0_f32 * baseLayerScale;
                 let mut ScoreNUMX: i32 = ((tempX) as i32);
                 let mut ScoreNUMY: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).ScoreNUMGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).ScoreNUMGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).ScoreNUMGDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut ScoreNUM: Option&lt;Rc&lt;RefCell&lt;ScoreNUM&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).ScoreNUMGDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).SCORENUM_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;ScoreNUM&gt;() }, "ClassCastException: not a ScoreNUM"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;ScoreNUM&gt;) } });
                 { let java_receiver = ScoreNUM.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), ScoreNUMX.clone(), ScoreNUMY.clone(), 202,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(ScoreNUM).customScale = customScale.clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>                jcall!(ScoreNUM).customScale = customScale.clone();
                 let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).ScoreNUMGDGameLayerList.clone(); java_field }))) };
                 let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
                 let mut ScoreNUMGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).ScoreNUMGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).SCORENUM_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, ScoreNUM.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
                 jcall!(ScoreNUMGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(ScoreNUMGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).ScoreNUMGDGameLayerList.clone(); java_field })), java_arguments.0) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(ScoreNUMGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).ScoreNUMGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
+                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(ScoreNUMGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).ScoreNUMGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(ScoreNUMGDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
                 jcall!(allBinaryGameLayerManager).insert(ScoreNUMGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;));
             }
@@ -1228,6 +1378,31 @@ pub struct GD0Game6CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0Game6CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD0Game6CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD0Game6CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -1271,7 +1446,7 @@ impl GD0Game6CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -1291,20 +1466,20 @@ impl GD0Game6CreateInstance {
                 let mut tempY: f32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0_f32 * baseLayerScale;
                 let mut ScoreTEXTX: i32 = ((tempX) as i32);
                 let mut ScoreTEXTY: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).ScoreTEXTGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).ScoreTEXTGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).ScoreTEXTGDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut ScoreTEXT: Option&lt;Rc&lt;RefCell&lt;ScoreTEXT&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).ScoreTEXTGDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).SCORETEXT_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;ScoreTEXT&gt;() }, "ClassCastException: not a ScoreTEXT"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;ScoreTEXT&gt;) } });
                 { let java_receiver = ScoreTEXT.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), ScoreTEXTX.clone(), ScoreTEXTY.clone(), 202,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(ScoreTEXT).customScale = customScale.clone();
-                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).ScoreTEXTGDGameLayerList.clone(); java_field }))) };
-                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
-                let mut ScoreTEXTGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).ScoreTEXTGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).SCORETEXT_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, ScoreTEXT.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment13">
-<xsl:text>                jcall!(ScoreTEXTGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
+<xsl:text>                jcall!(ScoreTEXT).customScale = customScale.clone();
+                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).ScoreTEXTGDGameLayerList.clone(); java_field }))) };
+                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
+                let mut ScoreTEXTGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).ScoreTEXTGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).SCORETEXT_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, ScoreTEXT.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
+                jcall!(ScoreTEXTGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(ScoreTEXTGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).ScoreTEXTGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(ScoreTEXTGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).ScoreTEXTGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(ScoreTEXTGDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
@@ -1416,6 +1591,31 @@ pub struct GD0Game7CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0Game7CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD0Game7CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD0Game7CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -1459,7 +1659,7 @@ impl GD0Game7CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -1479,20 +1679,20 @@ impl GD0Game7CreateInstance {
                 let mut tempY: f32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0_f32 * baseLayerScale;
                 let mut BombTextNUMX: i32 = ((tempX) as i32);
                 let mut BombTextNUMY: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).BombTextNUMGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).BombTextNUMGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).BombTextNUMGDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut BombTextNUM: Option&lt;Rc&lt;RefCell&lt;BombTextNUM&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).BombTextNUMGDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).BOMBTEXTNUM_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;BombTextNUM&gt;() }, "ClassCastException: not a BombTextNUM"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;BombTextNUM&gt;) } });
-                { let java_receiver = BombTextNUM.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), BombTextNUMX.clone(), BombTextNUMY.clone(), 202,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(BombTextNUM).customScale = customScale.clone();
-                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).BombTextNUMGDGameLayerList.clone(); java_field }))) };
-                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
-                let mut BombTextNUMGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).BombTextNUMGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).BOMBTEXTNUM_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, BombTextNUM.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment15">
-<xsl:text>                jcall!(BombTextNUMGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
+<xsl:text>                { let java_receiver = BombTextNUM.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), BombTextNUMX.clone(), BombTextNUMY.clone(), 202,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+                jcall!(BombTextNUM).customScale = customScale.clone();
+                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).BombTextNUMGDGameLayerList.clone(); java_field }))) };
+                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
+                let mut BombTextNUMGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).BombTextNUMGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).BOMBTEXTNUM_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, BombTextNUM.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
+                jcall!(BombTextNUMGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(BombTextNUMGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).BombTextNUMGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(BombTextNUMGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).BombTextNUMGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(BombTextNUMGDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
@@ -1604,6 +1804,31 @@ pub struct GD0Game8CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD0GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0Game8CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD0Game8CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD0Game8CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -1647,7 +1872,7 @@ impl GD0Game8CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -1667,22 +1892,22 @@ impl GD0Game8CreateInstance {
                 let mut tempY: f32 = ((-32) as f32) * baseLayerScale;
                 let mut BackgroundX: i32 = ((tempX) as i32);
                 let mut BackgroundY: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).BackgroundGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).BackgroundGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).BackgroundGDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut Background: Option&lt;Rc&lt;RefCell&lt;Background&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).BackgroundGDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).BACKGROUND_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Background&gt;() }, "ClassCastException: not a Background"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Background&gt;) } });
                 { let java_receiver = Background.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), BackgroundX.clone(), BackgroundY.clone(), 0,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(Background).customScale = customScale.clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>                jcall!(Background).customScale = customScale.clone();
                 let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).BackgroundGDGameLayerList.clone(); java_field }))) };
                 let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
                 let mut BackgroundGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).BackgroundGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (0, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).BACKGROUND_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Background.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
                 jcall!(BackgroundGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(BackgroundGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).BackgroundGDGameLayerList.clone(); java_field })), java_arguments.0) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(BackgroundGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).BackgroundGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
+                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(BackgroundGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).BackgroundGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(BackgroundGDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
                 jcall!(allBinaryGameLayerManager).insert(BackgroundGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;));
             }
@@ -1792,6 +2017,31 @@ pub struct GD1Game0CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD1Game0CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD1Game0CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD1Game0CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -1835,7 +2085,7 @@ impl GD1Game0CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -1855,22 +2105,22 @@ impl GD1Game0CreateInstance {
                 let mut tempY: f32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0_f32 * baseLayerScale;
                 let mut TitleX: i32 = ((tempX) as i32);
                 let mut TitleY: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).TitleGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).TitleGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).TitleGDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut Title: Option&lt;Rc&lt;RefCell&lt;Title&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).TitleGDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).TITLE_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Title&gt;() }, "ClassCastException: not a Title"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Title&gt;) } });
                 { let java_receiver = Title.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), TitleX.clone(), TitleY.clone(), 201,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(Title).customScale = customScale.clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>                jcall!(Title).customScale = customScale.clone();
                 let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).TitleGDGameLayerList.clone(); java_field }))) };
                 let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
                 let mut TitleGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).TitleGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (1, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).TITLE_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Title.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
                 jcall!(TitleGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(TitleGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).TitleGDGameLayerList.clone(); java_field })), java_arguments.0) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(TitleGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).TitleGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
+                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(TitleGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).TitleGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(TitleGDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
                 jcall!(allBinaryGameLayerManager).insert(TitleGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;));
             }
@@ -1980,6 +2230,31 @@ pub struct GD1Game1CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD1Game1CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD1Game1CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD1Game1CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -2023,7 +2298,7 @@ impl GD1Game1CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -2043,20 +2318,20 @@ impl GD1Game1CreateInstance {
                 let mut tempY: f32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0_f32 * baseLayerScale;
                 let mut Instruction2X: i32 = ((tempX) as i32);
                 let mut Instruction2Y: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).Instruction2GDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).Instruction2GDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).Instruction2GDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut Instruction2: Option&lt;Rc&lt;RefCell&lt;Instruction2&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).Instruction2GDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).INSTRUCTION2_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Instruction2&gt;() }, "ClassCastException: not a Instruction2"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Instruction2&gt;) } });
-                { let java_receiver = Instruction2.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), Instruction2X.clone(), Instruction2Y.clone(), 202,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(Instruction2).customScale = customScale.clone();
-                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).Instruction2GDGameLayerList.clone(); java_field }))) };
-                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
-                let mut Instruction2GDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).Instruction2GDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (1, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).INSTRUCTION2_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Instruction2.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment21">
-<xsl:text>                jcall!(Instruction2GDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
+<xsl:text>                { let java_receiver = Instruction2.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), Instruction2X.clone(), Instruction2Y.clone(), 202,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+                jcall!(Instruction2).customScale = customScale.clone();
+                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).Instruction2GDGameLayerList.clone(); java_field }))) };
+                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
+                let mut Instruction2GDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).Instruction2GDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (1, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).INSTRUCTION2_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Instruction2.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
+                jcall!(Instruction2GDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(Instruction2GDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).Instruction2GDGameLayerList.clone(); java_field })), java_arguments.0) };
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(Instruction2GDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).Instruction2GDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(Instruction2GDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
@@ -2168,6 +2443,31 @@ pub struct GD1Game2CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD1Game2CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD1Game2CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD1Game2CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -2211,7 +2511,7 @@ impl GD1Game2CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -2231,22 +2531,22 @@ impl GD1Game2CreateInstance {
                 let mut tempY: f32 = ((-14) as f32) * baseLayerScale;
                 let mut BackgroundX: i32 = ((tempX) as i32);
                 let mut BackgroundY: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).BackgroundGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).BackgroundGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).BackgroundGDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut Background: Option&lt;Rc&lt;RefCell&lt;Background&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).BackgroundGDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).BACKGROUND_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Background&gt;() }, "ClassCastException: not a Background"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Background&gt;) } });
                 { let java_receiver = Background.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), BackgroundX.clone(), BackgroundY.clone(), 197,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(Background).customScale = customScale.clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>                jcall!(Background).customScale = customScale.clone();
                 let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).BackgroundGDGameLayerList.clone(); java_field }))) };
                 let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
                 let mut BackgroundGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).BackgroundGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (1, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).BACKGROUND_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Background.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
                 jcall!(BackgroundGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(BackgroundGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).BackgroundGDGameLayerList.clone(); java_field })), java_arguments.0) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment23">
-<xsl:text>                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(BackgroundGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).BackgroundGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
+                { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(BackgroundGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).BackgroundGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(BackgroundGDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
                 jcall!(allBinaryGameLayerManager).insert(BackgroundGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn&gt;&gt;));
             }
@@ -2356,6 +2656,31 @@ pub struct GD1Game3CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD1Game3CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD1Game3CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD1Game3CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -2399,7 +2724,7 @@ impl GD1Game3CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -2419,20 +2744,20 @@ impl GD1Game3CreateInstance {
                 let mut tempY: f32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0_f32 * baseLayerScale;
                 let mut Instruction1X: i32 = ((tempX) as i32);
                 let mut Instruction1Y: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).Instruction1GDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).Instruction1GDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).Instruction1GDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut Instruction1: Option&lt;Rc&lt;RefCell&lt;Instruction1&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).Instruction1GDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).INSTRUCTION1_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Instruction1&gt;() }, "ClassCastException: not a Instruction1"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Instruction1&gt;) } });
-                { let java_receiver = Instruction1.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), Instruction1X.clone(), Instruction1Y.clone(), 204,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(Instruction1).customScale = customScale.clone();
-                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).Instruction1GDGameLayerList.clone(); java_field }))) };
-                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
-                let mut Instruction1GDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).Instruction1GDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (1, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).INSTRUCTION1_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Instruction1.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment25">
-<xsl:text>                jcall!(Instruction1GDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
+<xsl:text>                { let java_receiver = Instruction1.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), Instruction1X.clone(), Instruction1Y.clone(), 204,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+                jcall!(Instruction1).customScale = customScale.clone();
+                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).Instruction1GDGameLayerList.clone(); java_field }))) };
+                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
+                let mut Instruction1GDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).Instruction1GDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (1, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).INSTRUCTION1_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Instruction1.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
+                jcall!(Instruction1GDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(Instruction1GDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).Instruction1GDGameLayerList.clone(); java_field })), java_arguments.0) };
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(Instruction1GDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).Instruction1GDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(Instruction1GDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());
@@ -2544,6 +2869,31 @@ pub struct GD1Game4CreateInstance {
     pub globals: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationGlobals&gt;&gt;&gt;,
     pub gdObjectsFactory: Option&lt;Rc&lt;RefCell&lt;GD1GDObjectsFactory&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD1Game4CreateInstance
+impl crate::java::lang::JavaCycles::JavaTrace for GD1Game4CreateInstance {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+    }
+}
 
 pub static mut GD1Game4CreateInstance_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 
@@ -2587,7 +2937,7 @@ impl GD1Game4CreateInstance {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -2607,20 +2957,20 @@ impl GD1Game4CreateInstance {
                 let mut tempY: f32 = </xsl:text><xsl:value-of select="$item/y"/><xsl:text>.0_f32 * baseLayerScale;
                 let mut Instruction1bX: i32 = ((tempX) as i32);
                 let mut Instruction1bY: i32 = ((tempY) as i32);
-                if match (&amp;({ let java_field = jcall!(({ let java_field = jcall!(self.globals).Instruction1bGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field }), &amp;({ let java_field = jcall!(self.nullUtil).NULL_OBJECT_ARRAY.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
+                if (({ let java_field = jcall!(({ let java_field = jcall!(self.globals).Instruction1bGDGameLayerList.clone(); java_field })).as_BasicArrayList_mut().objectArray.clone(); java_field })).is_empty() {
                     jcall!(({ let java_field = jcall!(self.globals).Instruction1bGDGameLayerList.clone(); java_field })).ensureCapacity(1);
                 }
                 let mut Instruction1b: Option&lt;Rc&lt;RefCell&lt;Instruction1b&gt;&gt;&gt; = (jcall!(({ let java_field = jcall!(self.gdObjectsFactory).Instruction1bGDObjectFactory.clone(); java_field })).get(width.clone(), height.clone(), ({ let java_field = jcall!(self.globals).INSTRUCTION1B_OBJECT_NAME.clone(); java_field }).clone())).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Instruction1b&gt;() }, "ClassCastException: not a Instruction1b"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Instruction1b&gt;) } });
-                { let java_receiver = Instruction1b.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), Instruction1bX.clone(), Instruction1bY.clone(), 205,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
-                jcall!(Instruction1b).customScale = customScale.clone();
-                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).Instruction1bGDGameLayerList.clone(); java_field }))) };
-                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
-                let mut Instruction1bGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).Instruction1bGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (1, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).INSTRUCTION1B_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Instruction1b.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
 </xsl:text>
 </xsl:template>
 
 <xsl:template name="fragment27">
-<xsl:text>                jcall!(Instruction1bGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
+<xsl:text>                { let java_receiver = Instruction1b.clone(); let java_arguments = (({ let java_field = jcall!(StringUtil::getInstance()).EMPTY_STRING.clone(); java_field }).clone(), Instruction1bX.clone(), Instruction1bY.clone(), 205,); jcall!(java_receiver).set_String_int_int_int(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+                jcall!(Instruction1b).customScale = customScale.clone();
+                let mut index: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).Instruction1bGDGameLayerList.clone(); java_field }))) };
+                let mut stringBuilder: Option&lt;Rc&lt;RefCell&lt;StringMaker&gt;&gt;&gt; = StringMaker::new();
+                let mut Instruction1bGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let java_receiver = ({ let java_field = jcall!(resources).Instruction1bGDGameLayerFactory.clone(); java_field }).clone(); let java_arguments = (1, { let java_argument = jcall!(stringBuilder).append(({ let java_field = jcall!(self.globals).INSTRUCTION1B_OBJECT_NAME.clone(); java_field }).clone()).append(({ let java_field = jcall!(CommonSeps::getInstance()).UNDERSCORE.clone(); java_field }).clone()).appendint(index.clone()).toString(); java_argument }, Instruction1b.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;), scale.clone(), scale.clone(), crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions_NULL_GD_CONDITION_WITH_GROUP_ACTIONS.with(Clone::clone).clone(),); let java_result = jcall!(java_receiver).create(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result };
+                jcall!(Instruction1bGDGameLayer).setAllBinaryGameLayerManager(allBinaryGameLayerManager.clone());
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(Instruction1bGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).Instruction1bGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(Instruction1bGDGameLayer.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(self.globals).Instruction1bGDInstanceGDGameLayerList.clone(); java_field })), java_arguments.0) };
                 jcall!(Instruction1bGDGameLayer).updateGDObject(({ let java_field = jcall!(({ let java_field = jcall!(self.gdUtil).globalsGameTickTimeDelayHelper.clone(); java_field })).timeDelta.clone(); java_field }).clone());

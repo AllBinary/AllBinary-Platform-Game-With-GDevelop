@@ -33,6 +33,13 @@ pub struct GDJointConnector {
     pub lower: f64,
     pub upper: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDJointConnector
+impl crate::java::lang::JavaCycles::JavaTrace for GDJointConnector {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GDJointConnector_ID: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("JointID"));
 pub static GDJointConnector_WELD_FREQUENCY: crate::JavaStatic<f64> = crate::JavaStatic::new(|| 30.0);

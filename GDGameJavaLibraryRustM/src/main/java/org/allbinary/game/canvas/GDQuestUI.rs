@@ -26,6 +26,15 @@ pub struct GDQuestUI {
     pub items: Option<Rc<RefCell<LinkedHashMap<String, Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>>>>>>,
     pub enabled: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDQuestUI
+impl crate::java::lang::JavaCycles::JavaTrace for GDQuestUI {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.items, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.items);
+    }
+}
 
 
 impl GDQuestUI {
@@ -44,7 +53,7 @@ impl GDQuestUI {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -65,7 +74,7 @@ impl GDQuestUI {
         if !jcall!(self.items).containsKey(id.clone()) {
             jcall!(self.items).put(id.clone(), Item::new(id.clone(), false).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn>>));
         }
-        let mut total: i32 = (0).max(count);
+        let mut total: i32 = ((0) as i32).max((count) as i32);
         jcall!(jcall!(self.items).get(id.clone())).count = total.clone();
         jcall!(({ let java_field = jcall!(data).variables.clone(); java_field })).set(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(data).scene.clone(); java_field }).clone()), format!("{}{}", format!("{}{}", format!("{}{}", format!("{}{}", String::from("Inventories."), inventory), String::from(".")), id), String::from(".Count")), crate::java_into_object(total.clone()));
     }
@@ -137,6 +146,13 @@ pub struct Task {
     pub progress: i32,
     pub claimed: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Task
+impl crate::java::lang::JavaCycles::JavaTrace for Task {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Task {
@@ -155,13 +171,13 @@ impl Task {
             claimed: false,
             };
             this.title = title.clone();
-            this.target = { let java_value = ((1).max(target)).clone(); java_value };
+            this.target = { let java_value = (((1) as i32).max((target) as i32)).clone(); java_value };
             this.reward = reward.clone();
             this
         }
 
         pub fn new(mut title: String, mut target: i32, mut reward: i32) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(title, target, reward))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(title, target, reward))))
         }
 }
 pub trait TaskDyn: std::any::Any {
@@ -179,6 +195,13 @@ pub struct Item {
     pub consumable: bool,
     pub count: i32,
     pub equipped: bool,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Item
+impl crate::java::lang::JavaCycles::JavaTrace for Item {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
 }
 
 
@@ -202,7 +225,7 @@ impl Item {
         }
 
         pub fn new(mut name: String, mut consumable: bool) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(name, consumable))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(name, consumable))))
         }
 }
 pub trait ItemDyn: std::any::Any {
@@ -235,6 +258,17 @@ pub struct Panel {
     pub markerX: i32,
     pub markerY: i32,
     pub pointing: bool,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Panel
+impl crate::java::lang::JavaCycles::JavaTrace for Panel {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ui, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tasks, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ui);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tasks);
+    }
 }
 
     pub static Panel_EMPTY: crate::JavaStatic<Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::PanelDyn>>>> = crate::JavaStatic::new(|| Panel::new(GDQuestUI::new(), String::from(""), String::from(""), String::from(""), 0, 0).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::PanelDyn>>));
@@ -286,7 +320,7 @@ impl Panel {
         }
 
         pub fn new(mut ui: Option<Rc<RefCell<GDQuestUI>>>, mut r#type: String, mut title: String, mut inventory: String, mut width: i32, mut height: i32) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(ui, r#type, title, inventory, width, height))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(ui, r#type, title, inventory, width, height))))
         }
         
 
@@ -434,8 +468,8 @@ impl Panel {
                     { let java_receiver = data.clone(); let java_arguments = (jcall!(data).p(2), targets.clone(),); jcall!(java_receiver).collect(java_arguments.0, java_arguments.1); };
                     self.pointing = { let java_value = (!jcall!(targets).isEmpty()).clone(); java_value };
                     if self.pointing {
-                        self.markerX = { let java_value = (jcall!(({ let java_field = jcall!(jcall!(targets).get(0)).gdObject.clone(); java_field })).CenterX()).clone(); java_value };
-                        self.markerY = { let java_value = (jcall!(({ let java_field = jcall!(jcall!(targets).get(0)).gdObject.clone(); java_field })).Y() - 16).clone(); java_value };
+                        self.markerX = { let java_value = (jcall!(({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>(jcall!(targets).get(0))).as_GDGameLayer_mut().gdObject.clone(); java_field })).CenterX()).clone(); java_value };
+                        self.markerY = { let java_value = (jcall!(({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>(jcall!(targets).get(0))).as_GDGameLayer_mut().gdObject.clone(); java_field })).Y() - 16).clone(); java_value };
                     }
                     
                 }
@@ -505,7 +539,7 @@ impl Panel {
                         let java_iterator = jcall!(java_iterable).iterator();
                         while jcall!(java_iterator).hasNext() {
                             let mut task: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDQuestUI::TaskDyn>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-                        let mut progress: String = format!("{}{}", format!("{}{}", (({ let java_field = jcall!(task).as_Task_mut().progress.clone(); java_field })).min(({ let java_field = jcall!(task).as_Task_mut().target.clone(); java_field })), String::from(" / ")), ({ let java_field = jcall!(task).as_Task_mut().target.clone(); java_field }));
+                        let mut progress: String = format!("{}{}", format!("{}{}", ((({ let java_field = jcall!(task).as_Task_mut().progress.clone(); java_field })) as i32).min((({ let java_field = jcall!(task).as_Task_mut().target.clone(); java_field })) as i32), String::from(" / ")), ({ let java_field = jcall!(task).as_Task_mut().target.clone(); java_field }));
                         let mut done: bool = ({ let java_field = jcall!(task).as_Task_mut().progress.clone(); java_field }) >= ({ let java_field = jcall!(task).as_Task_mut().target.clone(); java_field });
                         let mut claim: bool = !({ let java_field = jcall!(task).as_Task_mut().claimed.clone(); java_field }) && done && ({ let java_field = jcall!(task).as_Task_mut().reward.clone(); java_field }) > 0;
                         GDSettingsDialog::GDSettingsDialog::text(graphics.clone(), format!("{}{}", format!("{}{}", ({ let java_field = jcall!(task).as_Task_mut().title.clone(); java_field }), String::from("   ")), ((if claim { format!("{}{}", String::from("Claim "), ({ let java_field = jcall!(task).as_Task_mut().reward.clone(); java_field })) } else { progress.clone() }))), x + 15, y + ((if self.opened { 74 + 44 * row } else { 45 + 25 * row })), (if done { 0x8ce6aa } else { 0xe4edf4 }));

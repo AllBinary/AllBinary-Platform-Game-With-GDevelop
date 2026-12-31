@@ -1,0 +1,319 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDButtonEffect extends Object*)
+TYPE
+  GDButtonEffect* = POINTER TO RECORD (Object)
+    f_mode*: Object
+    f_state*: Object
+    f_target*: Object
+    f_easing*: Object
+    f_start*: INT64
+    f_duration*: INT64
+    f_from*: LONGREAL
+    f_to*: LONGREAL
+    f_value*: LONGREAL
+    f_color*: INT32
+    f_fromColor*: INT32
+    f_toColor*: INT32
+    f_source*: JIntArray
+    f_output*: JIntArray
+    f_width*: INT32
+    f_height*: INT32
+    f_drawWidth*: INT32
+    f_drawHeight*: INT32
+    f_thickness*: INT32
+    f_edge*: INT32
+    f_outlined*: BOOLEAN
+    f_outline*: JIntArray
+  END
+VAR
+  GDButtonEffect__sinit: BOOLEAN
+  GDButtonEffect__sv_EMPTY*: Object
+PROCEDURE GDButtonEffect__sget_EMPTY*(): Object; BEGIN GDButtonEffect__clinit(); RETURN GDButtonEffect__sv_EMPTY END GDButtonEffect__sget_EMPTY;
+PROCEDURE GDButtonEffect__sset_EMPTY*(v: Object): Object; BEGIN GDButtonEffect__clinit(); GDButtonEffect__sv_EMPTY := v; RETURN v END GDButtonEffect__sset_EMPTY;
+PROCEDURE GDButtonEffect__clinit*();
+BEGIN
+    IF GDButtonEffect__sinit THEN RETURN END
+    GDButtonEffect__sinit := TRUE
+    Object__clinit()
+    GDButtonEffect__sv_EMPTY := GDButtonEffect__new_0__h()
+END GDButtonEffect__clinit;
+PROCEDURE GDButtonEffect__initFields*(this: GDButtonEffect);
+BEGIN
+    this.f_mode := jr_str("")
+    this.f_state := jr_str("")
+    this.f_target := jr_str("")
+    this.f_easing := jr_str("")
+    this.f_color := 16777215
+    this.f_source := jr_newIntArray(0)
+    this.f_output := jr_newIntArray(0)
+    this.f_outline := jr_newIntArray(0)
+END GDButtonEffect__initFields;
+PROCEDURE GDButtonEffect__init_0__p*(this: GDButtonEffect);
+BEGIN
+    Object__init_0__h(this)
+    GDButtonEffect__initFields(this)
+END GDButtonEffect__init_0__p;
+PROCEDURE GDButtonEffect__new_0__p*(): Object;
+  VAR this: GDButtonEffect
+BEGIN
+    GDButtonEffect__clinit()
+    NEW(this)
+    GDButtonEffect__init_0__p(this)
+    RETURN this
+END GDButtonEffect__new_0__p;
+PROCEDURE GDButtonEffect__init_4__pTTIT*(this: GDButtonEffect; l_mode: Object; l_asset: Object; l_thickness: INT32; l_outline_j1: Object);
+  VAR
+    l_image: Object
+BEGIN
+    Object__init_0__h(this)
+    GDButtonEffect__initFields(this)
+        this.f_mode := l_mode
+        this.f_thickness := l_thickness
+        IF (~jm_isEmpty_0__h__cString(l_outline_j1)) THEN
+            this.f_edge := GDRichText__s_rgb_1__hT(l_outline_j1)
+        END
+        IF (jm_endsWith_1__hT__cString(l_mode, jr_str("ButtonAnimationName")) OR jm_endsWith_1__hT__cString(l_mode, jr_str("ButtonAngleTween"))) THEN
+            RETURN
+        END
+        l_image := GDWorldImage__s_load_1__hT(l_asset)
+        this.f_width := jm_getWidth_0__h__cImage(l_image)
+        this.f_height := jm_getHeight_0__h__cImage(l_image)
+        this.f_source := jr_newIntArray((this.f_width * this.f_height))
+        jm_getRGB_7__hAIIIIIII__cImage(l_image, this.f_source, 0, this.f_width, 0, 0, this.f_width, this.f_height)
+END GDButtonEffect__init_4__pTTIT;
+PROCEDURE GDButtonEffect__new_4__pTTIT*(l_mode: Object; l_asset: Object; l_thickness: INT32; l_outline_j1: Object): Object;
+  VAR this: GDButtonEffect
+BEGIN
+    GDButtonEffect__clinit()
+    NEW(this)
+    GDButtonEffect__init_4__pTTIT(this, l_mode, l_asset, l_thickness, l_outline_j1)
+    RETURN this
+END GDButtonEffect__new_4__pTTIT;
+PROCEDURE (this: GDButtonEffect) m_target_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_target
+    RETURN NIL
+END m_target_0__p_rT;
+PROCEDURE (this: GDButtonEffect) m_value_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_value
+    RETURN 0.0D0
+END m_value_0__p_rD;
+PROCEDURE (this: GDButtonEffect) m_color_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_color
+    RETURN 0
+END m_color_0__p_rI;
+PROCEDURE (this: GDButtonEffect) m_ease_1__pD_rD*(l_t: LONGREAL): LONGREAL;
+  VAR
+    l_shift: LONGREAL
+    l_bump: LONGREAL
+  PROCEDURE jif_N83079(): LONGREAL;
+  BEGIN
+    IF (l_t < 0.5D0) THEN RETURN ((jr_d(2.0D0) * l_t) * l_t) ELSE RETURN (jr_d(1.0D0) - ((jr_d(2.0D0) * ((jr_d(1.0D0) - l_t))) * ((jr_d(1.0D0) - l_t)))) END
+  END jif_N83079;
+  PROCEDURE jif_N83322(): LONGREAL;
+  BEGIN
+    IF (l_t < (jr_d(2.0D0) / 2.75D0)) THEN RETURN 1.5D0 ELSE RETURN jif_N83351() END
+  END jif_N83322;
+  PROCEDURE jif_N83351(): LONGREAL;
+  BEGIN
+    IF (l_t < (2.5D0 / 2.75D0)) THEN RETURN 2.25D0 ELSE RETURN 2.625D0 END
+  END jif_N83351;
+  PROCEDURE jif_N83506(): LONGREAL;
+  BEGIN
+    IF (l_shift = 1.5D0) THEN RETURN 0.75D0 ELSE RETURN jif_N83526() END
+  END jif_N83506;
+  PROCEDURE jif_N83526(): LONGREAL;
+  BEGIN
+    IF (l_shift = 2.25D0) THEN RETURN 0.9375D0 ELSE RETURN 0.984375D0 END
+  END jif_N83526;
+BEGIN
+        IF jm_equals_1__hT__cString(jr_str("easeOutQuad"), this.f_easing) THEN
+            RETURN (l_t * ((jr_d(2.0D0) - l_t)))
+        END
+        IF jm_equals_1__hT__cString(jr_str("easeInOutQuad"), this.f_easing) THEN
+            RETURN jif_N83079()
+        END
+        IF jm_equals_1__hT__cString(jr_str("easeOutBounce"), this.f_easing) THEN
+            IF (l_t < (jr_d(1.0D0) / 2.75D0)) THEN
+                RETURN ((7.5625D0 * l_t) * l_t)
+            END
+            l_shift := jif_N83322()
+            l_bump := (l_t - (l_shift / 2.75D0))
+            RETURN (((7.5625D0 * l_bump) * l_bump) + (jif_N83506()))
+        END
+        RETURN l_t
+    RETURN 0.0D0
+END m_ease_1__pD_rD;
+(*jparams GDButtonEffect__m_update_6__pOTTJTJ_rV GDGameLayer,String,String,_,String,_*)
+PROCEDURE (this: GDButtonEffect) m_update_6__pOTTJTJ_rV*(l_layer: Object; l_next: Object; l_requested: Object; l_now: INT64; l_easing: Object; l_millis: INT64);
+  VAR
+    l_changed: BOOLEAN
+    l_elapsed: INT64
+    l_progress: LONGREAL
+    l_a: INT32
+    l_b: INT32
+    l_shift_j1: INT32
+  PROCEDURE jif_N83760(): INT64;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(this.f_state) THEN RETURN 0 ELSE RETURN l_millis END
+  END jif_N83760;
+  PROCEDURE jif_N84460(): LONGREAL;
+  BEGIN
+    IF (this.f_duration = 0) THEN RETURN 1 ELSE RETURN GDButtonEffect__u_ease_1__hD(this, (jr_d(l_elapsed) / jr_d(jr_d(this.f_duration)))) END
+  END jif_N84460;
+BEGIN
+        l_changed := (~jm_equals_1__hT__cString(l_next, this.f_state))
+        IF l_changed THEN
+            this.f_duration := jif_N83760()
+            this.f_state := l_next
+            this.f_start := l_now
+            this.f_easing := l_easing
+            this.f_target := l_requested
+            IF jm_endsWith_1__hT__cString(this.f_mode, jr_str("ButtonAnimationName")) THEN
+                IF ((~jm_isEmpty_0__h__cString(l_requested)) & jm_setAnimation_1__hT__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), jm_getAnimation_1__hT__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), l_requested))) THEN
+                    jm_resetAnimation_0__h__cGDGameLayer(l_layer)
+                END
+                RETURN
+            END
+            IF jm_endsWith_1__hT__cString(this.f_mode, jr_str("ButtonColorTintTween")) THEN
+                this.f_fromColor := this.f_color
+                this.f_toColor := GDRichText__s_rgb_1__hT(l_requested)
+            ELSIF (~jm_endsWith_1__hT__cString(this.f_mode, jr_str("ButtonObjectEffects"))) THEN
+                this.f_from := this.f_value
+                this.f_to := Double__s_parseDouble_1__hT(l_requested)
+            END
+        ELSIF (this.f_duration = 0) THEN
+            RETURN
+        END
+        l_elapsed := Math__s_max_2__hIJ(0, (l_now - this.f_start))
+        IF (l_elapsed >= this.f_duration) THEN
+            this.f_duration := 0
+        END
+        l_progress := jif_N84460()
+        this.f_value := (this.f_from + (((this.f_to - this.f_from)) * l_progress))
+        IF jm_endsWith_1__hT__cString(this.f_mode, jr_str("ButtonAngleTween")) THEN
+            jm_setAngle_2__hIO__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), jr_i16(jr_l2i(Math__s_round_1__hD(this.f_value))), l_layer)
+            RETURN
+        END
+        IF jm_endsWith_1__hT__cString(this.f_mode, jr_str("ButtonScaleTween")) THEN
+            jgetf_scaleX__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) := jr_d2f(this.f_value)
+            jgetf_scaleY__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) := jr_d2f(this.f_value)
+        END
+        IF jm_endsWith_1__hT__cString(this.f_mode, jr_str("ButtonColorTintTween")) THEN
+            this.f_color := 0
+            l_shift_j1 := 0
+            WHILE (l_shift_j1 <= 16) DO
+                l_a := BITAND((jr_iushr(this.f_fromColor, l_shift_j1)), 255)
+                l_b := BITAND((jr_iushr(this.f_toColor, l_shift_j1)), 255)
+                this.f_color := BITOR(this.f_color, jr_ishl(jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_a)) + (jr_d(jr_d(((l_b - l_a)))) * l_progress)))), l_shift_j1))
+                l_shift_j1 := (l_shift_j1 + 8)
+            END
+        END
+        GDButtonEffect__u_rasterize_1__hO(this, l_layer)
+END m_update_6__pOTTJTJ_rV;
+(*jparams GDButtonEffect__m_rasterize_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDButtonEffect) m_rasterize_1__pO_rV*(l_layer: Object);
+  VAR
+    l_scale: BOOLEAN
+    l_count: INT32
+    l_grey: BOOLEAN
+    l_brightness: LONGREAL
+    l_red: LONGREAL
+    l_green: LONGREAL
+    l_blue: LONGREAL
+    l_row: INT32
+    l_px: INT32
+    l_r: INT32
+    l_g: INT32
+    l_b: INT32
+    l_rgb: INT32
+    l_x: INT32
+    l_y: INT32
+    l_i: INT32
+  PROCEDURE jif_N85602(): INT32;
+  BEGIN
+    IF l_scale THEN RETURN jr_l2i(Math__s_round_1__hD((jr_d(jr_d(this.f_width)) * this.f_value))) ELSE RETURN jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) END
+  END jif_N85602;
+  PROCEDURE jif_N85735(): INT32;
+  BEGIN
+    IF l_scale THEN RETURN jr_l2i(Math__s_round_1__hD((jr_d(jr_d(this.f_height)) * this.f_value))) ELSE RETURN jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) END
+  END jif_N85735;
+  PROCEDURE jif_N86046(): LONGREAL;
+  BEGIN
+    IF jm_endsWith_1__hT__cString(this.f_mode, jr_str("ButtonObjectEffectTween")) THEN RETURN this.f_value ELSE RETURN 1 END
+  END jif_N86046;
+  PROCEDURE jif_N86886(): INT32;
+  BEGIN
+    IF l_grey THEN RETURN ((jr_idiv(((((l_r * 299) + (l_g * 587)) + (l_b * 114))), 1000)) * 65793) ELSE RETURN BITOR(BITOR(jr_ishl(l_r, 16), jr_ishl(l_g, 8)), l_b) END
+  END jif_N86886;
+BEGIN
+        IF (jr_alen(this.f_source) = 0) THEN
+            RETURN
+        END
+        l_scale := jm_endsWith_1__hT__cString(this.f_mode, jr_str("ButtonScaleTween"))
+        this.f_drawWidth := Math__s_max_2__hII(1, jif_N85602())
+        this.f_drawHeight := Math__s_max_2__hII(1, jif_N85735())
+        l_count := (this.f_drawWidth * this.f_drawHeight)
+        IF (jr_alen(this.f_output) < l_count) THEN
+            this.f_output := jr_newIntArray(l_count)
+        END
+        l_grey := jm_equals_1__hT__cString(jr_str("BlackAndWhite"), this.f_target)
+        l_brightness := jif_N86046()
+        l_red := ((jr_d(jr_d((BITAND(jr_ishr(this.f_color, 16), 255)))) * l_brightness) / jr_d(255.0D0))
+        l_green := ((jr_d(jr_d((BITAND(jr_ishr(this.f_color, 8), 255)))) * l_brightness) / jr_d(255.0D0))
+        l_blue := ((jr_d(jr_d((BITAND(this.f_color, 255)))) * l_brightness) / jr_d(255.0D0))
+        l_y := 0
+        WHILE (l_y < this.f_drawHeight) DO
+            l_row := ((jr_idiv((l_y * this.f_height), this.f_drawHeight)) * this.f_width)
+            l_x := 0
+        WHILE (l_x < this.f_drawWidth) DO
+                l_px := this.f_source.a[(l_row + jr_idiv((l_x * this.f_width), this.f_drawWidth))]
+                l_r := Math__s_min_2__hII(255, jr_d2i(((jr_d(jr_d((BITAND(jr_ishr(l_px, 16), 255)))) * l_red))))
+                l_g := Math__s_min_2__hII(255, jr_d2i(((jr_d(jr_d((BITAND(jr_ishr(l_px, 8), 255)))) * l_green))))
+                l_b := Math__s_min_2__hII(255, jr_d2i(((jr_d(jr_d((BITAND(l_px, 255)))) * l_blue))))
+                l_rgb := jif_N86886()
+                this.f_output.a[((l_y * this.f_drawWidth) + l_x)] := BITOR((BITAND(l_px, (-16777216))), l_rgb)
+            l_x := l_x + 1
+            END
+            l_y := l_y + 1
+        END
+        this.f_outlined := jm_equals_1__hT__cString(jr_str("Outline"), this.f_target)
+        IF this.f_outlined THEN
+            IF (jr_alen(this.f_outline) # l_count) THEN
+                this.f_outline := jr_newIntArray(l_count)
+            END
+            l_i := 0
+            WHILE (l_i < l_count) DO
+                this.f_outline.a[l_i] := BITOR((BITAND(this.f_output.a[l_i], (-16777216))), this.f_edge)
+                l_i := l_i + 1
+            END
+        END
+END m_rasterize_1__pO_rV;
+(*jparams GDButtonEffect__m_paint_3__pOII_rZ Graphics,_,_*)
+PROCEDURE (this: GDButtonEffect) m_paint_3__pOII_rZ*(l_graphics: Object; l_x: INT32; l_y: INT32): BOOLEAN;
+  VAR
+    l_dx: INT32
+    l_dy: INT32
+    l_step: INT32
+BEGIN
+        IF (jr_alen(this.f_output) = 0) THEN
+            RETURN FALSE
+        END
+        IF this.f_outlined THEN
+            l_step := 0
+            WHILE (l_step < 16) DO
+                l_dx := jr_l2i(Math__s_round_1__hD((jr_d(jr_d(this.f_thickness)) * Math__s_cos_1__hD(((jr_d(jr_d(l_step)) * Math__sget_PI()) / jr_d(8.0D0))))))
+                l_dy := jr_l2i(Math__s_round_1__hD((jr_d(jr_d(this.f_thickness)) * Math__s_sin_1__hD(((jr_d(jr_d(l_step)) * Math__sget_PI()) / jr_d(8.0D0))))))
+                jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_outline, 0, this.f_drawWidth, (l_x + l_dx), (l_y + l_dy), this.f_drawWidth, this.f_drawHeight, TRUE)
+                l_step := l_step + 1
+            END
+        END
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_output, 0, this.f_drawWidth, l_x, l_y, this.f_drawWidth, this.f_drawHeight, TRUE)
+        RETURN TRUE
+    RETURN FALSE
+END m_paint_3__pOII_rZ;
+

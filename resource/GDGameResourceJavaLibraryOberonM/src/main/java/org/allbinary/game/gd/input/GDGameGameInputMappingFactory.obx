@@ -1,0 +1,59 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.gd.input*)
+
+(*jclass GDGameGameInputMappingFactory extends Object*)
+TYPE
+  GDGameGameInputMappingFactory* = POINTER TO RECORD (Object)
+    f_gameInputMappingArray*: JObjArray
+  END
+VAR
+  GDGameGameInputMappingFactory__sinit: BOOLEAN
+  GDGameGameInputMappingFactory__sv_SINGLETON*: Object
+PROCEDURE GDGameGameInputMappingFactory__sget_SINGLETON*(): Object; BEGIN GDGameGameInputMappingFactory__clinit(); RETURN GDGameGameInputMappingFactory__sv_SINGLETON END GDGameGameInputMappingFactory__sget_SINGLETON;
+PROCEDURE GDGameGameInputMappingFactory__sset_SINGLETON*(v: Object): Object; BEGIN GDGameGameInputMappingFactory__clinit(); GDGameGameInputMappingFactory__sv_SINGLETON := v; RETURN v END GDGameGameInputMappingFactory__sset_SINGLETON;
+PROCEDURE GDGameGameInputMappingFactory__clinit*();
+BEGIN
+    IF GDGameGameInputMappingFactory__sinit THEN RETURN END
+    GDGameGameInputMappingFactory__sinit := TRUE
+    Object__clinit()
+    GDGameGameInputMappingFactory__sv_SINGLETON := GDGameGameInputMappingFactory__new_0__h()
+END GDGameGameInputMappingFactory__clinit;
+PROCEDURE GDGameGameInputMappingFactory__initFields*(this: GDGameGameInputMappingFactory);
+BEGIN
+    this.f_gameInputMappingArray := jr_newObjArray(7)
+END GDGameGameInputMappingFactory__initFields;
+PROCEDURE GDGameGameInputMappingFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDGameGameInputMappingFactory__clinit()
+        RETURN GDGameGameInputMappingFactory__sget_SINGLETON()
+    RETURN NIL
+END GDGameGameInputMappingFactory__s_getInstance_0__p;
+PROCEDURE GDGameGameInputMappingFactory__init_0__p*(this: GDGameGameInputMappingFactory);
+  VAR
+    l_gameKeyFactory: Object
+BEGIN
+    Object__init_0__h(this)
+    GDGameGameInputMappingFactory__initFields(this)
+        l_gameKeyFactory := GameKeyFactory__s_getInstance_0__h()
+        this.f_gameInputMappingArray.a[0] := GameInputMapping__new_2__hTO(jr_str("Fire"), jgetf_KEY_NUM1__cGameKeyFactory(l_gameKeyFactory))
+        this.f_gameInputMappingArray.a[1] := GameInputMapping__new_2__hTO(jr_str("Up"), jgetf_UP__cGameKeyFactory(l_gameKeyFactory))
+        this.f_gameInputMappingArray.a[2] := GameInputMapping__new_2__hTO(jr_str("Left"), jgetf_LEFT__cGameKeyFactory(l_gameKeyFactory))
+        this.f_gameInputMappingArray.a[3] := GameInputMapping__new_2__hTO(jr_str("Right"), jgetf_RIGHT__cGameKeyFactory(l_gameKeyFactory))
+        this.f_gameInputMappingArray.a[4] := GameInputMapping__new_2__hTO(jr_str("Down"), jgetf_DOWN__cGameKeyFactory(l_gameKeyFactory))
+        this.f_gameInputMappingArray.a[5] := GameInputMapping__new_2__hTO(jr_str("Zoom Out"), jgetf_KEY_NUM3__cGameKeyFactory(l_gameKeyFactory))
+        this.f_gameInputMappingArray.a[6] := GameInputMapping__new_2__hTO(jr_str("Zoom In"), jgetf_KEY_NUM0__cGameKeyFactory(l_gameKeyFactory))
+END GDGameGameInputMappingFactory__init_0__p;
+PROCEDURE GDGameGameInputMappingFactory__new_0__p*(): Object;
+  VAR this: GDGameGameInputMappingFactory
+BEGIN
+    GDGameGameInputMappingFactory__clinit()
+    NEW(this)
+    GDGameGameInputMappingFactory__init_0__p(this)
+    RETURN this
+END GDGameGameInputMappingFactory__new_0__p;
+PROCEDURE (this: GDGameGameInputMappingFactory) m_get_0__p_rAO*(): JObjArray;
+BEGIN
+        RETURN this.f_gameInputMappingArray
+    RETURN NIL
+END m_get_0__p_rAO;
+

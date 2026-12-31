@@ -1,0 +1,368 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDProjectStrings extends Object*)
+TYPE
+  GDProjectStrings* = POINTER TO RECORD (Object)
+    f_GAME*: Object
+    f_GD_VERSION*: Object
+    f_MAJOR*: Object
+    f_MINOR*: Object
+    f_BUILD*: Object
+    f_REVISION*: Object
+    f_PROPERTIES*: Object
+    f_NAME*: Object
+    f_VERSION*: Object
+    f_WINDOW_WIDTH*: Object
+    f_WINDOW_HEIGHT*: Object
+    f_MAX_FPS*: Object
+    f_MIN_FPS*: Object
+    f_VERTICAL_SYNC*: Object
+    f_SCALE_MODE*: Object
+    f_ADAPT_GAME_RESOLUTION_AT_RUNTIME*: Object
+    f_SIZE_ON_STARTUP_MODE*: Object
+    f_PROJECT_UUID*: Object
+    f_AUTHOR*: Object
+    f_PACKAGE_NAME*: Object
+    f_ORIENTATION*: Object
+    f_FOLDER_PROJECT*: Object
+    f_LATEST_COMPILATION_DIRECTORY*: Object
+    f_PLATFORM_SPECIFIC_ASSETS*: Object
+    f_LOADING_SCREEN*: Object
+    f_USE_EXTERNAL_SOURCE_FILES*: Object
+    f_USE_DEPRECATED_ZERO_AS_DEFAULT_Z_ORDER*: Object
+    f_EXTENSION_PROPERTIES*: Object
+    f_AD_MOB_APP_ID*: Object
+    f_CURRENT_PLATFORM*: Object
+    f_PLATFORMS*: Object
+    f_OBJECT_GROUPS*: Object
+    f_RESOURCES*: Object
+    f_OBJECTS*: Object
+    f_VARIABLES*: Object
+    f_LAYOUTS*: Object
+    f_EXTERNAL_EVENTS*: Object
+    f_EVENTS_FUNCTIONS_EXTENSIONS*: Object
+    f_EXTERNAL_LAYOUTS*: Object
+    f_EXTERNAL_SOURCE_FILES*: Object
+    f_ACTIONS*: Object
+    f_TYPE*: Object
+    f_VALUE*: Object
+    f_PARAMETERS*: Object
+    f_PLAY_SOUND*: Object
+    f_PLAY_SOUND_CANAL*: Object
+    f_DEFAULT*: Object
+    f_TAGS*: Object
+    f_EFFECTS*: Object
+    f_BEHAVIORS*: Object
+    f_COLOR*: Object
+    f_R*: Object
+    f_G*: Object
+    f_G_V*: Object
+    f_B*: Object
+    f_TEXT_R*: Object
+    f_TEXT_G*: Object
+    f_TEXT_B*: Object
+    f_COLOR_R*: Object
+    f_COLOR_G*: Object
+    f_COLOR_B*: Object
+    f_COMMENT*: Object
+    f_COMMENT2*: Object
+    f_TITLE*: Object
+    f_MANGLED_NAME*: Object
+    f_GRID*: Object
+    f_GRID_ALPHA*: Object
+    f_GRID_COLOR*: Object
+    f_GRID_HEIGHT*: Object
+    f_GRID_OFFSET_X*: Object
+    f_GRID_OFFSET_Y*: Object
+    f_GRID_TYPE*: Object
+    f_GRID_WIDTH*: Object
+    f_SNAP*: Object
+    f_WINDOW_MASK*: Object
+    f_ZOOM_FACTOR*: Object
+    f_STANDARD_SORT_METHOD*: Object
+    f_STOP_SOUNDS_ON_STARTUP*: Object
+    f_DISABLE_INPUT_WHEN_NOT_FOCUSED*: Object
+    f_EDITOR_SETTINGS*: Object
+    f_EVENTS*: Object
+    f_INSTANCES*: Object
+    f_LAYERS*: Object
+    f_VISIBILITY*: Object
+    f_IS_LIGHTING_LAYER*: Object
+    f_FOLLOW_BASE_LAYER_CAMERA*: Object
+    f_AMBIENT_LIGHT_COLOR_R*: Object
+    f_AMBIENT_LIGHT_COLOR_G*: Object
+    f_AMBIENT_LIGHT_COLOR_B*: Object
+    f_CAMERAS*: Object
+    f_DEFAULT_SIZE*: Object
+    f_DEFAULT_VIEWPORT*: Object
+    f_WIDTH*: Object
+    f_HEIGHT*: Object
+    f_VIEWPORT_LEFT*: Object
+    f_VIEWPORT_TOP*: Object
+    f_VIEWPORT_RIGHT*: Object
+    f_VIEWPORT_BOTTOM*: Object
+    f_BEHAVIORS_SHARED_DATA*: Object
+    f_X*: Object
+    f_Y*: Object
+    f_ANGLE*: Object
+    f_Z_ORDER*: Object
+    f_LAYER*: Object
+    f_CUSTOM_SIZE*: Object
+    f_PERSISTED_UUID*: Object
+    f_INITIAL_VARIABLE*: Object
+    f_NUMBER_PROPERTIES*: Object
+    f_STRING_PROPERTIES*: Object
+    f_CHILDREN*: Object
+    f_ITERABLE_VARIABLE_NAME*: Object
+    f_VALUE_ITERATOR_VARIABLE_NAME*: Object
+    f_KEY_ITERATOR_VARIABLE_NAME*: Object
+    f_CONDITIIONS*: Object
+    f_SOURCE*: Object
+    f_CREATION_TIME*: Object
+    f_REPEAT_EXPRESSION*: Object
+    f_TARGET*: Object
+    f_INCLUDE*: Object
+    f_INCLUDE_CONFIG*: Object
+    f_EVENTS_GROUP*: Object
+    f_INFINITE_LOOP_WARNING*: Object
+    f_WHILE_CONDITIONS*: Object
+    f_EFFECT_TYPE*: Object
+    f_DOUBLE_PARAMETERS*: Object
+    f_STRING_PARAMETERS*: Object
+    f_BOOLEAN_PARAMETERS*: Object
+    f_ASSOCIATED_LAYOUT*: Object
+    f_RESOURCE_FOLDERS*: Object
+    f_METADATA*: Object
+    f_ORIGIN*: Object
+    f_IDENTIFIER*: Object
+    f_USER_ADDED*: Object
+    f_FILE*: Object
+    f_DISABLE_PRELOAD*: Object
+    f_PRELOAD_AS_MUSIC*: Object
+    f_PRELOAD_AS_SOUND*: Object
+    f_ALWAYS_LOADED*: Object
+    f_SMOOTHED*: Object
+    f_TEXTURE*: Object
+    f_ANIMATIONS*: Object
+    f_USE_MULTIPLE_DIRECTIONS*: Object
+    f_CONTENT*: Object
+    f_TILEMAP_JSON_FILE*: Object
+    f_TILESET_JSON_FILE*: Object
+    f_TILEMAP_ATLAS_IMAGE*: Object
+    f_DISPLAY_MODE*: Object
+    f_LAYER_INDEX*: Object
+    f_LEVEL_INDEX*: Object
+    f_ANIMATION_SPEED_SCALE*: Object
+    f_ANIMATION_FPS*: Object
+    f_DIRECTIONS*: Object
+    f_LOOPING*: Object
+    f_TIME_BETWEEN_FRAMES*: Object
+    f_HAS_CUSTOM_COLLISION_MASK*: Object
+    f_IMAGE*: Object
+    f_POINTS*: Object
+    f_ORIGIN_POINTS*: Object
+    f_CENTER_POINTS*: Object
+    f_CUSTOM_COLLISION_MASK*: Object
+    f_SPRITE*: Object
+    f_SPRITES*: Object
+    f_AUTOMATIC*: Object
+  END
+VAR
+  GDProjectStrings__sinit: BOOLEAN
+  GDProjectStrings__sv_instance*: Object
+PROCEDURE GDProjectStrings__sget_instance*(): Object; BEGIN GDProjectStrings__clinit(); RETURN GDProjectStrings__sv_instance END GDProjectStrings__sget_instance;
+PROCEDURE GDProjectStrings__sset_instance*(v: Object): Object; BEGIN GDProjectStrings__clinit(); GDProjectStrings__sv_instance := v; RETURN v END GDProjectStrings__sset_instance;
+PROCEDURE GDProjectStrings__clinit*();
+BEGIN
+    IF GDProjectStrings__sinit THEN RETURN END
+    GDProjectStrings__sinit := TRUE
+    Object__clinit()
+    GDProjectStrings__sv_instance := GDProjectStrings__new_0__h()
+END GDProjectStrings__clinit;
+PROCEDURE GDProjectStrings__initFields*(this: GDProjectStrings);
+BEGIN
+    this.f_GAME := jr_str("game")
+    this.f_GD_VERSION := jr_str("gdVersion")
+    this.f_MAJOR := jr_str("major")
+    this.f_MINOR := jr_str("minor")
+    this.f_BUILD := jr_str("build")
+    this.f_REVISION := jr_str("revision")
+    this.f_PROPERTIES := jr_str("properties")
+    this.f_NAME := jr_str("name")
+    this.f_VERSION := jr_str("version")
+    this.f_WINDOW_WIDTH := jr_str("windowWidth")
+    this.f_WINDOW_HEIGHT := jr_str("windowHeight")
+    this.f_MAX_FPS := jr_str("maxFPS")
+    this.f_MIN_FPS := jr_str("minFPS")
+    this.f_VERTICAL_SYNC := jr_str("verticalSync")
+    this.f_SCALE_MODE := jr_str("scaleMode")
+    this.f_ADAPT_GAME_RESOLUTION_AT_RUNTIME := jr_str("adaptGameResolutionAtRuntime")
+    this.f_SIZE_ON_STARTUP_MODE := jr_str("sizeOnStartupMode")
+    this.f_PROJECT_UUID := jr_str("projectUuid")
+    this.f_AUTHOR := jr_str("author")
+    this.f_PACKAGE_NAME := jr_str("packageName")
+    this.f_ORIENTATION := jr_str("orientation")
+    this.f_FOLDER_PROJECT := jr_str("folderProject")
+    this.f_LATEST_COMPILATION_DIRECTORY := jr_str("latestCompilationDirectory")
+    this.f_PLATFORM_SPECIFIC_ASSETS := jr_str("platformSpecificAssets")
+    this.f_LOADING_SCREEN := jr_str("loadingScreen")
+    this.f_USE_EXTERNAL_SOURCE_FILES := jr_str("useExternalSourceFiles")
+    this.f_USE_DEPRECATED_ZERO_AS_DEFAULT_Z_ORDER := jr_str("useDeprecatedZeroAsDefaultZOrder")
+    this.f_EXTENSION_PROPERTIES := jr_str("extensionProperties")
+    this.f_AD_MOB_APP_ID := jr_str("adMobAppId")
+    this.f_CURRENT_PLATFORM := jr_str("currentPlatform")
+    this.f_PLATFORMS := jr_str("platforms")
+    this.f_OBJECT_GROUPS := jr_str("objectsGroups")
+    this.f_RESOURCES := jr_str("resources")
+    this.f_OBJECTS := jr_str("objects")
+    this.f_VARIABLES := jr_str("variables")
+    this.f_LAYOUTS := jr_str("layouts")
+    this.f_EXTERNAL_EVENTS := jr_str("externalEvents")
+    this.f_EVENTS_FUNCTIONS_EXTENSIONS := jr_str("eventsFunctionsExtensions")
+    this.f_EXTERNAL_LAYOUTS := jr_str("externalLayouts")
+    this.f_EXTERNAL_SOURCE_FILES := jr_str("externalSourceFiles")
+    this.f_ACTIONS := jr_str("actions")
+    this.f_TYPE := jr_str("type")
+    this.f_VALUE := jr_str("value")
+    this.f_PARAMETERS := jr_str("parameters")
+    this.f_PLAY_SOUND := jr_str("PlaySound")
+    this.f_PLAY_SOUND_CANAL := jr_str("PlaySoundCanal")
+    this.f_DEFAULT := jr_str("default")
+    this.f_TAGS := jr_str("tags")
+    this.f_EFFECTS := jr_str("effects")
+    this.f_BEHAVIORS := jr_str("behaviors")
+    this.f_COLOR := jr_str("color")
+    this.f_R := jr_str("r")
+    this.f_G := jr_str("g")
+    this.f_G_V := jr_str("v")
+    this.f_B := jr_str("b")
+    this.f_TEXT_R := jr_str("textR")
+    this.f_TEXT_G := jr_str("textG")
+    this.f_TEXT_B := jr_str("textB")
+    this.f_COLOR_R := jr_str("colorR")
+    this.f_COLOR_G := jr_str("colorG")
+    this.f_COLOR_B := jr_str("colorB")
+    this.f_COMMENT := jr_str("comment")
+    this.f_COMMENT2 := jr_str("comment2")
+    this.f_TITLE := jr_str("title")
+    this.f_MANGLED_NAME := jr_str("mangledName")
+    this.f_GRID := jr_str("grid")
+    this.f_GRID_ALPHA := jr_str("gridAlpha")
+    this.f_GRID_COLOR := jr_str("gridColor")
+    this.f_GRID_HEIGHT := jr_str("gridHeight")
+    this.f_GRID_OFFSET_X := jr_str("gridOffsetX")
+    this.f_GRID_OFFSET_Y := jr_str("gridOffsetY")
+    this.f_GRID_TYPE := jr_str("gridType")
+    this.f_GRID_WIDTH := jr_str("gridWidth")
+    this.f_SNAP := jr_str("snap")
+    this.f_WINDOW_MASK := jr_str("windowMask")
+    this.f_ZOOM_FACTOR := jr_str("zoomFactor")
+    this.f_STANDARD_SORT_METHOD := jr_str("standardSortMethod")
+    this.f_STOP_SOUNDS_ON_STARTUP := jr_str("stopSoundsOnStartup")
+    this.f_DISABLE_INPUT_WHEN_NOT_FOCUSED := jr_str("disableInputWhenNotFocused")
+    this.f_EDITOR_SETTINGS := jr_str("uiSettings")
+    this.f_EVENTS := jr_str("events")
+    this.f_INSTANCES := jr_str("instances")
+    this.f_LAYERS := jr_str("layers")
+    this.f_VISIBILITY := jr_str("visibility")
+    this.f_IS_LIGHTING_LAYER := jr_str("isLightingLayer")
+    this.f_FOLLOW_BASE_LAYER_CAMERA := jr_str("followBaseLayerCamera")
+    this.f_AMBIENT_LIGHT_COLOR_R := jr_str("ambientLightColorR")
+    this.f_AMBIENT_LIGHT_COLOR_G := jr_str("ambientLightColorG")
+    this.f_AMBIENT_LIGHT_COLOR_B := jr_str("ambientLightColorB")
+    this.f_CAMERAS := jr_str("cameras")
+    this.f_DEFAULT_SIZE := jr_str("defaultSize")
+    this.f_DEFAULT_VIEWPORT := jr_str("defaultViewport")
+    this.f_WIDTH := jr_str("width")
+    this.f_HEIGHT := jr_str("height")
+    this.f_VIEWPORT_LEFT := jr_str("viewportLeft")
+    this.f_VIEWPORT_TOP := jr_str("viewportTop")
+    this.f_VIEWPORT_RIGHT := jr_str("viewportRight")
+    this.f_VIEWPORT_BOTTOM := jr_str("viewportBottom")
+    this.f_BEHAVIORS_SHARED_DATA := jr_str("behaviorsSharedData")
+    this.f_X := jr_str("x")
+    this.f_Y := jr_str("y")
+    this.f_ANGLE := jr_str("angle")
+    this.f_Z_ORDER := jr_str("zOrder")
+    this.f_LAYER := jr_str("layer")
+    this.f_CUSTOM_SIZE := jr_str("customSize")
+    this.f_PERSISTED_UUID := jr_str("persistentUuid")
+    this.f_INITIAL_VARIABLE := jr_str("initialVariables")
+    this.f_NUMBER_PROPERTIES := jr_str("numberProperties")
+    this.f_STRING_PROPERTIES := jr_str("stringProperties")
+    this.f_CHILDREN := jr_str("children")
+    this.f_ITERABLE_VARIABLE_NAME := jr_str("iterableVariableName")
+    this.f_VALUE_ITERATOR_VARIABLE_NAME := jr_str("valueIteratorVariableName")
+    this.f_KEY_ITERATOR_VARIABLE_NAME := jr_str("keyIteratorVariableName")
+    this.f_CONDITIIONS := jr_str("conditions")
+    this.f_SOURCE := jr_str("source")
+    this.f_CREATION_TIME := jr_str("creationTime")
+    this.f_REPEAT_EXPRESSION := jr_str("repeatExpression")
+    this.f_TARGET := jr_str("target")
+    this.f_INCLUDE := jr_str("include")
+    this.f_INCLUDE_CONFIG := jr_str("includeConfig")
+    this.f_EVENTS_GROUP := jr_str("eventsGroup")
+    this.f_INFINITE_LOOP_WARNING := jr_str("infiniteLoopWarning")
+    this.f_WHILE_CONDITIONS := jr_str("whileConditions")
+    this.f_EFFECT_TYPE := jr_str("effectType")
+    this.f_DOUBLE_PARAMETERS := jr_str("doubleParameters")
+    this.f_STRING_PARAMETERS := jr_str("stringParameters")
+    this.f_BOOLEAN_PARAMETERS := jr_str("booleanParameters")
+    this.f_ASSOCIATED_LAYOUT := jr_str("associatedLayout")
+    this.f_RESOURCE_FOLDERS := jr_str("resourceFolders")
+    this.f_METADATA := jr_str("metadata")
+    this.f_ORIGIN := jr_str("origin")
+    this.f_IDENTIFIER := jr_str("identifier")
+    this.f_USER_ADDED := jr_str("userAdded")
+    this.f_FILE := jr_str("file")
+    this.f_DISABLE_PRELOAD := jr_str("disablePreload")
+    this.f_PRELOAD_AS_MUSIC := jr_str("preloadAsMusic")
+    this.f_PRELOAD_AS_SOUND := jr_str("preloadAsSound")
+    this.f_ALWAYS_LOADED := jr_str("alwaysLoaded")
+    this.f_SMOOTHED := jr_str("smoothed")
+    this.f_TEXTURE := jr_str("texture")
+    this.f_ANIMATIONS := jr_str("animations")
+    this.f_USE_MULTIPLE_DIRECTIONS := jr_str("useMultipleDirections")
+    this.f_CONTENT := jr_str("content")
+    this.f_TILEMAP_JSON_FILE := jr_str("tilemapJsonFile")
+    this.f_TILESET_JSON_FILE := jr_str("tilesetJsonFile")
+    this.f_TILEMAP_ATLAS_IMAGE := jr_str("tilemapAtlasImage")
+    this.f_DISPLAY_MODE := jr_str("displayMode")
+    this.f_LAYER_INDEX := jr_str("layerIndex")
+    this.f_LEVEL_INDEX := jr_str("levelIndex")
+    this.f_ANIMATION_SPEED_SCALE := jr_str("animationSpeedScale")
+    this.f_ANIMATION_FPS := jr_str("animationFps")
+    this.f_DIRECTIONS := jr_str("directions")
+    this.f_LOOPING := jr_str("looping")
+    this.f_TIME_BETWEEN_FRAMES := jr_str("timeBetweenFrames")
+    this.f_HAS_CUSTOM_COLLISION_MASK := jr_str("hasCustomCollisionMask")
+    this.f_IMAGE := jr_str("image")
+    this.f_POINTS := jr_str("points")
+    this.f_ORIGIN_POINTS := jr_str("originPoint")
+    this.f_CENTER_POINTS := jr_str("centerPoint")
+    this.f_CUSTOM_COLLISION_MASK := jr_str("customCollisionMask")
+    this.f_SPRITE := jr_str("Sprite")
+    this.f_SPRITES := jr_str("sprites")
+    this.f_AUTOMATIC := jr_str("automatic")
+END GDProjectStrings__initFields;
+PROCEDURE GDProjectStrings__init_0__p*(this: GDProjectStrings);
+BEGIN
+    Object__init_0__h(this)
+    GDProjectStrings__initFields(this)
+END GDProjectStrings__init_0__p;
+PROCEDURE GDProjectStrings__new_0__p*(): Object;
+  VAR this: GDProjectStrings
+BEGIN
+    GDProjectStrings__clinit()
+    NEW(this)
+    GDProjectStrings__init_0__p(this)
+    RETURN this
+END GDProjectStrings__new_0__p;
+PROCEDURE GDProjectStrings__s_getInstance_0__p*(): Object;
+BEGIN
+    GDProjectStrings__clinit()
+        RETURN GDProjectStrings__sget_instance()
+    RETURN NIL
+END GDProjectStrings__s_getInstance_0__p;
+

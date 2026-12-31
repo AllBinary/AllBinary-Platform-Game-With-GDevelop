@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDPlatforms extends Object*)
+TYPE
+  GDPlatforms* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDPlatforms__sinit: BOOLEAN
+PROCEDURE GDPlatforms__clinit*();
+BEGIN
+    IF GDPlatforms__sinit THEN RETURN END
+    GDPlatforms__sinit := TRUE
+    Object__clinit()
+END GDPlatforms__clinit;
+PROCEDURE GDPlatforms__initFields*(this: GDPlatforms);
+BEGIN
+END GDPlatforms__initFields;
+PROCEDURE GDPlatforms__init_0__p*(this: GDPlatforms);
+BEGIN
+    Object__init_0__h(this)
+    GDPlatforms__initFields(this)
+END GDPlatforms__init_0__p;
+PROCEDURE GDPlatforms__new_0__p*(): Object;
+  VAR this: GDPlatforms
+BEGIN
+    GDPlatforms__clinit()
+    NEW(this)
+    GDPlatforms__init_0__p(this)
+    RETURN this
+END GDPlatforms__new_0__p;
+

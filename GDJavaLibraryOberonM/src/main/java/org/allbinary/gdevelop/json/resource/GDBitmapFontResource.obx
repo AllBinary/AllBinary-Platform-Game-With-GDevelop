@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.resource*)
+
+(*jclass GDBitmapFontResource extends GDResource*)
+TYPE
+  GDBitmapFontResource* = POINTER TO RECORD (GDResource)
+  END
+VAR
+  GDBitmapFontResource__sinit: BOOLEAN
+PROCEDURE GDBitmapFontResource__clinit*();
+BEGIN
+    IF GDBitmapFontResource__sinit THEN RETURN END
+    GDBitmapFontResource__sinit := TRUE
+    GDResource__clinit()
+END GDBitmapFontResource__clinit;
+PROCEDURE GDBitmapFontResource__initFields*(this: GDBitmapFontResource);
+BEGIN
+END GDBitmapFontResource__initFields;
+PROCEDURE GDBitmapFontResource__init_2__pTO*(this: GDBitmapFontResource; l_kind: Object; l_jsonObject: Object);
+BEGIN
+        GDResource__init_2__hTO(this, l_kind, l_jsonObject)
+        GDBitmapFontResource__initFields(this)
+END GDBitmapFontResource__init_2__pTO;
+PROCEDURE GDBitmapFontResource__new_2__pTO*(l_kind: Object; l_jsonObject: Object): Object;
+  VAR this: GDBitmapFontResource
+BEGIN
+    GDBitmapFontResource__clinit()
+    NEW(this)
+    GDBitmapFontResource__init_2__pTO(this, l_kind, l_jsonObject)
+    RETURN this
+END GDBitmapFontResource__new_2__pTO;
+

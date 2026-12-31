@@ -1,0 +1,44 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.special*)
+
+(*jclass TempMovementBehaviorFactory extends Object*)
+TYPE
+  TempMovementBehaviorFactory* = POINTER TO RECORD (Object)
+    f_movementBehavior*: Object
+  END
+VAR
+  TempMovementBehaviorFactory__sinit: BOOLEAN
+  TempMovementBehaviorFactory__sv_instance*: Object
+PROCEDURE TempMovementBehaviorFactory__sget_instance*(): Object; BEGIN TempMovementBehaviorFactory__clinit(); RETURN TempMovementBehaviorFactory__sv_instance END TempMovementBehaviorFactory__sget_instance;
+PROCEDURE TempMovementBehaviorFactory__sset_instance*(v: Object): Object; BEGIN TempMovementBehaviorFactory__clinit(); TempMovementBehaviorFactory__sv_instance := v; RETURN v END TempMovementBehaviorFactory__sset_instance;
+PROCEDURE TempMovementBehaviorFactory__clinit*();
+BEGIN
+    IF TempMovementBehaviorFactory__sinit THEN RETURN END
+    TempMovementBehaviorFactory__sinit := TRUE
+    Object__clinit()
+    TempMovementBehaviorFactory__sv_instance := TempMovementBehaviorFactory__new_0__h()
+END TempMovementBehaviorFactory__clinit;
+PROCEDURE TempMovementBehaviorFactory__initFields*(this: TempMovementBehaviorFactory);
+BEGIN
+    this.f_movementBehavior := TempMovementBehavior__sget_NULL_TEMP_MOVEMENT_BEHAVIOR()
+END TempMovementBehaviorFactory__initFields;
+PROCEDURE TempMovementBehaviorFactory__init_0__p*(this: TempMovementBehaviorFactory);
+BEGIN
+    Object__init_0__h(this)
+    TempMovementBehaviorFactory__initFields(this)
+END TempMovementBehaviorFactory__init_0__p;
+PROCEDURE TempMovementBehaviorFactory__new_0__p*(): Object;
+  VAR this: TempMovementBehaviorFactory
+BEGIN
+    TempMovementBehaviorFactory__clinit()
+    NEW(this)
+    TempMovementBehaviorFactory__init_0__p(this)
+    RETURN this
+END TempMovementBehaviorFactory__new_0__p;
+PROCEDURE TempMovementBehaviorFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    TempMovementBehaviorFactory__clinit()
+        RETURN TempMovementBehaviorFactory__sget_instance()
+    RETURN NIL
+END TempMovementBehaviorFactory__s_getInstance_0__p;
+

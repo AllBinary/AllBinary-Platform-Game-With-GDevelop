@@ -26,6 +26,13 @@ pub struct GDStrokeSurface {
     pub bottom: i32,
     pub color: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDStrokeSurface
+impl crate::java::lang::JavaCycles::JavaTrace for GDStrokeSurface {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GDStrokeSurface_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDStrokeSurface>>>> = crate::JavaStatic::new(|| GDStrokeSurface::new(0, 0));
 
@@ -62,12 +69,12 @@ impl GDStrokeSurface {
     
 
     pub fn width(&mut self) -> i32 {
-        return (0).max(self.right - self.left);
+        return ((0) as i32).max((self.right - self.left) as i32);
     }
     
 
     pub fn height(&mut self) -> i32 {
-        return (0).max(self.bottom - self.top);
+        return ((0) as i32).max((self.bottom - self.top) as i32);
     }
     
 
@@ -93,7 +100,7 @@ impl GDStrokeSurface {
             return;
         }
         for y in (self.top..self.bottom) {
-            Arrays::fill(self.pixels.clone(), y * self.stride + self.left, y * self.stride + self.right, 0);
+            { let java_from = y * self.stride + self.left; let java_to = y * self.stride + self.right; let java_fill = (0).clone(); self.pixels[java_from as usize..java_to as usize].fill(java_fill); };
         }
         self.left = self.stride.clone();
         self.right = 0;
@@ -106,25 +113,25 @@ impl GDStrokeSurface {
         if diameter <= 0.0 || match &(GDStrokeSurface_EMPTY.with(Clone::clone)) { Some(reference) => std::ptr::addr_eq(&*self as *const Self, reference.as_ptr()), None => false } {
             return;
         }
-        let mut radius: f64 = (0.5).max(diameter / 2.0);
-        let mut minX: i32 = (0).max((((((x1).min(x2) - radius) as f64).floor()) as i32));
-        let mut minY: i32 = (0).max((((((y1).min(y2) - radius) as f64).floor()) as i32));
-        let mut maxX: i32 = (self.stride - 1).min((((((x1).max(x2) + radius) as f64).ceil()) as i32));
-        let mut maxY: i32 = (self.rows - 1).min((((((y1).max(y2) + radius) as f64).ceil()) as i32));
+        let mut radius: f64 = ((0.5) as f64).max((diameter / 2.0) as f64);
+        let mut minX: i32 = ((0) as i32).max((((((((x1) as f64).min((x2) as f64) - radius) as f64).floor()) as i32)) as i32);
+        let mut minY: i32 = ((0) as i32).max((((((((y1) as f64).min((y2) as f64) - radius) as f64).floor()) as i32)) as i32);
+        let mut maxX: i32 = ((self.stride - 1) as i32).min((((((((x1) as f64).max((x2) as f64) + radius) as f64).ceil()) as i32)) as i32);
+        let mut maxY: i32 = ((self.rows - 1) as i32).min((((((((y1) as f64).max((y2) as f64) + radius) as f64).ceil()) as i32)) as i32);
         let mut dx: f64 = x2 - x1;
         let mut dy: f64 = y2 - y1;
         let mut squared: f64 = dx * dx + dy * dy;
         for y in (minY..=maxY) {
             for x in (minX..=maxX) {
-                let mut t: f64 = (if squared == 0.0 { ((0) as f64) } else { (0).max((1).min(((((x) as f64) - x1) * dx + (((y) as f64) - y1) * dy) / squared)) });
+                let mut t: f64 = (if squared == 0.0 { ((0) as f64) } else { ((0) as f64).max((((1) as f64).min((((((x) as f64) - x1) * dx + (((y) as f64) - y1) * dy) / squared) as f64)) as f64) });
                 let mut rx: f64 = ((x) as f64) - x1 - t * dx;
                 let mut ry: f64 = ((y) as f64) - y1 - t * dy;
                 if rx * rx + ry * ry <= radius * radius {
                     { let java_index = (y * self.stride + x) as usize; self.pixels[java_index] = self.color.clone(); };
-                    self.left = { let java_value = ((self.left).min(x)).clone(); java_value };
-                    self.top = { let java_value = ((self.top).min(y)).clone(); java_value };
-                    self.right = { let java_value = ((self.right).max(x + 1)).clone(); java_value };
-                    self.bottom = { let java_value = ((self.bottom).max(y + 1)).clone(); java_value };
+                    self.left = { let java_value = (((self.left) as i32).min((x) as i32)).clone(); java_value };
+                    self.top = { let java_value = (((self.top) as i32).min((y) as i32)).clone(); java_value };
+                    self.right = { let java_value = (((self.right) as i32).max((x + 1) as i32)).clone(); java_value };
+                    self.bottom = { let java_value = (((self.bottom) as i32).max((y + 1) as i32)).clone(); java_value };
                 }
             }
         }

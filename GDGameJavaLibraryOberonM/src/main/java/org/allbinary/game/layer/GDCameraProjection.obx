@@ -1,0 +1,137 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDCameraProjection extends Object*)
+TYPE
+  GDCameraProjection* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDCameraProjection__sinit: BOOLEAN
+  GDCameraProjection__sv_instance*: Object
+PROCEDURE GDCameraProjection__sget_instance*(): Object; BEGIN GDCameraProjection__clinit(); RETURN GDCameraProjection__sv_instance END GDCameraProjection__sget_instance;
+PROCEDURE GDCameraProjection__sset_instance*(v: Object): Object; BEGIN GDCameraProjection__clinit(); GDCameraProjection__sv_instance := v; RETURN v END GDCameraProjection__sset_instance;
+PROCEDURE GDCameraProjection__clinit*();
+BEGIN
+    IF GDCameraProjection__sinit THEN RETURN END
+    GDCameraProjection__sinit := TRUE
+    Object__clinit()
+    GDCameraProjection__sv_instance := GDCameraProjection__new_0__h()
+END GDCameraProjection__clinit;
+PROCEDURE GDCameraProjection__initFields*(this: GDCameraProjection);
+BEGIN
+END GDCameraProjection__initFields;
+PROCEDURE GDCameraProjection__init_0__p*(this: GDCameraProjection);
+BEGIN
+    Object__init_0__h(this)
+    GDCameraProjection__initFields(this)
+END GDCameraProjection__init_0__p;
+PROCEDURE GDCameraProjection__new_0__p*(): Object;
+  VAR this: GDCameraProjection
+BEGIN
+    GDCameraProjection__clinit()
+    NEW(this)
+    GDCameraProjection__init_0__p(this)
+    RETURN this
+END GDCameraProjection__new_0__p;
+PROCEDURE GDCameraProjection__s_getInstance_0__p*(): Object;
+BEGIN
+    GDCameraProjection__clinit()
+        RETURN GDCameraProjection__sget_instance()
+    RETURN NIL
+END GDCameraProjection__s_getInstance_0__p;
+(*jparams GDCameraProjection__s_install_1__pO GDCameraProjection*)
+PROCEDURE GDCameraProjection__s_install_1__pO*(l_projection: Object);
+BEGIN
+    GDCameraProjection__clinit()
+        GDCameraProjection__sget_instance() := l_projection
+END GDCameraProjection__s_install_1__pO;
+(*jparams GDCameraProjection__m_prepareSprite_1__pO_rV IndexedAnimation*)
+PROCEDURE (this: GDCameraProjection) m_prepareSprite_1__pO_rV*(l_animation: Object);
+BEGIN
+END m_prepareSprite_1__pO_rV;
+(*jparams GDCameraProjection__m_beginOpacity_2__pOF_rF Graphics,_*)
+PROCEDURE (this: GDCameraProjection) m_beginOpacity_2__pOF_rF*(l_graphics: Object; l_fraction: REAL): REAL;
+BEGIN
+        RETURN 1.0S0
+    RETURN 0.0S0
+END m_beginOpacity_2__pOF_rF;
+(*jparams GDCameraProjection__m_endOpacity_2__pOF_rV Graphics,_*)
+PROCEDURE (this: GDCameraProjection) m_endOpacity_2__pOF_rV*(l_graphics: Object; l_previous: REAL);
+BEGIN
+END m_endOpacity_2__pOF_rV;
+(*jparams GDCameraProjection__m_textBackdrop_2__pOT_rV GDGameLayer,String*)
+PROCEDURE (this: GDCameraProjection) m_textBackdrop_2__pOT_rV*(l_layer: Object; l_resource: Object);
+BEGIN
+END m_textBackdrop_2__pOT_rV;
+(*jparams GDCameraProjection__m_labelButtons_1__pO_rV BasicArrayList*)
+PROCEDURE (this: GDCameraProjection) m_labelButtons_1__pO_rV*(l_buttons: Object);
+BEGIN
+END m_labelButtons_1__pO_rV;
+(*jparams GDCameraProjection__m_beginLighting_1__pO_rO Graphics*)
+PROCEDURE (this: GDCameraProjection) m_beginLighting_1__pO_rO*(l_graphics: Object): Object;
+BEGIN
+        RETURN l_graphics
+    RETURN NIL
+END m_beginLighting_1__pO_rO;
+(*jparams GDCameraProjection__m_finishLighting_2__pOO_rV Graphics,Graphics*)
+PROCEDURE (this: GDCameraProjection) m_finishLighting_2__pOO_rV*(l_screen: Object; l_scene: Object);
+BEGIN
+END m_finishLighting_2__pOO_rV;
+(*jparams GDCameraProjection__m_publishFrame_1__pO_rV Graphics*)
+PROCEDURE (this: GDCameraProjection) m_publishFrame_1__pO_rV*(l_scene: Object);
+BEGIN
+END m_publishFrame_1__pO_rV;
+(*jparams GDCameraProjection__m_readFrame_4__pOAIII_rZ Graphics,_,_,_*)
+PROCEDURE (this: GDCameraProjection) m_readFrame_4__pOAIII_rZ*(l_graphics: Object; l_pixels: JIntArray; l_width: INT32; l_height: INT32): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_readFrame_4__pOAIII_rZ;
+(*jparams GDCameraProjection__m_clipViewport_5__pOIIII_rI Graphics,_,_,_,_*)
+PROCEDURE (this: GDCameraProjection) m_clipViewport_5__pOIIII_rI*(l_graphics: Object; l_x: INT32; l_y: INT32; l_width: INT32; l_height: INT32): INT32;
+BEGIN
+        jm_clipRect_4__hIIII__cGraphics(l_graphics, l_x, l_y, l_width, l_height)
+        RETURN 0
+    RETURN 0
+END m_clipViewport_5__pOIIII_rI;
+(*jparams GDCameraProjection__m_restoreViewport_6__pOIIIII_rV Graphics,_,_,_,_,_*)
+PROCEDURE (this: GDCameraProjection) m_restoreViewport_6__pOIIIII_rV*(l_graphics: Object; l_saved: INT32; l_x: INT32; l_y: INT32; l_width: INT32; l_height: INT32);
+BEGIN
+        jm_setClip_4__hIIII__cGraphics(l_graphics, l_x, l_y, l_width, l_height)
+END m_restoreViewport_6__pOIIIII_rV;
+(*jparams GDCameraProjection__m_viewport_5__pOIIFF_rZ Graphics,_,_,_,_*)
+PROCEDURE (this: GDCameraProjection) m_viewport_5__pOIIFF_rZ*(l_graphics: Object; l_x: INT32; l_y: INT32; l_scaleX: REAL; l_scaleY: REAL): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_viewport_5__pOIIFF_rZ;
+PROCEDURE (this: GDCameraProjection) m_supportsSliderRotation_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_supportsSliderRotation_0__p_rZ;
+(*jparams GDCameraProjection__m_rotateSlider_5__pODIII_rV Graphics,_,_,_,_*)
+PROCEDURE (this: GDCameraProjection) m_rotateSlider_5__pODIII_rV*(l_graphics: Object; l_zoom: LONGREAL; l_angle: INT32; l_centerX: INT32; l_centerY: INT32);
+BEGIN
+END m_rotateSlider_5__pODIII_rV;
+PROCEDURE (this: GDCameraProjection) m_supportsWidthScale_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_supportsWidthScale_0__p_rZ;
+(*jparams GDCameraProjection__m_scaleWidth_3__pOFI_rO Graphics,_,_*)
+PROCEDURE (this: GDCameraProjection) m_scaleWidth_3__pOFI_rO*(l_graphics: Object; l_widthScale: REAL; l_originX: INT32): Object;
+BEGIN
+        RETURN l_graphics
+    RETURN NIL
+END m_scaleWidth_3__pOFI_rO;
+(*jparams GDCameraProjection__m_reflect_4__pODII_rV Graphics,_,_,_*)
+PROCEDURE (this: GDCameraProjection) m_reflect_4__pODII_rV*(l_graphics: Object; l_zoom: LONGREAL; l_y: INT32; l_height: INT32);
+BEGIN
+        GDCameraProjection__u_transform_2__hOD(this, l_graphics, l_zoom)
+END m_reflect_4__pODII_rV;
+(*jparams GDCameraProjection__m_transform_2__pOD_rV Graphics,_*)
+PROCEDURE (this: GDCameraProjection) m_transform_2__pOD_rV*(l_graphics: Object; l_zoom: LONGREAL);
+BEGIN
+END m_transform_2__pOD_rV;
+

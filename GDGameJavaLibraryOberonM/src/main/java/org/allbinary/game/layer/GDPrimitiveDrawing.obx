@@ -1,0 +1,783 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDPrimitiveDrawing extends Animation*)
+TYPE
+  GDPrimitiveDrawing* = POINTER TO RECORD (Animation)
+    f_logUtil*: Object
+    f_animationListArray*: JObjArray
+    f_circularIndexUtil*: Object
+    f_colorAnimationInUseList*: Object
+    f_colorAnimationCacheList*: Object
+    f_aRetangleFilledAnimationInUseList*: Object
+    f_aRetangleFilledAnimationCacheList*: Object
+    f_animationList*: Object
+    f_composite*: JIntArray
+    f_fill*: INT32
+    f_outline*: INT32
+    f_clearBetweenFrames*: BOOLEAN
+    f_strokes*: Object
+    f_strokeIndex*: INT32
+    f_nextStroke*: INT32
+    f_absolute*: BOOLEAN
+    f_filled*: BOOLEAN
+    f_fillOpacity*: INT32
+    f_outlineSize*: INT32
+    f_outlineOpacity*: INT32
+  END
+VAR
+  GDPrimitiveDrawing__sinit: BOOLEAN
+PROCEDURE GDPrimitiveDrawing__clinit*();
+BEGIN
+    IF GDPrimitiveDrawing__sinit THEN RETURN END
+    GDPrimitiveDrawing__sinit := TRUE
+    Animation__clinit()
+END GDPrimitiveDrawing__clinit;
+PROCEDURE GDPrimitiveDrawing__initFields*(this: GDPrimitiveDrawing);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_animationListArray := jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_newObjArray(9), 0, BasicArrayListD__new_0__h()), 1, BasicArrayListD__new_0__h()), 2, BasicArrayListD__new_0__h()), 3, BasicArrayListD__new_0__h()), 4, BasicArrayListD__new_0__h()), 5, BasicArrayListD__new_0__h()), 6, BasicArrayListD__new_0__h()), 7, BasicArrayListD__new_0__h()), 8, BasicArrayListD__new_0__h())
+    this.f_circularIndexUtil := CircularIndexUtil__s_createInstance_1__hI(jr_alen(this.f_animationListArray))
+    this.f_colorAnimationInUseList := BasicArrayListD__new_0__h()
+    this.f_colorAnimationCacheList := BasicArrayListD__new_0__h()
+    this.f_aRetangleFilledAnimationInUseList := BasicArrayListD__new_0__h()
+    this.f_aRetangleFilledAnimationCacheList := BasicArrayListD__new_0__h()
+    this.f_animationList := this.f_animationListArray.a[(jr_alen(this.f_animationListArray) - 1)]
+    this.f_composite := jr_newIntArray(0)
+    this.f_fill := 16777215
+    this.f_clearBetweenFrames := TRUE
+    this.f_strokes := ArrayList__new_0__h()
+    this.f_filled := TRUE
+    this.f_fillOpacity := 255
+    this.f_outlineSize := 1
+    this.f_outlineOpacity := 255
+END GDPrimitiveDrawing__initFields;
+PROCEDURE GDPrimitiveDrawing__init_0__p*(this: GDPrimitiveDrawing);
+BEGIN
+    Animation__init_0__h(this)
+    GDPrimitiveDrawing__initFields(this)
+END GDPrimitiveDrawing__init_0__p;
+PROCEDURE GDPrimitiveDrawing__new_0__p*(): Object;
+  VAR this: GDPrimitiveDrawing
+BEGIN
+    GDPrimitiveDrawing__clinit()
+    NEW(this)
+    GDPrimitiveDrawing__init_0__p(this)
+    RETURN this
+END GDPrimitiveDrawing__new_0__p;
+PROCEDURE GDPrimitiveDrawing__s_over_2__pII*(l_foreground: INT32; l_background: INT32): INT32;
+  VAR
+    l_front: INT32
+    l_back: INT32
+    l_alpha: INT32
+    l_result: INT32
+    l_channel: INT32
+    l_shift: INT32
+BEGIN
+    GDPrimitiveDrawing__clinit()
+        l_front := jr_iushr(l_foreground, 24)
+        l_back := jr_idiv(((jr_iushr(l_background, 24)) * ((255 - l_front))), 255)
+        IF (l_back = 0) THEN
+            RETURN l_foreground
+        END
+        l_alpha := (l_front + l_back)
+        l_result := jr_ishl(l_alpha, 24)
+        l_shift := 0
+        WHILE (l_shift <= 16) DO
+            l_channel := jr_idiv(((((BITAND(jr_ishr(l_foreground, l_shift), 255)) * l_front) + ((BITAND(jr_ishr(l_background, l_shift), 255)) * l_back))), l_alpha)
+            l_result := BITOR(l_result, jr_ishl(l_channel, l_shift))
+            l_shift := (l_shift + 8)
+        END
+        RETURN l_result
+    RETURN 0
+END GDPrimitiveDrawing__s_over_2__pII;
+(*jparams GDPrimitiveDrawing__m_paintStrokes_5__pOOIII_rI Graphics,BasicArrayList,_,_,_*)
+PROCEDURE (this: GDPrimitiveDrawing) m_paintStrokes_5__pOOIII_rI*(l_graphics: Object; l_list: Object; l_start: INT32; l_x_j2: INT32; l_y_j1: INT32): INT32;
+  VAR
+    l_end: INT32
+    l_left: INT32
+    l_top: INT32
+    l_right: INT32
+    l_bottom: INT32
+    l_stroke: Object
+    l_radius: INT32
+    l_bx: INT32
+    l_by: INT32
+    l_width: INT32
+    l_height: INT32
+    l_i: INT32
+  PROCEDURE jif_N84385(): INT32;
+  BEGIN
+    IF jgetf_circle__cStroke(l_stroke) THEN RETURN jgetf_size__cStroke(l_stroke) ELSE RETURN jr_idiv(((jgetf_size__cStroke(l_stroke) + 1)), 2) END
+  END jif_N84385;
+  PROCEDURE jif_N84489(): INT32;
+  BEGIN
+    IF jgetf_circle__cStroke(l_stroke) THEN RETURN jgetf_x1__cStroke(l_stroke) ELSE RETURN jgetf_x2__cStroke(l_stroke) END
+  END jif_N84489;
+  PROCEDURE jif_N84571(): INT32;
+  BEGIN
+    IF jgetf_circle__cStroke(l_stroke) THEN RETURN jgetf_y1__cStroke(l_stroke) ELSE RETURN jgetf_y2__cStroke(l_stroke) END
+  END jif_N84571;
+BEGIN
+        l_end := l_start
+        l_left := Integer__sget_MAX_VALUE()
+        l_top := Integer__sget_MAX_VALUE()
+        l_right := Integer__sget_MIN_VALUE()
+        l_bottom := Integer__sget_MIN_VALUE()
+        LOOP
+            IF ~(((l_end < jm_size_0__h__cBasicArrayList(l_list)) & jisa_Stroke(jm_get_1__hI__cBasicArrayList(l_list, l_end)))) THEN EXIT END
+            l_stroke := jcast_Stroke(jm_get_1__hI__cBasicArrayList(l_list, l_end))
+            IF ((((jgetf_rectangle__cStroke(l_stroke) OR (jgetf_outlineAlpha__cStroke(l_stroke) < 255)) OR (((jgetf_opacity__cStroke(l_stroke) = 255) & this.f_clearBetweenFrames))) OR (jgetf_thickness__cStroke(l_stroke) > 0)) OR (jgetf_fill__cStroke(l_stroke) < 0)) THEN
+                EXIT
+            END
+            l_radius := jif_N84385()
+            l_bx := jif_N84489()
+            l_by := jif_N84571()
+            l_left := Math__s_min_2__hII(l_left, ((l_x_j2 + Math__s_min_2__hII(jgetf_x1__cStroke(l_stroke), l_bx)) - l_radius))
+            l_right := Math__s_max_2__hII(l_right, (((l_x_j2 + Math__s_max_2__hII(jgetf_x1__cStroke(l_stroke), l_bx)) + l_radius) + 1))
+            l_top := Math__s_min_2__hII(l_top, ((l_y_j1 + Math__s_min_2__hII(jgetf_y1__cStroke(l_stroke), l_by)) - l_radius))
+            l_bottom := Math__s_max_2__hII(l_bottom, (((l_y_j1 + Math__s_max_2__hII(jgetf_y1__cStroke(l_stroke), l_by)) + l_radius) + 1))
+            l_end := l_end + 1
+        END
+        IF (l_end <= (l_start + 1)) THEN
+            RETURN l_start
+        END
+        l_left := Math__s_max_2__hII(l_left, jm_getClipX_0__h__cGraphics(l_graphics))
+        l_top := Math__s_max_2__hII(l_top, jm_getClipY_0__h__cGraphics(l_graphics))
+        l_right := Math__s_min_2__hII(l_right, (jm_getClipX_0__h__cGraphics(l_graphics) + jm_getClipWidth_0__h__cGraphics(l_graphics)))
+        l_bottom := Math__s_min_2__hII(l_bottom, (jm_getClipY_0__h__cGraphics(l_graphics) + jm_getClipHeight_0__h__cGraphics(l_graphics)))
+        l_width := (l_right - l_left)
+        l_height := (l_bottom - l_top)
+        IF ((l_width <= 0) OR (l_height <= 0)) THEN
+            RETURN l_end
+        END
+        IF (jr_alen(this.f_composite) < (l_width * l_height)) THEN
+            this.f_composite := jr_newIntArray((l_width * l_height))
+        END
+        Arrays__s_fill_4__hAIIII(this.f_composite, 0, (l_width * l_height), 0)
+        l_i := l_start
+        WHILE (l_i < l_end) DO
+            l_stroke := jcast_Stroke(jm_get_1__hI__cBasicArrayList(l_list, l_i))
+            jm_raster_7__hAIIIIIII__cStroke(l_stroke, this.f_composite, l_left, l_top, l_width, l_height, l_x_j2, l_y_j1)
+            l_i := l_i + 1
+        END
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_composite, 0, l_width, l_left, l_top, l_width, l_height, TRUE)
+        RETURN l_end
+    RETURN 0
+END m_paintStrokes_5__pOOIII_rI;
+PROCEDURE (this: GDPrimitiveDrawing) m_drawBand_3__pAIAIAI_rV*(l_x: JIntArray; l_upper: JIntArray; l_lower: JIntArray);
+BEGIN
+        IF (((jr_alen(l_x) < 2) OR (jr_alen(l_x) # jr_alen(l_upper))) OR (jr_alen(l_x) # jr_alen(l_lower))) THEN
+            RETURN
+        END
+        jm_add_1__hO__cBasicArrayList(this.f_animationListArray.a[jm_getIndex_0__h__cCircularIndexUtil(this.f_circularIndexUtil)], Band__new_4__hAIAIAIO(l_x, l_upper, l_lower, this))
+END m_drawBand_3__pAIAIAI_rV;
+PROCEDURE (this: GDPrimitiveDrawing) m_clearShapes_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cBasicArrayList(this.f_animationListArray.a[jm_getIndex_0__h__cCircularIndexUtil(this.f_circularIndexUtil)])
+        this.f_strokeIndex := this.f_nextStroke
+END m_clearShapes_0__p_rV;
+PROCEDURE (this: GDPrimitiveDrawing) m_rectangle_4__pIIII_rV*(l_x_j2: INT32; l_y_j1: INT32; l_x2: INT32; l_y2: INT32);
+BEGIN
+        GDPrimitiveDrawing__u_draw_6__hZIIIII(this, FALSE, l_x_j2, l_y_j1, l_x2, l_y2, 1)
+        jgetf_rectangle__cStroke(jm_get_1__hI__cArrayList(this.f_strokes, (this.f_strokeIndex - 2))) := TRUE
+END m_rectangle_4__pIIII_rV;
+PROCEDURE (this: GDPrimitiveDrawing) m_color_2__pZI_rV*(l_changeFill: BOOLEAN; l_value: INT32);
+BEGIN
+        IF l_changeFill THEN
+            this.f_fill := l_value
+        ELSE
+            this.f_outline := l_value
+        END
+END m_color_2__pZI_rV;
+PROCEDURE (this: GDPrimitiveDrawing) m_draw_6__pZIIIII_rV*(l_circle: BOOLEAN; l_x_j2: INT32; l_y_j1: INT32; l_endX: INT32; l_endY: INT32; l_size: INT32);
+  VAR
+    l_stroke: Object
+  PROCEDURE jif_N90731(): INT32;
+  BEGIN
+    IF this.f_filled THEN RETURN this.f_fill ELSE RETURN (-1) END
+  END jif_N90731;
+BEGIN
+        WHILE (jm_size_0__h__cArrayList(this.f_strokes) <= this.f_strokeIndex) DO
+            jm_add_1__hO__cArrayList(this.f_strokes, Stroke__new_0__h())
+        END
+        l_stroke := jm_get_1__hI__cArrayList(this.f_strokes, this.f_strokeIndex)
+        this.f_strokeIndex := (this.f_strokeIndex + 2)
+        jgetf_circle__cStroke(l_stroke) := l_circle
+        jgetf_rectangle__cStroke(l_stroke) := FALSE
+        jgetf_outlineAlpha__cStroke(l_stroke) := this.f_outlineOpacity
+        jgetf_x1__cStroke(l_stroke) := l_x_j2
+        jgetf_y1__cStroke(l_stroke) := l_y_j1
+        jgetf_x2__cStroke(l_stroke) := l_endX
+        jgetf_y2__cStroke(l_stroke) := l_endY
+        jgetf_size__cStroke(l_stroke) := Math__s_max_2__hII(1, l_size)
+        jgetf_fill__cStroke(l_stroke) := jif_N90731()
+        jgetf_opacity__cStroke(l_stroke) := this.f_fillOpacity
+        jgetf_outline__cStroke(l_stroke) := this.f_outline
+        jgetf_thickness__cStroke(l_stroke) := this.f_outlineSize
+        jm_add_1__hO__cBasicArrayList(this.f_animationListArray.a[jm_getIndex_0__h__cCircularIndexUtil(this.f_circularIndexUtil)], l_stroke)
+END m_draw_6__pZIIIII_rV;
+PROCEDURE (this: GDPrimitiveDrawing) m_nextFrame_0__p_rV*();
+BEGIN
+        IF (~this.f_clearBetweenFrames) THEN
+            this.f_animationList := this.f_animationListArray.a[jm_getIndex_0__h__cCircularIndexUtil(this.f_circularIndexUtil)]
+            RETURN
+        END
+        this.f_nextStroke := BITXOR(this.f_nextStroke, 1)
+        this.f_strokeIndex := this.f_nextStroke
+        this.f_animationList := this.f_animationListArray.a[jm_getIndex_0__h__cCircularIndexUtil(this.f_circularIndexUtil)]
+        jm_next_0__h__cCircularIndexUtil(this.f_circularIndexUtil)
+        jm_clear_0__h__cBasicArrayList(this.f_animationListArray.a[jm_getIndex_0__h__cCircularIndexUtil(this.f_circularIndexUtil)])
+        jm_addAllList_1__hO__cBasicArrayList(this.f_colorAnimationCacheList, this.f_colorAnimationInUseList)
+        jm_clear_0__h__cBasicArrayList(this.f_colorAnimationInUseList)
+        jm_addAllList_1__hO__cBasicArrayList(this.f_aRetangleFilledAnimationCacheList, this.f_aRetangleFilledAnimationInUseList)
+        jm_clear_0__h__cBasicArrayList(this.f_aRetangleFilledAnimationInUseList)
+END m_nextFrame_0__p_rV;
+(*jparams GDPrimitiveDrawing__m_addFillColor_1__pO_rV BasicColor*)
+PROCEDURE (this: GDPrimitiveDrawing) m_addFillColor_1__pO_rV*(l_basicColor: Object);
+  VAR
+    l_colorAnimation: Object
+BEGIN
+        IF (jm_size_0__h__cBasicArrayList(this.f_colorAnimationCacheList) = 0) THEN
+            l_colorAnimation := Animation__new_0__h()
+            jm_setBasicColorP_1__hO__cAnimation(l_colorAnimation, l_basicColor)
+            jm_add_1__hO__cBasicArrayList(this.f_animationListArray.a[jm_getIndex_0__h__cCircularIndexUtil(this.f_circularIndexUtil)], l_colorAnimation)
+            jm_add_1__hO__cBasicArrayList(this.f_colorAnimationInUseList, l_colorAnimation)
+        ELSE
+            l_colorAnimation := jcast_Animation(jm_removeAt_1__hI__cBasicArrayList(this.f_colorAnimationCacheList, (jm_size_0__h__cBasicArrayList(this.f_colorAnimationCacheList) - 1)))
+            jm_setBasicColorP_1__hO__cAnimation(l_colorAnimation, l_basicColor)
+            jm_add_1__hO__cBasicArrayList(this.f_animationListArray.a[jm_getIndex_0__h__cCircularIndexUtil(this.f_circularIndexUtil)], l_colorAnimation)
+            jm_add_1__hO__cBasicArrayList(this.f_colorAnimationInUseList, l_colorAnimation)
+        END
+END m_addFillColor_1__pO_rV;
+PROCEDURE (this: GDPrimitiveDrawing) m_addFillRectangle_4__pIIII_rV*(l_x_j2: INT32; l_y_j1: INT32; l_x2: INT32; l_y2: INT32);
+  VAR
+    l_rectangleFilledAnimation: Object
+BEGIN
+        IF (jm_size_0__h__cBasicArrayList(this.f_aRetangleFilledAnimationCacheList) = 0) THEN
+            l_rectangleFilledAnimation := ARectangleFilledAnimation__new_0__h()
+            jgetf_x__cARectangleFilledAnimation(l_rectangleFilledAnimation) := l_x_j2
+            jgetf_y__cARectangleFilledAnimation(l_rectangleFilledAnimation) := l_y_j1
+            jm_setWidth_1__hI__cARectangleFilledAnimation(l_rectangleFilledAnimation, (l_x2 - l_x_j2))
+            jm_setHeight_1__hI__cARectangleFilledAnimation(l_rectangleFilledAnimation, (l_y2 - l_y_j1))
+            jm_add_1__hO__cBasicArrayList(this.f_animationListArray.a[jm_getIndex_0__h__cCircularIndexUtil(this.f_circularIndexUtil)], l_rectangleFilledAnimation)
+            jm_add_1__hO__cBasicArrayList(this.f_aRetangleFilledAnimationInUseList, l_rectangleFilledAnimation)
+        ELSE
+            l_rectangleFilledAnimation := jcast_ARectangleFilledAnimation(jm_removeAt_1__hI__cBasicArrayList(this.f_aRetangleFilledAnimationCacheList, (jm_size_0__h__cBasicArrayList(this.f_aRetangleFilledAnimationCacheList) - 1)))
+            jgetf_x__cARectangleFilledAnimation(l_rectangleFilledAnimation) := l_x_j2
+            jgetf_y__cARectangleFilledAnimation(l_rectangleFilledAnimation) := l_y_j1
+            jm_setWidth_1__hI__cARectangleFilledAnimation(l_rectangleFilledAnimation, (l_x2 - l_x_j2))
+            jm_setHeight_1__hI__cARectangleFilledAnimation(l_rectangleFilledAnimation, (l_y2 - l_y_j1))
+            jm_add_1__hO__cBasicArrayList(this.f_animationListArray.a[jm_getIndex_0__h__cCircularIndexUtil(this.f_circularIndexUtil)], l_rectangleFilledAnimation)
+            jm_add_1__hO__cBasicArrayList(this.f_aRetangleFilledAnimationInUseList, l_rectangleFilledAnimation)
+        END
+END m_addFillRectangle_4__pIIII_rV;
+(*jparams GDPrimitiveDrawing__m_paintXY_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDPrimitiveDrawing) m_paintXY_3__pOII_rV*(l_graphics: Object; l_x_j2: INT32; l_y_j1: INT32);
+  VAR
+    l_animationList: Object
+    l_size: INT32
+    l_end: INT32
+    l_index: INT32
+BEGIN
+        l_animationList := this.f_animationList
+        l_size := jm_size_0__h__cBasicArrayList(l_animationList)
+        l_index := 0
+        LOOP
+            IF ~((l_index < l_size)) THEN EXIT END
+            LOOP
+            IF jisa_Stroke(jm_get_1__hI__cBasicArrayList(l_animationList, l_index)) THEN
+                l_end := GDPrimitiveDrawing__u_paintStrokes_5__hOOIII(this, l_graphics, l_animationList, l_index, l_x_j2, l_y_j1)
+                IF (l_end > l_index) THEN
+                    l_index := (l_end - 1)
+                    EXIT
+                END
+            END
+            jm_paintXY_3__hOII__cAnimation((jcast_Animation(jm_get_1__hI__cBasicArrayList(l_animationList, l_index))), l_graphics, l_x_j2, l_y_j1)
+                EXIT
+            END
+            l_index := l_index + 1
+        END
+END m_paintXY_3__pOII_rV;
+(*jparams GDPrimitiveDrawing__m_paintThreedXYZ_4__pOIII_rV Graphics,_,_,_*)
+PROCEDURE (this: GDPrimitiveDrawing) m_paintThreedXYZ_4__pOIII_rV*(l_graphics: Object; l_x_j2: INT32; l_y_j1: INT32; l_z: INT32);
+  VAR
+    l_animationList: Object
+    l_size: INT32
+    l_animation: Object
+    l_index: INT32
+BEGIN
+        l_animationList := this.f_animationList
+        l_size := jm_size_0__h__cBasicArrayList(l_animationList)
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_animation := jcast_Animation(jm_get_1__hI__cBasicArrayList(l_animationList, l_index))
+            jm_paintThreedXYZ_4__hOIII__cAnimation(l_animation, l_graphics, l_x_j2, l_y_j1, l_z)
+            l_index := l_index + 1
+        END
+END m_paintThreedXYZ_4__pOIII_rV;
+
+(*jclass Stroke extends Animation*)
+(*jouter Stroke GDPrimitiveDrawing static*)
+TYPE
+  Stroke* = POINTER TO RECORD (Animation)
+    f_x1*: INT32
+    f_y1*: INT32
+    f_x2*: INT32
+    f_y2*: INT32
+    f_size*: INT32
+    f_fill*: INT32
+    f_outline*: INT32
+    f_thickness*: INT32
+    f_opacity*: INT32
+    f_circle*: BOOLEAN
+    f_rectangle*: BOOLEAN
+    f_outlineAlpha*: INT32
+    f_pixels*: JIntArray
+  END
+VAR
+  Stroke__sinit: BOOLEAN
+PROCEDURE Stroke__clinit*();
+BEGIN
+    IF Stroke__sinit THEN RETURN END
+    Stroke__sinit := TRUE
+    Animation__clinit()
+END Stroke__clinit;
+PROCEDURE Stroke__initFields*(this: Stroke);
+BEGIN
+    this.f_pixels := jr_newIntArray(0)
+END Stroke__initFields;
+PROCEDURE Stroke__init_0__p*(this: Stroke);
+BEGIN
+    Animation__init_0__h(this)
+    Stroke__initFields(this)
+END Stroke__init_0__p;
+PROCEDURE Stroke__new_0__p*(): Object;
+  VAR this: Stroke
+BEGIN
+    Stroke__clinit()
+    NEW(this)
+    Stroke__init_0__p(this)
+    RETURN this
+END Stroke__new_0__p;
+(*jparams Stroke__m_paintWithOutline_5__pOIIII_rV Graphics,_,_,_,_*)
+PROCEDURE (this: Stroke) m_paintWithOutline_5__pOIIII_rV*(l_graphics: Object; l_ax: INT32; l_ay: INT32; l_bx: INT32; l_by: INT32);
+  VAR
+    l_sizeRadius: LONGREAL
+    l_extent: INT32
+    l_minX: INT32
+    l_minY: INT32
+    l_maxX: INT32
+    l_maxY: INT32
+    l_left: INT32
+    l_top: INT32
+    l_right: INT32
+    l_bottom: INT32
+    l_width: INT32
+    l_height: INT32
+    l_inside: INT32
+    l_outside: INT32
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_length: LONGREAL
+    l_edge: LONGREAL
+    l_index: INT32
+    l_s: LONGREAL
+    l_x_j1: LONGREAL
+    l_y: LONGREAL
+    l_square: LONGREAL
+    l_distance: INT32
+    l_col: INT32
+    l_row: INT32
+  PROCEDURE jif_N74897(): LONGREAL;
+  BEGIN
+    IF this.f_rectangle THEN RETURN 0 ELSE RETURN (jif_N74914()) END
+  END jif_N74897;
+  PROCEDURE jif_N74914(): LONGREAL;
+  BEGIN
+    IF this.f_circle THEN RETURN this.f_size ELSE RETURN (jr_d(jr_d(this.f_size)) * 0.5D0) END
+  END jif_N74914;
+  PROCEDURE jif_N76008(): INT32;
+  BEGIN
+    IF (this.f_fill < 0) THEN RETURN 0 ELSE RETURN BITOR((jr_ishl(this.f_opacity, 24)), (BITAND(this.f_fill, 16777215))) END
+  END jif_N76008;
+  PROCEDURE jif_N76119(): INT32;
+  BEGIN
+    IF (this.f_outline < 0) THEN RETURN 0 ELSE RETURN BITOR((jr_ishl(this.f_outlineAlpha, 24)), (BITAND(this.f_outline, 16777215))) END
+  END jif_N76119;
+  PROCEDURE jif_N76525(): LONGREAL;
+  BEGIN
+    IF (l_length = jr_d(0.0D0)) THEN RETURN 0 ELSE RETURN Math__s_min_2__hID(1, Math__s_max_2__hID(0, ((((jr_d(jr_d(((l_col - l_ax)))) * l_dx) + (jr_d(jr_d(((l_row - l_ay)))) * l_dy))) / l_length))) END
+  END jif_N76525;
+  PROCEDURE jif_N76972(): INT32;
+  BEGIN
+    IF (l_square <= (l_sizeRadius * l_sizeRadius)) THEN RETURN l_inside ELSE RETURN jif_N77009() END
+  END jif_N76972;
+  PROCEDURE jif_N77009(): INT32;
+  BEGIN
+    IF (l_square <= (l_edge * l_edge)) THEN RETURN l_outside ELSE RETURN 0 END
+  END jif_N77009;
+  PROCEDURE jif_N77301(): INT32;
+  BEGIN
+    IF (l_distance <= 0) THEN RETURN l_inside ELSE RETURN jif_N77321() END
+  END jif_N77301;
+  PROCEDURE jif_N77321(): INT32;
+  BEGIN
+    IF (l_distance <= this.f_thickness) THEN RETURN l_outside ELSE RETURN 0 END
+  END jif_N77321;
+BEGIN
+            l_sizeRadius := jif_N74897()
+            l_extent := (jr_d2i(Math__s_ceil_1__hD(l_sizeRadius)) + this.f_thickness)
+            l_minX := Math__s_min_2__hII(l_ax, l_bx)
+            l_minY := Math__s_min_2__hII(l_ay, l_by)
+            l_maxX := Math__s_max_2__hII(l_ax, l_bx)
+            l_maxY := Math__s_max_2__hII(l_ay, l_by)
+            l_left := Math__s_max_2__hII(jm_getClipX_0__h__cGraphics(l_graphics), (l_minX - l_extent))
+            l_top := Math__s_max_2__hII(jm_getClipY_0__h__cGraphics(l_graphics), (l_minY - l_extent))
+            l_right := Math__s_min_2__hII((jm_getClipX_0__h__cGraphics(l_graphics) + jm_getClipWidth_0__h__cGraphics(l_graphics)), ((l_maxX + l_extent) + 1))
+            l_bottom := Math__s_min_2__hII((jm_getClipY_0__h__cGraphics(l_graphics) + jm_getClipHeight_0__h__cGraphics(l_graphics)), ((l_maxY + l_extent) + 1))
+            l_width := (l_right - l_left)
+            l_height := (l_bottom - l_top)
+            IF ((l_width <= 0) OR (l_height <= 0)) THEN
+                RETURN
+            END
+            IF (jr_alen(this.f_pixels) < (l_width * l_height)) THEN
+                this.f_pixels := jr_newIntArray((l_width * l_height))
+            END
+            l_inside := jif_N76008()
+            l_outside := jif_N76119()
+            l_dx := jr_d((l_bx - l_ax))
+            l_dy := jr_d((l_by - l_ay))
+            l_length := ((l_dx * l_dx) + (l_dy * l_dy))
+            l_edge := (l_sizeRadius + jr_d(jr_d(this.f_thickness)))
+            l_index := 0
+            l_row := l_top
+            WHILE (l_row < l_bottom) DO
+                l_col := l_left
+            WHILE (l_col < l_right) DO
+                    IF this.f_rectangle THEN
+                        l_distance := Math__s_max_2__hII(Math__s_max_2__hII((l_minX - l_col), ((l_col - l_maxX) + 1)), Math__s_max_2__hII((l_minY - l_row), ((l_row - l_maxY) + 1)))
+                        this.f_pixels.a[jr_postincI(l_index)] := jif_N77301()
+                    ELSE
+                        l_s := jif_N76525()
+                        l_x_j1 := (jr_d(jr_d((l_col - l_ax))) - (l_s * l_dx))
+                        l_y := (jr_d(jr_d((l_row - l_ay))) - (l_s * l_dy))
+                        l_square := ((l_x_j1 * l_x_j1) + (l_y * l_y))
+                        this.f_pixels.a[jr_postincI(l_index)] := jif_N76972()
+                    END
+                l_col := l_col + 1
+                END
+                l_row := l_row + 1
+            END
+            jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, 0, l_width, l_left, l_top, l_width, l_height, TRUE)
+END m_paintWithOutline_5__pOIIII_rV;
+(*jparams Stroke__m_paintFill_5__pOIIII_rV Graphics,_,_,_,_*)
+PROCEDURE (this: Stroke) m_paintFill_5__pOIIII_rV*(l_graphics: Object; l_ax: INT32; l_ay: INT32; l_bx: INT32; l_by: INT32);
+  VAR
+    l_radius: INT32
+    l_left: INT32
+    l_top: INT32
+    l_right: INT32
+    l_bottom: INT32
+    l_width: INT32
+    l_height: INT32
+  PROCEDURE jif_N77856(): INT32;
+  BEGIN
+    IF this.f_circle THEN RETURN this.f_size ELSE RETURN jr_idiv(((this.f_size + 1)), 2) END
+  END jif_N77856;
+BEGIN
+            IF ((this.f_opacity = 0) OR (this.f_fill < 0)) THEN
+                RETURN
+            END
+            l_radius := jif_N77856()
+            l_left := Math__s_max_2__hII(jm_getClipX_0__h__cGraphics(l_graphics), (Math__s_min_2__hII(l_ax, l_bx) - l_radius))
+            l_top := Math__s_max_2__hII(jm_getClipY_0__h__cGraphics(l_graphics), (Math__s_min_2__hII(l_ay, l_by) - l_radius))
+            l_right := Math__s_min_2__hII((jm_getClipX_0__h__cGraphics(l_graphics) + jm_getClipWidth_0__h__cGraphics(l_graphics)), ((Math__s_max_2__hII(l_ax, l_bx) + l_radius) + 1))
+            l_bottom := Math__s_min_2__hII((jm_getClipY_0__h__cGraphics(l_graphics) + jm_getClipHeight_0__h__cGraphics(l_graphics)), ((Math__s_max_2__hII(l_ay, l_by) + l_radius) + 1))
+            l_width := (l_right - l_left)
+            l_height := (l_bottom - l_top)
+            IF ((l_width <= 0) OR (l_height <= 0)) THEN
+                RETURN
+            END
+            IF (jr_alen(this.f_pixels) < (l_width * l_height)) THEN
+                this.f_pixels := jr_newIntArray((l_width * l_height))
+            END
+            Arrays__s_fill_4__hAIIII(this.f_pixels, 0, (l_width * l_height), 0)
+            Stroke__u_raster_7__hAIIIIIII(this, this.f_pixels, l_left, l_top, l_width, l_height, (l_ax - this.f_x1), (l_ay - this.f_y1))
+            jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, 0, l_width, l_left, l_top, l_width, l_height, TRUE)
+END m_paintFill_5__pOIIII_rV;
+PROCEDURE (this: Stroke) m_raster_7__pAIIIIIII_rV*(l_buffer: JIntArray; l_minX: INT32; l_minY: INT32; l_width: INT32; l_height: INT32; l_originX: INT32; l_originY: INT32);
+  VAR
+    l_ax: INT32
+    l_ay: INT32
+    l_bx: INT32
+    l_by: INT32
+    l_radius: INT32
+    l_left: INT32
+    l_top: INT32
+    l_right: INT32
+    l_bottom: INT32
+    l_color: INT32
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_length: LONGREAL
+    l_extent_j1: LONGREAL
+    l_index: INT32
+    l_t: LONGREAL
+    l_x_j1: LONGREAL
+    l_y: LONGREAL
+    l_col: INT32
+    l_row: INT32
+  PROCEDURE jif_N79277(): INT32;
+  BEGIN
+    IF this.f_circle THEN RETURN l_ax ELSE RETURN (l_originX + this.f_x2) END
+  END jif_N79277;
+  PROCEDURE jif_N79354(): INT32;
+  BEGIN
+    IF this.f_circle THEN RETURN l_ay ELSE RETURN (l_originY + this.f_y2) END
+  END jif_N79354;
+  PROCEDURE jif_N79431(): INT32;
+  BEGIN
+    IF this.f_circle THEN RETURN this.f_size ELSE RETURN jr_idiv(((this.f_size + 1)), 2) END
+  END jif_N79431;
+  PROCEDURE jif_N80246(): LONGREAL;
+  BEGIN
+    IF this.f_circle THEN RETURN this.f_size ELSE RETURN (jr_d(jr_d(this.f_size)) * 0.5D0) END
+  END jif_N80246;
+  PROCEDURE jif_N80425(): LONGREAL;
+  BEGIN
+    IF (l_length = jr_d(0.0D0)) THEN RETURN 0 ELSE RETURN Math__s_max_2__hID(0, Math__s_min_2__hID(1, ((((jr_d(jr_d(((l_col - l_ax)))) * l_dx) + (jr_d(jr_d(((l_row - l_ay)))) * l_dy))) / l_length))) END
+  END jif_N80425;
+BEGIN
+            IF ((this.f_opacity = 0) OR (this.f_fill < 0)) THEN
+                RETURN
+            END
+            l_ax := (l_originX + this.f_x1)
+            l_ay := (l_originY + this.f_y1)
+            l_bx := jif_N79277()
+            l_by := jif_N79354()
+            l_radius := jif_N79431()
+            l_left := Math__s_max_2__hII(l_minX, (Math__s_min_2__hII(l_ax, l_bx) - l_radius))
+            l_top := Math__s_max_2__hII(l_minY, (Math__s_min_2__hII(l_ay, l_by) - l_radius))
+            l_right := Math__s_min_2__hII((l_minX + l_width), ((Math__s_max_2__hII(l_ax, l_bx) + l_radius) + 1))
+            l_bottom := Math__s_min_2__hII((l_minY + l_height), ((Math__s_max_2__hII(l_ay, l_by) + l_radius) + 1))
+            l_color := BITOR((jr_ishl(this.f_opacity, 24)), (BITAND(this.f_fill, 16777215)))
+            l_dx := jr_d((l_bx - l_ax))
+            l_dy := jr_d((l_by - l_ay))
+            l_length := ((l_dx * l_dx) + (l_dy * l_dy))
+            l_extent_j1 := jif_N80246()
+            l_row := l_top
+            WHILE (l_row < l_bottom) DO
+                l_index := (((((l_row - l_minY)) * l_width) + l_left) - l_minX)
+                l_col := l_left
+            WHILE (l_col < l_right) DO
+                    l_t := jif_N80425()
+                    l_x_j1 := (jr_d(jr_d((l_col - l_ax))) - (l_t * l_dx))
+                    l_y := (jr_d(jr_d((l_row - l_ay))) - (l_t * l_dy))
+                    IF (((l_x_j1 * l_x_j1) + (l_y * l_y)) <= (l_extent_j1 * l_extent_j1)) THEN
+                        l_buffer.a[l_index] := GDPrimitiveDrawing__s_over_2__hII(l_color, l_buffer.a[l_index])
+                    END
+                    l_index := l_index + 1
+                l_col := l_col + 1
+                END
+                l_row := l_row + 1
+            END
+END m_raster_7__pAIIIIIII_rV;
+(*jparams Stroke__m_paintXY_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: Stroke) m_paintXY_3__pOII_rV*(l_graphics: Object; l_x_j2: INT32; l_y_j1: INT32);
+  VAR
+    l_ax: INT32
+    l_ay: INT32
+    l_radius: INT32
+    l_i: INT32
+    l_bx: INT32
+    l_by: INT32
+    l_horizontal: BOOLEAN
+    l_first: INT32
+    l_color: INT32
+    l_dx_j1: INT32
+    l_dy_j1: INT32
+    l_index: INT32
+  PROCEDURE jif_N81441(): INT32;
+  BEGIN
+    IF this.f_circle THEN RETURN l_ax ELSE RETURN (l_x_j2 + this.f_x2) END
+  END jif_N81441;
+  PROCEDURE jif_N81488(): INT32;
+  BEGIN
+    IF this.f_circle THEN RETURN l_ay ELSE RETURN (l_y_j1 + this.f_y2) END
+  END jif_N81488;
+  PROCEDURE jif_N81611(): INT32;
+  BEGIN
+    IF this.f_circle THEN RETURN l_ax ELSE RETURN (l_x_j2 + this.f_x2) END
+  END jif_N81611;
+  PROCEDURE jif_N81658(): INT32;
+  BEGIN
+    IF this.f_circle THEN RETURN l_ay ELSE RETURN (l_y_j1 + this.f_y2) END
+  END jif_N81658;
+  PROCEDURE jif_N82659(): INT32;
+  BEGIN
+    IF ((l_index < 0) OR (l_index >= this.f_size)) THEN RETURN this.f_outline ELSE RETURN this.f_fill END
+  END jif_N82659;
+  PROCEDURE jif_N82832(): INT32;
+  BEGIN
+    IF l_horizontal THEN RETURN 0 ELSE RETURN (l_first + l_index) END
+  END jif_N82832;
+  PROCEDURE jif_N82899(): INT32;
+  BEGIN
+    IF l_horizontal THEN RETURN (l_first + l_index) ELSE RETURN 0 END
+  END jif_N82899;
+BEGIN
+            l_ax := (l_x_j2 + this.f_x1)
+            l_ay := (l_y_j1 + this.f_y1)
+            IF (this.f_rectangle OR (this.f_outlineAlpha < 255)) THEN
+                Stroke__u_paintWithOutline_5__hOIIII(this, l_graphics, l_ax, l_ay, jif_N81441(), jif_N81488())
+                RETURN
+            END
+            IF (this.f_opacity < 255) THEN
+                Stroke__u_paintFill_5__hOIIII(this, l_graphics, l_ax, l_ay, jif_N81611(), jif_N81658())
+            END
+            IF this.f_circle THEN
+                IF ((this.f_fill >= 0) & (this.f_opacity = 255)) THEN
+                    jm_setColor_1__hI__cGraphics(l_graphics, BITOR((-16777216), this.f_fill))
+                    jm_fillArc_6__hIIIIII__cGraphics(l_graphics, (l_ax - this.f_size), (l_ay - this.f_size), (2 * this.f_size), (2 * this.f_size), 0, 360)
+                END
+                IF (this.f_outline >= 0) THEN
+                    jm_setColor_1__hI__cGraphics(l_graphics, BITOR((-16777216), this.f_outline))
+                    l_i := 0
+                    WHILE (l_i < this.f_thickness) DO
+                        l_radius := (this.f_size + l_i)
+                        jm_drawArc_6__hIIIIII__cGraphics(l_graphics, (l_ax - l_radius), (l_ay - l_radius), (2 * l_radius), (2 * l_radius), 0, 360)
+                        l_i := l_i + 1
+                    END
+                END
+                RETURN
+            END
+            l_bx := (l_x_j2 + this.f_x2)
+            l_by := (l_y_j1 + this.f_y2)
+            l_horizontal := (Math__s_abs_1__hI((l_bx - l_ax)) >= Math__s_abs_1__hI((l_by - l_ay)))
+            l_first := (-(jr_idiv(this.f_size, 2)))
+            l_index := (-this.f_thickness)
+            LOOP
+                IF ~((l_index < (this.f_size + this.f_thickness))) THEN EXIT END
+                LOOP
+                IF (((l_index >= 0) & (l_index < this.f_size)) & (this.f_opacity < 255)) THEN
+                    EXIT
+                END
+                l_color := jif_N82659()
+                IF (l_color < 0) THEN
+                    EXIT
+                END
+                jm_setColor_1__hI__cGraphics(l_graphics, BITOR((-16777216), l_color))
+                l_dx_j1 := jif_N82832()
+                l_dy_j1 := jif_N82899()
+                jm_drawLine_4__hIIII__cGraphics(l_graphics, (l_ax + l_dx_j1), (l_ay + l_dy_j1), (l_bx + l_dx_j1), (l_by + l_dy_j1))
+                    EXIT
+                END
+                l_index := l_index + 1
+            END
+END m_paintXY_3__pOII_rV;
+
+(*jclass Band extends Animation*)
+(*jouter Band GDPrimitiveDrawing static*)
+TYPE
+  Band* = POINTER TO RECORD (Animation)
+    f_x*: JIntArray
+    f_upper*: JIntArray
+    f_lower*: JIntArray
+    f_fill*: INT32
+    f_outline*: INT32
+    f_thickness*: INT32
+  END
+VAR
+  Band__sinit: BOOLEAN
+PROCEDURE Band__clinit*();
+BEGIN
+    IF Band__sinit THEN RETURN END
+    Band__sinit := TRUE
+    Animation__clinit()
+END Band__clinit;
+PROCEDURE Band__initFields*(this: Band);
+BEGIN
+END Band__initFields;
+PROCEDURE Band__init_4__pAIAIAIO*(this: Band; l_x: JIntArray; l_upper: JIntArray; l_lower: JIntArray; l_painter: Object);
+  PROCEDURE jif_N86994(): INT32;
+  BEGIN
+    IF (jgetf_filled__cGDPrimitiveDrawing(l_painter) & (jgetf_fillOpacity__cGDPrimitiveDrawing(l_painter) > 0)) THEN RETURN jgetf_fill__cGDPrimitiveDrawing(l_painter) ELSE RETURN (-1) END
+  END jif_N86994;
+  PROCEDURE jif_N87089(): INT32;
+  BEGIN
+    IF (jgetf_outlineOpacity__cGDPrimitiveDrawing(l_painter) > 0) THEN RETURN jgetf_outline__cGDPrimitiveDrawing(l_painter) ELSE RETURN (-1) END
+  END jif_N87089;
+BEGIN
+    Animation__init_0__h(this)
+    Band__initFields(this)
+            this.f_x := l_x
+            this.f_upper := l_upper
+            this.f_lower := l_lower
+            this.f_fill := jif_N86994()
+            this.f_outline := jif_N87089()
+            this.f_thickness := jgetf_outlineSize__cGDPrimitiveDrawing(l_painter)
+END Band__init_4__pAIAIAIO;
+PROCEDURE Band__new_4__pAIAIAIO*(l_x: JIntArray; l_upper: JIntArray; l_lower: JIntArray; l_painter: Object): Object;
+  VAR this: Band
+BEGIN
+    Band__clinit()
+    NEW(this)
+    Band__init_4__pAIAIAIO(this, l_x, l_upper, l_lower, l_painter)
+    RETURN this
+END Band__new_4__pAIAIAIO;
+(*jparams Band__m_paintXY_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: Band) m_paintXY_3__pOII_rV*(l_graphics: Object; l_left: INT32; l_top: INT32);
+  VAR
+    l_min: INT32
+    l_max: INT32
+    l_start: INT32
+    l_width: INT32
+    l_end: INT32
+    l_fraction: LONGREAL
+    l_a: INT32
+    l_b: INT32
+    l_column: INT32
+    l_i: INT32
+    l_last: INT32
+    l_offset: INT32
+BEGIN
+            IF (this.f_fill >= 0) THEN
+                jm_setColor_1__hI__cGraphics(l_graphics, BITOR((-16777216), this.f_fill))
+                l_min := (jm_getClipX_0__h__cGraphics(l_graphics) - l_left)
+                l_max := (l_min + jm_getClipWidth_0__h__cGraphics(l_graphics))
+                l_i := 1
+                WHILE (l_i < jr_alen(this.f_x)) DO
+                    l_start := this.f_x.a[(l_i - 1)]
+                    l_width := (this.f_x.a[l_i] - l_start)
+                    l_end := Math__s_min_2__hII(l_max, this.f_x.a[l_i])
+                    l_column := Math__s_max_2__hII(l_min, l_start)
+                WHILE (l_column < l_end) DO
+                        l_fraction := (jr_d(jr_d(((l_column - l_start)))) / jr_d(l_width))
+                        l_a := (this.f_upper.a[(l_i - 1)] + jr_l2i(Math__s_round_1__hD((l_fraction * jr_d(jr_d(((this.f_upper.a[l_i] - this.f_upper.a[(l_i - 1)]))))))))
+                        l_b := (this.f_lower.a[(l_i - 1)] + jr_l2i(Math__s_round_1__hD((l_fraction * jr_d(jr_d(((this.f_lower.a[l_i] - this.f_lower.a[(l_i - 1)]))))))))
+                        jm_drawLine_4__hIIII__cGraphics(l_graphics, (l_left + l_column), (l_top + l_a), (l_left + l_column), (l_top + l_b))
+                    l_column := l_column + 1
+                    END
+                    l_i := l_i + 1
+                END
+            END
+            IF (this.f_outline < 0) THEN
+                RETURN
+            END
+            jm_setColor_1__hI__cGraphics(l_graphics, BITOR((-16777216), this.f_outline))
+            l_offset := 0
+            WHILE (l_offset < this.f_thickness) DO
+                l_i := 1
+            WHILE (l_i < jr_alen(this.f_x)) DO
+                    jm_drawLine_4__hIIII__cGraphics(l_graphics, (l_left + this.f_x.a[(l_i - 1)]), ((l_top + this.f_upper.a[(l_i - 1)]) - l_offset), (l_left + this.f_x.a[l_i]), ((l_top + this.f_upper.a[l_i]) - l_offset))
+                    jm_drawLine_4__hIIII__cGraphics(l_graphics, (l_left + this.f_x.a[(l_i - 1)]), ((l_top + this.f_lower.a[(l_i - 1)]) + l_offset), (l_left + this.f_x.a[l_i]), ((l_top + this.f_lower.a[l_i]) + l_offset))
+                l_i := l_i + 1
+                END
+                l_last := (jr_alen(this.f_x) - 1)
+                jm_drawLine_4__hIIII__cGraphics(l_graphics, ((l_left + this.f_x.a[l_last]) + l_offset), (l_top + this.f_upper.a[l_last]), ((l_left + this.f_x.a[l_last]) + l_offset), (l_top + this.f_lower.a[l_last]))
+                l_offset := l_offset + 1
+            END
+END m_paintXY_3__pOII_rV;
+

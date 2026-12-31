@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.resource*)
+
+(*jclass GDFontResource extends GDResource*)
+TYPE
+  GDFontResource* = POINTER TO RECORD (GDResource)
+  END
+VAR
+  GDFontResource__sinit: BOOLEAN
+PROCEDURE GDFontResource__clinit*();
+BEGIN
+    IF GDFontResource__sinit THEN RETURN END
+    GDFontResource__sinit := TRUE
+    GDResource__clinit()
+END GDFontResource__clinit;
+PROCEDURE GDFontResource__initFields*(this: GDFontResource);
+BEGIN
+END GDFontResource__initFields;
+PROCEDURE GDFontResource__init_2__pTO*(this: GDFontResource; l_kind: Object; l_jsonObject: Object);
+BEGIN
+        GDResource__init_2__hTO(this, l_kind, l_jsonObject)
+        GDFontResource__initFields(this)
+END GDFontResource__init_2__pTO;
+PROCEDURE GDFontResource__new_2__pTO*(l_kind: Object; l_jsonObject: Object): Object;
+  VAR this: GDFontResource
+BEGIN
+    GDFontResource__clinit()
+    NEW(this)
+    GDFontResource__init_2__pTO(this, l_kind, l_jsonObject)
+    RETURN this
+END GDFontResource__new_2__pTO;
+

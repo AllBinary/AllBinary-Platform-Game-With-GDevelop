@@ -29,6 +29,17 @@ pub struct GDRtsSelection {
     pub additive: bool,
     pub subtractive: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDRtsSelection
+impl crate::java::lang::JavaCycles::JavaTrace for GDRtsSelection {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.selected, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.preview, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.selected);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.preview);
+    }
+}
 
 
 impl GDRtsSelection {
@@ -53,7 +64,7 @@ impl GDRtsSelection {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 

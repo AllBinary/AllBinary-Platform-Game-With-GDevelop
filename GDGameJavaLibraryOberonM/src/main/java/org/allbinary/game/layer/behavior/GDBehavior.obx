@@ -1,0 +1,38 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.behavior*)
+
+(*jclass GDBehavior extends Object*)
+TYPE
+  GDBehavior* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDBehavior__sinit: BOOLEAN
+PROCEDURE GDBehavior__clinit*();
+BEGIN
+    IF GDBehavior__sinit THEN RETURN END
+    GDBehavior__sinit := TRUE
+    Object__clinit()
+END GDBehavior__clinit;
+PROCEDURE GDBehavior__initFields*(this: GDBehavior);
+BEGIN
+END GDBehavior__initFields;
+PROCEDURE GDBehavior__init_0__p*(this: GDBehavior);
+BEGIN
+    Object__init_0__h(this)
+    GDBehavior__initFields(this)
+END GDBehavior__init_0__p;
+PROCEDURE GDBehavior__new_0__p*(): Object;
+  VAR this: GDBehavior
+BEGIN
+    GDBehavior__clinit()
+    NEW(this)
+    GDBehavior__init_0__p(this)
+    RETURN this
+END GDBehavior__new_0__p;
+(*jparams GDBehavior__m_process_3__pOIO_rZ BasicArrayList,_,Graphics*)
+PROCEDURE (this: GDBehavior) m_process_3__pOIO_rZ*(l_gameLayerList: Object; l_index: INT32; l_graphics: Object): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_process_3__pOIO_rZ;
+

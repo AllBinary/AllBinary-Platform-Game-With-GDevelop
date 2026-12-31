@@ -1,0 +1,442 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDLightMap extends Object*)
+TYPE
+  GDLightMap* = POINTER TO RECORD (Object)
+    f_lights*: Object
+    f_obstacles*: Object
+    f_pixels*: JIntArray
+    f_colors*: JIntArray
+    f_width*: INT32
+    f_height*: INT32
+    f_ambient*: INT32
+    f_ready*: BOOLEAN
+  END
+VAR
+  GDLightMap__sinit: BOOLEAN
+  GDLightMap__sv_NONE*: Object
+  GDLightMap__sv_RAYS*: INT32
+  GDLightMap__sv_ANGLE*: LONGREAL
+PROCEDURE GDLightMap__sget_NONE*(): Object; BEGIN GDLightMap__clinit(); RETURN GDLightMap__sv_NONE END GDLightMap__sget_NONE;
+PROCEDURE GDLightMap__sset_NONE*(v: Object): Object; BEGIN GDLightMap__clinit(); GDLightMap__sv_NONE := v; RETURN v END GDLightMap__sset_NONE;
+PROCEDURE GDLightMap__sget_RAYS*(): INT32; BEGIN GDLightMap__clinit(); RETURN GDLightMap__sv_RAYS END GDLightMap__sget_RAYS;
+PROCEDURE GDLightMap__sset_RAYS*(v: INT32): INT32; BEGIN GDLightMap__clinit(); GDLightMap__sv_RAYS := v; RETURN v END GDLightMap__sset_RAYS;
+PROCEDURE GDLightMap__sget_ANGLE*(): LONGREAL; BEGIN GDLightMap__clinit(); RETURN GDLightMap__sv_ANGLE END GDLightMap__sget_ANGLE;
+PROCEDURE GDLightMap__sset_ANGLE*(v: LONGREAL): LONGREAL; BEGIN GDLightMap__clinit(); GDLightMap__sv_ANGLE := v; RETURN v END GDLightMap__sset_ANGLE;
+PROCEDURE GDLightMap__clinit*();
+BEGIN
+    IF GDLightMap__sinit THEN RETURN END
+    GDLightMap__sinit := TRUE
+    Object__clinit()
+    GDLightMap__sv_NONE := GDLightMap__new_0__h()
+    GDLightMap__sv_RAYS := 1024
+    GDLightMap__sv_ANGLE := ((jr_d(2.0D0) * Math__sget_PI()) / jr_d(jr_d(GDLightMap__sget_RAYS())))
+END GDLightMap__clinit;
+PROCEDURE GDLightMap__initFields*(this: GDLightMap);
+BEGIN
+    this.f_lights := ArrayList__new_0__h()
+    this.f_obstacles := ArrayList__new_0__h()
+    this.f_pixels := jr_newIntArray(0)
+    this.f_colors := jr_newIntArray(0)
+END GDLightMap__initFields;
+PROCEDURE GDLightMap__init_0__p*(this: GDLightMap);
+BEGIN
+    Object__init_0__h(this)
+    GDLightMap__initFields(this)
+END GDLightMap__init_0__p;
+PROCEDURE GDLightMap__new_0__p*(): Object;
+  VAR this: GDLightMap
+BEGIN
+    GDLightMap__clinit()
+    NEW(this)
+    GDLightMap__init_0__p(this)
+    RETURN this
+END GDLightMap__new_0__p;
+PROCEDURE (this: GDLightMap) m_reset_0__p_rV*();
+BEGIN
+        this.f_ready := FALSE
+        jm_clear_0__h__cArrayList(this.f_lights)
+        jm_clear_0__h__cArrayList(this.f_obstacles)
+        this.f_width := 0
+END m_reset_0__p_rV;
+PROCEDURE (this: GDLightMap) m_initialized_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN (this.f_width > 0)
+    RETURN FALSE
+END m_initialized_0__p_rZ;
+PROCEDURE (this: GDLightMap) m_begin_5__pIIIII_rV*(l_width_j1: INT32; l_height_j1: INT32; l_red: INT32; l_green: INT32; l_blue: INT32);
+BEGIN
+        this.f_width := l_width_j1
+        this.f_height := l_height_j1
+        this.f_ambient := BITOR(BITOR((jr_ishl(l_red, 16)), (jr_ishl(l_green, 8))), l_blue)
+        this.f_pixels := jr_newIntArray((l_width_j1 * l_height_j1))
+        this.f_colors := jr_newIntArray((l_width_j1 * l_height_j1))
+END m_begin_5__pIIIII_rV;
+(*jparams GDLightMap__m_addLight_6__pOIIIIT_rV BasicArrayList,_,_,_,_,String*)
+PROCEDURE (this: GDLightMap) m_addLight_6__pOIIIIT_rV*(l_layers: Object; l_radius: INT32; l_red: INT32; l_green: INT32; l_blue: INT32; l_texture: Object);
+  VAR
+    l_layer: Object
+    l_i: INT32
+BEGIN
+        l_i := 0
+        WHILE (l_i < jm_size_0__h__cBasicArrayList(l_layers)) DO
+            l_layer := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_layers, l_i))
+            IF jm_isEmpty_0__h__cArrayList(this.f_lights) THEN
+                jgetf_lightMap__cGDGameLayer(l_layer) := this
+            END
+            jm_add_1__hO__cArrayList(this.f_lights, Light__new_6__hOIIIIT(l_layer, l_radius, l_red, l_green, l_blue, l_texture))
+            l_i := l_i + 1
+        END
+END m_addLight_6__pOIIIIT_rV;
+(*jparams GDLightMap__m_addObstacle_4__pODDAD_rV BasicArrayList,_,_,_*)
+PROCEDURE (this: GDLightMap) m_addObstacle_4__pODDAD_rV*(l_layers: Object; l_width_j2: LONGREAL; l_height_j2: LONGREAL; l_points: JDoubleArray);
+  VAR
+    l_i: INT32
+BEGIN
+        l_i := 0
+        WHILE (l_i < jm_size_0__h__cBasicArrayList(l_layers)) DO
+            jm_add_1__hO__cArrayList(this.f_obstacles, GDLightMap_Obstacle__new_4__hODDAD(jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_layers, l_i)), l_width_j2, l_height_j2, l_points))
+            l_i := l_i + 1
+        END
+END m_addObstacle_4__pODDAD_rV;
+PROCEDURE (this: GDLightMap) m_finish_0__p_rV*();
+BEGIN
+        this.f_ready := TRUE
+END m_finish_0__p_rV;
+(*jparams GDLightMap__m_paint_1__pO_rV Graphics*)
+PROCEDURE (this: GDLightMap) m_paint_1__pO_rV*(l_graphics: Object);
+  VAR
+    l_obstacle: Object
+    l_radius: INT32
+    l_cx: INT32
+    l_cy: INT32
+    l_angle: INT32
+    l_cos: LONGREAL
+    l_sin: LONGREAL
+    l_right: INT32
+    l_bottom: INT32
+    l_left: INT32
+    l_dy_j1: INT32
+    l_index: INT32
+    l_sample: INT32
+    l_dx_j1: INT32
+    l_rgb: INT32
+    l_u: INT32
+    l_v: INT32
+    l_old: INT32
+    l_x: INT32
+    l_y: INT32
+    l_light: Object
+    l_pixel: INT32
+    l_color: INT32
+    jfi_N88131: INT32
+    jfit_N88131: Object
+    jfi_N88203: INT32
+    jfit_N88203: Object
+    jfi_N88394: INT32
+    jfit_N88394: Object
+  PROCEDURE jif_N88675(): INT32;
+  BEGIN
+    IF jgetf_textured__cLight(l_light) THEN RETURN jm_Angle_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(jgetf_layer__cLight(l_light))) ELSE RETURN 0 END
+  END jif_N88675;
+BEGIN
+        IF (((~this.f_ready) OR (this.f_width = 0)) OR (~jm_readFrame_4__hOAIII__cGDCameraProjection(GDCameraProjection__s_getInstance_0__h(), l_graphics, this.f_pixels, this.f_width, this.f_height))) THEN
+            RETURN
+        END
+        Arrays__s_fill_2__hAII(this.f_colors, this.f_ambient)
+        jfit_N88131 := jm_iterator_0__h(this.f_obstacles)
+        jfi_N88131 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N88131) THEN EXIT END
+            l_obstacle := jm_next_0__h__cIterator(jfit_N88131)
+            jm_update_0__h__cGDLightMap_Obstacle(l_obstacle)
+        END
+        jfit_N88203 := jm_iterator_0__h(this.f_lights)
+        jfi_N88203 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N88203) THEN EXIT END
+            LOOP
+                l_light := jm_next_0__h__cIterator(jfit_N88203)
+            IF ((~jm_isVisible_0__h__cGDGameLayer(jgetf_layer__cLight(l_light))) OR (~jgetf_sceneLayerVisible__cGDGameLayer(jgetf_layer__cLight(l_light)))) THEN
+                EXIT
+            END
+            l_radius := jgetf_radius__cLight(l_light)
+            Arrays__s_fill_2__hADI(jgetf_reach__cLight(l_light), (l_radius * l_radius))
+            jfit_N88394 := jm_iterator_0__h(this.f_obstacles)
+            jfi_N88394 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N88394) THEN EXIT END
+                l_obstacle := jm_next_0__h__cIterator(jfit_N88394)
+                IF (jm_isVisible_0__h__cGDGameLayer(jgetf_layer__cGDLightMap_Obstacle(l_obstacle)) & jgetf_sceneLayerVisible__cGDGameLayer(jgetf_layer__cGDLightMap_Obstacle(l_obstacle))) THEN
+                    jm_shadow_1__hAD__cLight(l_light, jgetf_world__cGDLightMap_Obstacle(l_obstacle))
+                END
+            END
+            l_cx := jm_getXP_0__h__cGDGameLayer(jgetf_layer__cLight(l_light))
+            l_cy := jm_getYP_0__h__cGDGameLayer(jgetf_layer__cLight(l_light))
+            l_angle := jif_N88675()
+            l_cos := Math__s_cos_1__hD(Math__s_toRadians_1__hI(l_angle))
+            l_sin := Math__s_sin_1__hD(Math__s_toRadians_1__hI(l_angle))
+            l_right := Math__s_min_2__hII((l_cx + l_radius), this.f_width)
+            l_bottom := Math__s_min_2__hII((l_cy + l_radius), this.f_height)
+            l_left := Math__s_max_2__hII(0, (l_cx - l_radius))
+            l_y := Math__s_max_2__hII(0, (l_cy - l_radius))
+            WHILE (l_y < l_bottom) DO
+                l_dy_j1 := (l_y - l_cy)
+                l_index := ((l_y * this.f_width) + l_left)
+                l_sample := (((((((l_dy_j1 + l_radius)) * l_radius) * 2) + l_left) - l_cx) + l_radius)
+                l_x := l_left
+            LOOP
+                    IF ~((l_x < l_right)) THEN EXIT END
+                    LOOP
+                    l_dx_j1 := (l_x - l_cx)
+                    
+                    IF (l_angle = 0) THEN
+                        l_rgb := jr_elemIntArray(jgetf_tint__cLight(l_light), l_sample)
+                    ELSE
+                        l_u := (l_radius + jr_l2i(Math__s_round_1__hD(((jr_d(jr_d(l_dx_j1)) * l_cos) + (jr_d(jr_d(l_dy_j1)) * l_sin)))))
+                        l_v := (l_radius + jr_l2i(Math__s_round_1__hD(((jr_d(jr_d(l_dy_j1)) * l_cos) - (jr_d(jr_d(l_dx_j1)) * l_sin)))))
+                        IF ((((l_u < 0) OR (l_v < 0)) OR (l_u >= (l_radius * 2))) OR (l_v >= (l_radius * 2))) THEN
+                            EXIT
+                        END
+                        l_rgb := jr_elemIntArray(jgetf_tint__cLight(l_light), (((l_v * l_radius) * 2) + l_u))
+                    END
+                    IF ((l_rgb = 0) OR (jr_d(((l_dx_j1 * l_dx_j1) + (l_dy_j1 * l_dy_j1))) > jr_elemDoubleArray(jgetf_reach__cLight(l_light), jr_elemIntArray(jgetf_ray__cLight(l_light), l_sample)))) THEN
+                        EXIT
+                    END
+                    l_old := this.f_colors.a[l_index]
+                    this.f_colors.a[l_index] := BITOR(BITOR((jr_ishl(Math__s_min_2__hII(255, ((jr_ishr(l_old, 16)) + (jr_ishr(l_rgb, 16)))), 16)), (jr_ishl(Math__s_min_2__hII(255, ((BITAND((jr_ishr(l_old, 8)), 255)) + (BITAND((jr_ishr(l_rgb, 8)), 255)))), 8))), Math__s_min_2__hII(255, ((BITAND(l_old, 255)) + (BITAND(l_rgb, 255)))))
+                        EXIT
+                    END
+                l_x := l_x + 1
+                l_index := l_index + 1
+                l_sample := l_sample + 1
+                END
+                l_y := l_y + 1
+            END
+                EXIT
+            END
+        END
+        l_index := 0
+        WHILE (l_index < jr_alen(this.f_pixels)) DO
+            l_pixel := this.f_pixels.a[l_index]
+            l_color := this.f_colors.a[l_index]
+            this.f_pixels.a[l_index] := BITOR(BITOR(BITOR((-16777216), (jr_ishl((jr_idiv(((BITAND(jr_ishr(l_pixel, 16), 255)) * (jr_ishr(l_color, 16))), 255)), 16))), (jr_ishl((jr_idiv(((BITAND(jr_ishr(l_pixel, 8), 255)) * (BITAND(jr_ishr(l_color, 8), 255))), 255)), 8))), jr_idiv(((BITAND(l_pixel, 255)) * (BITAND(l_color, 255))), 255))
+            l_index := l_index + 1
+        END
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, 0, this.f_width, 0, 0, this.f_width, this.f_height, FALSE)
+END m_paint_1__pO_rV;
+
+(*jclass Light extends Object*)
+(*jouter Light GDLightMap static*)
+TYPE
+  Light* = POINTER TO RECORD (Object)
+    f_layer*: Object
+    f_textured*: BOOLEAN
+    f_radius*: INT32
+    f_tint*: JIntArray
+    f_ray*: JIntArray
+    f_reach*: JDoubleArray
+    f_dx*: JDoubleArray
+    f_dy*: JDoubleArray
+  END
+VAR
+  Light__sinit: BOOLEAN
+PROCEDURE Light__clinit*();
+BEGIN
+    IF Light__sinit THEN RETURN END
+    Light__sinit := TRUE
+    Object__clinit()
+END Light__clinit;
+PROCEDURE Light__initFields*(this: Light);
+BEGIN
+    this.f_reach := jr_newDoubleArray(GDLightMap__sget_RAYS())
+    this.f_dx := jr_newDoubleArray(GDLightMap__sget_RAYS())
+    this.f_dy := jr_newDoubleArray(GDLightMap__sget_RAYS())
+END Light__initFields;
+PROCEDURE Light__init_6__pOIIIIT*(this: Light; l_layer: Object; l_radius: INT32; l_red: INT32; l_green: INT32; l_blue: INT32; l_texture: Object);
+  VAR
+    l_side: INT32
+    l_width_j1: INT32
+    l_height_j1: INT32
+    l_source: JIntArray
+    l_image: Object
+    l_i: INT32
+    l_index: INT32
+    l_distance: LONGREAL
+    l_angle_j1: LONGREAL
+    l_pixel: INT32
+    l_strength: LONGREAL
+    l_x: INT32
+    l_y: INT32
+BEGIN
+    Object__init_0__h(this)
+    Light__initFields(this)
+            this.f_layer := l_layer
+            this.f_textured := (~jm_isEmpty_0__h__cString(l_texture))
+            this.f_radius := l_radius
+            l_side := (l_radius * 2)
+            this.f_tint := jr_newIntArray((l_side * l_side))
+            this.f_ray := jr_newIntArray((l_side * l_side))
+            l_width_j1 := 1
+            l_height_j1 := 1
+            l_source := jr_putInt(jr_newIntArray(1), 0, (-1))
+            IF (~jm_isEmpty_0__h__cString(l_texture)) THEN
+                l_image := GDWorldImage__s_load_1__hT(l_texture)
+                l_width_j1 := jm_getWidth_0__h__cImage(l_image)
+                l_height_j1 := jm_getHeight_0__h__cImage(l_image)
+                l_source := jr_newIntArray((l_width_j1 * l_height_j1))
+                jm_getRGB_7__hAIIIIIII__cImage(l_image, l_source, 0, l_width_j1, 0, 0, l_width_j1, l_height_j1)
+            END
+            l_i := 0
+            WHILE (l_i < GDLightMap__sget_RAYS()) DO
+                this.f_dx.a[l_i] := Math__s_cos_1__hD((jr_d(jr_d(l_i)) * GDLightMap__sget_ANGLE()))
+                this.f_dy.a[l_i] := Math__s_sin_1__hD((jr_d(jr_d(l_i)) * GDLightMap__sget_ANGLE()))
+                l_i := l_i + 1
+            END
+            l_y := 0
+            WHILE (l_y < l_side) DO
+                l_x := 0
+            LOOP
+                    IF ~((l_x < l_side)) THEN EXIT END
+                    LOOP
+                    l_index := ((l_y * l_side) + l_x)
+                    l_distance := Math__s_hypot_2__hII((l_x - l_radius), (l_y - l_radius))
+                    IF (l_distance >= jr_d(jr_d(l_radius))) THEN
+                        EXIT
+                    END
+                    l_angle_j1 := Math__s_atan2_2__hII((l_y - l_radius), (l_x - l_radius))
+                    this.f_ray.a[l_index] := jr_i16((BITAND(jr_l2i(Math__s_round_1__hD((l_angle_j1 / GDLightMap__sget_ANGLE()))), ((GDLightMap__sget_RAYS() - 1)))))
+                    l_pixel := l_source.a[(((jr_idiv((l_y * l_height_j1), l_side)) * l_width_j1) + jr_idiv((l_x * l_width_j1), l_side))]
+                    l_strength := (((((jr_d(1.0D0) - (l_distance / jr_d(jr_d(l_radius))))) * jr_d(jr_d((jr_iushr(l_pixel, 24))))) * jr_d(jr_d((BITAND(l_pixel, 255))))) / 65025.0D0)
+                    this.f_tint.a[l_index] := BITOR(BITOR((jr_ishl(jr_d2i(((jr_d(jr_d(l_red)) * l_strength))), 16)), (jr_ishl(jr_d2i(((jr_d(jr_d(l_green)) * l_strength))), 8))), jr_d2i(((jr_d(jr_d(l_blue)) * l_strength))))
+                        EXIT
+                    END
+                l_x := l_x + 1
+                END
+                l_y := l_y + 1
+            END
+END Light__init_6__pOIIIIT;
+PROCEDURE Light__new_6__pOIIIIT*(l_layer: Object; l_radius: INT32; l_red: INT32; l_green: INT32; l_blue: INT32; l_texture: Object): Object;
+  VAR this: Light
+BEGIN
+    Light__clinit()
+    NEW(this)
+    Light__init_6__pOIIIIT(this, l_layer, l_radius, l_red, l_green, l_blue, l_texture)
+    RETURN this
+END Light__new_6__pOIIIIT;
+PROCEDURE (this: Light) m_shadow_1__pAD_rV*(l_points: JDoubleArray);
+  VAR
+    l_x: INT32
+    l_y: INT32
+    l_j: INT32
+    l_ax: LONGREAL
+    l_ay: LONGREAL
+    l_ex: LONGREAL
+    l_ey: LONGREAL
+    l_cross: LONGREAL
+    l_determinant: LONGREAL
+    l_distance: LONGREAL
+    l_position: LONGREAL
+    l_rayIndex: INT32
+    l_i: INT32
+BEGIN
+            l_x := jm_getXP_0__h__cGDGameLayer(this.f_layer)
+            l_y := jm_getYP_0__h__cGDGameLayer(this.f_layer)
+            l_i := 0
+            WHILE (l_i < jr_alen(l_points)) DO
+                l_j := jr_irem(((l_i + 2)), jr_alen(l_points))
+                l_ax := (l_points.a[l_i] - jr_d(jr_d(l_x)))
+                l_ay := (l_points.a[(l_i + 1)] - jr_d(jr_d(l_y)))
+                l_ex := (l_points.a[l_j] - l_points.a[l_i])
+                l_ey := (l_points.a[(l_j + 1)] - l_points.a[(l_i + 1)])
+                l_cross := ((l_ax * l_ey) - (l_ay * l_ex))
+                l_rayIndex := 0
+            LOOP
+                    IF ~((l_rayIndex < GDLightMap__sget_RAYS())) THEN EXIT END
+                    LOOP
+                    l_determinant := ((this.f_dx.a[l_rayIndex] * l_ey) - (this.f_dy.a[l_rayIndex] * l_ex))
+                    IF (Math__s_abs_1__hD(l_determinant) < 0.000001D0) THEN
+                        EXIT
+                    END
+                    l_distance := (l_cross / l_determinant)
+                    IF ((l_distance < jr_d(0.0D0)) OR ((l_distance * l_distance) >= this.f_reach.a[l_rayIndex])) THEN
+                        EXIT
+                    END
+                    l_position := ((((l_ax * this.f_dy.a[l_rayIndex]) - (l_ay * this.f_dx.a[l_rayIndex]))) / l_determinant)
+                    IF ((l_position >= jr_d(0.0D0)) & (l_position <= jr_d(1.0D0))) THEN
+                        this.f_reach.a[l_rayIndex] := (l_distance * l_distance)
+                    END
+                        EXIT
+                    END
+                l_rayIndex := l_rayIndex + 1
+                END
+                l_i := (l_i + 2)
+            END
+END m_shadow_1__pAD_rV;
+
+(*jclass GDLightMap_Obstacle extends Object*)
+(*jouter GDLightMap_Obstacle GDLightMap static*)
+TYPE
+  GDLightMap_Obstacle* = POINTER TO RECORD (Object)
+    f_layer*: Object
+    f_vertices*: JDoubleArray
+    f_world*: JDoubleArray
+    f_width*: LONGREAL
+    f_height*: LONGREAL
+  END
+VAR
+  GDLightMap_Obstacle__sinit: BOOLEAN
+PROCEDURE GDLightMap_Obstacle__clinit*();
+BEGIN
+    IF GDLightMap_Obstacle__sinit THEN RETURN END
+    GDLightMap_Obstacle__sinit := TRUE
+    Object__clinit()
+END GDLightMap_Obstacle__clinit;
+PROCEDURE GDLightMap_Obstacle__initFields*(this: GDLightMap_Obstacle);
+BEGIN
+END GDLightMap_Obstacle__initFields;
+PROCEDURE GDLightMap_Obstacle__init_4__pODDAD*(this: GDLightMap_Obstacle; l_layer: Object; l_width_j2: LONGREAL; l_height_j2: LONGREAL; l_vertices: JDoubleArray);
+BEGIN
+    Object__init_0__h(this)
+    GDLightMap_Obstacle__initFields(this)
+            this.f_layer := l_layer
+            this.f_width := l_width_j2
+            this.f_height := l_height_j2
+            this.f_vertices := l_vertices
+            this.f_world := jr_newDoubleArray(jr_alen(l_vertices))
+END GDLightMap_Obstacle__init_4__pODDAD;
+PROCEDURE GDLightMap_Obstacle__new_4__pODDAD*(l_layer: Object; l_width_j2: LONGREAL; l_height_j2: LONGREAL; l_vertices: JDoubleArray): Object;
+  VAR this: GDLightMap_Obstacle
+BEGIN
+    GDLightMap_Obstacle__clinit()
+    NEW(this)
+    GDLightMap_Obstacle__init_4__pODDAD(this, l_layer, l_width_j2, l_height_j2, l_vertices)
+    RETURN this
+END GDLightMap_Obstacle__new_4__pODDAD;
+PROCEDURE (this: GDLightMap_Obstacle) m_update_0__p_rV*();
+  VAR
+    l_angle_j1: LONGREAL
+    l_cos: LONGREAL
+    l_sin: LONGREAL
+    l_w: INT32
+    l_h: INT32
+    l_x_j1: LONGREAL
+    l_y_j1: LONGREAL
+    l_i: INT32
+BEGIN
+            l_angle_j1 := Math__s_toRadians_1__hI(jm_Angle_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(this.f_layer)))
+            l_cos := Math__s_cos_1__hD(l_angle_j1)
+            l_sin := Math__s_sin_1__hD(l_angle_j1)
+            l_w := jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(this.f_layer))
+            l_h := jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(this.f_layer))
+            l_i := 0
+            WHILE (l_i < jr_alen(this.f_vertices)) DO
+                l_x_j1 := ((((this.f_vertices.a[l_i] / this.f_width) - 0.5D0)) * jr_d(l_w))
+                l_y_j1 := ((((this.f_vertices.a[(l_i + 1)] / this.f_height) - 0.5D0)) * jr_d(l_h))
+                this.f_world.a[l_i] := (((jr_d(jr_d(jm_getXP_0__h__cGDGameLayer(this.f_layer))) + (jr_d(jr_d(l_w)) * 0.5D0)) + (l_cos * l_x_j1)) - (l_sin * l_y_j1))
+                this.f_world.a[(l_i + 1)] := (((jr_d(jr_d(jm_getYP_0__h__cGDGameLayer(this.f_layer))) + (jr_d(jr_d(l_h)) * 0.5D0)) + (l_sin * l_x_j1)) + (l_cos * l_y_j1))
+                l_i := (l_i + 2)
+            END
+END m_update_0__p_rV;
+

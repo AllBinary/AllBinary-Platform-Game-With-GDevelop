@@ -1,0 +1,57 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event.builtin*)
+
+(*jclass GDCommentEvent extends GDEvent*)
+TYPE
+  GDCommentEvent* = POINTER TO RECORD (GDEvent)
+    f_r*: INT32
+    f_g*: INT32
+    f_b*: INT32
+    f_textR*: INT32
+    f_textG*: INT32
+    f_textB*: INT32
+    f_comment1*: Object
+    f_comment2*: Object
+  END
+VAR
+  GDCommentEvent__sinit: BOOLEAN
+PROCEDURE GDCommentEvent__clinit*();
+BEGIN
+    IF GDCommentEvent__sinit THEN RETURN END
+    GDCommentEvent__sinit := TRUE
+    GDEvent__clinit()
+END GDCommentEvent__clinit;
+PROCEDURE GDCommentEvent__initFields*(this: GDCommentEvent);
+BEGIN
+END GDCommentEvent__initFields;
+PROCEDURE GDCommentEvent__init_2__pTO*(this: GDCommentEvent; l_type: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_colorJSONObject: Object
+BEGIN
+        GDEvent__init_2__hTO(this, l_type, l_jsonObject)
+        GDCommentEvent__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        l_colorJSONObject := jm_getJSONObject_1__hT__cJSONObject(l_jsonObject, jgetf_COLOR__cGDProjectStrings(l_gdProjectStrings))
+        this.f_r := jm_getInt_1__hT__cJSONObject(l_colorJSONObject, jgetf_R__cGDProjectStrings(l_gdProjectStrings))
+        this.f_g := jm_getInt_1__hT__cJSONObject(l_colorJSONObject, jgetf_G__cGDProjectStrings(l_gdProjectStrings))
+        this.f_b := jm_getInt_1__hT__cJSONObject(l_colorJSONObject, jgetf_B__cGDProjectStrings(l_gdProjectStrings))
+        this.f_textR := jm_getInt_1__hT__cJSONObject(l_colorJSONObject, jgetf_TEXT_R__cGDProjectStrings(l_gdProjectStrings))
+        this.f_textG := jm_getInt_1__hT__cJSONObject(l_colorJSONObject, jgetf_TEXT_G__cGDProjectStrings(l_gdProjectStrings))
+        this.f_textB := jm_getInt_1__hT__cJSONObject(l_colorJSONObject, jgetf_TEXT_B__cGDProjectStrings(l_gdProjectStrings))
+        this.f_comment1 := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_COMMENT__cGDProjectStrings(l_gdProjectStrings))
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_COMMENT2__cGDProjectStrings(l_gdProjectStrings)) THEN
+            this.f_comment2 := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_COMMENT2__cGDProjectStrings(l_gdProjectStrings))
+        ELSE
+            this.f_comment2 := jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+        END
+END GDCommentEvent__init_2__pTO;
+PROCEDURE GDCommentEvent__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDCommentEvent
+BEGIN
+    GDCommentEvent__clinit()
+    NEW(this)
+    GDCommentEvent__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDCommentEvent__new_2__pTO;
+

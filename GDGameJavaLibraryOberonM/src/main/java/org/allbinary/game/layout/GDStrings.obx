@@ -1,0 +1,48 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDStrings extends Object*)
+TYPE
+  GDStrings* = POINTER TO RECORD (Object)
+    f_CANVAS_NEW*: Object
+    f_SCENE_NEW*: Object
+    f_LONG_RUNNING_WHILE_LOOP*: Object
+  END
+VAR
+  GDStrings__sinit: BOOLEAN
+  GDStrings__sv_instance*: Object
+PROCEDURE GDStrings__sget_instance*(): Object; BEGIN GDStrings__clinit(); RETURN GDStrings__sv_instance END GDStrings__sget_instance;
+PROCEDURE GDStrings__sset_instance*(v: Object): Object; BEGIN GDStrings__clinit(); GDStrings__sv_instance := v; RETURN v END GDStrings__sset_instance;
+PROCEDURE GDStrings__clinit*();
+BEGIN
+    IF GDStrings__sinit THEN RETURN END
+    GDStrings__sinit := TRUE
+    Object__clinit()
+    GDStrings__sv_instance := GDStrings__new_0__h()
+END GDStrings__clinit;
+PROCEDURE GDStrings__initFields*(this: GDStrings);
+BEGIN
+    this.f_CANVAS_NEW := jr_str("Canvas is to new to process this action: ")
+    this.f_SCENE_NEW := jr_str("Scene is to new to process this action: ")
+    this.f_LONG_RUNNING_WHILE_LOOP := jr_str(" Long Running While Loop: ")
+END GDStrings__initFields;
+PROCEDURE GDStrings__init_0__p*(this: GDStrings);
+BEGIN
+    Object__init_0__h(this)
+    GDStrings__initFields(this)
+END GDStrings__init_0__p;
+PROCEDURE GDStrings__new_0__p*(): Object;
+  VAR this: GDStrings
+BEGIN
+    GDStrings__clinit()
+    NEW(this)
+    GDStrings__init_0__p(this)
+    RETURN this
+END GDStrings__new_0__p;
+PROCEDURE GDStrings__s_getInstance_0__p*(): Object;
+BEGIN
+    GDStrings__clinit()
+        RETURN GDStrings__sget_instance()
+    RETURN NIL
+END GDStrings__s_getInstance_0__p;
+

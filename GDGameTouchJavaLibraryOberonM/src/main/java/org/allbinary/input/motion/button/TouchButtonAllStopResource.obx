@@ -1,0 +1,36 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.input.motion.button*)
+
+(*jclass TouchButtonAllStopResource extends Object*)
+TYPE
+  TouchButtonAllStopResource* = POINTER TO RECORD (Object)
+  END
+VAR
+  TouchButtonAllStopResource__sinit: BOOLEAN
+  TouchButtonAllStopResource__sv_RESOURCE*: Object
+PROCEDURE TouchButtonAllStopResource__sget_RESOURCE*(): Object; BEGIN TouchButtonAllStopResource__clinit(); RETURN TouchButtonAllStopResource__sv_RESOURCE END TouchButtonAllStopResource__sget_RESOURCE;
+PROCEDURE TouchButtonAllStopResource__sset_RESOURCE*(v: Object): Object; BEGIN TouchButtonAllStopResource__clinit(); TouchButtonAllStopResource__sv_RESOURCE := v; RETURN v END TouchButtonAllStopResource__sset_RESOURCE;
+PROCEDURE TouchButtonAllStopResource__clinit*();
+BEGIN
+    IF TouchButtonAllStopResource__sinit THEN RETURN END
+    TouchButtonAllStopResource__sinit := TRUE
+    Object__clinit()
+    TouchButtonAllStopResource__sv_RESOURCE := jr_str("/touch_button_all_stop_64_by_64.png")
+END TouchButtonAllStopResource__clinit;
+PROCEDURE TouchButtonAllStopResource__initFields*(this: TouchButtonAllStopResource);
+BEGIN
+END TouchButtonAllStopResource__initFields;
+PROCEDURE TouchButtonAllStopResource__init_0__p*(this: TouchButtonAllStopResource);
+BEGIN
+    Object__init_0__h(this)
+    TouchButtonAllStopResource__initFields(this)
+END TouchButtonAllStopResource__init_0__p;
+PROCEDURE TouchButtonAllStopResource__new_0__p*(): Object;
+  VAR this: TouchButtonAllStopResource
+BEGIN
+    TouchButtonAllStopResource__clinit()
+    NEW(this)
+    TouchButtonAllStopResource__init_0__p(this)
+    RETURN this
+END TouchButtonAllStopResource__new_0__p;
+

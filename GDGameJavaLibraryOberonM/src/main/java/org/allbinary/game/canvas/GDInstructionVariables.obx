@@ -1,0 +1,586 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDInstructionVariables extends Object*)
+TYPE
+  GDInstructionVariables* = POINTER TO RECORD (Object)
+    f_dynamic*: Object
+    f_fields*: Object
+    f_removed*: Object
+  END
+VAR
+  GDInstructionVariables__sinit: BOOLEAN
+PROCEDURE GDInstructionVariables__clinit*();
+BEGIN
+    IF GDInstructionVariables__sinit THEN RETURN END
+    GDInstructionVariables__sinit := TRUE
+    Object__clinit()
+END GDInstructionVariables__clinit;
+PROCEDURE GDInstructionVariables__initFields*(this: GDInstructionVariables);
+BEGIN
+    this.f_dynamic := WeakHashMap__new_0__h()
+    this.f_fields := HashMap__new_0__h()
+    this.f_removed := Object__new_0__h()
+END GDInstructionVariables__initFields;
+PROCEDURE GDInstructionVariables__init_0__p*(this: GDInstructionVariables);
+BEGIN
+    Object__init_0__h(this)
+    GDInstructionVariables__initFields(this)
+END GDInstructionVariables__init_0__p;
+PROCEDURE GDInstructionVariables__new_0__p*(): Object;
+  VAR this: GDInstructionVariables
+BEGIN
+    GDInstructionVariables__clinit()
+    NEW(this)
+    GDInstructionVariables__init_0__p(this)
+    RETURN this
+END GDInstructionVariables__new_0__p;
+PROCEDURE (this: GDInstructionVariables) m_reset_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cWeakHashMap(this.f_dynamic)
+END m_reset_0__p_rV;
+(*jparams GDInstructionVariables__m_field_2__pOT_rO Object,String*)
+PROCEDURE (this: GDInstructionVariables) m_field_2__pOT_rO*(l_owner: Object; l_key: Object): Object;
+  VAR
+    l_type: Object
+    l_names: Object
+    l_previous: Object
+    l_field: Object
+    jfi_N92737: INT32
+    jfit_N92737: Object
+BEGIN
+        l_type := jr_classOf(l_owner)
+        IF (~jm_containsKey_1__hO__cHashMap(this.f_fields, l_type)) THEN
+            l_names := HashMap__new_0__h()
+            jfit_N92737 := jm_iterator_0__h(jm_getFields_0__h__cClass(l_type))
+            jfi_N92737 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N92737) THEN EXIT END
+                l_field := jm_next_0__h__cIterator(jfit_N92737)
+                IF (~Modifier__s_isStatic_1__hU(jm_getModifiers_0__h__cField(l_field))) THEN
+                    l_previous := jm_get_1__hT__cHashMap(l_names, jm_getName_0__h__cField(l_field))
+                    IF ((l_previous = NIL) OR jm_isAssignableFrom_1__hU(jm_getDeclaringClass_0__h__cField(l_previous), jm_getDeclaringClass_0__h__cField(l_field))) THEN
+                        jm_put_2__hTO__cHashMap(l_names, jm_getName_0__h__cField(l_field), l_field)
+                    END
+                END
+            END
+            jm_put_2__hOO__cHashMap(this.f_fields, l_type, l_names)
+        END
+        IF ((~jm_isEmpty_0__h__cString(l_key)) & Character__s_isDigit_1__hU(jm_charAt_1__hI__cString(l_key, 0))) THEN
+            RETURN jm_get_1__hT__cObject(jm_get_1__hO__cHashMap(this.f_fields, l_type), jr_concat(jr_str("_"), l_key))
+        END
+        RETURN jm_get_1__hT__cObject(jm_get_1__hO__cHashMap(this.f_fields, l_type), l_key)
+    RETURN NIL
+END m_field_2__pOT_rO;
+(*jparams GDInstructionVariables__m_get_2__pOT_rO Object,String*)
+PROCEDURE (this: GDInstructionVariables) m_get_2__pOT_rO*(l_owner: Object; l_path: Object): Object;
+  VAR
+    l_dot: INT32
+    l_index: INT32
+    l_list_j1: Object
+    l_list: Object
+    l_field: Object
+    l_value: Object
+  PROCEDURE jif_N94184(): Object;
+  BEGIN
+    IF (l_index < jm_size_0__h__cArrayList(l_list_j1)) THEN RETURN jm_get_1__hI__cArrayList(l_list_j1, l_index) ELSE RETURN this.f_removed END
+  END jif_N94184;
+  PROCEDURE jif_N94316(): Object;
+  BEGIN
+    IF (l_index < jm_size_0__h__cBasicArrayList(l_list)) THEN RETURN jm_get_1__hI__cBasicArrayList(l_list, l_index) ELSE RETURN this.f_removed END
+  END jif_N94316;
+BEGIN
+        IF ((l_owner = NIL) OR (l_owner = this.f_removed)) THEN
+            RETURN this.f_removed
+        END
+        l_dot := jm_indexOf_1__hC__cString(l_path, 46)
+        IF (l_dot > 0) THEN
+            RETURN GDInstructionVariables__u_get_2__hOT(this, GDInstructionVariables__u_get_2__hOT(this, l_owner, jm_substring_2__hII__cString(l_path, 0, l_dot)), jm_substring_1__hI__cString(l_path, (l_dot + 1)))
+        END
+        IF ((jm_isArray_0__h(jr_classOf(l_owner)) & (~jm_isEmpty_0__h__cString(l_path))) & Character__s_isDigit_1__hU(jm_charAt_1__hI__cString(l_path, 0))) THEN
+            l_index := Integer__s_parseInt_1__hT(l_path)
+            IF ((l_index >= 0) & (l_index < Array__s_getLength_1__hO(l_owner))) THEN
+                RETURN Array__s_get_2__hOI(l_owner, l_index)
+            END
+        END
+        IF ((((jisa_ArrayList(l_owner) OR jisa_BasicArrayList(l_owner))) & (~jm_isEmpty_0__h__cString(l_path))) & Character__s_isDigit_1__hU(jm_charAt_1__hI__cString(l_path, 0))) THEN
+            l_index := Integer__s_parseInt_1__hT(l_path)
+            IF jisa_ArrayList(l_owner) THEN
+                l_list_j1 := jcast_ArrayList(l_owner)
+                RETURN jif_N94184()
+            END
+            l_list := jcast_BasicArrayList(l_owner)
+            RETURN jif_N94316()
+        END
+        IF jisa_Map(l_owner) THEN
+            RETURN jm_get_1__hT__cMap((jcast_Map(l_owner)), l_path)
+        END
+        IF (jm_containsKey_1__hO__cWeakHashMap(this.f_dynamic, l_owner) & jm_containsKey_1__hT__cObject(jm_get_1__hO__cWeakHashMap(this.f_dynamic, l_owner), l_path)) THEN
+            RETURN jm_get_1__hT__cObject(jm_get_1__hO__cWeakHashMap(this.f_dynamic, l_owner), l_path)
+        END
+        l_field := GDInstructionVariables__u_field_2__hOT(this, l_owner, l_path)
+        IF (l_field = NIL) THEN
+            IF jisa_GDVariableNames(l_owner) THEN
+                l_value := jm_getVariableByName_1__hT__cGDVariableNames((jcast_GDVariableNames(l_owner)), l_path)
+                IF (l_value # jgetf_NOT_FOUND__cGDVariableNameUtil(GDVariableNameUtil__s_getInstance_0__h())) THEN
+                    RETURN l_value
+                END
+            END
+            RETURN this.f_removed
+        END
+        RETURN jm_get_1__hO__cField(l_field, l_owner)
+    RETURN NIL
+END m_get_2__pOT_rO;
+(*jparams GDInstructionVariables__m_has_2__pOT_rZ Object,String*)
+PROCEDURE (this: GDInstructionVariables) m_has_2__pOT_rZ*(l_owner: Object; l_path: Object): BOOLEAN;
+  VAR
+    l_dot: INT32
+    l_value: Object
+BEGIN
+        IF (jm_indexOf_1__hC__cString(l_path, 46) > 0) THEN
+            l_dot := jm_indexOf_1__hC__cString(l_path, 46)
+            RETURN (GDInstructionVariables__u_has_2__hOT(this, l_owner, jm_substring_2__hII__cString(l_path, 0, l_dot)) & GDInstructionVariables__u_has_2__hOT(this, GDInstructionVariables__u_get_2__hOT(this, l_owner, jm_substring_2__hII__cString(l_path, 0, l_dot)), jm_substring_1__hI__cString(l_path, (l_dot + 1))))
+        END
+        l_value := GDInstructionVariables__u_get_2__hOT(this, l_owner, l_path)
+        RETURN ((l_value # this.f_removed) & (l_value # NIL))
+    RETURN FALSE
+END m_has_2__pOT_rZ;
+(*jparams GDInstructionVariables__s_convert_2__pOO Class,Object*)
+PROCEDURE GDInstructionVariables__s_convert_2__pOO*(l_type: Object; l_value: Object): Object;
+  VAR
+    l_number: Object
+BEGIN
+    GDInstructionVariables__clinit()
+        IF (l_type = jr_classNamed(jr_str("String"))) THEN
+            RETURN jm_toString_0__h__cObject(l_value)
+        END
+        IF jisa_Number(l_value) THEN
+            l_number := jcast_Number(l_value)
+            IF (l_type = Integer__sget_TYPE()) THEN
+                RETURN Integer__s_valueOf_1__hI(jm_intValue_0__h__cNumber(l_number))
+            END
+            IF (l_type = Long__sget_TYPE()) THEN
+                RETURN Long__s_valueOf_1__hJ(jm_longValue_0__h__cNumber(l_number))
+            END
+            IF (l_type = Float__sget_TYPE()) THEN
+                RETURN Float__s_valueOf_1__hF(jm_floatValue_0__h__cNumber(l_number))
+            END
+            IF (l_type = Double__sget_TYPE()) THEN
+                RETURN Double__s_valueOf_1__hD(jm_doubleValue_0__h__cNumber(l_number))
+            END
+            IF (l_type = Short__sget_TYPE()) THEN
+                RETURN Integer__s_valueOf_1__hI(jm_shortValue_0__h__cNumber(l_number))
+            END
+        END
+        RETURN l_value
+    RETURN NIL
+END GDInstructionVariables__s_convert_2__pOO;
+(*jparams GDInstructionVariables__m_set_3__pOTO_rV Object,String,Object*)
+PROCEDURE (this: GDInstructionVariables) m_set_3__pOTO_rV*(l_owner: Object; l_path: Object; l_value: Object);
+  VAR
+    l_dot: INT32
+    l_name: Object
+    l_index: INT32
+    l_values: Object
+    l_field: Object
+BEGIN
+        IF jm_isEmpty_0__h__cString(l_path) THEN
+            RETURN
+        END
+        l_dot := jm_indexOf_1__hC__cString(l_path, 46)
+        IF (l_dot > 0) THEN
+            l_name := jm_substring_2__hII__cString(l_path, 0, l_dot)
+            IF (~GDInstructionVariables__u_has_2__hOT(this, l_owner, l_name)) THEN
+                GDInstructionVariables__u_set_3__hOTO(this, l_owner, l_name, HashMap__new_0__h())
+            END
+            GDInstructionVariables__u_set_3__hOTO(this, GDInstructionVariables__u_get_2__hOT(this, l_owner, l_name), jm_substring_1__hI__cString(l_path, (l_dot + 1)), l_value)
+            RETURN
+        END
+        IF ((jm_isArray_0__h(jr_classOf(l_owner)) & Character__s_isDigit_1__hU(jm_charAt_1__hI__cString(l_path, 0))) & (l_value # this.f_removed)) THEN
+            l_index := Integer__s_parseInt_1__hT(l_path)
+            IF ((l_index >= 0) & (l_index < Array__s_getLength_1__hO(l_owner))) THEN
+                Array__s_set_3__hOIO(l_owner, l_index, GDInstructionVariables__s_convert_2__hUO(jm_getComponentType_0__h(jr_classOf(l_owner)), l_value))
+                RETURN
+            END
+        END
+        IF jisa_Map(l_owner) THEN
+            l_values := jcast_Map(l_owner)
+            IF (l_value = this.f_removed) THEN
+                jm_remove_1__hT__cMap(l_values, l_path)
+            ELSE
+                jm_put_2__hTO__cMap(l_values, l_path, l_value)
+            END
+            RETURN
+        END
+        l_field := GDInstructionVariables__u_field_2__hOT(this, l_owner, l_path)
+        IF ((((l_field = NIL) & (l_value # this.f_removed)) & jisa_GDVariableNames(l_owner)) & jm_setVariableByName_2__hTO__cGDVariableNames((jcast_GDVariableNames(l_owner)), l_path, l_value)) THEN
+            RETURN
+        END
+        IF (((((l_field # NIL) & (l_value # this.f_removed)) & (~Modifier__s_isFinal_1__hU(jm_getModifiers_0__h__cField(l_field)))) & (((~jm_isPrimitive_0__h__cClass(jm_getType_0__h__cField(l_field))) OR (~(jisa_String(l_value)))))) & (((~jm_isArray_0__h(jr_classOf(l_value))) OR jm_isAssignableFrom_1__hU__cClass(jm_getType_0__h__cField(l_field), jr_classOf(l_value))))) THEN
+            jm_set_2__hOO__cField(l_field, l_owner, GDInstructionVariables__s_convert_2__hOO(jm_getType_0__h__cField(l_field), l_value))
+            IF jm_containsKey_1__hO__cWeakHashMap(this.f_dynamic, l_owner) THEN
+                jm_remove_1__hT__cObject(jm_get_1__hO__cWeakHashMap(this.f_dynamic, l_owner), l_path)
+            END
+        ELSE
+            GDInstructionVariables__u_putDynamic_3__hOTO(this, l_owner, l_path, l_value)
+        END
+END m_set_3__pOTO_rV;
+(*jparams GDInstructionVariables__m_putDynamic_3__pOTO_rV Object,String,Object*)
+PROCEDURE (this: GDInstructionVariables) m_putDynamic_3__pOTO_rV*(l_owner: Object; l_path: Object; l_value: Object);
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_dynamic, l_owner)) THEN
+            jm_put_2__hOO__cWeakHashMap(this.f_dynamic, l_owner, HashMap__new_0__h())
+        END
+        jm_put_2__hTO__cObject(jm_get_1__hO__cWeakHashMap(this.f_dynamic, l_owner), l_path, l_value)
+END m_putDynamic_3__pOTO_rV;
+(*jparams GDInstructionVariables__m_appendAll_3__pOTT_rV Object,String,String*)
+PROCEDURE (this: GDInstructionVariables) m_appendAll_3__pOTT_rV*(l_owner: Object; l_source: Object; l_name: Object);
+  VAR
+    l_array: Object
+    l_target: Object
+    l_rows: JObjArray
+    l_previous_j1: JObjArray
+    l_joined: JObjArray
+    l_index: INT32
+    l_start: INT32
+    l_size: INT32
+    l_result: Object
+    l_value: Object
+    l_i: INT32
+BEGIN
+        l_array := GDInstructionVariables__u_get_2__hOT(this, l_owner, l_source)
+        l_target := GDInstructionVariables__u_get_2__hOT(this, l_owner, l_name)
+        IF (jr_isArray(l_array) & jr_isArray(l_target)) THEN
+            l_rows := jr_toObjArray(l_array)
+            l_previous_j1 := jr_toObjArray(l_target)
+            l_joined := jr_newObjArray((jr_alen(l_previous_j1) + jr_alen(l_rows)))
+            System__s_arraycopy_5__hAT2IAT2II(l_previous_j1, 0, l_joined, 0, jr_alen(l_previous_j1))
+            l_index := 0
+            WHILE (l_index < jr_alen(l_rows)) DO
+                l_joined.a[(jr_alen(l_previous_j1) + l_index)] := jr_toObjArray(Arrays__s_copyOf_2__hATI(jr_toObjArray(l_rows.a[l_index]), jr_alen(jr_toObjArray(l_rows.a[l_index]))))
+                l_index := l_index + 1
+            END
+            GDInstructionVariables__u_set_3__hOTAT2(this, l_owner, l_name, l_joined)
+            RETURN
+        END
+        l_start := Array__s_getLength_1__hO(l_target)
+        l_size := Array__s_getLength_1__hO(l_array)
+        l_result := Array__s_newInstance_2__hUI(jm_getComponentType_0__h(jr_classOf(l_target)), (l_start + l_size))
+        System__s_arraycopy_5__hOIOII(l_target, 0, l_result, 0, l_start)
+        l_i := 0
+        WHILE (l_i < l_size) DO
+            l_value := Array__s_get_2__hOI(l_array, l_i)
+            IF jr_isArray(l_value) THEN
+                Array__s_set_3__hOIU(l_result, (l_start + l_i), Arrays__s_copyOf_2__hATI(jr_toObjArray(l_value), jr_alen((jr_toObjArray(l_value)))))
+            ELSE
+                Array__s_set_3__hOIO(l_result, (l_start + l_i), l_value)
+            END
+            l_i := l_i + 1
+        END
+        GDInstructionVariables__u_set_3__hOTO(this, l_owner, l_name, l_result)
+END m_appendAll_3__pOTT_rV;
+(*jparams GDInstructionVariables__m_reorder_3__pOTZ_rV Object,String,_*)
+PROCEDURE (this: GDInstructionVariables) m_reorder_3__pOTZ_rV*(l_owner: Object; l_name: Object; l_shuffle: BOOLEAN);
+  VAR
+    l_array: Object
+    l_minimum: INT32
+    l_j: INT32
+    l_value: Object
+    l_pick: INT32
+    l_i: INT32
+BEGIN
+        l_array := GDInstructionVariables__u_get_2__hOT(this, l_owner, l_name)
+        l_i := (Array__s_getLength_1__hO(l_array) - 1)
+        WHILE (l_i > 0) DO
+            IF l_shuffle THEN
+                l_pick := jr_d2i(((Math__s_random_0__h() * jr_d(jr_d(((l_i + 1)))))))
+                l_value := Array__s_get_2__hOI(l_array, l_i)
+                Array__s_set_3__hOIU(l_array, l_i, Array__s_get_2__hOI(l_array, l_pick))
+                Array__s_set_3__hOIO(l_array, l_pick, l_value)
+            ELSE
+                l_minimum := l_i
+                l_j := 0
+        WHILE (l_j < l_i) DO
+                    IF (Double__s_parseDouble_1__hT(jm_toString_0__h(Array__s_get_2__hOI(l_array, l_j))) < Double__s_parseDouble_1__hT(jm_toString_0__h(Array__s_get_2__hOI(l_array, l_minimum)))) THEN
+                        l_minimum := l_j
+                    END
+            l_j := l_j + 1
+                END
+                l_value := Array__s_get_2__hOI(l_array, l_i)
+                Array__s_set_3__hOIU(l_array, l_i, Array__s_get_2__hOI(l_array, l_minimum))
+                Array__s_set_3__hOIO(l_array, l_minimum, l_value)
+            END
+            l_i := l_i - 1
+        END
+END m_reorder_3__pOTZ_rV;
+(*jparams GDInstructionVariables__m_pushString_3__pOTT_rV Object,String,String*)
+PROCEDURE (this: GDInstructionVariables) m_pushString_3__pOTT_rV*(l_owner: Object; l_path: Object; l_value_j1: Object);
+  VAR
+    l_current: Object
+    l_size: INT32
+    l_result_j1: JObjArray
+    l_index: INT32
+  PROCEDURE jif_N100695(): INT32;
+  BEGIN
+    IF ((l_current # NIL) & jm_isArray_0__h(jr_classOf(l_current))) THEN RETURN Array__s_getLength_1__hO(l_current) ELSE RETURN 0 END
+  END jif_N100695;
+BEGIN
+        l_current := GDInstructionVariables__u_get_2__hOT(this, l_owner, l_path)
+        l_size := jif_N100695()
+        l_result_j1 := jr_newObjArray((l_size + 1))
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_result_j1.a[l_index] := String__s_valueOf_1__hU(Array__s_get_2__hOI(l_current, l_index))
+            l_index := l_index + 1
+        END
+        l_result_j1.a[l_size] := l_value_j1
+        GDInstructionVariables__u_set_3__hOTAT(this, l_owner, l_path, l_result_j1)
+END m_pushString_3__pOTT_rV;
+(*jparams GDInstructionVariables__m_removeChild_3__pOTT_rV Object,String,String*)
+PROCEDURE (this: GDInstructionVariables) m_removeChild_3__pOTT_rV*(l_owner: Object; l_path: Object; l_child: Object);
+BEGIN
+        IF GDInstructionVariables__u_has_2__hOT(this, l_owner, l_path) THEN
+            GDInstructionVariables__u_set_3__hOTO(this, GDInstructionVariables__u_get_2__hOT(this, l_owner, l_path), l_child, this.f_removed)
+        END
+END m_removeChild_3__pOTT_rV;
+(*jparams GDInstructionVariables__m_childKeys_2__pOT_rAT Object,String*)
+PROCEDURE (this: GDInstructionVariables) m_childKeys_2__pOT_rAT*(l_owner: Object; l_path: Object): JObjArray;
+  VAR
+    l_value: Object
+    l_names_j1: Object
+    l_key_j1: Object
+    l_indices: JObjArray
+    l_index: INT32
+    l_field: Object
+    jfi_N101638: INT32
+    jfit_N101638: Object
+    jfi_N102309: INT32
+    jfit_N102309: Object
+BEGIN
+        IF (~GDInstructionVariables__u_has_2__hOT(this, l_owner, l_path)) THEN
+            RETURN jr_newObjArray(0)
+        END
+        l_value := GDInstructionVariables__u_get_2__hOT(this, l_owner, l_path)
+        IF jisa_Map(l_value) THEN
+            l_names_j1 := ArrayList__new_0__h()
+            jfit_N101638 := jm_iterator_0__h(jm_keySet_0__h__cMap((jcast_Map(l_value))))
+            jfi_N101638 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N101638) THEN EXIT END
+                l_key_j1 := jm_next_0__h__cIterator(jfit_N101638)
+                jm_add_1__hT__cArrayList(l_names_j1, String__s_valueOf_1__hO(l_key_j1))
+            END
+            RETURN jm_toArray_1__hAT__cArrayList(l_names_j1, jr_newObjArray(0))
+        END
+        IF ((jm_isArray_0__h(jr_classOf(l_value)) OR jisa_ArrayList(l_value)) OR jisa_BasicArrayList(l_value)) THEN
+            l_indices := jr_newObjArray(GDInstructionVariables__u_count_2__hOT(this, l_owner, l_path))
+            l_index := 0
+            WHILE (l_index < jr_alen(l_indices)) DO
+                l_indices.a[l_index] := Integer__s_toString_1__hI(l_index)
+                l_index := l_index + 1
+            END
+            RETURN l_indices
+        END
+        IF ((jisa_String(l_value) OR jisa_Boolean(l_value)) OR jisa_Number(l_value)) THEN
+            RETURN jr_newObjArray(0)
+        END
+        l_names_j1 := ArrayList__new_0__h()
+        jfit_N102309 := jm_iterator_0__h(jm_getFields_0__h(jr_classOf(l_value)))
+        jfi_N102309 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N102309) THEN EXIT END
+            l_field := jm_next_0__h__cIterator(jfit_N102309)
+            IF (~Modifier__s_isStatic_1__hU(jm_getModifiers_0__h__cField(l_field))) THEN
+                jm_add_1__hT__cArrayList(l_names_j1, jm_getName_0__h__cField(l_field))
+            END
+        END
+        RETURN GDInstructionVariables__u_structureKeys_2__hOAO(this, l_value, jm_toArray_1__hAT__cArrayList(l_names_j1, jr_newObjArray(0)))
+    RETURN NIL
+END m_childKeys_2__pOT_rAT;
+(*jparams GDInstructionVariables__m_structureKeys_2__pOAT_rAT Object,_*)
+PROCEDURE (this: GDInstructionVariables) m_structureKeys_2__pOAT_rAT*(l_structure: Object; l_declared: JObjArray): JObjArray;
+  VAR
+    l_names_j1: Object
+    l_name: Object
+    jfi_N102681: INT32
+    jfit_N102681: JObjArray
+    jfi_N102840: INT32
+    jfit_N102840: Object
+BEGIN
+        l_names_j1 := ArrayList__new_0__h()
+        jfit_N102681 := l_declared
+        jfi_N102681 := 0
+        LOOP
+            IF jfi_N102681 >= jfit_N102681.jlen THEN EXIT END
+            l_name := jfit_N102681.a[jfi_N102681]; jfi_N102681 := jfi_N102681 + 1
+            IF GDInstructionVariables__u_has_2__hOT(this, l_structure, l_name) THEN
+                jm_add_1__hT__cArrayList(l_names_j1, l_name)
+            END
+        END
+        IF jm_containsKey_1__hO__cWeakHashMap(this.f_dynamic, l_structure) THEN
+            jfit_N102840 := jm_iterator_0__h(jm_keySet_0__h__cObject(jm_get_1__hO__cWeakHashMap(this.f_dynamic, l_structure)))
+            jfi_N102840 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N102840) THEN EXIT END
+                l_name := jm_next_0__h__cIterator(jfit_N102840)
+                IF ((~jm_contains_1__hT__cArrayList(l_names_j1, l_name)) & GDInstructionVariables__u_has_2__hOT(this, l_structure, l_name)) THEN
+                    jm_add_1__hT__cArrayList(l_names_j1, l_name)
+                END
+            END
+        END
+        RETURN jm_toArray_1__hAT__cArrayList(l_names_j1, jr_newObjArray(0))
+    RETURN NIL
+END m_structureKeys_2__pOAT_rAT;
+(*jparams GDInstructionVariables__m_count_2__pOT_rI Object,String*)
+PROCEDURE (this: GDInstructionVariables) m_count_2__pOT_rI*(l_owner: Object; l_name: Object): INT32;
+  VAR
+    l_value: Object
+    l_count: INT32
+    l_field: Object
+    jfi_N103688: INT32
+    jfit_N103688: Object
+BEGIN
+        IF (~GDInstructionVariables__u_has_2__hOT(this, l_owner, l_name)) THEN
+            RETURN 0
+        END
+        l_value := GDInstructionVariables__u_get_2__hOT(this, l_owner, l_name)
+        IF jm_isArray_0__h(jr_classOf(l_value)) THEN
+            RETURN Array__s_getLength_1__hO(l_value)
+        END
+        IF jisa_Map(l_value) THEN
+            RETURN jm_size_0__h__cMap((jcast_Map(l_value)))
+        END
+        IF jisa_ArrayList(l_value) THEN
+            RETURN jm_size_0__h__cArrayList((jcast_ArrayList(l_value)))
+        END
+        IF jisa_BasicArrayList(l_value) THEN
+            RETURN jm_size_0__h__cBasicArrayList((jcast_BasicArrayList(l_value)))
+        END
+        IF ((jisa_Number(l_value) OR jisa_String(l_value)) OR jisa_Boolean(l_value)) THEN
+            RETURN 0
+        END
+        l_count := 0
+        jfit_N103688 := jm_iterator_0__h(jm_getDeclaredFields_0__h(jr_classOf(l_value)))
+        jfi_N103688 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N103688) THEN EXIT END
+            l_field := jm_next_0__h__cIterator(jfit_N103688)
+            IF ((Modifier__s_isPublic_1__hU(jm_getModifiers_0__h__cField(l_field)) & (~Modifier__s_isStatic_1__hU(jm_getModifiers_0__h__cField(l_field)))) & GDInstructionVariables__u_has_2__hOT(this, l_value, jm_getName_0__h__cField(l_field))) THEN
+                l_count := l_count + 1
+            END
+        END
+        RETURN l_count
+    RETURN 0
+END m_count_2__pOT_rI;
+(*jparams GDInstructionVariables__m_removeAt_3__pOTI_rV Object,String,_*)
+PROCEDURE (this: GDInstructionVariables) m_removeAt_3__pOTI_rV*(l_owner: Object; l_path: Object; l_index: INT32);
+  VAR
+    l_current: Object
+    l_size: INT32
+    l_position: INT32
+  PROCEDURE jif_N104299(): INT32;
+  BEGIN
+    IF (l_index < 0) THEN RETURN Math__s_max_2__hII(0, (l_size + l_index)) ELSE RETURN l_index END
+  END jif_N104299;
+BEGIN
+        IF (~GDInstructionVariables__u_has_2__hOT(this, l_owner, l_path)) THEN
+            RETURN
+        END
+        l_current := GDInstructionVariables__u_get_2__hOT(this, l_owner, l_path)
+        IF (((~jm_isArray_0__h(jr_classOf(l_current))) & (~(jisa_BasicArrayList(l_current)))) & (~(jisa_ArrayList(l_current)))) THEN
+            RETURN
+        END
+        l_size := GDInstructionVariables__u_count_2__hOT(this, l_owner, l_path)
+        l_position := jif_N104299()
+        IF (l_position >= l_size) THEN
+            RETURN
+        END
+        IF jisa_ArrayList(l_current) THEN
+            jm_remove_1__hI__cArrayList((jcast_ArrayList(l_current)), l_position)
+            RETURN
+        END
+        GDInstructionVariables__u_resize_5__hOTIIZ(this, l_owner, l_path, l_position, 0, FALSE)
+END m_removeAt_3__pOTI_rV;
+(*jparams GDInstructionVariables__m_resize_5__pOTIDZ_rV Object,String,_,_,_*)
+PROCEDURE (this: GDInstructionVariables) m_resize_5__pOTIDZ_rV*(l_owner: Object; l_name: Object; l_index: INT32; l_number_j1: LONGREAL; l_push: BOOLEAN);
+  VAR
+    l_array: Object
+    l_size: INT32
+    l_list: Object
+    l_type: Object
+    l_result: Object
+  PROCEDURE jif_N105355(): INT32;
+  BEGIN
+    IF l_push THEN RETURN (l_size + 1) ELSE RETURN (l_size - 1) END
+  END jif_N105355;
+BEGIN
+        IF (~GDInstructionVariables__u_has_2__hOT(this, l_owner, l_name)) THEN
+            IF l_push THEN
+                GDInstructionVariables__u_set_3__hOTAD(this, l_owner, l_name, jr_putDouble(jr_newDoubleArray(1), 0, l_number_j1))
+            END
+            RETURN
+        END
+        l_array := GDInstructionVariables__u_get_2__hOT(this, l_owner, l_name)
+        l_size := GDInstructionVariables__u_count_2__hOT(this, l_owner, l_name)
+        IF ((~l_push) & (((l_index < 0) OR (l_index >= l_size)))) THEN
+            RETURN
+        END
+        IF jisa_BasicArrayList(l_array) THEN
+            l_list := jcast_BasicArrayList(l_array)
+            IF l_push THEN
+                jm_add_1__hO__cBasicArrayList(l_list, Double__s_valueOf_1__hD(l_number_j1))
+            ELSE
+                jm_remove_1__hI__cBasicArrayList(l_list, l_index)
+            END
+            RETURN
+        END
+        l_type := jm_getComponentType_0__h(jr_classOf(l_array))
+        IF (l_type = NIL) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Expected array "), l_name)))
+        END
+        l_result := Array__s_newInstance_2__hOI(l_type, jif_N105355())
+        IF l_push THEN
+            System__s_arraycopy_5__hOIOII(l_array, 0, l_result, 0, l_size)
+            Array__s_set_3__hOIO(l_result, l_size, GDInstructionVariables__s_convert_2__hOO(l_type, Double__s_valueOf_1__hD(l_number_j1)))
+        ELSE
+            System__s_arraycopy_5__hOIOII(l_array, 0, l_result, 0, l_index)
+            System__s_arraycopy_5__hOIOII(l_array, (l_index + 1), l_result, l_index, ((l_size - l_index) - 1))
+        END
+        GDInstructionVariables__u_set_3__hOTO(this, l_owner, l_name, l_result)
+END m_resize_5__pOTIDZ_rV;
+(*jparams GDInstructionVariables__m_collect_3__pOTO_rV Object,String,ArrayList*)
+PROCEDURE (this: GDInstructionVariables) m_collect_3__pOTO_rV*(l_owner: Object; l_anyType: Object; l_layers: Object);
+  VAR
+    l_list_j2: Object
+    l_state: Object
+BEGIN
+        l_list_j2 := jr_concat(l_anyType, jr_str("GDGameLayerList"))
+        IF GDInstructionVariables__u_has_2__hOT(this, l_owner, l_list_j2) THEN
+            GDInstructionVariables__u_collectList_2__hOO(this, jcast_BasicArrayList(GDInstructionVariables__u_get_2__hOT(this, l_owner, l_list_j2)), l_layers)
+        ELSIF GDInstructionVariables__u_has_2__hOT(this, l_owner, jr_concat(l_list_j2, jr_str("OfList"))) THEN
+            GDInstructionVariables__u_collectList_2__hOO(this, jcast_BasicArrayList(GDInstructionVariables__u_get_2__hOT(this, l_owner, jr_concat(l_list_j2, jr_str("OfList")))), l_layers)
+        ELSIF jisa_GDSceneGlobals(l_owner) THEN
+            l_state := jgetf_instructions__cGDSceneGlobals((jcast_GDSceneGlobals(l_owner)))
+            IF jm_containsKey_1__hT__cHashMap(jgetf_layerListMap__cGDInstructionState(l_state), l_anyType) THEN
+                GDInstructionVariables__u_collectList_2__hOO(this, jm_get_1__hT__cHashMap(jgetf_layerListMap__cGDInstructionState(l_state), l_anyType), l_layers)
+            END
+        END
+END m_collect_3__pOTO_rV;
+(*jparams GDInstructionVariables__m_collectList_2__pOO_rV BasicArrayList,ArrayList*)
+PROCEDURE (this: GDInstructionVariables) m_collectList_2__pOO_rV*(l_list: Object; l_layers: Object);
+  VAR
+    l_element: Object
+    l_index: INT32
+BEGIN
+        l_index := 0
+        WHILE (l_index < jm_size_0__h__cBasicArrayList(l_list)) DO
+            l_element := jm_get_1__hI__cBasicArrayList(l_list, l_index)
+            IF jisa_GDGameLayer(l_element) THEN
+                jm_add_1__hO__cArrayList(l_layers, jcast_GDGameLayer(l_element))
+            ELSIF jisa_BasicArrayList(l_element) THEN
+                GDInstructionVariables__u_collectList_2__hOO(this, jcast_BasicArrayList(l_element), l_layers)
+            END
+            l_index := l_index + 1
+        END
+END m_collectList_2__pOO_rV;
+

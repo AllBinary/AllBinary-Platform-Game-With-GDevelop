@@ -29,6 +29,15 @@ macro_rules! jcall {
 pub struct GDVariableNameUtil {
     pub NOT_FOUND: Option<Rc<RefCell<Box<dyn std::any::Any>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDVariableNameUtil
+impl crate::java::lang::JavaCycles::JavaTrace for GDVariableNameUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.NOT_FOUND, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.NOT_FOUND);
+    }
+}
 
 pub static GDVariableNameUtil_instance: crate::JavaStatic<Option<Rc<RefCell<GDVariableNameUtil>>>> = crate::JavaStatic::new(|| GDVariableNameUtil::new());
 
@@ -53,7 +62,7 @@ impl GDVariableNameUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -87,7 +96,7 @@ impl GDVariableNameUtil {
     
 
     pub fn arrayValue<T>(&mut self, mut current: T, mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> T {
-        if !crate::java::lang::JavaSelf::java_is_null(&(value)) && match (&std::any::type_name_of_val(&current), &std::any::type_name_of_val(&value)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if !crate::java::lang::JavaSelf::java_is_null(&(value)) && (std::any::type_name_of_val(&current) == std::any::type_name_of_val(&value)) {
             return (value).clone() /* as T */;
         }
         return current.clone();

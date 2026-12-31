@@ -216,6 +216,7 @@ impl crate::org::allbinary::animation::resource::BaseResourceAnimationInterfaceF
 }
 
 
+
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

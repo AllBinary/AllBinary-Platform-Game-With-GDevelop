@@ -1,0 +1,535 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDGlobals extends Object*)
+TYPE
+  GDGlobals* = POINTER TO RECORD (Object)
+    f_extensionNodes*: Object
+    f_implicitStructureStrings*: Object
+    f_selectedLeaderboardIndex*: INT32
+    f_highScoresTitle*: Object
+    f_highScoresNameArray*: JObjArray
+    f_highScoresLongArray*: JLongArray
+    f_masterVolume*: LONGREAL
+    f_listenerX*: LONGREAL
+    f_listenerY*: LONGREAL
+    f_listenerZ*: LONGREAL
+    f_pendingSoundPositions*: Object
+    f_songShare*: INT32
+    f_soundShare*: INT32
+    f_songVolumes*: Object
+    f_soundChannels*: Object
+    f_musicChannels*: Object
+    f_loadedSounds*: Object
+    f_extensionSounds*: Object
+    f_extraChannels*: Object
+    f_nullUtil*: Object
+    f_arrayUtil*: Object
+    f_groupFactory*: Object
+    f_commonStrings*: Object
+  END
+VAR
+  GDGlobals__sinit: BOOLEAN
+PROCEDURE GDGlobals__clinit*();
+BEGIN
+    IF GDGlobals__sinit THEN RETURN END
+    GDGlobals__sinit := TRUE
+    Object__clinit()
+END GDGlobals__clinit;
+PROCEDURE GDGlobals__initFields*(this: GDGlobals);
+BEGIN
+    this.f_extensionNodes := HashMap__new_0__h()
+    this.f_implicitStructureStrings := HashMap__new_0__h()
+    this.f_highScoresTitle := jr_str("")
+    this.f_highScoresNameArray := jr_newObjArray(0)
+    this.f_highScoresLongArray := jr_newLongArray(0)
+    this.f_masterVolume := 100.0D0
+    this.f_pendingSoundPositions := HashMap__new_0__h()
+    this.f_songShare := 100
+    this.f_soundShare := 100
+    this.f_songVolumes := HashMap__new_0__h()
+    this.f_soundChannels := HashMap__new_0__h()
+    this.f_musicChannels := HashMap__new_0__h()
+    this.f_loadedSounds := HashSet__new_0__h()
+    this.f_extensionSounds := HashMap__new_0__h()
+    this.f_extraChannels := HashMap__new_0__h()
+    this.f_nullUtil := NullUtil__s_getInstance_0__h()
+    this.f_arrayUtil := ArrayUtil__s_getInstance_0__h()
+    this.f_groupFactory := GroupFactory__s_getInstance_0__h()
+    this.f_commonStrings := CommonStrings__s_getInstance_0__h()
+END GDGlobals__initFields;
+PROCEDURE GDGlobals__init_0__p*(this: GDGlobals);
+BEGIN
+    Object__init_0__h(this)
+    GDGlobals__initFields(this)
+END GDGlobals__init_0__p;
+PROCEDURE GDGlobals__new_0__p*(): Object;
+  VAR this: GDGlobals
+BEGIN
+    GDGlobals__clinit()
+    NEW(this)
+    GDGlobals__init_0__p(this)
+    RETURN this
+END GDGlobals__new_0__p;
+(*jparams GDGlobals__m_registerExtensionNode_2__pTO_rV String,GDNode*)
+PROCEDURE (this: GDGlobals) m_registerExtensionNode_2__pTO_rV*(l_name: Object; l_node: Object);
+BEGIN
+        IF (l_node # NIL) THEN
+            jm_put_2__hTO__cHashMap(this.f_extensionNodes, l_name, l_node)
+        END
+END m_registerExtensionNode_2__pTO_rV;
+(*jparams GDGlobals__m_extensionNode_2__pTO_rO String,Object*)
+PROCEDURE (this: GDGlobals) m_extensionNode_2__pTO_rO*(l_name: Object; l_registry: Object): Object;
+BEGIN
+        IF jm_containsKey_1__hT__cHashMap(this.f_extensionNodes, l_name) THEN
+            RETURN jm_get_1__hT__cHashMap(this.f_extensionNodes, l_name)
+        END
+        RETURN jcast_GDNode(jm_get_1__hO(jm_getField_1__hT(jr_classOf(l_registry), l_name), l_registry))
+    RETURN NIL
+END m_extensionNode_2__pTO_rO;
+PROCEDURE (this: GDGlobals) m_positionSound_4__pIDDD_rV*(l_index: INT32; l_x: LONGREAL; l_y: LONGREAL; l_z: LONGREAL);
+  VAR
+    l_sound: Object
+BEGIN
+        l_sound := jm_get_1__hI__cHashMap(this.f_soundChannels, l_index)
+        IF (l_sound = NIL) THEN
+            jm_put_2__hIAD__cHashMap(this.f_pendingSoundPositions, l_index, jr_putDouble(jr_putDouble(jr_putDouble(jr_newDoubleArray(3), 0, l_x), 1, l_y), 2, l_z))
+            RETURN
+        END
+        jgetf_spatial__cChannel(l_sound) := TRUE
+        jgetf_x__cChannel(l_sound) := l_x
+        jgetf_y__cChannel(l_sound) := l_y
+        jgetf_z__cChannel(l_sound) := l_z
+        jm_setVolume_1__hI__cChannel(l_sound, jgetf_volume__cChannel(l_sound))
+END m_positionSound_4__pIDDD_rV;
+PROCEDURE (this: GDGlobals) m_moveListener_3__pDDD_rV*(l_x: LONGREAL; l_y: LONGREAL; l_z: LONGREAL);
+  VAR
+    l_sound: Object
+    jfi_N85386: INT32
+    jfit_N85386: Object
+BEGIN
+        IF (((this.f_listenerX = l_x) & (this.f_listenerY = l_y)) & (this.f_listenerZ = l_z)) THEN
+            RETURN
+        END
+        this.f_listenerX := l_x
+        this.f_listenerY := l_y
+        this.f_listenerZ := l_z
+        jfit_N85386 := jm_iterator_0__h(jm_values_0__h__cHashMap(this.f_soundChannels))
+        jfi_N85386 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N85386) THEN EXIT END
+            l_sound := jm_next_0__h__cIterator(jfit_N85386)
+            IF jgetf_spatial__cChannel(l_sound) THEN
+                jm_setVolume_1__hI__cChannel(l_sound, jgetf_volume__cChannel(l_sound))
+            END
+        END
+END m_moveListener_3__pDDD_rV;
+PROCEDURE (this: GDGlobals) m_masterVolume_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_masterVolume
+    RETURN 0.0D0
+END m_masterVolume_0__p_rD;
+(*jparams GDGlobals__m_setPlaybackVolume_2__pOI_rV PlayerComposite,_*)
+PROCEDURE (this: GDGlobals) m_setPlaybackVolume_2__pOI_rV*(l_player: Object; l_requested: INT32);
+  VAR
+    l_share: INT32
+    l_level_j1: INT32
+  PROCEDURE jif_N85811(): INT32;
+  BEGIN
+    IF jm_containsKey_1__hO__cHashMap(this.f_songVolumes, l_player) THEN RETURN this.f_songShare ELSE RETURN this.f_soundShare END
+  END jif_N85811;
+BEGIN
+        l_share := jif_N85811()
+        l_level_j1 := jr_l2i(Math__s_round_1__hD(((((jr_d(jr_d(l_requested)) * this.f_masterVolume) / jr_d(100.0D0)) * jr_d(jr_d(l_share))) / jr_d(100.0D0))))
+        jm_setVolume_2__hII__cPlayerComposite(l_player, l_level_j1, l_level_j1)
+END m_setPlaybackVolume_2__pOI_rV;
+(*jparams GDGlobals__m_setSongVolume_2__pOI_rV PlayerComposite,_*)
+PROCEDURE (this: GDGlobals) m_setSongVolume_2__pOI_rV*(l_player: Object; l_requested: INT32);
+BEGIN
+        jm_put_2__hOI__cHashMap(this.f_songVolumes, l_player, l_requested)
+        GDGlobals__u_setPlaybackVolume_2__hOI(this, l_player, l_requested)
+END m_setSongVolume_2__pOI_rV;
+PROCEDURE (this: GDGlobals) m_songLevel_1__pI_rI*(l_requested: INT32): INT32;
+BEGIN
+        RETURN jr_idiv((l_requested * this.f_songShare), 100)
+    RETURN 0
+END m_songLevel_1__pI_rI;
+PROCEDURE (this: GDGlobals) m_setVolumeShares_2__pII_rV*(l_songShare: INT32; l_soundShare: INT32);
+  VAR
+    l_player: Object
+    l_channel: Object
+    jfi_N86463: INT32
+    jfit_N86463: Object
+    jfi_N86579: INT32
+    jfit_N86579: Object
+    jfi_N86678: INT32
+    jfit_N86678: Object
+BEGIN
+        IF ((this.f_songShare = l_songShare) & (this.f_soundShare = l_soundShare)) THEN
+            RETURN
+        END
+        this.f_songShare := l_songShare
+        this.f_soundShare := l_soundShare
+        jfit_N86463 := jm_iterator_0__h(jm_keySet_0__h__cHashMap(this.f_songVolumes))
+        jfi_N86463 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N86463) THEN EXIT END
+            l_player := jm_next_0__h__cIterator(jfit_N86463)
+            GDGlobals__u_setPlaybackVolume_2__hOI(this, l_player, jm_intValue_0__h__cNumber(jm_get_1__hO__cHashMap(this.f_songVolumes, l_player)))
+        END
+        jfit_N86579 := jm_iterator_0__h(jm_values_0__h__cHashMap(this.f_soundChannels))
+        jfi_N86579 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N86579) THEN EXIT END
+            l_channel := jm_next_0__h__cIterator(jfit_N86579)
+            jm_setVolume_1__hI__cChannel(l_channel, jgetf_volume__cChannel(l_channel))
+        END
+        jfit_N86678 := jm_iterator_0__h(jm_values_0__h__cHashMap(this.f_musicChannels))
+        jfi_N86678 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N86678) THEN EXIT END
+            l_channel := jm_next_0__h__cIterator(jfit_N86678)
+            jm_setVolume_1__hI__cChannel(l_channel, jgetf_volume__cChannel(l_channel))
+        END
+END m_setVolumeShares_2__pII_rV;
+PROCEDURE (this: GDGlobals) m_setMasterVolume_1__pD_rV*(l_value: LONGREAL);
+  VAR
+    l_channel: Object
+    jfi_N86919: INT32
+    jfit_N86919: Object
+    jfi_N87018: INT32
+    jfit_N87018: Object
+BEGIN
+        this.f_masterVolume := Math__s_max_2__hID(0, Math__s_min_2__hID(100, l_value))
+        jfit_N86919 := jm_iterator_0__h(jm_values_0__h__cHashMap(this.f_soundChannels))
+        jfi_N86919 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N86919) THEN EXIT END
+            l_channel := jm_next_0__h__cIterator(jfit_N86919)
+            jm_setVolume_1__hI__cChannel(l_channel, jgetf_volume__cChannel(l_channel))
+        END
+        jfit_N87018 := jm_iterator_0__h(jm_values_0__h__cHashMap(this.f_musicChannels))
+        jfi_N87018 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N87018) THEN EXIT END
+            l_channel := jm_next_0__h__cIterator(jfit_N87018)
+            jm_setVolume_1__hI__cChannel(l_channel, jgetf_volume__cChannel(l_channel))
+        END
+END m_setMasterVolume_1__pD_rV;
+(*jparams GDGlobals__m_playExtensionSound_1__pT_rV String*)
+PROCEDURE (this: GDGlobals) m_playExtensionSound_1__pT_rV*(l_name: Object);
+BEGIN
+        GDGlobals__u_playExtensionSound_2__hTI(this, l_name, 100)
+END m_playExtensionSound_1__pT_rV;
+(*jparams GDGlobals__m_playExtensionSound_2__pTI_rV String,_*)
+PROCEDURE (this: GDGlobals) m_playExtensionSound_2__pTI_rV*(l_name: Object; l_volume: INT32);
+  VAR
+    l_player: Object
+BEGIN
+        IF ((((~jm_endsWith_1__hT__cString(l_name, jr_str(".wav"))) OR jm_contains_1__hT__cString(l_name, jr_str("/"))) OR jm_contains_1__hT__cString(l_name, jr_strx("\\"))) OR jm_contains_1__hT__cString(l_name, jr_str(".."))) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Expected a packaged WAV resource")))
+        END
+        IF (~jm_containsKey_1__hT__cHashMap(this.f_extensionSounds, l_name)) THEN
+            jm_put_2__hTO__cHashMap(this.f_extensionSounds, l_name, GDExtensionSound__new_1__hT(l_name))
+        END
+        l_player := GDGlobals__u_prepareAudio_1__hO(this, jm_get_1__hT__cHashMap(this.f_extensionSounds, l_name))
+        GDGlobals__u_setPlaybackVolume_2__hOI(this, l_player, l_volume)
+        jm_start_0__h__cPlayerComposite(l_player)
+END m_playExtensionSound_2__pTI_rV;
+(*jparams GDGlobals__m_prepareAudio_1__pO_rO Sound*)
+PROCEDURE (this: GDGlobals) m_prepareAudio_1__pO_rO*(l_sound_j1: Object): Object;
+BEGIN
+        jm_add_1__hO__cHashSet(this.f_loadedSounds, l_sound_j1)
+        IF (jm_getPlayerP_0__h__cSound(l_sound_j1) = NoPlayer__sget_NO_PLAYER()) THEN
+            jm_init_0__h__cSound(l_sound_j1)
+        END
+        RETURN jcast_PlayerComposite(jm_getPlayerP_0__h__cSound(l_sound_j1))
+    RETURN NIL
+END m_prepareAudio_1__pO_rO;
+(*jparams GDGlobals__m_includeLoadedAudio_1__pO_rV BasicArrayList*)
+PROCEDURE (this: GDGlobals) m_includeLoadedAudio_1__pO_rV*(l_sounds: Object);
+  VAR
+    l_i: INT32
+BEGIN
+        l_i := 0
+        WHILE (l_i < jm_size_0__h__cBasicArrayList(l_sounds)) DO
+            jm_add_1__hO__cHashSet(this.f_loadedSounds, jcast_Sound(jm_get_1__hI__cBasicArrayList(l_sounds, l_i)))
+            l_i := l_i + 1
+        END
+END m_includeLoadedAudio_1__pO_rV;
+PROCEDURE (this: GDGlobals) m_unloadAllAudio_1__pAO_rV*(l_channels: JObjArray);
+  VAR
+    l_sound_j1: Object
+    l_list: Object
+    jfi_N88443: INT32
+    jfit_N88443: Object
+    jfi_N88639: INT32
+    jfit_N88639: JObjArray
+BEGIN
+        jfit_N88443 := jm_iterator_0__h(HashSet__new_1__hO(this.f_loadedSounds))
+        jfi_N88443 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N88443) THEN EXIT END
+            l_sound_j1 := jm_next_0__h__cIterator(jfit_N88443)
+            GDGlobals__u_unloadAudio_1__hO(this, l_sound_j1)
+        END
+        jm_clear_0__h__cHashMap(this.f_musicChannels)
+        jm_clear_0__h__cHashMap(this.f_pendingSoundPositions)
+        jm_clear_0__h__cHashMap(this.f_soundChannels)
+        jm_clear_0__h__cHashMap(this.f_extraChannels)
+        jfit_N88639 := l_channels
+        jfi_N88639 := 0
+        LOOP
+            IF jfi_N88639 >= jfit_N88639.jlen THEN EXIT END
+            l_list := jfit_N88639.a[jfi_N88639]; jfi_N88639 := jfi_N88639 + 1
+            IF (l_list # NIL) THEN
+                jm_clear_0__h__cBasicArrayList(l_list)
+            END
+        END
+END m_unloadAllAudio_1__pAO_rV;
+(*jparams GDGlobals__s_removeChannels_2__pOO HashMap,Player*)
+PROCEDURE GDGlobals__s_removeChannels_2__pOO*(l_channels_j1: Object; l_player_j1: Object);
+  VAR
+    l_matching: Object
+    l_index_j1: Object
+    jfi_N88875: INT32
+    jfit_N88875: Object
+    jfi_N89022: INT32
+    jfit_N89022: Object
+BEGIN
+    GDGlobals__clinit()
+        l_matching := HashSet__new_0__h()
+        jfit_N88875 := jm_iterator_0__h(jm_keySet_0__h__cHashMap(l_channels_j1))
+        jfi_N88875 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N88875) THEN EXIT END
+            l_index_j1 := jm_next_0__h__cIterator(jfit_N88875)
+            IF (jgetf_player__cChannel(jm_get_1__hO__cHashMap(l_channels_j1, l_index_j1)) = l_player_j1) THEN
+                jm_add_1__hO__cHashSet(l_matching, l_index_j1)
+            END
+        END
+        jfit_N89022 := jm_iterator_0__h(l_matching)
+        jfi_N89022 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N89022) THEN EXIT END
+            l_index_j1 := jm_next_0__h__cIterator(jfit_N89022)
+            jm_remove_1__hO__cHashMap(l_channels_j1, l_index_j1)
+        END
+END GDGlobals__s_removeChannels_2__pOO;
+(*jparams GDGlobals__m_unloadAudio_1__pO_rV Sound*)
+PROCEDURE (this: GDGlobals) m_unloadAudio_1__pO_rV*(l_sound_j1: Object);
+  VAR
+    l_player_j1: Object
+BEGIN
+        jm_remove_1__hO__cHashSet(this.f_loadedSounds, l_sound_j1)
+        IF (jm_getPlayerP_0__h__cSound(l_sound_j1) = NoPlayer__sget_NO_PLAYER()) THEN
+            RETURN
+        END
+        l_player_j1 := jm_getPlayerP_0__h__cSound(l_sound_j1)
+        GDGlobals__s_removeChannels_2__hOO(this.f_soundChannels, l_player_j1)
+        GDGlobals__s_removeChannels_2__hOO(this.f_musicChannels, l_player_j1)
+        jm_remove_1__hO__cHashMap(this.f_songVolumes, l_player_j1)
+        jm_stop_0__h__cPlayer(l_player_j1)
+        jm_deallocate_0__h__cPlayer(l_player_j1)
+        jm_close_0__h__cPlayer(l_player_j1)
+        jm_setPlayerP_1__hO__cSound(l_sound_j1, NoPlayer__sget_NO_PLAYER())
+END m_unloadAudio_1__pO_rV;
+PROCEDURE (this: GDGlobals) m_musicPaused_1__pI_rZ*(l_index: INT32): BOOLEAN;
+  VAR
+    l_music: Object
+BEGIN
+        l_music := jm_get_1__hI__cHashMap(this.f_musicChannels, l_index)
+        RETURN ((l_music # NIL) & jgetf_paused__cChannel(l_music))
+    RETURN FALSE
+END m_musicPaused_1__pI_rZ;
+PROCEDURE (this: GDGlobals) m_musicPlaying_1__pI_rZ*(l_index: INT32): BOOLEAN;
+  VAR
+    l_music: Object
+BEGIN
+        l_music := jm_get_1__hI__cHashMap(this.f_musicChannels, l_index)
+        RETURN (((l_music # NIL) & (~jgetf_paused__cChannel(l_music))) & (jm_getState_0__h__cPlayerComposite(jgetf_player__cChannel(l_music)) = Player__sget_STARTED()))
+    RETURN FALSE
+END m_musicPlaying_1__pI_rZ;
+PROCEDURE (this: GDGlobals) m_soundPaused_1__pI_rZ*(l_index: INT32): BOOLEAN;
+  VAR
+    l_channel: Object
+BEGIN
+        l_channel := jm_get_1__hI__cHashMap(this.f_soundChannels, l_index)
+        RETURN ((l_channel # NIL) & jgetf_paused__cChannel(l_channel))
+    RETURN FALSE
+END m_soundPaused_1__pI_rZ;
+PROCEDURE (this: GDGlobals) m_soundStopped_1__pI_rZ*(l_index: INT32): BOOLEAN;
+  VAR
+    l_channel: Object
+    l_state: INT32
+BEGIN
+        l_channel := jm_get_1__hI__cHashMap(this.f_soundChannels, l_index)
+        IF (l_channel = NIL) THEN
+            RETURN TRUE
+        END
+        IF jgetf_paused__cChannel(l_channel) THEN
+            RETURN FALSE
+        END
+        l_state := jm_getState_0__h__cPlayerComposite(jgetf_player__cChannel(l_channel))
+        RETURN ((l_state = Player__sget_PREFETCHED()) OR (l_state = Player__sget_CLOSED()))
+    RETURN FALSE
+END m_soundStopped_1__pI_rZ;
+(*jparams GDGlobals__m_channelIndex_2__pOT_rI GDNode,String*)
+PROCEDURE (this: GDGlobals) m_channelIndex_2__pOT_rI*(l_expression: Object; l_argument: Object): INT32;
+  VAR
+    l_objects: JObjArray
+BEGIN
+        l_objects := jr_putObj(jr_putObj(jr_newObjArray(2), 0, jr_str("")), 1, l_argument)
+        jm_processExtensionParams_4__hAOAIAJAF__cGDNode(l_expression, l_objects, jr_newIntArray(2), jr_newLongArray(2), jr_newFloatArray(2))
+        RETURN jm_intValue_0__h__cNumber((jcast_Number(jm_getReturnValue_0__h__cGDNode(l_expression))))
+    RETURN 0
+END m_channelIndex_2__pOT_rI;
+PROCEDURE (this: GDGlobals) m_channelList_2__pAOI_rO*(l_channels: JObjArray; l_index: INT32): Object;
+BEGIN
+        IF ((l_index >= 0) & (l_index < jr_alen(l_channels))) THEN
+            RETURN l_channels.a[l_index]
+        END
+        IF (l_index < 0) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Negative channel "), jr_strI(l_index))))
+        END
+        IF (~jm_containsKey_1__hI__cHashMap(this.f_extraChannels, l_index)) THEN
+            jm_put_2__hIO__cHashMap(this.f_extraChannels, l_index, BasicArrayListD__new_0__h())
+        END
+        RETURN jm_get_1__hI__cHashMap(this.f_extraChannels, l_index)
+    RETURN NIL
+END m_channelList_2__pAOI_rO;
+PROCEDURE (this: GDGlobals) m_stopSoundChannel_1__pI_rV*(l_index: INT32);
+  VAR
+    l_channel: Object
+BEGIN
+        l_channel := jm_remove_1__hI__cHashMap(this.f_soundChannels, l_index)
+        IF (l_channel # NIL) THEN
+            jm_stop_0__h__cPlayerComposite(jgetf_player__cChannel(l_channel))
+        END
+END m_stopSoundChannel_1__pI_rV;
+PROCEDURE (this: GDGlobals) m_stopMusicChannel_1__pI_rV*(l_index: INT32);
+  VAR
+    l_channel: Object
+BEGIN
+        l_channel := jm_remove_1__hI__cHashMap(this.f_musicChannels, l_index)
+        IF (l_channel # NIL) THEN
+            jm_stop_0__h__cPlayerComposite(jgetf_player__cChannel(l_channel))
+        END
+END m_stopMusicChannel_1__pI_rV;
+(*jparams GDGlobals__s_pitch_1__pO Channel*)
+PROCEDURE GDGlobals__s_pitch_1__pO*(l_channel: Object): LONGREAL;
+  VAR
+    l_control: Object
+BEGIN
+    GDGlobals__clinit()
+        IF (l_channel = NIL) THEN
+            RETURN 1.0D0
+        END
+        l_control := jm_getControl_1__hT__cPlayerComposite(jgetf_player__cChannel(l_channel), jr_str("RateControl"))
+        IF jisa_RateControl(l_control) THEN
+            RETURN (jr_d(jr_d(jm_getRate_0__h__cRateControl((jcast_RateControl(l_control))))) / 100000.0D0)
+        END
+        RETURN 1.0D0
+    RETURN 0.0D0
+END GDGlobals__s_pitch_1__pO;
+(*jparams GDGlobals__s_applyPitch_2__pOD PlayerComposite,_*)
+PROCEDURE GDGlobals__s_applyPitch_2__pOD*(l_player: Object; l_pitch: LONGREAL);
+  VAR
+    l_control: Object
+BEGIN
+    GDGlobals__clinit()
+        l_control := jm_getControl_1__hT__cPlayerComposite(l_player, jr_str("RateControl"))
+        IF jisa_RateControl(l_control) THEN
+            jm_setRate_1__hI__cRateControl((jcast_RateControl(l_control)), jr_l2i(Math__s_round_1__hD((Math__s_max_2__hDD(0.5D0, Math__s_min_2__hID(4, l_pitch)) * jr_d(100000)))))
+        END
+END GDGlobals__s_applyPitch_2__pOD;
+(*jparams GDGlobals__m_trackSound_3__pIOI_rV _,PlayerComposite,_*)
+PROCEDURE (this: GDGlobals) m_trackSound_3__pIOI_rV*(l_index: INT32; l_player: Object; l_volume: INT32);
+  VAR
+    l_pending: JDoubleArray
+BEGIN
+        jm_put_2__hIO__cHashMap(this.f_soundChannels, l_index, Channel__new_3__hOOI(this, l_player, l_volume))
+        l_pending := jr_toDoubleArray(jm_remove_1__hI__cHashMap(this.f_pendingSoundPositions, l_index))
+        IF (l_pending # NIL) THEN
+            GDGlobals__u_positionSound_4__hIDDD(this, l_index, l_pending.a[0], l_pending.a[1], l_pending.a[2])
+        END
+END m_trackSound_3__pIOI_rV;
+(*jparams GDGlobals__m_trackMusic_3__pIOI_rV _,PlayerComposite,_*)
+PROCEDURE (this: GDGlobals) m_trackMusic_3__pIOI_rV*(l_index: INT32; l_player: Object; l_volume: INT32);
+BEGIN
+        jm_put_2__hOI__cHashMap(this.f_songVolumes, l_player, l_volume)
+        jm_put_2__hIO__cHashMap(this.f_musicChannels, l_index, Channel__new_3__hOOI(this, l_player, l_volume))
+END m_trackMusic_3__pIOI_rV;
+
+(*jclass Channel extends Object*)
+(*jouter Channel GDGlobals inner*)
+TYPE
+  Channel* = POINTER TO RECORD (Object)
+    f_jouter_Channel*: Object
+    f_player*: Object
+    f_volume*: INT32
+    f_volumeFraction*: LONGREAL
+    f_paused*: BOOLEAN
+    f_spatial*: BOOLEAN
+    f_x*: LONGREAL
+    f_y*: LONGREAL
+    f_z*: LONGREAL
+  END
+VAR
+  Channel__sinit: BOOLEAN
+PROCEDURE Channel__clinit*();
+BEGIN
+    IF Channel__sinit THEN RETURN END
+    Channel__sinit := TRUE
+    Object__clinit()
+END Channel__clinit;
+PROCEDURE Channel__initFields*(this: Channel);
+BEGIN
+END Channel__initFields;
+PROCEDURE (this: Channel) m_setVolume_1__pI_rV*(l_volume: INT32);
+  VAR
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_dz: LONGREAL
+    l_distance: LONGREAL
+    l_horizontal: LONGREAL
+    l_pan: LONGREAL
+    l_level: LONGREAL
+    l_angle: LONGREAL
+  PROCEDURE jif_N83964(): LONGREAL;
+  BEGIN
+    IF (l_horizontal = jr_d(0.0D0)) THEN RETURN 0 ELSE RETURN (l_dx / l_horizontal) END
+  END jif_N83964;
+BEGIN
+            this.f_volume := l_volume
+            IF (~this.f_spatial) THEN
+                jm_setPlaybackVolume_2__hOI(this.f_jouter_Channel, this.f_player, l_volume)
+                RETURN
+            END
+            l_dx := (this.f_x - jgetf_listenerX(this.f_jouter_Channel))
+            l_dy := (this.f_y - jgetf_listenerY(this.f_jouter_Channel))
+            l_dz := (this.f_z - jgetf_listenerZ(this.f_jouter_Channel))
+            l_distance := Math__s_sqrt_1__hD((((l_dx * l_dx) + (l_dy * l_dy)) + (l_dz * l_dz)))
+            l_horizontal := Math__s_hypot_2__hDD(l_dx, l_dz)
+            l_pan := jif_N83964()
+            l_level := (((l_volume * jgetf_masterVolume(this.f_jouter_Channel)) * jgetf_soundShare(this.f_jouter_Channel)) / ((jr_d(10000) * Math__s_max_2__hID(1, l_distance))))
+            l_angle := ((((l_pan + jr_d(1.0D0))) * Math__sget_PI()) / jr_d(4.0D0))
+            jm_setVolume_2__hII__cPlayerComposite(this.f_player, jr_l2i(Math__s_round_1__hD((l_level * Math__s_cos_1__hD(l_angle)))), jr_l2i(Math__s_round_1__hD((l_level * Math__s_sin_1__hD(l_angle)))))
+END m_setVolume_1__pI_rV;
+PROCEDURE Channel__init_3__pOOI*(this: Channel; l_jouter: Object; l_player: Object; l_volume: INT32);
+BEGIN
+    this.f_jouter_Channel := l_jouter
+    Object__init_0__h(this)
+    Channel__initFields(this)
+            this.f_player := l_player
+            this.f_volume := l_volume
+END Channel__init_3__pOOI;
+PROCEDURE Channel__new_3__pOOI*(l_jouter: Object; l_player: Object; l_volume: INT32): Object;
+  VAR this: Channel
+BEGIN
+    Channel__clinit()
+    NEW(this)
+    Channel__init_3__pOOI(this, l_jouter, l_player, l_volume)
+    RETURN this
+END Channel__new_3__pOOI;
+

@@ -1,0 +1,361 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDRectanglePath extends Object*)
+TYPE
+  GDRectanglePath* = POINTER TO RECORD (Object)
+    f_left*: LONGREAL
+    f_right*: LONGREAL
+    f_top*: LONGREAL
+    f_bottom*: LONGREAL
+    f_horizontal*: LONGREAL
+    f_vertical*: LONGREAL
+    f_progress*: LONGREAL
+    f_easing*: Object
+    f_previousX*: INT32
+    f_previousY*: INT32
+    f_clockwise*: BOOLEAN
+  END
+VAR
+  GDRectanglePath__sinit: BOOLEAN
+  GDRectanglePath__sv_EMPTY*: Object
+PROCEDURE GDRectanglePath__sget_EMPTY*(): Object; BEGIN GDRectanglePath__clinit(); RETURN GDRectanglePath__sv_EMPTY END GDRectanglePath__sget_EMPTY;
+PROCEDURE GDRectanglePath__sset_EMPTY*(v: Object): Object; BEGIN GDRectanglePath__clinit(); GDRectanglePath__sv_EMPTY := v; RETURN v END GDRectanglePath__sset_EMPTY;
+PROCEDURE GDRectanglePath__clinit*();
+BEGIN
+    IF GDRectanglePath__sinit THEN RETURN END
+    GDRectanglePath__sinit := TRUE
+    Object__clinit()
+    GDRectanglePath__sv_EMPTY := GDRectanglePath__new_0__h()
+END GDRectanglePath__clinit;
+PROCEDURE GDRectanglePath__initFields*(this: GDRectanglePath);
+BEGIN
+    this.f_easing := jr_str("")
+END GDRectanglePath__initFields;
+PROCEDURE GDRectanglePath__init_0__p*(this: GDRectanglePath);
+BEGIN
+    Object__init_0__h(this)
+    GDRectanglePath__initFields(this)
+END GDRectanglePath__init_0__p;
+PROCEDURE GDRectanglePath__new_0__p*(): Object;
+  VAR this: GDRectanglePath
+BEGIN
+    GDRectanglePath__clinit()
+    NEW(this)
+    GDRectanglePath__init_0__p(this)
+    RETURN this
+END GDRectanglePath__new_0__p;
+PROCEDURE GDRectanglePath__init_8__pODDDDZTT*(this: GDRectanglePath; l_layer: Object; l_width: LONGREAL; l_height: LONGREAL; l_horizontal: LONGREAL; l_vertical: LONGREAL; l_clockwise: BOOLEAN; l_corner: Object; l_easing: Object);
+  PROCEDURE jif_N78798(): LONGREAL;
+  BEGIN
+    IF jm_contains_1__hT__cString(l_corner, jr_str("right")) THEN RETURN l_width ELSE RETURN 0 END
+  END jif_N78798;
+  PROCEDURE jif_N78877(): LONGREAL;
+  BEGIN
+    IF jm_startsWith_1__hT__cString(l_corner, jr_str("Bottom")) THEN RETURN l_height ELSE RETURN 0 END
+  END jif_N78877;
+BEGIN
+    Object__init_0__h(this)
+    GDRectanglePath__initFields(this)
+        this.f_previousX := jm_getXP_0__h__cGDGameLayer(l_layer)
+        this.f_previousY := jm_getYP_0__h__cGDGameLayer(l_layer)
+        this.f_left := (jr_d(this.f_previousX) - (jif_N78798()))
+        this.f_top := (jr_d(this.f_previousY) - (jif_N78877()))
+        this.f_right := (this.f_left + l_width)
+        this.f_bottom := (this.f_top + l_height)
+        this.f_horizontal := Math__s_max_2__hDD(0.001D0, l_horizontal)
+        this.f_vertical := Math__s_max_2__hDD(0.001D0, l_vertical)
+        this.f_clockwise := l_clockwise
+        this.f_easing := l_easing
+        GDRectanglePath__u_corner_1__hT(this, l_corner)
+END GDRectanglePath__init_8__pODDDDZTT;
+PROCEDURE GDRectanglePath__new_8__pODDDDZTT*(l_layer: Object; l_width: LONGREAL; l_height: LONGREAL; l_horizontal: LONGREAL; l_vertical: LONGREAL; l_clockwise: BOOLEAN; l_corner: Object; l_easing: Object): Object;
+  VAR this: GDRectanglePath
+BEGIN
+    GDRectanglePath__clinit()
+    NEW(this)
+    GDRectanglePath__init_8__pODDDDZTT(this, l_layer, l_width, l_height, l_horizontal, l_vertical, l_clockwise, l_corner, l_easing)
+    RETURN this
+END GDRectanglePath__new_8__pODDDDZTT;
+PROCEDURE (this: GDRectanglePath) m_duration_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN (jr_d(2.0D0) * ((this.f_horizontal + this.f_vertical)))
+    RETURN 0.0D0
+END m_duration_0__p_rD;
+PROCEDURE (this: GDRectanglePath) m_nearestCorner_2__pDD_rV*(l_x: LONGREAL; l_y: LONGREAL);
+  VAR
+    l_rightSide: BOOLEAN
+    l_bottomSide: BOOLEAN
+  PROCEDURE jif_N79732(): Object;
+  BEGIN
+    IF l_rightSide THEN RETURN jr_str("Top-right corner") ELSE RETURN jr_str("Top-left corner") END
+  END jif_N79732;
+  PROCEDURE jif_N79777(): Object;
+  BEGIN
+    IF l_rightSide THEN RETURN jr_str("Bottom-right corner") ELSE RETURN jr_str("Bottom-left corner") END
+  END jif_N79777;
+BEGIN
+        l_rightSide := (Math__s_abs_1__hD((this.f_right - l_x)) < Math__s_abs_1__hD((this.f_left - l_x)))
+        l_bottomSide := (Math__s_abs_1__hD((this.f_bottom - l_y)) < Math__s_abs_1__hD((this.f_top - l_y)))
+        IF l_bottomSide THEN
+            GDRectanglePath__u_corner_1__hT(this, jif_N79777())
+        ELSE
+            GDRectanglePath__u_corner_1__hT(this, jif_N79732())
+        END
+END m_nearestCorner_2__pDD_rV;
+(*jparams GDRectanglePath__m_corner_1__pT_rV String*)
+PROCEDURE (this: GDRectanglePath) m_corner_1__pT_rV*(l_corner: Object);
+  VAR
+    jsw_N79871: Object
+    jswcont_N79871: BOOLEAN
+BEGIN
+        jswcont_N79871 := FALSE
+        jsw_N79871 := l_corner
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N79871 = jr_str("Top-right corner")) THEN
+                this.f_progress := (this.f_horizontal / GDRectanglePath__u_duration_0__h(this))
+                EXIT
+            ELSIF (jsw_N79871 = jr_str("Bottom-right corner")) THEN
+                this.f_progress := 0.5D0
+                EXIT
+            ELSIF (jsw_N79871 = jr_str("Bottom-left corner")) THEN
+                this.f_progress := (0.5D0 + (this.f_horizontal / GDRectanglePath__u_duration_0__h(this)))
+                EXIT
+            ELSE
+                this.f_progress := 0.0D0
+            END
+            EXIT
+        END
+END m_corner_1__pT_rV;
+PROCEDURE (this: GDRectanglePath) m_edge_0__p_rI*(): INT32;
+  VAR
+    l_t: LONGREAL
+BEGIN
+        l_t := (this.f_progress * GDRectanglePath__u_duration_0__h(this))
+        IF (l_t < this.f_horizontal) THEN
+            RETURN 0
+        END
+        IF (l_t < (this.f_horizontal + this.f_vertical)) THEN
+            RETURN 1
+        END
+        IF (l_t < ((jr_d(2.0D0) * this.f_horizontal) + this.f_vertical)) THEN
+            RETURN 2
+        END
+        RETURN 3
+    RETURN 0
+END m_edge_0__p_rI;
+(*jparams GDRectanglePath__m_matches_1__pT_rZ String*)
+PROCEDURE (this: GDRectanglePath) m_matches_1__pT_rZ*(l_condition: Object): BOOLEAN;
+  VAR
+    l_edge: INT32
+    l_moving: INT32
+    jsw_N80540: Object
+    jswcont_N80540: BOOLEAN
+  PROCEDURE jif_N80497(): INT32;
+  BEGIN
+    IF this.f_clockwise THEN RETURN 0 ELSE RETURN 2 END
+  END jif_N80497;
+BEGIN
+        l_edge := GDRectanglePath__u_edge_0__h(this)
+        l_moving := jr_irem(((l_edge + (jif_N80497()))), 4)
+        jswcont_N80540 := FALSE
+        jsw_N80540 := l_condition
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N80540 = jr_str("IsMovingClockwise")) THEN
+                RETURN this.f_clockwise
+            ELSIF (jsw_N80540 = jr_str("IsMovingRight")) THEN
+                RETURN (l_moving = 0)
+            ELSIF (jsw_N80540 = jr_str("IsMovingDown")) THEN
+                RETURN (l_moving = 1)
+            ELSIF (jsw_N80540 = jr_str("IsMovingLeft")) THEN
+                RETURN (l_moving = 2)
+            ELSIF (jsw_N80540 = jr_str("IsMovingUp")) THEN
+                RETURN (l_moving = 3)
+            ELSIF (jsw_N80540 = jr_str("IsOnTop")) THEN
+                RETURN (l_edge = 0)
+            ELSIF (jsw_N80540 = jr_str("IsOnRight")) THEN
+                RETURN (l_edge = 1)
+            ELSIF (jsw_N80540 = jr_str("IsOnBottom")) THEN
+                RETURN (l_edge = 2)
+            ELSIF (jsw_N80540 = jr_str("IsOnLeft")) THEN
+                RETURN (l_edge = 3)
+            ELSE
+                jr_throw(IllegalArgumentException__new_1__hT(l_condition))
+            END
+            EXIT
+        END
+    RETURN FALSE
+END m_matches_1__pT_rZ;
+(*jparams GDRectanglePath__m_value_1__pT_rD String*)
+PROCEDURE (this: GDRectanglePath) m_value_1__pT_rD*(l_property: Object): LONGREAL;
+  VAR
+    jsw_N80971: Object
+    jswcont_N80971: BOOLEAN
+BEGIN
+        jswcont_N80971 := FALSE
+        jsw_N80971 := l_property
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N80971 = jr_str("HorizontalEdgeDuration")) THEN
+                RETURN this.f_horizontal
+            ELSIF (jsw_N80971 = jr_str("VerticalEdgeDuration")) THEN
+                RETURN this.f_vertical
+            ELSIF (jsw_N80971 = jr_str("Left")) THEN
+                RETURN this.f_left
+            ELSIF (jsw_N80971 = jr_str("Right")) THEN
+                RETURN this.f_right
+            ELSIF (jsw_N80971 = jr_str("Top")) THEN
+                RETURN this.f_top
+            ELSIF (jsw_N80971 = jr_str("Bottom")) THEN
+                RETURN this.f_bottom
+            ELSIF (jsw_N80971 = jr_str("Width")) THEN
+                RETURN (this.f_right - this.f_left)
+            ELSIF (jsw_N80971 = jr_str("Height")) THEN
+                RETURN (this.f_bottom - this.f_top)
+            ELSIF (jsw_N80971 = jr_str("LoopDuration")) THEN
+                RETURN GDRectanglePath__u_duration_0__h(this)
+            ELSIF (jsw_N80971 = jr_str("CurrentTime")) THEN
+                RETURN (this.f_progress * GDRectanglePath__u_duration_0__h(this))
+            ELSE
+                jr_throw(IllegalArgumentException__new_1__hT(l_property))
+            END
+            EXIT
+        END
+    RETURN 0.0D0
+END m_value_1__pT_rD;
+PROCEDURE (this: GDRectanglePath) m_toggle_0__p_rV*();
+BEGIN
+        this.f_clockwise := (~this.f_clockwise)
+END m_toggle_0__p_rV;
+(*jparams GDRectanglePath__m_set_2__pTD_rV String,_*)
+PROCEDURE (this: GDRectanglePath) m_set_2__pTD_rV*(l_property: Object; l_value: LONGREAL);
+  VAR
+    jsw_N81494: Object
+    jswcont_N81494: BOOLEAN
+BEGIN
+        jswcont_N81494 := FALSE
+        jsw_N81494 := l_property
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N81494 = jr_str("SetLeft")) THEN
+                this.f_left := l_value
+                EXIT
+            ELSIF (jsw_N81494 = jr_str("SetRight")) THEN
+                this.f_right := l_value
+                EXIT
+            ELSIF (jsw_N81494 = jr_str("SetTop")) THEN
+                this.f_top := l_value
+                EXIT
+            ELSIF (jsw_N81494 = jr_str("SetBottom")) THEN
+                this.f_bottom := l_value
+                EXIT
+            ELSIF (jsw_N81494 = jr_str("SetHorizontalEdgeDuration")) THEN
+                this.f_horizontal := Math__s_max_2__hDD(0.001D0, l_value)
+                EXIT
+            ELSIF (jsw_N81494 = jr_str("SetVerticalEdgeDuration")) THEN
+                this.f_vertical := Math__s_max_2__hDD(0.001D0, l_value)
+                EXIT
+            ELSE
+                jr_throw(IllegalArgumentException__new_1__hT(l_property))
+            END
+            EXIT
+        END
+END m_set_2__pTD_rV;
+PROCEDURE (this: GDRectanglePath) m_ease_1__pD_rD*(l_t: LONGREAL): LONGREAL;
+  VAR
+    l_s: LONGREAL
+    l_x: LONGREAL
+  PROCEDURE jif_N82151(): LONGREAL;
+  BEGIN
+    IF (l_t < 0.5D0) THEN RETURN (jr_d(2.0D0) * l_t) ELSE RETURN ((jr_d(2.0D0) * l_t) - jr_d(2.0D0)) END
+  END jif_N82151;
+  PROCEDURE jif_N82230(): LONGREAL;
+  BEGIN
+    IF (l_t < 0.5D0) THEN RETURN (((l_x * l_x) * (((((l_s + jr_d(1.0D0))) * l_x) - l_s))) / jr_d(2.0D0)) ELSE RETURN (((((l_x * l_x) * (((((l_s + jr_d(1.0D0))) * l_x) + l_s))) + jr_d(2.0D0))) / jr_d(2.0D0)) END
+  END jif_N82230;
+  PROCEDURE jif_N82477(): LONGREAL;
+  BEGIN
+    IF (l_t < 0.5D0) THEN RETURN ((jr_d(2.0D0) * l_t) * l_t) ELSE RETURN (jr_d(1.0D0) - ((jr_d(2.0D0) * ((jr_d(1.0D0) - l_t))) * ((jr_d(1.0D0) - l_t)))) END
+  END jif_N82477;
+BEGIN
+        IF jm_equals_1__hT__cString(jr_str("easeInOutSine"), this.f_easing) THEN
+            RETURN (((jr_d(1.0D0) - Math__s_cos_1__hD((Math__sget_PI() * l_t)))) * 0.5D0)
+        END
+        IF jm_equals_1__hT__cString(jr_str("easeInOutBack"), this.f_easing) THEN
+            l_s := (1.70158D0 * 1.525D0)
+            l_x := jif_N82151()
+            RETURN jif_N82230()
+        END
+        IF jm_equals_1__hT__cString(jr_str("easeInOutQuad"), this.f_easing) THEN
+            RETURN jif_N82477()
+        END
+        RETURN l_t
+    RETURN 0.0D0
+END m_ease_1__pD_rD;
+(*jparams GDRectanglePath__m_step_2__pOJ_rV GDGameLayer,_*)
+PROCEDURE (this: GDRectanglePath) m_step_2__pOJ_rV*(l_layer: Object; l_millis: INT64);
+  VAR
+    l_dx: INT32
+    l_dy: INT32
+    l_time: LONGREAL
+    l_edge: INT32
+    l_x: LONGREAL
+    l_y: LONGREAL
+    l_width: LONGREAL
+    l_height: LONGREAL
+    jsw_N83212: INT32
+    jswcont_N83212: BOOLEAN
+  PROCEDURE jif_N84032(): INT32;
+  BEGIN
+    IF this.f_clockwise THEN RETURN 1 ELSE RETURN (-1) END
+  END jif_N84032;
+BEGIN
+        IF (this = GDRectanglePath__sget_EMPTY()) THEN
+            RETURN
+        END
+        l_dx := (jm_getXP_0__h__cGDGameLayer(l_layer) - this.f_previousX)
+        l_dy := (jm_getYP_0__h__cGDGameLayer(l_layer) - this.f_previousY)
+        this.f_left := (this.f_left + jr_d(jr_d(l_dx)))
+        this.f_right := (this.f_right + jr_d(jr_d(l_dx)))
+        this.f_top := (this.f_top + jr_d(jr_d(l_dy)))
+        this.f_bottom := (this.f_bottom + jr_d(jr_d(l_dy)))
+        l_time := (GDRectanglePath__u_duration_0__h(this) * this.f_progress)
+        l_edge := GDRectanglePath__u_edge_0__h(this)
+        l_x := this.f_left
+        l_y := this.f_top
+        l_width := (this.f_right - this.f_left)
+        l_height := (this.f_bottom - this.f_top)
+        jswcont_N83212 := FALSE
+        jsw_N83212 := l_edge
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N83212 = 0) THEN
+                l_x := (l_x + (l_width * GDRectanglePath__u_ease_1__hD(this, (l_time / this.f_horizontal))))
+                EXIT
+            ELSIF (jsw_N83212 = 1) THEN
+                l_x := this.f_right
+                l_y := (l_y + (l_height * GDRectanglePath__u_ease_1__hD(this, (((l_time - this.f_horizontal)) / this.f_vertical))))
+                EXIT
+            ELSIF (jsw_N83212 = 2) THEN
+                l_y := this.f_bottom
+                l_x := (this.f_right - (l_width * GDRectanglePath__u_ease_1__hD(this, ((((l_time - this.f_horizontal) - this.f_vertical)) / this.f_horizontal))))
+                EXIT
+            ELSIF (jsw_N83212 = 3) THEN
+                l_y := (this.f_bottom - (l_height * GDRectanglePath__u_ease_1__hD(this, ((((l_time - (jr_d(2.0D0) * this.f_horizontal)) - this.f_vertical)) / this.f_vertical))))
+                EXIT
+            ELSE
+                jr_throw(IllegalStateException__new_0__h())
+            END
+            EXIT
+        END
+        this.f_previousX := jr_l2i(Math__s_round_1__hD(l_x))
+        this.f_previousY := jr_l2i(Math__s_round_1__hD(l_y))
+        jm_setX_1__hI__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), this.f_previousX)
+        jm_setY_1__hI__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), this.f_previousY)
+        jm_updatePosition_0__h__cGDGameLayer(l_layer)
+        this.f_progress := (this.f_progress + (jr_d(jr_d(((jif_N84032()) * l_millis))) / ((jr_d(1000.0D0) * GDRectanglePath__u_duration_0__h(this)))))
+        this.f_progress := (this.f_progress - Math__s_floor_1__hD(this.f_progress))
+END m_step_2__pOJ_rV;
+

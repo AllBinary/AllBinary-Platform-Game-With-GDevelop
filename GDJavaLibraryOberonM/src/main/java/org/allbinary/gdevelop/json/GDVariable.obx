@@ -1,0 +1,97 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDVariable extends Object*)
+TYPE
+  GDVariable* = POINTER TO RECORD (Object)
+    f_type*: Object
+    f_string*: Object
+    f_value*: LONGREAL
+    f_boolValue*: BOOLEAN
+    f_childVariableMap*: Object
+    f_childVariableList*: Object
+  END
+VAR
+  GDVariable__sinit: BOOLEAN
+PROCEDURE GDVariable__clinit*();
+BEGIN
+    IF GDVariable__sinit THEN RETURN END
+    GDVariable__sinit := TRUE
+    Object__clinit()
+END GDVariable__clinit;
+PROCEDURE GDVariable__initFields*(this: GDVariable);
+BEGIN
+    this.f_childVariableMap := ABHashMap__new_0__h()
+    this.f_childVariableList := BasicArrayListD__new_0__h()
+END GDVariable__initFields;
+PROCEDURE GDVariable__init_1__pO*(this: GDVariable; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_typeFactory: Object
+    l_string: Object
+    l_value: LONGREAL
+    l_boolValue: BOOLEAN
+    l_variableJSONArray: Object
+    l_size: INT32
+    l_childJSONObject: Object
+    l_index: INT32
+BEGIN
+    Object__init_0__h(this)
+    GDVariable__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        l_typeFactory := GDTypeFactory__s_getInstance_0__h()
+        this.f_type := jm_get_1__hT__cGDTypeFactory(l_typeFactory, jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_TYPE__cGDProjectStrings(l_gdProjectStrings)))
+        
+        
+        
+        IF jm_isPrimitive_1__hT__cGDTypeFactory(l_typeFactory, this.f_type) THEN
+            IF (this.f_type = jgetf_STRING__cGDTypeFactory(l_typeFactory)) THEN
+                l_string := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_VALUE__cGDProjectStrings(l_gdProjectStrings))
+                l_value := 0.0D0
+                l_boolValue := FALSE
+            ELSIF (this.f_type = jgetf_NUMBER__cGDTypeFactory(l_typeFactory)) THEN
+                l_string := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+                l_value := jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_VALUE__cGDProjectStrings(l_gdProjectStrings))
+                l_boolValue := FALSE
+            ELSIF (this.f_type = jgetf_BOOLEAN__cGDTypeFactory(l_typeFactory)) THEN
+                l_string := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+                l_value := 0.0D0
+                l_boolValue := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_VALUE__cGDProjectStrings(l_gdProjectStrings))
+            ELSE
+                l_string := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+                l_value := 0.0D0
+                l_boolValue := FALSE
+            END
+        ELSE
+            l_string := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+            l_value := 0.0D0
+            l_boolValue := FALSE
+            IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_CHILDREN__cGDProjectStrings(l_gdProjectStrings)) THEN
+                l_variableJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_CHILDREN__cGDProjectStrings(l_gdProjectStrings))
+                l_size := jm_length_0__h__cJSONArray(l_variableJSONArray)
+                
+                l_index := 0
+                WHILE (l_index < l_size) DO
+                    l_childJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_variableJSONArray, l_index)
+                    IF (this.f_type = jgetf_STRUCTURE__cGDTypeFactory(l_typeFactory)) THEN
+                        jm_put_2__hTO__cABHashMap(this.f_childVariableMap, jm_getString_1__hT__cJSONObject(l_childJSONObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings)), GDVariable__new_1__hO(l_childJSONObject))
+                    ELSIF (this.f_type = jgetf_ARRAY__cGDTypeFactory(l_typeFactory)) THEN
+                        jm_add_1__hO__cBasicArrayList(this.f_childVariableList, GDVariable__new_1__hO(l_childJSONObject))
+                    END
+                    l_index := l_index + 1
+                END
+            END
+        END
+        this.f_string := l_string
+        this.f_value := l_value
+        this.f_boolValue := l_boolValue
+END GDVariable__init_1__pO;
+PROCEDURE GDVariable__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDVariable
+BEGIN
+    GDVariable__clinit()
+    NEW(this)
+    GDVariable__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDVariable__new_1__pO;
+

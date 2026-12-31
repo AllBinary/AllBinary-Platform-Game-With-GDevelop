@@ -969,6 +969,7 @@ impl crate::org::allbinary::game::layer::GDGameLayerFactory::GDGameLayerFactoryD
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
@@ -1680,6 +1681,7 @@ impl crate::org::allbinary::game::layer::GDGameLayerFactory::GDGameLayerFactoryD
     fn as_GDGameLayerFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layer::GDGameLayerFactory::GDGameLayerFactory { &amp;mut self.base.base }
     fn create(&amp;mut self, p1: i32, p2: String, p3: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, p4: f32, p5: f32, p6: Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::special::GDConditionWithGroupActions::GDConditionWithGroupActions&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; { crate::org::allbinary::game::layer::GDCustomGameLayerFactory::GDCustomGameLayerFactory::create(crate::org::allbinary::game::layer::GDCustomGameLayerFactory::GDCustomGameLayerFactoryDyn::as_GDCustomGameLayerFactory_mut(self), p1, p2, p3, p4, p5, p6) }
 }
+
 
 
 </xsl:text>

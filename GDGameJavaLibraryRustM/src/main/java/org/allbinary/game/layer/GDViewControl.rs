@@ -41,6 +41,13 @@ pub struct GDViewControl {
     pub lineColor: i32,
     pub filledWidth: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDViewControl
+impl crate::java::lang::JavaCycles::JavaTrace for GDViewControl {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GDViewControl_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDViewControl>>>> = crate::JavaStatic::new(|| GDViewControl::new());
 
@@ -188,7 +195,7 @@ impl GDViewControl {
         if self.spacing > 0.0 {
             let mut ticks: i64 = ((offset / self.spacing) as f64).round() as i64;
             let mut inverse: f64 = 1.0 / self.spacing;
-            { let java_arguments = (self.low + ((if inverse == ((inverse.clone()) as f64).rint() { ((ticks) as f64) / inverse } else { ((ticks) as f64) * self.spacing })),); self.setValue(java_arguments.0) };
+            { let java_arguments = (self.low + ((if inverse == ((inverse.clone()) as f64).round_ties_even() { ((ticks) as f64) / inverse } else { ((ticks) as f64) * self.spacing })),); self.setValue(java_arguments.0) };
         } else {
             { let java_arguments = (self.low + offset,); self.setValue(java_arguments.0) };
         }

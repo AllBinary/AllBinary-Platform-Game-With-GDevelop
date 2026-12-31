@@ -1,0 +1,47 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDPrimitiveDrawingLinesOnlyAnimationFactory extends Object implements AnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface*)
+TYPE
+  GDPrimitiveDrawingLinesOnlyAnimationFactory* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDPrimitiveDrawingLinesOnlyAnimationFactory__sinit: BOOLEAN
+PROCEDURE GDPrimitiveDrawingLinesOnlyAnimationFactory__clinit*();
+BEGIN
+    IF GDPrimitiveDrawingLinesOnlyAnimationFactory__sinit THEN RETURN END
+    GDPrimitiveDrawingLinesOnlyAnimationFactory__sinit := TRUE
+    Object__clinit()
+END GDPrimitiveDrawingLinesOnlyAnimationFactory__clinit;
+PROCEDURE GDPrimitiveDrawingLinesOnlyAnimationFactory__initFields*(this: GDPrimitiveDrawingLinesOnlyAnimationFactory);
+BEGIN
+END GDPrimitiveDrawingLinesOnlyAnimationFactory__initFields;
+PROCEDURE GDPrimitiveDrawingLinesOnlyAnimationFactory__init_0__p*(this: GDPrimitiveDrawingLinesOnlyAnimationFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDPrimitiveDrawingLinesOnlyAnimationFactory__initFields(this)
+END GDPrimitiveDrawingLinesOnlyAnimationFactory__init_0__p;
+PROCEDURE GDPrimitiveDrawingLinesOnlyAnimationFactory__new_0__p*(): Object;
+  VAR this: GDPrimitiveDrawingLinesOnlyAnimationFactory
+BEGIN
+    GDPrimitiveDrawingLinesOnlyAnimationFactory__clinit()
+    NEW(this)
+    GDPrimitiveDrawingLinesOnlyAnimationFactory__init_0__p(this)
+    RETURN this
+END GDPrimitiveDrawingLinesOnlyAnimationFactory__new_0__p;
+PROCEDURE (this: GDPrimitiveDrawingLinesOnlyAnimationFactory) m_getInstance_1__pI_rO*(l_instanceId: INT32): Object;
+BEGIN
+        RETURN GDPrimitiveDrawingLinesOnly__new_0__h()
+    RETURN NIL
+END m_getInstance_1__pI_rO;
+(*jparams GDPrimitiveDrawingLinesOnlyAnimationFactory__m_getInstanceAnimation_1__pO_rO Animation*)
+PROCEDURE (this: GDPrimitiveDrawingLinesOnlyAnimationFactory) m_getInstanceAnimation_1__pO_rO*(l_animationInterface: Object): Object;
+BEGIN
+        RETURN GDPrimitiveDrawingLinesOnly__new_0__h()
+    RETURN NIL
+END m_getInstanceAnimation_1__pO_rO;
+(*jparams GDPrimitiveDrawingLinesOnlyAnimationFactory__m_setInitialScale_1__pO_rV ScaleProperties*)
+PROCEDURE (this: GDPrimitiveDrawingLinesOnlyAnimationFactory) m_setInitialScale_1__pO_rV*(l_scaleProperties: Object);
+BEGIN
+END m_setInitialScale_1__pO_rV;
+

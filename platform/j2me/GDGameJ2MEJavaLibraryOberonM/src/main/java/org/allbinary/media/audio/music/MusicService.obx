@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.media.audio.music*)
+
+(*jclass MusicService extends BaseMusicService*)
+TYPE
+  MusicService* = POINTER TO RECORD (BaseMusicService)
+  END
+VAR
+  MusicService__sinit: BOOLEAN
+PROCEDURE MusicService__clinit*();
+BEGIN
+    IF MusicService__sinit THEN RETURN END
+    MusicService__sinit := TRUE
+    BaseMusicService__clinit()
+END MusicService__clinit;
+PROCEDURE MusicService__initFields*(this: MusicService);
+BEGIN
+END MusicService__initFields;
+PROCEDURE MusicService__init_0__p*(this: MusicService);
+BEGIN
+    BaseMusicService__init_0__h(this)
+    MusicService__initFields(this)
+END MusicService__init_0__p;
+PROCEDURE MusicService__new_0__p*(): Object;
+  VAR this: MusicService
+BEGIN
+    MusicService__clinit()
+    NEW(this)
+    MusicService__init_0__p(this)
+    RETURN this
+END MusicService__new_0__p;
+

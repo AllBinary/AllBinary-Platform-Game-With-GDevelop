@@ -40,6 +40,23 @@ pub struct GDPathMotion {
     pub cellHeight: i32,
     pub navigationObstacles: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDPathMotion
+impl crate::java::lang::JavaCycles::JavaTrace for GDPathMotion {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.provider, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.obstacles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.speedLimits, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.grids, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.routes, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.provider);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.obstacles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.speedLimits);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.grids);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.routes);
+    }
+}
 
 pub static GDPathMotion_GRID: crate::JavaStatic<Option<Rc<RefCell<dyn Navigation>>>> = crate::JavaStatic::new(|| GDPathMotionAnonymous2::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDPathMotion::Navigation>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDPathMotion::Navigation>>));
 pub static mut GDPathMotion_factory: std::cell::LazyCell<Option<Rc<RefCell<dyn NavigationFactory>>>> = std::cell::LazyCell::new(|| GDPathMotionAnonymous1::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDPathMotion::NavigationFactory>>).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDPathMotion::NavigationFactory>>));
@@ -78,7 +95,7 @@ impl GDPathMotion {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -89,7 +106,7 @@ impl GDPathMotion {
 
     pub fn movingAround(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut angle: f64, mut tolerance: f64) -> bool {
         let mut route: Option<Rc<RefCell<Route>>> = jcall!(self.routes).get(layer.clone());
-        return !crate::java::lang::JavaSelf::java_is_null(&(route)) && ({ let java_field = jcall!(route).speed.clone(); java_field }) > 0.0 && (((({ let java_field = jcall!(route).heading.clone(); java_field }) - angle, 360) as f64).IEEEremainder()).abs() <= tolerance;
+        return !crate::java::lang::JavaSelf::java_is_null(&(route)) && ({ let java_field = jcall!(route).speed.clone(); java_field }) > 0.0 && ({ let x = (({ let java_field = jcall!(route).heading.clone(); java_field }) - angle) as f64; let d = ((360) as f64).abs(); let r = x % d; let other = d - r.abs(); if r.abs() > other || (r.abs() == other && (x % (2.0*d)).abs() >= d) { r - d.copysign(r) } else { r } }).abs() <= tolerance;
     }
     
 
@@ -115,7 +132,7 @@ impl GDPathMotion {
         let mut startX: i32 = x + ({ let java_field = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().width.clone(); java_field }) / 2;
         let mut startY: i32 = y + ({ let java_field = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().height.clone(); java_field }) / 2;
         for index in ({ let java_bound = ({ let java_field = jcall!(route).next.clone(); java_field }); java_bound }..{ let java_bound = jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).size(); java_bound }) {
-            let mut node: Vec<i32> = jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).get(index.clone());
+            let mut node: Vec<i32> = crate::java::lang::JavaSelf::java_for_each_value::<Vec<i32>>(jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).get(index.clone()));
             let mut nextX: i32 = x + node[(0) as usize] - jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).X() + ({ let java_field = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().width.clone(); java_field }) / 2;
             let mut nextY: i32 = y + node[(1) as usize] - jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).Y() + ({ let java_field = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().height.clone(); java_field }) / 2;
             jcall!(graphics).drawLine(startX.clone(), startY.clone(), nextX.clone(), nextY.clone());
@@ -133,7 +150,7 @@ impl GDPathMotion {
     
 
     pub fn setSpeedLimit(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut limit: f64) {
-        { let java_receiver = self.speedLimits.clone(); let java_arguments = (layer.clone(), (0).max(limit),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+        { let java_receiver = self.speedLimits.clone(); let java_arguments = (layer.clone(), ((0) as f64).max((limit) as f64),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
     }
     
 
@@ -194,15 +211,15 @@ impl GDPathMotion {
             jcall!(self.routes).remove(layer.clone());
             return;
         }
-        let mut width: i32 = (1).max(self.cellWidth);
-        let mut height: i32 = (1).max(self.cellHeight);
+        let mut width: i32 = ((1) as i32).max((self.cellWidth) as i32);
+        let mut height: i32 = ((1) as i32).max((self.cellHeight) as i32);
         { let java_arguments = (layer.clone(), elapsed.clone(), width.clone(), height.clone(), true, speed.clone(), acceleration.clone(), rotate.clone(), rotation.clone(), offset.clone(), 0, self.originX.clone(), self.originY.clone(),); self.step(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5, java_arguments.6, java_arguments.7, java_arguments.8, java_arguments.9, java_arguments.10, java_arguments.11, java_arguments.12) };
         if ({ let java_value = !self.moving(layer.clone()) || directions <= 0; java_value }) || ({ let java_value = prefix.is_empty(); java_value }) {
             return;
         }
         let mut route: Option<Rc<RefCell<Route>>> = jcall!(self.routes).get(layer.clone());
         let mut angle: f64 = ({ let java_field = jcall!(route).heading.clone(); java_field }) - directionOffset;
-        let mut direction: i32 = ((((((angle * ((directions) as f64) / 360.0) as f64).round() as i64) as i32), directions.clone()) as f64).floorMod();
+        let mut direction: i32 = { let x = (((((angle * ((directions) as f64) / 360.0) as f64).round() as i64) as i32)) as i32; let y = (directions) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; (if adjust { r + y } else { r }) };
         let mut animation: String = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).getAnimation(format!("{}{}", prefix, direction));
         if { let java_arguments = (animation.clone(),); crate::org::allbinary::game::layout::GDObject::GDObjectDyn::setAnimation(jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })), java_arguments.0) } {
             jcall!(layer).resetAnimation();
@@ -226,7 +243,7 @@ impl GDPathMotion {
     
 
     pub fn obstacles(&mut self, mut objects: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut blocked: bool, mut cost: f64) {
-        { let java_receiver = self.obstacles.clone(); let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(Obstacle::new(objects.clone(), { let java_argument = (if blocked { ((-1) as f64) } else { (1).max(cost) }); java_argument })),); jcall!(java_receiver).add(java_arguments.0); };
+        { let java_receiver = self.obstacles.clone(); let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(Obstacle::new(objects.clone(), { let java_argument = (if blocked { ((-1) as f64) } else { ((1) as f64).max((cost) as f64) }); java_argument })),); jcall!(java_receiver).add(java_arguments.0); };
     }
     
 
@@ -269,8 +286,8 @@ impl GDPathMotion {
     // throws Exception
     pub fn cost(&mut self, mut x: i32, mut y: i32, mut borderX: i32, mut borderY: i32) -> f64 {
         if !self.navigationCells.is_empty() {
-            let mut col: i32 = ((x - self.originX, self.cellWidth.clone()) as f64).floorDiv();
-            let mut row: i32 = ((y - self.originY, self.cellHeight.clone()) as f64).floorDiv();
+            let mut col: i32 = { let x = (x - self.originX) as i32; let y = (self.cellWidth) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; x.wrapping_div(y) - (adjust as i32) };
+            let mut row: i32 = { let x = (y - self.originY) as i32; let y = (self.cellHeight) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; x.wrapping_div(y) - (adjust as i32) };
             if col < 0 || row < 0 || col >= self.columns || row >= self.rows {
                 return ((-1) as f64);
             }
@@ -291,7 +308,7 @@ impl GDPathMotion {
                     if ({ let java_field = jcall!(set).cost.clone(); java_field }) < 0.0 {
                         return ((-1) as f64);
                     }
-                    rate = { let java_value = ((rate).max(({ let java_field = jcall!(set).cost.clone(); java_field }))).clone(); java_value };
+                    rate = { let java_value = (((rate) as f64).max((({ let java_field = jcall!(set).cost.clone(); java_field })) as f64)).clone(); java_value };
                 }
             }
             }
@@ -312,15 +329,15 @@ impl GDPathMotion {
         let mut halfHeight: i32 = (if ({ let java_value = jcall!(layer).hasPathOrigin(); java_value }) || !self.navigationCells.is_empty() { 0 } else { ({ let java_field = jcall!(obj).as_GDObject_mut().height.clone(); java_field }) / 2 });
         let mut borderX: i32 = halfWidth + border;
         let mut borderY: i32 = halfHeight + border;
-        let mut sx: i32 = ((jcall!(obj).X() + halfWidth - offsetX, width.clone()) as f64).floorDiv();
-        let mut sy: i32 = ((jcall!(obj).Y() + halfHeight - offsetY, height.clone()) as f64).floorDiv();
-        let mut tx: i32 = ((({ let java_field = jcall!(route).targetX.clone(); java_field }) + halfWidth - offsetX, width.clone()) as f64).floorDiv();
-        let mut ty: i32 = ((({ let java_field = jcall!(route).targetY.clone(); java_field }) + halfHeight - offsetY, height.clone()) as f64).floorDiv();
+        let mut sx: i32 = { let x = (jcall!(obj).X() + halfWidth - offsetX) as i32; let y = (width) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; x.wrapping_div(y) - (adjust as i32) };
+        let mut sy: i32 = { let x = (jcall!(obj).Y() + halfHeight - offsetY) as i32; let y = (height) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; x.wrapping_div(y) - (adjust as i32) };
+        let mut tx: i32 = { let x = (({ let java_field = jcall!(route).targetX.clone(); java_field }) + halfWidth - offsetX) as i32; let y = (width) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; x.wrapping_div(y) - (adjust as i32) };
+        let mut ty: i32 = { let x = (({ let java_field = jcall!(route).targetY.clone(); java_field }) + halfHeight - offsetY) as i32; let y = (height) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; x.wrapping_div(y) - (adjust as i32) };
         if (sx != tx || sy != ty) && self.cost(offsetX + tx * width + width / 2, offsetY + ty * height + height / 2, borderX.clone(), borderY.clone()) < 0.0 {
             return;
         }
-        let mut left: i32 = (sx).min(tx) - 32;
-        let mut top: i32 = (sy).min(ty) - 32;
+        let mut left: i32 = ((sx) as i32).min((tx) as i32) - 32;
+        let mut top: i32 = ((sy) as i32).min((ty) as i32) - 32;
         let mut cols: i32 = (tx - sx).abs() + 65;
         let mut rows: i32 = (ty - sy).abs() + 65;
         if cols < 1 || rows < 1 || ((cols) as i64) * ((rows) as i64) > 1000000_i64 {
@@ -361,13 +378,13 @@ impl GDPathMotion {
                     if cost < 0.0 || (dx * dy != 0 && (({ let java_value = self.cellCost(costs.clone(), next - dx, px - dx * width, py.clone(), borderX.clone(), borderY.clone()) < 0.0; java_value }) || self.cellCost(costs.clone(), next - dy * cols, px.clone(), py - dy * height, borderX.clone(), borderY.clone()) < 0.0)) {
                         continue;
                     }
-                    let mut d: f64 = distances[(id) as usize] + ((dx * width, dy * height) as f64).hypot() * cost;
+                    let mut d: f64 = distances[(id) as usize] + ((dx * width) as f64).hypot((dy * height) as f64) * cost;
                     if distances[(next) as usize] != 0.0 && distances[(next) as usize] <= d {
                         continue;
                     }
                     distances[(next) as usize] = d.clone();
                     parent[(next) as usize] = id.clone();
-                    { let java_receiver = queue.clone(); let java_arguments = (Node::new(next.clone(), { let java_argument = d + (((tx - x - dx - left) * width, (ty - y - dy - top) * height) as f64).hypot(); java_argument }),); jcall!(java_receiver).add(java_arguments.0); };
+                    { let java_receiver = queue.clone(); let java_arguments = (Node::new(next.clone(), { let java_argument = d + (((tx - x - dx - left) * width) as f64).hypot(((ty - y - dy - top) * height) as f64); java_argument }),); jcall!(java_receiver).add(java_arguments.0); };
                 }
             }
         }
@@ -393,7 +410,7 @@ impl GDPathMotion {
         if ({ let java_value = !self.traversable(x.clone(), y.clone()); java_value }) || !self.traversable(tx.clone(), ty.clone()) {
             return;
         }
-        let mut path: Vec<f32> = { let java_receiver = self.provider.clone(); let java_arguments = ({ let java_argument = ((x - self.originX, self.cellWidth.clone()) as f64).floorDiv() + 0.5_f32; java_argument }, { let java_argument = ((y - self.originY, self.cellHeight.clone()) as f64).floorDiv() + 0.5_f32; java_argument }, { let java_argument = ((tx - self.originX, self.cellWidth.clone()) as f64).floorDiv() + 0.5_f32; java_argument }, ((ty - self.originY, self.cellHeight.clone()) as f64).floorDiv() + 0.5_f32,); let java_result = jcall!(java_receiver).findPath(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); java_result };
+        let mut path: Vec<f32> = { let java_receiver = self.provider.clone(); let java_arguments = ({ let java_argument = (({ let x = (x - self.originX) as i32; let y = (self.cellWidth) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; x.wrapping_div(y) - (adjust as i32) }) as f32) + 0.5_f32; java_argument }, { let java_argument = (({ let x = (y - self.originY) as i32; let y = (self.cellHeight) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; x.wrapping_div(y) - (adjust as i32) }) as f32) + 0.5_f32; java_argument }, { let java_argument = (({ let x = (tx - self.originX) as i32; let y = (self.cellWidth) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; x.wrapping_div(y) - (adjust as i32) }) as f32) + 0.5_f32; java_argument }, (({ let x = (ty - self.originY) as i32; let y = (self.cellHeight) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; x.wrapping_div(y) - (adjust as i32) }) as f32) + 0.5_f32,); let java_result = jcall!(java_receiver).findPath(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); java_result };
         if (path.len() as i32) == 0 {
             return;
         }
@@ -408,31 +425,31 @@ impl GDPathMotion {
     pub fn step(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut milliseconds: i64, mut cellWidth: i32, mut cellHeight: i32, mut diagonal: bool, mut speed: f64, mut acceleration: f64, mut rotate: bool, mut rotationSpeed: f64, mut offset: f64, mut border: i32, mut offsetX: i32, mut offsetY: i32) {
         let mut route: Option<Rc<RefCell<Route>>> = jcall!(self.routes).get(layer.clone());
         if !jcall!(self.grids).containsKey(layer.clone()) {
-            { let java_receiver = self.grids.clone(); let java_arguments = (layer.clone(), vec![(1).max(cellWidth), (1).max(cellHeight), (if diagonal { 1 } else { 0 }), border.clone(), offsetX.clone(), offsetY.clone()],); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.grids.clone(); let java_arguments = (layer.clone(), vec![((1) as i32).max((cellWidth) as i32), ((1) as i32).max((cellHeight) as i32), (if diagonal { 1 } else { 0 }), border.clone(), offsetX.clone(), offsetY.clone()],); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
         }
         if crate::java::lang::JavaSelf::java_is_null(&(route)) || milliseconds <= 0_i64 {
             return;
         }
         let mut obj: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>> = ({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
         if ({ let java_field = jcall!(route).pending.clone(); java_field }) {
-            { let java_arguments = (route.clone(), layer.clone(), { let java_argument = (1).max(cellWidth); java_argument }, (1).max(cellHeight), diagonal.clone(), border.clone(), offsetX.clone(), offsetY.clone(),); self.plan(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5, java_arguments.6, java_arguments.7) };
+            { let java_arguments = (route.clone(), layer.clone(), { let java_argument = ((1) as i32).max((cellWidth) as i32); java_argument }, ((1) as i32).max((cellHeight) as i32), diagonal.clone(), border.clone(), offsetX.clone(), offsetY.clone(),); self.plan(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5, java_arguments.6, java_arguments.7) };
         }
         let mut seconds: f64 = ((milliseconds) as f64) * 0.001;
         let mut limitSpeed: f64 = jcall!(self.speedLimits).getOrDefault(layer.clone(), speed.clone());
-        jcall!(route).speed = { let assigned = (if acceleration > 0.0 { (limitSpeed).min(({ let java_field = jcall!(route).speed.clone(); java_field }) + acceleration * seconds) } else { limitSpeed.clone() }); assigned };
+        jcall!(route).speed = { let assigned = (if acceleration > 0.0 { ((limitSpeed) as f64).min((({ let java_field = jcall!(route).speed.clone(); java_field }) + acceleration * seconds) as f64) } else { limitSpeed.clone() }); assigned };
         let mut remaining: f64 = ({ let java_field = jcall!(route).speed.clone(); java_field }) * seconds;
         while ({ let java_field = jcall!(route).next.clone(); java_field }) < jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).size() && remaining > 0.0 {
-            let mut point: Vec<i32> = jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).get(({ let java_field = jcall!(route).next.clone(); java_field }).clone());
+            let mut point: Vec<i32> = crate::java::lang::JavaSelf::java_for_each_value::<Vec<i32>>(jcall!(({ let java_field = jcall!(route).points.clone(); java_field })).get(({ let java_field = jcall!(route).next.clone(); java_field }).clone()));
             let mut dx: f64 = ((point[(0) as usize]) as f64) - ({ let java_field = jcall!(route).x.clone(); java_field });
             let mut dy: f64 = ((point[(1) as usize]) as f64) - ({ let java_field = jcall!(route).y.clone(); java_field });
-            let mut distance: f64 = ((dx.clone(), dy.clone()) as f64).hypot();
+            let mut distance: f64 = ((dx) as f64).hypot((dy) as f64);
             if distance > 0.0 {
                 jcall!(route).heading = ((((dy) as f64).atan2((dx) as f64)) as f64).to_degrees();
             }
             if rotate && distance > 0.0 {
-                let mut turn: f64 = ((({ let java_field = jcall!(route).heading.clone(); java_field }) + offset - ({ let java_field = jcall!(route).angle.clone(); java_field }), 360) as f64).IEEEremainder();
+                let mut turn: f64 = { let x = (({ let java_field = jcall!(route).heading.clone(); java_field }) + offset - ({ let java_field = jcall!(route).angle.clone(); java_field })) as f64; let d = ((360) as f64).abs(); let r = x % d; let other = d - r.abs(); if r.abs() > other || (r.abs() == other && (x % (2.0*d)).abs() >= d) { r - d.copysign(r) } else { r } };
                 let mut limit: f64 = rotationSpeed * seconds;
-                jcall!(route).angle += (-limit).max((turn).min(limit));
+                jcall!(route).angle += ((-limit) as f64).max((((turn) as f64).min((limit) as f64)) as f64);
                 { let java_receiver = obj.clone(); let java_arguments = (((((({ let java_field = jcall!(route).angle.clone(); java_field }).clone()) as f64).round() as i64) as i16), layer.clone(),); jcall!(java_receiver).setAngle2(java_arguments.0, java_arguments.1); };
             }
             if distance <= remaining {
@@ -480,20 +497,29 @@ impl GDPathMotion {
 pub trait Navigation: std::any::Any + crate::java::lang::Object::JavaObjectToString {
         
 
-        fn findPath(&mut self, mut startX: f32, mut startY: f32, mut endX: f32, mut endY: f32) -> Vec<f32>;
+        fn findPath(&mut self, startX: f32, startY: f32, endX: f32, endY: f32) -> Vec<f32>;
 }
 
 
 pub trait NavigationFactory: std::any::Any + crate::java::lang::Object::JavaObjectToString {
         
 
-        fn bake(&mut self, mut cells: String, mut columns: i32, mut rows: i32) -> Option<Rc<RefCell<dyn Navigation>>>;
+        fn bake(&mut self, cells: String, columns: i32, rows: i32) -> Option<Rc<RefCell<dyn Navigation>>>;
 }
 
 
 pub struct Obstacle {
     pub objects: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub cost: f64,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Obstacle
+impl crate::java::lang::JavaCycles::JavaTrace for Obstacle {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.objects, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.objects);
+    }
 }
 
 
@@ -515,13 +541,20 @@ impl Obstacle {
         }
 
         pub fn new(mut objects: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut cost: f64) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(objects, cost))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(objects, cost))))
         }
 }
 
 pub struct Node {
     pub id: i32,
     pub score: f64,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Node
+impl crate::java::lang::JavaCycles::JavaTrace for Node {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
 }
 
 // impl Comparable for Node with the methods of the trait
@@ -544,7 +577,7 @@ impl Node {
         }
 
         pub fn new(mut id: i32, mut score: f64) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(id, score))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(id, score))))
         }
         
 
@@ -565,6 +598,15 @@ pub struct Route {
     pub next: i32,
     pub pending: bool,
     pub failedRefresh: bool,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Route
+impl crate::java::lang::JavaCycles::JavaTrace for Route {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.points, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.points);
+    }
 }
 
 
@@ -600,11 +642,18 @@ impl Route {
         }
 
         pub fn new(mut anyType: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>>, mut x: i32, mut y: i32) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(anyType, x, y))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(anyType, x, y))))
         }
 }
 
 pub struct GDPathMotionAnonymous1 {
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDPathMotionAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for GDPathMotionAnonymous1 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
 }
 
 impl NavigationFactory for GDPathMotionAnonymous1 {
@@ -624,7 +673,7 @@ impl GDPathMotionAnonymous1 {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
         
 
@@ -634,6 +683,13 @@ impl GDPathMotionAnonymous1 {
 }
 
 pub struct GDPathMotionAnonymous2 {
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDPathMotionAnonymous2
+impl crate::java::lang::JavaCycles::JavaTrace for GDPathMotionAnonymous2 {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
 }
 
 impl Navigation for GDPathMotionAnonymous2 {
@@ -653,7 +709,7 @@ impl GDPathMotionAnonymous2 {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
         
 

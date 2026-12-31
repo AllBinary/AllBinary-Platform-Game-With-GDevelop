@@ -1,0 +1,37 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.resource*)
+
+(*jclass GDImageResource extends GDResource*)
+TYPE
+  GDImageResource* = POINTER TO RECORD (GDResource)
+    f_smooth*: BOOLEAN
+  END
+VAR
+  GDImageResource__sinit: BOOLEAN
+PROCEDURE GDImageResource__clinit*();
+BEGIN
+    IF GDImageResource__sinit THEN RETURN END
+    GDImageResource__sinit := TRUE
+    GDResource__clinit()
+END GDImageResource__clinit;
+PROCEDURE GDImageResource__initFields*(this: GDImageResource);
+BEGIN
+END GDImageResource__initFields;
+PROCEDURE GDImageResource__init_2__pTO*(this: GDImageResource; l_kind: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+BEGIN
+        GDResource__init_2__hTO(this, l_kind, l_jsonObject)
+        GDImageResource__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_smooth := jm_optBoolean_2__hTZ__cJSONObject(l_jsonObject, jgetf_SMOOTHED__cGDProjectStrings(l_gdProjectStrings), FALSE)
+END GDImageResource__init_2__pTO;
+PROCEDURE GDImageResource__new_2__pTO*(l_kind: Object; l_jsonObject: Object): Object;
+  VAR this: GDImageResource
+BEGIN
+    GDImageResource__clinit()
+    NEW(this)
+    GDImageResource__init_2__pTO(this, l_kind, l_jsonObject)
+    RETURN this
+END GDImageResource__new_2__pTO;
+

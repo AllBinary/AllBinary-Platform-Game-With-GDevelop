@@ -1,0 +1,33 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDTwodBehavior2 extends GDTwodBehavior*)
+TYPE
+  GDTwodBehavior2* = POINTER TO RECORD (GDTwodBehavior)
+    f_rotationRemainder*: REAL
+  END
+VAR
+  GDTwodBehavior2__sinit: BOOLEAN
+PROCEDURE GDTwodBehavior2__clinit*();
+BEGIN
+    IF GDTwodBehavior2__sinit THEN RETURN END
+    GDTwodBehavior2__sinit := TRUE
+    GDTwodBehavior__clinit()
+END GDTwodBehavior2__clinit;
+PROCEDURE GDTwodBehavior2__initFields*(this: GDTwodBehavior2);
+BEGIN
+END GDTwodBehavior2__initFields;
+PROCEDURE GDTwodBehavior2__init_1__pO*(this: GDTwodBehavior2; l_animationBehavior: Object);
+BEGIN
+        GDTwodBehavior__init_1__hO(this, l_animationBehavior)
+        GDTwodBehavior2__initFields(this)
+END GDTwodBehavior2__init_1__pO;
+PROCEDURE GDTwodBehavior2__new_1__pO*(l_animationBehavior: Object): Object;
+  VAR this: GDTwodBehavior2
+BEGIN
+    GDTwodBehavior2__clinit()
+    NEW(this)
+    GDTwodBehavior2__init_1__pO(this, l_animationBehavior)
+    RETURN this
+END GDTwodBehavior2__new_1__pO;
+

@@ -1,0 +1,46 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass ScalableBaseProcessor extends Object*)
+TYPE
+  ScalableBaseProcessor* = POINTER TO RECORD (Object)
+  END
+VAR
+  ScalableBaseProcessor__sinit: BOOLEAN
+  ScalableBaseProcessor__sv_instance*: Object
+PROCEDURE ScalableBaseProcessor__sget_instance*(): Object; BEGIN ScalableBaseProcessor__clinit(); RETURN ScalableBaseProcessor__sv_instance END ScalableBaseProcessor__sget_instance;
+PROCEDURE ScalableBaseProcessor__sset_instance*(v: Object): Object; BEGIN ScalableBaseProcessor__clinit(); ScalableBaseProcessor__sv_instance := v; RETURN v END ScalableBaseProcessor__sset_instance;
+PROCEDURE ScalableBaseProcessor__clinit*();
+BEGIN
+    IF ScalableBaseProcessor__sinit THEN RETURN END
+    ScalableBaseProcessor__sinit := TRUE
+    Object__clinit()
+    ScalableBaseProcessor__sv_instance := ScalableBaseProcessor__new_0__h()
+END ScalableBaseProcessor__clinit;
+PROCEDURE ScalableBaseProcessor__initFields*(this: ScalableBaseProcessor);
+BEGIN
+END ScalableBaseProcessor__initFields;
+PROCEDURE ScalableBaseProcessor__init_0__p*(this: ScalableBaseProcessor);
+BEGIN
+    Object__init_0__h(this)
+    ScalableBaseProcessor__initFields(this)
+END ScalableBaseProcessor__init_0__p;
+PROCEDURE ScalableBaseProcessor__new_0__p*(): Object;
+  VAR this: ScalableBaseProcessor
+BEGIN
+    ScalableBaseProcessor__clinit()
+    NEW(this)
+    ScalableBaseProcessor__init_0__p(this)
+    RETURN this
+END ScalableBaseProcessor__new_0__p;
+PROCEDURE ScalableBaseProcessor__s_getInstance_0__p*(): Object;
+BEGIN
+    ScalableBaseProcessor__clinit()
+        RETURN ScalableBaseProcessor__sget_instance()
+    RETURN NIL
+END ScalableBaseProcessor__s_getInstance_0__p;
+(*jparams ScalableBaseProcessor__m_process_2__pOO_rV GDGameLayer,IndexedAnimation*)
+PROCEDURE (this: ScalableBaseProcessor) m_process_2__pOO_rV*(l_gameLayer: Object; l_initIndexedAnimationInterface: Object);
+BEGIN
+END m_process_2__pOO_rV;
+

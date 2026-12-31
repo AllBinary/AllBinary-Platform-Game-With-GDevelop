@@ -1,0 +1,231 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDNode extends Object*)
+TYPE
+  GDNode* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_commonStrings*: Object
+    f_nodeStatsFactory*: Object
+    f_currentRunnable*: Object
+    f_matchedForElse*: BOOLEAN
+    f_name*: INT32
+  END
+VAR
+  GDNode__sinit: BOOLEAN
+PROCEDURE GDNode__clinit*();
+BEGIN
+    IF GDNode__sinit THEN RETURN END
+    GDNode__sinit := TRUE
+    Object__clinit()
+END GDNode__clinit;
+PROCEDURE GDNode__initFields*(this: GDNode);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_commonStrings := CommonStrings__s_getInstance_0__h()
+    this.f_nodeStatsFactory := GDNodeStatsFactory__s_getInstance_0__h()
+    this.f_currentRunnable := NullRunnable__s_getInstance_0__h()
+END GDNode__initFields;
+PROCEDURE GDNode__init_1__pI*(this: GDNode; l_name: INT32);
+BEGIN
+    Object__init_0__h(this)
+    GDNode__initFields(this)
+        this.f_name := l_name
+        GDNode__u_init_0__h(this)
+END GDNode__init_1__pI;
+PROCEDURE GDNode__new_1__pI*(l_name: INT32): Object;
+  VAR this: GDNode
+BEGIN
+    GDNode__clinit()
+    NEW(this)
+    GDNode__init_1__pI(this, l_name)
+    RETURN this
+END GDNode__new_1__pI;
+PROCEDURE (this: GDNode) m_init_0__p_rV*();
+BEGIN
+END m_init_0__p_rV;
+PROCEDURE (this: GDNode) m_reset_0__p_rV*();
+BEGIN
+        this.f_currentRunnable := NullRunnable__s_getInstance_0__h()
+END m_reset_0__p_rV;
+PROCEDURE (this: GDNode) m_process_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN TRUE
+    RETURN FALSE
+END m_process_0__p_rZ;
+PROCEDURE (this: GDNode) m_processExtensionParams_4__pAOAIAJAF_rZ*(l_objecArray: JObjArray; l_intArray: JIntArray; l_longArray: JLongArray; l_floatArray: JFloatArray): BOOLEAN;
+BEGIN
+        RETURN TRUE
+    RETURN FALSE
+END m_processExtensionParams_4__pAOAIAJAF_rZ;
+PROCEDURE (this: GDNode) m_processStats_0__p_rV*();
+BEGIN
+        jm_push_2__hII__cBaseGDNodeStats(this.f_nodeStatsFactory, 2, this.f_name)
+END m_processStats_0__p_rV;
+PROCEDURE (this: GDNode) m_processStatsE_0__p_rV*();
+BEGIN
+        jm_push_2__hII__cBaseGDNodeStats(this.f_nodeStatsFactory, 3, this.f_name)
+END m_processStatsE_0__p_rV;
+PROCEDURE (this: GDNode) m_processReleased_0__p_rZ*(): BOOLEAN;
+BEGIN
+        GDNode__u_processReleasedStats_0__h(this)
+        RETURN TRUE
+    RETURN FALSE
+END m_processReleased_0__p_rZ;
+PROCEDURE (this: GDNode) m_processReleasedStats_0__p_rV*();
+BEGIN
+        jm_push_2__hII__cBaseGDNodeStats(this.f_nodeStatsFactory, 4, this.f_name)
+END m_processReleasedStats_0__p_rV;
+(*jparams GDNode__m_processGameKey_1__pO_rZ GameKeyEvent*)
+PROCEDURE (this: GDNode) m_processGameKey_1__pO_rZ*(l_gameKeyEvent: Object): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_processGameKey_1__pO_rZ;
+(*jparams GDNode__m_processReleased_1__pO_rZ GameKeyEvent*)
+PROCEDURE (this: GDNode) m_processReleased_1__pO_rZ*(l_gameKeyEvent: Object): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_processReleased_1__pO_rZ;
+(*jparams GDNode__m_processKeyAsInteger_1__pO_rZ Integer*)
+PROCEDURE (this: GDNode) m_processKeyAsInteger_1__pO_rZ*(l_keyAsInteger: Object): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_processKeyAsInteger_1__pO_rZ;
+(*jparams GDNode__m_b_processReleased_1__pO_rZ Integer*)
+PROCEDURE (this: GDNode) m_b_processReleased_1__pO_rZ*(l_keyAsInteger: Object): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_b_processReleased_1__pO_rZ;
+(*jparams GDNode__m_processMotion_2__pOO_rZ MotionGestureEvent,MotionGestureInput*)
+PROCEDURE (this: GDNode) m_processMotion_2__pOO_rZ*(l_motionGestureEvent: Object; l_lastMotionGestureInput: Object): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_processMotion_2__pOO_rZ;
+(*jparams GDNode__m_processScrolling_2__pOO_rZ MotionGestureEvent,MotionGestureInput*)
+PROCEDURE (this: GDNode) m_processScrolling_2__pOO_rZ*(l_motionGestureEvent: Object; l_lastMotionGestureInput: Object): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_processScrolling_2__pOO_rZ;
+(*jparams GDNode__m_processMotionStats_1__pO_rV MotionGestureEvent*)
+PROCEDURE (this: GDNode) m_processMotionStats_1__pO_rV*(l_motionGestureEvent: Object);
+BEGIN
+        jm_push_2__hII__cBaseGDNodeStats(this.f_nodeStatsFactory, 5, this.f_name)
+END m_processMotionStats_1__pO_rV;
+PROCEDURE (this: GDNode) m_processIndex_1__pI_rZ*(l_index: INT32): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_processIndex_1__pI_rZ;
+PROCEDURE (this: GDNode) m_processIndexStats_1__pI_rV*(l_index: INT32);
+BEGIN
+        jm_push_2__hII__cBaseGDNodeStats(this.f_nodeStatsFactory, 6, this.f_name)
+END m_processIndexStats_1__pI_rV;
+PROCEDURE (this: GDNode) m_processEnd_0__p_rV*();
+BEGIN
+END m_processEnd_0__p_rV;
+PROCEDURE (this: GDNode) m_processIndexEnd_2__pII_rV*(l_index: INT32; l_createIndex: INT32);
+BEGIN
+END m_processIndexEnd_2__pII_rV;
+PROCEDURE (this: GDNode) m_processEndStats_0__p_rV*();
+BEGIN
+        jm_push_2__hII__cBaseGDNodeStats(this.f_nodeStatsFactory, 7, this.f_name)
+END m_processEndStats_0__p_rV;
+PROCEDURE (this: GDNode) m_processCreate_0__p_rZ*(): BOOLEAN;
+BEGIN
+        IF TRUE THEN
+            jr_throw(RuntimeException__new_0__h())
+        END
+        RETURN TRUE
+    RETURN FALSE
+END m_processCreate_0__p_rZ;
+(*jparams GDNode__m_processCreateWithGDObject_1__pO_rZ GDObject*)
+PROCEDURE (this: GDNode) m_processCreateWithGDObject_1__pO_rZ*(l_gdObject: Object): BOOLEAN;
+BEGIN
+        IF TRUE THEN
+            jr_throw(RuntimeException__new_0__h())
+        END
+        RETURN TRUE
+    RETURN FALSE
+END m_processCreateWithGDObject_1__pO_rZ;
+(*jparams GDNode__m_processCreateByName_3__pOTI_rZ GDObject,String,_*)
+PROCEDURE (this: GDNode) m_processCreateByName_3__pOTI_rZ*(l_gdObject: Object; l_createString: Object; l_createIndex: INT32): BOOLEAN;
+BEGIN
+        IF TRUE THEN
+            jr_throw(RuntimeException__new_0__h())
+        END
+        RETURN TRUE
+    RETURN FALSE
+END m_processCreateByName_3__pOTI_rZ;
+PROCEDURE (this: GDNode) m_processCreateGD_1__pAO_rZ*(l_gameLayerArray: JObjArray): BOOLEAN;
+BEGIN
+        IF TRUE THEN
+            jr_throw(RuntimeException__new_0__h())
+        END
+        RETURN TRUE
+    RETURN FALSE
+END m_processCreateGD_1__pAO_rZ;
+(*jparams GDNode__m_processCreateStats_1__pO_rV GDObject*)
+PROCEDURE (this: GDNode) m_processCreateStats_1__pO_rV*(l_gdObject: Object);
+BEGIN
+        jm_push_2__hII__cBaseGDNodeStats(this.f_nodeStatsFactory, 10, this.f_name)
+END m_processCreateStats_1__pO_rV;
+(*jparams GDNode__m_processReleasedStats_1__pO_rV GDObject*)
+PROCEDURE (this: GDNode) m_processReleasedStats_1__pO_rV*(l_gdObject: Object);
+BEGIN
+        jm_push_2__hII__cBaseGDNodeStats(this.f_nodeStatsFactory, 11, this.f_name)
+END m_processReleasedStats_1__pO_rV;
+PROCEDURE (this: GDNode) m_processGD_1__pAO_rZ*(l_gameLayerArray: JObjArray): BOOLEAN;
+BEGIN
+        GDNode__u_processGDStats_1__hAO(this, l_gameLayerArray)
+        RETURN FALSE
+    RETURN FALSE
+END m_processGD_1__pAO_rZ;
+PROCEDURE (this: GDNode) m_processGDStats_1__pAO_rV*(l_gameLayerArray: JObjArray);
+BEGIN
+        jm_push_2__hII__cBaseGDNodeStats(this.f_nodeStatsFactory, 14, this.f_name)
+END m_processGDStats_1__pAO_rV;
+(*jparams GDNode__m_processGDGameLayer_3__pOII_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDNode) m_processGDGameLayer_3__pOII_rV*(l_gameLayer: Object; l_x: INT32; l_y: INT32);
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+END m_processGDGameLayer_3__pOII_rV;
+(*jparams GDNode__m_processGDObject_3__pOII_rV GDObject,_,_*)
+PROCEDURE (this: GDNode) m_processGDObject_3__pOII_rV*(l_gdObject: Object; l_x: INT32; l_y: INT32);
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+END m_processGDObject_3__pOII_rV;
+PROCEDURE (this: GDNode) m_processSub_0__p_rV*();
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+END m_processSub_0__p_rV;
+(*jparams GDNode__m_processMotionSub_2__pOO_rV MotionGestureEvent,MotionGestureInput*)
+PROCEDURE (this: GDNode) m_processMotionSub_2__pOO_rV*(l_motionGestureEvent: Object; l_lastMotionGestureInput: Object);
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+END m_processMotionSub_2__pOO_rV;
+PROCEDURE (this: GDNode) m_processArraySub_1__pAO_rV*(l_gameLayerArray: JObjArray);
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+END m_processArraySub_1__pAO_rV;
+PROCEDURE (this: GDNode) m_processC_0__p_rZ*(): BOOLEAN;
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+    RETURN FALSE
+END m_processC_0__p_rZ;
+PROCEDURE (this: GDNode) m_getReturnValue_0__p_rO*(): Object;
+BEGIN
+        RETURN jgetf_NULL_OBJECT__cNullUtil(NullUtil__s_getInstance_0__h())
+    RETURN NIL
+END m_getReturnValue_0__p_rO;
+PROCEDURE (this: GDNode) m_getName_0__p_rJ*(): INT64;
+BEGIN
+        RETURN this.f_name
+    RETURN 0
+END m_getName_0__p_rJ;
+

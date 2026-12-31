@@ -29,6 +29,13 @@ macro_rules! jcall {
 // Build a constraint from the two independent world-space anchors supplied by Physics2. 
 pub struct GDPhysicsJoints {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDPhysicsJoints
+impl crate::java::lang::JavaCycles::JavaTrace for GDPhysicsJoints {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl GDPhysicsJoints {
@@ -84,8 +91,8 @@ impl GDPhysicsJoints {
             if jcall!(data).n(7) > 0.0 {
                 jcall!(distance).length = ((((jcall!(data).n(7)) as f32) / scale) as i32);
             }
-            jcall!(distance).frequencyHz = (((0).max(jcall!(data).n(8))) as f32);
-            jcall!(distance).dampingRatio = (if (jcall!(data).p(9).chars().count() as i32) == 0 { ((1) as f32) } else { (((0).max(jcall!(data).n(9))) as f32) });
+            jcall!(distance).frequencyHz = ((((0) as f64).max((jcall!(data).n(8)) as f64)) as f32);
+            jcall!(distance).dampingRatio = (if (jcall!(data).p(9).chars().count() as i32) == 0 { ((1) as f32) } else { ((((0) as f64).max((jcall!(data).n(9)) as f64)) as f32) });
             result = distance.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::jbox2d::dynamics::joints::JointDef::JointDefDyn>>);
         } else if (String::from("Physics2::AddRevoluteJointBetweenTwoBodies") == r#type.clone()) {
             let mut pivot: Option<Rc<RefCell<RevoluteJointDef>>> = RevoluteJointDef::new();
@@ -97,7 +104,7 @@ impl GDPhysicsJoints {
             jcall!(pivot).upperAngle = GDPhysicsJoints::angle(jcall!(data).n(10));
             jcall!(pivot).enableMotor = GDPhysicsJoints::enabled(jcall!(data).p(11));
             jcall!(pivot).motorSpeed = GDPhysicsJoints::angle(jcall!(data).n(12));
-            jcall!(pivot).maxMotorTorque = (((0).max(jcall!(data).n(13))) as f32);
+            jcall!(pivot).maxMotorTorque = ((((0) as f64).max((jcall!(data).n(13)) as f64)) as f32);
             result = pivot.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::jbox2d::dynamics::joints::JointDef::JointDefDyn>>);
         } else if (String::from("Physics2::AddPrismaticJoint") == r#type.clone()) {
             let mut slider: Option<Rc<RefCell<PrismaticJointDef>>> = PrismaticJointDef::new();
@@ -110,7 +117,7 @@ impl GDPhysicsJoints {
             jcall!(slider).upperTranslation = ((jcall!(data).n(11)) as f32) / scale;
             jcall!(slider).enableMotor = GDPhysicsJoints::enabled(jcall!(data).p(12));
             jcall!(slider).motorSpeed = ((jcall!(data).n(13)) as f32) / scale;
-            jcall!(slider).maxMotorForce = (((0).max(jcall!(data).n(14))) as f32);
+            jcall!(slider).maxMotorForce = ((((0) as f64).max((jcall!(data).n(14)) as f64)) as f32);
             result = slider.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::jbox2d::dynamics::joints::JointDef::JointDefDyn>>);
         } else if (String::from("Physics2::AddPulleyJoint") == r#type.clone()) {
             let mut pulley: Option<Rc<RefCell<PulleyJointDef>>> = PulleyJointDef::new();
@@ -129,10 +136,10 @@ impl GDPhysicsJoints {
             jcall!(({ let java_field = jcall!(wheel).localAnchorB.clone(); java_field })).set(localB.clone());
             { let java_receiver = ({ let java_field = jcall!(wheel).localAxisA.clone(); java_field }).clone(); let java_arguments = (GDPhysicsJoints::axis(a.clone(), jcall!(data).n(7)),); jcall!(java_receiver).set(java_arguments.0); };
             jcall!(wheel).frequencyHz = (if jcall!(data).n(8) > 0.0 { ((jcall!(data).n(8)) as f32) } else { ((1) as f32) });
-            jcall!(wheel).dampingRatio = (((0).max(jcall!(data).n(9))) as f32);
+            jcall!(wheel).dampingRatio = ((((0) as f64).max((jcall!(data).n(9)) as f64)) as f32);
             jcall!(wheel).enableMotor = GDPhysicsJoints::enabled(jcall!(data).p(10));
             jcall!(wheel).motorSpeed = GDPhysicsJoints::angle(jcall!(data).n(11));
-            jcall!(wheel).maxMotorTorque = (((0).max(jcall!(data).n(12))) as f32);
+            jcall!(wheel).maxMotorTorque = ((((0) as f64).max((jcall!(data).n(12)) as f64)) as f32);
             result = wheel.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::jbox2d::dynamics::joints::JointDef::JointDefDyn>>);
         } else if (String::from("Physics2::AddWeldJoint") == r#type.clone()) {
             let mut weld: Option<Rc<RefCell<WeldJointDef>>> = WeldJointDef::new();
@@ -140,7 +147,7 @@ impl GDPhysicsJoints {
             jcall!(({ let java_field = jcall!(weld).localAnchorB.clone(); java_field })).set(localB.clone());
             jcall!(weld).referenceAngle = GDPhysicsJoints::angle(jcall!(data).n(7));
             jcall!(weld).frequencyHz = (if jcall!(data).n(8) > 0.0 { ((jcall!(data).n(8)) as f32) } else { ((1) as f32) });
-            jcall!(weld).dampingRatio = (((0).max(jcall!(data).n(9))) as f32);
+            jcall!(weld).dampingRatio = ((((0) as f64).max((jcall!(data).n(9)) as f64)) as f32);
             result = weld.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::jbox2d::dynamics::joints::JointDef::JointDefDyn>>);
         } else if (String::from("Physics2::AddRopeJoint") == r#type.clone()) {
             let mut rope: Option<Rc<RefCell<RopeJointDef>>> = RopeJointDef::new();
@@ -152,8 +159,8 @@ impl GDPhysicsJoints {
             let mut friction: Option<Rc<RefCell<FrictionJointDef>>> = FrictionJointDef::new();
             jcall!(({ let java_field = jcall!(friction).localAnchorA.clone(); java_field })).set(localA.clone());
             jcall!(({ let java_field = jcall!(friction).localAnchorB.clone(); java_field })).set(localB.clone());
-            jcall!(friction).maxForce = (((0).max(jcall!(data).n(7))) as f32);
-            jcall!(friction).maxTorque = (((0).max(jcall!(data).n(8))) as f32);
+            jcall!(friction).maxForce = ((((0) as f64).max((jcall!(data).n(7)) as f64)) as f32);
+            jcall!(friction).maxTorque = ((((0) as f64).max((jcall!(data).n(8)) as f64)) as f32);
             result = friction.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::jbox2d::dynamics::joints::JointDef::JointDefDyn>>);
         } else {
             panic!("{:?}", format!("{}: {:?}", "IllegalArgumentException", (r#type.clone())));

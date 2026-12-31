@@ -22,6 +22,19 @@ pub struct GDRecolorizer {
     pub sources: Vec<Vec<Option<Rc<RefCell<GDWorldImage>>>>>,
     pub rendered: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDRecolorizer
+impl crate::java::lang::JavaCycles::JavaTrace for GDRecolorizer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rules, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.sources, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rendered, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rules);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.sources);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rendered);
+    }
+}
 
 pub static GDRecolorizer_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDRecolorizer>>>> = crate::JavaStatic::new(|| GDRecolorizer::new());
 
@@ -45,7 +58,7 @@ impl GDRecolorizer {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -65,7 +78,7 @@ impl GDRecolorizer {
     }
 
     pub fn new3(mut previous: Option<Rc<RefCell<GDRecolorizer>>>, mut sources: Vec<Vec<Option<Rc<RefCell<GDWorldImage>>>>>, mut rule: Option<Rc<RefCell<Rule>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct3(previous, sources, rule))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct3(previous, sources, rule))))
     }
     
 
@@ -89,7 +102,7 @@ impl GDRecolorizer {
 
     pub fn frame(&mut self, mut animation: i32, mut frame: i32) -> Option<Rc<RefCell<GDWorldImage>>> {
         let mut frames: Vec<Option<Rc<RefCell<GDWorldImage>>>> = self.sources[((0).max((animation).min((self.sources.len() as i32) - 1))) as usize].clone();
-        let mut source: Option<Rc<RefCell<GDWorldImage>>> = frames[(((frame.clone(), (frames.len() as i32).clone()) as f64).floorMod()) as usize].clone();
+        let mut source: Option<Rc<RefCell<GDWorldImage>>> = frames[({ let x = (frame) as i32; let y = ((frames.len() as i32)) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; (if adjust { r + y } else { r }) }) as usize].clone();
         if !jcall!(self.rendered).containsKey(crate::java::lang::JavaSelf::java_box_reference(source.clone())) {
             let mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>> = jcall!(source).getSource();
             let mut width: i32 = { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getWidth(jcall!(image)) };
@@ -119,6 +132,13 @@ pub struct Hsl {
     pub saturation: f64,
     pub lightness: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Hsl
+impl crate::java::lang::JavaCycles::JavaTrace for Hsl {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Hsl {
@@ -141,7 +161,7 @@ impl Hsl {
         }
 
         pub fn new(mut color: i32) -> Option<Rc<RefCell<Self>>> {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(color);
             this
         }
@@ -198,6 +218,17 @@ pub struct Rule {
     pub saturationScope: f64,
     pub lightnessScope: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Rule
+impl crate::java::lang::JavaCycles::JavaTrace for Rule {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.from, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.to, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.from);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.to);
+    }
+}
 
 
 impl Rule {
@@ -217,19 +248,19 @@ impl Rule {
             };
             this.from = Hsl::new(from.clone());
             this.to = Hsl::new(to.clone());
-            this.hueScope = { let java_value = ((0).max(hue / 360.0)).clone(); java_value };
-            this.saturationScope = { let java_value = ((0).max(saturation / 100.0)).clone(); java_value };
-            this.lightnessScope = { let java_value = ((0).max(lightness / 100.0)).clone(); java_value };
+            this.hueScope = { let java_value = (((0) as f64).max((hue / 360.0) as f64)).clone(); java_value };
+            this.saturationScope = { let java_value = (((0) as f64).max((saturation / 100.0) as f64)).clone(); java_value };
+            this.lightnessScope = { let java_value = (((0) as f64).max((lightness / 100.0) as f64)).clone(); java_value };
             this
         }
 
         pub fn new(mut from: i32, mut to: i32, mut hue: f64, mut saturation: f64, mut lightness: f64) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(from, to, hue, saturation, lightness))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(from, to, hue, saturation, lightness))))
         }
         
 
         pub fn clamp(mut value: f64) -> f64 {
-            return (0).max((1).min(value));
+            return ((0) as f64).max((((1) as f64).min((value) as f64)) as f64);
         }
         
 

@@ -1,0 +1,114 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDAnimationBehaviorBase extends Object*)
+TYPE
+  GDAnimationBehaviorBase* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+  END
+VAR
+  GDAnimationBehaviorBase__sinit: BOOLEAN
+  GDAnimationBehaviorBase__sv_instance*: Object
+PROCEDURE GDAnimationBehaviorBase__sget_instance*(): Object; BEGIN GDAnimationBehaviorBase__clinit(); RETURN GDAnimationBehaviorBase__sv_instance END GDAnimationBehaviorBase__sget_instance;
+PROCEDURE GDAnimationBehaviorBase__sset_instance*(v: Object): Object; BEGIN GDAnimationBehaviorBase__clinit(); GDAnimationBehaviorBase__sv_instance := v; RETURN v END GDAnimationBehaviorBase__sset_instance;
+PROCEDURE GDAnimationBehaviorBase__clinit*();
+BEGIN
+    IF GDAnimationBehaviorBase__sinit THEN RETURN END
+    GDAnimationBehaviorBase__sinit := TRUE
+    Object__clinit()
+    GDAnimationBehaviorBase__sv_instance := GDAnimationBehaviorBase__new_0__h()
+END GDAnimationBehaviorBase__clinit;
+PROCEDURE GDAnimationBehaviorBase__initFields*(this: GDAnimationBehaviorBase);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+END GDAnimationBehaviorBase__initFields;
+PROCEDURE GDAnimationBehaviorBase__init_0__p*(this: GDAnimationBehaviorBase);
+BEGIN
+    Object__init_0__h(this)
+    GDAnimationBehaviorBase__initFields(this)
+END GDAnimationBehaviorBase__init_0__p;
+PROCEDURE GDAnimationBehaviorBase__new_0__p*(): Object;
+  VAR this: GDAnimationBehaviorBase
+BEGIN
+    GDAnimationBehaviorBase__clinit()
+    NEW(this)
+    GDAnimationBehaviorBase__init_0__p(this)
+    RETURN this
+END GDAnimationBehaviorBase__new_0__p;
+PROCEDURE GDAnimationBehaviorBase__s_getInstance_0__p*(): Object;
+BEGIN
+    GDAnimationBehaviorBase__clinit()
+        RETURN GDAnimationBehaviorBase__sget_instance()
+    RETURN NIL
+END GDAnimationBehaviorBase__s_getInstance_0__p;
+(*jparams GDAnimationBehaviorBase__m_init_2__pOAO_rAO GDObject,_*)
+PROCEDURE (this: GDAnimationBehaviorBase) m_init_2__pOAO_rAO*(l_gdObject: Object; l_animationInterfaceFactoryInterfaceArray: JObjArray): JObjArray;
+  VAR
+    l_size: INT32
+    l_initIndexedAnimationInterfaceArray: JObjArray
+    l_commonStrings: Object
+    l_e: Object
+    l_index: INT32
+    jres_N79522: JAny
+    jexc_N79522: Object
+    jtbrk_N79522: BOOLEAN
+    jtcont_N79522: BOOLEAN
+  PROCEDURE jtry_N79522();
+  BEGIN
+                l_initIndexedAnimationInterfaceArray.a[l_index] := jcast_IndexedAnimation(jm_getInstance_1__hI__cAnimationInterfaceFactoryInterface(l_animationInterfaceFactoryInterfaceArray.a[l_index], jm_hashCode_0__h__cGDObject(l_gdObject)))
+  END jtry_N79522;
+BEGIN
+        l_size := jr_alen(l_animationInterfaceFactoryInterfaceArray)
+        l_initIndexedAnimationInterfaceArray := jr_newObjArray(l_size)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jtbrk_N79522 := FALSE; jtcont_N79522 := FALSE; jres_N79522 := NIL
+            PCALL(jres_N79522, jtry_N79522)
+            IF jres_N79522 # NIL THEN
+                jexc_N79522 := jr_excObj(jres_N79522)
+                IF jisa_Exception(jexc_N79522) THEN
+                    l_e := jexc_N79522
+                l_commonStrings := CommonStrings__s_getInstance_0__h()
+                jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jm_toString_0__h__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(StringMaker__new_0__h(), jm_toString_0__h__cAnimationInterfaceFactoryInterface(l_animationInterfaceFactoryInterfaceArray.a[l_index])), jr_str(" index: ")), l_index)), this, jgetf_CONSTRUCTOR__cCommonStrings(l_commonStrings), l_e)
+                jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jm_toString_0__h__cGDObject(l_gdObject), this, jgetf_CONSTRUCTOR__cCommonStrings(l_commonStrings), l_e)
+                ELSE
+                    RAISE(jres_N79522)
+                END
+            END
+            l_index := l_index + 1
+        END
+        RETURN l_initIndexedAnimationInterfaceArray
+    RETURN NIL
+END m_init_2__pOAO_rAO;
+PROCEDURE (this: GDAnimationBehaviorBase) m_setAnimationArray_1__pAO_rV*(l_rotationAnimationInterfaceArray: JObjArray);
+BEGIN
+END m_setAnimationArray_1__pAO_rV;
+PROCEDURE (this: GDAnimationBehaviorBase) m_hasFocus_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_hasFocus_0__p_rZ;
+PROCEDURE (this: GDAnimationBehaviorBase) m_setFocus_1__pZ_rV*(l_focused: BOOLEAN);
+BEGIN
+END m_setFocus_1__pZ_rV;
+(*jparams GDAnimationBehaviorBase__m_add_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDAnimationBehaviorBase) m_add_1__pO_rV*(l_gameLayer: Object);
+BEGIN
+END m_add_1__pO_rV;
+(*jparams GDAnimationBehaviorBase__m_set_2__pOO_rV GDGameLayer,GDObject*)
+PROCEDURE (this: GDAnimationBehaviorBase) m_set_2__pOO_rV*(l_gameLayer: Object; l_gdObject: Object);
+BEGIN
+END m_set_2__pOO_rV;
+(*jparams GDAnimationBehaviorBase__m_setRotation_2__pOI_rV GDGameLayer,_*)
+PROCEDURE (this: GDAnimationBehaviorBase) m_setRotation_2__pOI_rV*(l_gameLayer: Object; l_angleAdjustment: INT32);
+BEGIN
+END m_setRotation_2__pOI_rV;
+(*jparams GDAnimationBehaviorBase__m_animate_3__pOAOJ_rV GDObject,_,_*)
+PROCEDURE (this: GDAnimationBehaviorBase) m_animate_3__pOAOJ_rV*(l_gdObject: Object; l_initIndexedAnimationInterfaceArray: JObjArray; l_timeDelta: INT64);
+BEGIN
+END m_animate_3__pOAOJ_rV;
+(*jparams GDAnimationBehaviorBase__m_toString_2__pOO_rV GDObject,StringMaker*)
+PROCEDURE (this: GDAnimationBehaviorBase) m_toString_2__pOO_rV*(l_gdObject: Object; l_stringBuffer: Object);
+BEGIN
+END m_toString_2__pOO_rV;
+

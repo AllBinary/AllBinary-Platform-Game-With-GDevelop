@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDEditorSettings extends Object*)
+TYPE
+  GDEditorSettings* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDEditorSettings__sinit: BOOLEAN
+PROCEDURE GDEditorSettings__clinit*();
+BEGIN
+    IF GDEditorSettings__sinit THEN RETURN END
+    GDEditorSettings__sinit := TRUE
+    Object__clinit()
+END GDEditorSettings__clinit;
+PROCEDURE GDEditorSettings__initFields*(this: GDEditorSettings);
+BEGIN
+END GDEditorSettings__initFields;
+PROCEDURE GDEditorSettings__init_1__pO*(this: GDEditorSettings; l_jsonObject: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDEditorSettings__initFields(this)
+END GDEditorSettings__init_1__pO;
+PROCEDURE GDEditorSettings__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDEditorSettings
+BEGIN
+    GDEditorSettings__clinit()
+    NEW(this)
+    GDEditorSettings__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDEditorSettings__new_1__pO;
+

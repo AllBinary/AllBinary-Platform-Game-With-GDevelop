@@ -29,6 +29,13 @@ pub struct GDMutableGrid {
     pub solid: Vec<bool>,
     pub bounds: Vec<i32>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDMutableGrid
+impl crate::java::lang::JavaCycles::JavaTrace for GDMutableGrid {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GDMutableGrid_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDMutableGrid>>>> = crate::JavaStatic::new(|| GDMutableGrid::new());
 
@@ -83,7 +90,7 @@ impl GDMutableGrid {
         this.stride = { let java_value = ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getWidth(jcall!(image)) }).clone(); java_value };
         this.source = { let java_value = (vec![0; (this.stride * { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(image)) }) as usize]).clone(); java_value };
         { let java_receiver = image.clone(); let java_arguments = (this.source.clone(), 0, this.stride.clone(), 0, 0, this.stride.clone(), { let java_argument = { let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(image)) }; java_argument },); jcall!(java_receiver).getRGB(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5, java_arguments.6); };
-        this.solid = { let java_value = (vec![false; (this.stride / size * ({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(image)) } / size)) as usize]).clone(); java_value };
+        this.solid = { let java_value = (vec![false; (this.stride / size * (({ let java_arguments = (); crate::javax::microedition::lcdui::Image::ImageDyn::getHeight(jcall!(image)) }) / size)) as usize]).clone(); java_value };
         for mut token in (collision.split(&String::from(",")).map(String::from).collect::<Vec<String>>()).clone() {
             if !token.trim().to_string().is_empty() {
                 { let java_index = (token.trim().to_string().parse::<i32>().unwrap()) as usize; this.solid[java_index] = true; };
@@ -117,7 +124,7 @@ impl GDMutableGrid {
         let mut to: i32 = (at / self.columns * width + at % self.columns) * self.size;
         for y in (0..self.size) {
             if id < 0 {
-                Arrays::fill(self.picture.clone(), to + y * width, to + y * width + self.size, 0);
+                { let java_from = to + y * width; let java_to = to + y * width + self.size; let java_fill = (0).clone(); self.picture[java_from as usize..java_to as usize].fill(java_fill); };
             } else {
                 
                 { let java_copy_source = self.source[(from + y * self.stride) as usize..(from + y * self.stride + self.size) as usize].to_vec(); let java_copy_start = (to + y * width) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); self.picture[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
@@ -144,8 +151,8 @@ impl GDMutableGrid {
             rectangles[({ let value = used; used += 1; value }) as usize] = (x + 1) * ({ let java_field = jcall!(({ let java_field = jcall!(map).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().width.clone(); java_field }) / self.columns - left;
             rectangles[({ let value = used; used += 1; value }) as usize] = (y + 1) * ({ let java_field = jcall!(({ let java_field = jcall!(map).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().height.clone(); java_field }) / self.rows - top;
         }
-        self.bounds = { let java_value = (Arrays::copyOf(rectangles.clone(), used.clone())).clone(); java_value };
-        jcall!(map).as_GDGameLayer_mut().tileSurfaces = Arrays::copyOf(self.bounds.clone(), (self.bounds.len() as i32).clone());
+        self.bounds = { let java_value = ({ let mut copied = (rectangles).clone(); let count = used; assert!(count >= 0, "NegativeArraySizeException"); copied.resize_with(count as usize, Default::default); copied }).clone(); java_value };
+        jcall!(map).as_GDGameLayer_mut().tileSurfaces = { let mut copied = (self.bounds).clone(); let count = (self.bounds.len() as i32); assert!(count >= 0, "NegativeArraySizeException"); copied.resize_with(count as usize, Default::default); copied };
         for r in (0..used).step_by((4) as usize) {
             jcall!(map).as_GDGameLayer_mut().tileSurfaces[(r + 2) as usize] += jcall!(map).as_GDGameLayer_mut().tileSurfaces[(r) as usize].clone();
             jcall!(map).as_GDGameLayer_mut().tileSurfaces[(r + 3) as usize] += jcall!(map).as_GDGameLayer_mut().tileSurfaces[(r + 1) as usize].clone();

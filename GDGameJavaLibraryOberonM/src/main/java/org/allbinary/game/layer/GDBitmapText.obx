@@ -1,0 +1,400 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDBitmapText extends Object*)
+TYPE
+  GDBitmapText* = POINTER TO RECORD (Object)
+    f_glyphs*: Object
+    f_lineHeight*: INT32
+    f_wrap*: INT32
+    f_atlasWidth*: INT32
+    f_scale*: LONGREAL
+    f_atlas*: JIntArray
+    f_pixels*: JIntArray
+    f_mask*: JIntArray
+    f_width*: INT32
+    f_height*: INT32
+    f_tint*: INT32
+    f_text*: Object
+    f_recolor*: BOOLEAN
+    f_outlined*: Object
+    f_buttonThickness*: INT32
+    f_buttonColor*: INT32
+    f_buttonPixels*: JIntArray
+  END
+VAR
+  GDBitmapText__sinit: BOOLEAN
+  GDBitmapText__sv_EMPTY*: Object
+PROCEDURE GDBitmapText__sget_EMPTY*(): Object; BEGIN GDBitmapText__clinit(); RETURN GDBitmapText__sv_EMPTY END GDBitmapText__sget_EMPTY;
+PROCEDURE GDBitmapText__sset_EMPTY*(v: Object): Object; BEGIN GDBitmapText__clinit(); GDBitmapText__sv_EMPTY := v; RETURN v END GDBitmapText__sset_EMPTY;
+PROCEDURE GDBitmapText__clinit*();
+BEGIN
+    IF GDBitmapText__sinit THEN RETURN END
+    GDBitmapText__sinit := TRUE
+    Object__clinit()
+    GDBitmapText__sv_EMPTY := GDBitmapText__new_0__h()
+END GDBitmapText__clinit;
+PROCEDURE GDBitmapText__initFields*(this: GDBitmapText);
+BEGIN
+    this.f_glyphs := HashMap__new_0__h()
+    this.f_atlas := jr_newIntArray(0)
+    this.f_pixels := jr_newIntArray(0)
+    this.f_mask := jr_newIntArray(0)
+    this.f_text := jr_str("")
+    this.f_recolor := TRUE
+    this.f_outlined := jr_str("")
+    this.f_buttonPixels := jr_newIntArray(0)
+END GDBitmapText__initFields;
+(*jparams GDBitmapText__m_buttonOutline_2__pIT_rV _,String*)
+PROCEDURE (this: GDBitmapText) m_buttonOutline_2__pIT_rV*(l_thickness: INT32; l_color: Object);
+  VAR
+    l_edge: INT32
+  PROCEDURE jif_N71870(): INT32;
+  BEGIN
+    IF ((l_thickness > 0) & (~jm_isEmpty_0__h__cString(l_color))) THEN RETURN GDRichText__s_rgb_1__hT(l_color) ELSE RETURN 0 END
+  END jif_N71870;
+BEGIN
+        IF (this = GDBitmapText__sget_EMPTY()) THEN
+            RETURN
+        END
+        l_edge := jif_N71870()
+        IF ((this.f_buttonThickness = l_thickness) & (this.f_buttonColor = l_edge)) THEN
+            RETURN
+        END
+        this.f_buttonThickness := l_thickness
+        this.f_buttonColor := l_edge
+        this.f_recolor := TRUE
+END m_buttonOutline_2__pIT_rV;
+PROCEDURE GDBitmapText__init_0__p*(this: GDBitmapText);
+BEGIN
+    Object__init_0__h(this)
+    GDBitmapText__initFields(this)
+END GDBitmapText__init_0__p;
+PROCEDURE GDBitmapText__new_0__p*(): Object;
+  VAR this: GDBitmapText
+BEGIN
+    GDBitmapText__clinit()
+    NEW(this)
+    GDBitmapText__init_0__p(this)
+    RETURN this
+END GDBitmapText__new_0__p;
+PROCEDURE GDBitmapText__init_6__pTTDIIT*(this: GDBitmapText; l_asset: Object; l_metrics: Object; l_scale: LONGREAL; l_wrap: INT32; l_tint: INT32; l_initial: Object);
+  VAR
+    l_image: Object
+    l_fields: JObjArray
+    l_glyph: JIntArray
+    l_k: INT32
+    l_i: INT32
+    l_value: Object
+    l_code: Object
+    jfi_N73103: INT32
+    jfit_N73103: Object
+BEGIN
+    Object__init_0__h(this)
+    GDBitmapText__initFields(this)
+        l_image := GDWorldImage__s_load_1__hT(l_asset)
+        this.f_atlasWidth := jm_getWidth_0__h__cImage(l_image)
+        this.f_atlas := jr_newIntArray((this.f_atlasWidth * jm_getHeight_0__h__cImage(l_image)))
+        jm_getRGB_7__hAIIIIIII__cImage(l_image, this.f_atlas, 0, this.f_atlasWidth, 0, 0, this.f_atlasWidth, jm_getHeight_0__h__cImage(l_image))
+        this.f_scale := l_scale
+        this.f_wrap := l_wrap
+        this.f_tint := l_tint
+        l_fields := jr_toObjArray(jm_split_1__hT__cString(l_metrics, jr_str(",")))
+        this.f_lineHeight := Integer__s_parseInt_1__hT(l_fields.a[0])
+        l_i := 1
+        WHILE ((l_i + 7) < jr_alen(l_fields)) DO
+            l_glyph := jr_newIntArray(7)
+            l_k := 0
+        WHILE (l_k < 7) DO
+                l_glyph.a[l_k] := Integer__s_parseInt_1__hT(l_fields.a[((l_i + l_k) + 1)])
+            l_k := l_k + 1
+            END
+            jm_put_2__hIAI__cHashMap(this.f_glyphs, Integer__s_parseInt_1__hT(l_fields.a[l_i]), l_glyph)
+            l_i := (l_i + 8)
+        END
+        l_value := StringBuilder__new_0__h()
+        IF (~jm_isEmpty_0__h__cString(l_initial)) THEN
+            jfit_N73103 := jm_iterator_0__h(jm_split_1__hT__cString(l_initial, jr_str(",")))
+            jfi_N73103 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N73103) THEN EXIT END
+                l_code := jm_next_0__h__cIterator(jfit_N73103)
+                jm_append_1__hC__cStringBuilder(l_value, jr_c16(Integer__s_parseInt_1__hT(l_code)))
+            END
+        END
+        GDBitmapText__u_setText_1__hT(this, jm_toString_0__h__cStringBuilder(l_value))
+END GDBitmapText__init_6__pTTDIIT;
+PROCEDURE GDBitmapText__new_6__pTTDIIT*(l_asset: Object; l_metrics: Object; l_scale: LONGREAL; l_wrap: INT32; l_tint: INT32; l_initial: Object): Object;
+  VAR this: GDBitmapText
+BEGIN
+    GDBitmapText__clinit()
+    NEW(this)
+    GDBitmapText__init_6__pTTDIIT(this, l_asset, l_metrics, l_scale, l_wrap, l_tint, l_initial)
+    RETURN this
+END GDBitmapText__new_6__pTTDIIT;
+PROCEDURE (this: GDBitmapText) m_text_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_text
+    RETURN NIL
+END m_text_0__p_rT;
+PROCEDURE (this: GDBitmapText) m_tint_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_tint
+    RETURN 0
+END m_tint_0__p_rI;
+PROCEDURE (this: GDBitmapText) m_width_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_width
+    RETURN 0
+END m_width_0__p_rI;
+PROCEDURE (this: GDBitmapText) m_height_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_height
+    RETURN 0
+END m_height_0__p_rI;
+PROCEDURE (this: GDBitmapText) m_setTint_1__pI_rV*(l_color_j1: INT32);
+BEGIN
+        IF ((this # GDBitmapText__sget_EMPTY()) & (this.f_tint # l_color_j1)) THEN
+            this.f_tint := l_color_j1
+            this.f_recolor := TRUE
+        END
+END m_setTint_1__pI_rV;
+PROCEDURE (this: GDBitmapText) m_wordWidth_1__pI_rI*(l_start: INT32): INT32;
+  VAR
+    l_length: INT32
+    l_glyph: JIntArray
+    l_i: INT32
+BEGIN
+        l_length := 0
+        l_i := l_start
+        WHILE ((l_i < jm_length_0__h__cString(this.f_text)) & (~Character__s_isWhitespace_1__hC(jm_charAt_1__hI__cString(this.f_text, l_i)))) DO
+            l_glyph := jr_toIntArray(jm_get_1__hI__cHashMap(this.f_glyphs, jm_charAt_1__hI__cString(this.f_text, l_i)))
+            IF (l_glyph # NIL) THEN
+                l_length := (l_length + l_glyph.a[6])
+            END
+            l_i := l_i + 1
+        END
+        RETURN l_length
+    RETURN 0
+END m_wordWidth_1__pI_rI;
+(*jparams GDBitmapText__m_colorGlyphs_2__pTI_rV String,_*)
+PROCEDURE (this: GDBitmapText) m_colorGlyphs_2__pTI_rV*(l_symbols: Object; l_rgb: INT32);
+  VAR
+    l_glyph: JIntArray
+    l_start: INT32
+    l_x: INT32
+    l_y: INT32
+    l_i: INT32
+  PROCEDURE jif_N74171(): Object;
+  BEGIN
+    IF ((BITAND(l_rgb, 16777215)) = 16777215) THEN RETURN l_symbols ELSE RETURN jr_str("") END
+  END jif_N74171;
+BEGIN
+        this.f_outlined := jif_N74171()
+        l_i := 0
+        LOOP
+            IF ~((l_i < jm_length_0__h__cString(l_symbols))) THEN EXIT END
+            LOOP
+            l_glyph := jr_toIntArray(jm_get_1__hI__cHashMap(this.f_glyphs, jm_charAt_1__hI__cString(l_symbols, l_i)))
+            IF (l_glyph = NIL) THEN
+                EXIT
+            END
+            l_y := 0
+        WHILE (l_y < l_glyph.a[3]) DO
+                l_start := ((((l_glyph.a[1] + l_y)) * this.f_atlasWidth) + l_glyph.a[0])
+                l_x := 0
+        WHILE (l_x < l_glyph.a[2]) DO
+                    this.f_atlas.a[(l_start + l_x)] := BITOR((BITAND(this.f_atlas.a[(l_start + l_x)], (-16777216))), (BITAND(l_rgb, 16777215)))
+            l_x := l_x + 1
+                END
+            l_y := l_y + 1
+            END
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+END m_colorGlyphs_2__pTI_rV;
+(*jparams GDBitmapText__m_setText_1__pT_rV String*)
+PROCEDURE (this: GDBitmapText) m_setText_1__pT_rV*(l_value_j1: Object);
+  VAR
+    l_maxWidth: INT32
+    l_x: INT32
+    l_y: INT32
+    l_letter: INT32
+    l_glyph: JIntArray
+    l_i: INT32
+    l_pass: INT32
+BEGIN
+        IF ((this = GDBitmapText__sget_EMPTY()) OR jm_equals_1__hT__cString(this.f_text, l_value_j1)) THEN
+            RETURN
+        END
+        this.f_text := l_value_j1
+        l_maxWidth := 0
+        l_pass := 0
+        WHILE (l_pass < 2) DO
+            l_x := 0
+            l_y := 0
+            l_i := 0
+        LOOP
+                IF ~((l_i < jm_length_0__h__cString(l_value_j1))) THEN EXIT END
+                LOOP
+                l_letter := jm_charAt_1__hI__cString(l_value_j1, l_i)
+                IF (l_letter = 10) THEN
+                    l_x := 0
+                    l_y := (l_y + this.f_lineHeight)
+                    EXIT
+                END
+                l_glyph := jr_toIntArray(jm_get_1__hI__cHashMap(this.f_glyphs, l_letter))
+                IF (l_glyph = NIL) THEN
+                    EXIT
+                END
+                IF (((((this.f_wrap > 0) & (l_x > 0)) & (l_i > 0)) & Character__s_isWhitespace_1__hC(jm_charAt_1__hI__cString(l_value_j1, (l_i - 1)))) & ((jr_d(jr_d(((l_x + GDBitmapText__u_wordWidth_1__hI(this, l_i))))) * this.f_scale) > jr_d(jr_d(this.f_wrap)))) THEN
+                    l_x := 0
+                    l_y := (l_y + this.f_lineHeight)
+                END
+                IF (l_pass = 1) THEN
+                    IF (jm_indexOf_1__hC__cString(this.f_outlined, l_letter) >= 0) THEN
+                        GDBitmapText__u_outline_3__hAIII(this, l_glyph, (l_x + l_glyph.a[4]), (l_y + l_glyph.a[5]))
+                    END
+                    GDBitmapText__u_drawGlyph_3__hAIII(this, l_glyph, (l_x + l_glyph.a[4]), (l_y + l_glyph.a[5]))
+                END
+                l_maxWidth := Math__s_max_2__hII(l_maxWidth, ((l_x + l_glyph.a[4]) + l_glyph.a[2]))
+                l_x := (l_x + l_glyph.a[6])
+                    EXIT
+                END
+            l_i := l_i + 1
+            END
+            IF (l_pass = 0) THEN
+                this.f_width := Math__s_max_2__hII(1, jr_d2i(Math__s_ceil_1__hD((jr_d(jr_d(l_maxWidth)) * this.f_scale))))
+                this.f_height := Math__s_max_2__hII(1, jr_d2i(Math__s_ceil_1__hD((jr_d(jr_d(((l_y + this.f_lineHeight)))) * this.f_scale))))
+                this.f_mask := jr_newIntArray((this.f_width * this.f_height))
+                this.f_pixels := jr_newIntArray(jr_alen(this.f_mask))
+            END
+            l_pass := l_pass + 1
+        END
+        this.f_recolor := TRUE
+END m_setText_1__pT_rV;
+PROCEDURE (this: GDBitmapText) m_drawGlyph_3__pAIII_rV*(l_glyph: JIntArray; l_dx: INT32; l_dy: INT32);
+  VAR
+    l_left: INT32
+    l_top: INT32
+    l_pixel: INT32
+    l_x: INT32
+    l_y: INT32
+BEGIN
+        l_left := jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_dx)) * this.f_scale)))
+        l_top := jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_dy)) * this.f_scale)))
+        l_y := 0
+        LOOP
+            IF ~(((jr_d(jr_d(l_y)) < (jr_d(jr_d(l_glyph.a[3])) * this.f_scale)) & ((l_top + l_y) < this.f_height))) THEN EXIT END
+            LOOP
+            IF ((l_top + l_y) < 0) THEN
+                EXIT
+            END
+            l_x := 0
+        LOOP
+                IF ~(((jr_d(jr_d(l_x)) < (jr_d(jr_d(l_glyph.a[2])) * this.f_scale)) & ((l_left + l_x) < this.f_width))) THEN EXIT END
+                LOOP
+                IF ((l_left + l_x) < 0) THEN
+                    EXIT
+                END
+                l_pixel := this.f_atlas.a[(((((l_glyph.a[1] + jr_d2i(((jr_d(jr_d(l_y)) / this.f_scale))))) * this.f_atlasWidth) + l_glyph.a[0]) + jr_d2i(((jr_d(jr_d(l_x)) / this.f_scale))))]
+                IF ((jr_iushr(l_pixel, 24)) # 0) THEN
+                    this.f_mask.a[(((((l_top + l_y)) * this.f_width) + l_left) + l_x)] := l_pixel
+                END
+                    EXIT
+                END
+            l_x := l_x + 1
+            END
+                EXIT
+            END
+            l_y := l_y + 1
+        END
+END m_drawGlyph_3__pAIII_rV;
+PROCEDURE (this: GDBitmapText) m_outline_3__pAIII_rV*(l_glyph: JIntArray; l_dx: INT32; l_dy: INT32);
+  VAR
+    l_left: INT32
+    l_top: INT32
+    l_pixel: INT32
+    l_index: INT32
+    l_col: INT32
+    l_row: INT32
+    l_x: INT32
+    l_y: INT32
+BEGIN
+        l_left := jr_d2i(((jr_d(jr_d(l_dx)) * this.f_scale)))
+        l_top := jr_d2i(((jr_d(jr_d(l_dy)) * this.f_scale)))
+        l_y := 0
+        WHILE (jr_d(jr_d(l_y)) < (jr_d(jr_d(l_glyph.a[3])) * this.f_scale)) DO
+            l_x := 0
+        LOOP
+                IF ~((jr_d(jr_d(l_x)) < (jr_d(jr_d(l_glyph.a[2])) * this.f_scale))) THEN EXIT END
+                LOOP
+                l_pixel := this.f_atlas.a[(((((l_glyph.a[1] + jr_d2i(((jr_d(jr_d(l_y)) / this.f_scale))))) * this.f_atlasWidth) + l_glyph.a[0]) + jr_d2i(((jr_d(jr_d(l_x)) / this.f_scale))))]
+                IF ((jr_iushr(l_pixel, 24)) < 128) THEN
+                    EXIT
+                END
+                l_row := Math__s_max_2__hII(0, ((l_top + l_y) - 1))
+        WHILE (l_row <= Math__s_min_2__hII((this.f_height - 1), ((l_top + l_y) + 1))) DO
+                    l_col := Math__s_max_2__hII(0, ((l_left + l_x) - 1))
+        WHILE (l_col <= Math__s_min_2__hII((this.f_width - 1), ((l_left + l_x) + 1))) DO
+                        l_index := ((l_row * this.f_width) + l_col)
+                        IF (this.f_mask.a[l_index] = 0) THEN
+                            this.f_mask.a[l_index] := (-14671840)
+                        END
+            l_col := l_col + 1
+                    END
+            l_row := l_row + 1
+                END
+                    EXIT
+                END
+            l_x := l_x + 1
+            END
+            l_y := l_y + 1
+        END
+END m_outline_3__pAIII_rV;
+(*jparams GDBitmapText__m_paint_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDBitmapText) m_paint_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_pixel: INT32
+    l_red: INT32
+    l_green: INT32
+    l_blue: INT32
+    l_i: INT32
+    l_dx: INT32
+    l_dy: INT32
+    l_step: INT32
+BEGIN
+        IF (jr_alen(this.f_pixels) = 0) THEN
+            RETURN
+        END
+        IF this.f_recolor THEN
+            IF ((this.f_buttonThickness > 0) & (jr_alen(this.f_buttonPixels) # jr_alen(this.f_mask))) THEN
+                this.f_buttonPixels := jr_newIntArray(jr_alen(this.f_mask))
+            END
+            l_i := 0
+            WHILE (l_i < jr_alen(this.f_mask)) DO
+                l_pixel := this.f_mask.a[l_i]
+                IF (this.f_buttonThickness > 0) THEN
+                    this.f_buttonPixels.a[l_i] := BITOR((BITAND(l_pixel, (-16777216))), (BITAND(this.f_buttonColor, 16777215)))
+                END
+                l_red := jr_idiv(((BITAND((jr_iushr(l_pixel, 16)), 255)) * (BITAND((jr_iushr(this.f_tint, 16)), 255))), 255)
+                l_green := jr_idiv(((BITAND((jr_iushr(l_pixel, 8)), 255)) * (BITAND((jr_iushr(this.f_tint, 8)), 255))), 255)
+                l_blue := jr_idiv(((BITAND(l_pixel, 255)) * (BITAND(this.f_tint, 255))), 255)
+                this.f_pixels.a[l_i] := BITOR(BITOR(BITOR((BITAND(l_pixel, (-16777216))), (jr_ishl(l_red, 16))), (jr_ishl(l_green, 8))), l_blue)
+                l_i := l_i + 1
+            END
+            this.f_recolor := FALSE
+        END
+        IF (this.f_buttonThickness > 0) THEN
+            l_step := 0
+            WHILE (l_step < 16) DO
+                l_dx := jr_l2i(Math__s_round_1__hD((jr_d(jr_d(this.f_buttonThickness)) * Math__s_cos_1__hD(((jr_d(jr_d(l_step)) * Math__sget_PI()) / jr_d(8.0D0))))))
+                l_dy := jr_l2i(Math__s_round_1__hD((jr_d(jr_d(this.f_buttonThickness)) * Math__s_sin_1__hD(((jr_d(jr_d(l_step)) * Math__sget_PI()) / jr_d(8.0D0))))))
+                jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_buttonPixels, 0, this.f_width, (l_x + l_dx), (l_y + l_dy), this.f_width, this.f_height, TRUE)
+                l_step := l_step + 1
+            END
+        END
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, 0, this.f_width, l_x, l_y, this.f_width, this.f_height, TRUE)
+END m_paint_3__pOII_rV;
+

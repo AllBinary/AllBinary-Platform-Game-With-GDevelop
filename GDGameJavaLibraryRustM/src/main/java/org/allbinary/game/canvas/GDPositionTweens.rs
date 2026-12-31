@@ -30,6 +30,23 @@ pub struct GDPositionTweens {
     pub cameraTransitions: Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>,
     pub completed: Option<Rc<RefCell<WeakHashMap<Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>>, Option<Rc<RefCell<HashSet<crate::JavaObject>>>>>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDPositionTweens
+impl crate::java::lang::JavaCycles::JavaTrace for GDPositionTweens {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.lockObject, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.active, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.sceneTransitions, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.cameraTransitions, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.completed, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.lockObject);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.active);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.sceneTransitions);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.cameraTransitions);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.completed);
+    }
+}
 
 
 impl GDPositionTweens {
@@ -55,7 +72,7 @@ impl GDPositionTweens {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -86,7 +103,7 @@ impl GDPositionTweens {
             let mut inverse: f64 = 1.0 - t;
             progress = 1.0 - inverse * inverse * inverse;
         } else if (String::from("easeInCirc") == easing.clone()) {
-            progress = { let java_value = (1.0 - (((0).max(1.0 - t * t)) as f64).sqrt()).clone(); java_value };
+            progress = { let java_value = (1.0 - ((((0) as f64).max((1.0 - t * t) as f64)) as f64).sqrt()).clone(); java_value };
         } else if (String::from("easeInCubic") == easing.clone()) {
             progress = t * t * t;
         } else {
@@ -116,7 +133,7 @@ impl GDPositionTweens {
     pub fn startSceneVariable(&mut self, mut scene: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDSceneGlobals::GDSceneGlobalsDyn>>>, mut variables: Option<Rc<RefCell<GDInstructionVariables>>>, mut name: String, mut path: String, mut target: f64, mut easing: String, mut start: i64, mut duration: i64) {
         { // synchronized (self.lockObject)
             for index in (0..={ let java_bound = jcall!(self.sceneTransitions).size() - 1; java_bound }).rev() {
-                if jcall!(({ let java_field = jcall!(jcall!(self.sceneTransitions).get(index.clone())).name.clone(); java_field })).equals(name.clone()) {
+                if (({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<SceneTransition>>>>(jcall!(self.sceneTransitions).get(index.clone()))).name.clone(); java_field }) == name.clone()) {
                     jcall!(self.sceneTransitions).removeIndex(index);
                 }
             }
@@ -141,7 +158,7 @@ impl GDPositionTweens {
                 let mut item: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDPositionTweens::TransitionDyn>>> = { let java_object = (jcall!(self.active).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDPositionTweens::TransitionDyn>>>>().cloned().expect("ClassCastException")) };
                 if match (&({ let java_field = jcall!(item).as_Transition_mut().layer.clone(); java_field }), &layer) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } && (({ let java_field = jcall!(item).as_Transition_mut().name.clone(); java_field }) == name.clone()) {
                     jcall!(self.active).removeIndex(index);
-                    if finish && { let java_receiver = item.clone(); let java_arguments = (({ let java_field = jcall!(item).as_Transition_mut().start.clone(); java_field }) + ({ let java_field = jcall!(item).as_Transition_mut().duration.clone(); java_field }),); let java_result = jcall!(java_receiver).update(java_arguments.0); java_result } {
+                    if finish && { let java_arguments = (({ let java_field = jcall!(item).as_Transition_mut().start.clone(); java_field }) + ({ let java_field = jcall!(item).as_Transition_mut().duration.clone(); java_field }),); crate::org::allbinary::game::canvas::GDPositionTweens::TransitionDyn::update(jcall!(item), java_arguments.0) } {
                         self.complete(item.clone());
                     }
                 }
@@ -233,7 +250,7 @@ impl GDPositionTweens {
         let mut transition: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDPositionTweens::TransitionDyn>>> = Transition::new(layer.clone(), name.clone(), true, { let java_argument = (({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) }) as f64); java_argument }, easing.clone(), now.clone(), duration.clone(), destroy.clone()).map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDPositionTweens::TransitionDyn>>);
         jcall!(transition).as_Transition_mut().alpha = true;
         jcall!(transition).as_Transition_mut().initialOpacity = ({ let java_field = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().opacity.clone(); java_field }).clone();
-        jcall!(transition).as_Transition_mut().distance = { let assigned = (0).max((255).min(target)) - ((({ let java_field = jcall!(transition).as_Transition_mut().initialOpacity.clone(); java_field })) as f64); assigned };
+        jcall!(transition).as_Transition_mut().distance = { let assigned = ((0) as f64).max((((255) as f64).min((target) as f64)) as f64) - ((({ let java_field = jcall!(transition).as_Transition_mut().initialOpacity.clone(); java_field })) as f64); assigned };
         self.schedule(transition.clone());
     }
     
@@ -281,7 +298,7 @@ impl GDPositionTweens {
             if jcall!(self.completed).containsKey(({ let java_field = jcall!(({ let java_field = jcall!(next).as_Transition_mut().layer.clone(); java_field })).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()) {
                 jcall!({ let receiver = jcall!(self.completed).get(({ let java_field = jcall!(({ let java_field = jcall!(next).as_Transition_mut().layer.clone(); java_field })).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()); receiver }).remove(({ let java_field = jcall!(next).as_Transition_mut().name.clone(); java_field }).clone());
             }
-            if { let java_receiver = next.clone(); let java_arguments = (({ let java_field = jcall!(next).as_Transition_mut().start.clone(); java_field }).clone(),); let java_result = jcall!(java_receiver).update(java_arguments.0); java_result } {
+            if { let java_arguments = (({ let java_field = jcall!(next).as_Transition_mut().start.clone(); java_field }).clone(),); crate::org::allbinary::game::canvas::GDPositionTweens::TransitionDyn::update(jcall!(next), java_arguments.0) } {
                 self.complete(next.clone());
             } else {
                 jcall!(self.active).add(crate::java::lang::JavaSelf::java_box_reference(next.clone()));
@@ -294,18 +311,18 @@ impl GDPositionTweens {
     pub fn update(&mut self, mut now: i64) {
         { // synchronized (self.lockObject)
             for index in (0..={ let java_bound = jcall!(self.cameraTransitions).size() - 1; java_bound }).rev() {
-                if jcall!({ let receiver = jcall!(self.cameraTransitions).get(index.clone()); receiver }).update(now.clone()) {
+                if jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<CameraTransition>>>>(jcall!(self.cameraTransitions).get(index.clone()))).update(now.clone()) {
                     jcall!(self.cameraTransitions).removeIndex(index);
                 }
             }
             for index in (0..={ let java_bound = jcall!(self.sceneTransitions).size() - 1; java_bound }).rev() {
-                if jcall!({ let receiver = jcall!(self.sceneTransitions).get(index.clone()); receiver }).update(now.clone()) {
+                if jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<SceneTransition>>>>(jcall!(self.sceneTransitions).get(index.clone()))).update(now.clone()) {
                     jcall!(self.sceneTransitions).removeIndex(index);
                 }
             }
             for index in (0..={ let java_bound = jcall!(self.active).size() - 1; java_bound }).rev() {
                 let mut transition: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDPositionTweens::TransitionDyn>>> = { let java_object = (jcall!(self.active).get(index.clone())).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDPositionTweens::TransitionDyn>>>>().cloned().expect("ClassCastException")) };
-                if jcall!(transition).update(now.clone()) {
+                if { let java_arguments = (now.clone(),); crate::org::allbinary::game::canvas::GDPositionTweens::TransitionDyn::update(jcall!(transition), java_arguments.0) } {
                     jcall!(self.active).removeIndex(index);
                     self.complete(transition.clone());
                 }
@@ -336,6 +353,15 @@ pub struct CameraTransition {
     pub toY: f64,
     pub start: i64,
     pub duration: i64,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of CameraTransition
+impl crate::java::lang::JavaCycles::JavaTrace for CameraTransition {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.state, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.state);
+    }
 }
 
 
@@ -373,13 +399,13 @@ impl CameraTransition {
         }
 
         pub fn new(mut state: Option<Rc<RefCell<GDInstructionState>>>, mut name: String, mut layer: String, mut x: f64, mut y: f64, mut easing: String, mut duration: i64) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(state, name, layer, x, y, easing, duration))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(state, name, layer, x, y, easing, duration))))
         }
         
 
         pub fn update(&mut self, mut now: i64) -> bool {
-            let mut t: f64 = (if self.duration <= 0_i64 { ((1) as f64) } else { (0).max((1).min((((now - self.start)) as f64) / ((self.duration) as f64))) });
-            let mut progress: f64 = (if t >= 1.0 { ((1) as f64) } else { GDPositionTweens::GDPositionTweens::eased(t.clone(), self.easing.clone()) });
+            let mut t: f64 = (if self.duration <= 0_i64 { ((1) as f64) } else { ((0) as f64).max((((1) as f64).min(((((now - self.start)) as f64) / ((self.duration) as f64)) as f64)) as f64) });
+            let mut progress: f64 = (if t >= 1.0 { ((1) as f64) } else { GDPositionTweens::eased(t.clone(), self.easing.clone()) });
             { let java_receiver = self.state.clone(); let java_arguments = (self.layer.clone(), { let java_argument = ((((((self.fromX) as f64) + (self.toX - ((self.fromX) as f64)) * progress) as f64).round() as i64) as i32); java_argument }, ((((((self.fromY) as f64) + (self.toY - ((self.fromY) as f64)) * progress) as f64).round() as i64) as i32),); jcall!(java_receiver).centerWorldView(java_arguments.0, java_arguments.1, java_arguments.2); };
             return t >= 1.0;
         }
@@ -395,6 +421,17 @@ pub struct SceneTransition {
     pub target: f64,
     pub start: i64,
     pub duration: i64,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of SceneTransition
+impl crate::java::lang::JavaCycles::JavaTrace for SceneTransition {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.scene, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.variables, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.scene);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.variables);
+    }
 }
 
 
@@ -431,14 +468,14 @@ impl SceneTransition {
         }
 
         pub fn new(mut scene: Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDSceneGlobals::GDSceneGlobalsDyn>>>, mut variables: Option<Rc<RefCell<GDInstructionVariables>>>, mut name: String, mut path: String, mut target: f64, mut easing: String, mut start: i64, mut duration: i64) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(scene, variables, name, path, target, easing, start, duration))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(scene, variables, name, path, target, easing, start, duration))))
         }
         
 
         // throws Exception
         pub fn update(&mut self, mut now: i64) -> bool {
-            let mut t: f64 = (if self.duration <= 0_i64 { ((1) as f64) } else { (1).min((0).max((((now - self.start)) as f64) / ((self.duration) as f64))) });
-            let mut value: f64 = (if t >= 1.0 { self.target.clone() } else { self.initial + (self.target - self.initial) * GDPositionTweens::GDPositionTweens::eased(t.clone(), self.easing.clone()) });
+            let mut t: f64 = (if self.duration <= 0_i64 { ((1) as f64) } else { ((1) as f64).min((((0) as f64).max(((((now - self.start)) as f64) / ((self.duration) as f64)) as f64)) as f64) });
+            let mut value: f64 = (if t >= 1.0 { self.target.clone() } else { self.initial + (self.target - self.initial) * GDPositionTweens::eased(t.clone(), self.easing.clone()) });
             jcall!(self.variables).set(crate::java::lang::JavaSelf::java_box_reference(self.scene.clone()), self.path.clone(), crate::java_into_object(value.clone()));
             return t >= 1.0;
         }
@@ -466,6 +503,17 @@ pub struct Transition {
     pub advanced: i32,
     pub otherDistance: f64,
     pub otherAdvanced: i32,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Transition
+impl crate::java::lang::JavaCycles::JavaTrace for Transition {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.layer, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.owner, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.layer);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.owner);
+    }
 }
 
 
@@ -513,12 +561,12 @@ impl Transition {
         }
 
         pub fn new(mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut name: String, mut horizontal: bool, mut target: f64, mut easing: String, mut start: i64, mut duration: i64, mut destroy: bool) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(layer, name, horizontal, target, easing, start, duration, destroy))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(layer, name, horizontal, target, easing, start, duration, destroy))))
         }
         
 
         pub fn progress(&mut self, mut now: i64) -> f64 {
-            return (if self.duration <= 0_i64 { 1.0 } else { (0).max((1).min((((now - self.start)) as f64) / ((self.duration) as f64))) });
+            return (if self.duration <= 0_i64 { 1.0 } else { ((0) as f64).max((((1) as f64).min(((((now - self.start)) as f64) / ((self.duration) as f64)) as f64)) as f64) });
         }
         
 
@@ -528,7 +576,7 @@ impl Transition {
                 return true;
             }
             let mut t: f64 = self.progress(now.clone());
-            { let java_arguments = (GDPositionTweens::GDPositionTweens::eased(t.clone(), self.easing.clone()),); self.apply(java_arguments.0) };
+            { let java_arguments = (GDPositionTweens::eased(t.clone(), self.easing.clone()),); self.apply(java_arguments.0) };
             if t >= 1.0 && self.destroy {
                 jcall!(self.layer).setDestroyed(true);
             }
@@ -549,7 +597,7 @@ impl Transition {
                 jcall!(self.owner).as_GDObject_mut().scaleY = (((((self.initialScaleY) as f64) + self.otherDistance * progress)) as f32);
                 jcall!(self.layer).updateGDObject(0_i64.clone());
             } else if self.resizing {
-                let mut dimension: i32 = (0).max(self.initialSize + amount);
+                let mut dimension: i32 = ((0) as i32).max((self.initialSize + amount) as i32);
                 { let java_receiver = ({ let java_field = jcall!(self.layer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone(); let java_arguments = ((if self.horizontal { dimension.clone() } else { ({ let java_field = jcall!(({ let java_field = jcall!(self.layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().width.clone(); java_field }).clone() }), (if self.horizontal { ({ let java_field = jcall!(({ let java_field = jcall!(self.layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().height.clone(); java_field }).clone() } else { dimension.clone() }),); jcall!(java_receiver).updateSize(java_arguments.0, java_arguments.1); };
                 jcall!(self.layer).updateSize();
             } else if self.alpha {
@@ -560,7 +608,7 @@ impl Transition {
                     jcall!(({ let java_field = jcall!(self.layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).setAngle2((((self.initialAngle + amount)) as i16), self.layer.clone());
                 }
             } else if delta != 0 || otherDelta != 0 {
-                { let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(self.layer)) } + ((if self.horizontal { delta.clone() } else { otherDelta.clone() })); java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(self.layer)) } + ((if self.horizontal { otherDelta.clone() } else { delta.clone() })); java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(self.layer)) }; java_argument },); crate::org::allbinary::layer::Layer::LayerDyn::setPosition(jcall!(self.layer), java_arguments.0, java_arguments.1, java_arguments.2) };
+                { let java_arguments = ({ let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(self.layer)) }) + ((if self.horizontal { delta.clone() } else { otherDelta.clone() })); java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(self.layer)) }) + ((if self.horizontal { otherDelta.clone() } else { delta.clone() })); java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(self.layer)) }; java_argument },); crate::org::allbinary::layer::Layer::LayerDyn::setPosition(jcall!(self.layer), java_arguments.0, java_arguments.1, java_arguments.2) };
                 jcall!(self.layer).updateGDObject(0_i64.clone());
             }
         }
@@ -585,6 +633,17 @@ pub struct VariableTransition {
     pub initial: f64,
     pub target: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of VariableTransition
+impl crate::java::lang::JavaCycles::JavaTrace for VariableTransition {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.variables, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.variables);
+    }
+}
 
 
 impl VariableTransition {
@@ -608,7 +667,7 @@ impl VariableTransition {
         }
 
         pub fn new(mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut name: String, mut path: String, mut variables: Option<Rc<RefCell<GDInstructionVariables>>>, mut target: f64, mut easing: String, mut start: i64, mut duration: i64, mut destroy: bool) -> Option<Rc<RefCell<Self>>> {
-            Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(layer, name, path, variables, target, easing, start, duration, destroy)))))
+            Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(layer, name, path, variables, target, easing, start, duration, destroy)))))
         }
         
 

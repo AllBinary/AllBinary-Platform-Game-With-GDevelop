@@ -1,0 +1,63 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDGameStartCanvas extends DemoCanvas*)
+TYPE
+  GDGameStartCanvas* = POINTER TO RECORD (DemoCanvas)
+    f_WAIT*: INT32
+  END
+VAR
+  GDGameStartCanvas__sinit: BOOLEAN
+PROCEDURE GDGameStartCanvas__clinit*();
+BEGIN
+    IF GDGameStartCanvas__sinit THEN RETURN END
+    GDGameStartCanvas__sinit := TRUE
+    DemoCanvas__clinit()
+END GDGameStartCanvas__clinit;
+PROCEDURE GDGameStartCanvas__initFields*(this: GDGameStartCanvas);
+BEGIN
+    this.f_WAIT := (jr_ishr(((jm_getDelay_0__h__cGameSpeed(GameSpeed__s_getInstance_0__h()) * 3)), 1))
+END GDGameStartCanvas__initFields;
+PROCEDURE GDGameStartCanvas__init_2__pOO*(this: GDGameStartCanvas; l_abeClientInformation: Object; l_commandListener: Object);
+BEGIN
+        DemoCanvas__init_7__hOOOOOOZ(this, l_abeClientInformation, l_commandListener, BasicHighScoresFactory__new_2__hOO(l_abeClientInformation, GDGameSoftwareInfo__s_getInstance_0__h()), NullPaintable__s_getInstance_0__h(), NullInitUpdatePaintable__s_getInstance_0__h(), GDGameStaticInitializerFactory__new_0__h(), FALSE)
+        GDGameStartCanvas__initFields(this)
+        GDGameStartCanvas__u_setWait_1__hI(this, this.f_WAIT)
+        GD0SpecialAnimation__s_getInstance_2__hOO(this, AllBinaryGameLayerManager__s_getNullInstance_0__h())
+END GDGameStartCanvas__init_2__pOO;
+PROCEDURE GDGameStartCanvas__new_2__pOO*(l_abeClientInformation: Object; l_commandListener: Object): Object;
+  VAR this: GDGameStartCanvas
+BEGIN
+    GDGameStartCanvas__clinit()
+    NEW(this)
+    GDGameStartCanvas__init_2__pOO(this, l_abeClientInformation, l_commandListener)
+    RETURN this
+END GDGameStartCanvas__new_2__pOO;
+PROCEDURE (this: GDGameStartCanvas) m_initPostPaint_0__p_rV*();
+BEGIN
+        GDGameStartCanvas__u_setBasicGameDemoPaintable_1__hO(this, GDGameMenuPaintable__new_1__hO(FormPaintable__new_1__hO(GDGameStartCanvas__u_getMenuForm_0__h(this))))
+        GDGameStartCanvas__u_setSpecialAnimationInterface_1__hO(this, GD0SpecialAnimation__s_getInstance_0__h())
+        GDGameStartCanvas__u_setDefaultPaintableInterface_1__hO(this, jm_getInstance_2__hOZ__cColorFillPaintableFactory(ColorFillPaintableFactory__s_getInstance_0__h(), jgetf_RED__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h()), FALSE))
+END m_initPostPaint_0__p_rV;
+PROCEDURE (this: GDGameStartCanvas) m_getNextRandom_0__p_rI*(): INT32;
+BEGIN
+        PreLogUtil__s_put_3__hTOT(jr_str("******************Demo Next Random Is Always 1"), this, jr_str("getNextRandom"))
+        RETURN 1
+    RETURN 0
+END m_getNextRandom_0__p_rI;
+PROCEDURE (this: GDGameStartCanvas) m_createGameLayerManager_1__pI_rO*(l_randomValue: INT32): Object;
+  VAR
+    l_gameInfo: Object
+    l_basicColorFactory: Object
+BEGIN
+        l_gameInfo := GameInfo__new_5__hOOOII(jgetf_BOT__cGameTypeFactory(GameTypeFactory__s_getInstance_0__h()), GameMode__sget_SERVER(), jgetf_PLAYER_TYPE_ONE__cPlayerTypesFactory(PlayerTypesFactory__s_getInstance_0__h()), GDGameLayerManager__sget_MAX_LEVEL(), l_randomValue)
+        l_basicColorFactory := BasicColorFactory__s_getInstance_0__h()
+        RETURN GDGameLayerManager__new_3__hOOO(jgetf_NULL_COLOR__cBasicColorFactory(l_basicColorFactory), jgetf_NULL_COLOR__cBasicColorFactory(l_basicColorFactory), l_gameInfo)
+    RETURN NIL
+END m_createGameLayerManager_1__pI_rO;
+PROCEDURE (this: GDGameStartCanvas) m_createRunnable_1__pI_rO*(l_randomValue: INT32): Object;
+BEGIN
+        RETURN GDGameGameCanvas__new_3__hOOO(this.f_abeClientInformation, NullCommandListener__sget_NULL_COMMAND_LISTENER(), GDGameStartCanvas__u_createGameLayerManager_1__hI(this, GDGameStartCanvas__u_getNextRandom_0__h(this)))
+    RETURN NIL
+END m_createRunnable_1__pI_rO;
+

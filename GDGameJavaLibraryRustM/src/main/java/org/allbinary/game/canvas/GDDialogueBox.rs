@@ -55,6 +55,23 @@ pub struct GDDialogueBox {
     pub typedFrame: i64,
     pub finishedFrame: i64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDDialogueBox
+impl crate::java::lang::JavaCycles::JavaTrace for GDDialogueBox {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.lines, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ids, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.labels, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.starts, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ends, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.lines);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ids);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.labels);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.starts);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ends);
+    }
+}
 
 pub static GDDialogueBox_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDDialogueBox>>>> = crate::JavaStatic::new(|| GDDialogueBox::new(0.0, false, false, false, false, false, false, false, String::from(""), 0, vec![0; (0) as usize]));
 pub static GDDialogueBox_WIDTH: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 0);
@@ -114,7 +131,7 @@ impl GDDialogueBox {
     }
 
     pub fn new(mut speed: f64, mut openOnAdd: bool, mut anywhere: bool, mut pause: bool, mut escape: bool, mut portrait: bool, mut closeAtEnd: bool, mut controls: bool, mut widthMode: String, mut spacing: i32, mut style: Vec<i32>) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(speed, openOnAdd, anywhere, pause, escape, portrait, closeAtEnd, controls, widthMode, spacing, style);
         this
     }
@@ -231,13 +248,13 @@ impl GDDialogueBox {
 
     pub fn skip(&mut self) {
         if self.current < jcall!(self.lines).size() {
-            self.revealed = { let java_value = (((jcall!(({ let java_field = jcall!(jcall!(self.lines).get(self.current.clone())).body.clone(); java_field })).length()) as f64)).clone(); java_value };
+            self.revealed = { let java_value = ((((({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Line>>>>(jcall!(self.lines).get(self.current.clone()))).body.clone(); java_field }).chars().count() as i32)) as f64)).clone(); java_value };
         }
     }
     
 
     pub fn typing(&mut self) -> bool {
-        return ({ let java_value = self.open && self.current < jcall!(self.lines).size(); java_value }) && self.revealed < ((jcall!(({ let java_field = jcall!(jcall!(self.lines).get(self.current.clone())).body.clone(); java_field })).length()) as f64);
+        return ({ let java_value = self.open && self.current < jcall!(self.lines).size(); java_value }) && self.revealed < (((({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Line>>>>(jcall!(self.lines).get(self.current.clone()))).body.clone(); java_field }).chars().count() as i32)) as f64);
     }
     
 
@@ -277,17 +294,17 @@ impl GDDialogueBox {
     
 
     pub fn focusedChoice(&mut self) -> String {
-        return (if self.waiting() { jcall!(self.ids).get(self.focused.clone()) } else { crate::java_into_object(String::from("")) });
+        return (if self.waiting() { crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.ids).get(self.focused.clone())) } else { String::from("") });
     }
     
 
     pub fn speaker(&mut self) -> String {
-        return (if jcall!(self.lines).isEmpty() { String::from("") } else { ({ let java_field = jcall!(jcall!(self.lines).get(self.current.clone())).speaker.clone(); java_field }).clone() });
+        return (if jcall!(self.lines).isEmpty() { String::from("") } else { ({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Line>>>>(jcall!(self.lines).get(self.current.clone()))).speaker.clone(); java_field }).clone() });
     }
     
 
     pub fn portrait(&mut self) -> String {
-        return (if jcall!(self.lines).isEmpty() { String::from("") } else { ({ let java_field = jcall!(jcall!(self.lines).get(self.current.clone())).portrait.clone(); java_field }).clone() });
+        return (if jcall!(self.lines).isEmpty() { String::from("") } else { ({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Line>>>>(jcall!(self.lines).get(self.current.clone()))).portrait.clone(); java_field }).clone() });
     }
     
 
@@ -308,7 +325,7 @@ impl GDDialogueBox {
         if self.typing() {
             self.skip();
         } else if self.waiting() {
-            self.picked = { let java_value = (jcall!(self.ids).get(self.focused.clone())).clone(); java_value };
+            self.picked = { let java_value = (crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.ids).get(self.focused.clone()))).clone(); java_value };
             self.pickedFrame = { let java_value = (jcall!(state).frameIndex()).clone(); java_value };
             self.clear();
             self.pendingClose = self.closeAtEnd.clone();
@@ -338,7 +355,7 @@ impl GDDialogueBox {
         }
         if self.typing() {
             let mut before: i32 = ((self.revealed) as i32);
-            self.revealed = { let java_value = ((jcall!(({ let java_field = jcall!(jcall!(self.lines).get(self.current.clone())).body.clone(); java_field })).length()).min(self.revealed + self.speed * ({ let java_field = jcall!(state).dialogueDelta.clone(); java_field }))).clone(); java_value };
+            self.revealed = { let java_value = ((((({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Line>>>>(jcall!(self.lines).get(self.current.clone()))).body.clone(); java_field }).chars().count() as i32)) as f64).min((self.revealed + self.speed * ({ let java_field = jcall!(state).dialogueDelta.clone(); java_field })) as f64)).clone(); java_value };
             if ((self.revealed) as i32) > before {
                 self.typedFrame = frame.clone();
             }
@@ -459,7 +476,7 @@ impl GDDialogueBox {
                 { let java_arguments = (({ let java_field = jcall!(line).body.clone(); java_field }).clone(), normal.clone(), textWidth.clone(),); self.layoutBodyText(java_arguments.0, java_arguments.1, java_arguments.2) };
                 let mut widths: Vec<i32> = vec![0; (jcall!(self.labels).size()) as usize];
                 for i in (0..(widths.len() as i32)) {
-                    widths[(i) as usize] = ((((((crate::javax::microedition::lcdui::Font::Font::stringWidthOnReference((bold).clone(), { let java_argument = jcall!(self.labels).get(i.clone()); java_argument })) as f64) / sx) as f64).ceil()) as i32);
+                    widths[(i) as usize] = ((((((crate::javax::microedition::lcdui::Font::Font::stringWidthOnReference((bold).clone(), crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.labels).get(i.clone())))) as f64) / sx) as f64).ceil()) as i32);
                 }
                 self.choiceBounds((((((y) as f64) / sy)) as i32), widths.clone());
                 self.layoutDirty = false;
@@ -480,8 +497,8 @@ impl GDDialogueBox {
             }
             jcall!(graphics).setFont(normal.clone());
             for i in (0..{ let java_bound = jcall!(self.starts).size(); java_bound }) {
-                let mut start: i32 = jcall!(self.starts).get(i.clone());
-                let mut end: i32 = (jcall!(self.ends).get(i.clone())).min(((self.revealed) as i32));
+                let mut start: i32 = crate::java::lang::JavaSelf::java_for_each_value::<i32>(jcall!(self.starts).get(i.clone()));
+                let mut end: i32 = (crate::java::lang::JavaSelf::java_for_each_value::<i32>(jcall!(self.ends).get(i.clone()))).min(((self.revealed) as i32));
                 if end <= start {
                     continue;
                 }
@@ -496,7 +513,7 @@ impl GDDialogueBox {
                     let mut w: i32 = (((((self.bounds[(start + 2) as usize]) as f64) * sx)) as i32);
                     let mut h: i32 = (((((self.bounds[(start + 3) as usize]) as f64) * sy)) as i32);
                     GDSettingsDialog::GDSettingsDialog::r#box(graphics.clone(), bx.clone(), by.clone(), w.clone(), h.clone(), (if i == self.focused { 0x8c5b26 } else { accent.clone() }));
-                    GDSettingsDialog::GDSettingsDialog::center(graphics.clone(), { let java_argument = jcall!(self.labels).get(i.clone()); java_argument }, bx + w / 2, by + h / 2);
+                    GDSettingsDialog::GDSettingsDialog::center(graphics.clone(), crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.labels).get(i.clone())), bx + w / 2, by + h / 2);
                 }
             } else if !self.typing() {
                 GDSettingsDialog::GDSettingsDialog::text(graphics.clone(), String::from(">"), x + width - 46, y + height - 34, 0xffdc84);
@@ -567,6 +584,13 @@ pub struct Line {
     pub body: String,
     pub portrait: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Line
+impl crate::java::lang::JavaCycles::JavaTrace for Line {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Line {
@@ -589,7 +613,7 @@ impl Line {
         }
 
         pub fn new(mut speaker: String, mut body: String, mut portrait: String) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(speaker, body, portrait))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(speaker, body, portrait))))
         }
 }
 

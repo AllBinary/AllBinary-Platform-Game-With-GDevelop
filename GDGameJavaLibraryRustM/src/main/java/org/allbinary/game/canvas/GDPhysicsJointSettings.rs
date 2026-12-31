@@ -29,6 +29,13 @@ macro_rules! jcall {
 // Property conversion between GDevelop pixels/degrees and JBox2D metres/radians. 
 pub struct GDPhysicsJointSettings {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDPhysicsJointSettings
+impl crate::java::lang::JavaCycles::JavaTrace for GDPhysicsJointSettings {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl GDPhysicsJointSettings {

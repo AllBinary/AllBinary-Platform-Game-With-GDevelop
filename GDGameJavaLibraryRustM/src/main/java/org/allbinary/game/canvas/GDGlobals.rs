@@ -68,6 +68,39 @@ pub struct GDGlobals {
     pub groupFactory: Option<Rc<RefCell<GroupFactory>>>,
     pub commonStrings: Option<Rc<RefCell<CommonStrings>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDGlobals
+impl crate::java::lang::JavaCycles::JavaTrace for GDGlobals {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.extensionNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.implicitStructureStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.pendingSoundPositions, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.songVolumes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.soundChannels, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.musicChannels, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.loadedSounds, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.extensionSounds, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.extraChannels, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.groupFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonStrings, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.extensionNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.implicitStructureStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.pendingSoundPositions);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.songVolumes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.soundChannels);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.musicChannels);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.loadedSounds);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.extensionSounds);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.extraChannels);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.groupFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonStrings);
+    }
+}
 
 
 impl GDGlobals {
@@ -125,7 +158,7 @@ impl GDGlobals {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -139,7 +172,7 @@ impl GDGlobals {
     // throws Exception
     pub fn extensionNode(&mut self, mut name: String, mut registry: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn>>> {
         if jcall!(self.extensionNodes).containsKey(crate::java_into_object(name.clone())) {
-            return jcall!(self.extensionNodes).get(crate::java_into_object(name.clone()));
+            return crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn>>>>(jcall!(self.extensionNodes).get(crate::java_into_object(name.clone())));
         }
         return ({ let java_field: crate::JavaObject = panic!("{:?}", String::from("NoSuchFieldException: Java reflection (Class.getField) is not available in the Rust conversion")); java_field }).clone();
     }
@@ -213,7 +246,7 @@ impl GDGlobals {
             let java_iterator = jcall!(java_iterable).iterator();
             while jcall!(java_iterator).hasNext() {
                 let mut player: Option<Rc<RefCell<PlayerComposite>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-            { let java_arguments = (player.clone(), { let java_argument = jcall!(self.songVolumes).get(crate::java::lang::JavaSelf::java_box_reference(player.clone())); java_argument },); crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn::setPlaybackVolume(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) };
+            { let java_arguments = (player.clone(), crate::java::lang::JavaSelf::java_for_each_value::<i32>(jcall!(self.songVolumes).get(crate::java::lang::JavaSelf::java_box_reference(player.clone()))),); crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn::setPlaybackVolume(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) };
             }
         }
         {
@@ -236,7 +269,7 @@ impl GDGlobals {
     
 
     pub fn setMasterVolume(&mut self, mut value: f64) {
-        self.masterVolume = { let java_value = ((0).max((100).min(value))).clone(); java_value };
+        self.masterVolume = { let java_value = (((0) as f64).max((((100) as f64).min((value) as f64)) as f64)).clone(); java_value };
         {
             let java_iterable = (jcall!(self.soundChannels).values()).clone();
             let java_iterator = jcall!(java_iterable).iterator();
@@ -271,7 +304,7 @@ impl GDGlobals {
         if !jcall!(self.extensionSounds).containsKey(crate::java_into_object(name.clone())) {
             jcall!(self.extensionSounds).put(crate::java_into_object(name.clone()), crate::java::lang::JavaSelf::java_box_reference(GDExtensionSound::new(name.clone())));
         }
-        let mut player: Option<Rc<RefCell<PlayerComposite>>> = { let java_arguments = ({ let java_argument = jcall!(self.extensionSounds).get(crate::java_into_object(name.clone())); java_argument },); crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn::prepareAudio(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
+        let mut player: Option<Rc<RefCell<PlayerComposite>>> = { let java_arguments = (crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<dyn crate::org::allbinary::media::audio::Sound::SoundDyn>>>>(jcall!(self.extensionSounds).get(crate::java_into_object(name.clone()))),); crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn::prepareAudio(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0) };
         { let java_arguments = (player.clone(), volume.clone(),); crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn::setPlaybackVolume(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::canvas::GDGlobals::GDGlobalsDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self), java_arguments.0, java_arguments.1) };
         jcall!(player).start();
     }
@@ -405,7 +438,7 @@ impl GDGlobals {
         if !jcall!(self.extraChannels).containsKey(crate::java_into_object(index.clone())) {
             jcall!(self.extraChannels).put(crate::java_into_object(index.clone()), crate::java::lang::JavaSelf::java_box_reference(BasicArrayListD::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayListD::BasicArrayListDDyn>>)));
         }
-        return jcall!(self.extraChannels).get(crate::java_into_object(index.clone()));
+        return crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>(jcall!(self.extraChannels).get(crate::java_into_object(index.clone())));
     }
     
 
@@ -442,7 +475,7 @@ impl GDGlobals {
     pub fn applyPitch(mut player: Option<Rc<RefCell<PlayerComposite>>>, mut pitch: f64) {
         let mut control: Option<Rc<RefCell<dyn Control>>> = jcall!(player).getControl(String::from("RateControl"));
         if crate::java::lang::JavaSelf::java_interface_cast::<dyn crate::javax::microedition::media::control::RateControl::RateControl, _>(&(control)).is_some() {
-            jcall!(({ let source = (control).clone(); source.as_ref().map(|reference| crate::java::lang::JavaSelf::java_interface_cast::<dyn RateControl, _>(&source).expect("ClassCastException: incompatible Java interface")) })).setRate((((((0.5).max((4).min(pitch)) * 100000.0) as f64).round() as i64) as i32));
+            jcall!(({ let source = (control).clone(); source.as_ref().map(|reference| crate::java::lang::JavaSelf::java_interface_cast::<dyn RateControl, _>(&source).expect("ClassCastException: incompatible Java interface")) })).setRate(((((((0.5) as f64).max((((4) as f64).min((pitch) as f64)) as f64) * 100000.0) as f64).round() as i64) as i32));
         }
     }
     
@@ -539,6 +572,17 @@ pub struct Channel {
     pub jouter: *mut GDGlobals,
     pub jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Channel
+impl crate::java::lang::JavaCycles::JavaTrace for Channel {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.player, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.player);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl Channel {
@@ -558,9 +602,9 @@ impl Channel {
             let mut dy: f64 = self.y - (unsafe { &mut *self.jouter }).listenerY;
             let mut dz: f64 = self.z - (unsafe { &mut *self.jouter }).listenerZ;
             let mut distance: f64 = ((dx * dx + dy * dy + dz * dz) as f64).sqrt();
-            let mut horizontal: f64 = ((dx.clone(), dz.clone()) as f64).hypot();
+            let mut horizontal: f64 = ((dx) as f64).hypot((dz) as f64);
             let mut pan: f64 = (if horizontal == 0.0 { ((0) as f64) } else { dx / horizontal });
-            let mut level: f64 = volume * (unsafe { &mut *self.jouter }).masterVolume * (unsafe { &mut *self.jouter }).soundShare / (10000.0 * (1).max(distance));
+            let mut level: f64 = volume * (unsafe { &mut *self.jouter }).masterVolume * (unsafe { &mut *self.jouter }).soundShare / (10000.0 * ((1) as f64).max((distance) as f64));
             let mut angle: f64 = (pan + 1.0) * std::f64::consts::PI / 4.0;
             { let java_receiver = self.player.clone(); let java_arguments = ({ let java_argument = ((((level * ((angle.clone()) as f64).cos()) as f64).round() as i64) as i32); java_argument }, ((((level * ((angle.clone()) as f64).sin()) as f64).round() as i64) as i32),); jcall!(java_receiver).setVolume(java_arguments.0, java_arguments.1); };
         }
@@ -585,7 +629,7 @@ impl Channel {
         }
 
         pub fn new(jouter: *mut GDGlobals, jouter_rc: Option<Rc<RefCell<dyn GDGlobalsDyn>>>, mut player: Option<Rc<RefCell<PlayerComposite>>>, mut volume: i32) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), player, volume))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), player, volume))))
         }
 }
 

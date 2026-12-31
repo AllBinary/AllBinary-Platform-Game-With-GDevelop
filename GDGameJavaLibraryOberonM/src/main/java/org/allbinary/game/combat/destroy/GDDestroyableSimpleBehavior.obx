@@ -1,0 +1,38 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.combat.destroy*)
+
+(*jclass GDDestroyableSimpleBehavior extends DestroyableSimpleBehavior*)
+TYPE
+  GDDestroyableSimpleBehavior* = POINTER TO RECORD (DestroyableSimpleBehavior)
+    f_logUtil*: Object
+  END
+VAR
+  GDDestroyableSimpleBehavior__sinit: BOOLEAN
+PROCEDURE GDDestroyableSimpleBehavior__clinit*();
+BEGIN
+    IF GDDestroyableSimpleBehavior__sinit THEN RETURN END
+    GDDestroyableSimpleBehavior__sinit := TRUE
+    DestroyableSimpleBehavior__clinit()
+END GDDestroyableSimpleBehavior__clinit;
+PROCEDURE GDDestroyableSimpleBehavior__initFields*(this: GDDestroyableSimpleBehavior);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+END GDDestroyableSimpleBehavior__initFields;
+PROCEDURE GDDestroyableSimpleBehavior__init_1__pO*(this: GDDestroyableSimpleBehavior; l_ownerLayer: Object);
+BEGIN
+        DestroyableSimpleBehavior__init_1__hO(this, l_ownerLayer)
+        GDDestroyableSimpleBehavior__initFields(this)
+END GDDestroyableSimpleBehavior__init_1__pO;
+PROCEDURE GDDestroyableSimpleBehavior__new_1__pO*(l_ownerLayer: Object): Object;
+  VAR this: GDDestroyableSimpleBehavior
+BEGIN
+    GDDestroyableSimpleBehavior__clinit()
+    NEW(this)
+    GDDestroyableSimpleBehavior__init_1__pO(this, l_ownerLayer)
+    RETURN this
+END GDDestroyableSimpleBehavior__new_1__pO;
+PROCEDURE (this: GDDestroyableSimpleBehavior) m_setDestroyed_1__pZ_rV*(l_destroyed: BOOLEAN);
+BEGIN
+        GDDestroyableSimpleBehavior__super_setDestroyed_1__hZ(this, l_destroyed)
+END m_setDestroyed_1__pZ_rV;
+

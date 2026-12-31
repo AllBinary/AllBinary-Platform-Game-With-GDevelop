@@ -1,0 +1,310 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.init*)
+
+(*jclass GDSwtCameraProjection extends GDCameraProjection*)
+TYPE
+  GDSwtCameraProjection* = POINTER TO RECORD (GDCameraProjection)
+  END
+VAR
+  GDSwtCameraProjection__sinit: BOOLEAN
+PROCEDURE GDSwtCameraProjection__clinit*();
+BEGIN
+    IF GDSwtCameraProjection__sinit THEN RETURN END
+    GDSwtCameraProjection__sinit := TRUE
+    GDCameraProjection__clinit()
+END GDSwtCameraProjection__clinit;
+PROCEDURE GDSwtCameraProjection__initFields*(this: GDSwtCameraProjection);
+BEGIN
+END GDSwtCameraProjection__initFields;
+PROCEDURE GDSwtCameraProjection__init_0__p*(this: GDSwtCameraProjection);
+BEGIN
+    GDCameraProjection__init_0__h(this)
+    GDSwtCameraProjection__initFields(this)
+END GDSwtCameraProjection__init_0__p;
+PROCEDURE GDSwtCameraProjection__new_0__p*(): Object;
+  VAR this: GDSwtCameraProjection
+BEGIN
+    GDSwtCameraProjection__clinit()
+    NEW(this)
+    GDSwtCameraProjection__init_0__p(this)
+    RETURN this
+END GDSwtCameraProjection__new_0__p;
+(*jparams GDSwtCameraProjection__m_readFrame_4__pOAIII_rZ Graphics,_,_,_*)
+PROCEDURE (this: GDSwtCameraProjection) m_readFrame_4__pOAIII_rZ*(l_graphics: Object; l_pixels: JIntArray; l_width: INT32; l_height: INT32): BOOLEAN;
+  VAR
+    l_display: Object
+    l_image: Object
+    l_data: Object
+    l_y: INT32
+    l_red: INT32
+    l_green: INT32
+    l_blue: INT32
+    l_r: INT32
+    l_g: INT32
+    l_b: INT32
+    l_pixel: INT32
+    l_i: INT32
+BEGIN
+        IF (~(jisa_SwtDisplayGraphics(l_graphics))) THEN
+            RETURN FALSE
+        END
+        l_display := jcast_SwtDisplayGraphics(l_graphics)
+        IF (~(jisa_SwtMutableImage(jm_getImage_0__h__cSwtDisplayGraphics(l_display)))) THEN
+            RETURN FALSE
+        END
+        l_image := jcast_SwtMutableImage(jm_getImage_0__h__cSwtDisplayGraphics(l_display))
+        IF ((jm_getWidth_0__h__cSwtMutableImage(l_image) < l_width) OR (jm_getHeight_0__h__cSwtMutableImage(l_image) < l_height)) THEN
+            RETURN FALSE
+        END
+        l_data := jm_getImageData_0__h__cSwtGraphicsImage((jcast_SwtGraphicsImage(jm_getImage_0__h__cSwtMutableImage(l_image))))
+        IF (~jgetf_isDirect__cPaletteData(jgetf_palette__cImageData(l_data))) THEN
+            RETURN FALSE
+        END
+        l_y := 0
+        WHILE (l_y < l_height) DO
+            jm_getPixels_5__hIIIAII__cImageData(l_data, 0, l_y, l_width, l_pixels, (l_y * l_width))
+            l_y := l_y + 1
+        END
+        l_red := jgetf_redMask__cPaletteData(jgetf_palette__cImageData(l_data))
+        l_green := jgetf_greenMask__cPaletteData(jgetf_palette__cImageData(l_data))
+        l_blue := jgetf_blueMask__cPaletteData(jgetf_palette__cImageData(l_data))
+        IF (((l_red # 16711680) OR (l_green # 65280)) OR (l_blue # 255)) THEN
+            l_r := Integer__s_numberOfTrailingZeros_1__hI(l_red)
+            l_g := Integer__s_numberOfTrailingZeros_1__hI(l_green)
+            l_b := Integer__s_numberOfTrailingZeros_1__hI(l_blue)
+            l_i := 0
+            WHILE (l_i < (l_width * l_height)) DO
+                l_pixel := l_pixels.a[l_i]
+                l_pixels.a[l_i] := BITOR(BITOR((jr_ishl((jr_iushr((BITAND(l_pixel, l_red)), l_r)), 16)), (jr_ishl((jr_iushr((BITAND(l_pixel, l_green)), l_g)), 8))), (jr_iushr((BITAND(l_pixel, l_blue)), l_b)))
+                l_i := l_i + 1
+            END
+        END
+        RETURN TRUE
+    RETURN FALSE
+END m_readFrame_4__pOAIII_rZ;
+(*jparams GDSwtCameraProjection__m_viewport_5__pOIIFF_rZ Graphics,_,_,_,_*)
+PROCEDURE (this: GDSwtCameraProjection) m_viewport_5__pOIIFF_rZ*(l_graphics: Object; l_x: INT32; l_y: INT32; l_scaleX: REAL; l_scaleY: REAL): BOOLEAN;
+  VAR
+    l_transform: Object
+    jres_N90872: JAny
+    jexc_N90872: Object
+    jtbrk_N90872: BOOLEAN
+    jtcont_N90872: BOOLEAN
+  PROCEDURE jtry_N90872();
+  BEGIN
+            jm_setElements_6__hFIIFII__cTransform(l_transform, l_scaleX, 0, 0, l_scaleY, l_x, l_y)
+            jm_setTransform_1__hO__cSwtGraphics(jgetf_g__cSwtDisplayGraphics((jcast_SwtDisplayGraphics(l_graphics))), l_transform)
+  END jtry_N90872;
+BEGIN
+        IF (~(jisa_SwtDisplayGraphics(l_graphics))) THEN
+            RETURN FALSE
+        END
+        l_transform := Transform__new_1__hO(EclipseDisplay__s_getDefault_0__h())
+        jtbrk_N90872 := FALSE; jtcont_N90872 := FALSE; jres_N90872 := NIL
+        PCALL(jres_N90872, jtry_N90872)
+        IF jres_N90872 # NIL THEN
+            jexc_N90872 := jr_excObj(jres_N90872)
+            IF TRUE THEN
+            jm_dispose_0__h__cTransform(l_transform)
+                RAISE(jres_N90872)
+            END
+        END
+            jm_dispose_0__h__cTransform(l_transform)
+        RETURN TRUE
+    RETURN FALSE
+END m_viewport_5__pOIIFF_rZ;
+PROCEDURE (this: GDSwtCameraProjection) m_supportsSliderRotation_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN TRUE
+    RETURN FALSE
+END m_supportsSliderRotation_0__p_rZ;
+(*jparams GDSwtCameraProjection__m_rotateSlider_5__pODIII_rV Graphics,_,_,_,_*)
+PROCEDURE (this: GDSwtCameraProjection) m_rotateSlider_5__pODIII_rV*(l_graphics: Object; l_zoom: LONGREAL; l_angle: INT32; l_centerX: INT32; l_centerY: INT32);
+  VAR
+    l_matrix: Object
+    l_swt: Object
+    l_util: Object
+    l_scale: REAL
+    jres_N91333: JAny
+    jexc_N91333: Object
+    jtbrk_N91333: BOOLEAN
+    jtcont_N91333: BOOLEAN
+  PROCEDURE jtry_N91333();
+  BEGIN
+            l_swt := jcast_SwtDisplayGraphics(l_graphics)
+            l_util := GDUtil__s_getInstance_0__h()
+            l_scale := jr_d2f(l_zoom)
+            jm_setElements_6__hFIIFFF__cTransform(l_matrix, l_scale, 0, 0, l_scale, ((jr_d2f(jr_d(jr_d2f(jm_SceneWindowWidth_0__h__cGDUtil(l_util)))) * ((jr_d2f(jr_d(1.0S0)) - l_scale))) / jr_d2f(jr_d(2.0S0))), ((jr_d2f(jr_d(jr_d2f(jm_SceneWindowHeight_0__h__cGDUtil(l_util)))) * ((jr_d2f(jr_d(1.0S0)) - l_scale))) / jr_d2f(jr_d(2.0S0))))
+            jm_translate_2__hII__cTransform(l_matrix, l_centerX, l_centerY)
+            jm_rotate_1__hI__cTransform(l_matrix, l_angle)
+            jm_translate_2__hII__cTransform(l_matrix, (-l_centerX), (-l_centerY))
+            jm_setTransform_1__hO__cSwtGraphics(jgetf_g__cSwtDisplayGraphics(l_swt), l_matrix)
+  END jtry_N91333;
+BEGIN
+        IF (~(jisa_SwtDisplayGraphics(l_graphics))) THEN
+            RETURN
+        END
+        l_matrix := Transform__new_1__hO(EclipseDisplay__s_getDefault_0__h())
+        jtbrk_N91333 := FALSE; jtcont_N91333 := FALSE; jres_N91333 := NIL
+        PCALL(jres_N91333, jtry_N91333)
+        IF jres_N91333 # NIL THEN
+            jexc_N91333 := jr_excObj(jres_N91333)
+            IF TRUE THEN
+            jm_dispose_0__h__cTransform(l_matrix)
+                RAISE(jres_N91333)
+            END
+        END
+            jm_dispose_0__h__cTransform(l_matrix)
+END m_rotateSlider_5__pODIII_rV;
+PROCEDURE (this: GDSwtCameraProjection) m_supportsWidthScale_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN TRUE
+    RETURN FALSE
+END m_supportsWidthScale_0__p_rZ;
+(*jparams GDSwtCameraProjection__m_scaleWidth_3__pOFI_rO Graphics,_,_*)
+PROCEDURE (this: GDSwtCameraProjection) m_scaleWidth_3__pOFI_rO*(l_graphics: Object; l_widthScale: REAL; l_originX: INT32): Object;
+BEGIN
+        IF (~(jisa_SwtDisplayGraphics(l_graphics))) THEN
+            RETURN l_graphics
+        END
+        RETURN WidthGraphics__new_3__hOFI(jcast_SwtDisplayGraphics(l_graphics), l_widthScale, l_originX)
+    RETURN NIL
+END m_scaleWidth_3__pOFI_rO;
+(*jparams GDSwtCameraProjection__m_reflect_4__pODII_rV Graphics,_,_,_*)
+PROCEDURE (this: GDSwtCameraProjection) m_reflect_4__pODII_rV*(l_graphics: Object; l_zoom: LONGREAL; l_y: INT32; l_height: INT32);
+  VAR
+    l_matrix: Object
+    l_util: Object
+    l_scale: REAL
+    jres_N93517: JAny
+    jexc_N93517: Object
+    jtbrk_N93517: BOOLEAN
+    jtcont_N93517: BOOLEAN
+  PROCEDURE jtry_N93517();
+  BEGIN
+            l_util := GDUtil__s_getInstance_0__h()
+            l_scale := jr_d2f(l_zoom)
+            jm_setElements_6__hFIIFFF__cTransform(l_matrix, l_scale, 0, 0, (-l_scale), ((jr_d2f(jr_d(jr_d2f(jm_SceneWindowWidth_0__h__cGDUtil(l_util)))) * ((jr_d2f(jr_d(1.0S0)) - l_scale))) / jr_d2f(jr_d(2.0S0))), (((jr_d2f(jr_d(jr_d2f(jm_SceneWindowHeight_0__h__cGDUtil(l_util)))) * ((jr_d2f(jr_d(1.0S0)) - l_scale))) / jr_d2f(jr_d(2.0S0))) + (jr_d2f(jr_d(jr_d2f((((2 * l_y) + l_height))))) * l_scale)))
+            jm_setTransform_1__hO__cSwtGraphics(jgetf_g__cSwtDisplayGraphics((jcast_SwtDisplayGraphics(l_graphics))), l_matrix)
+  END jtry_N93517;
+BEGIN
+        IF (~(jisa_SwtDisplayGraphics(l_graphics))) THEN
+            RETURN
+        END
+        l_matrix := Transform__new_1__hO(EclipseDisplay__s_getDefault_0__h())
+        jtbrk_N93517 := FALSE; jtcont_N93517 := FALSE; jres_N93517 := NIL
+        PCALL(jres_N93517, jtry_N93517)
+        IF jres_N93517 # NIL THEN
+            jexc_N93517 := jr_excObj(jres_N93517)
+            IF TRUE THEN
+            jm_dispose_0__h__cTransform(l_matrix)
+                RAISE(jres_N93517)
+            END
+        END
+            jm_dispose_0__h__cTransform(l_matrix)
+END m_reflect_4__pODII_rV;
+(*jparams GDSwtCameraProjection__m_transform_2__pOD_rV Graphics,_*)
+PROCEDURE (this: GDSwtCameraProjection) m_transform_2__pOD_rV*(l_graphics: Object; l_zoom: LONGREAL);
+  VAR
+    l_matrix: Object
+    l_util: Object
+    l_scale: REAL
+    jres_N94143: JAny
+    jexc_N94143: Object
+    jtbrk_N94143: BOOLEAN
+    jtcont_N94143: BOOLEAN
+  PROCEDURE jtry_N94143();
+  BEGIN
+            l_util := GDUtil__s_getInstance_0__h()
+            l_scale := jr_d2f(l_zoom)
+            jm_setElements_6__hFIIFFF__cTransform(l_matrix, l_scale, 0, 0, l_scale, ((jr_d2f(jr_d(jr_d2f(jm_SceneWindowWidth_0__h__cGDUtil(l_util)))) * ((jr_d2f(jr_d(1.0S0)) - l_scale))) / jr_d2f(jr_d(2.0S0))), ((jr_d2f(jr_d(jr_d2f(jm_SceneWindowHeight_0__h__cGDUtil(l_util)))) * ((jr_d2f(jr_d(1.0S0)) - l_scale))) / jr_d2f(jr_d(2.0S0))))
+            jm_setTransform_1__hO__cSwtGraphics(jgetf_g__cSwtDisplayGraphics((jcast_SwtDisplayGraphics(l_graphics))), l_matrix)
+  END jtry_N94143;
+BEGIN
+        IF (~(jisa_SwtDisplayGraphics(l_graphics))) THEN
+            RETURN
+        END
+        l_matrix := Transform__new_1__hO(EclipseDisplay__s_getDefault_0__h())
+        jtbrk_N94143 := FALSE; jtcont_N94143 := FALSE; jres_N94143 := NIL
+        PCALL(jres_N94143, jtry_N94143)
+        IF jres_N94143 # NIL THEN
+            jexc_N94143 := jr_excObj(jres_N94143)
+            IF TRUE THEN
+            jm_dispose_0__h__cTransform(l_matrix)
+                RAISE(jres_N94143)
+            END
+        END
+            jm_dispose_0__h__cTransform(l_matrix)
+END m_transform_2__pOD_rV;
+
+(*jclass WidthGraphics extends SwtDisplayGraphics*)
+(*jouter WidthGraphics GDSwtCameraProjection static*)
+TYPE
+  WidthGraphics* = POINTER TO RECORD (SwtDisplayGraphics)
+    f_scale*: REAL
+    f_origin*: INT32
+  END
+VAR
+  WidthGraphics__sinit: BOOLEAN
+PROCEDURE WidthGraphics__clinit*();
+BEGIN
+    IF WidthGraphics__sinit THEN RETURN END
+    WidthGraphics__sinit := TRUE
+    SwtDisplayGraphics__clinit()
+END WidthGraphics__clinit;
+PROCEDURE WidthGraphics__initFields*(this: WidthGraphics);
+BEGIN
+END WidthGraphics__initFields;
+PROCEDURE WidthGraphics__init_3__pOFI*(this: WidthGraphics; l_graphics_j1: Object; l_scale: REAL; l_origin: INT32);
+BEGIN
+            SwtDisplayGraphics__init_2__hOO(this, jgetf_g__cSwtDisplayGraphics(l_graphics_j1), jm_getImage_0__h__cSwtDisplayGraphics(l_graphics_j1))
+            WidthGraphics__initFields(this)
+            this.f_scale := l_scale
+            this.f_origin := l_origin
+END WidthGraphics__init_3__pOFI;
+PROCEDURE WidthGraphics__new_3__pOFI*(l_graphics_j1: Object; l_scale: REAL; l_origin: INT32): Object;
+  VAR this: WidthGraphics
+BEGIN
+    WidthGraphics__clinit()
+    NEW(this)
+    WidthGraphics__init_3__pOFI(this, l_graphics_j1, l_scale, l_origin)
+    RETURN this
+END WidthGraphics__new_3__pOFI;
+(*jparams WidthGraphics__m_drawImage_4__pOIII_rV Image,_,_,_*)
+PROCEDURE (this: WidthGraphics) m_drawImage_4__pOIII_rV*(l_image_j1: Object; l_x: INT32; l_y: INT32; l_anchor: INT32);
+  VAR
+    l_sourceWidth: INT32
+    l_height: INT32
+    l_width: INT32
+    l_left: INT32
+    l_dx: INT32
+    l_dy: INT32
+  PROCEDURE jif_N92598(): INT32;
+  BEGIN
+    IF ((BITAND(l_anchor, Graphics__sget_RIGHT())) # 0) THEN RETURN l_width ELSE RETURN jif_N92643() END
+  END jif_N92598;
+  PROCEDURE jif_N92643(): INT32;
+  BEGIN
+    IF ((BITAND(l_anchor, Graphics__sget_HCENTER())) # 0) THEN RETURN jr_idiv(l_width, 2) ELSE RETURN 0 END
+  END jif_N92643;
+  PROCEDURE jif_N92749(): INT32;
+  BEGIN
+    IF ((BITAND(l_anchor, Graphics__sget_BOTTOM())) # 0) THEN RETURN l_height ELSE RETURN jif_N92794() END
+  END jif_N92749;
+  PROCEDURE jif_N92794(): INT32;
+  BEGIN
+    IF ((BITAND(l_anchor, Graphics__sget_VCENTER())) # 0) THEN RETURN jr_idiv(l_height, 2) ELSE RETURN 0 END
+  END jif_N92794;
+BEGIN
+            l_sourceWidth := jm_getWidth_0__h__cImage(l_image_j1)
+            l_height := jm_getHeight_0__h__cImage(l_image_j1)
+            l_width := Math__s_round_1__hF((jr_d2f(jr_d(jr_d2f(l_sourceWidth))) * this.f_scale))
+            IF (l_width <= 0) THEN
+                RETURN
+            END
+            l_left := (this.f_origin + Math__s_round_1__hF((jr_d2f(jr_d(jr_d2f(((l_x - this.f_origin))))) * this.f_scale)))
+            l_dx := jif_N92598()
+            l_dy := jif_N92749()
+            jm_drawImage_9__hOIIIIIIII__cSwtGraphics(this.f_g, jcast_SwtGraphicsImage(jm_getImage_0__h__cImage(l_image_j1)), 0, 0, l_sourceWidth, l_height, (l_left - l_dx), (l_y - l_dy), l_width, l_height)
+END m_drawImage_4__pOIII_rV;
+

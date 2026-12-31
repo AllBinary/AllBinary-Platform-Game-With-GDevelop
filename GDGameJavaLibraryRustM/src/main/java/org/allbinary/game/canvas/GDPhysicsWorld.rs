@@ -60,6 +60,31 @@ pub struct GDPhysicsWorld {
     pub drives: Option<Rc<RefCell<IdentityHashMap<Option<Rc<RefCell<dyn crate::org::jbox2d::dynamics::joints::Joint::JointDyn>>>, Option<Rc<RefCell<Drive>>>>>>>,
     pub inverseStep: f32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDPhysicsWorld
+impl crate::java::lang::JavaCycles::JavaTrace for GDPhysicsWorld {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.pool, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.world, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.fixed, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.bodies, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.contactQueries, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.joints, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.cameraTargets, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.templates, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.drives, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.pool);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.world);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.fixed);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.bodies);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.contactQueries);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.joints);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.cameraTargets);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.templates);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.drives);
+    }
+}
 
 
 impl GDPhysicsWorld {
@@ -101,7 +126,7 @@ impl GDPhysicsWorld {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -181,9 +206,9 @@ impl GDPhysicsWorld {
             jcall!(({ let java_field = jcall!(config).body.clone(); java_field })).angularDamping = ((angularDamping) as f32);
             jcall!(({ let java_field = jcall!(({ let java_field = jcall!(config).fixture.clone(); java_field })).filter.clone(); java_field })).categoryBits = category.clone();
             jcall!(({ let java_field = jcall!(({ let java_field = jcall!(config).fixture.clone(); java_field })).filter.clone(); java_field })).maskBits = mask.clone();
-            jcall!(({ let java_field = jcall!(config).fixture.clone(); java_field })).density = (((0).max(density)) as f32);
-            jcall!(({ let java_field = jcall!(config).fixture.clone(); java_field })).friction = (((0).max(friction)) as f32);
-            jcall!(({ let java_field = jcall!(config).fixture.clone(); java_field })).restitution = (((0).max(restitution)) as f32);
+            jcall!(({ let java_field = jcall!(config).fixture.clone(); java_field })).density = ((((0) as f64).max((density) as f64)) as f32);
+            jcall!(({ let java_field = jcall!(config).fixture.clone(); java_field })).friction = ((((0) as f64).max((friction) as f64)) as f32);
+            jcall!(({ let java_field = jcall!(config).fixture.clone(); java_field })).restitution = ((((0) as f64).max((restitution) as f64)) as f32);
             jcall!(config).circle = (String::from("Circle") == shape.clone());
             jcall!(config).width = width.clone();
             jcall!(config).height = height.clone();
@@ -213,13 +238,13 @@ impl GDPhysicsWorld {
     
 
     pub fn configureActivation(&mut self, mut anyType: String, mut behavior: String) {
-        jcall!(jcall!(self.templates).get(crate::java_into_object(anyType.clone()))).activationName = behavior.clone();
+        jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Config>>>>(jcall!(self.templates).get(crate::java_into_object(anyType.clone())))).activationName = behavior.clone();
     }
     
 
     pub fn anchor(&mut self, mut anyType: String, mut point: String, mut x: f64, mut y: f64) {
         if self.frame == 1 {
-            { let java_receiver = ({ let java_field = jcall!(jcall!(self.templates).get(crate::java_into_object(anyType.clone()))).anchors.clone(); java_field }).clone(); let java_arguments = (point.clone(), Vec2::of(((x) as f32), ((y) as f32)),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+            { let java_receiver = ({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Config>>>>(jcall!(self.templates).get(crate::java_into_object(anyType.clone())))).anchors.clone(); java_field }).clone(); let java_arguments = (crate::java_into_object(point.clone()), crate::java::lang::JavaSelf::java_box_reference(Vec2::of(((x) as f32), ((y) as f32))),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
         }
     }
     
@@ -268,13 +293,13 @@ impl GDPhysicsWorld {
             let mut circle: Option<Rc<RefCell<CircleShape>>> = CircleShape::new();
             { let java_receiver = ({ let java_field = jcall!(circle).m_p.clone(); java_field }).clone(); let java_arguments = ({ let java_arguments = (({ let java_field = jcall!(config).offsetX.clone(); java_field }).clone(), ({ let java_field = jcall!(config).offsetY.clone(); java_field }).clone(),); self.point(java_arguments.0, java_arguments.1) },); jcall!(java_receiver).set(java_arguments.0); };
             let mut radius: f64 = (if ({ let java_field = jcall!(config).width.clone(); java_field }) > 0.0 { ({ let java_field = jcall!(config).width.clone(); java_field }).clone() } else { (((({ let java_field = jcall!(anyType).as_GDObject_mut().width.clone(); java_field }) + ({ let java_field = jcall!(anyType).as_GDObject_mut().height.clone(); java_field }))) as f64) * 0.25 });
-            jcall!(circle).m_radius = ((((0.1).max(radius) / ((self.scale) as f64))) as f32);
+            jcall!(circle).m_radius = (((((0.1) as f64).max((radius) as f64) / ((self.scale) as f64))) as f32);
             jcall!(({ let java_field = jcall!(config).fixture.clone(); java_field })).shape = circle.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::jbox2d::collision::shapes::Shape::ShapeDyn>>);
         } else {
             let mut rectangle: Option<Rc<RefCell<PolygonShape>>> = PolygonShape::new();
             let mut w: f64 = (if ({ let java_field = jcall!(config).width.clone(); java_field }) > 0.0 { ({ let java_field = jcall!(config).width.clone(); java_field }).clone() } else { ((({ let java_field = jcall!(anyType).as_GDObject_mut().width.clone(); java_field }).clone()) as f64) });
             let mut h: f64 = (if ({ let java_field = jcall!(config).height.clone(); java_field }) > 0.0 { ({ let java_field = jcall!(config).height.clone(); java_field }).clone() } else { ((({ let java_field = jcall!(anyType).as_GDObject_mut().height.clone(); java_field }).clone()) as f64) });
-            { let java_receiver = rectangle.clone(); let java_arguments = ({ let java_argument = ((((0.1).max(w) * 0.5 / ((self.scale) as f64))) as f32); java_argument }, { let java_argument = ((((0.1).max(h) * 0.5 / ((self.scale) as f64))) as f32); java_argument }, { let java_arguments = (({ let java_field = jcall!(config).offsetX.clone(); java_field }).clone(), ({ let java_field = jcall!(config).offsetY.clone(); java_field }).clone(),); self.point(java_arguments.0, java_arguments.1) }, 0.0_f32.clone(),); jcall!(java_receiver).setAsOrientedBox(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
+            { let java_receiver = rectangle.clone(); let java_arguments = ({ let java_argument = (((((0.1) as f64).max((w) as f64) * 0.5 / ((self.scale) as f64))) as f32); java_argument }, { let java_argument = (((((0.1) as f64).max((h) as f64) * 0.5 / ((self.scale) as f64))) as f32); java_argument }, { let java_arguments = (({ let java_field = jcall!(config).offsetX.clone(); java_field }).clone(), ({ let java_field = jcall!(config).offsetY.clone(); java_field }).clone(),); self.point(java_arguments.0, java_arguments.1) }, 0.0_f32.clone(),); jcall!(java_receiver).setAsOrientedBox(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); };
             jcall!(({ let java_field = jcall!(config).fixture.clone(); java_field })).shape = rectangle.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::jbox2d::collision::shapes::Shape::ShapeDyn>>);
         }
         jcall!(body).createFixture(({ let java_field = jcall!(config).fixture.clone(); java_field }).clone());
@@ -442,9 +467,9 @@ impl GDPhysicsWorld {
         jcall!(joint).bodyA = self.fixed.clone();
         jcall!(joint).bodyB = { let java_value = (({ let java_field = jcall!({ let java_arguments = (layer.clone(), ({ let java_field = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().name.clone(); java_field }).clone(),); self.attach(java_arguments.0, java_arguments.1) }).body.clone(); java_field })).clone(); java_value }.clone();
         { let java_receiver = ({ let java_field = jcall!(joint).target.clone(); java_field }).clone(); let java_arguments = (self.point(x.clone(), y.clone()),); jcall!(java_receiver).set(java_arguments.0); };
-        jcall!(joint).maxForce = (((0).max(force)) as f32);
+        jcall!(joint).maxForce = ((((0) as f64).max((force) as f64)) as f32);
         jcall!(joint).frequencyHz = (if frequency > 0.0 { ((frequency) as f32) } else { ((1) as f32) });
-        jcall!(joint).dampingRatio = (((0).max(damping)) as f32);
+        jcall!(joint).dampingRatio = ((((0) as f64).max((damping) as f64)) as f32);
         return { let java_arguments = (jcall!(self.world).createJoint(joint.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::jbox2d::dynamics::joints::JointDef::JointDefDyn>>)),); self.add(java_arguments.0) };
     }
     
@@ -523,7 +548,7 @@ impl GDPhysicsWorld {
         }
         let mut circle: Option<Rc<RefCell<CircleShape>>> = CircleShape::new();
         { let java_receiver = ({ let java_field = jcall!(circle).m_p.clone(); java_field }).clone(); let java_arguments = ({ let java_arguments = (({ let java_field = jcall!(({ let java_field = jcall!(entry).config.clone(); java_field })).offsetX.clone(); java_field }).clone(), ({ let java_field = jcall!(({ let java_field = jcall!(entry).config.clone(); java_field })).offsetY.clone(); java_field }).clone(),); self.point(java_arguments.0, java_arguments.1) },); jcall!(java_receiver).set(java_arguments.0); };
-        jcall!(circle).m_radius = ((((0.1).max(((diameter) as f64) * 0.5) / ((self.scale) as f64))) as f32);
+        jcall!(circle).m_radius = (((((0.1) as f64).max((((diameter) as f64) * 0.5) as f64) / ((self.scale) as f64))) as f32);
         jcall!(({ let java_field = jcall!(({ let java_field = jcall!(entry).config.clone(); java_field })).fixture.clone(); java_field })).shape = circle.clone().map(|reference| reference as Rc<RefCell<dyn crate::org::jbox2d::collision::shapes::Shape::ShapeDyn>>);
         { let java_receiver = ({ let java_field = jcall!(entry).body.clone(); java_field }).clone(); let java_arguments = ({ let java_argument = jcall!(({ let java_field = jcall!(entry).body.clone(); java_field })).getFixtureList(); java_argument },); jcall!(java_receiver).destroyFixture(java_arguments.0); };
         jcall!(({ let java_field = jcall!(entry).body.clone(); java_field })).createFixture(({ let java_field = jcall!(({ let java_field = jcall!(entry).config.clone(); java_field })).fixture.clone(); java_field }).clone());
@@ -552,7 +577,7 @@ impl GDPhysicsWorld {
 
     // Java overloaded method: Rust needs a different name
     pub fn damping2(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut value: f64) {
-        jcall!(self.body(layer.clone())).setLinearDamping((((0).max(value)) as f32));
+        jcall!(self.body(layer.clone())).setLinearDamping(((((0) as f64).max((value) as f64)) as f32));
     }
     
 
@@ -753,7 +778,7 @@ impl GDPhysicsWorld {
             jcall!(self.world).clearForces();
             return;
         }
-        let mut seconds: f32 = ((((((100).min(elapsed)) as f64) * self.rate / 1000.0)) as f32);
+        let mut seconds: f32 = (((((((100) as i64).min((elapsed) as i64)) as f64) * self.rate / 1000.0)) as f32);
         {
             let java_list = (self.contactQueries).clone();
             for java_index in 0..jcall!(java_list).size() {
@@ -761,7 +786,7 @@ impl GDPhysicsWorld {
             jcall!(({ let java_field = jcall!(entry).contacts.clone(); java_field })).begin(({ let java_field = jcall!(entry).body.clone(); java_field }).clone());
             }
         }
-        let mut steps: i32 = (60).min((1).max(((((seconds * 60.0_f32) as f64).ceil()) as i32)));
+        let mut steps: i32 = ((60) as i32).min((((1) as i32).max((((((seconds * 60.0_f32) as f64).ceil()) as i32)) as i32)) as i32);
         for frameIndex in (0..steps) {
             if !jcall!(self.drives).isEmpty() {
                 {
@@ -861,6 +886,19 @@ pub struct Config {
     pub frequency: f64,
     pub damping: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Config
+impl crate::java::lang::JavaCycles::JavaTrace for Config {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.body, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.fixture, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.anchors, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.body);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.fixture);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.anchors);
+    }
+}
 
 
 impl Config {
@@ -895,7 +933,7 @@ impl Config {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 
@@ -910,6 +948,19 @@ pub struct Entry {
     pub dragPointer: i32,
     pub trackingContacts: bool,
     pub contacts: Option<Rc<RefCell<GDPhysicsContacts>>>,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Entry
+impl crate::java::lang::JavaCycles::JavaTrace for Entry {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.body, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.config, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.contacts, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.body);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.config);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.contacts);
+    }
 }
 
 
@@ -944,7 +995,7 @@ impl Entry {
         }
 
         pub fn new(mut body: Option<Rc<RefCell<Body>>>, mut config: Option<Rc<RefCell<Config>>>, mut anyType: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(body, config, anyType))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(body, config, anyType))))
         }
 }
 
@@ -955,6 +1006,15 @@ pub struct Drive {
     pub force: f32,
     pub torque: f32,
     pub correction: f32,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Drive
+impl crate::java::lang::JavaCycles::JavaTrace for Drive {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.offset, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.offset);
+    }
 }
 
 
@@ -975,14 +1035,14 @@ impl Drive {
             };
             this.offset = { let java_value = (Vec2::of({ let java_argument = ((jcall!(data).n(3)) as f32) / scale; java_argument }, ((jcall!(data).n(4)) as f32) / scale)).clone(); java_value };
             this.angle = { let java_value = (((((jcall!(data).n(5)) as f64).to_radians()) as f32)).clone(); java_value };
-            this.force = { let java_value = ((((0).max(jcall!(data).n(6))) as f32)).clone(); java_value };
-            this.torque = { let java_value = ((((0).max(jcall!(data).n(7))) as f32)).clone(); java_value };
-            this.correction = { let java_value = ((if (jcall!(data).p(8).chars().count() as i32) == 0 { 0.3_f32 } else { (((0).max((1).min(jcall!(data).n(8)))) as f32) })).clone(); java_value };
+            this.force = { let java_value = (((((0) as f64).max((jcall!(data).n(6)) as f64)) as f32)).clone(); java_value };
+            this.torque = { let java_value = (((((0) as f64).max((jcall!(data).n(7)) as f64)) as f32)).clone(); java_value };
+            this.correction = { let java_value = ((if (jcall!(data).p(8).chars().count() as i32) == 0 { 0.3_f32 } else { ((((0) as f64).max((((1) as f64).min((jcall!(data).n(8)) as f64)) as f64)) as f32) })).clone(); java_value };
             this
         }
 
         pub fn new(mut data: Option<Rc<RefCell<GDInstruction>>>, mut scale: f32) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(data, scale))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(data, scale))))
         }
         
 
@@ -996,7 +1056,7 @@ impl Drive {
             let mut arm: f32 = Vec2::cross({ let java_receiver = target.clone(); let java_arguments = ({ let java_argument = jcall!(a).getWorldCenter(); java_argument },); let java_result = jcall!(java_receiver).sub(java_arguments.0); java_result }, desired.clone());
             let mut inverse: f32 = ({ let java_field = jcall!(a).m_invMass.clone(); java_field }) + ({ let java_field = jcall!(b).m_invMass.clone(); java_field }) + arm * arm * ({ let java_field = jcall!(a).m_invI.clone(); java_field });
             if inverse > 0.0_f32 && speed > 0.0_f32 {
-                let mut impulse: Option<Rc<RefCell<Vec2>>> = { let java_receiver = desired.clone(); let java_arguments = ((self.force * dt).min(speed / inverse),); let java_result = jcall!(java_receiver).mulLocal(java_arguments.0); java_result };
+                let mut impulse: Option<Rc<RefCell<Vec2>>> = { let java_receiver = desired.clone(); let java_arguments = (((self.force * dt) as f32).min((speed / inverse) as f32),); let java_result = jcall!(java_receiver).mulLocal(java_arguments.0); java_result };
                 { let java_receiver = b.clone(); let java_arguments = (impulse.clone(), { let java_argument = jcall!(b).getWorldCenter(); java_argument },); jcall!(java_receiver).applyLinearImpulse(java_arguments.0, java_arguments.1); };
                 { let java_receiver = a.clone(); let java_arguments = (jcall!(impulse).negate(), target.clone(),); jcall!(java_receiver).applyLinearImpulse(java_arguments.0, java_arguments.1); };
             }
@@ -1004,7 +1064,7 @@ impl Drive {
             if angularInverse > 0.0_f32 {
                 let mut delta: f32 = ({ let java_value = jcall!(a).getAngle() + self.angle; java_value }) - jcall!(b).getAngle();
                 let mut required: f32 = (({ let java_value = delta * self.correction / dt + jcall!(a).getAngularVelocity(); java_value }) - jcall!(b).getAngularVelocity()) / angularInverse;
-                let mut impulse: f32 = (-self.torque * dt).max((self.torque * dt).min(required));
+                let mut impulse: f32 = ((-self.torque * dt) as f32).max((((self.torque * dt) as f32).min((required) as f32)) as f32);
                 jcall!(b).applyAngularImpulse(impulse.clone());
                 jcall!(a).applyAngularImpulse(-impulse);
             }

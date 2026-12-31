@@ -1,0 +1,75 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDSingleAnimationBehavior extends GDAnimationBehaviorBase*)
+TYPE
+  GDSingleAnimationBehavior* = POINTER TO RECORD (GDAnimationBehaviorBase)
+    f_elapsedTime*: INT64
+  END
+VAR
+  GDSingleAnimationBehavior__sinit: BOOLEAN
+  GDSingleAnimationBehavior__sv_instance*: Object
+PROCEDURE GDSingleAnimationBehavior__sget_instance*(): Object; BEGIN GDSingleAnimationBehavior__clinit(); RETURN GDSingleAnimationBehavior__sv_instance END GDSingleAnimationBehavior__sget_instance;
+PROCEDURE GDSingleAnimationBehavior__sset_instance*(v: Object): Object; BEGIN GDSingleAnimationBehavior__clinit(); GDSingleAnimationBehavior__sv_instance := v; RETURN v END GDSingleAnimationBehavior__sset_instance;
+PROCEDURE GDSingleAnimationBehavior__clinit*();
+BEGIN
+    IF GDSingleAnimationBehavior__sinit THEN RETURN END
+    GDSingleAnimationBehavior__sinit := TRUE
+    GDAnimationBehaviorBase__clinit()
+    GDSingleAnimationBehavior__sv_instance := GDSingleAnimationBehavior__new_0__h()
+END GDSingleAnimationBehavior__clinit;
+PROCEDURE GDSingleAnimationBehavior__initFields*(this: GDSingleAnimationBehavior);
+BEGIN
+    this.f_elapsedTime := 0
+END GDSingleAnimationBehavior__initFields;
+PROCEDURE GDSingleAnimationBehavior__init_0__p*(this: GDSingleAnimationBehavior);
+BEGIN
+    GDAnimationBehaviorBase__init_0__h(this)
+    GDSingleAnimationBehavior__initFields(this)
+END GDSingleAnimationBehavior__init_0__p;
+PROCEDURE GDSingleAnimationBehavior__new_0__p*(): Object;
+  VAR this: GDSingleAnimationBehavior
+BEGIN
+    GDSingleAnimationBehavior__clinit()
+    NEW(this)
+    GDSingleAnimationBehavior__init_0__p(this)
+    RETURN this
+END GDSingleAnimationBehavior__new_0__p;
+PROCEDURE GDSingleAnimationBehavior__s_getInstance_0__p*(): Object;
+BEGIN
+    GDSingleAnimationBehavior__clinit()
+        RETURN GDSingleAnimationBehavior__sget_instance()
+    RETURN NIL
+END GDSingleAnimationBehavior__s_getInstance_0__p;
+(*jparams GDSingleAnimationBehavior__m_animate_3__pOAOJ_rV GDObject,_,_*)
+PROCEDURE (this: GDSingleAnimationBehavior) m_animate_3__pOAOJ_rV*(l_gdObject: Object; l_initIndexedAnimationInterfaceArray: JObjArray; l_timeDelta: INT64);
+  VAR
+    l_commonStrings: Object
+    l_e: Object
+    jres_N68812: JAny
+    jexc_N68812: Object
+    jtbrk_N68812: BOOLEAN
+    jtcont_N68812: BOOLEAN
+  PROCEDURE jtry_N68812();
+  BEGIN
+            this.f_elapsedTime := (this.f_elapsedTime + l_timeDelta)
+            IF (this.f_elapsedTime > 200) THEN
+                this.f_elapsedTime := (this.f_elapsedTime - 200)
+                jm_nextFrame_0__h__cIndexedAnimation(l_initIndexedAnimationInterfaceArray.a[jgetf_animation__cGDObject(l_gdObject)])
+            END
+  END jtry_N68812;
+BEGIN
+        jtbrk_N68812 := FALSE; jtcont_N68812 := FALSE; jres_N68812 := NIL
+        PCALL(jres_N68812, jtry_N68812)
+        IF jres_N68812 # NIL THEN
+            jexc_N68812 := jr_excObj(jres_N68812)
+            IF jisa_Exception(jexc_N68812) THEN
+                l_e := jexc_N68812
+            l_commonStrings := CommonStrings__s_getInstance_0__h()
+            jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jgetf_EXCEPTION__cCommonStrings(l_commonStrings), this, jr_str("animate"), l_e)
+            ELSE
+                RAISE(jres_N68812)
+            END
+        END
+END m_animate_3__pOAOJ_rV;
+

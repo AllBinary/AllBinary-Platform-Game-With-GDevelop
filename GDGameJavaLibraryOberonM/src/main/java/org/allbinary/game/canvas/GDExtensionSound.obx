@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDExtensionSound extends CompositeSound*)
+TYPE
+  GDExtensionSound* = POINTER TO RECORD (CompositeSound)
+  END
+VAR
+  GDExtensionSound__sinit: BOOLEAN
+PROCEDURE GDExtensionSound__clinit*();
+BEGIN
+    IF GDExtensionSound__sinit THEN RETURN END
+    GDExtensionSound__sinit := TRUE
+    CompositeSound__clinit()
+END GDExtensionSound__clinit;
+PROCEDURE GDExtensionSound__initFields*(this: GDExtensionSound);
+BEGIN
+END GDExtensionSound__initFields;
+PROCEDURE GDExtensionSound__init_1__pT*(this: GDExtensionSound; l_fileName: Object);
+BEGIN
+        CompositeSound__init_1__hT(this, jr_concat(jr_str("resource:/wav/"), l_fileName))
+        GDExtensionSound__initFields(this)
+END GDExtensionSound__init_1__pT;
+PROCEDURE GDExtensionSound__new_1__pT*(l_fileName: Object): Object;
+  VAR this: GDExtensionSound
+BEGIN
+    GDExtensionSound__clinit()
+    NEW(this)
+    GDExtensionSound__init_1__pT(this, l_fileName)
+    RETURN this
+END GDExtensionSound__new_1__pT;
+

@@ -1,0 +1,67 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDObjectFactory extends Object*)
+TYPE
+  GDObjectFactory* = POINTER TO RECORD (Object)
+    f_SPRITE*: Object
+    f_TILE_MAP*: Object
+    f_PARTICLE_SYSTEM_PARTICLE_EMITTER*: Object
+  END
+VAR
+  GDObjectFactory__sinit: BOOLEAN
+  GDObjectFactory__sv_instance*: Object
+PROCEDURE GDObjectFactory__sget_instance*(): Object; BEGIN GDObjectFactory__clinit(); RETURN GDObjectFactory__sv_instance END GDObjectFactory__sget_instance;
+PROCEDURE GDObjectFactory__sset_instance*(v: Object): Object; BEGIN GDObjectFactory__clinit(); GDObjectFactory__sv_instance := v; RETURN v END GDObjectFactory__sset_instance;
+PROCEDURE GDObjectFactory__clinit*();
+BEGIN
+    IF GDObjectFactory__sinit THEN RETURN END
+    GDObjectFactory__sinit := TRUE
+    Object__clinit()
+    GDObjectFactory__sv_instance := GDObjectFactory__new_0__h()
+END GDObjectFactory__clinit;
+PROCEDURE GDObjectFactory__initFields*(this: GDObjectFactory);
+BEGIN
+    this.f_SPRITE := jr_str("Sprite")
+    this.f_TILE_MAP := jr_str("TileMap::TileMap")
+    this.f_PARTICLE_SYSTEM_PARTICLE_EMITTER := jr_str("ParticleSystem::ParticleEmitter")
+END GDObjectFactory__initFields;
+PROCEDURE GDObjectFactory__init_0__p*(this: GDObjectFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDObjectFactory__initFields(this)
+END GDObjectFactory__init_0__p;
+PROCEDURE GDObjectFactory__new_0__p*(): Object;
+  VAR this: GDObjectFactory
+BEGIN
+    GDObjectFactory__clinit()
+    NEW(this)
+    GDObjectFactory__init_0__p(this)
+    RETURN this
+END GDObjectFactory__new_0__p;
+PROCEDURE GDObjectFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDObjectFactory__clinit()
+        RETURN GDObjectFactory__sget_instance()
+    RETURN NIL
+END GDObjectFactory__s_getInstance_0__p;
+(*jparams GDObjectFactory__m_create_1__pO_rO JSONObject*)
+PROCEDURE (this: GDObjectFactory) m_create_1__pO_rO*(l_jsonObject: Object): Object;
+  VAR
+    l_gdProjectStrings: Object
+    l_type: Object
+BEGIN
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        l_type := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_TYPE__cGDProjectStrings(l_gdProjectStrings))
+        IF (jm_compareTo_1__hT__cString(l_type, this.f_SPRITE) = 0) THEN
+            RETURN GDSpriteObject__new_2__hTO(this.f_SPRITE, l_jsonObject)
+        ELSIF (jm_compareTo_1__hT__cString(l_type, this.f_PARTICLE_SYSTEM_PARTICLE_EMITTER) = 0) THEN
+            RETURN GDParticleSystemParticleEmitterObject__new_2__hTO(this.f_PARTICLE_SYSTEM_PARTICLE_EMITTER, l_jsonObject)
+        ELSIF (jm_compareTo_1__hT__cString(l_type, this.f_TILE_MAP) = 0) THEN
+            RETURN GDTileMapObject__new_2__hTO(this.f_TILE_MAP, l_jsonObject)
+        ELSE
+            RETURN GDObject__new_2__hTO(l_type, l_jsonObject)
+        END
+    RETURN NIL
+END m_create_1__pO_rO;
+

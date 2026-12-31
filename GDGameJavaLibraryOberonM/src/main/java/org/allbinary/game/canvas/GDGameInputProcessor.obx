@@ -1,0 +1,428 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDGameInputProcessor extends Object*)
+TYPE
+  GDGameInputProcessor* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_gameInputStrings*: Object
+    f_heldLetters*: JBoolArray
+    f_currentLetters*: Object
+    f_digitEvents*: JObjArray
+    f_physicalSpace*: Object
+    f_physicalControl*: Object
+    f_gameKeyEventList*: Object
+    f_removalGameKeyEventList*: Object
+    f_keyEventList*: Object
+    f_removalKeyEventList*: Object
+    f_playerGameInput*: Object
+  END
+VAR
+  GDGameInputProcessor__sinit: BOOLEAN
+  GDGameInputProcessor__sv_LETTER_SCENES*: Object
+  GDGameInputProcessor__sv_NO_LETTERS*: Object
+  GDGameInputProcessor__sv_activeLetters*: Object
+  GDGameInputProcessor__sv_boundLetters*: INT32
+  GDGameInputProcessor__sv_SPACE*: Object
+  GDGameInputProcessor__sv_CONTROL*: Object
+  GDGameInputProcessor__sv_RETURN*: Object
+  GDGameInputProcessor__sv_DIGITS*: JObjArray
+PROCEDURE GDGameInputProcessor__sget_LETTER_SCENES*(): Object; BEGIN GDGameInputProcessor__clinit(); RETURN GDGameInputProcessor__sv_LETTER_SCENES END GDGameInputProcessor__sget_LETTER_SCENES;
+PROCEDURE GDGameInputProcessor__sset_LETTER_SCENES*(v: Object): Object; BEGIN GDGameInputProcessor__clinit(); GDGameInputProcessor__sv_LETTER_SCENES := v; RETURN v END GDGameInputProcessor__sset_LETTER_SCENES;
+PROCEDURE GDGameInputProcessor__sget_NO_LETTERS*(): Object; BEGIN GDGameInputProcessor__clinit(); RETURN GDGameInputProcessor__sv_NO_LETTERS END GDGameInputProcessor__sget_NO_LETTERS;
+PROCEDURE GDGameInputProcessor__sset_NO_LETTERS*(v: Object): Object; BEGIN GDGameInputProcessor__clinit(); GDGameInputProcessor__sv_NO_LETTERS := v; RETURN v END GDGameInputProcessor__sset_NO_LETTERS;
+PROCEDURE GDGameInputProcessor__sget_activeLetters*(): Object; BEGIN GDGameInputProcessor__clinit(); RETURN GDGameInputProcessor__sv_activeLetters END GDGameInputProcessor__sget_activeLetters;
+PROCEDURE GDGameInputProcessor__sset_activeLetters*(v: Object): Object; BEGIN GDGameInputProcessor__clinit(); GDGameInputProcessor__sv_activeLetters := v; RETURN v END GDGameInputProcessor__sset_activeLetters;
+PROCEDURE GDGameInputProcessor__sget_boundLetters*(): INT32; BEGIN GDGameInputProcessor__clinit(); RETURN GDGameInputProcessor__sv_boundLetters END GDGameInputProcessor__sget_boundLetters;
+PROCEDURE GDGameInputProcessor__sset_boundLetters*(v: INT32): INT32; BEGIN GDGameInputProcessor__clinit(); GDGameInputProcessor__sv_boundLetters := v; RETURN v END GDGameInputProcessor__sset_boundLetters;
+PROCEDURE GDGameInputProcessor__sget_SPACE*(): Object; BEGIN GDGameInputProcessor__clinit(); RETURN GDGameInputProcessor__sv_SPACE END GDGameInputProcessor__sget_SPACE;
+PROCEDURE GDGameInputProcessor__sset_SPACE*(v: Object): Object; BEGIN GDGameInputProcessor__clinit(); GDGameInputProcessor__sv_SPACE := v; RETURN v END GDGameInputProcessor__sset_SPACE;
+PROCEDURE GDGameInputProcessor__sget_CONTROL*(): Object; BEGIN GDGameInputProcessor__clinit(); RETURN GDGameInputProcessor__sv_CONTROL END GDGameInputProcessor__sget_CONTROL;
+PROCEDURE GDGameInputProcessor__sset_CONTROL*(v: Object): Object; BEGIN GDGameInputProcessor__clinit(); GDGameInputProcessor__sv_CONTROL := v; RETURN v END GDGameInputProcessor__sset_CONTROL;
+PROCEDURE GDGameInputProcessor__sget_RETURN*(): Object; BEGIN GDGameInputProcessor__clinit(); RETURN GDGameInputProcessor__sv_RETURN END GDGameInputProcessor__sget_RETURN;
+PROCEDURE GDGameInputProcessor__sset_RETURN*(v: Object): Object; BEGIN GDGameInputProcessor__clinit(); GDGameInputProcessor__sv_RETURN := v; RETURN v END GDGameInputProcessor__sset_RETURN;
+PROCEDURE GDGameInputProcessor__sget_DIGITS*(): JObjArray; BEGIN GDGameInputProcessor__clinit(); RETURN GDGameInputProcessor__sv_DIGITS END GDGameInputProcessor__sget_DIGITS;
+PROCEDURE GDGameInputProcessor__sset_DIGITS*(v: JObjArray): JObjArray; BEGIN GDGameInputProcessor__clinit(); GDGameInputProcessor__sv_DIGITS := v; RETURN v END GDGameInputProcessor__sset_DIGITS;
+PROCEDURE GDGameInputProcessor__clinit*();
+BEGIN
+    IF GDGameInputProcessor__sinit THEN RETURN END
+    GDGameInputProcessor__sinit := TRUE
+    Object__clinit()
+    GDGameInputProcessor__sv_LETTER_SCENES := WeakHashMap__new_0__h()
+    GDGameInputProcessor__sv_NO_LETTERS := ConcurrentLinkedQueue__new_0__h()
+    GDGameInputProcessor__sv_activeLetters := GDGameInputProcessor__sget_NO_LETTERS()
+    GDGameInputProcessor__sv_SPACE := PhysicalKey__new_1__hI(32)
+    GDGameInputProcessor__sv_CONTROL := PhysicalKey__new_1__hI(17)
+    GDGameInputProcessor__sv_RETURN := PhysicalKey__new_1__hI(Canvas__sget_KEY_NUM0())
+    GDGameInputProcessor__sv_DIGITS := GDGameInputProcessor__s_createDigitKeys_0__h()
+END GDGameInputProcessor__clinit;
+PROCEDURE GDGameInputProcessor__initFields*(this: GDGameInputProcessor);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_gameInputStrings := GameInputStrings__s_getInstance_0__h()
+    this.f_heldLetters := jr_newBoolArray(26)
+    this.f_currentLetters := GDGameInputProcessor__sget_NO_LETTERS()
+    this.f_digitEvents := GDGameInputProcessor__u_createDigitEvents_0__h(this)
+    this.f_physicalSpace := GameKeyEvent__s_createEvent_3__hOII(this, 0, jgetf_code__cPhysicalKey(GDGameInputProcessor__sget_SPACE()))
+    this.f_physicalControl := GameKeyEvent__s_createEvent_3__hOII(this, 0, jgetf_code__cPhysicalKey(GDGameInputProcessor__sget_CONTROL()))
+    this.f_gameKeyEventList := BasicArrayListD__new_0__h()
+    this.f_removalGameKeyEventList := BasicArrayListD__new_0__h()
+    this.f_keyEventList := BasicArrayListD__new_0__h()
+    this.f_removalKeyEventList := BasicArrayListD__new_0__h()
+    this.f_playerGameInput := PlayerInput__new_5__hOOOOI(this.f_keyEventList, this.f_removalKeyEventList, this.f_gameKeyEventList, this.f_removalGameKeyEventList, 0)
+END GDGameInputProcessor__initFields;
+PROCEDURE GDGameInputProcessor__init_0__p*(this: GDGameInputProcessor);
+BEGIN
+    Object__init_0__h(this)
+    GDGameInputProcessor__initFields(this)
+END GDGameInputProcessor__init_0__p;
+PROCEDURE GDGameInputProcessor__new_0__p*(): Object;
+  VAR this: GDGameInputProcessor
+BEGIN
+    GDGameInputProcessor__clinit()
+    NEW(this)
+    GDGameInputProcessor__init_0__p(this)
+    RETURN this
+END GDGameInputProcessor__new_0__p;
+PROCEDURE GDGameInputProcessor__s_enqueueBoundLetter_2__pIZ*(l_letter: INT32; l_down: BOOLEAN): BOOLEAN;
+BEGIN
+    GDGameInputProcessor__clinit()
+        IF (((l_letter < 65) OR (l_letter > 90)) OR ((BITAND(GDGameInputProcessor__sget_boundLetters(), (jr_ishl(1, ((l_letter - 65)))))) = 0)) THEN
+            RETURN FALSE
+        END
+        RETURN GDGameInputProcessor__s_enqueueLetter_2__hIZ(l_letter, l_down)
+    RETURN FALSE
+END GDGameInputProcessor__s_enqueueBoundLetter_2__pIZ;
+(*jparams GDGameInputProcessor__s_registerLetterInput_1__pO GDSceneGlobals*)
+PROCEDURE GDGameInputProcessor__s_registerLetterInput_1__pO*(l_scene: Object);
+BEGIN
+    GDGameInputProcessor__clinit()
+        IF TRUE THEN
+            IF (~jm_containsKey_1__hO__cWeakHashMap(GDGameInputProcessor__sget_LETTER_SCENES(), l_scene)) THEN
+                jm_put_2__hOO__cWeakHashMap(GDGameInputProcessor__sget_LETTER_SCENES(), l_scene, ConcurrentLinkedQueue__new_0__h())
+            END
+        END
+END GDGameInputProcessor__s_registerLetterInput_1__pO;
+PROCEDURE GDGameInputProcessor__s_enqueueLetter_2__pIZ*(l_letter: INT32; l_down: BOOLEAN): BOOLEAN;
+  VAR
+    l_events: Object
+  PROCEDURE jif_N77982(): INT32;
+  BEGIN
+    IF l_down THEN RETURN l_letter ELSE RETURN (-l_letter) END
+  END jif_N77982;
+BEGIN
+    GDGameInputProcessor__clinit()
+        l_events := GDGameInputProcessor__sget_activeLetters()
+        IF (((l_events = GDGameInputProcessor__sget_NO_LETTERS()) OR (l_letter < 65)) OR (l_letter > 90)) THEN
+            RETURN FALSE
+        END
+        jm_offer_1__hI__cConcurrentLinkedQueue(l_events, jif_N77982())
+        RETURN TRUE
+    RETURN FALSE
+END GDGameInputProcessor__s_enqueueLetter_2__pIZ;
+(*jparams GDGameInputProcessor__m_processLetters_2__pOO_rV GDSceneGlobals,AllBinaryLayerManager*)
+PROCEDURE (this: GDGameInputProcessor) m_processLetters_2__pOO_rV*(l_globals: Object; l_manager: Object);
+  VAR
+    l_events: Object
+    l_polled: INT32
+    l_key: INT32
+    l_i: INT32
+    l_edge: Object
+    l_letter: INT32
+    l_bindings: INT32
+    l_code: INT32
+    l_released: BOOLEAN
+    l_key_j1: Object
+BEGIN
+        
+        l_polled := jm_polledLetterMask_0__h__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(l_globals))
+        IF TRUE THEN
+            IF ((l_polled # 0) & (~jm_containsKey_1__hO__cWeakHashMap(GDGameInputProcessor__sget_LETTER_SCENES(), l_globals))) THEN
+                GDGameInputProcessor__s_registerLetterInput_1__hO(l_globals)
+            END
+            IF (~jm_containsKey_1__hO__cWeakHashMap(GDGameInputProcessor__sget_LETTER_SCENES(), l_globals)) THEN
+                l_key := 97
+                LOOP
+                    IF ~(((l_key <= 122) & (l_key < jr_alen(jgetf_inputProcessorArray__cGDSceneGlobals(l_globals))))) THEN EXIT END
+                    IF jisa_GDRGameInputProcessor(jr_elemObjArray(jgetf_inputProcessorArray__cGDSceneGlobals(l_globals), l_key)) THEN
+                        GDGameInputProcessor__s_registerLetterInput_1__hO(l_globals)
+                        EXIT
+                    END
+                    l_key := l_key + 1
+                END
+            END
+            l_events := jm_getOrDefault_2__hOO__cWeakHashMap(GDGameInputProcessor__sget_LETTER_SCENES(), l_globals, GDGameInputProcessor__sget_NO_LETTERS())
+        END
+        IF (this.f_currentLetters # l_events) THEN
+            l_i := 0
+            WHILE (l_i < jr_alen(this.f_heldLetters)) DO
+                this.f_heldLetters.a[l_i] := FALSE
+                l_i := l_i + 1
+            END
+            this.f_currentLetters := l_events
+        END
+        GDGameInputProcessor__sget_activeLetters() := l_events
+        IF (l_events = GDGameInputProcessor__sget_NO_LETTERS()) THEN
+            GDGameInputProcessor__sget_boundLetters() := 0
+            RETURN
+        END
+        l_edge := jm_poll_0__h__cConcurrentLinkedQueue(l_events)
+        IF (l_edge # NIL) THEN
+            l_letter := Math__s_abs_1__hI(jm_intValue_0__h__cNumber(l_edge))
+            jm_key_2__hIZ__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(l_globals), l_letter, (jm_intValue_0__h__cInteger(l_edge) > 0))
+            this.f_heldLetters.a[(l_letter - 65)] := (jm_intValue_0__h__cInteger(l_edge) > 0)
+        END
+        l_bindings := l_polled
+        l_i := 0
+        LOOP
+            IF ~((l_i < jr_alen(this.f_heldLetters))) THEN EXIT END
+            LOOP
+            l_code := (97 + l_i)
+            IF ((l_code >= jr_alen(jgetf_inputProcessorArray__cGDSceneGlobals(l_globals))) OR (~(jisa_GDRGameInputProcessor(jr_elemObjArray(jgetf_inputProcessorArray__cGDSceneGlobals(l_globals), l_code))))) THEN
+                EXIT
+            END
+            l_bindings := BITOR(l_bindings, jr_ishl(1, l_i))
+            l_released := ((l_edge # NIL) & (jm_intValue_0__h__cInteger(l_edge) = (-((65 + l_i)))))
+            IF ((~this.f_heldLetters.a[l_i]) & (~l_released)) THEN
+                EXIT
+            END
+            l_key_j1 := GameKeyEvent__s_createEvent_3__hOII(this, 0, l_code)
+            IF l_released THEN
+                jm_processReleasedEvent_2__hOO__cGameInputProcessor(jr_elemObjArray(jgetf_inputProcessorArray__cGDSceneGlobals(l_globals), l_code), l_manager, l_key_j1)
+            ELSE
+                jm_processEvent_2__hOO__cGameInputProcessor(jr_elemObjArray(jgetf_inputProcessorArray__cGDSceneGlobals(l_globals), l_code), l_manager, l_key_j1)
+            END
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+        GDGameInputProcessor__sget_boundLetters() := l_bindings
+END m_processLetters_2__pOO_rV;
+PROCEDURE GDGameInputProcessor__s_createDigitKeys_0__p*(): JObjArray;
+  VAR
+    l_keys: JObjArray
+    l_digit: INT32
+BEGIN
+    GDGameInputProcessor__clinit()
+        l_keys := jr_newObjArray(10)
+        l_keys.a[0] := GDGameInputProcessor__sget_RETURN()
+        l_digit := 1
+        WHILE (l_digit < jr_alen(l_keys)) DO
+            l_keys.a[l_digit] := PhysicalKey__new_1__hI((Canvas__sget_KEY_NUM0() + l_digit))
+            l_digit := l_digit + 1
+        END
+        RETURN l_keys
+    RETURN NIL
+END GDGameInputProcessor__s_createDigitKeys_0__p;
+PROCEDURE (this: GDGameInputProcessor) m_createDigitEvents_0__p_rAO*(): JObjArray;
+  VAR
+    l_events_j1: JObjArray
+    l_digit: INT32
+BEGIN
+        l_events_j1 := jr_newObjArray(jr_alen(GDGameInputProcessor__sget_DIGITS()))
+        l_digit := 0
+        WHILE (l_digit < jr_alen(l_events_j1)) DO
+            l_events_j1.a[l_digit] := GameKeyEvent__s_createEvent_3__hOII(this, 0, jgetf_code__cPhysicalKey(jr_elemObjArray(GDGameInputProcessor__sget_DIGITS(), l_digit)))
+            l_digit := l_digit + 1
+        END
+        RETURN l_events_j1
+    RETURN NIL
+END m_createDigitEvents_0__p_rAO;
+PROCEDURE GDGameInputProcessor__s_enqueueDigit_2__pIZ*(l_digit: INT32; l_down: BOOLEAN): BOOLEAN;
+BEGIN
+    GDGameInputProcessor__clinit()
+        RETURN jm_enqueue_1__hZ__cPhysicalKey(jr_elemObjArray(GDGameInputProcessor__sget_DIGITS(), l_digit), l_down)
+    RETURN FALSE
+END GDGameInputProcessor__s_enqueueDigit_2__pIZ;
+PROCEDURE GDGameInputProcessor__s_enqueueControl_1__pZ*(l_down: BOOLEAN): BOOLEAN;
+BEGIN
+    GDGameInputProcessor__clinit()
+        RETURN jm_enqueue_1__hZ__cPhysicalKey(GDGameInputProcessor__sget_CONTROL(), l_down)
+    RETURN FALSE
+END GDGameInputProcessor__s_enqueueControl_1__pZ;
+PROCEDURE GDGameInputProcessor__s_enqueueSpace_1__pZ*(l_down: BOOLEAN): BOOLEAN;
+BEGIN
+    GDGameInputProcessor__clinit()
+        RETURN jm_enqueue_1__hZ__cPhysicalKey(GDGameInputProcessor__sget_SPACE(), l_down)
+    RETURN FALSE
+END GDGameInputProcessor__s_enqueueSpace_1__pZ;
+PROCEDURE GDGameInputProcessor__s_enqueueReturn_1__pZ*(l_down: BOOLEAN): BOOLEAN;
+BEGIN
+    GDGameInputProcessor__clinit()
+        RETURN jm_enqueue_1__hZ__cPhysicalKey(GDGameInputProcessor__sget_RETURN(), l_down)
+    RETURN FALSE
+END GDGameInputProcessor__s_enqueueReturn_1__pZ;
+(*jparams GDGameInputProcessor__m_process_2__pOO_rV AllBinaryLayerManager,Animation*)
+PROCEDURE (this: GDGameInputProcessor) m_process_2__pOO_rV*(l_allbinaryLayerManager: Object; l_specialAnimation: Object);
+  VAR
+    l_globals: Object
+    l_digit: INT32
+    l_gameKeyEvent: Object
+    l_size: INT32
+    l_index: INT32
+    l_size2: INT32
+    l_keyAsInteger: Object
+    l_size3: INT32
+    l_size4: INT32
+BEGIN
+        IF (l_specialAnimation = SpecialAnimation__s_getInstance_0__h()) THEN
+            RETURN
+        END
+        l_globals := jm_getGlobals_0__h__cGDSpecialAnimation((jcast_GDSpecialAnimation(l_specialAnimation)))
+        GDGameInputProcessor__u_processLetters_2__hOO(this, l_globals, l_allbinaryLayerManager)
+        jm_process_3__hOOO__cPhysicalKey(GDGameInputProcessor__sget_SPACE(), l_globals, l_allbinaryLayerManager, this.f_physicalSpace)
+        jm_process_3__hOOO__cPhysicalKey(GDGameInputProcessor__sget_CONTROL(), l_globals, l_allbinaryLayerManager, this.f_physicalControl)
+        l_digit := 0
+        WHILE (l_digit < jr_alen(GDGameInputProcessor__sget_DIGITS())) DO
+            jm_process_3__hOOO__cPhysicalKey(jr_elemObjArray(GDGameInputProcessor__sget_DIGITS(), l_digit), l_globals, l_allbinaryLayerManager, this.f_digitEvents.a[l_digit])
+            l_digit := l_digit + 1
+        END
+        
+        l_size := jm_size_0__h__cBasicArrayList(this.f_gameKeyEventList)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_gameKeyEvent := jcast_GameKeyEvent(jm_get_1__hI__cBasicArrayList(this.f_gameKeyEventList, l_index))
+            jm_key_2__hIZ__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(l_globals), jm_getKey_0__h__cGameKeyEvent(l_gameKeyEvent), TRUE)
+            jm_processEvent_2__hOO__cGameInputProcessor(jr_elemObjArray(jgetf_inputProcessorArray__cGDSceneGlobals(l_globals), jm_getKey_0__h__cGameKeyEvent(l_gameKeyEvent)), l_allbinaryLayerManager, l_gameKeyEvent)
+            l_index := l_index + 1
+        END
+        l_size2 := jm_size_0__h__cBasicArrayList(this.f_removalGameKeyEventList)
+        l_index := 0
+        WHILE (l_index < l_size2) DO
+            l_gameKeyEvent := jcast_GameKeyEvent(jm_get_1__hI__cBasicArrayList(this.f_removalGameKeyEventList, l_index))
+            jm_key_2__hIZ__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(l_globals), jm_getKey_0__h__cGameKeyEvent(l_gameKeyEvent), FALSE)
+            jm_processReleasedEvent_2__hOO__cGameInputProcessor(jr_elemObjArray(jgetf_inputProcessorArray__cGDSceneGlobals(l_globals), jm_getKey_0__h__cGameKeyEvent(l_gameKeyEvent)), l_allbinaryLayerManager, l_gameKeyEvent)
+            l_index := l_index + 1
+        END
+        
+        l_size3 := jm_size_0__h__cBasicArrayList(this.f_keyEventList)
+        IF (l_size3 > 0) THEN
+            l_keyAsInteger := jcast_Integer(jm_get_1__hI__cBasicArrayList(this.f_keyEventList, 0))
+            jm_process_2__hOO__cGameInputProcessor(jr_elemObjArray(jgetf_anyKeyProcessorArray__cGDSceneGlobals(l_globals), 0), l_allbinaryLayerManager, l_keyAsInteger)
+        END
+        l_index := 0
+        WHILE (l_index < l_size3) DO
+            l_keyAsInteger := jcast_Integer(jm_get_1__hI__cBasicArrayList(this.f_keyEventList, l_index))
+            jm_process_2__hOO__cGameInputProcessor(jr_elemObjArray(jgetf_unmappedInputProcessorArray__cGDSceneGlobals(l_globals), jm_intValue_0__h__cInteger(l_keyAsInteger)), l_allbinaryLayerManager, l_keyAsInteger)
+            l_index := l_index + 1
+        END
+        l_size4 := jm_size_0__h__cBasicArrayList(this.f_removalKeyEventList)
+        l_index := 0
+        WHILE (l_index < l_size4) DO
+            l_keyAsInteger := jcast_Integer(jm_get_1__hI__cBasicArrayList(this.f_removalKeyEventList, l_index))
+            jm_processReleased_2__hOO__cGameInputProcessor(jr_elemObjArray(jgetf_unmappedInputProcessorArray__cGDSceneGlobals(l_globals), jm_intValue_0__h__cInteger(l_keyAsInteger)), l_allbinaryLayerManager, l_keyAsInteger)
+            l_index := l_index + 1
+        END
+        GDGameInputProcessor__u_processInput_1__hO(this, l_allbinaryLayerManager)
+END m_process_2__pOO_rV;
+(*jparams GDGameInputProcessor__m_processInput_1__pO_rV AllBinaryLayerManager*)
+PROCEDURE (this: GDGameInputProcessor) m_processInput_1__pO_rV*(l_allbinaryLayerManager: Object);
+  VAR
+    l_commonStrings: Object
+    l_e: Object
+    jres_N84835: JAny
+    jexc_N84835: Object
+    jtbrk_N84835: BOOLEAN
+    jtcont_N84835: BOOLEAN
+  PROCEDURE jtry_N84835();
+  BEGIN
+            jm_update_0__h__cPlayerGameInput(this.f_playerGameInput)
+  END jtry_N84835;
+BEGIN
+        jtbrk_N84835 := FALSE; jtcont_N84835 := FALSE; jres_N84835 := NIL
+        PCALL(jres_N84835, jtry_N84835)
+        IF jres_N84835 # NIL THEN
+            jexc_N84835 := jr_excObj(jres_N84835)
+            IF jisa_Exception(jexc_N84835) THEN
+                l_e := jexc_N84835
+            l_commonStrings := CommonStrings__s_getInstance_0__h()
+            jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jgetf_EXCEPTION__cCommonStrings(l_commonStrings), this, jgetf_PROCESS_INPUT__cGameInputStrings(this.f_gameInputStrings))
+            ELSE
+                RAISE(jres_N84835)
+            END
+        END
+END m_processInput_1__pO_rV;
+PROCEDURE (this: GDGameInputProcessor) m_getPlayerGameInput_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_playerGameInput
+    RETURN NIL
+END m_getPlayerGameInput_0__p_rO;
+PROCEDURE (this: GDGameInputProcessor) m_getGameKeyEventList_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_gameKeyEventList
+    RETURN NIL
+END m_getGameKeyEventList_0__p_rO;
+
+(*jclass PhysicalKey extends Object*)
+(*jouter PhysicalKey GDGameInputProcessor static*)
+TYPE
+  PhysicalKey* = POINTER TO RECORD (Object)
+    f_code*: INT32
+    f_edges*: Object
+    f_bound*: BOOLEAN
+    f_held*: BOOLEAN
+  END
+VAR
+  PhysicalKey__sinit: BOOLEAN
+PROCEDURE PhysicalKey__clinit*();
+BEGIN
+    IF PhysicalKey__sinit THEN RETURN END
+    PhysicalKey__sinit := TRUE
+    Object__clinit()
+END PhysicalKey__clinit;
+PROCEDURE PhysicalKey__initFields*(this: PhysicalKey);
+BEGIN
+    this.f_edges := ConcurrentLinkedQueue__new_0__h()
+END PhysicalKey__initFields;
+PROCEDURE PhysicalKey__init_1__pI*(this: PhysicalKey; l_code: INT32);
+BEGIN
+    Object__init_0__h(this)
+    PhysicalKey__initFields(this)
+            this.f_code := l_code
+END PhysicalKey__init_1__pI;
+PROCEDURE PhysicalKey__new_1__pI*(l_code: INT32): Object;
+  VAR this: PhysicalKey
+BEGIN
+    PhysicalKey__clinit()
+    NEW(this)
+    PhysicalKey__init_1__pI(this, l_code)
+    RETURN this
+END PhysicalKey__new_1__pI;
+PROCEDURE (this: PhysicalKey) m_enqueue_1__pZ_rZ*(l_down: BOOLEAN): BOOLEAN;
+BEGIN
+            IF (~this.f_bound) THEN
+                RETURN FALSE
+            END
+            jm_offer_1__hZ__cConcurrentLinkedQueue(this.f_edges, l_down)
+            RETURN TRUE
+    RETURN FALSE
+END m_enqueue_1__pZ_rZ;
+(*jparams PhysicalKey__m_process_3__pOOO_rV GDSceneGlobals,AllBinaryLayerManager,GameKeyEvent*)
+PROCEDURE (this: PhysicalKey) m_process_3__pOOO_rV*(l_globals: Object; l_manager: Object; l_key_j1: Object);
+  VAR
+    l_hasHandler: BOOLEAN
+    l_edge_j1: Object
+BEGIN
+            l_hasHandler := jisa_GDRGameInputProcessor(jr_elemObjArray(jgetf_inputProcessorArray__cGDSceneGlobals(l_globals), this.f_code))
+            IF ((~l_hasHandler) & (~jm_pollsPhysicalKey_1__hI__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(l_globals), this.f_code))) THEN
+                IF this.f_bound THEN
+                    this.f_bound := FALSE
+                    jm_clear_0__h__cConcurrentLinkedQueue(this.f_edges)
+                END
+                this.f_held := FALSE
+                RETURN
+            END
+            this.f_bound := TRUE
+            l_edge_j1 := jm_poll_0__h__cConcurrentLinkedQueue(this.f_edges)
+            IF (l_edge_j1 # NIL) THEN
+                this.f_held := jm_booleanValue_0__h__cBoolean(l_edge_j1)
+                jm_key_2__hIZ__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(l_globals), this.f_code, this.f_held)
+                IF ((~this.f_held) & l_hasHandler) THEN
+                    jm_processReleasedEvent_2__hOO__cGameInputProcessor(jr_elemObjArray(jgetf_inputProcessorArray__cGDSceneGlobals(l_globals), this.f_code), l_manager, l_key_j1)
+                END
+            END
+            IF (this.f_held & l_hasHandler) THEN
+                jm_processEvent_2__hOO__cGameInputProcessor(jr_elemObjArray(jgetf_inputProcessorArray__cGDSceneGlobals(l_globals), this.f_code), l_manager, l_key_j1)
+            END
+END m_process_3__pOOO_rV;
+

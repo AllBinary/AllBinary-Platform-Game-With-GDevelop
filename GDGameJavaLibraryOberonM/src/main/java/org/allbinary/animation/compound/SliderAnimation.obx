@@ -1,0 +1,195 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.animation.compound*)
+
+(*jclass SliderAnimation extends IndexedAnimation*)
+TYPE
+  SliderAnimation* = POINTER TO RECORD (IndexedAnimation)
+    f_animationInterfaceArray*: JObjArray
+    f_width*: INT32
+    f_height*: INT32
+    f_dx*: INT32
+    f_value*: INT32
+    f_hasFocus*: BOOLEAN
+  END
+VAR
+  SliderAnimation__sinit: BOOLEAN
+PROCEDURE SliderAnimation__clinit*();
+BEGIN
+    IF SliderAnimation__sinit THEN RETURN END
+    SliderAnimation__sinit := TRUE
+    IndexedAnimation__clinit()
+END SliderAnimation__clinit;
+PROCEDURE SliderAnimation__initFields*(this: SliderAnimation);
+BEGIN
+END SliderAnimation__initFields;
+PROCEDURE SliderAnimation__init_4__pAOIIO*(this: SliderAnimation; l_animationInterfaceArray: JObjArray; l_width: INT32; l_height: INT32; l_animationBehavior: Object);
+  VAR
+    l_animation: Object
+    l_h: INT32
+BEGIN
+        IndexedAnimation__init_1__hO(this, l_animationBehavior)
+        SliderAnimation__initFields(this)
+        this.f_animationInterfaceArray := l_animationInterfaceArray
+        this.f_dx := jm_getDx_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[3])
+        this.f_width := l_width
+        this.f_height := l_height
+        l_animation := this.f_animationInterfaceArray.a[4]
+        IF SWTUtil__sget_isSWT() THEN
+            l_h := SliderAnimation__u_dxhack_0__h(this)
+            jm_setDy_1__hI__cAnimation(l_animation, (jr_idiv((-l_h), 3) * 2))
+        ELSE
+            l_h := SliderAnimation__u_dxhack_0__h(this)
+            jm_setDy_1__hI__cAnimation(l_animation, ((-l_h) + (jr_idiv(l_h, 10))))
+        END
+END SliderAnimation__init_4__pAOIIO;
+PROCEDURE SliderAnimation__new_4__pAOIIO*(l_animationInterfaceArray: JObjArray; l_width: INT32; l_height: INT32; l_animationBehavior: Object): Object;
+  VAR this: SliderAnimation
+BEGIN
+    SliderAnimation__clinit()
+    NEW(this)
+    SliderAnimation__init_4__pAOIIO(this, l_animationInterfaceArray, l_width, l_height, l_animationBehavior)
+    RETURN this
+END SliderAnimation__new_4__pAOIIO;
+PROCEDURE (this: SliderAnimation) m_dxhack_0__p_rI*(): INT32;
+BEGIN
+        IF J2MEUtil__s_isHTML_0__h() THEN
+            RETURN jr_idiv((this.f_height * 2), 3)
+        ELSE
+            RETURN this.f_height
+        END
+    RETURN 0
+END m_dxhack_0__p_rI;
+PROCEDURE (this: SliderAnimation) m_setFrame_1__pI_rV*(l_frameIndex: INT32);
+  VAR
+    l_index: INT32
+BEGIN
+        l_index := jr_alen(this.f_animationInterfaceArray)
+        WHILE (jr_predecI(l_index) >= 0) DO
+            jm_setFrame_1__hI__cIndexedAnimation(this.f_animationInterfaceArray.a[l_index], l_frameIndex)
+        END
+END m_setFrame_1__pI_rV;
+PROCEDURE (this: SliderAnimation) m_getFrame_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_getFrame_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[0])
+    RETURN 0
+END m_getFrame_0__p_rI;
+PROCEDURE (this: SliderAnimation) m_getSize_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_getSize_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[0])
+    RETURN 0
+END m_getSize_0__p_rI;
+PROCEDURE (this: SliderAnimation) m_previousFrame_0__p_rV*();
+  VAR
+    l_index: INT32
+BEGIN
+        l_index := jr_alen(this.f_animationInterfaceArray)
+        WHILE (jr_predecI(l_index) >= 0) DO
+            jm_previousFrame_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[l_index])
+        END
+END m_previousFrame_0__p_rV;
+PROCEDURE (this: SliderAnimation) m_setSequence_1__pAI_rV*(l_sequence: JIntArray);
+BEGIN
+END m_setSequence_1__pAI_rV;
+PROCEDURE (this: SliderAnimation) m_getSequence_0__p_rAI*(): JIntArray;
+BEGIN
+        RETURN PrimitiveIntUtil__s_getArrayInstance_0__h()
+    RETURN NIL
+END m_getSequence_0__p_rAI;
+PROCEDURE (this: SliderAnimation) m_nextFrame_0__p_rV*();
+  VAR
+    l_index: INT32
+BEGIN
+        l_index := jr_alen(this.f_animationInterfaceArray)
+        WHILE (jr_predecI(l_index) >= 0) DO
+            jm_nextFrame_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[l_index])
+        END
+END m_nextFrame_0__p_rV;
+(*jparams SliderAnimation__m_paintXY_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: SliderAnimation) m_paintXY_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_size: INT32
+    l_index: INT32
+BEGIN
+        l_size := jr_alen(this.f_animationInterfaceArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_paintXY_3__hOII__cIndexedAnimation(this.f_animationInterfaceArray.a[l_index], l_graphics, l_x, l_y)
+            l_index := l_index + 1
+        END
+END m_paintXY_3__pOII_rV;
+(*jparams SliderAnimation__m_paintThreedXYZ_4__pOIII_rV Graphics,_,_,_*)
+PROCEDURE (this: SliderAnimation) m_paintThreedXYZ_4__pOIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_z: INT32);
+  VAR
+    l_size: INT32
+    l_index: INT32
+BEGIN
+        l_size := jr_alen(this.f_animationInterfaceArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_paintThreedXYZ_4__hOIII__cIndexedAnimation(this.f_animationInterfaceArray.a[l_index], l_graphics, l_x, l_y, l_z)
+            l_index := l_index + 1
+        END
+END m_paintThreedXYZ_4__pOIII_rV;
+PROCEDURE (this: SliderAnimation) m_getAnimationInterfaceArray_0__p_rAO*(): JObjArray;
+BEGIN
+        RETURN this.f_animationInterfaceArray
+    RETURN NIL
+END m_getAnimationInterfaceArray_0__p_rAO;
+PROCEDURE (this: SliderAnimation) m_setAnimationInterfaceArray_1__pAO_rV*(l_animationInterfaceArray: JObjArray);
+BEGIN
+        this.f_animationInterfaceArray := l_animationInterfaceArray
+END m_setAnimationInterfaceArray_1__pAO_rV;
+PROCEDURE (this: SliderAnimation) m_setValue_1__pI_rV*(l_value: INT32);
+  VAR
+    l_newDx: INT32
+    l_customTextAnimation: Object
+BEGIN
+        IF ((l_value >= 0) & (l_value < 101)) THEN
+            this.f_value := l_value
+            l_newDx := (this.f_dx + (jr_idiv((l_value * this.f_width), 100)))
+            jm_setDx_1__hI__cIndexedAnimation(this.f_animationInterfaceArray.a[3], l_newDx)
+            l_customTextAnimation := (jcast_CustomTextAnimation(this.f_animationInterfaceArray.a[4]))
+            jm_setText_1__hT__cCustomTextAnimation(l_customTextAnimation, Integer__s_toString_1__hI(this.f_value))
+            jm_setDx_1__hI__cCustomTextAnimation(l_customTextAnimation, ((l_newDx + (jr_idiv(SliderAnimation__u_getThumbWidth_0__h(this), 2))) - (jr_idiv(jm_getWidth_0__h__cCustomTextAnimation(l_customTextAnimation), 2))))
+        END
+END m_setValue_1__pI_rV;
+PROCEDURE (this: SliderAnimation) m_setValue2_1__pI_rV*(l_thumbX: INT32);
+  VAR
+    l_usedThumbX: INT32
+    l_maxX: INT32
+    l_value: INT32
+BEGIN
+        l_usedThumbX := l_thumbX
+        l_maxX := this.f_width
+        IF ((l_thumbX >= this.f_dx) & (l_thumbX < (this.f_dx + this.f_width))) THEN
+        ELSIF (l_thumbX < 0) THEN
+            l_usedThumbX := 0
+        ELSIF (l_thumbX > l_maxX) THEN
+            l_usedThumbX := l_maxX
+        END
+        l_value := (jr_idiv((100 * l_usedThumbX), this.f_width))
+        IF (l_value > 100) THEN
+            l_value := 100
+        END
+        SliderAnimation__u_setValue_1__hI(this, l_value)
+END m_setValue2_1__pI_rV;
+PROCEDURE (this: SliderAnimation) m_getThumbDx_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_getDx_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[3])
+    RETURN 0
+END m_getThumbDx_0__p_rI;
+PROCEDURE (this: SliderAnimation) m_getThumbWidth_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_getWidth_0__h__cIndexedAnimation(this.f_animationInterfaceArray.a[3])
+    RETURN 0
+END m_getThumbWidth_0__p_rI;
+PROCEDURE (this: SliderAnimation) m_getValue_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_value
+    RETURN 0
+END m_getValue_0__p_rI;
+PROCEDURE (this: SliderAnimation) m_setFocus_1__pZ_rV*(l_hasFocus: BOOLEAN);
+BEGIN
+        this.f_hasFocus := l_hasFocus
+END m_setFocus_1__pZ_rV;
+

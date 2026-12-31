@@ -20,6 +20,11 @@ impl Random {
         self.seed = self.seed.wrapping_mul(0x5DEECE66D).wrapping_add(11) & ((1u64 << 48) - 1);
         (self.seed >> 16) as u32 as i32
     }
+    pub fn nextDouble(&mut self) -> f64 {
+        let high = (self.nextInt() as u32 >> 6) as u64;
+        let low = (self.nextInt() as u32 >> 5) as u64;
+        ((high << 27) | low) as f64 / 9007199254740992.0
+    }
     // Java nextBytes(bytes) fills the array: the converted code assigns the array these count random bytes
     pub fn java_next_bytes(&mut self, count: usize) -> Vec<i8> {
         let mut bytes: Vec<i8> = Vec::with_capacity(count);
@@ -73,6 +78,17 @@ pub struct GDParticleEmitter {
     pub minSpin: f64,
     pub spinRange: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDParticleEmitter
+impl crate::java::lang::JavaCycles::JavaTrace for GDParticleEmitter {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.particles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.random, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.particles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.random);
+    }
+}
 
 
 impl GDParticleEmitter {
@@ -116,12 +132,12 @@ impl GDParticleEmitter {
             minSpin: 0.0,
             spinRange: 0.0,
         };
-        this.random = Random::new();
+        this.random = Random::new(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|java_time| java_time.as_nanos() as i64).unwrap_or(0));
         this.texture = vec![-1];
         this.textureWidth = 1;
         this.textureHeight = 1;
         this.pixels = vec![0; (0) as usize];
-        this.particles = { let java_value = (vec![None; ((1).max(capacity)) as usize]).clone(); java_value };
+        this.particles = { let java_value = (vec![None; (((1) as i32).max((capacity) as i32)) as usize]).clone(); java_value };
         this.flow = flow.clone();
         this.autoDestroy = autoDestroy.clone();
         this.radius = radius.clone();
@@ -153,7 +169,7 @@ impl GDParticleEmitter {
     }
 
     pub fn new(mut capacity: i32, mut tank: i32, mut flow: f64, mut autoDestroy: bool, mut radius: f64, mut fromAngle: f64, mut toAngle: f64, mut minForce: f64, mut maxForce: f64, mut minLife: f64, mut maxLife: f64, mut gravityX: f64, mut gravityY: f64, mut start: Vec<i32>, mut end: Vec<i32>, mut additive: bool, mut line: bool, mut width: f64, mut height: f64, mut initialSize: f64, mut finalSize: f64, mut resource: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(capacity, tank, flow, autoDestroy, radius, fromAngle, toAngle, minForce, maxForce, minLife, maxLife, gravityX, gravityY, start, end, additive, line, width, height, initialSize, finalSize, resource))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(capacity, tank, flow, autoDestroy, radius, fromAngle, toAngle, minForce, maxForce, minLife, maxLife, gravityX, gravityY, start, end, additive, line, width, height, initialSize, finalSize, resource))))
     }
     
 
@@ -222,7 +238,7 @@ impl GDParticleEmitter {
     
 
     pub fn channel(&mut self, mut index: i32, mut t: f64) -> i32 {
-        return (0).max((255).min((((((self.start[(index) as usize]) as f64) + (((self.end[(index) as usize] - self.start[(index) as usize])) as f64) * t)) as i32)));
+        return ((0) as i32).max((((255) as i32).min(((((((self.start[(index) as usize]) as f64) + (((self.end[(index) as usize] - self.start[(index) as usize])) as f64) * t)) as i32)) as i32)) as i32);
     }
     
 
@@ -232,10 +248,10 @@ impl GDParticleEmitter {
         }
         let mut previous: i32 = self.pixels[(index) as usize].clone();
         let mut weight: i32 = (if self.additive { 255 } else { 255 - alpha });
-        let mut a: i32 = (255).min(alpha + (((((previous) as u32) >> (24)) as i32)) * weight / 255);
-        let mut r: i32 = (255).min((red * alpha + ((((((previous) as u32) >> (16)) as i32)) & 255) * weight) / 255);
-        let mut g: i32 = (255).min((green * alpha + ((((((previous) as u32) >> (8)) as i32)) & 255) * weight) / 255);
-        let mut b: i32 = (255).min((blue * alpha + (previous & 255) * weight) / 255);
+        let mut a: i32 = ((255) as i32).min((alpha + (((((previous) as u32) >> (24)) as i32)) * weight / 255) as i32);
+        let mut r: i32 = ((255) as i32).min(((red * alpha + ((((((previous) as u32) >> (16)) as i32)) & 255) * weight) / 255) as i32);
+        let mut g: i32 = ((255) as i32).min(((green * alpha + ((((((previous) as u32) >> (8)) as i32)) & 255) * weight) / 255) as i32);
+        let mut b: i32 = ((255) as i32).min(((blue * alpha + (previous & 255) * weight) / 255) as i32);
         { let java_index = (index) as usize; self.pixels[java_index] = (a << 24) | (r << 16) | (g << 8) | b; };
     }
     
@@ -248,18 +264,18 @@ impl GDParticleEmitter {
         let mut top: i32 = i32::MAX.clone();
         let mut right: i32 = i32::MIN.clone();
         let mut bottom: i32 = i32::MIN.clone();
-        let mut pad: i32 = 2 + (((((self.width + self.height) * (self.initialSize).max(self.initialSize + self.sizeChange)) as f64).ceil()) as i32);
+        let mut pad: i32 = 2 + (((((self.width + self.height) * ((self.initialSize) as f64).max((self.initialSize + self.sizeChange) as f64)) as f64).ceil()) as i32);
         for i in (0..self.count) {
             let mut p: Option<Rc<RefCell<Particle>>> = self.particles[(i) as usize].clone();
-            left = { let java_value = ((left).min(((({ let java_field = jcall!(p).x.clone(); java_field })) as i32) - pad)).clone(); java_value };
-            right = { let java_value = ((right).max(((({ let java_field = jcall!(p).x.clone(); java_field })) as i32) + pad)).clone(); java_value };
-            top = { let java_value = ((top).min(((({ let java_field = jcall!(p).y.clone(); java_field })) as i32) - pad)).clone(); java_value };
-            bottom = { let java_value = ((bottom).max(((({ let java_field = jcall!(p).y.clone(); java_field })) as i32) + pad)).clone(); java_value };
+            left = { let java_value = (((left) as i32).min((((({ let java_field = jcall!(p).x.clone(); java_field })) as i32) - pad) as i32)).clone(); java_value };
+            right = { let java_value = (((right) as i32).max((((({ let java_field = jcall!(p).x.clone(); java_field })) as i32) + pad) as i32)).clone(); java_value };
+            top = { let java_value = (((top) as i32).min((((({ let java_field = jcall!(p).y.clone(); java_field })) as i32) - pad) as i32)).clone(); java_value };
+            bottom = { let java_value = (((bottom) as i32).max((((({ let java_field = jcall!(p).y.clone(); java_field })) as i32) + pad) as i32)).clone(); java_value };
         }
-        left = { let java_value = ((left).max(jcall!(graphics).getClipX() - x)).clone(); java_value };
-        top = { let java_value = ((top).max(jcall!(graphics).getClipY() - y)).clone(); java_value };
-        right = { let java_value = ((right).min(({ let java_value = jcall!(graphics).getClipX(); java_value }) + jcall!(graphics).getClipWidth() - x)).clone(); java_value };
-        bottom = { let java_value = ((bottom).min(({ let java_value = jcall!(graphics).getClipY(); java_value }) + jcall!(graphics).getClipHeight() - y)).clone(); java_value };
+        left = { let java_value = (((left) as i32).max((jcall!(graphics).getClipX() - x) as i32)).clone(); java_value };
+        top = { let java_value = (((top) as i32).max((jcall!(graphics).getClipY() - y) as i32)).clone(); java_value };
+        right = { let java_value = (((right) as i32).min((({ let java_value = jcall!(graphics).getClipX(); java_value }) + jcall!(graphics).getClipWidth() - x) as i32)).clone(); java_value };
+        bottom = { let java_value = (((bottom) as i32).min((({ let java_value = jcall!(graphics).getClipY(); java_value }) + jcall!(graphics).getClipHeight() - y) as i32)).clone(); java_value };
         let mut stride: i32 = right - left;
         let mut rows: i32 = bottom - top;
         if stride <= 0 || rows <= 0 {
@@ -269,7 +285,7 @@ impl GDParticleEmitter {
         if (self.pixels.len() as i32) < length {
             self.pixels = vec![0; (length + length / 4) as usize];
         }
-        Arrays::fill(self.pixels.clone(), 0, length.clone(), 0);
+        { let java_from = 0; let java_to = length; let java_fill = (0).clone(); self.pixels[java_from as usize..java_to as usize].fill(java_fill); };
         for i in (0..self.count) {
             let mut p: Option<Rc<RefCell<Particle>>> = self.particles[(i) as usize].clone();
             let mut t: f64 = ({ let java_field = jcall!(p).age.clone(); java_field }) / ({ let java_field = jcall!(p).life.clone(); java_field });
@@ -278,14 +294,14 @@ impl GDParticleEmitter {
             let mut green: i32 = self.channel(1, t.clone());
             let mut blue: i32 = self.channel(2, t.clone());
             let mut scale: f64 = self.initialSize + t * self.sizeChange;
-            let mut w: i32 = (1).max(((((self.width * scale) as f64).round() as i64) as i32));
-            let mut h: i32 = (1).max(((((self.height * scale) as f64).round() as i64) as i32));
+            let mut w: i32 = ((1) as i32).max((((((self.width * scale) as f64).round() as i64) as i32)) as i32);
+            let mut h: i32 = ((1) as i32).max((((((self.height * scale) as f64).round() as i64) as i32)) as i32);
             let mut cx: i32 = ((((({ let java_field = jcall!(p).x.clone(); java_field }).clone()) as f64).round() as i64) as i32) - left;
             let mut cy: i32 = ((((({ let java_field = jcall!(p).y.clone(); java_field }).clone()) as f64).round() as i64) as i32) - top;
             if self.disk {
-                for dy in ((-w).max(-cy)..=(w).min(rows - 1 - cy)) {
+                for dy in (((-w) as i32).max((-cy) as i32)..=((w) as i32).min((rows - 1 - cy) as i32)) {
                     let mut extent: i32 = ((((((w) as f64) * ((w) as f64) - ((dy) as f64) * ((dy) as f64)) as f64).sqrt()) as i32);
-                    for dx in ((-extent).max(-cx)..=(extent).min(stride - 1 - cx)) {
+                    for dx in (((-extent) as i32).max((-cx) as i32)..=((extent) as i32).min((stride - 1 - cx) as i32)) {
                         self.blend((cy + dy) * stride + cx + dx, alpha.clone(), red.clone(), green.clone(), blue.clone());
                     }
                 }
@@ -305,9 +321,9 @@ impl GDParticleEmitter {
             } else if ({ let java_field = jcall!(p).spin.clone(); java_field }) != 0.0 {
                 let mut cos: f64 = ((({ let java_field = jcall!(p).age.clone(); java_field }) * ({ let java_field = jcall!(p).spin.clone(); java_field })) as f64).cos();
                 let mut sin: f64 = ((({ let java_field = jcall!(p).age.clone(); java_field }) * ({ let java_field = jcall!(p).spin.clone(); java_field })) as f64).sin();
-                let mut radius: i32 = ((((((w.clone(), h.clone()) as f64).hypot() / 2.0) as f64).ceil()) as i32);
-                for py in ((0).max(cy - radius)..(rows).min(cy + radius)) {
-                    for px in ((0).max(cx - radius)..(stride).min(cx + radius)) {
+                let mut radius: i32 = ((((((w) as f64).hypot((h) as f64) / 2.0) as f64).ceil()) as i32);
+                for py in (((0) as i32).max((cy - radius) as i32)..((rows) as i32).min((cy + radius) as i32)) {
+                    for px in (((0) as i32).max((cx - radius) as i32)..((stride) as i32).min((cx + radius) as i32)) {
                         let mut dx: f64 = ((px - cx) as f64) + 0.5;
                         let mut dy: f64 = ((py - cy) as f64) + 0.5;
                         let mut sx: i32 = (((((0.5 + (dx * cos + dy * sin) / ((w) as f64)) * ((self.textureWidth) as f64)) as f64).floor()) as i32);
@@ -322,9 +338,9 @@ impl GDParticleEmitter {
             } else {
                 let mut ox: i32 = cx - w / 2;
                 let mut oy: i32 = cy - h / 2;
-                for py in ((0).max(oy)..(rows).min(oy + h)) {
+                for py in (((0) as i32).max((oy) as i32)..((rows) as i32).min((oy + h) as i32)) {
                     let mut sy: i32 = (py - oy) * self.textureHeight / h;
-                    for px in ((0).max(ox)..(stride).min(ox + w)) {
+                    for px in (((0) as i32).max((ox) as i32)..((stride) as i32).min((ox + w) as i32)) {
                         let mut sample: i32 = self.texture[(sy * self.textureWidth + (px - ox) * self.textureWidth / w) as usize].clone();
                         self.blend(py * stride + px, alpha * (((((sample) as u32) >> (24)) as i32)) / 255, red * ((((((sample) as u32) >> (16)) as i32)) & 255) / 255, green * ((((((sample) as u32) >> (8)) as i32)) & 255) / 255, blue * (sample & 255) / 255);
                     }
@@ -389,6 +405,13 @@ pub struct Particle {
     pub spin: f64,
     pub bearing: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Particle
+impl crate::java::lang::JavaCycles::JavaTrace for Particle {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Particle {
@@ -412,7 +435,7 @@ impl Particle {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

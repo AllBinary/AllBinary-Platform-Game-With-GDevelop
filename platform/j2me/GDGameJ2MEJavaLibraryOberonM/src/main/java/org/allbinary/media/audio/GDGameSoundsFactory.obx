@@ -1,0 +1,42 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.media.audio*)
+
+(*jclass GDGameSoundsFactory extends Object*)
+TYPE
+  GDGameSoundsFactory* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDGameSoundsFactory__sinit: BOOLEAN
+  GDGameSoundsFactory__sv_STATIC*: Object
+PROCEDURE GDGameSoundsFactory__sget_STATIC*(): Object; BEGIN GDGameSoundsFactory__clinit(); RETURN GDGameSoundsFactory__sv_STATIC END GDGameSoundsFactory__sget_STATIC;
+PROCEDURE GDGameSoundsFactory__sset_STATIC*(v: Object): Object; BEGIN GDGameSoundsFactory__clinit(); GDGameSoundsFactory__sv_STATIC := v; RETURN v END GDGameSoundsFactory__sset_STATIC;
+PROCEDURE GDGameSoundsFactory__clinit*();
+BEGIN
+    IF GDGameSoundsFactory__sinit THEN RETURN END
+    GDGameSoundsFactory__sinit := TRUE
+    Object__clinit()
+    GDGameSoundsFactory__sv_STATIC := GDGameSounds__new_0__h()
+END GDGameSoundsFactory__clinit;
+PROCEDURE GDGameSoundsFactory__initFields*(this: GDGameSoundsFactory);
+BEGIN
+END GDGameSoundsFactory__initFields;
+PROCEDURE GDGameSoundsFactory__init_0__p*(this: GDGameSoundsFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDGameSoundsFactory__initFields(this)
+END GDGameSoundsFactory__init_0__p;
+PROCEDURE GDGameSoundsFactory__new_0__p*(): Object;
+  VAR this: GDGameSoundsFactory
+BEGIN
+    GDGameSoundsFactory__clinit()
+    NEW(this)
+    GDGameSoundsFactory__init_0__p(this)
+    RETURN this
+END GDGameSoundsFactory__new_0__p;
+PROCEDURE GDGameSoundsFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDGameSoundsFactory__clinit()
+        RETURN GDGameSoundsFactory__sget_STATIC()
+    RETURN NIL
+END GDGameSoundsFactory__s_getInstance_0__p;
+

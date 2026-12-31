@@ -1,0 +1,93 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDIde extends Object*)
+TYPE
+  GDIde* = POINTER TO RECORD (Object)
+    f_major*: INT32
+    f_minor*: INT32
+    f_build*: INT32
+    f_revision*: INT32
+    f_author*: Object
+    f_packageName*: Object
+    f_orientation*: Object
+    f_folderProject*: BOOLEAN
+    f_latestCompilationDirectory*: Object
+    f_platformSpecificAssets*: Object
+    f_loadingScreen*: Object
+    f_extensionProperties*: Object
+    f_currentPlatformName*: Object
+    f_platforms*: Object
+    f_objectsGroups*: Object
+    f_externalEvents*: Object
+    f_eventsFunctionsExtensions*: Object
+  END
+VAR
+  GDIde__sinit: BOOLEAN
+PROCEDURE GDIde__clinit*();
+BEGIN
+    IF GDIde__sinit THEN RETURN END
+    GDIde__sinit := TRUE
+    Object__clinit()
+END GDIde__clinit;
+PROCEDURE GDIde__initFields*(this: GDIde);
+BEGIN
+    this.f_author := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_packageName := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_orientation := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_latestCompilationDirectory := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_platformSpecificAssets := JSONObject__sget_NULL_JSONOBJECT()
+    this.f_loadingScreen := JSONObject__sget_NULL_JSONOBJECT()
+    this.f_extensionProperties := JSONArray__sget_NULL_JSONARRAY()
+    this.f_currentPlatformName := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_platforms := JSONArray__sget_NULL_JSONARRAY()
+    this.f_objectsGroups := JSONArray__sget_NULL_JSONARRAY()
+    this.f_externalEvents := JSONArray__sget_NULL_JSONARRAY()
+    this.f_eventsFunctionsExtensions := JSONArray__sget_NULL_JSONARRAY()
+END GDIde__initFields;
+PROCEDURE GDIde__init_0__p*(this: GDIde);
+BEGIN
+    Object__init_0__h(this)
+    GDIde__initFields(this)
+END GDIde__init_0__p;
+PROCEDURE GDIde__new_0__p*(): Object;
+  VAR this: GDIde
+BEGIN
+    GDIde__clinit()
+    NEW(this)
+    GDIde__init_0__p(this)
+    RETURN this
+END GDIde__new_0__p;
+(*jparams GDIde__m_load_1__pO_rV JSONObject*)
+PROCEDURE (this: GDIde) m_load_1__pO_rV*(l_gameAsConfiguration: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_versionJSONObject: Object
+    l_propertiesJSONObject: Object
+  PROCEDURE jif_N69553(): Object;
+  BEGIN
+    IF jm_has_1__hT__cJSONObject(l_propertiesJSONObject, jgetf_EXTENSION_PROPERTIES__cGDProjectStrings(l_gdProjectStrings)) THEN RETURN jm_getJSONArray_1__hT__cJSONObject(l_propertiesJSONObject, jgetf_EXTENSION_PROPERTIES__cGDProjectStrings(l_gdProjectStrings)) ELSE RETURN JSONArray__sget_NULL_JSONARRAY() END
+  END jif_N69553;
+BEGIN
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        l_versionJSONObject := jm_getJSONObject_1__hT__cJSONObject(l_gameAsConfiguration, jgetf_GD_VERSION__cGDProjectStrings(l_gdProjectStrings))
+        this.f_major := jm_getInt_1__hT__cJSONObject(l_versionJSONObject, jgetf_MAJOR__cGDProjectStrings(l_gdProjectStrings))
+        this.f_minor := jm_getInt_1__hT__cJSONObject(l_versionJSONObject, jgetf_MINOR__cGDProjectStrings(l_gdProjectStrings))
+        this.f_build := jm_getInt_1__hT__cJSONObject(l_versionJSONObject, jgetf_BUILD__cGDProjectStrings(l_gdProjectStrings))
+        this.f_revision := jm_getInt_1__hT__cJSONObject(l_versionJSONObject, jgetf_REVISION__cGDProjectStrings(l_gdProjectStrings))
+        l_propertiesJSONObject := jm_getJSONObject_1__hT__cJSONObject(l_gameAsConfiguration, jgetf_PROPERTIES__cGDProjectStrings(l_gdProjectStrings))
+        this.f_author := jm_getString_1__hT__cJSONObject(l_propertiesJSONObject, jgetf_AUTHOR__cGDProjectStrings(l_gdProjectStrings))
+        this.f_packageName := jm_getString_1__hT__cJSONObject(l_propertiesJSONObject, jgetf_PACKAGE_NAME__cGDProjectStrings(l_gdProjectStrings))
+        this.f_orientation := jm_getString_1__hT__cJSONObject(l_propertiesJSONObject, jgetf_ORIENTATION__cGDProjectStrings(l_gdProjectStrings))
+        this.f_folderProject := jm_getBoolean_1__hT__cJSONObject(l_propertiesJSONObject, jgetf_FOLDER_PROJECT__cGDProjectStrings(l_gdProjectStrings))
+        this.f_latestCompilationDirectory := jm_getString_1__hT__cJSONObject(l_propertiesJSONObject, jgetf_LATEST_COMPILATION_DIRECTORY__cGDProjectStrings(l_gdProjectStrings))
+        this.f_platformSpecificAssets := jm_getJSONObject_1__hT__cJSONObject(l_propertiesJSONObject, jgetf_PLATFORM_SPECIFIC_ASSETS__cGDProjectStrings(l_gdProjectStrings))
+        this.f_loadingScreen := jm_getJSONObject_1__hT__cJSONObject(l_propertiesJSONObject, jgetf_LOADING_SCREEN__cGDProjectStrings(l_gdProjectStrings))
+        this.f_extensionProperties := jif_N69553()
+        this.f_currentPlatformName := jm_getString_1__hT__cJSONObject(l_propertiesJSONObject, jgetf_CURRENT_PLATFORM__cGDProjectStrings(l_gdProjectStrings))
+        this.f_platforms := jm_getJSONArray_1__hT__cJSONObject(l_propertiesJSONObject, jgetf_PLATFORMS__cGDProjectStrings(l_gdProjectStrings))
+        this.f_objectsGroups := jm_getJSONArray_1__hT__cJSONObject(l_gameAsConfiguration, jgetf_OBJECT_GROUPS__cGDProjectStrings(l_gdProjectStrings))
+        this.f_externalEvents := jm_getJSONArray_1__hT__cJSONObject(l_gameAsConfiguration, jgetf_EXTERNAL_EVENTS__cGDProjectStrings(l_gdProjectStrings))
+        this.f_eventsFunctionsExtensions := jm_getJSONArray_1__hT__cJSONObject(l_gameAsConfiguration, jgetf_EVENTS_FUNCTIONS_EXTENSIONS__cGDProjectStrings(l_gdProjectStrings))
+END m_load_1__pO_rV;
+

@@ -1,0 +1,53 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDGameInputMappingHelpPaintable extends InputMappingHelpPaintable implements AnimationInterface*)
+TYPE
+  GDGameInputMappingHelpPaintable* = POINTER TO RECORD (InputMappingHelpPaintable)
+  END
+VAR
+  GDGameInputMappingHelpPaintable__sinit: BOOLEAN
+  GDGameInputMappingHelpPaintable__sv_SINGLETON*: Object
+PROCEDURE GDGameInputMappingHelpPaintable__sget_SINGLETON*(): Object; BEGIN GDGameInputMappingHelpPaintable__clinit(); RETURN GDGameInputMappingHelpPaintable__sv_SINGLETON END GDGameInputMappingHelpPaintable__sget_SINGLETON;
+PROCEDURE GDGameInputMappingHelpPaintable__sset_SINGLETON*(v: Object): Object; BEGIN GDGameInputMappingHelpPaintable__clinit(); GDGameInputMappingHelpPaintable__sv_SINGLETON := v; RETURN v END GDGameInputMappingHelpPaintable__sset_SINGLETON;
+PROCEDURE GDGameInputMappingHelpPaintable__clinit*();
+BEGIN
+    IF GDGameInputMappingHelpPaintable__sinit THEN RETURN END
+    GDGameInputMappingHelpPaintable__sinit := TRUE
+    InputMappingHelpPaintable__clinit()
+    GDGameInputMappingHelpPaintable__sv_SINGLETON := GDGameInputMappingHelpPaintable__new_0__h()
+END GDGameInputMappingHelpPaintable__clinit;
+PROCEDURE GDGameInputMappingHelpPaintable__initFields*(this: GDGameInputMappingHelpPaintable);
+BEGIN
+END GDGameInputMappingHelpPaintable__initFields;
+PROCEDURE GDGameInputMappingHelpPaintable__s_getInstance_0__p*(): Object;
+BEGIN
+    GDGameInputMappingHelpPaintable__clinit()
+        RETURN GDGameInputMappingHelpPaintable__sget_SINGLETON()
+    RETURN NIL
+END GDGameInputMappingHelpPaintable__s_getInstance_0__p;
+PROCEDURE GDGameInputMappingHelpPaintable__init_0__p*(this: GDGameInputMappingHelpPaintable);
+BEGIN
+        InputMappingHelpPaintable__init_3__hAOOO(this, jm_get_0__h__cGDGameGameInputMappingFactory(GDGameGameInputMappingFactory__s_getInstance_0__h()), jgetf_BLACK__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h()), jgetf_YELLOW__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h()))
+        GDGameInputMappingHelpPaintable__initFields(this)
+END GDGameInputMappingHelpPaintable__init_0__p;
+PROCEDURE GDGameInputMappingHelpPaintable__new_0__p*(): Object;
+  VAR this: GDGameInputMappingHelpPaintable
+BEGIN
+    GDGameInputMappingHelpPaintable__clinit()
+    NEW(this)
+    GDGameInputMappingHelpPaintable__init_0__p(this)
+    RETURN this
+END GDGameInputMappingHelpPaintable__new_0__p;
+(*jparams GDGameInputMappingHelpPaintable__m_paintXY_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDGameInputMappingHelpPaintable) m_paintXY_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+BEGIN
+END m_paintXY_3__pOII_rV;
+(*jparams GDGameInputMappingHelpPaintable__m_paintThreedXYZ_4__pOIII_rV Graphics,_,_,_*)
+PROCEDURE (this: GDGameInputMappingHelpPaintable) m_paintThreedXYZ_4__pOIII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32; l_z: INT32);
+BEGIN
+END m_paintThreedXYZ_4__pOIII_rV;
+PROCEDURE (this: GDGameInputMappingHelpPaintable) m_nextFrame_0__p_rV*();
+BEGIN
+END m_nextFrame_0__p_rV;
+

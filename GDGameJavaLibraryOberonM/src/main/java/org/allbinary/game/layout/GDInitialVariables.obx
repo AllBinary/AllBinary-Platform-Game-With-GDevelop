@@ -1,0 +1,45 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDInitialVariables extends Object*)
+TYPE
+  GDInitialVariables* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDInitialVariables__sinit: BOOLEAN
+  GDInitialVariables__sv_instance*: Object
+PROCEDURE GDInitialVariables__sget_instance*(): Object; BEGIN GDInitialVariables__clinit(); RETURN GDInitialVariables__sv_instance END GDInitialVariables__sget_instance;
+PROCEDURE GDInitialVariables__sset_instance*(v: Object): Object; BEGIN GDInitialVariables__clinit(); GDInitialVariables__sv_instance := v; RETURN v END GDInitialVariables__sset_instance;
+PROCEDURE GDInitialVariables__clinit*();
+BEGIN
+    IF GDInitialVariables__sinit THEN RETURN END
+    GDInitialVariables__sinit := TRUE
+    Object__clinit()
+    GDInitialVariables__sv_instance := GDInitialVariables__new_0__h()
+END GDInitialVariables__clinit;
+PROCEDURE GDInitialVariables__initFields*(this: GDInitialVariables);
+BEGIN
+END GDInitialVariables__initFields;
+PROCEDURE GDInitialVariables__init_0__p*(this: GDInitialVariables);
+BEGIN
+    Object__init_0__h(this)
+    GDInitialVariables__initFields(this)
+END GDInitialVariables__init_0__p;
+PROCEDURE GDInitialVariables__new_0__p*(): Object;
+  VAR this: GDInitialVariables
+BEGIN
+    GDInitialVariables__clinit()
+    NEW(this)
+    GDInitialVariables__init_0__p(this)
+    RETURN this
+END GDInitialVariables__new_0__p;
+PROCEDURE GDInitialVariables__s_getInstance_0__p*(): Object;
+BEGIN
+    GDInitialVariables__clinit()
+        RETURN GDInitialVariables__sget_instance()
+    RETURN NIL
+END GDInitialVariables__s_getInstance_0__p;
+PROCEDURE (this: GDInitialVariables) m_reset_0__p_rV*();
+BEGIN
+END m_reset_0__p_rV;
+

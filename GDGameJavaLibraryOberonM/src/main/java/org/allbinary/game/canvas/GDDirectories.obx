@@ -1,0 +1,72 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDDirectories extends Object*)
+TYPE
+  GDDirectories* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDDirectories__sinit: BOOLEAN
+  GDDirectories__sv_OK*: Object
+  GDDirectories__sv_ERROR*: Object
+  GDDirectories__sv_service*: Object
+PROCEDURE GDDirectories__sget_OK*(): Object; BEGIN GDDirectories__clinit(); RETURN GDDirectories__sv_OK END GDDirectories__sget_OK;
+PROCEDURE GDDirectories__sset_OK*(v: Object): Object; BEGIN GDDirectories__clinit(); GDDirectories__sv_OK := v; RETURN v END GDDirectories__sset_OK;
+PROCEDURE GDDirectories__sget_ERROR*(): Object; BEGIN GDDirectories__clinit(); RETURN GDDirectories__sv_ERROR END GDDirectories__sget_ERROR;
+PROCEDURE GDDirectories__sset_ERROR*(v: Object): Object; BEGIN GDDirectories__clinit(); GDDirectories__sv_ERROR := v; RETURN v END GDDirectories__sset_ERROR;
+PROCEDURE GDDirectories__sget_service*(): Object; BEGIN GDDirectories__clinit(); RETURN GDDirectories__sv_service END GDDirectories__sget_service;
+PROCEDURE GDDirectories__sset_service*(v: Object): Object; BEGIN GDDirectories__clinit(); GDDirectories__sv_service := v; RETURN v END GDDirectories__sset_service;
+PROCEDURE GDDirectories__clinit*();
+BEGIN
+    IF GDDirectories__sinit THEN RETURN END
+    GDDirectories__sinit := TRUE
+    Object__clinit()
+    GDDirectories__sv_OK := jr_str("ok")
+    GDDirectories__sv_ERROR := jr_str("error")
+    GDDirectories__sv_service := GDDirectories__new_0__h()
+END GDDirectories__clinit;
+PROCEDURE GDDirectories__initFields*(this: GDDirectories);
+BEGIN
+END GDDirectories__initFields;
+PROCEDURE GDDirectories__init_0__p*(this: GDDirectories);
+BEGIN
+    Object__init_0__h(this)
+    GDDirectories__initFields(this)
+END GDDirectories__init_0__p;
+PROCEDURE GDDirectories__new_0__p*(): Object;
+  VAR this: GDDirectories
+BEGIN
+    GDDirectories__clinit()
+    NEW(this)
+    GDDirectories__init_0__p(this)
+    RETURN this
+END GDDirectories__new_0__p;
+(*jparams GDDirectories__s_install_1__pO GDDirectories*)
+PROCEDURE GDDirectories__s_install_1__pO*(l_service: Object);
+BEGIN
+    GDDirectories__clinit()
+        GDDirectories__sget_service() := l_service
+END GDDirectories__s_install_1__pO;
+PROCEDURE GDDirectories__s_getInstance_0__p*(): Object;
+BEGIN
+    GDDirectories__clinit()
+        RETURN GDDirectories__sget_service()
+    RETURN NIL
+END GDDirectories__s_getInstance_0__p;
+PROCEDURE (this: GDDirectories) m_desktopPath_0__p_rT*(): Object;
+BEGIN
+        RETURN FileSystem__s_DesktopPath_0__h()
+    RETURN NIL
+END m_desktopPath_0__p_rT;
+PROCEDURE (this: GDDirectories) m_documentsPath_0__p_rT*(): Object;
+BEGIN
+        RETURN jr_str("")
+    RETURN NIL
+END m_documentsPath_0__p_rT;
+(*jparams GDDirectories__m_makeDirectory_1__pT_rZ String*)
+PROCEDURE (this: GDDirectories) m_makeDirectory_1__pT_rZ*(l_path: Object): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_makeDirectory_1__pT_rZ;
+

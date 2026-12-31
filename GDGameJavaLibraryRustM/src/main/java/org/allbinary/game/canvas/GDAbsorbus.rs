@@ -22,6 +22,13 @@ macro_rules! jcall {
 // Native implementation of the supplied Absorbus event functions. 
 pub struct GDAbsorbus {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDAbsorbus
+impl crate::java::lang::JavaCycles::JavaTrace for GDAbsorbus {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GDAbsorbus_REFERENCE_DIAMETER: crate::JavaStatic<f32> = crate::JavaStatic::new(|| 124.0_f32);
 
@@ -52,7 +59,7 @@ impl GDAbsorbus {
                 return candidate.clone();
             }
         }
-        return { let java_receiver = candidates.clone(); let java_arguments = ((if newest { jcall!(candidates).size() - 1 } else { 0 }),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result };
+        return crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>({ let java_receiver = candidates.clone(); let java_arguments = ((if newest { jcall!(candidates).size() - 1 } else { 0 }),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result });
     }
     
 
@@ -115,7 +122,7 @@ impl GDAbsorbus {
         }
         let mut diameter: f64 = ((({ let java_field = jcall!(({ let java_field = jcall!(first).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().width.clone(); java_field })) as f64).clone();
         let mut other: f64 = ((({ let java_field = jcall!(({ let java_field = jcall!(second).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().width.clone(); java_field })) as f64).clone();
-        let mut reduced: f64 = (0).max(2.0 * ((dx.clone(), dy.clone()) as f64).hypot() - diameter);
+        let mut reduced: f64 = ((0) as f64).max((2.0 * ((dx) as f64).hypot((dy) as f64) - diameter) as f64);
         if reduced >= other || diameter <= 0.0 {
             return false;
         }
@@ -131,7 +138,7 @@ impl GDAbsorbus {
 
     // throws Exception
     pub fn center(mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut x: i32, mut y: i32) {
-        { let java_arguments = ({ let java_argument = ({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) } + x; java_value }) - jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).CenterX(); java_argument }, { let java_argument = ({ let java_value = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) } + y; java_value }) - jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).CenterY(); java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(layer)) }; java_argument },); crate::org::allbinary::layer::Layer::LayerDyn::setPosition(jcall!(layer), java_arguments.0, java_arguments.1, java_arguments.2) };
+        { let java_arguments = ({ let java_argument = ({ let java_value = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) }) + x; java_value }) - jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).CenterX(); java_argument }, { let java_argument = ({ let java_value = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) }) + y; java_value }) - jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).CenterY(); java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(layer)) }; java_argument },); crate::org::allbinary::layer::Layer::LayerDyn::setPosition(jcall!(layer), java_arguments.0, java_arguments.1, java_arguments.2) };
         jcall!(layer).updateGDObject(0_i64.clone());
     }
     

@@ -30,6 +30,21 @@ pub struct GDPlatformMotion {
     pub surfaces: Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>,
     pub ladders: Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDPlatformMotion
+impl crate::java::lang::JavaCycles::JavaTrace for GDPlatformMotion {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.bodies, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.bounds, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.surfaces, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.ladders, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.bodies);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.bounds);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.surfaces);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.ladders);
+    }
+}
 
 pub static GDPlatformMotion_WHOLE_OBJECT: crate::JavaStatic<Vec<i32>> = crate::JavaStatic::new(|| vec![0; (0) as usize]);
 
@@ -54,7 +69,7 @@ impl GDPlatformMotion {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -242,7 +257,7 @@ impl GDPlatformMotion {
     // Java overloaded method: Rust needs a different name
     pub fn gravity2(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut value: f64) {
         let mut body: Option<Rc<RefCell<Body>>> = self.body(layer.clone());
-        jcall!(body).gravity = (0).max(value);
+        jcall!(body).gravity = ((0) as f64).max((value) as f64);
         jcall!(body).customGravity = true;
     }
     
@@ -250,7 +265,7 @@ impl GDPlatformMotion {
     // Java overloaded method: Rust needs a different name
     pub fn maxFall2(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut value: f64) {
         let mut body: Option<Rc<RefCell<Body>>> = self.body(layer.clone());
-        jcall!(body).maxFall = (0).max(value);
+        jcall!(body).maxFall = ((0) as f64).max((value) as f64);
         jcall!(body).customMaxFall = true;
     }
     
@@ -258,7 +273,7 @@ impl GDPlatformMotion {
     // Java overloaded method: Rust needs a different name
     pub fn sustain2(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut value: f64) {
         let mut body: Option<Rc<RefCell<Body>>> = self.body(layer.clone());
-        jcall!(body).sustainDuration = (0).max(value);
+        jcall!(body).sustainDuration = ((0) as f64).max((value) as f64);
         jcall!(body).customSustain = true;
     }
     
@@ -304,7 +319,7 @@ impl GDPlatformMotion {
     // Java overloaded method: Rust needs a different name
     pub fn jumpSpeed2(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut value: f64) {
         let mut body: Option<Rc<RefCell<Body>>> = self.body(layer.clone());
-        jcall!(body).jumpSpeed = (0).max(value);
+        jcall!(body).jumpSpeed = ((0) as f64).max((value) as f64);
         jcall!(body).customJumpSpeed = true;
     }
     
@@ -356,7 +371,7 @@ impl GDPlatformMotion {
     
 
     pub fn setMaximumSpeed(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut value: f64) {
-        jcall!(self.body(layer.clone())).speedLimit = (0).max(value);
+        jcall!(self.body(layer.clone())).speedLimit = ((0) as f64).max((value) as f64);
     }
     
 
@@ -416,7 +431,7 @@ impl GDPlatformMotion {
     pub fn setJumpSustain(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut seconds: f64) {
         let mut body: Option<Rc<RefCell<Body>>> = self.body(layer.clone());
         if !({ let java_field = jcall!(body).customSustain.clone(); java_field }) {
-            jcall!(body).sustainDuration = (0).max(seconds);
+            jcall!(body).sustainDuration = ((0) as f64).max((seconds) as f64);
         }
     }
     
@@ -608,7 +623,7 @@ impl GDPlatformMotion {
         } else if ({ let java_field = jcall!(body).r#move.clone(); java_field }) != 0 {
             jcall!(body).vx = { let assigned = (-limit).max((limit).min(({ let java_field = jcall!(body).vx.clone(); java_field }) + ((({ let java_field = jcall!(body).r#move.clone(); java_field }).clone()) as f64).signum() * acceleration * seconds)); assigned };
         } else {
-            jcall!(body).vx = { let assigned = ({ let java_value = ((({ let java_field = jcall!(body).vx.clone(); java_field }).clone()) as f64).signum(); java_value }) * (0).max((({ let java_field = jcall!(body).vx.clone(); java_field }).clone()).abs() - deceleration * seconds); assigned };
+            jcall!(body).vx = { let assigned = ({ let java_value = ((({ let java_field = jcall!(body).vx.clone(); java_field }).clone()) as f64).signum(); java_value }) * ((0) as f64).max(((({ let java_field = jcall!(body).vx.clone(); java_field }).clone()).abs() - deceleration * seconds) as f64); assigned };
         }
         jcall!(body).r#move = 0;
         if ({ let java_field = jcall!(body).requestDive.clone(); java_field }) && ({ let java_field = jcall!(body).diveLimit.clone(); java_field }) > 0.0 {
@@ -774,6 +789,13 @@ pub struct Body {
     pub grabLadder: bool,
     pub climb: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Body
+impl crate::java::lang::JavaCycles::JavaTrace for Body {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Body {
@@ -850,7 +872,7 @@ impl Body {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

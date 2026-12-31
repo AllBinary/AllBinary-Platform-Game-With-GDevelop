@@ -1,0 +1,81 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event.builtin*)
+
+(*jclass GDEventTypeFactory extends Object*)
+TYPE
+  GDEventTypeFactory* = POINTER TO RECORD (Object)
+    f_COMMENT*: Object
+    f_FOR_EACH*: Object
+    f_FOR_EACH_CHILD*: Object
+    f_GROUP*: Object
+    f_LINK*: Object
+    f_REPEAT*: Object
+    f_STANDARD*: Object
+    f_WHILE*: Object
+  END
+VAR
+  GDEventTypeFactory__sinit: BOOLEAN
+  GDEventTypeFactory__sv_instance*: Object
+PROCEDURE GDEventTypeFactory__sget_instance*(): Object; BEGIN GDEventTypeFactory__clinit(); RETURN GDEventTypeFactory__sv_instance END GDEventTypeFactory__sget_instance;
+PROCEDURE GDEventTypeFactory__sset_instance*(v: Object): Object; BEGIN GDEventTypeFactory__clinit(); GDEventTypeFactory__sv_instance := v; RETURN v END GDEventTypeFactory__sset_instance;
+PROCEDURE GDEventTypeFactory__clinit*();
+BEGIN
+    IF GDEventTypeFactory__sinit THEN RETURN END
+    GDEventTypeFactory__sinit := TRUE
+    Object__clinit()
+    GDEventTypeFactory__sv_instance := GDEventTypeFactory__new_0__h()
+END GDEventTypeFactory__clinit;
+PROCEDURE GDEventTypeFactory__initFields*(this: GDEventTypeFactory);
+BEGIN
+    this.f_COMMENT := jr_str("BuiltinCommonInstructions::Comment")
+    this.f_FOR_EACH := jr_str("BuiltinCommonInstructions::ForEach")
+    this.f_FOR_EACH_CHILD := jr_str("BuiltinCommonInstructions::ForEachChild")
+    this.f_GROUP := jr_str("BuiltinCommonInstructions::Group")
+    this.f_LINK := jr_str("BuiltinCommonInstructions::Link")
+    this.f_REPEAT := jr_str("BuiltinCommonInstructions::Repeat")
+    this.f_STANDARD := jr_str("BuiltinCommonInstructions::Standard")
+    this.f_WHILE := jr_str("BuiltinCommonInstructions::While")
+END GDEventTypeFactory__initFields;
+PROCEDURE GDEventTypeFactory__init_0__p*(this: GDEventTypeFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDEventTypeFactory__initFields(this)
+END GDEventTypeFactory__init_0__p;
+PROCEDURE GDEventTypeFactory__new_0__p*(): Object;
+  VAR this: GDEventTypeFactory
+BEGIN
+    GDEventTypeFactory__clinit()
+    NEW(this)
+    GDEventTypeFactory__init_0__p(this)
+    RETURN this
+END GDEventTypeFactory__new_0__p;
+PROCEDURE GDEventTypeFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDEventTypeFactory__clinit()
+        RETURN GDEventTypeFactory__sget_instance()
+    RETURN NIL
+END GDEventTypeFactory__s_getInstance_0__p;
+(*jparams GDEventTypeFactory__m_get_1__pT_rT String*)
+PROCEDURE (this: GDEventTypeFactory) m_get_1__pT_rT*(l_type: Object): Object;
+BEGIN
+        IF (jm_compareTo_1__hT__cString(l_type, this.f_COMMENT) = 0) THEN
+            RETURN this.f_COMMENT
+        ELSIF (jm_compareTo_1__hT__cString(l_type, this.f_FOR_EACH) = 0) THEN
+            RETURN this.f_FOR_EACH
+        ELSIF (jm_equals_1__hT__cString(this.f_FOR_EACH_CHILD, l_type) OR jm_equals_1__hT__cString(jr_str("BuiltinCommonInstructions::ForEachChildVariable"), l_type)) THEN
+            RETURN this.f_FOR_EACH_CHILD
+        ELSIF (jm_compareTo_1__hT__cString(l_type, this.f_GROUP) = 0) THEN
+            RETURN this.f_GROUP
+        ELSIF (jm_compareTo_1__hT__cString(l_type, this.f_LINK) = 0) THEN
+            RETURN this.f_LINK
+        ELSIF (jm_compareTo_1__hT__cString(l_type, this.f_REPEAT) = 0) THEN
+            RETURN this.f_REPEAT
+        ELSIF (jm_compareTo_1__hT__cString(l_type, this.f_STANDARD) = 0) THEN
+            RETURN this.f_STANDARD
+        ELSIF (jm_compareTo_1__hT__cString(l_type, this.f_WHILE) = 0) THEN
+            RETURN this.f_WHILE
+        END
+        RETURN jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    RETURN NIL
+END m_get_1__pT_rT;
+

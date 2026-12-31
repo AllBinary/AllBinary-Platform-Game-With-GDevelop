@@ -1,0 +1,216 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDMutableGrid extends Object*)
+TYPE
+  GDMutableGrid* = POINTER TO RECORD (Object)
+    f_columns*: INT32
+    f_rows*: INT32
+    f_size*: INT32
+    f_stride*: INT32
+    f_ids*: JIntArray
+    f_source*: JIntArray
+    f_picture*: JIntArray
+    f_solid*: JBoolArray
+    f_bounds*: JIntArray
+  END
+VAR
+  GDMutableGrid__sinit: BOOLEAN
+  GDMutableGrid__sv_EMPTY*: Object
+PROCEDURE GDMutableGrid__sget_EMPTY*(): Object; BEGIN GDMutableGrid__clinit(); RETURN GDMutableGrid__sv_EMPTY END GDMutableGrid__sget_EMPTY;
+PROCEDURE GDMutableGrid__sset_EMPTY*(v: Object): Object; BEGIN GDMutableGrid__clinit(); GDMutableGrid__sv_EMPTY := v; RETURN v END GDMutableGrid__sset_EMPTY;
+PROCEDURE GDMutableGrid__clinit*();
+BEGIN
+    IF GDMutableGrid__sinit THEN RETURN END
+    GDMutableGrid__sinit := TRUE
+    Object__clinit()
+    GDMutableGrid__sv_EMPTY := GDMutableGrid__new_0__h()
+END GDMutableGrid__clinit;
+PROCEDURE GDMutableGrid__initFields*(this: GDMutableGrid);
+BEGIN
+    this.f_ids := jr_newIntArray(0)
+    this.f_source := jr_newIntArray(0)
+    this.f_picture := jr_newIntArray(0)
+    this.f_solid := jr_newBoolArray(0)
+    this.f_bounds := jr_newIntArray(0)
+END GDMutableGrid__initFields;
+PROCEDURE GDMutableGrid__init_0__p*(this: GDMutableGrid);
+BEGIN
+    Object__init_0__h(this)
+    GDMutableGrid__initFields(this)
+END GDMutableGrid__init_0__p;
+PROCEDURE GDMutableGrid__new_0__p*(): Object;
+  VAR this: GDMutableGrid
+BEGIN
+    GDMutableGrid__clinit()
+    NEW(this)
+    GDMutableGrid__init_0__p(this)
+    RETURN this
+END GDMutableGrid__new_0__p;
+PROCEDURE GDMutableGrid__init_7__pOTIIITT*(this: GDMutableGrid; l_map: Object; l_resource: Object; l_columns: INT32; l_rows: INT32; l_size: INT32; l_cells: Object; l_collision: Object);
+  VAR
+    l_image: Object
+    l_token: Object
+    l_tokens: JObjArray
+    l_i: INT32
+    jfi_N83840: INT32
+    jfit_N83840: Object
+BEGIN
+    Object__init_0__h(this)
+    GDMutableGrid__initFields(this)
+        this.f_columns := l_columns
+        this.f_rows := l_rows
+        this.f_size := l_size
+        l_image := GDWorldImage__s_load_1__hT(l_resource)
+        this.f_stride := jm_getWidth_0__h__cImage(l_image)
+        this.f_source := jr_newIntArray((this.f_stride * jm_getHeight_0__h__cImage(l_image)))
+        jm_getRGB_7__hAIIIIIII__cImage(l_image, this.f_source, 0, this.f_stride, 0, 0, this.f_stride, jm_getHeight_0__h__cImage(l_image))
+        this.f_solid := jr_newBoolArray((jr_idiv(this.f_stride, l_size) * (jr_idiv(jm_getHeight_0__h__cImage(l_image), l_size))))
+        jfit_N83840 := jm_iterator_0__h(jm_split_1__hT__cString(l_collision, jr_str(",")))
+        jfi_N83840 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N83840) THEN EXIT END
+            l_token := jm_next_0__h__cIterator(jfit_N83840)
+            IF (~jm_isEmpty_0__h__cString(jm_trim_0__h__cString(l_token))) THEN
+                this.f_solid.a[Integer__s_parseInt_1__hT(jm_trim_0__h__cString(l_token))] := TRUE
+            END
+        END
+        this.f_picture := jr_newIntArray((((l_columns * l_rows) * l_size) * l_size))
+        l_tokens := jr_toObjArray(jm_split_1__hT__cString(l_cells, jr_str(",")))
+        IF (jr_alen(l_tokens) # (l_columns * l_rows)) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Bad grid length")))
+        END
+        this.f_ids := jr_newIntArray(jr_alen(l_tokens))
+        l_i := 0
+        WHILE (l_i < jr_alen(this.f_ids)) DO
+            this.f_ids.a[l_i] := Integer__s_parseInt_1__hT(l_tokens.a[l_i])
+            GDMutableGrid__u_copyCell_1__hI(this, l_i)
+            l_i := l_i + 1
+        END
+        GDMutableGrid__u_rebuild_1__hO(this, l_map)
+END GDMutableGrid__init_7__pOTIIITT;
+PROCEDURE GDMutableGrid__new_7__pOTIIITT*(l_map: Object; l_resource: Object; l_columns: INT32; l_rows: INT32; l_size: INT32; l_cells: Object; l_collision: Object): Object;
+  VAR this: GDMutableGrid
+BEGIN
+    GDMutableGrid__clinit()
+    NEW(this)
+    GDMutableGrid__init_7__pOTIIITT(this, l_map, l_resource, l_columns, l_rows, l_size, l_cells, l_collision)
+    RETURN this
+END GDMutableGrid__new_7__pOTIIITT;
+PROCEDURE (this: GDMutableGrid) m_copyCell_1__pI_rV*(l_at: INT32);
+  VAR
+    l_id: INT32
+    l_across: INT32
+    l_from: INT32
+    l_width: INT32
+    l_to: INT32
+    l_y: INT32
+BEGIN
+        l_id := this.f_ids.a[l_at]
+        l_across := jr_idiv(this.f_stride, this.f_size)
+        l_from := ((((jr_idiv(l_id, l_across) * this.f_stride) + jr_irem(l_id, l_across))) * this.f_size)
+        l_width := (this.f_columns * this.f_size)
+        l_to := ((((jr_idiv(l_at, this.f_columns) * l_width) + jr_irem(l_at, this.f_columns))) * this.f_size)
+        l_y := 0
+        WHILE (l_y < this.f_size) DO
+            IF (l_id < 0) THEN
+                Arrays__s_fill_4__hAIIII(this.f_picture, (l_to + (l_y * l_width)), ((l_to + (l_y * l_width)) + this.f_size), 0)
+            ELSE
+                System__s_arraycopy_5__hAIIAIII(this.f_source, (l_from + (l_y * this.f_stride)), this.f_picture, (l_to + (l_y * l_width)), this.f_size)
+            END
+            l_y := l_y + 1
+        END
+END m_copyCell_1__pI_rV;
+(*jparams GDMutableGrid__m_rebuild_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDMutableGrid) m_rebuild_1__pO_rV*(l_map: Object);
+  VAR
+    l_rectangles: JIntArray
+    l_used: INT32
+    l_id: INT32
+    l_x: INT32
+    l_y: INT32
+    l_left: INT32
+    l_top: INT32
+    l_i: INT32
+    l_r: INT32
+BEGIN
+        jm_setFrame_1__hAI__cGDWorldImage(jr_elemObjArray(jgetf_worldImage__cGDGameLayer(l_map), 0), this.f_picture)
+        l_rectangles := jr_newIntArray((jr_alen(this.f_ids) * 4))
+        l_used := 0
+        l_i := 0
+        LOOP
+            IF ~((l_i < jr_alen(this.f_ids))) THEN EXIT END
+            LOOP
+            l_id := this.f_ids.a[l_i]
+            IF ((l_id < 0) OR (~this.f_solid.a[l_id])) THEN
+                EXIT
+            END
+            l_x := jr_irem(l_i, this.f_columns)
+            l_y := jr_idiv(l_i, this.f_columns)
+            l_left := jr_idiv((l_x * jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_map))), this.f_columns)
+            l_top := jr_idiv((l_y * jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_map))), this.f_rows)
+            l_rectangles.a[jr_postincI(l_used)] := l_left
+            l_rectangles.a[jr_postincI(l_used)] := l_top
+            l_rectangles.a[jr_postincI(l_used)] := (jr_idiv((((l_x + 1)) * jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_map))), this.f_columns) - l_left)
+            l_rectangles.a[jr_postincI(l_used)] := (jr_idiv((((l_y + 1)) * jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_map))), this.f_rows) - l_top)
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+        this.f_bounds := jr_toIntArray(Arrays__s_copyOf_2__hAII(l_rectangles, l_used))
+        jgetf_tileSurfaces__cGDGameLayer(l_map) := jr_toIntArray(Arrays__s_copyOf_2__hAII(this.f_bounds, jr_alen(this.f_bounds)))
+        l_r := 0
+        WHILE (l_r < l_used) DO
+            jr_asetIntArray(jgetf_tileSurfaces__cGDGameLayer(l_map), (l_r + 2), (jr_elemIntArray(jgetf_tileSurfaces__cGDGameLayer(l_map), (l_r + 2)) + jr_elemIntArray(jgetf_tileSurfaces__cGDGameLayer(l_map), l_r)))
+            jr_asetIntArray(jgetf_tileSurfaces__cGDGameLayer(l_map), (l_r + 3), (jr_elemIntArray(jgetf_tileSurfaces__cGDGameLayer(l_map), (l_r + 3)) + jr_elemIntArray(jgetf_tileSurfaces__cGDGameLayer(l_map), (l_r + 1))))
+            l_r := (l_r + 4)
+        END
+END m_rebuild_1__pO_rV;
+(*jparams GDMutableGrid__m_at_2__pOO_rI GDGameLayer,GDGameLayer*)
+PROCEDURE (this: GDMutableGrid) m_at_2__pOO_rI*(l_map: Object; l_cursor: Object): INT32;
+  VAR
+    l_x: INT32
+    l_y: INT32
+BEGIN
+        l_x := (jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_cursor)) - jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_map)))
+        l_y := (jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_cursor)) - jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_map)))
+        IF ((((l_x < 0) OR (l_y < 0)) OR (l_x >= jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_map)))) OR (l_y >= jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_map)))) THEN
+            RETURN (-1)
+        END
+        RETURN (((jr_idiv((l_y * this.f_rows), jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_map)))) * this.f_columns) + jr_idiv((l_x * this.f_columns), jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_map))))
+    RETURN 0
+END m_at_2__pOO_rI;
+PROCEDURE (this: GDMutableGrid) m_id_1__pI_rI*(l_cell: INT32): INT32;
+  PROCEDURE jif_N87368(): INT32;
+  BEGIN
+    IF ((l_cell < 0) OR (l_cell >= jr_alen(this.f_ids))) THEN RETURN (-1) ELSE RETURN this.f_ids.a[l_cell] END
+  END jif_N87368;
+BEGIN
+        RETURN jif_N87368()
+    RETURN 0
+END m_id_1__pI_rI;
+(*jparams GDMutableGrid__m_set_3__pOII_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDMutableGrid) m_set_3__pOII_rV*(l_map: Object; l_cell: INT32; l_value: INT32);
+BEGIN
+        IF (((((l_cell < 0) OR (l_cell >= jr_alen(this.f_ids))) OR (l_value < (-1))) OR (l_value >= jr_alen(this.f_solid))) OR (this.f_ids.a[l_cell] = l_value)) THEN
+            RETURN
+        END
+        this.f_ids.a[l_cell] := l_value
+        GDMutableGrid__u_copyCell_1__hI(this, l_cell)
+        GDMutableGrid__u_rebuild_1__hO(this, l_map)
+END m_set_3__pOII_rV;
+(*jparams GDMutableGrid__m_snap_3__pOOI_rV GDGameLayer,GDGameLayer,_*)
+PROCEDURE (this: GDMutableGrid) m_snap_3__pOOI_rV*(l_map: Object; l_cursor: Object; l_cell: INT32);
+  VAR
+    l_x: INT32
+    l_y: INT32
+BEGIN
+        IF (l_cell < 0) THEN
+            RETURN
+        END
+        l_x := (jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_map)) + jr_idiv(((((2 * (jr_irem(l_cell, this.f_columns))) + 1)) * jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_map))), ((2 * this.f_columns))))
+        l_y := (jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_map)) + jr_idiv(((((2 * (jr_idiv(l_cell, this.f_columns))) + 1)) * jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_map))), ((2 * this.f_rows))))
+        jm_setPosition_3__hIII__cGDGameLayer(l_cursor, (l_x - jr_idiv(jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_cursor)), 2)), (l_y - jr_idiv(jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_cursor)), 2)), jm_getZP_0__h__cGDGameLayer(l_cursor))
+        jm_updateGDObject_1__hI__cGDGameLayer(l_cursor, 0)
+END m_snap_3__pOOI_rV;
+

@@ -38,6 +38,15 @@ pub struct GDTiledScene {
     pub index: i32,
     pub speed: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDTiledScene
+impl crate::java::lang::JavaCycles::JavaTrace for GDTiledScene {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.maps, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.maps);
+    }
+}
 
 pub static GDTiledScene_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDTiledScene>>>> = crate::JavaStatic::new(|| GDTiledScene::new());
 
@@ -81,7 +90,7 @@ impl GDTiledScene {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -123,7 +132,7 @@ impl GDTiledScene {
     }
 
     pub fn new5(mut file: String, mut mode: String, mut index: i32, mut fps: f64, mut speed: f64) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct5(file, mode, index, fps, speed))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct5(file, mode, index, fps, speed))))
     }
     
 
@@ -172,7 +181,7 @@ impl GDTiledScene {
                 let mut y: i32 = layer[({ let value = offset; offset += 1; value }) as usize].clone();
                 let mut flags: i32 = layer[({ let value = offset; offset += 1; value }) as usize].clone();
                 let mut count: i32 = layer[({ let value = offset; offset += 1; value }) as usize].clone();
-                let mut sample: i32 = offset + ((self.tick.clone(), count.clone()) as f64).floorMod() * 2;
+                let mut sample: i32 = offset + ({ let x = (self.tick) as i32; let y = (count) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; (if adjust { r + y } else { r }) }) * 2;
                 let mut u: i32 = layer[(sample) as usize].clone();
                 let mut v: i32 = layer[(sample + 1) as usize].clone();
                 offset += count * 2;
@@ -230,6 +239,13 @@ pub struct MapData {
     pub animated: bool,
     pub tileSize: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MapData
+impl crate::java::lang::JavaCycles::JavaTrace for MapData {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl MapData {
@@ -259,7 +275,7 @@ impl MapData {
         }
 
         pub fn new(mut tileSize: i32, mut animated: bool, mut layers: Vec<String>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(tileSize, animated, layers))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(tileSize, animated, layers))))
         }
 }
 pub trait MapDataDyn: std::any::Any {

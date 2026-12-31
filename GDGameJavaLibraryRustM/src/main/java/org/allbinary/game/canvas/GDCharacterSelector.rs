@@ -34,6 +34,15 @@ pub struct GDCharacterSelector {
     pub lockedFrame: i64,
     pub inputFrame: i64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDCharacterSelector
+impl crate::java::lang::JavaCycles::JavaTrace for GDCharacterSelector {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.cards, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.cards);
+    }
+}
 
 pub static GDCharacterSelector_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDCharacterSelector>>>> = crate::JavaStatic::new(|| GDCharacterSelector::new(vec![String::new(); (0) as usize], vec![0; (0) as usize], vec![Vec::new(); (0) as usize]));
 
@@ -70,7 +79,7 @@ impl GDCharacterSelector {
     }
 
     pub fn new(mut labels: Vec<String>, mut bounds: Vec<i32>, mut animations: Vec<Vec<String>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(labels, bounds, animations))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(labels, bounds, animations))))
     }
     
 
@@ -87,7 +96,7 @@ impl GDCharacterSelector {
 
     pub fn find(&mut self, mut id: String) -> i32 {
         for index in (0..{ let java_bound = jcall!(self.cards).size(); java_bound }) {
-            if (id == ({ let java_field = jcall!(jcall!(self.cards).get(index.clone())).id.clone(); java_field }).clone()) {
+            if (id == ({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Card>>>>(jcall!(self.cards).get(index.clone()))).id.clone(); java_field }).clone()) {
                 return index.clone();
             }
         }
@@ -139,7 +148,7 @@ impl GDCharacterSelector {
             self.focused = { let java_value = ((self.focused + 1) % jcall!(self.cards).size()).clone(); java_value };
         }
         if ({ let java_value = ({ let java_value = hit == 2 || jcall!(state).justPressed(String::from("Return")); java_value }) || jcall!(state).justPressed(String::from("Space")); java_value }) || jcall!(state).justPressed(String::from("NumpadReturn")) {
-            { let java_arguments = ({ let java_argument = jcall!(self.cards).get(self.focused.clone()); java_argument }, frame.clone(),); self.confirm(java_arguments.0, java_arguments.1) };
+            { let java_arguments = (crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Card>>>>(jcall!(self.cards).get(self.focused.clone())), frame.clone(),); self.confirm(java_arguments.0, java_arguments.1) };
         }
     }
     
@@ -208,7 +217,7 @@ impl GDCharacterSelector {
     
 
     pub fn focused(&mut self) -> String {
-        return (if jcall!(self.cards).isEmpty() { String::from("") } else { ({ let java_field = jcall!(jcall!(self.cards).get(self.focused.clone())).id.clone(); java_field }).clone() });
+        return (if jcall!(self.cards).isEmpty() { String::from("") } else { ({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Card>>>>(jcall!(self.cards).get(self.focused.clone()))).id.clone(); java_field }).clone() });
     }
     
 
@@ -238,7 +247,7 @@ impl GDCharacterSelector {
                 if ({ let java_value = (delta.clone()).abs(); java_value }) >= jcall!(self.cards).size() {
                     continue;
                 }
-                let mut card: Option<Rc<RefCell<Card>>> = { let java_object = ({ let java_receiver = self.cards.clone(); let java_arguments = (((self.focused + delta, jcall!(self.cards).size()) as f64).floorMod(),); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Card>>>>().cloned().expect("ClassCastException")) };
+                let mut card: Option<Rc<RefCell<Card>>> = { let java_object = ({ let java_receiver = self.cards.clone(); let java_arguments = ({ let x = (self.focused + delta) as i32; let y = (jcall!(self.cards).size()) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; (if adjust { r + y } else { r }) },); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<Card>>>>().cloned().expect("ClassCastException")) };
                 let mut mid: i32 = center + delta * 258;
                 let mut top: i32 = y + 128 + 28 * (delta.clone()).abs();
                 let mut width: i32 = (if delta == 0 { 268 } else { 190 });
@@ -273,7 +282,7 @@ impl GDCharacterSelector {
             { let java_receiver = g.clone(); let java_arguments = ({ let java_argument = Font::getFont(crate::javax::microedition::lcdui::Font::Font_FACE_SYSTEM.with(Clone::clone).clone(), crate::javax::microedition::lcdui::Font::Font_STYLE_BOLD.with(Clone::clone).clone(), 23); java_argument },); jcall!(java_receiver).setFont(java_arguments.0); };
             GDCharacterSelector::button(g.clone(), self.bounds.clone(), 0, x.clone(), y.clone(), String::from("<"));
             GDCharacterSelector::button(g.clone(), self.bounds.clone(), 1, x.clone(), y.clone(), String::from(">"));
-            GDCharacterSelector::button(g.clone(), self.bounds.clone(), 2, x.clone(), y.clone(), (if ({ let java_field = jcall!(jcall!(self.cards).get(self.focused.clone())).locked.clone(); java_field }) { self.labels[(6) as usize].clone() } else { self.labels[(4) as usize].clone() }));
+            GDCharacterSelector::button(g.clone(), self.bounds.clone(), 2, x.clone(), y.clone(), (if ({ let java_field = jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Card>>>>(jcall!(self.cards).get(self.focused.clone()))).locked.clone(); java_field }) { self.labels[(6) as usize].clone() } else { self.labels[(4) as usize].clone() }));
         })) {
             Ok(_) => {}
             Err(error) => std::panic::resume_unwind(error),
@@ -311,6 +320,15 @@ pub struct Card {
     pub locked: bool,
     pub price: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Card
+impl crate::java::lang::JavaCycles::JavaTrace for Card {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.images, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.images);
+    }
+}
 
 
 impl Card {
@@ -341,7 +359,7 @@ impl Card {
         }
 
         pub fn new(mut id: String, mut name: String, mut description: String, mut animation: String) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(id, name, description, animation))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(id, name, description, animation))))
         }
 }
 

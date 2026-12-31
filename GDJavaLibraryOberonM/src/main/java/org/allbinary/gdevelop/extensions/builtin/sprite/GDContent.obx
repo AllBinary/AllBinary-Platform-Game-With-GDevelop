@@ -1,0 +1,58 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.sprite*)
+
+(*jclass GDContent extends Object*)
+TYPE
+  GDContent* = POINTER TO RECORD (Object)
+    f_tilemapJsonFile*: Object
+    f_tilesetJsonFile*: Object
+    f_tilemapAtlasImage*: Object
+    f_displayMode*: Object
+    f_layerIndex*: INT32
+    f_levelIndex*: INT32
+    f_animationSpeedScale*: Object
+    f_animationFps*: Object
+    f_directionList*: Object
+  END
+VAR
+  GDContent__sinit: BOOLEAN
+PROCEDURE GDContent__clinit*();
+BEGIN
+    IF GDContent__sinit THEN RETURN END
+    GDContent__sinit := TRUE
+    Object__clinit()
+END GDContent__clinit;
+PROCEDURE GDContent__initFields*(this: GDContent);
+BEGIN
+    this.f_directionList := BasicArrayListD__new_0__h()
+END GDContent__initFields;
+PROCEDURE GDContent__init_1__pO*(this: GDContent; l_jsonObject: Object);
+  VAR
+    l_projectStrings: Object
+    l_levelIndex: INT32
+BEGIN
+    Object__init_0__h(this)
+    GDContent__initFields(this)
+        l_projectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_tilemapJsonFile := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_TILEMAP_JSON_FILE__cGDProjectStrings(l_projectStrings))
+        this.f_tilesetJsonFile := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_TILESET_JSON_FILE__cGDProjectStrings(l_projectStrings))
+        this.f_tilemapAtlasImage := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_TILEMAP_ATLAS_IMAGE__cGDProjectStrings(l_projectStrings))
+        this.f_displayMode := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_DISPLAY_MODE__cGDProjectStrings(l_projectStrings))
+        this.f_layerIndex := jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_LAYER_INDEX__cGDProjectStrings(l_projectStrings))
+        l_levelIndex := 0
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_LEVEL_INDEX__cGDProjectStrings(l_projectStrings)) THEN
+            l_levelIndex := jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_LEVEL_INDEX__cGDProjectStrings(l_projectStrings))
+        END
+        this.f_levelIndex := l_levelIndex
+        this.f_animationSpeedScale := Double__s_valueOf_1__hD(jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_ANIMATION_SPEED_SCALE__cGDProjectStrings(l_projectStrings)))
+        this.f_animationFps := Double__s_valueOf_1__hD(jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_ANIMATION_FPS__cGDProjectStrings(l_projectStrings)))
+END GDContent__init_1__pO;
+PROCEDURE GDContent__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDContent
+BEGIN
+    GDContent__clinit()
+    NEW(this)
+    GDContent__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDContent__new_1__pO;
+

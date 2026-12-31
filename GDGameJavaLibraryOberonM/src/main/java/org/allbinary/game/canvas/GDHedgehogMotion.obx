@@ -1,0 +1,297 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDHedgehogMotion extends Object*)
+TYPE
+  GDHedgehogMotion* = POINTER TO RECORD (Object)
+    f_bodies*: Object
+  END
+VAR
+  GDHedgehogMotion__sinit: BOOLEAN
+PROCEDURE GDHedgehogMotion__clinit*();
+BEGIN
+    IF GDHedgehogMotion__sinit THEN RETURN END
+    GDHedgehogMotion__sinit := TRUE
+    Object__clinit()
+END GDHedgehogMotion__clinit;
+PROCEDURE GDHedgehogMotion__initFields*(this: GDHedgehogMotion);
+BEGIN
+    this.f_bodies := IdentityHashMap__new_0__h()
+END GDHedgehogMotion__initFields;
+PROCEDURE GDHedgehogMotion__init_0__p*(this: GDHedgehogMotion);
+BEGIN
+    Object__init_0__h(this)
+    GDHedgehogMotion__initFields(this)
+END GDHedgehogMotion__init_0__p;
+PROCEDURE GDHedgehogMotion__new_0__p*(): Object;
+  VAR this: GDHedgehogMotion
+BEGIN
+    GDHedgehogMotion__clinit()
+    NEW(this)
+    GDHedgehogMotion__init_0__p(this)
+    RETURN this
+END GDHedgehogMotion__new_0__p;
+(*jparams GDHedgehogMotion__m_body_1__pO_rO GDGameLayer*)
+PROCEDURE (this: GDHedgehogMotion) m_body_1__pO_rO*(l_layer: Object): Object;
+BEGIN
+        IF (~jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_layer)) THEN
+            jm_put_2__hOO__cIdentityHashMap(this.f_bodies, l_layer, GDHedgehogMotion_Body__new_1__hO(l_layer))
+        END
+        RETURN jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer)
+    RETURN NIL
+END m_body_1__pO_rO;
+PROCEDURE (this: GDHedgehogMotion) m_reset_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cIdentityHashMap(this.f_bodies)
+END m_reset_0__p_rV;
+(*jparams GDHedgehogMotion__m_control_2__pOT_rV GDGameLayer,String*)
+PROCEDURE (this: GDHedgehogMotion) m_control_2__pOT_rV*(l_layer: Object; l_control: Object);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDHedgehogMotion__u_body_1__hO(this, l_layer)
+        IF jm_equals_1__hT__cString(jr_str("Left"), l_control) THEN
+            jgetf_left__cGDHedgehogMotion_Body(l_body) := TRUE
+        ELSIF jm_equals_1__hT__cString(jr_str("Right"), l_control) THEN
+            jgetf_right__cGDHedgehogMotion_Body(l_body) := TRUE
+        ELSIF jm_equals_1__hT__cString(jr_str("Jump"), l_control) THEN
+            jgetf_jump__cGDHedgehogMotion_Body(l_body) := TRUE
+        END
+END m_control_2__pOT_rV;
+PROCEDURE GDHedgehogMotion__s_approach_3__pDDD*(l_value: LONGREAL; l_target: LONGREAL; l_change: LONGREAL): LONGREAL;
+  PROCEDURE jif_N94481(): LONGREAL;
+  BEGIN
+    IF (l_value < l_target) THEN RETURN Math__s_min_2__hDD(l_target, (l_value + l_change)) ELSE RETURN Math__s_max_2__hDD(l_target, (l_value - l_change)) END
+  END jif_N94481;
+BEGIN
+    GDHedgehogMotion__clinit()
+        RETURN jif_N94481()
+    RETURN 0.0D0
+END GDHedgehogMotion__s_approach_3__pDDD;
+(*jparams GDHedgehogMotion__m_step_17__pOOOJTZDDDDDDDDDDD_rV GDGameLayer,GDInstructionState,GDHedgehogMotion_Profile,_,String,_,_,_,_,_,_,_,_,_,_,_,_*)
+PROCEDURE (this: GDHedgehogMotion) m_step_17__pOOOJTZDDDDDDDDDDD_rV*(l_layer: Object; l_state: Object; l_profile: Object; l_milliseconds: INT64; l_name: Object; l_controls: BOOLEAN; l_gravity: LONGREAL; l_jump_j1: LONGREAL; l_maxSpeed: LONGREAL; l_fallLimit: LONGREAL; l_acceleration: LONGREAL; l_airAcceleration: LONGREAL; l_friction: LONGREAL; l_braking: LONGREAL; l_jumpReducer: LONGREAL; l_originToFoot: LONGREAL; l_sensor: LONGREAL);
+  VAR
+    l_body: Object
+    l_anyType: Object
+    l_foot: LONGREAL
+    l_direction: INT32
+    l_steps: INT32
+    l_dt: LONGREAL
+    l_bottom: LONGREAL
+    l_rate: LONGREAL
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_snap: LONGREAL
+    l_surface: LONGREAL
+    l_i: INT32
+    l_prefix: Object
+  PROCEDURE jif_N95386(): INT32;
+  BEGIN
+    IF jgetf_right__cGDHedgehogMotion_Body(l_body) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N95386;
+  PROCEDURE jif_N95418(): INT32;
+  BEGIN
+    IF jgetf_left__cGDHedgehogMotion_Body(l_body) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N95418;
+  PROCEDURE jif_N95904(): LONGREAL;
+  BEGIN
+    IF jgetf_grounded__cGDHedgehogMotion_Body(l_body) THEN RETURN (jif_N95934()) ELSE RETURN l_airAcceleration END
+  END jif_N95904;
+  PROCEDURE jif_N95934(): LONGREAL;
+  BEGIN
+    IF (l_direction = 0) THEN RETURN l_friction ELSE RETURN (jif_N95957()) END
+  END jif_N95934;
+  PROCEDURE jif_N95957(): LONGREAL;
+  BEGIN
+    IF ((jgetf_vx__cGDHedgehogMotion_Body(l_body) * jr_d(l_direction)) < jr_d(0)) THEN RETURN l_braking ELSE RETURN l_acceleration END
+  END jif_N95957;
+  PROCEDURE jif_N96594(): LONGREAL;
+  BEGIN
+    IF jgetf_grounded__cGDHedgehogMotion_Body(l_body) THEN RETURN Math__s_max_2__hID(3, (Math__s_abs_1__hD(l_dx) + jr_d(1))) ELSE RETURN 1 END
+  END jif_N96594;
+BEGIN
+        l_body := GDHedgehogMotion__u_body_1__hO(this, l_layer)
+        l_anyType := jgetf_gdObject__cGDGameLayer(l_layer)
+        l_foot := jr_d(jgetf_height__cGDObject(l_anyType))
+        IF l_controls THEN
+            jgetf_left__cGDHedgehogMotion_Body(l_body) := (jgetf_left__cGDHedgehogMotion_Body(l_body) OR jm_held_1__hT__cGDInstructionState(l_state, jr_str("Left")))
+            jgetf_right__cGDHedgehogMotion_Body(l_body) := (jgetf_right__cGDHedgehogMotion_Body(l_body) OR jm_held_1__hT__cGDInstructionState(l_state, jr_str("Right")))
+            jgetf_jump__cGDHedgehogMotion_Body(l_body) := (jgetf_jump__cGDHedgehogMotion_Body(l_body) OR jm_held_1__hT__cGDInstructionState(l_state, jr_str("Space")))
+        END
+        IF ((Math__s_round_1__hD(jgetf_x__cGDHedgehogMotion_Body(l_body)) # jm_getXP_0__h__cGDGameLayer(l_layer)) OR (Math__s_round_1__hD(jgetf_y__cGDHedgehogMotion_Body(l_body)) # jm_getYP_0__h__cGDGameLayer(l_layer))) THEN
+            jgetf_x__cGDHedgehogMotion_Body(l_body) := jm_getXP_0__h__cGDGameLayer(l_layer)
+            jgetf_y__cGDHedgehogMotion_Body(l_body) := jm_getYP_0__h__cGDGameLayer(l_layer)
+            jgetf_grounded__cGDHedgehogMotion_Body(l_body) := FALSE
+        END
+        IF (~jgetf_placed__cGDHedgehogMotion_Body(l_body)) THEN
+            jgetf_y__cGDHedgehogMotion_Body(l_body) := (jgetf_y__cGDHedgehogMotion_Body(l_body) - (l_foot - l_originToFoot))
+            jgetf_placed__cGDHedgehogMotion_Body(l_body) := TRUE
+        END
+        l_direction := ((jif_N95386()) - (jif_N95418()))
+        IF (((~jgetf_jump__cGDHedgehogMotion_Body(l_body)) & jgetf_previousJump__cGDHedgehogMotion_Body(l_body)) & (jgetf_vy__cGDHedgehogMotion_Body(l_body) < ((-l_jump_j1) * l_jumpReducer))) THEN
+            jgetf_vy__cGDHedgehogMotion_Body(l_body) := ((-l_jump_j1) * l_jumpReducer)
+        END
+        l_steps := Math__s_max_2__hII(1, jr_d2i(Math__s_ceil_1__hD((jr_d(Math__s_min_2__hIJ(100, l_milliseconds)) / 8.0D0))))
+        l_dt := ((jr_d(Math__s_min_2__hIJ(100, l_milliseconds)) * 0.001D0) / jr_d(l_steps))
+        l_i := 0
+        WHILE (l_i < l_steps) DO
+            l_bottom := (jgetf_y__cGDHedgehogMotion_Body(l_body) + l_foot)
+            l_rate := jif_N95904()
+            IF ((l_direction # 0) OR jgetf_grounded__cGDHedgehogMotion_Body(l_body)) THEN
+                jgetf_vx__cGDHedgehogMotion_Body(l_body) := GDHedgehogMotion__s_approach_3__hDDD(jgetf_vx__cGDHedgehogMotion_Body(l_body), (jr_d(jr_d(l_direction)) * l_maxSpeed), (l_rate * l_dt))
+            END
+            IF ((jgetf_grounded__cGDHedgehogMotion_Body(l_body) & jgetf_jump__cGDHedgehogMotion_Body(l_body)) & (~jgetf_previousJump__cGDHedgehogMotion_Body(l_body))) THEN
+                jgetf_vy__cGDHedgehogMotion_Body(l_body) := (-l_jump_j1)
+                jgetf_grounded__cGDHedgehogMotion_Body(l_body) := FALSE
+            END
+            l_dx := (jgetf_vx__cGDHedgehogMotion_Body(l_body) * l_dt)
+            jgetf_x__cGDHedgehogMotion_Body(l_body) := (jgetf_x__cGDHedgehogMotion_Body(l_body) + l_dx)
+            jgetf_vy__cGDHedgehogMotion_Body(l_body) := Math__s_min_2__hDD(l_fallLimit, (jgetf_vy__cGDHedgehogMotion_Body(l_body) + (l_gravity * l_dt)))
+            l_dy := (jgetf_vy__cGDHedgehogMotion_Body(l_body) * l_dt)
+            l_snap := jif_N96594()
+            l_surface := jm_support_4__hDDDD__cGDHedgehogMotion_Profile(l_profile, (jgetf_x__cGDHedgehogMotion_Body(l_body) + l_sensor), l_bottom, l_snap, Math__s_max_2__hDD(l_snap, l_dy))
+            IF ((jgetf_vy__cGDHedgehogMotion_Body(l_body) >= jr_d(0)) & Double__s_isFinite_1__hD(l_surface)) THEN
+                jgetf_y__cGDHedgehogMotion_Body(l_body) := (l_surface - l_foot)
+                jgetf_vy__cGDHedgehogMotion_Body(l_body) := 0
+                jgetf_grounded__cGDHedgehogMotion_Body(l_body) := TRUE
+            ELSE
+                jgetf_grounded__cGDHedgehogMotion_Body(l_body) := FALSE
+                jgetf_y__cGDHedgehogMotion_Body(l_body) := (jgetf_y__cGDHedgehogMotion_Body(l_body) + l_dy)
+            END
+            l_i := l_i + 1
+        END
+        jm_setX_1__hI__cGDObject(l_anyType, jr_l2i(Math__s_round_1__hD(jgetf_x__cGDHedgehogMotion_Body(l_body))))
+        jm_setY_1__hI__cGDObject(l_anyType, jr_l2i(Math__s_round_1__hD(jgetf_y__cGDHedgehogMotion_Body(l_body))))
+        jm_updatePosition_0__h__cGDGameLayer(l_layer)
+        l_prefix := jr_concat(jr_concat(jr_str("__behavior."), l_name), jr_str("."))
+        jm_set_3__hOTD__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), l_anyType, jr_concat(l_prefix, jr_str("GroundSpeed")), jgetf_vx__cGDHedgehogMotion_Body(l_body))
+        jm_set_3__hOTD__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), l_anyType, jr_concat(l_prefix, jr_str("SpeedX")), jgetf_vx__cGDHedgehogMotion_Body(l_body))
+        jm_set_3__hOTD__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), l_anyType, jr_concat(l_prefix, jr_str("SpeedY")), jgetf_vy__cGDHedgehogMotion_Body(l_body))
+        jm_set_3__hOTZ__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), l_anyType, jr_concat(l_prefix, jr_str("IsOnFloor")), jgetf_grounded__cGDHedgehogMotion_Body(l_body))
+        jm_set_3__hOTZ__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), l_anyType, jr_concat(l_prefix, jr_str("IsJumping")), ((~jgetf_grounded__cGDHedgehogMotion_Body(l_body)) & (jgetf_vy__cGDHedgehogMotion_Body(l_body) < jr_d(0))))
+        jm_set_3__hOTZ__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), l_anyType, jr_concat(l_prefix, jr_str("IsLeftKeyPressed")), jgetf_left__cGDHedgehogMotion_Body(l_body))
+        jm_set_3__hOTZ__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), l_anyType, jr_concat(l_prefix, jr_str("IsRightKeyPressed")), jgetf_right__cGDHedgehogMotion_Body(l_body))
+        jgetf_previousJump__cGDHedgehogMotion_Body(l_body) := jgetf_jump__cGDHedgehogMotion_Body(l_body)
+        jgetf_left__cGDHedgehogMotion_Body(l_body) := FALSE
+        jgetf_right__cGDHedgehogMotion_Body(l_body) := FALSE
+        jgetf_jump__cGDHedgehogMotion_Body(l_body) := FALSE
+END m_step_17__pOOOJTZDDDDDDDDDDD_rV;
+
+(*jclass GDHedgehogMotion_Body extends Object*)
+(*jouter GDHedgehogMotion_Body GDHedgehogMotion static*)
+TYPE
+  GDHedgehogMotion_Body* = POINTER TO RECORD (Object)
+    f_x*: LONGREAL
+    f_y*: LONGREAL
+    f_vx*: LONGREAL
+    f_vy*: LONGREAL
+    f_grounded*: BOOLEAN
+    f_placed*: BOOLEAN
+    f_left*: BOOLEAN
+    f_right*: BOOLEAN
+    f_jump*: BOOLEAN
+    f_previousJump*: BOOLEAN
+  END
+VAR
+  GDHedgehogMotion_Body__sinit: BOOLEAN
+PROCEDURE GDHedgehogMotion_Body__clinit*();
+BEGIN
+    IF GDHedgehogMotion_Body__sinit THEN RETURN END
+    GDHedgehogMotion_Body__sinit := TRUE
+    Object__clinit()
+END GDHedgehogMotion_Body__clinit;
+PROCEDURE GDHedgehogMotion_Body__initFields*(this: GDHedgehogMotion_Body);
+BEGIN
+END GDHedgehogMotion_Body__initFields;
+PROCEDURE GDHedgehogMotion_Body__init_1__pO*(this: GDHedgehogMotion_Body; l_layer: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDHedgehogMotion_Body__initFields(this)
+            this.f_x := jr_d(jm_getXP_0__h__cGDGameLayer(l_layer))
+            this.f_y := jr_d(jm_getYP_0__h__cGDGameLayer(l_layer))
+END GDHedgehogMotion_Body__init_1__pO;
+PROCEDURE GDHedgehogMotion_Body__new_1__pO*(l_layer: Object): Object;
+  VAR this: GDHedgehogMotion_Body
+BEGIN
+    GDHedgehogMotion_Body__clinit()
+    NEW(this)
+    GDHedgehogMotion_Body__init_1__pO(this, l_layer)
+    RETURN this
+END GDHedgehogMotion_Body__new_1__pO;
+
+(*jclass GDHedgehogMotion_Profile extends Object*)
+(*jouter GDHedgehogMotion_Profile GDHedgehogMotion static*)
+TYPE
+  GDHedgehogMotion_Profile* = POINTER TO RECORD (Object)
+    f_edges*: Object
+  END
+VAR
+  GDHedgehogMotion_Profile__sinit: BOOLEAN
+PROCEDURE GDHedgehogMotion_Profile__clinit*();
+BEGIN
+    IF GDHedgehogMotion_Profile__sinit THEN RETURN END
+    GDHedgehogMotion_Profile__sinit := TRUE
+    Object__clinit()
+END GDHedgehogMotion_Profile__clinit;
+PROCEDURE GDHedgehogMotion_Profile__initFields*(this: GDHedgehogMotion_Profile);
+BEGIN
+    this.f_edges := ArrayList__new_0__h()
+END GDHedgehogMotion_Profile__initFields;
+PROCEDURE GDHedgehogMotion_Profile__init_1__pT*(this: GDHedgehogMotion_Profile; l_encoded: Object);
+  VAR
+    l_index: INT32
+    l_edge: JIntArray
+    l_end: INT32
+    l_i: INT32
+BEGIN
+    Object__init_0__h(this)
+    GDHedgehogMotion_Profile__initFields(this)
+            l_index := 0
+            WHILE (l_index < jm_length_0__h__cString(l_encoded)) DO
+                l_edge := jr_newIntArray(4)
+                l_i := 0
+                WHILE (l_i < jr_alen(l_edge)) DO
+                    l_end := jm_indexOf_2__hCI__cString(l_encoded, 44, l_index)
+                    l_edge.a[l_i] := Integer__s_parseInt_1__hT(jm_substring_2__hII__cString(l_encoded, l_index, l_end))
+                    l_index := (l_end + 1)
+                    l_i := l_i + 1
+                END
+                jm_add_1__hAI__cArrayList(this.f_edges, l_edge)
+            END
+END GDHedgehogMotion_Profile__init_1__pT;
+PROCEDURE GDHedgehogMotion_Profile__new_1__pT*(l_encoded: Object): Object;
+  VAR this: GDHedgehogMotion_Profile
+BEGIN
+    GDHedgehogMotion_Profile__clinit()
+    NEW(this)
+    GDHedgehogMotion_Profile__init_1__pT(this, l_encoded)
+    RETURN this
+END GDHedgehogMotion_Profile__new_1__pT;
+PROCEDURE (this: GDHedgehogMotion_Profile) m_support_4__pDDDD_rD*(l_x: LONGREAL; l_bottom: LONGREAL; l_above: LONGREAL; l_below: LONGREAL): LONGREAL;
+  VAR
+    l_nearest: LONGREAL
+    l_edge: JIntArray
+    l_y: LONGREAL
+    l_i: INT32
+BEGIN
+            l_nearest := Double__sget_POSITIVE_INFINITY()
+            l_i := 0
+            LOOP
+                IF ~((l_i < jm_size_0__h__cArrayList(this.f_edges))) THEN EXIT END
+                LOOP
+                l_edge := jr_toIntArray(jm_get_1__hI__cArrayList(this.f_edges, l_i))
+                IF ((l_x < jr_d(jr_d(l_edge.a[0]))) OR (l_x >= jr_d(jr_d(l_edge.a[2])))) THEN
+                    EXIT
+                END
+                l_y := (jr_d(jr_d(l_edge.a[1])) + ((((l_x - jr_d(jr_d(l_edge.a[0])))) * jr_d(jr_d(((l_edge.a[3] - l_edge.a[1]))))) / jr_d(jr_d(((l_edge.a[2] - l_edge.a[0]))))))
+                IF (((l_bottom - l_above) <= l_y) & (l_y <= (l_bottom + l_below))) THEN
+                    l_nearest := Math__s_min_2__hDD(l_nearest, l_y)
+                END
+                    EXIT
+                END
+                l_i := l_i + 1
+            END
+            RETURN l_nearest
+    RETURN 0.0D0
+END m_support_4__pDDDD_rD;
+

@@ -1,0 +1,917 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDMarchingField extends Object*)
+TYPE
+  GDMarchingField* = POINTER TO RECORD (Object)
+    f_cellWidth*: LONGREAL
+    f_cellHeight*: LONGREAL
+    f_threshold*: LONGREAL
+    f_outside*: BOOLEAN
+    f_interpolated*: BOOLEAN
+    f_territoryBorder*: LONGREAL
+    f_values*: JObjArray
+    f_width*: INT32
+    f_height*: INT32
+    f_runs*: JIntArray
+    f_bounds*: JIntArray
+    f_dirty*: BOOLEAN
+    f_hitboxesDirty*: BOOLEAN
+    f_pixels*: JIntArray
+    f_fill*: INT32
+    f_firstRow*: INT32
+    f_lastRow*: INT32
+    f_floodQueue*: JIntArray
+  END
+VAR
+  GDMarchingField__sinit: BOOLEAN
+  GDMarchingField__sv_EMPTY*: Object
+PROCEDURE GDMarchingField__sget_EMPTY*(): Object; BEGIN GDMarchingField__clinit(); RETURN GDMarchingField__sv_EMPTY END GDMarchingField__sget_EMPTY;
+PROCEDURE GDMarchingField__sset_EMPTY*(v: Object): Object; BEGIN GDMarchingField__clinit(); GDMarchingField__sv_EMPTY := v; RETURN v END GDMarchingField__sset_EMPTY;
+PROCEDURE GDMarchingField__clinit*();
+BEGIN
+    IF GDMarchingField__sinit THEN RETURN END
+    GDMarchingField__sinit := TRUE
+    Object__clinit()
+    GDMarchingField__sv_EMPTY := GDMarchingField__new_4__hIIII(0, 0, 1, 1)
+END GDMarchingField__clinit;
+PROCEDURE GDMarchingField__initFields*(this: GDMarchingField);
+BEGIN
+    this.f_threshold := 1.0D0
+    this.f_territoryBorder := 19.0D0
+    this.f_runs := jr_newIntArray(0)
+    this.f_bounds := jr_newIntArray(0)
+    this.f_pixels := jr_newIntArray(0)
+    this.f_floodQueue := jr_newIntArray(0)
+END GDMarchingField__initFields;
+PROCEDURE (this: GDMarchingField) m_setFill_4__pIIII_rV*(l_red: INT32; l_green: INT32; l_blue: INT32; l_alpha: INT32);
+BEGIN
+        this.f_fill := BITOR(BITOR(BITOR((jr_ishl(l_alpha, 24)), (jr_ishl(l_red, 16))), (jr_ishl(l_green, 8))), l_blue)
+        this.f_pixels := jr_newIntArray((this.f_width * this.f_height))
+        this.f_dirty := TRUE
+END m_setFill_4__pIIII_rV;
+PROCEDURE (this: GDMarchingField) m_fillOpacity_0__p_rI*(): INT32;
+BEGIN
+        RETURN jr_iushr(this.f_fill, 24)
+    RETURN 0
+END m_fillOpacity_0__p_rI;
+PROCEDURE (this: GDMarchingField) m_setFillColor_1__pI_rV*(l_color: INT32);
+  VAR
+    l_next: INT32
+BEGIN
+        l_next := BITOR((BITAND(this.f_fill, (-16777216))), (BITAND(l_color, 16777215)))
+        IF ((this.f_fill # l_next) & (this # GDMarchingField__sget_EMPTY())) THEN
+            this.f_fill := l_next
+            this.f_dirty := TRUE
+        END
+END m_setFillColor_1__pI_rV;
+PROCEDURE (this: GDMarchingField) m_setFillOpacity_1__pI_rV*(l_opacity: INT32);
+  VAR
+    l_next: INT32
+BEGIN
+        l_next := BITOR((BITAND(this.f_fill, 16777215)), (jr_ishl(Math__s_max_2__hII(0, Math__s_min_2__hII(255, l_opacity)), 24)))
+        IF ((this.f_fill # l_next) & (this # GDMarchingField__sget_EMPTY())) THEN
+            this.f_fill := l_next
+            this.f_dirty := TRUE
+        END
+END m_setFillOpacity_1__pI_rV;
+PROCEDURE (this: GDMarchingField) m_threshold_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_threshold
+    RETURN 0.0D0
+END m_threshold_0__p_rD;
+PROCEDURE (this: GDMarchingField) m_cellWidth_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_cellWidth
+    RETURN 0.0D0
+END m_cellWidth_0__p_rD;
+PROCEDURE (this: GDMarchingField) m_cellHeight_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_cellHeight
+    RETURN 0.0D0
+END m_cellHeight_0__p_rD;
+PROCEDURE (this: GDMarchingField) m_fillOutside_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_outside
+    RETURN FALSE
+END m_fillOutside_0__p_rZ;
+PROCEDURE (this: GDMarchingField) m_setInterpolated_1__pZ_rV*(l_value: BOOLEAN);
+BEGIN
+        this.f_interpolated := l_value
+END m_setInterpolated_1__pZ_rV;
+PROCEDURE (this: GDMarchingField) m_setThreshold_1__pD_rV*(l_threshold: LONGREAL);
+BEGIN
+        IF ((this # GDMarchingField__sget_EMPTY()) & (this.f_threshold # l_threshold)) THEN
+            this.f_threshold := l_threshold
+            this.f_dirty := TRUE
+            this.f_hitboxesDirty := TRUE
+        END
+END m_setThreshold_1__pD_rV;
+PROCEDURE (this: GDMarchingField) m_setFillOutside_1__pZ_rV*(l_value: BOOLEAN);
+BEGIN
+        IF ((this # GDMarchingField__sget_EMPTY()) & (this.f_outside # l_value)) THEN
+            this.f_outside := l_value
+            this.f_dirty := TRUE
+        END
+END m_setFillOutside_1__pZ_rV;
+PROCEDURE (this: GDMarchingField) m_setCellSize_2__pDD_rV*(l_width_j1: LONGREAL; l_height_j1: LONGREAL);
+BEGIN
+        IF (((((this = GDMarchingField__sget_EMPTY()) OR (l_width_j1 < jr_d(1.0D0))) OR (l_height_j1 < jr_d(1.0D0))) OR Double__s_isNaN_1__hD(l_width_j1)) OR Double__s_isNaN_1__hD(l_height_j1)) THEN
+            RETURN
+        END
+        IF ((l_width_j1 # this.f_cellWidth) OR (l_height_j1 # this.f_cellHeight)) THEN
+            this.f_cellWidth := l_width_j1
+            this.f_cellHeight := l_height_j1
+            IF this.f_interpolated THEN
+                GDMarchingField__u_clear_0__h(this)
+            END
+            this.f_dirty := TRUE
+            this.f_hitboxesDirty := TRUE
+        END
+END m_setCellSize_2__pDD_rV;
+PROCEDURE (this: GDMarchingField) m_valueAt_2__pDD_rD*(l_x: LONGREAL; l_y: LONGREAL): LONGREAL;
+  VAR
+    l_column: INT32
+    l_row: INT32
+    l_gridX: LONGREAL
+    l_gridY: LONGREAL
+    l_weighted: LONGREAL
+    l_total: LONGREAL
+    l_distance: LONGREAL
+    l_u: INT32
+    l_v: INT32
+BEGIN
+        l_column := jr_d2i(Math__s_floor_1__hD((l_x / this.f_cellWidth)))
+        l_row := jr_d2i(Math__s_floor_1__hD((l_y / this.f_cellHeight)))
+        IF ((((l_row < 0) OR (l_column < 0)) OR (l_row >= jr_alen(this.f_values))) OR (l_column >= jr_alen(jr_toDoubleArray(this.f_values.a[0])))) THEN
+            RETURN 0.0D0
+        END
+        IF (~this.f_interpolated) THEN
+            RETURN this.f_values.a[l_row](JDoubleArray).a[l_column]
+        END
+        IF (((l_row + 1) >= GDMarchingField__u_rows_0__h(this)) OR ((l_column + 1) >= GDMarchingField__u_columns_0__h(this))) THEN
+            RETURN 0.0D0
+        END
+        l_gridX := (l_x / this.f_cellWidth)
+        l_gridY := (l_y / this.f_cellHeight)
+        l_weighted := 0.0D0
+        l_total := 0.0D0
+        l_v := l_row
+        WHILE (l_v <= (l_row + 1)) DO
+            l_u := l_column
+        WHILE (l_u <= (l_column + 1)) DO
+                l_distance := Math__s_hypot_2__hDD((jr_d(jr_d(l_u)) - l_gridX), (jr_d(jr_d(l_v)) - l_gridY))
+                IF (l_distance = jr_d(0.0D0)) THEN
+                    RETURN this.f_values.a[l_v](JDoubleArray).a[l_u]
+                END
+                l_weighted := (l_weighted + (this.f_values.a[l_v](JDoubleArray).a[l_u] / l_distance))
+                l_total := (l_total + (jr_d(1.0D0) / l_distance))
+            l_u := l_u + 1
+            END
+            l_v := l_v + 1
+        END
+        RETURN (l_weighted / l_total)
+    RETURN 0.0D0
+END m_valueAt_2__pDD_rD;
+PROCEDURE (this: GDMarchingField) m_contains_2__pDD_rZ*(l_x: LONGREAL; l_y: LONGREAL): BOOLEAN;
+BEGIN
+        IF (this.f_interpolated & this.f_outside) THEN
+            RETURN (GDMarchingField__u_valueAt_2__hDD(this, l_x, l_y) < this.f_threshold)
+        END
+        RETURN (GDMarchingField__u_valueAt_2__hDD(this, l_x, l_y) > this.f_threshold)
+    RETURN FALSE
+END m_contains_2__pDD_rZ;
+PROCEDURE (this: GDMarchingField) m_initializeTerritory_1__pD_rV*(l_border: LONGREAL);
+BEGIN
+        IF (this = GDMarchingField__sget_EMPTY()) THEN
+            RETURN
+        END
+        this.f_territoryBorder := l_border
+        GDMarchingField__u_clear_0__h(this)
+        GDMarchingField__u_stroke_7__hIIIIDDZ(this, 0, 0, this.f_width, 0, l_border, 1.5D0, FALSE)
+        GDMarchingField__u_stroke_7__hIIIIDDZ(this, this.f_width, 0, this.f_width, this.f_height, l_border, 1.5D0, FALSE)
+        GDMarchingField__u_stroke_7__hIIIIDDZ(this, this.f_width, this.f_height, 0, this.f_height, l_border, 1.5D0, FALSE)
+        GDMarchingField__u_stroke_7__hIIIIDDZ(this, 0, this.f_height, 0, 0, l_border, 1.5D0, FALSE)
+        GDMarchingField__u_draw_0__h(this)
+        GDMarchingField__u_updateHitboxes_0__h(this)
+END m_initializeTerritory_1__pD_rV;
+PROCEDURE (this: GDMarchingField) m_completion_0__p_rI*(): INT32;
+  VAR
+    l_start: LONGREAL
+    l_strideX: LONGREAL
+    l_strideY: LONGREAL
+    l_count: INT32
+    l_x_j1: INT32
+    l_y_j1: INT32
+BEGIN
+        l_start := (this.f_territoryBorder * 1.5D0)
+        l_strideX := (((jr_d(jr_d(this.f_width)) - (jr_d(2.0D0) * l_start))) / jr_d(9.0D0))
+        l_strideY := (((jr_d(jr_d(this.f_height)) - (jr_d(2.0D0) * l_start))) / jr_d(9.0D0))
+        l_count := 0
+        l_y_j1 := 0
+        WHILE (l_y_j1 < 10) DO
+            l_x_j1 := 0
+        WHILE (l_x_j1 < 10) DO
+                IF (GDMarchingField__u_valueAt_2__hDD(this, (l_start + (jr_d(jr_d(l_x_j1)) * l_strideX)), (l_start + (jr_d(jr_d(l_y_j1)) * l_strideY))) > jr_d(1.0D0)) THEN
+                    l_count := l_count + 1
+                END
+            l_x_j1 := l_x_j1 + 1
+            END
+            l_y_j1 := l_y_j1 + 1
+        END
+        RETURN l_count
+    RETURN 0
+END m_completion_0__p_rI;
+PROCEDURE (this: GDMarchingField) m_visit_6__pIIDDZI_rI*(l_x_j1: INT32; l_y_j1: INT32; l_threshold: LONGREAL; l_fillValue: LONGREAL; l_erase: BOOLEAN; l_count: INT32): INT32;
+  VAR
+    l_old: LONGREAL
+  PROCEDURE jif_N74305(): BOOLEAN;
+  BEGIN
+    IF l_erase THEN RETURN (l_old <= l_threshold) ELSE RETURN (l_old >= l_threshold) END
+  END jif_N74305;
+BEGIN
+        IF ((((l_x_j1 < 0) OR (l_x_j1 >= GDMarchingField__u_columns_0__h(this))) OR (l_y_j1 < 0)) OR (l_y_j1 >= GDMarchingField__u_rows_0__h(this))) THEN
+            RETURN l_count
+        END
+        l_old := this.f_values.a[l_y_j1](JDoubleArray).a[l_x_j1]
+        IF ((l_old = l_fillValue) OR (jif_N74305())) THEN
+            RETURN l_count
+        END
+        this.f_values.a[l_y_j1](JDoubleArray).a[l_x_j1] := l_fillValue
+        this.f_floodQueue.a[l_count] := ((l_y_j1 * GDMarchingField__u_columns_0__h(this)) + l_x_j1)
+        RETURN (l_count + 1)
+    RETURN 0
+END m_visit_6__pIIDDZI_rI;
+PROCEDURE (this: GDMarchingField) m_flood_6__pDDDDDZ_rV*(l_originX: LONGREAL; l_originY: LONGREAL; l_limit: LONGREAL; l_thickness: LONGREAL; l_cappingRatio: LONGREAL; l_erase: BOOLEAN);
+  VAR
+    l_columns: INT32
+    l_rows: INT32
+    l_radius: LONGREAL
+    l_fillValue: LONGREAL
+    l_count: INT32
+    l_x_j1: INT32
+    l_y_j1: INT32
+    l_i: INT32
+  PROCEDURE jif_N74976(): LONGREAL;
+  BEGIN
+    IF l_erase THEN RETURN 0 ELSE RETURN Math__s_max_2__hDD(l_limit, (((l_radius * l_radius) * jr_d(1024.0D0)) * jr_d(1024.0D0))) END
+  END jif_N74976;
+BEGIN
+        IF (this = GDMarchingField__sget_EMPTY()) THEN
+            RETURN
+        END
+        l_columns := GDMarchingField__u_columns_0__h(this)
+        l_rows := GDMarchingField__u_rows_0__h(this)
+        IF (jr_alen(this.f_floodQueue) < (l_rows * l_columns)) THEN
+            this.f_floodQueue := jr_newIntArray((l_rows * l_columns))
+        END
+        l_radius := (l_thickness / this.f_cellWidth)
+        l_fillValue := jif_N74976()
+        l_count := GDMarchingField__u_visit_6__hIIDDZI(this, jr_l2i(Math__s_round_1__hD((l_originX / this.f_cellWidth))), jr_l2i(Math__s_round_1__hD((l_originY / this.f_cellHeight))), l_limit, l_fillValue, l_erase, 0)
+        IF (l_count = 0) THEN
+            RETURN
+        END
+        l_i := 0
+        WHILE (l_i < l_count) DO
+            l_x_j1 := jr_irem(this.f_floodQueue.a[l_i], l_columns)
+            l_y_j1 := jr_idiv(this.f_floodQueue.a[l_i], l_columns)
+            l_count := GDMarchingField__u_visit_6__hIIDDZI(this, (l_x_j1 - 1), l_y_j1, l_limit, l_fillValue, l_erase, l_count)
+            l_count := GDMarchingField__u_visit_6__hIIDDZI(this, (l_x_j1 + 1), l_y_j1, l_limit, l_fillValue, l_erase, l_count)
+            l_count := GDMarchingField__u_visit_6__hIIDDZI(this, l_x_j1, (l_y_j1 - 1), l_limit, l_fillValue, l_erase, l_count)
+            l_count := GDMarchingField__u_visit_6__hIIDDZI(this, l_x_j1, (l_y_j1 + 1), l_limit, l_fillValue, l_erase, l_count)
+            l_i := l_i + 1
+        END
+        IF ((l_cappingRatio > jr_d(0.0D0)) & (l_thickness > jr_d(0.0D0))) THEN
+            l_i := 0
+            WHILE (l_i < l_count) DO
+                l_x_j1 := jr_irem(this.f_floodQueue.a[l_i], l_columns)
+                l_y_j1 := jr_idiv(this.f_floodQueue.a[l_i], l_columns)
+                IF ((((((l_x_j1 > 0) & (this.f_values.a[l_y_j1](JDoubleArray).a[(l_x_j1 - 1)] # l_fillValue))) OR ((((l_x_j1 + 1) < l_columns) & (this.f_values.a[l_y_j1](JDoubleArray).a[(l_x_j1 + 1)] # l_fillValue)))) OR (((l_y_j1 > 0) & (this.f_values.a[(l_y_j1 - 1)](JDoubleArray).a[l_x_j1] # l_fillValue)))) OR ((((l_y_j1 + 1) < l_rows) & (this.f_values.a[(l_y_j1 + 1)](JDoubleArray).a[l_x_j1] # l_fillValue)))) THEN
+                    GDMarchingField__u_stroke_7__hDDDDDDZ(this, (jr_d(jr_d(l_x_j1)) * this.f_cellWidth), (jr_d(jr_d(l_y_j1)) * this.f_cellHeight), (jr_d(jr_d(l_x_j1)) * this.f_cellWidth), (jr_d(jr_d(l_y_j1)) * this.f_cellHeight), l_thickness, l_cappingRatio, l_erase)
+                    this.f_values.a[l_y_j1](JDoubleArray).a[l_x_j1] := l_fillValue
+                END
+                l_i := l_i + 1
+            END
+        END
+        this.f_dirty := TRUE
+        this.f_hitboxesDirty := TRUE
+END m_flood_6__pDDDDDZ_rV;
+PROCEDURE (this: GDMarchingField) m_width_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_width
+    RETURN 0
+END m_width_0__p_rI;
+PROCEDURE (this: GDMarchingField) m_height_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_height
+    RETURN 0
+END m_height_0__p_rI;
+PROCEDURE (this: GDMarchingField) m_columns_0__p_rI*(): INT32;
+BEGIN
+        RETURN jr_alen(jr_toDoubleArray(this.f_values.a[0]))
+    RETURN 0
+END m_columns_0__p_rI;
+PROCEDURE (this: GDMarchingField) m_rows_0__p_rI*(): INT32;
+BEGIN
+        RETURN jr_alen(this.f_values)
+    RETURN 0
+END m_rows_0__p_rI;
+PROCEDURE (this: GDMarchingField) m_setGridValue_3__pIID_rV*(l_column: INT32; l_row: INT32; l_value_j1: LONGREAL);
+BEGIN
+        IF (((((this = GDMarchingField__sget_EMPTY()) OR (l_column < 0)) OR (l_row < 0)) OR (l_column >= GDMarchingField__u_columns_0__h(this))) OR (l_row >= GDMarchingField__u_rows_0__h(this))) THEN
+            RETURN
+        END
+        IF (this.f_values.a[l_row](JDoubleArray).a[l_column] # l_value_j1) THEN
+            this.f_values.a[l_row](JDoubleArray).a[l_column] := l_value_j1
+            this.f_dirty := TRUE
+            this.f_hitboxesDirty := TRUE
+        END
+END m_setGridValue_3__pIID_rV;
+PROCEDURE (this: GDMarchingField) m_transform_2__pDD_rV*(l_coefficient: LONGREAL; l_offset: LONGREAL);
+  VAR
+    l_x_j1: INT32
+    l_row_j1: JDoubleArray
+    jfi_N77469: INT32
+    jfit_N77469: JObjArray
+  PROCEDURE jif_N77512(): LONGREAL;
+  BEGIN
+    IF (l_coefficient = jr_d(0.0D0)) THEN RETURN l_offset ELSE RETURN ((l_coefficient * l_row_j1.a[l_x_j1]) + l_offset) END
+  END jif_N77512;
+BEGIN
+        IF (this = GDMarchingField__sget_EMPTY()) THEN
+            RETURN
+        END
+        jfit_N77469 := this.f_values
+        jfi_N77469 := 0
+        LOOP
+            IF jfi_N77469 >= jfit_N77469.jlen THEN EXIT END
+            l_row_j1 := jr_toDoubleArray(jfit_N77469.a[jfi_N77469]); jfi_N77469 := jfi_N77469 + 1
+            l_x_j1 := 0
+            WHILE (l_x_j1 < jr_alen(l_row_j1)) DO
+                l_row_j1.a[l_x_j1] := jif_N77512()
+                l_x_j1 := l_x_j1 + 1
+            END
+        END
+        this.f_dirty := TRUE
+        this.f_hitboxesDirty := TRUE
+END m_transform_2__pDD_rV;
+PROCEDURE (this: GDMarchingField) m_clamp_2__pDD_rV*(l_minimum: LONGREAL; l_maximum: LONGREAL);
+  VAR
+    l_x_j1: INT32
+    l_row_j1: JDoubleArray
+    jfi_N77862: INT32
+    jfit_N77862: JObjArray
+BEGIN
+        IF (this = GDMarchingField__sget_EMPTY()) THEN
+            RETURN
+        END
+        jfit_N77862 := this.f_values
+        jfi_N77862 := 0
+        LOOP
+            IF jfi_N77862 >= jfit_N77862.jlen THEN EXIT END
+            l_row_j1 := jr_toDoubleArray(jfit_N77862.a[jfi_N77862]); jfi_N77862 := jfi_N77862 + 1
+            l_x_j1 := 0
+            WHILE (l_x_j1 < jr_alen(l_row_j1)) DO
+                l_row_j1.a[l_x_j1] := Math__s_max_2__hDD(l_minimum, Math__s_min_2__hDD(l_maximum, l_row_j1.a[l_x_j1]))
+                l_x_j1 := l_x_j1 + 1
+            END
+        END
+        this.f_dirty := TRUE
+        this.f_hitboxesDirty := TRUE
+END m_clamp_2__pDD_rV;
+(*jparams GDMarchingField__s_combine_3__pDDT _,_,String*)
+PROCEDURE GDMarchingField__s_combine_3__pDDT*(l_old: LONGREAL; l_value_j1: LONGREAL; l_operation: Object): LONGREAL;
+  VAR
+    jsw_N78216: Object
+    jswcont_N78216: BOOLEAN
+BEGIN
+    GDMarchingField__clinit()
+        jswcont_N78216 := FALSE
+        jsw_N78216 := l_operation
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N78216 = jr_str("Addition")) THEN
+                RETURN (l_old + l_value_j1)
+            ELSIF (jsw_N78216 = jr_str("Subtraction")) THEN
+                RETURN (l_old - l_value_j1)
+            ELSIF (jsw_N78216 = jr_str("Multiplication")) THEN
+                RETURN (l_old * l_value_j1)
+            ELSIF (jsw_N78216 = jr_str("Minimum")) THEN
+                RETURN Math__s_min_2__hDD(l_old, l_value_j1)
+            ELSE
+                RETURN Math__s_max_2__hDD(l_old, l_value_j1)
+            END
+            EXIT
+        END
+    RETURN 0.0D0
+END GDMarchingField__s_combine_3__pDDT;
+(*jparams GDMarchingField__m_hill_7__pDDDDDDT_rV _,_,_,_,_,_,String*)
+PROCEDURE (this: GDMarchingField) m_hill_7__pDDDDDDT_rV*(l_centerX: LONGREAL; l_centerY: LONGREAL; l_height_j1: LONGREAL; l_radius: LONGREAL; l_opacity_j1: LONGREAL; l_cappingRatio: LONGREAL; l_operation: Object);
+  VAR
+    l_peak: LONGREAL
+    l_scale: LONGREAL
+    l_reach: LONGREAL
+    l_firstX: INT32
+    l_lastX: INT32
+    l_firstY: INT32
+    l_lastY: INT32
+    l_dy: LONGREAL
+    l_dx: LONGREAL
+    l_distanceSquared: LONGREAL
+    l_strength: LONGREAL
+    l_x_j1: INT32
+    l_y_j1: INT32
+BEGIN
+        IF ((this = GDMarchingField__sget_EMPTY()) OR (l_radius <= jr_d(0.0D0))) THEN
+            RETURN
+        END
+        l_peak := Math__s_max_2__hID(1, l_height_j1)
+        l_scale := (((Math__s_log_1__hD(l_peak) * this.f_cellWidth) * this.f_cellWidth) / ((l_radius * l_radius)))
+        l_reach := (l_radius * l_cappingRatio)
+        l_firstX := Math__s_max_2__hII(0, jr_d2i(Math__s_floor_1__hD((((l_centerX - l_reach)) / this.f_cellWidth))))
+        l_lastX := Math__s_min_2__hII((GDMarchingField__u_columns_0__h(this) - 1), jr_d2i(Math__s_ceil_1__hD((((l_centerX + l_reach)) / this.f_cellWidth))))
+        l_firstY := Math__s_max_2__hII(0, jr_d2i(Math__s_floor_1__hD((((l_centerY - l_reach)) / this.f_cellHeight))))
+        l_lastY := Math__s_min_2__hII((GDMarchingField__u_rows_0__h(this) - 1), jr_d2i(Math__s_ceil_1__hD((((l_centerY + l_reach)) / this.f_cellHeight))))
+        l_y_j1 := l_firstY
+        WHILE (l_y_j1 <= l_lastY) DO
+            l_dy := (jr_d(jr_d(l_y_j1)) - (l_centerY / this.f_cellHeight))
+            l_x_j1 := l_firstX
+        WHILE (l_x_j1 <= l_lastX) DO
+                l_dx := (jr_d(jr_d(l_x_j1)) - (l_centerX / this.f_cellWidth))
+                l_distanceSquared := Math__s_max_2__hDD((1.0D0 / jr_d(jr_d(((1024 * 1024))))), ((l_dx * l_dx) + (l_dy * l_dy)))
+                l_strength := ((l_opacity_j1 * l_peak) * Math__s_exp_1__hD(((-l_distanceSquared) * l_scale)))
+                GDMarchingField__u_setGridValue_3__hIID(this, l_x_j1, l_y_j1, GDMarchingField__s_combine_3__hDDT(this.f_values.a[l_y_j1](JDoubleArray).a[l_x_j1], l_strength, l_operation))
+            l_x_j1 := l_x_j1 + 1
+            END
+            l_y_j1 := l_y_j1 + 1
+        END
+END m_hill_7__pDDDDDDT_rV;
+PROCEDURE (this: GDMarchingField) m_normal_3__pDDI_rD*(l_pointX: LONGREAL; l_pointY: LONGREAL; l_component: INT32): LONGREAL;
+  VAR
+    l_gridX: LONGREAL
+    l_gridY: LONGREAL
+    l_column: INT32
+    l_row: INT32
+    l_nx: LONGREAL
+    l_ny: LONGREAL
+    l_nz: LONGREAL
+    l_z: LONGREAL
+    l_left: LONGREAL
+    l_right: LONGREAL
+    l_top: LONGREAL
+    l_bottom: LONGREAL
+    l_l: LONGREAL
+    l_r: LONGREAL
+    l_t: LONGREAL
+    l_b: LONGREAL
+    l_distance: LONGREAL
+    l_weight: LONGREAL
+    l_x_j1: INT32
+    l_y_j1: INT32
+    l_length: LONGREAL
+  PROCEDURE jif_N80326(): LONGREAL;
+  BEGIN
+    IF (l_component = 2) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N80326;
+  PROCEDURE jif_N81582(): LONGREAL;
+  BEGIN
+    IF (l_distance = jr_d(0.0D0)) THEN RETURN 1 ELSE RETURN (jr_d(1.0D0) / l_distance) END
+  END jif_N81582;
+  PROCEDURE jif_N82271(): LONGREAL;
+  BEGIN
+    IF (l_component = 2) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N82271;
+  PROCEDURE jif_N82314(): LONGREAL;
+  BEGIN
+    IF (l_component = 0) THEN RETURN l_nx ELSE RETURN jif_N82334() END
+  END jif_N82314;
+  PROCEDURE jif_N82334(): LONGREAL;
+  BEGIN
+    IF (l_component = 1) THEN RETURN l_ny ELSE RETURN l_nz END
+  END jif_N82334;
+BEGIN
+        IF ((((l_pointX < jr_d(0.0D0)) OR (l_pointY < jr_d(0.0D0))) OR (l_pointX > jr_d(jr_d(this.f_width)))) OR (l_pointY > jr_d(jr_d(this.f_height)))) THEN
+            RETURN 0.0D0
+        END
+        IF ((GDMarchingField__u_rows_0__h(this) < 3) OR (GDMarchingField__u_columns_0__h(this) < 3)) THEN
+            RETURN jr_d(jif_N80326())
+        END
+        l_gridX := Math__s_max_2__hID(1, Math__s_min_2__hID((GDMarchingField__u_columns_0__h(this) - 2), (l_pointX / this.f_cellWidth)))
+        l_gridY := Math__s_max_2__hID(1, Math__s_min_2__hID((GDMarchingField__u_rows_0__h(this) - 2), (l_pointY / this.f_cellHeight)))
+        l_column := jr_d2i(l_gridX)
+        l_row := jr_d2i(l_gridY)
+        l_nx := 0.0D0
+        l_ny := 0.0D0
+        l_nz := 0.0D0
+        l_y_j1 := l_row
+        WHILE (jr_d(jr_d(l_y_j1)) <= Math__s_ceil_1__hD(l_gridY)) DO
+            l_x_j1 := l_column
+        WHILE (jr_d(jr_d(l_x_j1)) <= Math__s_ceil_1__hD(l_gridX)) DO
+                l_z := this.f_values.a[l_y_j1](JDoubleArray).a[l_x_j1]
+                l_left := (this.f_values.a[l_y_j1](JDoubleArray).a[(l_x_j1 - 1)] - l_z)
+                l_right := (this.f_values.a[l_y_j1](JDoubleArray).a[(l_x_j1 + 1)] - l_z)
+                l_top := (this.f_values.a[(l_y_j1 - 1)](JDoubleArray).a[l_x_j1] - l_z)
+                l_bottom := (this.f_values.a[(l_y_j1 + 1)](JDoubleArray).a[l_x_j1] - l_z)
+                l_l := (jr_d(1.0D0) / Math__s_hypot_2__hID(1, l_left))
+                l_r := (jr_d(1.0D0) / Math__s_hypot_2__hID(1, l_right))
+                l_t := (jr_d(1.0D0) / Math__s_hypot_2__hID(1, l_top))
+                l_b := (jr_d(1.0D0) / Math__s_hypot_2__hID(1, l_bottom))
+                l_distance := Math__s_hypot_2__hDD((l_gridX - jr_d(jr_d(l_x_j1))), (l_gridY - jr_d(jr_d(l_y_j1))))
+                l_weight := jif_N81582()
+                l_nx := (l_nx + (((((l_left * l_l) - (l_right * l_r))) * ((l_t + l_b))) * l_weight))
+                l_ny := (l_ny + (((((l_top * l_t) - (l_bottom * l_b))) * ((l_l + l_r))) * l_weight))
+                l_nz := (l_nz + ((((l_l + l_r)) * ((l_t + l_b))) * l_weight))
+            l_x_j1 := l_x_j1 + 1
+            END
+            l_y_j1 := l_y_j1 + 1
+        END
+        l_length := Math__s_sqrt_1__hD((((l_nx * l_nx) + (l_ny * l_ny)) + (l_nz * l_nz)))
+        IF (l_length = jr_d(0.0D0)) THEN
+            RETURN jr_d(jif_N82271())
+        END
+        RETURN ((jif_N82314()) / l_length)
+    RETURN 0.0D0
+END m_normal_3__pDDI_rD;
+(*jparams GDMarchingField__m_merge_2__pOT_rV GDMarchingField,String*)
+PROCEDURE (this: GDMarchingField) m_merge_2__pOT_rV*(l_source: Object; l_operation: Object);
+  VAR
+    l_rows: INT32
+    l_columns: INT32
+    l_output: JDoubleArray
+    l_input: JDoubleArray
+    l_old: LONGREAL
+    l_value_j1: LONGREAL
+    l_column: INT32
+    l_row: INT32
+BEGIN
+        IF ((this = GDMarchingField__sget_EMPTY()) OR (l_source = GDMarchingField__sget_EMPTY())) THEN
+            RETURN
+        END
+        l_rows := Math__s_min_2__hII(jr_alen(this.f_values), jr_alen(jgetf_values__cGDMarchingField(l_source)))
+        l_columns := Math__s_min_2__hII(jr_alen(jr_toDoubleArray(this.f_values.a[0])), jr_alen(jr_toDoubleArray(jr_elemObjArray(jgetf_values__cGDMarchingField(l_source), 0))))
+        l_row := 0
+        WHILE (l_row < l_rows) DO
+            l_output := jr_toDoubleArray(this.f_values.a[l_row])
+            l_input := jr_toDoubleArray(jr_elemObjArray(jgetf_values__cGDMarchingField(l_source), l_row))
+            l_column := 0
+        WHILE (l_column < l_columns) DO
+                l_old := l_output.a[l_column]
+                l_value_j1 := l_input.a[l_column]
+                l_output.a[l_column] := GDMarchingField__s_combine_3__hDDT(l_old, l_value_j1, l_operation)
+                IF (l_output.a[l_column] # l_old) THEN
+                    this.f_dirty := TRUE
+                    this.f_hitboxesDirty := TRUE
+                END
+            l_column := l_column + 1
+            END
+            l_row := l_row + 1
+        END
+END m_merge_2__pOT_rV;
+PROCEDURE (this: GDMarchingField) m_clear_0__p_rV*();
+  VAR
+    l_columns: INT32
+    l_rows: INT32
+    l_row_j1: JDoubleArray
+    jfi_N83636: INT32
+    jfit_N83636: JObjArray
+BEGIN
+        l_columns := (1 + jr_d2i(Math__s_ceil_1__hD((jr_d(jr_d(this.f_width)) / this.f_cellWidth))))
+        l_rows := (1 + jr_d2i(Math__s_ceil_1__hD((jr_d(jr_d(this.f_height)) / this.f_cellHeight))))
+        IF ((jr_alen(this.f_values) # l_rows) OR (jr_alen(jr_toDoubleArray(this.f_values.a[0])) # l_columns)) THEN
+            this.f_values := jr_newDoubleArray2(l_rows, l_columns)
+        ELSE
+            jfit_N83636 := this.f_values
+            jfi_N83636 := 0
+            LOOP
+                IF jfi_N83636 >= jfit_N83636.jlen THEN EXIT END
+                l_row_j1 := jr_toDoubleArray(jfit_N83636.a[jfi_N83636]); jfi_N83636 := jfi_N83636 + 1
+                Arrays__s_fill_2__hADD(l_row_j1, 0.0D0)
+            END
+        END
+        this.f_dirty := TRUE
+        this.f_hitboxesDirty := TRUE
+END m_clear_0__p_rV;
+PROCEDURE GDMarchingField__init_4__pIIII*(this: GDMarchingField; l_width: INT32; l_height: INT32; l_cellWidth_j1: INT32; l_cellHeight_j1: INT32);
+BEGIN
+    Object__init_0__h(this)
+    GDMarchingField__initFields(this)
+        this.f_width := l_width
+        this.f_height := l_height
+        this.f_cellWidth := Math__s_max_2__hII(1, l_cellWidth_j1)
+        this.f_cellHeight := Math__s_max_2__hII(1, l_cellHeight_j1)
+        this.f_values := jr_newDoubleArray2((1 + jr_d2i(Math__s_ceil_1__hD((jr_d(jr_d(l_height)) / this.f_cellHeight)))), (1 + jr_d2i(Math__s_ceil_1__hD((jr_d(jr_d(l_width)) / this.f_cellWidth)))))
+END GDMarchingField__init_4__pIIII;
+PROCEDURE GDMarchingField__new_4__pIIII*(l_width: INT32; l_height: INT32; l_cellWidth_j1: INT32; l_cellHeight_j1: INT32): Object;
+  VAR this: GDMarchingField
+BEGIN
+    GDMarchingField__clinit()
+    NEW(this)
+    GDMarchingField__init_4__pIIII(this, l_width, l_height, l_cellWidth_j1, l_cellHeight_j1)
+    RETURN this
+END GDMarchingField__new_4__pIIII;
+PROCEDURE (this: GDMarchingField) m_stroke_7__pDDDDDDZ_rV*(l_startX: LONGREAL; l_startY: LONGREAL; l_endX: LONGREAL; l_endY: LONGREAL; l_radius: LONGREAL; l_cap: LONGREAL; l_erase: BOOLEAN);
+BEGIN
+        GDMarchingField__u_stroke_8__hDDDDDDZZ(this, l_startX, l_startY, l_endX, l_endY, l_radius, l_cap, l_erase, FALSE)
+END m_stroke_7__pDDDDDDZ_rV;
+PROCEDURE (this: GDMarchingField) m_stroke_8__pDDDDDDZZ_rV*(l_startX: LONGREAL; l_startY: LONGREAL; l_endX: LONGREAL; l_endY: LONGREAL; l_radius: LONGREAL; l_cap: LONGREAL; l_erase: BOOLEAN; l_additive: BOOLEAN);
+  VAR
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_length2: LONGREAL
+    l_r2: LONGREAL
+    l_reach: LONGREAL
+    l_firstX: INT32
+    l_lastX: INT32
+    l_firstY: INT32
+    l_lastY: INT32
+    l_y: LONGREAL
+    l_x: LONGREAL
+    l_t: LONGREAL
+    l_a: LONGREAL
+    l_b: LONGREAL
+    l_d2: LONGREAL
+    l_old: LONGREAL
+    l_strength: LONGREAL
+    l_value_j1: LONGREAL
+    l_col: INT32
+    l_row: INT32
+  PROCEDURE jif_N84838(): LONGREAL;
+  BEGIN
+    IF (l_cap <= jr_d(0.0D0)) THEN RETURN Double__sget_POSITIVE_INFINITY() ELSE RETURN (l_cap * l_radius) END
+  END jif_N84838;
+  PROCEDURE jif_N85724(): LONGREAL;
+  BEGIN
+    IF (l_length2 = jr_d(0.0D0)) THEN RETURN 0 ELSE RETURN Math__s_max_2__hID(0, Math__s_min_2__hID(1, ((((l_x * l_dx) + (l_y * l_dy))) / l_length2))) END
+  END jif_N85724;
+  PROCEDURE jif_N86316(): LONGREAL;
+  BEGIN
+    IF l_erase THEN RETURN Math__s_min_2__hDD(l_old, (l_d2 / l_r2)) ELSE RETURN jif_N86327() END
+  END jif_N86316;
+  PROCEDURE jif_N86327(): LONGREAL;
+  BEGIN
+    IF l_additive THEN RETURN (l_old + l_strength) ELSE RETURN Math__s_max_2__hDD(l_old, l_strength) END
+  END jif_N86327;
+BEGIN
+        IF ((l_radius <= jr_d(0.0D0)) OR (this = GDMarchingField__sget_EMPTY())) THEN
+            RETURN
+        END
+        l_dx := (l_endX - l_startX)
+        l_dy := (l_endY - l_startY)
+        l_length2 := ((l_dx * l_dx) + (l_dy * l_dy))
+        l_r2 := (l_radius * l_radius)
+        l_reach := jif_N84838()
+        l_firstX := Math__s_max_2__hII(0, jr_d2i(Math__s_ceil_1__hD((((Math__s_min_2__hDD(l_startX, l_endX) - l_reach)) / this.f_cellWidth))))
+        l_lastX := Math__s_min_2__hII((jr_alen(jr_toDoubleArray(this.f_values.a[0])) - 1), jr_d2i(Math__s_floor_1__hD((((Math__s_max_2__hDD(l_startX, l_endX) + l_reach)) / this.f_cellWidth))))
+        l_firstY := Math__s_max_2__hII(0, jr_d2i(Math__s_ceil_1__hD((((Math__s_min_2__hDD(l_startY, l_endY) - l_reach)) / this.f_cellHeight))))
+        l_lastY := Math__s_min_2__hII((jr_alen(this.f_values) - 1), jr_d2i(Math__s_floor_1__hD((((Math__s_max_2__hDD(l_startY, l_endY) + l_reach)) / this.f_cellHeight))))
+        l_row := l_firstY
+        WHILE (l_row <= l_lastY) DO
+            l_y := ((jr_d(jr_d(l_row)) * this.f_cellHeight) - l_startY)
+            l_col := l_firstX
+        LOOP
+                IF ~((l_col <= l_lastX)) THEN EXIT END
+                LOOP
+                l_x := ((jr_d(jr_d(l_col)) * this.f_cellWidth) - l_startX)
+                l_t := jif_N85724()
+                l_a := (l_x - (l_t * l_dx))
+                l_b := (l_y - (l_t * l_dy))
+                l_d2 := ((l_a * l_a) + (l_b * l_b))
+                IF ((l_cap > jr_d(0.0D0)) & (l_d2 > ((l_cap * l_cap) * l_r2))) THEN
+                    EXIT
+                END
+                l_old := this.f_values.a[l_row](JDoubleArray).a[l_col]
+                l_strength := (l_r2 / Math__s_max_2__hDD(l_d2, 0.000001D0))
+                l_value_j1 := jif_N86316()
+                IF (l_old # l_value_j1) THEN
+                    this.f_values.a[l_row](JDoubleArray).a[l_col] := l_value_j1
+                    this.f_dirty := TRUE
+                    this.f_hitboxesDirty := TRUE
+                END
+                    EXIT
+                END
+            l_col := l_col + 1
+            END
+            l_row := l_row + 1
+        END
+END m_stroke_8__pDDDDDDZZ_rV;
+PROCEDURE (this: GDMarchingField) m_spans_1__pZ_rAI*(l_vertical: BOOLEAN): JIntArray;
+  VAR
+    l_across: INT32
+    l_along: INT32
+    l_step: LONGREAL
+    l_stride: LONGREAL
+    l_axis: INT32
+    l_cells: INT32
+    l_strips: INT32
+    l_inverse: BOOLEAN
+    l_result: JIntArray
+    l_size: INT32
+    l_index: INT32
+    l_fraction: LONGREAL
+    l_start_j1: INT32
+    l_previous: LONGREAL
+    l_wasInside: BOOLEAN
+    l_lo: LONGREAL
+    l_hi: LONGREAL
+    l_value_j1: LONGREAL
+    l_inside: BOOLEAN
+    l_edge: INT32
+    l_end: INT32
+    l_thickness_j1: INT32
+    l_i: INT32
+    l_offset_j1: INT32
+  PROCEDURE jif_N86934(): INT32;
+  BEGIN
+    IF l_vertical THEN RETURN this.f_height ELSE RETURN this.f_width END
+  END jif_N86934;
+  PROCEDURE jif_N86998(): INT32;
+  BEGIN
+    IF l_vertical THEN RETURN this.f_width ELSE RETURN this.f_height END
+  END jif_N86998;
+  PROCEDURE jif_N87062(): LONGREAL;
+  BEGIN
+    IF l_vertical THEN RETURN this.f_cellHeight ELSE RETURN this.f_cellWidth END
+  END jif_N87062;
+  PROCEDURE jif_N87126(): LONGREAL;
+  BEGIN
+    IF l_vertical THEN RETURN this.f_cellWidth ELSE RETURN this.f_cellHeight END
+  END jif_N87126;
+  PROCEDURE jif_N87190(): INT32;
+  BEGIN
+    IF l_vertical THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N87190;
+  PROCEDURE jif_N87247(): INT32;
+  BEGIN
+    IF l_vertical THEN RETURN jr_alen(this.f_values) ELSE RETURN jr_alen(jr_toDoubleArray(this.f_values.a[0])) END
+  END jif_N87247;
+  PROCEDURE jif_N87348(): INT32;
+  BEGIN
+    IF l_vertical THEN RETURN jr_alen(jr_toDoubleArray(this.f_values.a[0])) ELSE RETURN jr_alen(this.f_values) END
+  END jif_N87348;
+  PROCEDURE jif_N87875(): LONGREAL;
+  BEGIN
+    IF l_vertical THEN RETURN this.f_values.a[l_i](JDoubleArray).a[l_index] ELSE RETURN this.f_values.a[l_index](JDoubleArray).a[l_i] END
+  END jif_N87875;
+  PROCEDURE jif_N87987(): LONGREAL;
+  BEGIN
+    IF l_vertical THEN RETURN this.f_values.a[l_i](JDoubleArray).a[(l_index + 1)] ELSE RETURN this.f_values.a[(l_index + 1)](JDoubleArray).a[l_i] END
+  END jif_N87987;
+  PROCEDURE jif_N88904(): INT32;
+  BEGIN
+    IF l_inside THEN RETURN l_across ELSE RETURN l_edge END
+  END jif_N88904;
+  PROCEDURE jif_N89469(): INT32;
+  BEGIN
+    IF l_vertical THEN RETURN l_offset_j1 ELSE RETURN l_start_j1 END
+  END jif_N89469;
+  PROCEDURE jif_N89531(): INT32;
+  BEGIN
+    IF l_vertical THEN RETURN l_start_j1 ELSE RETURN l_offset_j1 END
+  END jif_N89531;
+  PROCEDURE jif_N89593(): INT32;
+  BEGIN
+    IF l_vertical THEN RETURN l_thickness_j1 ELSE RETURN (l_end - l_start_j1) END
+  END jif_N89593;
+  PROCEDURE jif_N89668(): INT32;
+  BEGIN
+    IF l_vertical THEN RETURN (l_end - l_start_j1) ELSE RETURN l_thickness_j1 END
+  END jif_N89668;
+BEGIN
+        l_across := jif_N86934()
+        l_along := jif_N86998()
+        l_step := jif_N87062()
+        l_stride := jif_N87126()
+        l_axis := jif_N87190()
+        l_cells := ((jif_N87247()) - 1)
+        l_strips := ((jif_N87348()) - 1)
+        l_inverse := ((~l_vertical) & this.f_outside)
+        l_result := jr_newIntArray(128)
+        l_size := 0
+        l_offset_j1 := 0
+        LOOP
+            IF ~((l_offset_j1 < l_along)) THEN EXIT END
+            l_index := jr_d2i(((jr_d(jr_d(l_offset_j1)) / l_stride)))
+            IF (l_index >= l_strips) THEN
+                EXIT
+            END
+            l_fraction := Math__s_min_2__hID(1, (((jr_drem(jr_d(l_offset_j1), l_stride) + 0.5D0)) / l_stride))
+            l_start_j1 := (-1)
+            l_previous := 0.0D0
+            l_wasInside := FALSE
+            l_i := 0
+        LOOP
+                IF ~((l_i <= l_cells)) THEN EXIT END
+                LOOP
+                l_lo := jif_N87875()
+                l_hi := jif_N87987()
+                l_value_j1 := (l_lo + (((l_hi - l_lo)) * l_fraction))
+                l_inside := (l_inverse # ((l_value_j1 >= this.f_threshold)))
+                IF ((l_inside # l_wasInside) OR ((l_inside & (l_i = l_cells)))) THEN
+                    
+                    IF (l_inside & l_wasInside) THEN
+                        l_edge := l_across
+                    ELSIF (l_i = 0) THEN
+                        l_edge := 0
+                    ELSE
+                        l_edge := Math__s_min_2__hII(l_across, jr_l2i(Math__s_round_1__hD((((jr_d(jr_d((l_i - 1))) + (((this.f_threshold - l_previous)) / ((l_value_j1 - l_previous))))) * l_step))))
+                    END
+                    IF (l_inside & (~l_wasInside)) THEN
+                        l_start_j1 := l_edge
+                    END
+                    l_wasInside := l_inside
+                    IF ((~l_inside) OR (l_i = l_cells)) THEN
+                        IF ((l_size + 4) > jr_alen(l_result)) THEN
+                            l_result := jr_toIntArray(Arrays__s_copyOf_2__hAII(l_result, (jr_alen(l_result) * 2)))
+                        END
+                        l_end := jif_N88904()
+                        l_thickness_j1 := Math__s_min_2__hII(2, (l_along - l_offset_j1))
+                        IF (l_end = l_start_j1) THEN
+                            l_previous := l_value_j1
+                            EXIT
+                        END
+                        IF ((((l_size >= 4) & (l_result.a[((l_size - 4) + l_axis)] = l_start_j1)) & (l_result.a[((l_size - 2) + l_axis)] = (l_end - l_start_j1))) & ((l_result.a[((l_size - 3) - l_axis)] + l_result.a[((l_size - 1) - l_axis)]) = l_offset_j1)) THEN
+                            l_result.a[((l_size - 1) - l_axis)] := (l_result.a[((l_size - 1) - l_axis)] + l_thickness_j1)
+                            l_previous := l_value_j1
+                            EXIT
+                        END
+                        l_result.a[jr_postincI(l_size)] := jif_N89469()
+                        l_result.a[jr_postincI(l_size)] := jif_N89531()
+                        l_result.a[jr_postincI(l_size)] := jif_N89593()
+                        l_result.a[jr_postincI(l_size)] := jif_N89668()
+                    END
+                END
+                l_previous := l_value_j1
+                    EXIT
+                END
+            l_i := l_i + 1
+            END
+            l_offset_j1 := (l_offset_j1 + 2)
+        END
+        RETURN jr_toIntArray(Arrays__s_copyOf_2__hAII(l_result, l_size))
+    RETURN NIL
+END m_spans_1__pZ_rAI;
+PROCEDURE (this: GDMarchingField) m_draw_0__p_rV*();
+  VAR
+    l_top_j1: INT32
+    l_bottom_j1: INT32
+    l_start_j1: INT32
+    l_y_j1: INT32
+    l_i: INT32
+BEGIN
+        IF this.f_dirty THEN
+            this.f_runs := GDMarchingField__u_spans_1__hZ(this, FALSE)
+            IF (jr_alen(this.f_pixels) > 0) THEN
+                Arrays__s_fill_2__hAII(this.f_pixels, 0)
+                this.f_firstRow := this.f_height
+                this.f_lastRow := 0
+                l_i := 0
+                WHILE (l_i < jr_alen(this.f_runs)) DO
+                    l_top_j1 := this.f_runs.a[(l_i + 1)]
+                    l_bottom_j1 := (l_top_j1 + this.f_runs.a[(l_i + 3)])
+                    this.f_firstRow := Math__s_min_2__hII(this.f_firstRow, l_top_j1)
+                    this.f_lastRow := Math__s_max_2__hII(this.f_lastRow, l_bottom_j1)
+                    l_y_j1 := l_top_j1
+                WHILE (l_y_j1 < l_bottom_j1) DO
+                        l_start_j1 := ((this.f_width * l_y_j1) + this.f_runs.a[l_i])
+                        Arrays__s_fill_4__hAIIII(this.f_pixels, l_start_j1, (l_start_j1 + this.f_runs.a[(l_i + 2)]), this.f_fill)
+                    l_y_j1 := l_y_j1 + 1
+                    END
+                    l_i := (l_i + 4)
+                END
+            END
+            this.f_dirty := FALSE
+        END
+END m_draw_0__p_rV;
+PROCEDURE (this: GDMarchingField) m_updateHitboxes_0__p_rV*();
+BEGIN
+        IF this.f_hitboxesDirty THEN
+            this.f_bounds := GDMarchingField__u_spans_1__hZ(this, TRUE)
+            this.f_hitboxesDirty := FALSE
+        END
+END m_updateHitboxes_0__p_rV;
+PROCEDURE (this: GDMarchingField) m_hitboxes_0__p_rAI*(): JIntArray;
+BEGIN
+        RETURN this.f_bounds
+    RETURN NIL
+END m_hitboxes_0__p_rAI;
+(*jparams GDMarchingField__m_paintFill_1__pO_rV Graphics*)
+PROCEDURE (this: GDMarchingField) m_paintFill_1__pO_rV*(l_graphics: Object);
+BEGIN
+        IF (this.f_lastRow > this.f_firstRow) THEN
+            jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, (this.f_firstRow * this.f_width), this.f_width, 0, this.f_firstRow, this.f_width, (this.f_lastRow - this.f_firstRow), TRUE)
+        END
+END m_paintFill_1__pO_rV;
+(*jparams GDMarchingField__m_paint_4__pOOII_rV Graphics,GDWorldImage,_,_*)
+PROCEDURE (this: GDMarchingField) m_paint_4__pOOII_rV*(l_graphics: Object; l_image: Object; l_x_j1: INT32; l_y_j1: INT32);
+  VAR
+    l_spans: JIntArray
+    l_i: INT32
+BEGIN
+        l_spans := this.f_runs
+        l_i := 0
+        WHILE (l_i < jr_alen(l_spans)) DO
+            jm_region_7__hOIIIIII__cGDWorldImage(l_image, l_graphics, l_x_j1, l_y_j1, l_spans.a[l_i], l_spans.a[(l_i + 1)], l_spans.a[(l_i + 2)], l_spans.a[(l_i + 3)])
+            l_i := (l_i + 4)
+        END
+END m_paint_4__pOOII_rV;
+

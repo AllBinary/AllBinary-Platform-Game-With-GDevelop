@@ -1,0 +1,1148 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDPhysicsWorld extends Object*)
+TYPE
+  GDPhysicsWorld* = POINTER TO RECORD (Object)
+    f_pool*: Object
+    f_world*: Object
+    f_fixed*: Object
+    f_bodies*: Object
+    f_contactQueries*: Object
+    f_joints*: Object
+    f_cameraTargets*: Object
+    f_templates*: Object
+    f_sequence*: INT32
+    f_scale*: REAL
+    f_rate*: LONGREAL
+    f_frame*: INT32
+    f_drives*: Object
+    f_inverseStep*: REAL
+  END
+VAR
+  GDPhysicsWorld__sinit: BOOLEAN
+PROCEDURE GDPhysicsWorld__clinit*();
+BEGIN
+    IF GDPhysicsWorld__sinit THEN RETURN END
+    GDPhysicsWorld__sinit := TRUE
+    Object__clinit()
+END GDPhysicsWorld__clinit;
+PROCEDURE GDPhysicsWorld__initFields*(this: GDPhysicsWorld);
+BEGIN
+    this.f_pool := GDPhysicsPool__new_0__h()
+    this.f_world := World__s_withPool_2__hOO(Vec2__s_of_2__hIF(0, 9.8S0), this.f_pool)
+    this.f_fixed := jm_createBody_1__hO__cWorld(this.f_world, BodyDef__new_0__h())
+    this.f_bodies := IdentityHashMap__new_0__h()
+    this.f_contactQueries := ArrayList__new_0__h()
+    this.f_joints := HashMap__new_0__h()
+    this.f_cameraTargets := HashMap__new_0__h()
+    this.f_templates := HashMap__new_0__h()
+    this.f_scale := 100.0S0
+    this.f_rate := 1.0D0
+    this.f_drives := IdentityHashMap__new_0__h()
+    this.f_inverseStep := 60.0S0
+END GDPhysicsWorld__initFields;
+PROCEDURE GDPhysicsWorld__init_0__p*(this: GDPhysicsWorld);
+BEGIN
+    Object__init_0__h(this)
+    GDPhysicsWorld__initFields(this)
+END GDPhysicsWorld__init_0__p;
+PROCEDURE GDPhysicsWorld__new_0__p*(): Object;
+  VAR this: GDPhysicsWorld
+BEGIN
+    GDPhysicsWorld__clinit()
+    NEW(this)
+    GDPhysicsWorld__init_0__p(this)
+    RETURN this
+END GDPhysicsWorld__new_0__p;
+(*jparams GDPhysicsWorld__m_followCamera_2__pTO_rV String,GDGameLayer*)
+PROCEDURE (this: GDPhysicsWorld) m_followCamera_2__pTO_rV*(l_name: Object; l_layer: Object);
+BEGIN
+        jm_put_2__hTO__cHashMap(this.f_cameraTargets, l_name, l_layer)
+END m_followCamera_2__pTO_rV;
+PROCEDURE (this: GDPhysicsWorld) m_timeScale_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_rate
+    RETURN 0.0D0
+END m_timeScale_0__p_rD;
+PROCEDURE (this: GDPhysicsWorld) m_timeScale_1__pD_rV*(l_rate: LONGREAL);
+BEGIN
+        IF (l_rate >= jr_d(0.0D0)) THEN
+            this.f_rate := l_rate
+        END
+END m_timeScale_1__pD_rV;
+PROCEDURE (this: GDPhysicsWorld) m_gravity_2__pDD_rV*(l_x_j1: LONGREAL; l_y_j1: LONGREAL);
+  VAR
+    l_entry: Object
+    jfi_N103493: INT32
+    jfit_N103493: Object
+BEGIN
+        jm_setGravity_1__hO__cWorld(this.f_world, Vec2__s_of_2__hFF(jr_d2f(l_x_j1), jr_d2f(l_y_j1)))
+        jfit_N103493 := jm_iterator_0__h(jm_values_0__h__cIdentityHashMap(this.f_bodies))
+        jfi_N103493 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N103493) THEN EXIT END
+            l_entry := jm_next_0__h__cIterator(jfit_N103493)
+            jm_setAwake_1__hZ__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), TRUE)
+        END
+END m_gravity_2__pDD_rV;
+PROCEDURE (this: GDPhysicsWorld) m_ready_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN (this.f_frame > 0)
+    RETURN FALSE
+END m_ready_0__p_rZ;
+(*jparams GDPhysicsWorld__m_restorePlacement_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDPhysicsWorld) m_restorePlacement_1__pO_rV*(l_layer: Object);
+  VAR
+    l_entry: Object
+    l_anyType: Object
+BEGIN
+        IF (~jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_layer)) THEN
+            RETURN
+        END
+        l_entry := jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer)
+        l_anyType := jgetf_gdObject__cGDGameLayer(l_layer)
+        jgetf_x__cGDPhysicsWorld_Entry(l_entry) := jm_X_0__h__cGDObject(l_anyType)
+        jgetf_y__cGDPhysicsWorld_Entry(l_entry) := jm_Y_0__h__cGDObject(l_anyType)
+        jgetf_angle__cGDPhysicsWorld_Entry(l_entry) := jm_Angle_0__h__cGDObject(l_anyType)
+        jm_setTransform_2__hOF__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), GDPhysicsWorld__u_center_1__hO(this, l_anyType), jr_d2f(Math__s_toRadians_1__hI(jgetf_angle__cGDPhysicsWorld_Entry(l_entry))))
+        jm_setLinearVelocity_1__hO__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), Vec2__new_0__h())
+        jm_setAngularVelocity_1__hI__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), 0)
+        jm_setAwake_1__hZ__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), TRUE)
+END m_restorePlacement_1__pO_rV;
+PROCEDURE (this: GDPhysicsWorld) m_begin_3__pDDD_rV*(l_scale_j1: LONGREAL; l_gravityX: LONGREAL; l_gravityY: LONGREAL);
+  PROCEDURE jif_N105279(): REAL;
+  BEGIN
+    IF (l_scale_j1 > jr_d(0.0D0)) THEN RETURN jr_d2f(l_scale_j1) ELSE RETURN 100 END
+  END jif_N105279;
+BEGIN
+        jm_clear_0__h__cHashMap(this.f_cameraTargets)
+        IF (this.f_frame = 0) THEN
+            this.f_scale := jif_N105279()
+            jm_setGravity_1__hO__cWorld(this.f_world, Vec2__s_of_2__hFF(jr_d2f(l_gravityX), jr_d2f(l_gravityY)))
+            jm_setAutoClearForces_1__hZ__cWorld(this.f_world, FALSE)
+        END
+        this.f_frame := this.f_frame + 1
+END m_begin_3__pDDD_rV;
+(*jparams GDPhysicsWorld__m_bind_24__pOTTTDDDDDDDDDDZZZIIZTDDD_rV BasicArrayList,String,String,String,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,String,_,_,_*)
+PROCEDURE (this: GDPhysicsWorld) m_bind_24__pOTTTDDDDDDDDDDZZZIIZTDDD_rV*(l_layers: Object; l_name: Object; l_bodyType: Object; l_shape: Object; l_width: LONGREAL; l_height: LONGREAL; l_offsetX: LONGREAL; l_offsetY: LONGREAL; l_density: LONGREAL; l_friction: LONGREAL; l_restitution: LONGREAL; l_gravityScale: LONGREAL; l_linearDamping: LONGREAL; l_angularDamping: LONGREAL; l_fixedRotation: BOOLEAN; l_bullet: BOOLEAN; l_canSleep: BOOLEAN; l_category: INT32; l_mask: INT32; l_draggable: BOOLEAN; l_button: Object; l_force_j1: LONGREAL; l_frequency: LONGREAL; l_damping: LONGREAL);
+  VAR
+    l_config: Object
+    l_layer: Object
+    l_entry: Object
+    l_anyType: Object
+    l_i: INT32
+  PROCEDURE jif_N105660(): Object;
+  BEGIN
+    IF jm_equals_1__hT__cString(jr_str("Static"), l_bodyType) THEN RETURN BodyType__sget_STATIC() ELSE RETURN jif_N105686() END
+  END jif_N105660;
+  PROCEDURE jif_N105686(): Object;
+  BEGIN
+    IF jm_equals_1__hT__cString(jr_str("Kinematic"), l_bodyType) THEN RETURN BodyType__sget_KINEMATIC() ELSE RETURN BodyType__sget_DYNAMIC() END
+  END jif_N105686;
+BEGIN
+        IF (~jm_containsKey_1__hT__cHashMap(this.f_templates, l_name)) THEN
+            l_config := GDPhysicsWorld_Config__new_0__h()
+            jgetf_type__cBodyDef(jgetf_body__cGDPhysicsWorld_Config(l_config)) := jif_N105660()
+            jgetf_bullet__cBodyDef(jgetf_body__cGDPhysicsWorld_Config(l_config)) := l_bullet
+            jgetf_fixedRotation__cBodyDef(jgetf_body__cGDPhysicsWorld_Config(l_config)) := l_fixedRotation
+            jgetf_allowSleep__cBodyDef(jgetf_body__cGDPhysicsWorld_Config(l_config)) := l_canSleep
+            jgetf_gravityScale__cBodyDef(jgetf_body__cGDPhysicsWorld_Config(l_config)) := jr_d2f(l_gravityScale)
+            jgetf_linearDamping__cBodyDef(jgetf_body__cGDPhysicsWorld_Config(l_config)) := jr_d2f(l_linearDamping)
+            jgetf_angularDamping__cBodyDef(jgetf_body__cGDPhysicsWorld_Config(l_config)) := jr_d2f(l_angularDamping)
+            jgetf_categoryBits__cFilter(jgetf_filter__cFixtureDef(jgetf_fixture__cGDPhysicsWorld_Config(l_config))) := l_category
+            jgetf_maskBits__cFilter(jgetf_filter__cFixtureDef(jgetf_fixture__cGDPhysicsWorld_Config(l_config))) := l_mask
+            jgetf_density__cFixtureDef(jgetf_fixture__cGDPhysicsWorld_Config(l_config)) := jr_d2f(Math__s_max_2__hID(0, l_density))
+            jgetf_friction__cFixtureDef(jgetf_fixture__cGDPhysicsWorld_Config(l_config)) := jr_d2f(Math__s_max_2__hID(0, l_friction))
+            jgetf_restitution__cFixtureDef(jgetf_fixture__cGDPhysicsWorld_Config(l_config)) := jr_d2f(Math__s_max_2__hID(0, l_restitution))
+            jgetf_circle__cGDPhysicsWorld_Config(l_config) := jm_equals_1__hT__cString(jr_str("Circle"), l_shape)
+            jgetf_width__cGDPhysicsWorld_Config(l_config) := l_width
+            jgetf_height__cGDPhysicsWorld_Config(l_config) := l_height
+            jgetf_offsetX__cGDPhysicsWorld_Config(l_config) := l_offsetX
+            jgetf_offsetY__cGDPhysicsWorld_Config(l_config) := l_offsetY
+            jgetf_draggable__cGDPhysicsWorld_Config(l_config) := l_draggable
+            jgetf_button__cGDPhysicsWorld_Config(l_config) := l_button
+            jgetf_force__cGDPhysicsWorld_Config(l_config) := l_force_j1
+            jgetf_frequency__cGDPhysicsWorld_Config(l_config) := l_frequency
+            jgetf_damping__cGDPhysicsWorld_Config(l_config) := l_damping
+            jm_put_2__hTO__cHashMap(this.f_templates, l_name, l_config)
+        END
+        l_i := 0
+        LOOP
+            IF ~((l_i < jm_size_0__h__cBasicArrayList(l_layers))) THEN EXIT END
+            LOOP
+            l_layer := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_layers, l_i))
+            IF jm_isDestroyed_0__h__cGDGameLayer(l_layer) THEN
+                EXIT
+            END
+            l_entry := GDPhysicsWorld__u_attach_2__hOT(this, l_layer, l_name)
+            l_anyType := jgetf_gdObject__cGDGameLayer(l_layer)
+            jgetf_seen__cGDPhysicsWorld_Entry(l_entry) := this.f_frame
+            IF (((jgetf_x__cGDPhysicsWorld_Entry(l_entry) # jm_X_0__h__cGDObject(l_anyType)) OR (jgetf_y__cGDPhysicsWorld_Entry(l_entry) # jm_Y_0__h__cGDObject(l_anyType))) OR (jgetf_angle__cGDPhysicsWorld_Entry(l_entry) # jm_Angle_0__h__cGDObject(l_anyType))) THEN
+                jm_setTransform_2__hOF__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), GDPhysicsWorld__u_center_1__hO(this, l_anyType), jr_d2f(Math__s_toRadians_1__hI(jm_Angle_0__h__cGDObject(l_anyType))))
+                jm_setAwake_1__hZ__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), TRUE)
+            END
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+END m_bind_24__pOTTTDDDDDDDDDDZZZIIZTDDD_rV;
+(*jparams GDPhysicsWorld__m_configureActivation_2__pTT_rV String,String*)
+PROCEDURE (this: GDPhysicsWorld) m_configureActivation_2__pTT_rV*(l_anyType_j1: Object; l_behavior: Object);
+BEGIN
+        jgetf_activationName__cGDPhysicsWorld_Config(jm_get_1__hT__cHashMap(this.f_templates, l_anyType_j1)) := l_behavior
+END m_configureActivation_2__pTT_rV;
+(*jparams GDPhysicsWorld__m_anchor_4__pTTDD_rV String,String,_,_*)
+PROCEDURE (this: GDPhysicsWorld) m_anchor_4__pTTDD_rV*(l_anyType_j1: Object; l_point: Object; l_x_j1: LONGREAL; l_y_j1: LONGREAL);
+BEGIN
+        IF (this.f_frame = 1) THEN
+            jm_put_2__hTO__cHashMap(jgetf_anchors__cGDPhysicsWorld_Config(jm_get_1__hT__cHashMap(this.f_templates, l_anyType_j1)), l_point, Vec2__s_of_2__hFF(jr_d2f(l_x_j1), jr_d2f(l_y_j1)))
+        END
+END m_anchor_4__pTTDD_rV;
+(*jparams GDPhysicsWorld__m_hasAnchor_2__pOT_rZ GDGameLayer,String*)
+PROCEDURE (this: GDPhysicsWorld) m_hasAnchor_2__pOT_rZ*(l_layer: Object; l_name: Object): BOOLEAN;
+BEGIN
+        RETURN (jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_layer) & (((jm_containsKey_1__hT(jgetf_anchors__cGDPhysicsWorld_Config(jgetf_config__cGDPhysicsWorld_Entry(jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer))), l_name) OR jm_equalsIgnoreCase_1__hT__cString(jr_str("Centre"), l_name)) OR jm_equalsIgnoreCase_1__hT__cString(jr_str("Center"), l_name))))
+    RETURN FALSE
+END m_hasAnchor_2__pOT_rZ;
+(*jparams GDPhysicsWorld__m_anchorValue_3__pOTZ_rD GDGameLayer,String,_*)
+PROCEDURE (this: GDPhysicsWorld) m_anchorValue_3__pOTZ_rD*(l_layer: Object; l_name: Object; l_horizontal: BOOLEAN): LONGREAL;
+  VAR
+    l_entry: Object
+    l_anyType: Object
+    l_point_j1: Object
+    l_local: Object
+    l_worldPoint: Object
+  PROCEDURE jif_N108672(): LONGREAL;
+  BEGIN
+    IF l_horizontal THEN RETURN jm_CenterX_0__h__cGDObject(l_anyType) ELSE RETURN jm_CenterY_0__h__cGDObject(l_anyType) END
+  END jif_N108672;
+  PROCEDURE jif_N109107(): REAL;
+  BEGIN
+    IF l_horizontal THEN RETURN jgetf_x__cVec2(l_worldPoint) ELSE RETURN jgetf_y__cVec2(l_worldPoint) END
+  END jif_N109107;
+BEGIN
+        l_entry := jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer)
+        l_anyType := jgetf_gdObject__cGDGameLayer(l_layer)
+        IF (~jm_containsKey_1__hT__cHashMap(jgetf_anchors__cGDPhysicsWorld_Config(jgetf_config__cGDPhysicsWorld_Entry(l_entry)), l_name)) THEN
+            RETURN jr_d(jif_N108672())
+        END
+        l_point_j1 := jm_get_1__hT__cHashMap(jgetf_anchors__cGDPhysicsWorld_Config(jgetf_config__cGDPhysicsWorld_Entry(l_entry)), l_name)
+        l_local := GDPhysicsWorld__u_point_2__hDD(this, ((jgetf_x__cVec2(l_point_j1) * Math__s_abs_1__hF(jgetf_scaleX__cGDObject(l_anyType))) - (jr_d(jr_d(jgetf_width__cGDObject(l_anyType))) * 0.5D0)), ((jgetf_y__cVec2(l_point_j1) * Math__s_abs_1__hF(jgetf_scaleY__cGDObject(l_anyType))) - (jr_d(jr_d(jgetf_height__cGDObject(l_anyType))) * 0.5D0)))
+        l_worldPoint := jm_getWorldPoint_1__hO__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), l_local)
+        RETURN jr_d((this.f_scale * (jif_N109107())))
+    RETURN 0.0D0
+END m_anchorValue_3__pOTZ_rD;
+PROCEDURE (this: GDPhysicsWorld) m_point_2__pDD_rO*(l_x_j1: LONGREAL; l_y_j1: LONGREAL): Object;
+BEGIN
+        RETURN Vec2__s_of_2__hFF(jr_d2f(((l_x_j1 / jr_d(this.f_scale)))), jr_d2f(((l_y_j1 / jr_d(this.f_scale)))))
+    RETURN NIL
+END m_point_2__pDD_rO;
+(*jparams GDPhysicsWorld__m_center_1__pO_rO GDObject*)
+PROCEDURE (this: GDPhysicsWorld) m_center_1__pO_rO*(l_anyType: Object): Object;
+BEGIN
+        RETURN GDPhysicsWorld__u_point_2__hDD(this, (jr_d(jr_d(jm_X_0__h__cGDObject(l_anyType))) + (jr_d(jr_d(jgetf_width__cGDObject(l_anyType))) * 0.5D0)), (jr_d(jr_d(jm_Y_0__h__cGDObject(l_anyType))) + (jr_d(jr_d(jgetf_height__cGDObject(l_anyType))) * 0.5D0)))
+    RETURN NIL
+END m_center_1__pO_rO;
+(*jparams GDPhysicsWorld__m_attach_2__pOT_rO GDGameLayer,String*)
+PROCEDURE (this: GDPhysicsWorld) m_attach_2__pOT_rO*(l_layer: Object; l_name: Object): Object;
+  VAR
+    l_config: Object
+    l_anyType: Object
+    l_body_j1: Object
+    l_rectangle: Object
+    l_w: LONGREAL
+    l_h: LONGREAL
+    l_circle_j1: Object
+    l_radius: LONGREAL
+    l_entry: Object
+  PROCEDURE jif_N110128(): LONGREAL;
+  BEGIN
+    IF (jgetf_width__cGDPhysicsWorld_Config(l_config) > jr_d(0)) THEN RETURN jgetf_width__cGDPhysicsWorld_Config(l_config) ELSE RETURN jgetf_width__cGDObject(l_anyType) END
+  END jif_N110128;
+  PROCEDURE jif_N110219(): LONGREAL;
+  BEGIN
+    IF (jgetf_height__cGDPhysicsWorld_Config(l_config) > jr_d(0)) THEN RETURN jgetf_height__cGDPhysicsWorld_Config(l_config) ELSE RETURN jgetf_height__cGDObject(l_anyType) END
+  END jif_N110219;
+  PROCEDURE jif_N110690(): LONGREAL;
+  BEGIN
+    IF (jgetf_width__cGDPhysicsWorld_Config(l_config) > jr_d(0)) THEN RETURN jgetf_width__cGDPhysicsWorld_Config(l_config) ELSE RETURN (jr_d(jr_d(((jgetf_width__cGDObject(l_anyType) + jgetf_height__cGDObject(l_anyType))))) * 0.25D0) END
+  END jif_N110690;
+BEGIN
+        IF jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_layer) THEN
+            RETURN jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer)
+        END
+        l_config := jm_get_1__hT__cHashMap(this.f_templates, l_name)
+        IF (l_config = NIL) THEN
+            jr_throw(IllegalStateException__new_1__hT(jr_concat(jr_str("Missing Physics2 definition "), l_name)))
+        END
+        l_anyType := jgetf_gdObject__cGDGameLayer(l_layer)
+        jm_set_1__hO__cVec2(jgetf_position__cBodyDef(jgetf_body__cGDPhysicsWorld_Config(l_config)), GDPhysicsWorld__u_center_1__hO(this, l_anyType))
+        jgetf_angle__cBodyDef(jgetf_body__cGDPhysicsWorld_Config(l_config)) := jr_d2f(Math__s_toRadians_1__hI(jm_Angle_0__h__cGDObject(l_anyType)))
+        l_body_j1 := jm_createBody_1__hO__cWorld(this.f_world, jgetf_body__cGDPhysicsWorld_Config(l_config))
+        IF jgetf_circle__cGDPhysicsWorld_Config(l_config) THEN
+            l_circle_j1 := CircleShape__new_0__h()
+            jm_set_1__hO__cVec2(jgetf_m_p__cCircleShape(l_circle_j1), GDPhysicsWorld__u_point_2__hDD(this, jgetf_offsetX__cGDPhysicsWorld_Config(l_config), jgetf_offsetY__cGDPhysicsWorld_Config(l_config)))
+            l_radius := jif_N110690()
+            jgetf_m_radius__cCircleShape(l_circle_j1) := jr_d2f(((Math__s_max_2__hDD(0.1D0, l_radius) / this.f_scale)))
+            jgetf_shape__cFixtureDef(jgetf_fixture__cGDPhysicsWorld_Config(l_config)) := l_circle_j1
+        ELSE
+            l_rectangle := PolygonShape__new_0__h()
+            l_w := jif_N110128()
+            l_h := jif_N110219()
+            jm_setAsOrientedBox_4__hFFOI__cPolygonShape(l_rectangle, jr_d2f((((Math__s_max_2__hDD(0.1D0, l_w) * 0.5D0) / this.f_scale))), jr_d2f((((Math__s_max_2__hDD(0.1D0, l_h) * 0.5D0) / this.f_scale))), GDPhysicsWorld__u_point_2__hDD(this, jgetf_offsetX__cGDPhysicsWorld_Config(l_config), jgetf_offsetY__cGDPhysicsWorld_Config(l_config)), 0)
+            jgetf_shape__cFixtureDef(jgetf_fixture__cGDPhysicsWorld_Config(l_config)) := l_rectangle
+        END
+        jm_createFixture_1__hO__cBody(l_body_j1, jgetf_fixture__cGDPhysicsWorld_Config(l_config))
+        l_entry := GDPhysicsWorld_Entry__new_3__hOOO(l_body_j1, l_config, l_anyType)
+        jgetf_seen__cGDPhysicsWorld_Entry(l_entry) := this.f_frame
+        jm_put_2__hOO__cIdentityHashMap(this.f_bodies, l_layer, l_entry)
+        RETURN l_entry
+    RETURN NIL
+END m_attach_2__pOT_rO;
+(*jparams GDPhysicsWorld__m_connect_4__pTOOO_rI String,GDGameLayer,GDGameLayer,GDInstruction*)
+PROCEDURE (this: GDPhysicsWorld) m_connect_4__pTOOO_rI*(l_type: Object; l_first: Object; l_second: Object; l_data: Object): INT32;
+  VAR
+    l_a: Object
+    l_b: Object
+    l_link: Object
+    l_drive: Object
+    l_handle: Object
+BEGIN
+        IF (l_first = l_second) THEN
+            RETURN 0
+        END
+        l_a := GDPhysicsWorld__u_body_1__hO(this, l_first)
+        l_b := GDPhysicsWorld__u_body_1__hO(this, l_second)
+        IF jm_equals_1__hT__cString(l_type, jr_str("Physics2::AddMotorJoint")) THEN
+            l_link := FrictionJointDef__new_0__h()
+            jgetf_bodyA__cFrictionJointDef(l_link) := l_a
+            jgetf_bodyB__cFrictionJointDef(l_link) := l_b
+            jgetf_collideConnected__cFrictionJointDef(l_link) := GDPhysicsJoints__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_data, 9))
+            l_drive := Drive__new_2__hOF(l_data, this.f_scale)
+            l_handle := jm_createJoint_1__hO__cWorld(this.f_world, l_link)
+            jm_put_2__hOO__cIdentityHashMap(this.f_drives, l_handle, l_drive)
+            RETURN GDPhysicsWorld__u_add_1__hO(this, l_handle)
+        END
+        RETURN GDPhysicsWorld__u_add_1__hO(this, jm_createJoint_1__hO__cWorld(this.f_world, GDPhysicsJoints__s_create_5__hTOOOF(l_type, l_a, l_b, l_data, this.f_scale)))
+    RETURN 0
+END m_connect_4__pTOOO_rI;
+(*jparams GDPhysicsWorld__m_gear_1__pO_rI GDInstruction*)
+PROCEDURE (this: GDPhysicsWorld) m_gear_1__pO_rI*(l_data: Object): INT32;
+  VAR
+    l_first_j1: Object
+    l_second_j1: Object
+    l_gear: Object
+  PROCEDURE jif_N114790(): REAL;
+  BEGIN
+    IF (jm_length_0__h__cString(jm_p_1__hI__cGDInstruction(l_data, 4)) = 0) THEN RETURN 1 ELSE RETURN jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 4)) END
+  END jif_N114790;
+BEGIN
+        l_first_j1 := jm_get_1__hI__cHashMap(this.f_joints, jr_d2i(jm_n_1__hI__cGDInstruction(l_data, 2)))
+        l_second_j1 := jm_get_1__hI__cHashMap(this.f_joints, jr_d2i(jm_n_1__hI__cGDInstruction(l_data, 3)))
+        IF (((l_first_j1 = l_second_j1) OR (~((jisa_RevoluteJoint(l_first_j1) OR jisa_PrismaticJoint(l_first_j1))))) OR (~((jisa_RevoluteJoint(l_second_j1) OR jisa_PrismaticJoint(l_second_j1))))) THEN
+            RETURN 0
+        END
+        l_gear := GearJointDef__new_0__h()
+        jgetf_joint1__cGearJointDef(l_gear) := l_first_j1
+        jgetf_joint2__cGearJointDef(l_gear) := l_second_j1
+        jgetf_bodyA__cGearJointDef(l_gear) := jm_getBodyB_0__h__cJoint(l_first_j1)
+        jgetf_bodyB__cGearJointDef(l_gear) := jm_getBodyB_0__h__cJoint(l_second_j1)
+        jgetf_ratio__cGearJointDef(l_gear) := jif_N114790()
+        jgetf_collideConnected__cGearJointDef(l_gear) := GDPhysicsJoints__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_data, 5))
+        RETURN GDPhysicsWorld__u_add_1__hO(this, jm_createJoint_1__hO__cWorld(this.f_world, l_gear))
+    RETURN 0
+END m_gear_1__pO_rI;
+(*jparams GDPhysicsWorld__m_sleeping_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPhysicsWorld) m_sleeping_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN (jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_layer) & (~jm_isAwake_0__h__cBody(GDPhysicsWorld__u_body_1__hO(this, l_layer))))
+    RETURN FALSE
+END m_sleeping_1__pO_rZ;
+(*jparams GDPhysicsWorld__m_firstJointBody_2__pOI_rZ GDGameLayer,_*)
+PROCEDURE (this: GDPhysicsWorld) m_firstJointBody_2__pOI_rZ*(l_layer: Object; l_id: INT32): BOOLEAN;
+BEGIN
+        RETURN ((jm_containsKey_1__hI__cHashMap(this.f_joints, l_id) & jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_layer)) & (jm_getBodyA_0__h__cJoint(jm_get_1__hI__cHashMap(this.f_joints, l_id)) = GDPhysicsWorld__u_body_1__hO(this, l_layer)))
+    RETURN FALSE
+END m_firstJointBody_2__pOI_rZ;
+(*jparams GDPhysicsWorld__m_changeGravityY_1__pO_rV GDInstruction*)
+PROCEDURE (this: GDPhysicsWorld) m_changeGravityY_1__pO_rV*(l_data: Object);
+BEGIN
+        GDPhysicsWorld__u_gravity_2__hFD(this, jgetf_x__cVec2(jm_getGravity_0__h__cWorld(this.f_world)), jm_speedValue_2__hFI__cGDInstruction(l_data, jgetf_y__cVec2(jm_getGravity_0__h__cWorld(this.f_world)), 2))
+END m_changeGravityY_1__pO_rV;
+(*jparams GDPhysicsWorld__m_jointValue_2__pTI_rD String,_*)
+PROCEDURE (this: GDPhysicsWorld) m_jointValue_2__pTI_rD*(l_property: Object; l_id: INT32): LONGREAL;
+  VAR
+    l_joint: Object
+    l_drive: Object
+BEGIN
+        l_joint := jm_get_1__hI__cHashMap(this.f_joints, l_id)
+        IF jm_containsKey_1__hO__cIdentityHashMap(this.f_drives, l_joint) THEN
+            l_drive := jm_get_1__hO__cIdentityHashMap(this.f_drives, l_joint)
+            IF jm_equals_1__hT__cString(jr_str("MotorJointOffsetX"), l_property) THEN
+                RETURN (jgetf_x__cVec2(jgetf_offset__cDrive(l_drive)) * this.f_scale)
+            END
+            IF jm_equals_1__hT__cString(jr_str("MotorJointOffsetY"), l_property) THEN
+                RETURN (jgetf_y__cVec2(jgetf_offset__cDrive(l_drive)) * this.f_scale)
+            END
+            IF jm_equals_1__hT__cString(jr_str("MotorJointAngularOffset"), l_property) THEN
+                RETURN Math__s_toDegrees_1__hF(jgetf_angle__cDrive(l_drive))
+            END
+            IF jm_equals_1__hT__cString(jr_str("MotorJointMaxForce"), l_property) THEN
+                RETURN jgetf_force__cDrive(l_drive)
+            END
+            IF jm_equals_1__hT__cString(jr_str("MotorJointMaxTorque"), l_property) THEN
+                RETURN jgetf_torque__cDrive(l_drive)
+            END
+            IF jm_equals_1__hT__cString(jr_str("MotorJointCorrectionFactor"), l_property) THEN
+                RETURN jgetf_correction__cDrive(l_drive)
+            END
+            RETURN 0.0D0
+        END
+        RETURN GDPhysicsJointSettings__s_read_5__hOOTFF(this.f_joints, l_joint, l_property, this.f_scale, this.f_inverseStep)
+    RETURN 0.0D0
+END m_jointValue_2__pTI_rD;
+(*jparams GDPhysicsWorld__m_adjustJoint_2__pTO_rV String,GDInstruction*)
+PROCEDURE (this: GDPhysicsWorld) m_adjustJoint_2__pTO_rV*(l_type: Object; l_data: Object);
+  VAR
+    l_id: INT32
+    l_joint: Object
+    l_property: Object
+    l_drive: Object
+    l_value: REAL
+    l_lower: REAL
+    l_upper: REAL
+    l_enabled: BOOLEAN
+BEGIN
+        l_id := jr_d2i(jm_n_1__hI__cGDInstruction(l_data, 2))
+        IF (~jm_containsKey_1__hI__cHashMap(this.f_joints, l_id)) THEN
+            RETURN
+        END
+        l_joint := jm_get_1__hI__cHashMap(this.f_joints, l_id)
+        l_property := jm_substring_1__hI__cString(l_type, jm_length_0__h__cString(jr_str("Physics2::")))
+        jm_setAwake_1__hZ__cBody(jm_getBodyA_0__h__cJoint(l_joint), TRUE)
+        jm_setAwake_1__hZ__cBody(jm_getBodyB_0__h__cJoint(l_joint), TRUE)
+        IF jm_startsWith_1__hT__cString(l_property, jr_str("Enable")) THEN
+            l_enabled := GDPhysicsJoints__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_data, 3))
+            IF jisa_RevoluteJoint(l_joint) THEN
+                IF jm_equals_1__hT__cString(l_property, jr_str("EnableRevoluteJointLimits")) THEN
+                    jm_enableLimit_1__hZ__cRevoluteJoint((jcast_RevoluteJoint(l_joint)), l_enabled)
+                ELSIF jm_equals_1__hT__cString(l_property, jr_str("EnableRevoluteJointMotor")) THEN
+                    jm_enableMotor_1__hZ__cRevoluteJoint((jcast_RevoluteJoint(l_joint)), l_enabled)
+                END
+            ELSIF jisa_PrismaticJoint(l_joint) THEN
+                IF jm_equals_1__hT__cString(l_property, jr_str("EnablePrismaticJointLimits")) THEN
+                    jm_enableLimit_1__hZ__cPrismaticJoint((jcast_PrismaticJoint(l_joint)), l_enabled)
+                ELSIF jm_equals_1__hT__cString(l_property, jr_str("EnablePrismaticJointMotor")) THEN
+                    jm_enableMotor_1__hZ__cPrismaticJoint((jcast_PrismaticJoint(l_joint)), l_enabled)
+                END
+            ELSIF (jisa_WheelJoint(l_joint) & jm_equals_1__hT__cString(l_property, jr_str("EnableWheelJointMotor"))) THEN
+                jm_enableMotor_1__hZ__cWheelJoint((jcast_WheelJoint(l_joint)), l_enabled)
+            END
+        ELSIF (jm_equals_1__hT__cString(l_property, jr_str("RevoluteJointLimits")) & jisa_RevoluteJoint(l_joint)) THEN
+            l_lower := jr_d2f(Math__s_toRadians_1__hD(jm_n_1__hI__cGDInstruction(l_data, 3)))
+            l_upper := jr_d2f(Math__s_toRadians_1__hD(jm_n_1__hI__cGDInstruction(l_data, 4)))
+            IF (l_lower <= l_upper) THEN
+                jm_setLimits_2__hFF__cRevoluteJoint((jcast_RevoluteJoint(l_joint)), l_lower, l_upper)
+            END
+        ELSIF (jm_equals_1__hT__cString(l_property, jr_str("PrismaticJointLimits")) & jisa_PrismaticJoint(l_joint)) THEN
+            l_lower := (jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 3)) / this.f_scale)
+            l_upper := (jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 4)) / this.f_scale)
+            IF (l_lower <= l_upper) THEN
+                jm_setLimits_2__hFF__cPrismaticJoint((jcast_PrismaticJoint(l_joint)), l_lower, l_upper)
+            END
+        ELSIF jm_containsKey_1__hO__cIdentityHashMap(this.f_drives, l_joint) THEN
+            l_drive := jm_get_1__hO__cIdentityHashMap(this.f_drives, l_joint)
+            IF jm_equals_1__hT__cString(l_property, jr_str("MotorJointOffset")) THEN
+                jm_setXY_2__hFF__cVec2(jgetf_offset__cDrive(l_drive), (jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 3)) / this.f_scale), (jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 4)) / this.f_scale))
+            ELSE
+                l_value := jr_d2f(jm_speedValue_2__hDI__cGDInstruction(l_data, GDPhysicsWorld__u_jointValue_2__hTI(this, l_property, l_id), 3))
+                IF (jm_equals_1__hT__cString(l_property, jr_str("MotorJointMaxForce")) & (l_value >= jr_d2f(jr_d(0.0S0)))) THEN
+                    jgetf_force__cDrive(l_drive) := l_value
+                ELSIF (jm_equals_1__hT__cString(l_property, jr_str("MotorJointMaxTorque")) & (l_value >= jr_d2f(jr_d(0.0S0)))) THEN
+                    jgetf_torque__cDrive(l_drive) := l_value
+                ELSIF ((jm_equals_1__hT__cString(l_property, jr_str("MotorJointCorrectionFactor")) & (l_value >= jr_d2f(jr_d(0.0S0)))) & (l_value <= jr_d2f(jr_d(1.0S0)))) THEN
+                    jgetf_correction__cDrive(l_drive) := l_value
+                ELSIF jm_equals_1__hT__cString(l_property, jr_str("MotorJointAngularOffset")) THEN
+                    jgetf_angle__cDrive(l_drive) := jr_d2f(Math__s_toRadians_1__hF(l_value))
+                END
+            END
+        ELSE
+            GDPhysicsJointSettings__s_update_4__hOTDF(l_joint, l_property, jm_speedValue_2__hDI__cGDInstruction(l_data, GDPhysicsWorld__u_jointValue_2__hTI(this, l_property, l_id), 3), this.f_scale)
+        END
+END m_adjustJoint_2__pTO_rV;
+(*jparams GDPhysicsWorld__m_add_1__pO_rI Joint*)
+PROCEDURE (this: GDPhysicsWorld) m_add_1__pO_rI*(l_joint: Object): INT32;
+  VAR
+    l_id: INT32
+BEGIN
+        l_id := jr_preincI(this.f_sequence)
+        jm_put_2__hIO__cHashMap(this.f_joints, l_id, l_joint)
+        jm_setAwake_1__hZ__cBody(jm_getBodyB_0__h__cJoint(l_joint), TRUE)
+        RETURN l_id
+    RETURN 0
+END m_add_1__pO_rI;
+(*jparams GDPhysicsWorld__m_mouse_6__pODDDDD_rI GDGameLayer,_,_,_,_,_*)
+PROCEDURE (this: GDPhysicsWorld) m_mouse_6__pODDDDD_rI*(l_layer: Object; l_x_j1: LONGREAL; l_y_j1: LONGREAL; l_force_j1: LONGREAL; l_frequency: LONGREAL; l_damping: LONGREAL): INT32;
+  VAR
+    l_joint_j1: Object
+  PROCEDURE jif_N119200(): REAL;
+  BEGIN
+    IF (l_frequency > jr_d(0.0D0)) THEN RETURN jr_d2f(l_frequency) ELSE RETURN 1 END
+  END jif_N119200;
+BEGIN
+        l_joint_j1 := MouseJointDef__new_0__h()
+        jgetf_bodyA__cMouseJointDef(l_joint_j1) := this.f_fixed
+        jgetf_bodyB__cMouseJointDef(l_joint_j1) := jgetf_body__cGDPhysicsWorld_Entry(GDPhysicsWorld__u_attach_2__hOT(this, l_layer, jgetf_name__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))
+        jm_set_1__hO__cVec2(jgetf_target__cMouseJointDef(l_joint_j1), GDPhysicsWorld__u_point_2__hDD(this, l_x_j1, l_y_j1))
+        jgetf_maxForce__cMouseJointDef(l_joint_j1) := jr_d2f(Math__s_max_2__hID(0, l_force_j1))
+        jgetf_frequencyHz__cMouseJointDef(l_joint_j1) := jif_N119200()
+        jgetf_dampingRatio__cMouseJointDef(l_joint_j1) := jr_d2f(Math__s_max_2__hID(0, l_damping))
+        RETURN GDPhysicsWorld__u_add_1__hO(this, jm_createJoint_1__hO__cWorld(this.f_world, l_joint_j1))
+    RETURN 0
+END m_mouse_6__pODDDDD_rI;
+PROCEDURE (this: GDPhysicsWorld) m_target_3__pIDD_rV*(l_id: INT32; l_x_j1: LONGREAL; l_y_j1: LONGREAL);
+BEGIN
+        IF jisa_MouseJoint(jm_get_1__hI__cHashMap(this.f_joints, l_id)) THEN
+            jm_setTarget_1__hO__cMouseJoint((jcast_MouseJoint(jm_get_1__hI__cHashMap(this.f_joints, l_id))), GDPhysicsWorld__u_point_2__hDD(this, l_x_j1, l_y_j1))
+        END
+END m_target_3__pIDD_rV;
+PROCEDURE (this: GDPhysicsWorld) m_remove_1__pI_rV*(l_id: INT32);
+  VAR
+    l_joint: Object
+BEGIN
+        IF jm_containsKey_1__hI__cHashMap(this.f_joints, l_id) THEN
+            l_joint := jm_remove_1__hI__cHashMap(this.f_joints, l_id)
+            jm_remove_1__hO__cIdentityHashMap(this.f_drives, l_joint)
+            jm_destroyJoint_1__hO__cWorld(this.f_world, l_joint)
+        END
+END m_remove_1__pI_rV;
+(*jparams GDPhysicsWorld__m_pivot_10__pODDZDDDZDD_rI GDGameLayer,_,_,_,_,_,_,_,_,_*)
+PROCEDURE (this: GDPhysicsWorld) m_pivot_10__pODDZDDDZDD_rI*(l_layer: Object; l_x_j1: LONGREAL; l_y_j1: LONGREAL; l_limit: BOOLEAN; l_reference: LONGREAL; l_lower_j1: LONGREAL; l_upper_j1: LONGREAL; l_motor: BOOLEAN; l_speed_j1: LONGREAL; l_torque_j1: LONGREAL): INT32;
+  VAR
+    l_joint_j2: Object
+BEGIN
+        l_joint_j2 := RevoluteJointDef__new_0__h()
+        jm_initialize_3__hOOO__cRevoluteJointDef(l_joint_j2, this.f_fixed, jgetf_body__cGDPhysicsWorld_Entry(GDPhysicsWorld__u_attach_2__hOT(this, l_layer, jgetf_name__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))), GDPhysicsWorld__u_point_2__hDD(this, l_x_j1, l_y_j1))
+        jgetf_referenceAngle__cRevoluteJointDef(l_joint_j2) := jr_d2f(Math__s_toRadians_1__hD(l_reference))
+        jgetf_enableLimit__cRevoluteJointDef(l_joint_j2) := l_limit
+        jgetf_lowerAngle__cRevoluteJointDef(l_joint_j2) := jr_d2f(Math__s_toRadians_1__hD(l_lower_j1))
+        jgetf_upperAngle__cRevoluteJointDef(l_joint_j2) := jr_d2f(Math__s_toRadians_1__hD(l_upper_j1))
+        jgetf_enableMotor__cRevoluteJointDef(l_joint_j2) := l_motor
+        jgetf_motorSpeed__cRevoluteJointDef(l_joint_j2) := jr_d2f(Math__s_toRadians_1__hD(l_speed_j1))
+        jgetf_maxMotorTorque__cRevoluteJointDef(l_joint_j2) := jr_d2f(l_torque_j1)
+        RETURN GDPhysicsWorld__u_add_1__hO(this, jm_createJoint_1__hO__cWorld(this.f_world, l_joint_j2))
+    RETURN 0
+END m_pivot_10__pODDZDDDZDD_rI;
+PROCEDURE (this: GDPhysicsWorld) m_reactionForce_1__pI_rD*(l_id: INT32): LONGREAL;
+  VAR
+    l_force_j2: Object
+BEGIN
+        IF (~jm_containsKey_1__hI__cHashMap(this.f_joints, l_id)) THEN
+            RETURN 0.0D0
+        END
+        l_force_j2 := Vec2__new_0__h()
+        jm_getReactionForce_2__hIO__cJoint(jm_get_1__hI__cHashMap(this.f_joints, l_id), 60, l_force_j2)
+        RETURN jr_d(jm_length_0__h__cVec2(l_force_j2))
+    RETURN 0.0D0
+END m_reactionForce_1__pI_rD;
+(*jparams GDPhysicsWorld__m_body_1__pO_rO GDGameLayer*)
+PROCEDURE (this: GDPhysicsWorld) m_body_1__pO_rO*(l_layer: Object): Object;
+BEGIN
+        RETURN jgetf_body__cGDPhysicsWorld_Entry(GDPhysicsWorld__u_attach_2__hOT(this, l_layer, jgetf_name__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))
+    RETURN NIL
+END m_body_1__pO_rO;
+(*jparams GDPhysicsWorld__m_stationary_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPhysicsWorld) m_stationary_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN (jm_getType_0__h__cBody(GDPhysicsWorld__u_body_1__hO(this, l_layer)) = BodyType__sget_STATIC())
+    RETURN FALSE
+END m_stationary_1__pO_rZ;
+(*jparams GDPhysicsWorld__m_stationaryMode_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDPhysicsWorld) m_stationaryMode_1__pO_rV*(l_layer: Object);
+BEGIN
+        jm_setType_1__hO__cBody(GDPhysicsWorld__u_body_1__hO(this, l_layer), BodyType__sget_STATIC())
+END m_stationaryMode_1__pO_rV;
+(*jparams GDPhysicsWorld__m_fixedRotation_2__pOZ_rV GDGameLayer,_*)
+PROCEDURE (this: GDPhysicsWorld) m_fixedRotation_2__pOZ_rV*(l_layer: Object; l_fixed_j1: BOOLEAN);
+  VAR
+    l_body_j1: Object
+BEGIN
+        l_body_j1 := GDPhysicsWorld__u_body_1__hO(this, l_layer)
+        IF (jm_isFixedRotation_0__h__cBody(l_body_j1) # l_fixed_j1) THEN
+            IF l_fixed_j1 THEN
+                jm_setAngularVelocity_1__hI__cBody(l_body_j1, 0)
+            END
+            jm_setFixedRotation_1__hZ__cBody(l_body_j1, l_fixed_j1)
+            jm_setAwake_1__hZ__cBody(l_body_j1, TRUE)
+        END
+END m_fixedRotation_2__pOZ_rV;
+(*jparams GDPhysicsWorld__m_resizeCircle_2__pOI_rV GDGameLayer,_*)
+PROCEDURE (this: GDPhysicsWorld) m_resizeCircle_2__pOI_rV*(l_layer: Object; l_diameter: INT32);
+  VAR
+    l_entry: Object
+    l_circle_j1: Object
+BEGIN
+        l_entry := jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer)
+        IF ((l_entry = NIL) OR (~jgetf_circle__cGDPhysicsWorld_Config(jgetf_config__cGDPhysicsWorld_Entry(l_entry)))) THEN
+            RETURN
+        END
+        l_circle_j1 := CircleShape__new_0__h()
+        jm_set_1__hO__cVec2(jgetf_m_p__cCircleShape(l_circle_j1), GDPhysicsWorld__u_point_2__hDD(this, jgetf_offsetX__cGDPhysicsWorld_Config(jgetf_config__cGDPhysicsWorld_Entry(l_entry)), jgetf_offsetY__cGDPhysicsWorld_Config(jgetf_config__cGDPhysicsWorld_Entry(l_entry))))
+        jgetf_m_radius__cCircleShape(l_circle_j1) := jr_d2f(((Math__s_max_2__hDD(0.1D0, (jr_d(jr_d(l_diameter)) * 0.5D0)) / this.f_scale)))
+        jgetf_shape__cFixtureDef(jgetf_fixture__cGDPhysicsWorld_Config(jgetf_config__cGDPhysicsWorld_Entry(l_entry))) := l_circle_j1
+        jm_destroyFixture_1__hO__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), jm_getFixtureList_0__h__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry)))
+        jm_createFixture_1__hO__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), jgetf_fixture__cGDPhysicsWorld_Config(jgetf_config__cGDPhysicsWorld_Entry(l_entry)))
+        jm_setTransform_2__hOF__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), GDPhysicsWorld__u_center_1__hO(this, jgetf_gdObject__cGDGameLayer(l_layer)), jm_getAngle_0__h__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry)))
+END m_resizeCircle_2__pOI_rV;
+(*jparams GDPhysicsWorld__m_velocity_2__pOZ_rD GDGameLayer,_*)
+PROCEDURE (this: GDPhysicsWorld) m_velocity_2__pOZ_rD*(l_layer: Object; l_velocityX: BOOLEAN): LONGREAL;
+  VAR
+    l_v: Object
+  PROCEDURE jif_N122266(): REAL;
+  BEGIN
+    IF l_velocityX THEN RETURN jgetf_x__cVec2(l_v) ELSE RETURN jgetf_y__cVec2(l_v) END
+  END jif_N122266;
+BEGIN
+        l_v := jm_getLinearVelocity_0__h__cBody(GDPhysicsWorld__u_body_1__hO(this, l_layer))
+        RETURN jr_d(((jif_N122266()) * this.f_scale))
+    RETURN 0.0D0
+END m_velocity_2__pOZ_rD;
+(*jparams GDPhysicsWorld__m_velocity_3__pODD_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDPhysicsWorld) m_velocity_3__pODD_rV*(l_layer: Object; l_x_j1: LONGREAL; l_y_j1: LONGREAL);
+  VAR
+    l_body_j1: Object
+BEGIN
+        l_body_j1 := GDPhysicsWorld__u_body_1__hO(this, l_layer)
+        jm_setLinearVelocity_1__hO__cBody(l_body_j1, GDPhysicsWorld__u_point_2__hDD(this, l_x_j1, l_y_j1))
+        jm_setAwake_1__hZ__cBody(l_body_j1, TRUE)
+END m_velocity_3__pODD_rV;
+(*jparams GDPhysicsWorld__m_damping_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDPhysicsWorld) m_damping_1__pO_rD*(l_layer: Object): LONGREAL;
+BEGIN
+        RETURN jr_d(jm_getLinearDamping_0__h__cBody(GDPhysicsWorld__u_body_1__hO(this, l_layer)))
+    RETURN 0.0D0
+END m_damping_1__pO_rD;
+(*jparams GDPhysicsWorld__m_damping_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDPhysicsWorld) m_damping_2__pOD_rV*(l_layer: Object; l_value_j1: LONGREAL);
+BEGIN
+        jm_setLinearDamping_1__hF__cBody(GDPhysicsWorld__u_body_1__hO(this, l_layer), jr_d2f(Math__s_max_2__hID(0, l_value_j1)))
+END m_damping_2__pOD_rV;
+(*jparams GDPhysicsWorld__m_torque_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDPhysicsWorld) m_torque_2__pOD_rV*(l_layer: Object; l_value_j1: LONGREAL);
+BEGIN
+        jm_applyTorque_1__hF__cBody(GDPhysicsWorld__u_body_1__hO(this, l_layer), jr_d2f(l_value_j1))
+END m_torque_2__pOD_rV;
+(*jparams GDPhysicsWorld__m_dragging_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPhysicsWorld) m_dragging_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN (jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_layer) & (jgetf_dragId__cGDPhysicsWorld_Entry(jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer)) > 0))
+    RETURN FALSE
+END m_dragging_1__pO_rZ;
+(*jparams GDPhysicsWorld__m_release_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDPhysicsWorld) m_release_1__pO_rV*(l_layer: Object);
+  VAR
+    l_entry: Object
+BEGIN
+        IF GDPhysicsWorld__u_dragging_1__hO(this, l_layer) THEN
+            l_entry := jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer)
+            GDPhysicsWorld__u_remove_1__hI(this, jgetf_dragId__cGDPhysicsWorld_Entry(l_entry))
+            jgetf_dragId__cGDPhysicsWorld_Entry(l_entry) := 0
+        END
+END m_release_1__pO_rV;
+(*jparams GDPhysicsWorld__m_dragButton_2__pOT_rV GDGameLayer,String*)
+PROCEDURE (this: GDPhysicsWorld) m_dragButton_2__pOT_rV*(l_layer: Object; l_name: Object);
+BEGIN
+        IF jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_layer) THEN
+            jgetf_button__cGDPhysicsWorld_Config(jgetf_config__cGDPhysicsWorld_Entry(jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer))) := l_name
+        END
+END m_dragButton_2__pOT_rV;
+(*jparams GDPhysicsWorld__m_dragSetting_3__pOTD_rV GDGameLayer,String,_*)
+PROCEDURE (this: GDPhysicsWorld) m_dragSetting_3__pOTD_rV*(l_layer: Object; l_property: Object; l_value_j1: LONGREAL);
+  VAR
+    l_config: Object
+BEGIN
+        IF (~jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_layer)) THEN
+            RETURN
+        END
+        l_config := jgetf_config__cGDPhysicsWorld_Entry(jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer))
+        IF jm_equals_1__hT__cString(jr_str("SetMaxForce"), l_property) THEN
+            jgetf_force__cGDPhysicsWorld_Config(l_config) := l_value_j1
+        END
+        IF jm_equals_1__hT__cString(jr_str("SetFrequency"), l_property) THEN
+            jgetf_frequency__cGDPhysicsWorld_Config(l_config) := l_value_j1
+        END
+        IF jm_equals_1__hT__cString(jr_str("SetDamping"), l_property) THEN
+            jgetf_damping__cGDPhysicsWorld_Config(l_config) := l_value_j1
+        END
+END m_dragSetting_3__pOTD_rV;
+(*jparams GDPhysicsWorld__m_mass_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDPhysicsWorld) m_mass_1__pO_rD*(l_layer: Object): LONGREAL;
+  VAR
+    l_body_j1: Object
+BEGIN
+        IF ((~jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_layer)) & (~jm_containsKey_1__hT__cHashMap(this.f_templates, jgetf_name__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))) THEN
+            RETURN 0.0D0
+        END
+        l_body_j1 := GDPhysicsWorld__u_body_1__hO(this, l_layer)
+        jm_setAwake_1__hZ__cBody(l_body_j1, TRUE)
+        RETURN jr_d(jm_getMass_0__h__cBody(l_body_j1))
+    RETURN 0.0D0
+END m_mass_1__pO_rD;
+(*jparams GDPhysicsWorld__m_massCenter_2__pOZ_rD GDGameLayer,_*)
+PROCEDURE (this: GDPhysicsWorld) m_massCenter_2__pOZ_rD*(l_layer: Object; l_horizontal: BOOLEAN): LONGREAL;
+  VAR
+    l_center: Object
+  PROCEDURE jif_N124232(): LONGREAL;
+  BEGIN
+    IF l_horizontal THEN RETURN jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) ELSE RETURN jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) END
+  END jif_N124232;
+  PROCEDURE jif_N124370(): REAL;
+  BEGIN
+    IF l_horizontal THEN RETURN jgetf_x__cVec2(l_center) ELSE RETURN jgetf_y__cVec2(l_center) END
+  END jif_N124370;
+BEGIN
+        IF ((~jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_layer)) & (~jm_containsKey_1__hT__cHashMap(this.f_templates, jgetf_name__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))) THEN
+            RETURN jr_d(jif_N124232())
+        END
+        l_center := jm_getWorldCenter_0__h__cBody(GDPhysicsWorld__u_body_1__hO(this, l_layer))
+        RETURN jr_d(((jif_N124370()) * this.f_scale))
+    RETURN 0.0D0
+END m_massCenter_2__pOZ_rD;
+(*jparams GDPhysicsWorld__m_impulseToward_6__pODDDDD_rV GDGameLayer,_,_,_,_,_*)
+PROCEDURE (this: GDPhysicsWorld) m_impulseToward_6__pODDDDD_rV*(l_layer: Object; l_magnitude: LONGREAL; l_x_j1: LONGREAL; l_y_j1: LONGREAL; l_px: LONGREAL; l_py: LONGREAL);
+  VAR
+    l_position: Object
+    l_angle_j1: LONGREAL
+BEGIN
+        l_position := jm_getPosition_0__h__cBody(GDPhysicsWorld__u_body_1__hO(this, l_layer))
+        l_angle_j1 := Math__s_atan2_2__hDD(((l_y_j1 / jr_d(this.f_scale)) - jr_d(jgetf_y__cVec2(l_position))), ((l_x_j1 / jr_d(this.f_scale)) - jr_d(jgetf_x__cVec2(l_position))))
+        GDPhysicsWorld__u_impulseAt_5__hODDDD(this, l_layer, (l_magnitude * Math__s_cos_1__hD(l_angle_j1)), (l_magnitude * Math__s_sin_1__hD(l_angle_j1)), l_px, l_py)
+END m_impulseToward_6__pODDDDD_rV;
+(*jparams GDPhysicsWorld__m_impulseAt_5__pODDDD_rV GDGameLayer,_,_,_,_*)
+PROCEDURE (this: GDPhysicsWorld) m_impulseAt_5__pODDDD_rV*(l_layer: Object; l_x_j1: LONGREAL; l_y_j1: LONGREAL; l_px: LONGREAL; l_py: LONGREAL);
+BEGIN
+        jm_applyLinearImpulse_2__hOO__cBody(GDPhysicsWorld__u_body_1__hO(this, l_layer), Vec2__s_of_2__hFF(jr_d2f(l_x_j1), jr_d2f(l_y_j1)), GDPhysicsWorld__u_point_2__hDD(this, l_px, l_py))
+END m_impulseAt_5__pODDDD_rV;
+(*jparams GDPhysicsWorld__m_forceAt_5__pODDDD_rV GDGameLayer,_,_,_,_*)
+PROCEDURE (this: GDPhysicsWorld) m_forceAt_5__pODDDD_rV*(l_layer: Object; l_x_j1: LONGREAL; l_y_j1: LONGREAL; l_px: LONGREAL; l_py: LONGREAL);
+BEGIN
+        jm_applyForce_2__hOO__cBody(GDPhysicsWorld__u_body_1__hO(this, l_layer), Vec2__s_of_2__hFF(jr_d2f(l_x_j1), jr_d2f(l_y_j1)), GDPhysicsWorld__u_point_2__hDD(this, l_px, l_py))
+END m_forceAt_5__pODDDD_rV;
+(*jparams GDPhysicsWorld__m_dynamic_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDPhysicsWorld) m_dynamic_1__pO_rV*(l_layer: Object);
+BEGIN
+        jm_setType_1__hO__cBody(jgetf_body__cGDPhysicsWorld_Entry(GDPhysicsWorld__u_attach_2__hOT(this, l_layer, jgetf_name__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))), BodyType__sget_DYNAMIC())
+END m_dynamic_1__pO_rV;
+(*jparams GDPhysicsWorld__m_force_6__pODDDDD_rV GDGameLayer,_,_,_,_,_*)
+PROCEDURE (this: GDPhysicsWorld) m_force_6__pODDDDD_rV*(l_layer: Object; l_strength: LONGREAL; l_x_j1: LONGREAL; l_y_j1: LONGREAL; l_px: LONGREAL; l_py: LONGREAL);
+  VAR
+    l_body_j1: Object
+    l_direction: Object
+BEGIN
+        l_body_j1 := jgetf_body__cGDPhysicsWorld_Entry(GDPhysicsWorld__u_attach_2__hOT(this, l_layer, jgetf_name__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))
+        l_direction := jm_sub_1__hO__cVec2(GDPhysicsWorld__u_point_2__hDD(this, l_x_j1, l_y_j1), jm_getPosition_0__h__cBody(l_body_j1))
+        IF (jm_normalize_0__h__cVec2(l_direction) > jr_d2f(jr_d(0.0S0))) THEN
+            jm_applyForce_2__hOO__cBody(l_body_j1, jm_mulLocal_1__hF__cVec2(l_direction, jr_d2f(l_strength)), GDPhysicsWorld__u_point_2__hDD(this, l_px, l_py))
+        END
+END m_force_6__pODDDDD_rV;
+(*jparams GDPhysicsWorld__m_touching_3__pOOZ_rZ GDGameLayer,ArrayList,_*)
+PROCEDURE (this: GDPhysicsWorld) m_touching_3__pOOZ_rZ*(l_layer: Object; l_others: Object; l_started: BOOLEAN): BOOLEAN;
+  VAR
+    l_other: Object
+    jfi_N126028: INT32
+    jfit_N126028: Object
+BEGIN
+        jfit_N126028 := jm_iterator_0__h(l_others)
+        jfi_N126028 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N126028) THEN EXIT END
+            l_other := jm_next_0__h__cIterator(jfit_N126028)
+            IF GDPhysicsWorld__u_touching_3__hOOZ(this, l_layer, l_other, l_started) THEN
+                RETURN TRUE
+            END
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_touching_3__pOOZ_rZ;
+(*jparams GDPhysicsWorld__m_b_touching_3__pOOZ_rZ GDGameLayer,GDGameLayer,_*)
+PROCEDURE (this: GDPhysicsWorld) m_b_touching_3__pOOZ_rZ*(l_layer: Object; l_other: Object; l_started: BOOLEAN): BOOLEAN;
+  VAR
+    l_entry: Object
+BEGIN
+        IF (~jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_layer)) THEN
+            RETURN FALSE
+        END
+        l_entry := jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer)
+        IF (~jgetf_trackingContacts__cGDPhysicsWorld_Entry(l_entry)) THEN
+            jgetf_trackingContacts__cGDPhysicsWorld_Entry(l_entry) := TRUE
+            jm_sample_1__hO__cGDPhysicsContacts(jgetf_contacts__cGDPhysicsWorld_Entry(l_entry), jgetf_body__cGDPhysicsWorld_Entry(l_entry))
+        END
+        RETURN (jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_other) & jm_touching_2__hUZ__cGDPhysicsContacts(jgetf_contacts__cGDPhysicsWorld_Entry(l_entry), jgetf_body__cGDPhysicsWorld_Entry(jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_other)), l_started))
+    RETURN FALSE
+END m_b_touching_3__pOOZ_rZ;
+(*jparams GDPhysicsWorld__m_step_2__pOJ_rV GDInstructionState,_*)
+PROCEDURE (this: GDPhysicsWorld) m_step_2__pOJ_rV*(l_state: Object; l_elapsed: INT64);
+  VAR
+    l_it: Object
+    l_layer: Object
+    l_entry: Object
+    l_anyType: Object
+    l_moved: BOOLEAN
+    l_position: Object
+    l_joints_j1: Object
+    l_joint: Object
+    l_config: Object
+    l_active: BOOLEAN
+    l_seconds: REAL
+    l_steps: INT32
+    l_frameIndex: INT32
+    l_target_j1: Object
+    l_focus: Object
+    l_util: Object
+    l_camera: Object
+    jfi_N129481: INT32
+    jfit_N129481: Object
+    jfi_N129740: INT32
+    jfit_N129740: Object
+    jfi_N130012: INT32
+    jfit_N130012: Object
+    jfi_N130200: INT32
+    jfit_N130200: Object
+    jfi_N131079: INT32
+    jfit_N131079: Object
+  PROCEDURE jif_N127242(): Object;
+  BEGIN
+    IF l_moved THEN RETURN GDPhysicsWorld__u_center_1__hO(this, l_anyType) ELSE RETURN jm_getPosition_0__h__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry)) END
+  END jif_N127242;
+BEGIN
+        jm_clear_0__h__cArrayList(this.f_contactQueries)
+        l_it := jm_iterator_0__h(jm_keySet_0__h__cIdentityHashMap(this.f_bodies))
+        LOOP
+            IF ~(jm_hasNext_0__h__cIterator(l_it)) THEN EXIT END
+            LOOP
+            l_layer := jm_next_0__h__cIterator(l_it)
+            l_entry := jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer)
+            IF ((jgetf_seen__cGDPhysicsWorld_Entry(l_entry) = this.f_frame) & (~jm_isDestroyed_0__h__cGDGameLayer(l_layer))) THEN
+                l_anyType := jgetf_gdObject__cGDGameLayer(l_layer)
+                l_moved := ((((jgetf_x__cGDPhysicsWorld_Entry(l_entry) # jm_X_0__h__cGDObject(l_anyType)) OR (jgetf_y__cGDPhysicsWorld_Entry(l_entry) # jm_Y_0__h__cGDObject(l_anyType)))) & (jm_speed_1__hO__cGDEventForces(jgetf_eventForces__cGDInstructionState(l_state), l_layer) > jr_d(0.0D0)))
+                IF (l_moved OR (jgetf_angle__cGDPhysicsWorld_Entry(l_entry) # jm_Angle_0__h__cGDObject(l_anyType))) THEN
+                    l_position := jif_N127242()
+                    jm_setTransform_2__hOF__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), l_position, jr_d2f(Math__s_toRadians_1__hI(jm_Angle_0__h__cGDObject(l_anyType))))
+                    jm_setAwake_1__hZ__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), TRUE)
+                END
+            END
+            IF ((jgetf_seen__cGDPhysicsWorld_Entry(l_entry) # this.f_frame) OR jm_isDestroyed_0__h__cGDGameLayer(l_layer)) THEN
+                l_joints_j1 := jm_iterator_0__h__cCollection(jm_values_0__h__cHashMap(this.f_joints))
+                WHILE jm_hasNext_0__h__cIterator(l_joints_j1) DO
+                    l_joint := jm_next_0__h__cIterator(l_joints_j1)
+                    IF ((jm_getBodyB_0__h__cJoint(l_joint) = jgetf_body__cGDPhysicsWorld_Entry(l_entry)) OR (jm_getBodyA_0__h__cJoint(l_joint) = jgetf_body__cGDPhysicsWorld_Entry(l_entry))) THEN
+                        jm_remove_1__hO__cIdentityHashMap(this.f_drives, l_joint)
+                        jm_remove_0__h__cIterator(l_joints_j1)
+                    END
+                END
+                jm_destroyBody_1__hO__cWorld(this.f_world, jgetf_body__cGDPhysicsWorld_Entry(l_entry))
+                jm_remove_0__h__cIterator(l_it)
+                EXIT
+            END
+            l_config := jgetf_config__cGDPhysicsWorld_Entry(l_entry)
+            IF (jm_length_0__h__cString(jgetf_activationName__cGDPhysicsWorld_Config(l_config)) > 0) THEN
+                l_active := jm_enabled_2__hOT__cGDInstructionState(l_state, l_layer, jgetf_activationName__cGDPhysicsWorld_Config(l_config))
+                IF (jm_isActive_0__h__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry)) # l_active) THEN
+                    IF l_active THEN
+                        jm_setTransform_2__hOF__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), GDPhysicsWorld__u_center_1__hO(this, jgetf_gdObject__cGDGameLayer(l_layer)), jr_d2f(Math__s_toRadians_1__hI(jm_Angle_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))))
+                        jm_setAwake_1__hZ__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), TRUE)
+                    END
+                    jm_setActive_1__hZ__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry), l_active)
+                END
+                IF (~l_active) THEN
+                    IF (jgetf_dragId__cGDPhysicsWorld_Entry(l_entry) > 0) THEN
+                        GDPhysicsWorld__u_remove_1__hI(this, jgetf_dragId__cGDPhysicsWorld_Entry(l_entry))
+                        jgetf_dragId__cGDPhysicsWorld_Entry(l_entry) := 0
+                    END
+                    jm_begin_1__hO__cGDPhysicsContacts(jgetf_contacts__cGDPhysicsWorld_Entry(l_entry), jgetf_body__cGDPhysicsWorld_Entry(l_entry))
+                    EXIT
+                END
+            END
+            IF jgetf_trackingContacts__cGDPhysicsWorld_Entry(l_entry) THEN
+                jm_add_1__hO__cArrayList(this.f_contactQueries, l_entry)
+            END
+            IF (~jgetf_draggable__cGDPhysicsWorld_Config(l_config)) THEN
+                EXIT
+            END
+            IF (((jgetf_dragId__cGDPhysicsWorld_Entry(l_entry) = 0) & jgetf_touchStarted__cGDInstructionState(l_state)) & jm_pointerDown_1__hT__cGDInstructionState(l_state, jgetf_button__cGDPhysicsWorld_Config(l_config))) THEN
+                jgetf_dragPointer__cGDPhysicsWorld_Entry(l_entry) := jm_physicsPress_1__hO__cGDInstructionState(l_state, l_layer)
+                IF (jgetf_dragPointer__cGDPhysicsWorld_Entry(l_entry) # GDInstructionState__sget_NO_PHYSICS_POINTER()) THEN
+                    jgetf_dragId__cGDPhysicsWorld_Entry(l_entry) := GDPhysicsWorld__u_mouse_6__hODDDDD(this, l_layer, jm_physicsPointer_4__hOIZZ__cGDInstructionState(l_state, l_layer, jgetf_dragPointer__cGDPhysicsWorld_Entry(l_entry), TRUE, TRUE), jm_physicsPointer_4__hOIZZ__cGDInstructionState(l_state, l_layer, jgetf_dragPointer__cGDPhysicsWorld_Entry(l_entry), TRUE, FALSE), jgetf_force__cGDPhysicsWorld_Config(l_config), jgetf_frequency__cGDPhysicsWorld_Config(l_config), jgetf_damping__cGDPhysicsWorld_Config(l_config))
+                END
+            END
+            IF (jgetf_dragId__cGDPhysicsWorld_Entry(l_entry) > 0) THEN
+                IF (jm_pointerDown_1__hT__cGDInstructionState(l_state, jgetf_button__cGDPhysicsWorld_Config(l_config)) & jm_physicsHeld_1__hI__cGDInstructionState(l_state, jgetf_dragPointer__cGDPhysicsWorld_Entry(l_entry))) THEN
+                    GDPhysicsWorld__u_target_3__hIDD(this, jgetf_dragId__cGDPhysicsWorld_Entry(l_entry), jm_physicsPointer_4__hOIZZ__cGDInstructionState(l_state, l_layer, jgetf_dragPointer__cGDPhysicsWorld_Entry(l_entry), FALSE, TRUE), jm_physicsPointer_4__hOIZZ__cGDInstructionState(l_state, l_layer, jgetf_dragPointer__cGDPhysicsWorld_Entry(l_entry), FALSE, FALSE))
+                ELSE
+                    GDPhysicsWorld__u_remove_1__hI(this, jgetf_dragId__cGDPhysicsWorld_Entry(l_entry))
+                    jgetf_dragId__cGDPhysicsWorld_Entry(l_entry) := 0
+                END
+            END
+                EXIT
+            END
+        END
+        IF (l_elapsed <= 0) THEN
+            RETURN
+        END
+        IF (this.f_rate = jr_d(0.0D0)) THEN
+            jm_clearForces_0__h__cWorld(this.f_world)
+            RETURN
+        END
+        l_seconds := jr_d2f((((jr_d(Math__s_min_2__hIJ(100, l_elapsed)) * this.f_rate) / jr_d(1000))))
+        jfit_N129481 := jm_iterator_0__h(this.f_contactQueries)
+        jfi_N129481 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N129481) THEN EXIT END
+            l_entry := jm_next_0__h__cIterator(jfit_N129481)
+            jm_begin_1__hO__cGDPhysicsContacts(jgetf_contacts__cGDPhysicsWorld_Entry(l_entry), jgetf_body__cGDPhysicsWorld_Entry(l_entry))
+        END
+        l_steps := Math__s_min_2__hII(60, Math__s_max_2__hII(1, jr_d2i(Math__s_ceil_1__hF((l_seconds * jr_d2f(jr_d(60.0S0)))))))
+        l_frameIndex := 0
+        WHILE (l_frameIndex < l_steps) DO
+            IF (~jm_isEmpty_0__h__cIdentityHashMap(this.f_drives)) THEN
+                jfit_N129740 := jm_iterator_0__h(jm_keySet_0__h__cIdentityHashMap(this.f_drives))
+                jfi_N129740 := 0
+                LOOP
+                    IF ~jm_hasNext_0__h__cIterator(jfit_N129740) THEN EXIT END
+                    l_joint := jm_next_0__h__cIterator(jfit_N129740)
+                    jm_step_2__hOF__cDrive(jm_get_1__hO__cIdentityHashMap(this.f_drives, l_joint), l_joint, (l_seconds / jr_d2f(jr_d(jr_d2f(l_steps)))))
+                END
+            END
+            IF (l_seconds > jr_d2f(jr_d(0.0S0))) THEN
+                this.f_inverseStep := (jr_d2f(jr_d(jr_d2f(l_steps))) / l_seconds)
+            END
+            jm_step_4__hOFII__cGDPhysicsPool(this.f_pool, this.f_world, (l_seconds / jr_d2f(jr_d(jr_d2f(l_steps)))), 8, 4)
+            jfit_N130012 := jm_iterator_0__h(this.f_contactQueries)
+            jfi_N130012 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N130012) THEN EXIT END
+                l_entry := jm_next_0__h__cIterator(jfit_N130012)
+                jm_sample_1__hO__cGDPhysicsContacts(jgetf_contacts__cGDPhysicsWorld_Entry(l_entry), jgetf_body__cGDPhysicsWorld_Entry(l_entry))
+            END
+            l_frameIndex := l_frameIndex + 1
+        END
+        jm_clearForces_0__h__cWorld(this.f_world)
+        jfit_N130200 := jm_iterator_0__h(jm_keySet_0__h__cIdentityHashMap(this.f_bodies))
+        jfi_N130200 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N130200) THEN EXIT END
+            LOOP
+                l_layer := jm_next_0__h__cIterator(jfit_N130200)
+            l_entry := jm_get_1__hO__cIdentityHashMap(this.f_bodies, l_layer)
+            IF ((~jm_isActive_0__h__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry))) OR (jm_getType_0__h__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry)) = BodyType__sget_STATIC())) THEN
+                EXIT
+            END
+            l_anyType := jgetf_gdObject__cGDGameLayer(l_layer)
+            l_position := jm_getPosition_0__h__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry))
+            jgetf_x__cGDPhysicsWorld_Entry(l_entry) := Math__s_round_1__hF(((jgetf_x__cVec2(l_position) * this.f_scale) - (jr_d2f(jr_d(jr_d2f(jgetf_width__cGDObject(l_anyType)))) * 0.5S0)))
+            jgetf_y__cGDPhysicsWorld_Entry(l_entry) := Math__s_round_1__hF(((jgetf_y__cVec2(l_position) * this.f_scale) - (jr_d2f(jr_d(jr_d2f(jgetf_height__cGDObject(l_anyType)))) * 0.5S0)))
+            jgetf_angle__cGDPhysicsWorld_Entry(l_entry) := jr_i16(jr_l2i(Math__s_round_1__hD(jr_drem(Math__s_toDegrees_1__hF(jm_getAngle_0__h__cBody(jgetf_body__cGDPhysicsWorld_Entry(l_entry))), 360.0D0))))
+            jm_setPosition_3__hIII__cGDGameLayer(l_layer, jgetf_x__cGDPhysicsWorld_Entry(l_entry), jgetf_y__cGDPhysicsWorld_Entry(l_entry), jm_getZP_0__h__cGDGameLayer(l_layer))
+            IF (jgetf_angle__cGDPhysicsWorld_Entry(l_entry) # jm_Angle_0__h__cGDObject(l_anyType)) THEN
+                jm_setAngle_2__hIO__cGDObject(l_anyType, jgetf_angle__cGDPhysicsWorld_Entry(l_entry), l_layer)
+            END
+            jm_updateGDObject_1__hJ__cGDGameLayer(l_layer, l_elapsed)
+            jgetf_angle__cGDPhysicsWorld_Entry(l_entry) := jm_Angle_0__h__cGDObject(l_anyType)
+                EXIT
+            END
+        END
+        jfit_N131079 := jm_iterator_0__h(jm_keySet_0__h__cHashMap(this.f_cameraTargets))
+        jfi_N131079 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N131079) THEN EXIT END
+            l_camera := jm_next_0__h__cIterator(jfit_N131079)
+            l_target_j1 := jm_get_1__hT__cHashMap(this.f_cameraTargets, l_camera)
+            IF (jm_containsKey_1__hO__cIdentityHashMap(this.f_bodies, l_target_j1) & (~jm_isDestroyed_0__h__cGDGameLayer(l_target_j1))) THEN
+                l_focus := jgetf_gdObject__cGDGameLayer(l_target_j1)
+                l_util := GDUtil__s_getInstance_0__h()
+                jm_centerWorldView_3__hTII__cGDInstructionState(l_state, l_camera, ((jm_X_0__h__cGDObject(l_focus) + jr_idiv(jgetf_width__cGDObject(l_focus), 2)) - jr_idiv(jm_SceneWindowWidth_0__h__cGDUtil(l_util), 2)), ((jm_Y_0__h__cGDObject(l_focus) + jr_idiv(jgetf_height__cGDObject(l_focus), 2)) - jr_idiv(jm_SceneWindowHeight_0__h__cGDUtil(l_util), 2)))
+            END
+        END
+        jm_clear_0__h__cHashMap(this.f_cameraTargets)
+END m_step_2__pOJ_rV;
+
+(*jclass GDPhysicsWorld_Config extends Object*)
+(*jouter GDPhysicsWorld_Config GDPhysicsWorld static*)
+TYPE
+  GDPhysicsWorld_Config* = POINTER TO RECORD (Object)
+    f_activationName*: Object
+    f_body*: Object
+    f_fixture*: Object
+    f_anchors*: Object
+    f_circle*: BOOLEAN
+    f_width*: LONGREAL
+    f_height*: LONGREAL
+    f_offsetX*: LONGREAL
+    f_offsetY*: LONGREAL
+    f_draggable*: BOOLEAN
+    f_button*: Object
+    f_force*: LONGREAL
+    f_frequency*: LONGREAL
+    f_damping*: LONGREAL
+  END
+VAR
+  GDPhysicsWorld_Config__sinit: BOOLEAN
+PROCEDURE GDPhysicsWorld_Config__clinit*();
+BEGIN
+    IF GDPhysicsWorld_Config__sinit THEN RETURN END
+    GDPhysicsWorld_Config__sinit := TRUE
+    Object__clinit()
+END GDPhysicsWorld_Config__clinit;
+PROCEDURE GDPhysicsWorld_Config__initFields*(this: GDPhysicsWorld_Config);
+BEGIN
+    this.f_activationName := jr_str("")
+    this.f_body := BodyDef__new_0__h()
+    this.f_fixture := FixtureDef__new_0__h()
+    this.f_anchors := HashMap__new_0__h()
+    this.f_button := jr_str("Left")
+END GDPhysicsWorld_Config__initFields;
+PROCEDURE GDPhysicsWorld_Config__init_0__p*(this: GDPhysicsWorld_Config);
+BEGIN
+    Object__init_0__h(this)
+    GDPhysicsWorld_Config__initFields(this)
+END GDPhysicsWorld_Config__init_0__p;
+PROCEDURE GDPhysicsWorld_Config__new_0__p*(): Object;
+  VAR this: GDPhysicsWorld_Config
+BEGIN
+    GDPhysicsWorld_Config__clinit()
+    NEW(this)
+    GDPhysicsWorld_Config__init_0__p(this)
+    RETURN this
+END GDPhysicsWorld_Config__new_0__p;
+
+(*jclass GDPhysicsWorld_Entry extends Object*)
+(*jouter GDPhysicsWorld_Entry GDPhysicsWorld static*)
+TYPE
+  GDPhysicsWorld_Entry* = POINTER TO RECORD (Object)
+    f_body*: Object
+    f_config*: Object
+    f_x*: INT32
+    f_y*: INT32
+    f_angle*: INT32
+    f_seen*: INT32
+    f_dragId*: INT32
+    f_dragPointer*: INT32
+    f_trackingContacts*: BOOLEAN
+    f_contacts*: Object
+  END
+VAR
+  GDPhysicsWorld_Entry__sinit: BOOLEAN
+PROCEDURE GDPhysicsWorld_Entry__clinit*();
+BEGIN
+    IF GDPhysicsWorld_Entry__sinit THEN RETURN END
+    GDPhysicsWorld_Entry__sinit := TRUE
+    Object__clinit()
+END GDPhysicsWorld_Entry__clinit;
+PROCEDURE GDPhysicsWorld_Entry__initFields*(this: GDPhysicsWorld_Entry);
+BEGIN
+    this.f_dragPointer := GDInstructionState__sget_NO_PHYSICS_POINTER()
+    this.f_contacts := GDPhysicsContacts__new_0__h()
+END GDPhysicsWorld_Entry__initFields;
+PROCEDURE GDPhysicsWorld_Entry__init_3__pOOO*(this: GDPhysicsWorld_Entry; l_body_j1: Object; l_config: Object; l_anyType: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDPhysicsWorld_Entry__initFields(this)
+            this.f_body := l_body_j1
+            this.f_config := l_config
+            this.f_x := jm_X_0__h__cGDObject(l_anyType)
+            this.f_y := jm_Y_0__h__cGDObject(l_anyType)
+            this.f_angle := jm_Angle_0__h__cGDObject(l_anyType)
+END GDPhysicsWorld_Entry__init_3__pOOO;
+PROCEDURE GDPhysicsWorld_Entry__new_3__pOOO*(l_body_j1: Object; l_config: Object; l_anyType: Object): Object;
+  VAR this: GDPhysicsWorld_Entry
+BEGIN
+    GDPhysicsWorld_Entry__clinit()
+    NEW(this)
+    GDPhysicsWorld_Entry__init_3__pOOO(this, l_body_j1, l_config, l_anyType)
+    RETURN this
+END GDPhysicsWorld_Entry__new_3__pOOO;
+
+(*jclass Drive extends Object*)
+(*jouter Drive GDPhysicsWorld static*)
+TYPE
+  Drive* = POINTER TO RECORD (Object)
+    f_offset*: Object
+    f_angle*: REAL
+    f_force*: REAL
+    f_torque*: REAL
+    f_correction*: REAL
+  END
+VAR
+  Drive__sinit: BOOLEAN
+PROCEDURE Drive__clinit*();
+BEGIN
+    IF Drive__sinit THEN RETURN END
+    Drive__sinit := TRUE
+    Object__clinit()
+END Drive__clinit;
+PROCEDURE Drive__initFields*(this: Drive);
+BEGIN
+END Drive__initFields;
+PROCEDURE Drive__init_2__pOF*(this: Drive; l_data: Object; l_scale: REAL);
+  PROCEDURE jif_N111691(): REAL;
+  BEGIN
+    IF (jm_length_0__h__cString(jm_p_1__hI__cGDInstruction(l_data, 8)) = 0) THEN RETURN 0.3S0 ELSE RETURN jr_d2f(Math__s_max_2__hID(0, Math__s_min_2__hID(1, jm_n_1__hI__cGDInstruction(l_data, 8)))) END
+  END jif_N111691;
+BEGIN
+    Object__init_0__h(this)
+    Drive__initFields(this)
+            this.f_offset := Vec2__s_of_2__hFF((jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 3)) / l_scale), (jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 4)) / l_scale))
+            this.f_angle := jr_d2f(Math__s_toRadians_1__hD(jm_n_1__hI__cGDInstruction(l_data, 5)))
+            this.f_force := jr_d2f(Math__s_max_2__hID(0, jm_n_1__hI__cGDInstruction(l_data, 6)))
+            this.f_torque := jr_d2f(Math__s_max_2__hID(0, jm_n_1__hI__cGDInstruction(l_data, 7)))
+            this.f_correction := jif_N111691()
+END Drive__init_2__pOF;
+PROCEDURE Drive__new_2__pOF*(l_data: Object; l_scale: REAL): Object;
+  VAR this: Drive
+BEGIN
+    Drive__clinit()
+    NEW(this)
+    Drive__init_2__pOF(this, l_data, l_scale)
+    RETURN this
+END Drive__new_2__pOF;
+(*jparams Drive__m_step_2__pOF_rV Joint,_*)
+PROCEDURE (this: Drive) m_step_2__pOF_rV*(l_joint: Object; l_dt: REAL);
+  VAR
+    l_a: Object
+    l_b: Object
+    l_target: Object
+    l_error: Object
+    l_desired: Object
+    l_speed: REAL
+    l_arm: REAL
+    l_inverse: REAL
+    l_impulse: Object
+    l_angularInverse: REAL
+    l_delta: REAL
+    l_required: REAL
+    l_impulse_j1: REAL
+BEGIN
+            l_a := jm_getBodyA_0__h__cJoint(l_joint)
+            l_b := jm_getBodyB_0__h__cJoint(l_joint)
+            l_target := jm_getWorldPoint_1__hO__cBody(l_a, this.f_offset)
+            l_error := jm_sub_1__hO__cVec2(l_target, jm_getPosition_0__h__cBody(l_b))
+            l_desired := jm_subLocal_1__hO__cVec2(jm_addLocal_1__hO__cVec2(jm_mulLocal_1__hF__cVec2(l_error, (this.f_correction / l_dt)), jm_getLinearVelocityFromWorldPoint_1__hO__cBody(l_a, l_target)), jm_getLinearVelocity_0__h__cBody(l_b))
+            l_speed := jm_normalize_0__h__cVec2(l_desired)
+            l_arm := Vec2__s_cross_2__hOO(jm_sub_1__hO__cVec2(l_target, jm_getWorldCenter_0__h__cBody(l_a)), l_desired)
+            l_inverse := ((jgetf_m_invMass__cBody(l_a) + jgetf_m_invMass__cBody(l_b)) + ((l_arm * l_arm) * jgetf_m_invI__cBody(l_a)))
+            IF ((l_inverse > jr_d2f(jr_d(0.0S0))) & (l_speed > jr_d2f(jr_d(0.0S0)))) THEN
+                l_impulse := jm_mulLocal_1__hF__cVec2(l_desired, Math__s_min_2__hFF((this.f_force * l_dt), (l_speed / l_inverse)))
+                jm_applyLinearImpulse_2__hOO__cBody(l_b, l_impulse, jm_getWorldCenter_0__h__cBody(l_b))
+                jm_applyLinearImpulse_2__hOO__cBody(l_a, jm_negate_0__h__cVec2(l_impulse), l_target)
+            END
+            l_angularInverse := (jgetf_m_invI__cBody(l_a) + jgetf_m_invI__cBody(l_b))
+            IF (l_angularInverse > jr_d2f(jr_d(0.0S0))) THEN
+                l_delta := ((jm_getAngle_0__h__cBody(l_a) + this.f_angle) - jm_getAngle_0__h__cBody(l_b))
+                l_required := ((((((l_delta * this.f_correction) / l_dt) + jm_getAngularVelocity_0__h__cBody(l_a)) - jm_getAngularVelocity_0__h__cBody(l_b))) / l_angularInverse)
+                l_impulse_j1 := Math__s_max_2__hFF(((-this.f_torque) * l_dt), Math__s_min_2__hFF((this.f_torque * l_dt), l_required))
+                jm_applyAngularImpulse_1__hF__cBody(l_b, l_impulse_j1)
+                jm_applyAngularImpulse_1__hF__cBody(l_a, (-l_impulse_j1))
+            END
+END m_step_2__pOF_rV;
+

@@ -1,0 +1,151 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDProject extends Object*)
+TYPE
+  GDProject* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_LOAD*: Object
+    f_OBJECTS*: Object
+    f_VARIABLES*: Object
+    f_LAYOUTS*: Object
+    f_EXTERNAL_LAYOUT*: Object
+    f_gdIde*: Object
+    f_packageName*: Object
+    f_name*: Object
+    f_version*: Object
+    f_gameResolutionSize*: Object
+    f_maxFPS*: INT32
+    f_minFPS*: INT32
+    f_verticalSyncActivatedByDefault*: BOOLEAN
+    f_scaleMode*: Object
+    f_adaptGameResolutionAtRuntime*: BOOLEAN
+    f_sizeOnStartupMode*: Object
+    f_projectUuid*: Object
+    f_resourcesManager*: Object
+    f_objectList*: Object
+    f_variableList*: Object
+    f_layoutList*: Object
+    f_externalLayoutList*: Object
+  END
+VAR
+  GDProject__sinit: BOOLEAN
+PROCEDURE GDProject__clinit*();
+BEGIN
+    IF GDProject__sinit THEN RETURN END
+    GDProject__sinit := TRUE
+    Object__clinit()
+END GDProject__clinit;
+PROCEDURE GDProject__initFields*(this: GDProject);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_LOAD := jr_str("load")
+    this.f_OBJECTS := jr_str("GDObjects: ")
+    this.f_VARIABLES := jr_str("GDVariables: ")
+    this.f_LAYOUTS := jr_str("GDLayouts: ")
+    this.f_EXTERNAL_LAYOUT := jr_str("GDExternalLayouts: ")
+    this.f_gdIde := GDIde__new_0__h()
+    this.f_packageName := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_name := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_version := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_gameResolutionSize := RectangleFactory__sget_SINGLETON()
+    this.f_scaleMode := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_sizeOnStartupMode := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_projectUuid := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_resourcesManager := GDResourcesManager__sget_NULL_GDRESOURCEMANAGER()
+    this.f_objectList := BasicArrayListD__new_0__h()
+    this.f_variableList := BasicArrayListD__new_0__h()
+    this.f_layoutList := BasicArrayListD__new_0__h()
+    this.f_externalLayoutList := BasicArrayListD__new_0__h()
+END GDProject__initFields;
+PROCEDURE GDProject__init_0__p*(this: GDProject);
+BEGIN
+    Object__init_0__h(this)
+    GDProject__initFields(this)
+END GDProject__init_0__p;
+PROCEDURE GDProject__new_0__p*(): Object;
+  VAR this: GDProject
+BEGIN
+    GDProject__clinit()
+    NEW(this)
+    GDProject__init_0__p(this)
+    RETURN this
+END GDProject__new_0__p;
+(*jparams GDProject__m_load_1__pO_rV JSONObject*)
+PROCEDURE (this: GDProject) m_load_1__pO_rV*(l_gameAsConfiguration: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_properties: Object
+    l_width: INT32
+    l_height: INT32
+    l_resourceJSONObject: Object
+    l_objectFactory: Object
+    l_objectJSONArray: Object
+    l_size: INT32
+    l_objectJSONObject: Object
+    l_index: INT32
+    l_variableJSONArray: Object
+    l_layoutsJSONArray: Object
+    l_externalLayoutsJSONArray: Object
+  PROCEDURE jif_N71455(): Object;
+  BEGIN
+    IF jm_has_1__hT__cJSONObject(l_properties, jgetf_PROJECT_UUID__cGDProjectStrings(l_gdProjectStrings)) THEN RETURN jm_getString_1__hT__cJSONObject(l_properties, jgetf_PROJECT_UUID__cGDProjectStrings(l_gdProjectStrings)) ELSE RETURN jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()) END
+  END jif_N71455;
+BEGIN
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        jm_load_1__hO__cGDIde(this.f_gdIde, l_gameAsConfiguration)
+        l_properties := jm_getJSONObject_1__hT__cJSONObject(l_gameAsConfiguration, jgetf_PROPERTIES__cGDProjectStrings(l_gdProjectStrings))
+        this.f_packageName := jm_getString_1__hT__cJSONObject(l_properties, jgetf_PACKAGE_NAME__cGDProjectStrings(l_gdProjectStrings))
+        this.f_name := jm_getString_1__hT__cJSONObject(l_properties, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+        this.f_version := jm_getString_1__hT__cJSONObject(l_properties, jgetf_VERSION__cGDProjectStrings(l_gdProjectStrings))
+        l_width := jm_getInt_1__hT__cJSONObject(l_properties, jgetf_WINDOW_WIDTH__cGDProjectStrings(l_gdProjectStrings))
+        l_height := jm_getInt_1__hT__cJSONObject(l_properties, jgetf_WINDOW_HEIGHT__cGDProjectStrings(l_gdProjectStrings))
+        this.f_gameResolutionSize := Rectangle__new_3__hOII(jgetf_ZERO_ZERO__cPointFactory(PointFactory__s_getInstance_0__h()), l_width, l_height)
+        this.f_maxFPS := jm_getInt_1__hT__cJSONObject(l_properties, jgetf_MAX_FPS__cGDProjectStrings(l_gdProjectStrings))
+        this.f_minFPS := jm_getInt_1__hT__cJSONObject(l_properties, jgetf_MIN_FPS__cGDProjectStrings(l_gdProjectStrings))
+        this.f_verticalSyncActivatedByDefault := jm_getBoolean_1__hT__cJSONObject(l_properties, jgetf_VERTICAL_SYNC__cGDProjectStrings(l_gdProjectStrings))
+        this.f_scaleMode := jm_getString_1__hT__cJSONObject(l_properties, jgetf_SCALE_MODE__cGDProjectStrings(l_gdProjectStrings))
+        this.f_adaptGameResolutionAtRuntime := (jm_has_1__hT__cJSONObject(l_properties, jgetf_ADAPT_GAME_RESOLUTION_AT_RUNTIME__cGDProjectStrings(l_gdProjectStrings)) & jm_getBoolean_1__hT__cJSONObject(l_properties, jgetf_ADAPT_GAME_RESOLUTION_AT_RUNTIME__cGDProjectStrings(l_gdProjectStrings)))
+        this.f_sizeOnStartupMode := jm_getString_1__hT__cJSONObject(l_properties, jgetf_SIZE_ON_STARTUP_MODE__cGDProjectStrings(l_gdProjectStrings))
+        this.f_projectUuid := jif_N71455()
+        l_resourceJSONObject := jm_getJSONObject_1__hT__cJSONObject(l_gameAsConfiguration, jgetf_RESOURCES__cGDProjectStrings(l_gdProjectStrings))
+        this.f_resourcesManager := GDResourcesManager__new_1__hO(l_resourceJSONObject)
+        l_objectFactory := GDObjectFactory__s_getInstance_0__h()
+        l_objectJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_gameAsConfiguration, jgetf_OBJECTS__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_objectJSONArray)
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_objectJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_objectJSONArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_objectList, jm_create_1__hO__cGDObjectFactory(l_objectFactory, l_objectJSONObject))
+            l_index := l_index + 1
+        END
+        jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jr_concat(this.f_OBJECTS, jr_strI(jm_size_0__h__cBasicArrayList(this.f_objectList))), this, this.f_LOAD)
+        l_variableJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_gameAsConfiguration, jgetf_VARIABLES__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_variableJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_add_1__hO__cBasicArrayList(this.f_variableList, GDVariable__new_1__hO(jm_getJSONObject_1__hI__cJSONArray(l_variableJSONArray, l_index)))
+            l_index := l_index + 1
+        END
+        jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jr_concat(this.f_VARIABLES, jr_strI(jm_size_0__h__cBasicArrayList(this.f_variableList))), this, this.f_LOAD)
+        l_layoutsJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_gameAsConfiguration, jgetf_LAYOUTS__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_layoutsJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_objectJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_layoutsJSONArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_layoutList, GDLayout__new_1__hO(l_objectJSONObject))
+            l_index := l_index + 1
+        END
+        jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jr_concat(this.f_LAYOUTS, jr_strI(jm_size_0__h__cBasicArrayList(this.f_layoutList))), this, this.f_LOAD)
+        l_externalLayoutsJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_gameAsConfiguration, jgetf_EXTERNAL_LAYOUTS__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_externalLayoutsJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_objectJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_externalLayoutsJSONArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_externalLayoutList, GDExternalLayout__new_1__hO(l_objectJSONObject))
+            l_index := l_index + 1
+        END
+        jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jr_concat(this.f_EXTERNAL_LAYOUT, jr_strI(jm_size_0__h__cBasicArrayList(this.f_externalLayoutList))), this, this.f_LOAD)
+END m_load_1__pO_rV;
+

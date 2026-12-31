@@ -22,6 +22,17 @@ pub struct GDPanelControls {
     pub values: Option<Rc<RefCell<WeakHashMap<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, Option<Rc<RefCell<Range>>>>>>>,
     pub pending: Option<Rc<RefCell<WeakHashMap<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, Option<f64>>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDPanelControls
+impl crate::java::lang::JavaCycles::JavaTrace for GDPanelControls {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.values, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.pending, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.values);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.pending);
+    }
+}
 
 
 impl GDPanelControls {
@@ -41,7 +52,7 @@ impl GDPanelControls {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -106,6 +117,13 @@ pub struct Range {
     pub value: f64,
     pub percent: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Range
+impl crate::java::lang::JavaCycles::JavaTrace for Range {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Range {
@@ -130,7 +148,7 @@ impl Range {
         }
 
         pub fn new(mut min: f64, mut max: f64, mut step: f64) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(min, max, step))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(min, max, step))))
         }
         
 

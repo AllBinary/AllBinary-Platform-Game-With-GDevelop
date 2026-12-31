@@ -1,0 +1,190 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDInstanceSelection extends Object*)
+TYPE
+  GDInstanceSelection* = POINTER TO RECORD (Object)
+    f_members*: Object
+  END
+VAR
+  GDInstanceSelection__sinit: BOOLEAN
+PROCEDURE GDInstanceSelection__clinit*();
+BEGIN
+    IF GDInstanceSelection__sinit THEN RETURN END
+    GDInstanceSelection__sinit := TRUE
+    Object__clinit()
+END GDInstanceSelection__clinit;
+PROCEDURE GDInstanceSelection__initFields*(this: GDInstanceSelection);
+BEGIN
+    this.f_members := IdentityHashMap__new_0__h()
+END GDInstanceSelection__initFields;
+PROCEDURE GDInstanceSelection__init_0__p*(this: GDInstanceSelection);
+BEGIN
+    Object__init_0__h(this)
+    GDInstanceSelection__initFields(this)
+END GDInstanceSelection__init_0__p;
+PROCEDURE GDInstanceSelection__new_0__p*(): Object;
+  VAR this: GDInstanceSelection
+BEGIN
+    GDInstanceSelection__clinit()
+    NEW(this)
+    GDInstanceSelection__init_0__p(this)
+    RETURN this
+END GDInstanceSelection__new_0__p;
+PROCEDURE (this: GDInstanceSelection) m_reset_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cIdentityHashMap(this.f_members)
+END m_reset_0__p_rV;
+(*jparams GDInstanceSelection__m_include_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDInstanceSelection) m_include_1__pO_rV*(l_layer: Object);
+BEGIN
+        jm_put_2__hOU__cIdentityHashMap(this.f_members, l_layer, Boolean__s_valueOf_1__hZ(TRUE))
+END m_include_1__pO_rV;
+(*jparams GDInstanceSelection__m_includes_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDInstanceSelection) m_includes_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN jm_equals_1__hU(TRUE, jm_get_1__hO__cIdentityHashMap(this.f_members, l_layer))
+    RETURN FALSE
+END m_includes_1__pO_rZ;
+(*jparams GDInstanceSelection__m_consider_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDInstanceSelection) m_consider_1__pO_rV*(l_layer: Object);
+BEGIN
+        IF (~jm_containsKey_1__hO__cIdentityHashMap(this.f_members, l_layer)) THEN
+            jm_put_2__hOU__cIdentityHashMap(this.f_members, l_layer, Boolean__s_valueOf_1__hZ(FALSE))
+        END
+END m_consider_1__pO_rV;
+(*jparams GDInstanceSelection__m_restrict_1__pO_rV ArrayList*)
+PROCEDURE (this: GDInstanceSelection) m_restrict_1__pO_rV*(l_layers: Object);
+  VAR
+    l_layer: Object
+    l_i: INT32
+BEGIN
+        l_i := (jm_size_0__h__cArrayList(l_layers) - 1)
+        WHILE (l_i >= 0) DO
+            l_layer := jm_get_1__hI__cArrayList(l_layers, l_i)
+            IF jm_equals_1__hU(FALSE, jm_get_1__hO__cIdentityHashMap(this.f_members, l_layer)) THEN
+                jm_remove_1__hI__cArrayList(l_layers, l_i)
+            END
+            l_i := l_i - 1
+        END
+END m_restrict_1__pO_rV;
+(*jparams GDInstanceSelection__m_choose_2__pOO_rZ ArrayList,Random*)
+PROCEDURE (this: GDInstanceSelection) m_choose_2__pOO_rZ*(l_layers: Object; l_random: Object): BOOLEAN;
+  VAR
+    l_live: INT32
+    l_layer: Object
+    l_index: INT32
+    jfi_N85344: INT32
+    jfit_N85344: Object
+    jfi_N85554: INT32
+    jfit_N85554: Object
+BEGIN
+        l_live := 0
+        jfit_N85344 := jm_iterator_0__h(l_layers)
+        jfi_N85344 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N85344) THEN EXIT END
+            l_layer := jm_next_0__h__cIterator(jfit_N85344)
+            GDInstanceSelection__u_consider_1__hO(this, l_layer)
+            IF (~jm_isDestroyed_0__h__cGDGameLayer(l_layer)) THEN
+                l_live := l_live + 1
+            END
+        END
+        IF (l_live = 0) THEN
+            RETURN FALSE
+        END
+        l_index := jm_nextInt_1__hI__cRandom(l_random, l_live)
+        jfit_N85554 := jm_iterator_0__h(l_layers)
+        jfi_N85554 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N85554) THEN EXIT END
+            l_layer := jm_next_0__h__cIterator(jfit_N85554)
+            IF ((~jm_isDestroyed_0__h__cGDGameLayer(l_layer)) & (jr_postdecI(l_index) = 0)) THEN
+                GDInstanceSelection__u_include_1__hO(this, l_layer)
+                RETURN TRUE
+            END
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_choose_2__pOO_rZ;
+(*jparams GDInstanceSelection__m_facing_4__pOODZ_rZ ArrayList,ArrayList,_,_*)
+PROCEDURE (this: GDInstanceSelection) m_facing_4__pOODZ_rZ*(l_subjects: Object; l_targets: Object; l_tolerance: LONGREAL; l_inverted: BOOLEAN): BOOLEAN;
+  VAR
+    l_matched: BOOLEAN
+    l_layer: Object
+    l_subject: Object
+    l_x: LONGREAL
+    l_y: LONGREAL
+    l_any: BOOLEAN
+    l_target: Object
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_angle: LONGREAL
+    l_delta: LONGREAL
+    l_second: Object
+    l_first: Object
+    jfi_N85844: INT32
+    jfit_N85844: Object
+    jfi_N85922: INT32
+    jfit_N85922: Object
+    jfi_N86215: INT32
+    jfit_N86215: Object
+BEGIN
+        l_matched := FALSE
+        IF (~l_inverted) THEN
+            jfit_N85844 := jm_iterator_0__h(l_targets)
+            jfi_N85844 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N85844) THEN EXIT END
+                l_layer := jm_next_0__h__cIterator(jfit_N85844)
+                GDInstanceSelection__u_consider_1__hO(this, l_layer)
+            END
+        END
+        jfit_N85922 := jm_iterator_0__h(l_subjects)
+        jfi_N85922 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N85922) THEN EXIT END
+            LOOP
+                l_first := jm_next_0__h__cIterator(jfit_N85922)
+            GDInstanceSelection__u_consider_1__hO(this, l_first)
+            IF jm_isDestroyed_0__h__cGDGameLayer(l_first) THEN
+                EXIT
+            END
+            l_subject := jgetf_gdObject__cGDGameLayer(l_first)
+            l_x := (jr_d(jr_d(jm_X_0__h__cGDObject(l_subject))) + (jr_d(jr_d(jgetf_width__cGDObject(l_subject))) * 0.5D0))
+            l_y := (jr_d(jr_d(jm_Y_0__h__cGDObject(l_subject))) + (jr_d(jr_d(jgetf_height__cGDObject(l_subject))) * 0.5D0))
+            l_any := FALSE
+            jfit_N86215 := jm_iterator_0__h(l_targets)
+            jfi_N86215 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N86215) THEN EXIT END
+                LOOP
+                    l_second := jm_next_0__h__cIterator(jfit_N86215)
+                IF ((l_first = l_second) OR jm_isDestroyed_0__h__cGDGameLayer(l_second)) THEN
+                    EXIT
+                END
+                l_target := jgetf_gdObject__cGDGameLayer(l_second)
+                l_dx := ((jr_d(jr_d(jm_X_0__h__cGDObject(l_target))) + (jr_d(jr_d(jgetf_width__cGDObject(l_target))) * 0.5D0)) - l_x)
+                l_dy := ((jr_d(jr_d(jm_Y_0__h__cGDObject(l_target))) + (jr_d(jr_d(jgetf_height__cGDObject(l_target))) * 0.5D0)) - l_y)
+                l_angle := Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD(l_dy, l_dx))
+                l_delta := Math__s_IEEEremainder_2__hDD((jr_d(jr_d(jm_Angle_0__h__cGDObject(l_subject))) - l_angle), 360.0D0)
+                IF (Math__s_abs_1__hD(l_delta) <= (l_tolerance * 0.5D0)) THEN
+                    l_any := TRUE
+                    IF (~l_inverted) THEN
+                        GDInstanceSelection__u_include_1__hO(this, l_second)
+                    END
+                END
+                    EXIT
+                END
+            END
+            IF (l_any # l_inverted) THEN
+                GDInstanceSelection__u_include_1__hO(this, l_first)
+                l_matched := TRUE
+            END
+                EXIT
+            END
+        END
+        RETURN l_matched
+    RETURN FALSE
+END m_facing_4__pOODZ_rZ;
+

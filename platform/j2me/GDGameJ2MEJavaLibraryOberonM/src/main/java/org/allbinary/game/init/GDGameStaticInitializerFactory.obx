@@ -1,0 +1,41 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.init*)
+
+(*jclass GDGameStaticInitializerFactory extends BasicBuildGameInitializerFactory*)
+TYPE
+  GDGameStaticInitializerFactory* = POINTER TO RECORD (BasicBuildGameInitializerFactory)
+  END
+VAR
+  GDGameStaticInitializerFactory__sinit: BOOLEAN
+  GDGameStaticInitializerFactory__sv_STATIC*: Object
+PROCEDURE GDGameStaticInitializerFactory__sget_STATIC*(): Object; BEGIN GDGameStaticInitializerFactory__clinit(); RETURN GDGameStaticInitializerFactory__sv_STATIC END GDGameStaticInitializerFactory__sget_STATIC;
+PROCEDURE GDGameStaticInitializerFactory__sset_STATIC*(v: Object): Object; BEGIN GDGameStaticInitializerFactory__clinit(); GDGameStaticInitializerFactory__sv_STATIC := v; RETURN v END GDGameStaticInitializerFactory__sset_STATIC;
+PROCEDURE GDGameStaticInitializerFactory__clinit*();
+BEGIN
+    IF GDGameStaticInitializerFactory__sinit THEN RETURN END
+    GDGameStaticInitializerFactory__sinit := TRUE
+    BasicBuildGameInitializerFactory__clinit()
+    GDGameStaticInitializerFactory__sv_STATIC := J2MEGDGameStaticInitializer__new_2__hAOI(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_newObjArray(4), 0, GDGameJ2MEEarlyResourceInitialization__new_0__h()), 1, GDGameResourceInitialization__new_0__h()), 2, GDGameJ2MEAnimationInterfaceFactoryEarlyResourceInitialization__new_0__h()), 3, GDGameJ2MEAnimationInterfaceFactoryResourceInitialization__new_0__h()), 15)
+END GDGameStaticInitializerFactory__clinit;
+PROCEDURE GDGameStaticInitializerFactory__initFields*(this: GDGameStaticInitializerFactory);
+BEGIN
+END GDGameStaticInitializerFactory__initFields;
+PROCEDURE GDGameStaticInitializerFactory__init_0__p*(this: GDGameStaticInitializerFactory);
+BEGIN
+    BasicBuildGameInitializerFactory__init_0__h(this)
+    GDGameStaticInitializerFactory__initFields(this)
+END GDGameStaticInitializerFactory__init_0__p;
+PROCEDURE GDGameStaticInitializerFactory__new_0__p*(): Object;
+  VAR this: GDGameStaticInitializerFactory
+BEGIN
+    GDGameStaticInitializerFactory__clinit()
+    NEW(this)
+    GDGameStaticInitializerFactory__init_0__p(this)
+    RETURN this
+END GDGameStaticInitializerFactory__new_0__p;
+PROCEDURE (this: GDGameStaticInitializerFactory) m_getInstance_0__p_rO*(): Object;
+BEGIN
+        RETURN GDGameStaticInitializerFactory__sget_STATIC()
+    RETURN NIL
+END m_getInstance_0__p_rO;
+

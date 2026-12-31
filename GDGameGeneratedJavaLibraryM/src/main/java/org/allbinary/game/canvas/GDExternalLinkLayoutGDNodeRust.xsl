@@ -498,6 +498,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0Game0External
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
@@ -977,6 +978,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0Game1External
     fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
 }
+
 
 
 </xsl:text>

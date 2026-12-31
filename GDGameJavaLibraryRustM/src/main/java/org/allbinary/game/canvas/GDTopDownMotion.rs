@@ -24,6 +24,17 @@ pub struct GDTopDownMotion {
     pub motions: Option<Rc<RefCell<WeakHashMap<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, Option<Rc<RefCell<Motion>>>>>>>,
     pub bounds: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDTopDownMotion
+impl crate::java::lang::JavaCycles::JavaTrace for GDTopDownMotion {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.motions, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.bounds, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.motions);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.bounds);
+    }
+}
 
 
 impl GDTopDownMotion {
@@ -43,7 +54,7 @@ impl GDTopDownMotion {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -89,7 +100,7 @@ impl GDTopDownMotion {
             return 0.0;
         }
         let mut speed: f64 = (if deceleration > 0.0 { (limit).min(((2.0 * deceleration * (((distance.clone()).abs()) as f64)) as f64).sqrt()) } else { limit.clone() });
-        return (((speed).min((((distance.clone()).abs()) as f64) / dt), distance.clone()) as f64).copySign();
+        return (((speed).min((((distance.clone()).abs()) as f64) / dt)) as f64).copysign((distance) as f64);
     }
     
 
@@ -100,7 +111,7 @@ impl GDTopDownMotion {
             return;
         }
         let mut degrees: f64 = ((((({ let java_field = jcall!(body).vy.clone(); java_field })) as f64).atan2((({ let java_field = jcall!(body).vx.clone(); java_field })) as f64)) as f64).to_degrees() - offset;
-        let mut heading: i32 = ((((((degrees * ((directions) as f64) / 360.0) as f64).round() as i64) as i32), directions.clone()) as f64).floorMod();
+        let mut heading: i32 = { let x = (((((degrees * ((directions) as f64) / 360.0) as f64).round() as i64) as i32)) as i32; let y = (directions) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; (if adjust { r + y } else { r }) };
         let mut animation: String = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).getAnimation(format!("{}{}", prefix, heading));
         if { let java_arguments = (animation.clone(),); crate::org::allbinary::game::layout::GDObject::GDObjectDyn::setAnimation(jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })), java_arguments.0) } {
             jcall!(layer).resetAnimation();
@@ -173,7 +184,7 @@ impl GDTopDownMotion {
         }
         let mut body: Option<Rc<RefCell<Motion>>> = self.motion(layer.clone());
         let mut delta: f64 = ((((({ let java_field = jcall!(body).vy.clone(); java_field })) as f64).atan2((({ let java_field = jcall!(body).vx.clone(); java_field })) as f64)) as f64).to_degrees() - center;
-        return (((delta.clone(), 360.0) as f64).IEEEremainder()).abs() <= tolerance;
+        return ({ let x = (delta) as f64; let d = ((360.0) as f64).abs(); let r = x % d; let other = d - r.abs(); if r.abs() > other || (r.abs() == other && (x % (2.0*d)).abs() >= d) { r - d.copysign(r) } else { r } }).abs() <= tolerance;
     }
     
 
@@ -237,7 +248,7 @@ impl GDTopDownMotion {
         let mut surfaces: Vec<i32> = ({ let java_field = jcall!(obstacle).as_GDGameLayer_mut().tileSurfaces.clone(); java_field }).clone();
         if !crate::java::lang::Object::java_array_same(&surfaces, &crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer_NO_TILE_SURFACES.with(Clone::clone)) {
             for i in (0..(surfaces.len() as i32)).step_by((4) as usize) {
-                { let java_arguments = (layer.clone(), body.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(obstacle)) } + surfaces[(i) as usize]; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(obstacle)) } + surfaces[(i + 1) as usize]; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(obstacle)) } + surfaces[(i + 2) as usize]; java_argument }, { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(obstacle)) } + surfaces[(i + 3) as usize],); self.separateRectangle(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
+                { let java_arguments = (layer.clone(), body.clone(), { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(obstacle)) }) + surfaces[(i) as usize]; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(obstacle)) }) + surfaces[(i + 1) as usize]; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(obstacle)) }) + surfaces[(i + 2) as usize]; java_argument }, ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(obstacle)) }) + surfaces[(i + 3) as usize],); self.separateRectangle(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
             }
             return;
         }
@@ -248,11 +259,11 @@ impl GDTopDownMotion {
                 let java_iterator = jcall!(java_iterable).iterator();
                 while jcall!(java_iterator).hasNext() {
                     let mut rectangle: Vec<i32> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-                { let java_arguments = (layer.clone(), body.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(obstacle)) } + rectangle[(0) as usize]; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(obstacle)) } + rectangle[(1) as usize]; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(obstacle)) } + rectangle[(2) as usize]; java_argument }, { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(obstacle)) } + rectangle[(3) as usize],); self.separateRectangle(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
+                { let java_arguments = (layer.clone(), body.clone(), { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(obstacle)) }) + rectangle[(0) as usize]; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(obstacle)) }) + rectangle[(1) as usize]; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(obstacle)) }) + rectangle[(2) as usize]; java_argument }, ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(obstacle)) }) + rectangle[(3) as usize],); self.separateRectangle(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
                 }
             }
         } else {
-            { let java_arguments = (layer.clone(), body.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(obstacle)) }; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(obstacle)) }; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(obstacle)) } + ({ let java_field = jcall!(({ let java_field = jcall!(obstacle).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().width.clone(); java_field }); java_argument }, { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(obstacle)) } + ({ let java_field = jcall!(({ let java_field = jcall!(obstacle).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().height.clone(); java_field }),); self.separateRectangle(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
+            { let java_arguments = (layer.clone(), body.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(obstacle)) }; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(obstacle)) }; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(obstacle)) }) + ({ let java_field = jcall!(({ let java_field = jcall!(obstacle).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().width.clone(); java_field }); java_argument }, ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(obstacle)) }) + ({ let java_field = jcall!(({ let java_field = jcall!(obstacle).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().height.clone(); java_field }),); self.separateRectangle(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
         }
     }
     
@@ -264,7 +275,7 @@ impl GDTopDownMotion {
         let mut shapes: Vec<Vec<i32>> = jcall!(self.bounds).get(crate::java_into_object(key.clone()));
         if !shapes.is_empty() {
             for mut shape in (shapes).clone() {
-                { let java_arguments = (layer.clone(), body.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) } + shape[(2) as usize] - minX; java_argument }, { let java_argument = maxX - { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) } - shape[(0) as usize]; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) } + shape[(3) as usize] - minY; java_argument }, maxY - { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) } - shape[(1) as usize],); self.resolveOverlap(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
+                { let java_arguments = (layer.clone(), body.clone(), { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) }) + shape[(2) as usize] - minX; java_argument }, { let java_argument = maxX - { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) } - shape[(0) as usize]; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) }) + shape[(3) as usize] - minY; java_argument }, maxY - { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) } - shape[(1) as usize],); self.resolveOverlap(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
             }
         } else {
             { let java_arguments = (layer.clone(), body.clone(), x + ({ let java_field = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().width.clone(); java_field }) - minX, maxX - x, y + ({ let java_field = jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).as_GDObject_mut().height.clone(); java_field }) - minY, maxY - y,); self.resolveOverlap(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5) };
@@ -305,9 +316,9 @@ impl GDTopDownMotion {
 
     pub fn configure(&mut self, mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut speed: bool, mut value: f64) {
         if speed {
-            jcall!(self.motion(layer.clone())).speedSetting = (0).max(value);
+            jcall!(self.motion(layer.clone())).speedSetting = ((0) as f64).max((value) as f64);
         } else {
-            jcall!(self.motion(layer.clone())).decelerationSetting = (0).max(value);
+            jcall!(self.motion(layer.clone())).decelerationSetting = ((0) as f64).max((value) as f64);
         }
     }
     
@@ -318,7 +329,7 @@ impl GDTopDownMotion {
         let mut speed: f64 = (if ({ let java_field = jcall!(body).speedSetting.clone(); java_field }) < 0.0 { defaultSpeed.clone() } else { ({ let java_field = jcall!(body).speedSetting.clone(); java_field }).clone() });
         let mut defaults: bool = (if ({ let java_field = jcall!(body).defaultControls.clone(); java_field }) < 0 { initialControls.clone() } else { ({ let java_field = jcall!(body).defaultControls.clone(); java_field }) == 1 });
         let mut deceleration: f64 = (if ({ let java_field = jcall!(body).decelerationSetting.clone(); java_field }) < 0.0 { defaultDeceleration.clone() } else { ({ let java_field = jcall!(body).decelerationSetting.clone(); java_field }).clone() });
-        let mut dt: f64 = (((0).max(elapsed)) as f64) * 0.001;
+        let mut dt: f64 = ((((0) as i64).max((elapsed) as i64)) as f64) * 0.001;
         let mut keys: i32 = ({ let java_field = jcall!(body).controls.clone(); java_field }).clone();
         jcall!(body).controls = 0;
         let mut x: i32 = ({ let java_value = ((if (keys & 2) != 0 || defaults && jcall!(state).held(String::from("Right")) { 1 } else { 0 })); java_value }) - ((if (keys & 1) != 0 || defaults && jcall!(state).held(String::from("Left")) { 1 } else { 0 }));
@@ -338,7 +349,7 @@ impl GDTopDownMotion {
         let mut heading: f64 = ({ let java_value = ((y) as f64).atan2((x) as f64); java_value }) + ((movementOffset.clone()) as f64).to_radians();
         let mut goalX: f64 = (if active { speed * ((heading.clone()) as f64).cos() } else { ((0) as f64) });
         let mut goalY: f64 = (if active { speed * ((heading.clone()) as f64).sin() } else { ((0) as f64) });
-        let mut difference: f64 = ((goalX - ({ let java_field = jcall!(body).vx.clone(); java_field }), goalY - ({ let java_field = jcall!(body).vy.clone(); java_field })) as f64).hypot();
+        let mut difference: f64 = ((goalX - ({ let java_field = jcall!(body).vx.clone(); java_field })) as f64).hypot((goalY - ({ let java_field = jcall!(body).vy.clone(); java_field })) as f64);
         let mut limit: f64 = dt * ((if active { acceleration.clone() } else { deceleration.clone() }));
         if difference <= limit {
             jcall!(body).vx = goalX.clone();
@@ -377,7 +388,7 @@ impl GDTopDownMotion {
         jcall!(body).remainderX -= ((dx) as f64).clone();
         jcall!(body).remainderY -= ((dy) as f64).clone();
         if rotate {
-            let mut diff: f64 = ((({ let java_value = ((((({ let java_field = jcall!(body).vy.clone(); java_field })) as f64).atan2((({ let java_field = jcall!(body).vx.clone(); java_field })) as f64)) as f64).to_degrees() + offset; java_value }) - ((jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).Angle()) as f64), 360) as f64).IEEEremainder();
+            let mut diff: f64 = { let x = (({ let java_value = ((((({ let java_field = jcall!(body).vy.clone(); java_field })) as f64).atan2((({ let java_field = jcall!(body).vx.clone(); java_field })) as f64)) as f64).to_degrees() + offset; java_value }) - ((jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).Angle()) as f64)) as f64; let d = ((360) as f64).abs(); let r = x % d; let other = d - r.abs(); if r.abs() > other || (r.abs() == other && (x % (2.0*d)).abs() >= d) { r - d.copysign(r) } else { r } };
             jcall!(body).remainderAngle += (-turnRate * dt).max((diff).min(turnRate * dt));
             let mut change: i32 = ((({ let java_field = jcall!(body).remainderAngle.clone(); java_field })) as i32);
             jcall!(body).remainderAngle -= ((change) as f64).clone();
@@ -385,16 +396,16 @@ impl GDTopDownMotion {
                 { let java_receiver = ({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone(); let java_arguments = ((((((jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).Angle()) as i32) + change)) as i16), layer.clone(),); jcall!(java_receiver).setAngle2(java_arguments.0, java_arguments.1); };
             }
         }
-        if brakeX && { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) } + dx == ({ let java_field = jcall!(body).targetX.clone(); java_field }) {
+        if brakeX && ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) }) + dx == ({ let java_field = jcall!(body).targetX.clone(); java_field }) {
             jcall!(body).vx = 0.0;
             jcall!(body).remainderX = 0.0;
         }
-        if brakeY && { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) } + dy == ({ let java_field = jcall!(body).targetY.clone(); java_field }) {
+        if brakeY && ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) }) + dy == ({ let java_field = jcall!(body).targetY.clone(); java_field }) {
             jcall!(body).vy = 0.0;
             jcall!(body).remainderY = 0.0;
         }
-        let mut nextX: i32 = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) } + dx;
-        let mut nextY: i32 = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) } + dy;
+        let mut nextX: i32 = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(layer)) }) + dx;
+        let mut nextY: i32 = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) }) + dy;
         if ({ let java_field = jcall!(body).navigationCollision.clone(); java_field }) && !jcall!(({ let java_field = jcall!(state).navigation.clone(); java_field })).traversable(nextX.clone(), nextY.clone()) {
             if { let java_receiver = ({ let java_field = jcall!(state).navigation.clone(); java_field }).clone(); let java_arguments = (nextX.clone(), { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) }; java_argument },); let java_result = jcall!(java_receiver).traversable(java_arguments.0, java_arguments.1); java_result } {
                 nextY = { let java_value = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(layer)) }).clone(); java_value };
@@ -452,6 +463,15 @@ pub struct Motion {
     pub targetY: i32,
     pub barriers: Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Motion
+impl crate::java::lang::JavaCycles::JavaTrace for Motion {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.barriers, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.barriers);
+    }
+}
 
 
 impl Motion {
@@ -491,7 +511,7 @@ impl Motion {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

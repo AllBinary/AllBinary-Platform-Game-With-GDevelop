@@ -235,6 +235,7 @@ impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::Open
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
@@ -451,6 +452,7 @@ impl crate::org::allbinary::animation::special::SpecialAnimation::SpecialAnimati
 impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface for GD1SpecialAnimationTouchImageResources {
     fn set(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::khronos::opengles::GL::GL&gt;&gt;&gt;) { crate::org::allbinary::animation::Animation::Animation::set(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self), p1) }
 }
+
 
 
 </xsl:text>

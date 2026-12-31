@@ -1,0 +1,42 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.special*)
+
+(*jclass TempNoMapMovementBehavior extends TempMovementBehavior*)
+TYPE
+  TempNoMapMovementBehavior* = POINTER TO RECORD (TempMovementBehavior)
+  END
+VAR
+  TempNoMapMovementBehavior__sinit: BOOLEAN
+  TempNoMapMovementBehavior__sv_instance*: Object
+PROCEDURE TempNoMapMovementBehavior__sget_instance*(): Object; BEGIN TempNoMapMovementBehavior__clinit(); RETURN TempNoMapMovementBehavior__sv_instance END TempNoMapMovementBehavior__sget_instance;
+PROCEDURE TempNoMapMovementBehavior__sset_instance*(v: Object): Object; BEGIN TempNoMapMovementBehavior__clinit(); TempNoMapMovementBehavior__sv_instance := v; RETURN v END TempNoMapMovementBehavior__sset_instance;
+PROCEDURE TempNoMapMovementBehavior__clinit*();
+BEGIN
+    IF TempNoMapMovementBehavior__sinit THEN RETURN END
+    TempNoMapMovementBehavior__sinit := TRUE
+    TempMovementBehavior__clinit()
+    TempNoMapMovementBehavior__sv_instance := TempNoMapMovementBehavior__new_0__h()
+END TempNoMapMovementBehavior__clinit;
+PROCEDURE TempNoMapMovementBehavior__initFields*(this: TempNoMapMovementBehavior);
+BEGIN
+END TempNoMapMovementBehavior__initFields;
+PROCEDURE TempNoMapMovementBehavior__init_0__p*(this: TempNoMapMovementBehavior);
+BEGIN
+    TempMovementBehavior__init_0__h(this)
+    TempNoMapMovementBehavior__initFields(this)
+END TempNoMapMovementBehavior__init_0__p;
+PROCEDURE TempNoMapMovementBehavior__new_0__p*(): Object;
+  VAR this: TempNoMapMovementBehavior
+BEGIN
+    TempNoMapMovementBehavior__clinit()
+    NEW(this)
+    TempNoMapMovementBehavior__init_0__p(this)
+    RETURN this
+END TempNoMapMovementBehavior__new_0__p;
+PROCEDURE TempNoMapMovementBehavior__s_getInstance_0__p*(): Object;
+BEGIN
+    TempNoMapMovementBehavior__clinit()
+        RETURN TempNoMapMovementBehavior__sget_instance()
+    RETURN NIL
+END TempNoMapMovementBehavior__s_getInstance_0__p;
+

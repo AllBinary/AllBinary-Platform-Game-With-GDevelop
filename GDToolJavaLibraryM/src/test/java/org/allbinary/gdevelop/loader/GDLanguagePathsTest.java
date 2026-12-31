@@ -144,6 +144,27 @@ public class GDLanguagePathsTest extends TestCase {
         assertSame(this.gdLanguageFactory.ERLANG, this.gdLanguageFactory.get("Erlang"));
     }
 
+    public void testOberonPlusDesktopPaths() {
+        final GDPaths paths = this.create(this.gdLanguageFactory.OBERON_PLUS);
+        assertTrue(paths.isDesktopOnly());
+        assertEquals("GDLayoutObx.xsl", paths.getXslPath("GDLayout.xsl"));
+    }
+
+    public void testLispDesktopPaths() {
+        final GDPaths paths = this.create(this.gdLanguageFactory.LISP);
+        assertTrue(paths.isDesktopOnly());
+        assertEquals("GDLayoutLisp.xsl", paths.getXslPath("GDLayout.xsl"));
+    }
+
+    public void testOberon2DesktopUsesModFiles() {
+        final GDPaths paths = this.create(this.gdLanguageFactory.OBERON2);
+        assertTrue(paths.isDesktopOnly());
+        assertSame(this.gdLanguageFactory.OBERON2, this.gdLanguageFactory.get("oberon-2"));
+        assertEquals("GDLayoutOberon2.xsl", paths.getXslPath("GDLayout.xsl"));
+        assertEquals("..\\GDGameBaseJavaLibraryOberon2M\\src\\GDGameMIDlet.Mod",
+            paths.getLanguagePath("..\\GDGameBaseJavaLibraryM\\src\\GDGameMIDlet.java"));
+    }
+
     public void testRacketDesktopUsesRktStylesheetsAndRacketModules() {
         final GDPaths paths = this.create(this.gdLanguageFactory.RACKET);
         assertTrue(paths.isDesktopOnly());

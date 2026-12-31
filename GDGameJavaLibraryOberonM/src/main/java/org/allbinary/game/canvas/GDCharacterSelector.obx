@@ -1,0 +1,413 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDCharacterSelector extends Object*)
+TYPE
+  GDCharacterSelector* = POINTER TO RECORD (Object)
+    f_cards*: Object
+    f_labels*: JObjArray
+    f_bounds*: JIntArray
+    f_animations*: JObjArray
+    f_focused*: INT32
+    f_selected*: Object
+    f_lockedChoice*: Object
+    f_selectedFrame*: INT64
+    f_lockedFrame*: INT64
+    f_inputFrame*: INT64
+  END
+VAR
+  GDCharacterSelector__sinit: BOOLEAN
+  GDCharacterSelector__sv_EMPTY*: Object
+PROCEDURE GDCharacterSelector__sget_EMPTY*(): Object; BEGIN GDCharacterSelector__clinit(); RETURN GDCharacterSelector__sv_EMPTY END GDCharacterSelector__sget_EMPTY;
+PROCEDURE GDCharacterSelector__sset_EMPTY*(v: Object): Object; BEGIN GDCharacterSelector__clinit(); GDCharacterSelector__sv_EMPTY := v; RETURN v END GDCharacterSelector__sset_EMPTY;
+PROCEDURE GDCharacterSelector__clinit*();
+BEGIN
+    IF GDCharacterSelector__sinit THEN RETURN END
+    GDCharacterSelector__sinit := TRUE
+    Object__clinit()
+    GDCharacterSelector__sv_EMPTY := GDCharacterSelector__new_3__hATAIAT2(jr_newObjArray(0), jr_newIntArray(0), jr_newObjArray(0))
+END GDCharacterSelector__clinit;
+PROCEDURE GDCharacterSelector__initFields*(this: GDCharacterSelector);
+BEGIN
+    this.f_cards := ArrayList__new_0__h()
+    this.f_selected := jr_str("")
+    this.f_lockedChoice := jr_str("")
+    this.f_selectedFrame := (-1)
+    this.f_lockedFrame := (-1)
+    this.f_inputFrame := (-1)
+END GDCharacterSelector__initFields;
+PROCEDURE GDCharacterSelector__init_3__pATAIAT2*(this: GDCharacterSelector; l_labels: JObjArray; l_bounds: JIntArray; l_animations: JObjArray);
+BEGIN
+    Object__init_0__h(this)
+    GDCharacterSelector__initFields(this)
+        this.f_labels := l_labels
+        this.f_bounds := l_bounds
+        this.f_animations := l_animations
+END GDCharacterSelector__init_3__pATAIAT2;
+PROCEDURE GDCharacterSelector__new_3__pATAIAT2*(l_labels: JObjArray; l_bounds: JIntArray; l_animations: JObjArray): Object;
+  VAR this: GDCharacterSelector
+BEGIN
+    GDCharacterSelector__clinit()
+    NEW(this)
+    GDCharacterSelector__init_3__pATAIAT2(this, l_labels, l_bounds, l_animations)
+    RETURN this
+END GDCharacterSelector__new_3__pATAIAT2;
+PROCEDURE (this: GDCharacterSelector) m_reset_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cArrayList(this.f_cards)
+        this.f_focused := 0
+        this.f_selected := jr_str("")
+        this.f_lockedChoice := jr_str("")
+        this.f_selectedFrame := (-1)
+        this.f_lockedFrame := (-1)
+        this.f_inputFrame := (-1)
+END m_reset_0__p_rV;
+(*jparams GDCharacterSelector__m_find_1__pT_rI String*)
+PROCEDURE (this: GDCharacterSelector) m_find_1__pT_rI*(l_id: Object): INT32;
+  VAR
+    l_index: INT32
+BEGIN
+        l_index := 0
+        WHILE (l_index < jm_size_0__h__cArrayList(this.f_cards)) DO
+            IF jm_equals_1__hT__cString(l_id, jgetf_id__cGDCharacterSelector_Card(jm_get_1__hI__cArrayList(this.f_cards, l_index))) THEN
+                RETURN l_index
+            END
+            l_index := l_index + 1
+        END
+        RETURN (-1)
+    RETURN 0
+END m_find_1__pT_rI;
+(*jparams GDCharacterSelector__m_add_2__pOO_rV GDInstructionState,GDCharacterSelector_Card*)
+PROCEDURE (this: GDCharacterSelector) m_add_2__pOO_rV*(l_state: Object; l_card: Object);
+  VAR
+    l_i: INT32
+    l_frames: JObjArray
+    l_index: INT32
+    jfi_N95202: INT32
+    jfit_N95202: JObjArray
+BEGIN
+        jfit_N95202 := this.f_animations
+        jfi_N95202 := 0
+        LOOP
+            IF jfi_N95202 >= jfit_N95202.jlen THEN EXIT END
+            l_frames := jr_toObjArray(jfit_N95202.a[jfi_N95202]); jfi_N95202 := jfi_N95202 + 1
+            IF ((jr_alen(l_frames) > 1) & jm_equals_1__hT__cString(l_frames.a[0], jgetf_animation__cGDCharacterSelector_Card(l_card))) THEN
+                jgetf_images__cGDCharacterSelector_Card(l_card) := jr_newObjArray((jr_alen(l_frames) - 1))
+                l_i := 1
+                WHILE (l_i < jr_alen(l_frames)) DO
+                    jr_asetObjArray(jgetf_images__cGDCharacterSelector_Card(l_card), (l_i - 1), jr_elemObjArray(jm_worldImage_1__hT__cGDInstructionState(l_state, l_frames.a[l_i]), 0))
+                    l_i := l_i + 1
+                END
+                EXIT
+            END
+        END
+        l_index := GDCharacterSelector__u_find_1__hT(this, jgetf_id__cGDCharacterSelector_Card(l_card))
+        IF (l_index < 0) THEN
+            jm_add_1__hO__cArrayList(this.f_cards, l_card)
+        ELSE
+            jm_set_2__hIO__cArrayList(this.f_cards, l_index, l_card)
+        END
+END m_add_2__pOO_rV;
+(*jparams GDCharacterSelector__m_confirm_2__pOJ_rV GDCharacterSelector_Card,_*)
+PROCEDURE (this: GDCharacterSelector) m_confirm_2__pOJ_rV*(l_card: Object; l_frame: INT64);
+BEGIN
+        IF jgetf_locked__cGDCharacterSelector_Card(l_card) THEN
+            this.f_lockedChoice := jgetf_id__cGDCharacterSelector_Card(l_card)
+            this.f_lockedFrame := l_frame
+        ELSE
+            this.f_selected := jgetf_id__cGDCharacterSelector_Card(l_card)
+            this.f_selectedFrame := l_frame
+        END
+END m_confirm_2__pOJ_rV;
+(*jparams GDCharacterSelector__m_input_2__pOO_rV GDInstructionState,GDGameLayer*)
+PROCEDURE (this: GDCharacterSelector) m_input_2__pOO_rV*(l_state: Object; l_layer: Object);
+  VAR
+    l_frame: INT64
+    l_hit: INT32
+BEGIN
+        l_frame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        IF (((this.f_inputFrame = l_frame) OR jm_isEmpty_0__h__cArrayList(this.f_cards)) OR (~jm_isVisible_0__h__cGDGameLayer(l_layer))) THEN
+            RETURN
+        END
+        this.f_inputFrame := l_frame
+        l_hit := jm_titleHit_2__hOAI__cGDInstructionState(l_state, l_layer, this.f_bounds)
+        IF (((l_hit = 0) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Left"))) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("a"))) THEN
+            this.f_focused := jr_irem((((this.f_focused + jm_size_0__h__cArrayList(this.f_cards)) - 1)), jm_size_0__h__cArrayList(this.f_cards))
+        ELSIF (((l_hit = 1) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Right"))) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("d"))) THEN
+            this.f_focused := jr_irem(((this.f_focused + 1)), jm_size_0__h__cArrayList(this.f_cards))
+        END
+        IF ((((l_hit = 2) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Return"))) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Space"))) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("NumpadReturn"))) THEN
+            GDCharacterSelector__u_confirm_2__hOJ(this, jm_get_1__hI__cArrayList(this.f_cards, this.f_focused), l_frame)
+        END
+END m_input_2__pOO_rV;
+(*jparams GDCharacterSelector__m_process_3__pOOT_rZ GDInstruction,GDGameLayer,String*)
+PROCEDURE (this: GDCharacterSelector) m_process_3__pOOT_rZ*(l_data: Object; l_layer: Object; l_operation: Object): BOOLEAN;
+  VAR
+    l_frame: INT64
+    l_id: Object
+    l_index: INT32
+    l_card: Object
+    l_i: INT32
+    jsw_N97577: Object
+    jswcont_N97577: BOOLEAN
+  PROCEDURE jif_N97045(): BOOLEAN;
+  BEGIN
+    IF jm_equals_1__hT__cString(jr_str("WasItemSelected"), l_operation) THEN RETURN (this.f_selectedFrame = l_frame) ELSE RETURN (this.f_lockedFrame = l_frame) END
+  END jif_N97045;
+BEGIN
+        l_frame := jm_frameIndex_0__h__cGDInstructionState(jgetf_state__cGDInstruction(l_data))
+        IF (jm_equals_1__hT__cString(jr_str("WasItemSelected"), l_operation) OR jm_equals_1__hT__cString(jr_str("WasLockedItemChosen"), l_operation)) THEN
+            GDCharacterSelector__u_input_2__hOO(this, jgetf_state__cGDInstruction(l_data), l_layer)
+            RETURN jif_N97045()
+        END
+        l_id := jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 1))
+        IF jm_equals_1__hT__cString(jr_str("AddItem"), l_operation) THEN
+            GDCharacterSelector__u_add_2__hOO(this, jgetf_state__cGDInstruction(l_data), GDCharacterSelector_Card__new_4__hTTTT(l_id, jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 2)), jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 3)), jm_text_1__hT__cGDInstruction(l_data, jm_p_1__hI__cGDInstruction(l_data, 4))))
+            RETURN TRUE
+        END
+        l_index := GDCharacterSelector__u_find_1__hT(this, l_id)
+        IF (l_index < 0) THEN
+            RETURN FALSE
+        END
+        l_card := jm_get_1__hI__cArrayList(this.f_cards, l_index)
+        jswcont_N97577 := FALSE
+        jsw_N97577 := l_operation
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N97577 = jr_str("SetItemStats")) THEN
+                l_i := 0
+                WHILE (l_i < jr_alen(jgetf_stats__cGDCharacterSelector_Card(l_card))) DO
+                    jr_asetIntArray(jgetf_stats__cGDCharacterSelector_Card(l_card), l_i, Math__s_max_2__hII(0, Math__s_min_2__hII(100, jr_l2i(Math__s_round_1__hD(jm_n_1__hI__cGDInstruction(l_data, (l_i + 2)))))))
+                    l_i := l_i + 1
+                END
+                EXIT
+            ELSIF (jsw_N97577 = jr_str("LockItem")) THEN
+                jgetf_locked__cGDCharacterSelector_Card(l_card) := (jm_equalsIgnoreCase_1__hT__cString(jr_str("yes"), jm_p_1__hI__cGDInstruction(l_data, 2)) OR jm_equalsIgnoreCase_1__hT__cString(jr_str("true"), jm_p_1__hI__cGDInstruction(l_data, 2)))
+                jgetf_price__cGDCharacterSelector_Card(l_card) := jr_d2i(jm_n_1__hI__cGDInstruction(l_data, 3))
+                EXIT
+            ELSIF (jsw_N97577 = jr_str("SelectItem")) THEN
+                this.f_selected := l_id
+                this.f_focused := l_index
+                EXIT
+            ELSIF (jsw_N97577 = jr_str("FocusItem")) THEN
+                this.f_focused := l_index
+                EXIT
+            ELSIF (jsw_N97577 = jr_str("ChooseItem")) THEN
+                GDCharacterSelector__u_confirm_2__hOJ(this, l_card, l_frame)
+                EXIT
+            ELSIF (jsw_N97577 = jr_str("IsItemLocked")) THEN
+                RETURN jgetf_locked__cGDCharacterSelector_Card(l_card)
+            ELSE
+                RETURN FALSE
+            END
+            EXIT
+        END
+        RETURN TRUE
+    RETURN FALSE
+END m_process_3__pOOT_rZ;
+PROCEDURE (this: GDCharacterSelector) m_selected_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_selected
+    RETURN NIL
+END m_selected_0__p_rT;
+PROCEDURE (this: GDCharacterSelector) m_lockedChoice_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_lockedChoice
+    RETURN NIL
+END m_lockedChoice_0__p_rT;
+PROCEDURE (this: GDCharacterSelector) m_focused_0__p_rT*(): Object;
+  PROCEDURE jif_N98448(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cArrayList(this.f_cards) THEN RETURN jr_str("") ELSE RETURN jgetf_id__cGDCharacterSelector_Card(jm_get_1__hI__cArrayList(this.f_cards, this.f_focused)) END
+  END jif_N98448;
+BEGIN
+        RETURN jif_N98448()
+    RETURN NIL
+END m_focused_0__p_rT;
+(*jparams GDCharacterSelector__s_button_6__pOAIIIIT Graphics,_,_,_,_,String*)
+PROCEDURE GDCharacterSelector__s_button_6__pOAIIIIT*(l_g: Object; l_bounds: JIntArray; l_index: INT32; l_x: INT32; l_y: INT32; l_label: Object);
+  VAR
+    l_start: INT32
+    l_left: INT32
+    l_top: INT32
+    l_width: INT32
+    l_height: INT32
+BEGIN
+    GDCharacterSelector__clinit()
+        l_start := (2 + (l_index * 4))
+        l_left := (l_x + l_bounds.a[l_start])
+        l_top := (l_y + l_bounds.a[(l_start + 1)])
+        l_width := l_bounds.a[(l_start + 2)]
+        l_height := l_bounds.a[(l_start + 3)]
+        GDSettingsDialog__s_box_6__hOIIIII(l_g, l_left, l_top, l_width, l_height, 3762080)
+        GDSettingsDialog__s_center_4__hOTII(l_g, l_label, (l_left + jr_idiv(l_width, 2)), (l_top + jr_idiv(l_height, 2)))
+END GDCharacterSelector__s_button_6__pOAIIIIT;
+(*jparams GDCharacterSelector__m_paint_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDCharacterSelector) m_paint_3__pOII_rV*(l_g: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_original: Object
+    l_color: INT32
+    l_center: INT32
+    l_card: Object
+    l_mid: INT32
+    l_top: INT32
+    l_width: INT32
+    l_height: INT32
+    l_image: Object
+    l_size: INT32
+    l_imageWidth: INT32
+    l_imageHeight: INT32
+    l_largest: INT32
+    l_w: INT32
+    l_h: INT32
+    l_row: INT32
+    l_start: INT32
+    l_i: INT32
+    l_delta: INT32
+    jres_N99309: JAny
+    jexc_N99309: Object
+    jtbrk_N99309: BOOLEAN
+    jtcont_N99309: BOOLEAN
+  PROCEDURE jif_N100056(): INT32;
+  BEGIN
+    IF (l_delta = 0) THEN RETURN 268 ELSE RETURN 190 END
+  END jif_N100056;
+  PROCEDURE jif_N100115(): INT32;
+  BEGIN
+    IF (l_delta = 0) THEN RETURN 362 ELSE RETURN 304 END
+  END jif_N100115;
+  PROCEDURE jif_N100274(): INT32;
+  BEGIN
+    IF (l_delta = 0) THEN RETURN 15319140 ELSE RETURN 3426409 END
+  END jif_N100274;
+  PROCEDURE jif_N100578(): INT32;
+  BEGIN
+    IF (l_delta = 0) THEN RETURN 128 ELSE RETURN 92 END
+  END jif_N100578;
+  PROCEDURE jif_N102063(): Object;
+  BEGIN
+    IF jgetf_locked__cGDCharacterSelector_Card(l_card) THEN RETURN jr_concat(jr_concat(this.f_labels.a[6], jr_str(" ")), jr_strI(jgetf_price__cGDCharacterSelector_Card(l_card))) ELSE RETURN this.f_labels.a[5] END
+  END jif_N102063;
+  PROCEDURE jif_N102531(): Object;
+  BEGIN
+    IF jgetf_locked__cGDCharacterSelector_Card(jm_get_1__hI__cArrayList(this.f_cards, this.f_focused)) THEN RETURN this.f_labels.a[6] ELSE RETURN this.f_labels.a[4] END
+  END jif_N102531;
+  PROCEDURE jtry_N99309();
+  BEGIN
+            l_center := (l_x + jr_idiv(this.f_bounds.a[0], 2))
+            GDSettingsDialog__s_box_6__hOIIIII(l_g, l_x, l_y, this.f_bounds.a[0], this.f_bounds.a[1], 1320510)
+            jm_setFont_1__hO__cGraphics(l_g, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), 32))
+            GDSettingsDialog__s_center_4__hOTII(l_g, this.f_labels.a[0], l_center, (l_y + 66))
+            l_delta := (-1)
+            LOOP
+                IF ~((l_delta <= 1)) THEN EXIT END
+                LOOP
+                IF (Math__s_abs_1__hI(l_delta) >= jm_size_0__h__cArrayList(this.f_cards)) THEN
+                    EXIT
+                END
+                l_card := jm_get_1__hU__cArrayList(this.f_cards, Math__s_floorMod_2__hII((this.f_focused + l_delta), jm_size_0__h__cArrayList(this.f_cards)))
+                l_mid := (l_center + (l_delta * 258))
+                l_top := ((l_y + 128) + (28 * Math__s_abs_1__hI(l_delta)))
+                l_width := jif_N100056()
+                l_height := jif_N100115()
+                GDSettingsDialog__s_box_6__hOIIIII(l_g, ((l_mid - jr_idiv(l_width, 2)) - 3), (l_top - 3), (l_width + 6), (l_height + 6), jif_N100274())
+                GDSettingsDialog__s_box_6__hOIIIII(l_g, (l_mid - jr_idiv(l_width, 2)), l_top, l_width, l_height, 2242903)
+                IF (jr_alen(jgetf_images__cGDCharacterSelector_Card(l_card)) > 0) THEN
+                    l_image := jr_elemObjArray(jgetf_images__cGDCharacterSelector_Card(l_card), jr_l2i((jr_lrem((jr_ldiv(System__s_currentTimeMillis_0__h(), 120)), jr_alen(jgetf_images__cGDCharacterSelector_Card(l_card))))))
+                    l_size := jif_N100578()
+                    l_imageWidth := jm_getWidth_0__h__cImage(jm_getSource_0__h__cGDWorldImage(l_image))
+                    l_imageHeight := jm_getHeight_0__h__cImage(jm_getSource_0__h__cGDWorldImage(l_image))
+                    l_largest := Math__s_max_2__hII(1, Math__s_max_2__hII(l_imageWidth, l_imageHeight))
+                    l_w := jr_idiv((l_imageWidth * l_size), l_largest)
+                    l_h := jr_idiv((l_imageHeight * l_size), l_largest)
+                    jm_draw_6__hOIIIII__cGDWorldImage(l_image, l_g, (l_mid - jr_idiv(l_w, 2)), ((l_top + 20) + jr_idiv(((l_size - l_h)), 2)), 0, l_w, l_h)
+                END
+                jm_setFont_1__hO__cGraphics(l_g, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), 21))
+                GDSettingsDialog__s_center_4__hOTII(l_g, jgetf_name__cGDCharacterSelector_Card(l_card), l_mid, ((l_top + l_height) - 176))
+                jm_setFont_1__hO__cGraphics(l_g, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_PLAIN(), 15))
+                GDSettingsDialog__s_center_4__hOTII(l_g, jgetf_description__cGDCharacterSelector_Card(l_card), l_mid, ((l_top + l_height) - 148))
+                l_i := 0
+            WHILE (l_i < jr_alen(jgetf_stats__cGDCharacterSelector_Card(l_card))) DO
+                    l_row := (((l_top + l_height) - 112) + (27 * l_i))
+                    l_start := ((l_mid - jr_idiv(l_width, 2)) + 82)
+                    GDSettingsDialog__s_center_4__hOTII(l_g, this.f_labels.a[(l_i + 1)], ((l_mid - jr_idiv(l_width, 2)) + 44), l_row)
+                    GDSettingsDialog__s_box_6__hOIIIII(l_g, l_start, (l_row - 5), (l_width - 100), 10, 1320510)
+                    GDSettingsDialog__s_box_6__hOIIIII(l_g, l_start, (l_row - 5), jr_idiv((((l_width - 100)) * jr_elemIntArray(jgetf_stats__cGDCharacterSelector_Card(l_card), l_i)), 100), 10, 5297852)
+                l_i := l_i + 1
+                END
+                IF (jgetf_locked__cGDCharacterSelector_Card(l_card) OR jm_equals_1__hT__cString(this.f_selected, jgetf_id__cGDCharacterSelector_Card(l_card))) THEN
+                    GDSettingsDialog__s_center_4__hOTII(l_g, jif_N102063(), l_mid, ((l_top + l_height) - 24))
+                END
+                    EXIT
+                END
+                l_delta := l_delta + 1
+            END
+            jm_setFont_1__hO__cGraphics(l_g, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), 23))
+            GDCharacterSelector__s_button_6__hOAIIIIT(l_g, this.f_bounds, 0, l_x, l_y, jr_str("<"))
+            GDCharacterSelector__s_button_6__hOAIIIIT(l_g, this.f_bounds, 1, l_x, l_y, jr_str(">"))
+            GDCharacterSelector__s_button_6__hOAIIIIO(l_g, this.f_bounds, 2, l_x, l_y, jif_N102531())
+  END jtry_N99309;
+BEGIN
+        IF jm_isEmpty_0__h__cArrayList(this.f_cards) THEN
+            RETURN
+        END
+        l_original := jm_getFont_0__h__cGraphics(l_g)
+        l_color := jm_getColor_0__h__cGraphics(l_g)
+        jtbrk_N99309 := FALSE; jtcont_N99309 := FALSE; jres_N99309 := NIL
+        PCALL(jres_N99309, jtry_N99309)
+        IF jres_N99309 # NIL THEN
+            jexc_N99309 := jr_excObj(jres_N99309)
+            IF TRUE THEN
+            jm_setFont_1__hO__cGraphics(l_g, l_original)
+            jm_setColor_1__hI__cGraphics(l_g, l_color)
+                RAISE(jres_N99309)
+            END
+        END
+            jm_setFont_1__hO__cGraphics(l_g, l_original)
+            jm_setColor_1__hI__cGraphics(l_g, l_color)
+END m_paint_3__pOII_rV;
+
+(*jclass GDCharacterSelector_Card extends Object*)
+(*jouter GDCharacterSelector_Card GDCharacterSelector static*)
+TYPE
+  GDCharacterSelector_Card* = POINTER TO RECORD (Object)
+    f_id*: Object
+    f_name*: Object
+    f_description*: Object
+    f_animation*: Object
+    f_stats*: JIntArray
+    f_images*: JObjArray
+    f_locked*: BOOLEAN
+    f_price*: INT32
+  END
+VAR
+  GDCharacterSelector_Card__sinit: BOOLEAN
+PROCEDURE GDCharacterSelector_Card__clinit*();
+BEGIN
+    IF GDCharacterSelector_Card__sinit THEN RETURN END
+    GDCharacterSelector_Card__sinit := TRUE
+    Object__clinit()
+END GDCharacterSelector_Card__clinit;
+PROCEDURE GDCharacterSelector_Card__initFields*(this: GDCharacterSelector_Card);
+BEGIN
+    this.f_stats := jr_newIntArray(3)
+    this.f_images := jr_newObjArray(0)
+END GDCharacterSelector_Card__initFields;
+PROCEDURE GDCharacterSelector_Card__init_4__pTTTT*(this: GDCharacterSelector_Card; l_id: Object; l_name: Object; l_description: Object; l_animation: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDCharacterSelector_Card__initFields(this)
+            this.f_id := l_id
+            this.f_name := l_name
+            this.f_description := l_description
+            this.f_animation := l_animation
+END GDCharacterSelector_Card__init_4__pTTTT;
+PROCEDURE GDCharacterSelector_Card__new_4__pTTTT*(l_id: Object; l_name: Object; l_description: Object; l_animation: Object): Object;
+  VAR this: GDCharacterSelector_Card
+BEGIN
+    GDCharacterSelector_Card__clinit()
+    NEW(this)
+    GDCharacterSelector_Card__init_4__pTTTT(this, l_id, l_name, l_description, l_animation)
+    RETURN this
+END GDCharacterSelector_Card__new_4__pTTTT;
+

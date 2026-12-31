@@ -42,6 +42,15 @@ pub struct GDUpgradePicker {
     pub rerollText: String,
     pub rerolls: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDUpgradePicker
+impl crate::java::lang::JavaCycles::JavaTrace for GDUpgradePicker {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.cards, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.cards);
+    }
+}
 
 pub static GDUpgradePicker_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDUpgradePicker>>>> = crate::JavaStatic::new(|| GDUpgradePicker::new(String::from(""), String::from(""), String::from(""), 0, 0, false, false, false));
 
@@ -80,7 +89,7 @@ impl GDUpgradePicker {
     }
 
     pub fn new(mut title: String, mut subtitle: String, mut rerollText: String, mut rerolls: i32, mut spacing: i32, mut pause: bool, mut darken: bool, mut escape: bool) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(title, subtitle, rerollText, rerolls, spacing, pause, darken, escape);
         this
     }
@@ -347,6 +356,13 @@ pub struct Card {
     pub badge: String,
     pub stat: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Card
+impl crate::java::lang::JavaCycles::JavaTrace for Card {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Card {
@@ -377,7 +393,7 @@ impl Card {
         }
 
         pub fn new(mut id: String, mut title: String, mut description: String, mut icon: String, mut rarity: String, mut badge: String, mut stat: String) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(id, title, description, icon, rarity, badge, stat))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(id, title, description, icon, rarity, badge, stat))))
         }
         
 

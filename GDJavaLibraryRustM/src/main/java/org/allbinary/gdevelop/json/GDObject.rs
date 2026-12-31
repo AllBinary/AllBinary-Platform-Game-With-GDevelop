@@ -35,6 +35,21 @@ pub struct GDObject {
     pub effectsList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub behaviorContentList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDObject
+impl crate::java::lang::JavaCycles::JavaTrace for GDObject {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jsonObject, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.variableList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.effectsList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.behaviorContentList, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jsonObject);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.variableList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.effectsList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.behaviorContentList);
+    }
+}
 
 
 impl GDObject {
@@ -87,7 +102,7 @@ impl GDObject {
     }
 
     pub fn new(mut r#type: String, mut jsonObject: Option<Rc<RefCell<JSONObject>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(r#type, jsonObject))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(r#type, jsonObject))))
     }
 
     // The object before its constructor runs (two-phase construction, see new)

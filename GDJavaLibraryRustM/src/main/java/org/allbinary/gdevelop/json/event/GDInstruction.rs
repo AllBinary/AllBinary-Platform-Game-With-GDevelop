@@ -27,6 +27,15 @@ pub struct GDInstruction {
     pub typeValue: String,
     pub parametersExpressionList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDInstruction
+impl crate::java::lang::JavaCycles::JavaTrace for GDInstruction {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.parametersExpressionList, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.parametersExpressionList);
+    }
+}
 
 
 impl GDInstruction {
@@ -54,7 +63,7 @@ impl GDInstruction {
     }
 
     pub fn new(mut jsonObject: Option<Rc<RefCell<JSONObject>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(jsonObject))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jsonObject))))
     }
 
     // The object before its constructor runs (two-phase construction, see new)

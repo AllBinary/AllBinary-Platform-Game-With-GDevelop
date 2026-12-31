@@ -1,0 +1,118 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDNoise2D extends Object*)
+TYPE
+  GDNoise2D* = POINTER TO RECORD (Object)
+    f_permutation*: JIntArray
+    f_seed*: INT32
+  END
+VAR
+  GDNoise2D__sinit: BOOLEAN
+  GDNoise2D__sv_SKEW*: LONGREAL
+  GDNoise2D__sv_UNSKEW*: LONGREAL
+  GDNoise2D__sv_X*: JIntArray
+  GDNoise2D__sv_Y*: JIntArray
+PROCEDURE GDNoise2D__sget_SKEW*(): LONGREAL; BEGIN GDNoise2D__clinit(); RETURN GDNoise2D__sv_SKEW END GDNoise2D__sget_SKEW;
+PROCEDURE GDNoise2D__sset_SKEW*(v: LONGREAL): LONGREAL; BEGIN GDNoise2D__clinit(); GDNoise2D__sv_SKEW := v; RETURN v END GDNoise2D__sset_SKEW;
+PROCEDURE GDNoise2D__sget_UNSKEW*(): LONGREAL; BEGIN GDNoise2D__clinit(); RETURN GDNoise2D__sv_UNSKEW END GDNoise2D__sget_UNSKEW;
+PROCEDURE GDNoise2D__sset_UNSKEW*(v: LONGREAL): LONGREAL; BEGIN GDNoise2D__clinit(); GDNoise2D__sv_UNSKEW := v; RETURN v END GDNoise2D__sset_UNSKEW;
+PROCEDURE GDNoise2D__sget_X*(): JIntArray; BEGIN GDNoise2D__clinit(); RETURN GDNoise2D__sv_X END GDNoise2D__sget_X;
+PROCEDURE GDNoise2D__sset_X*(v: JIntArray): JIntArray; BEGIN GDNoise2D__clinit(); GDNoise2D__sv_X := v; RETURN v END GDNoise2D__sset_X;
+PROCEDURE GDNoise2D__sget_Y*(): JIntArray; BEGIN GDNoise2D__clinit(); RETURN GDNoise2D__sv_Y END GDNoise2D__sget_Y;
+PROCEDURE GDNoise2D__sset_Y*(v: JIntArray): JIntArray; BEGIN GDNoise2D__clinit(); GDNoise2D__sv_Y := v; RETURN v END GDNoise2D__sset_Y;
+PROCEDURE GDNoise2D__clinit*();
+BEGIN
+    IF GDNoise2D__sinit THEN RETURN END
+    GDNoise2D__sinit := TRUE
+    Object__clinit()
+    GDNoise2D__sv_SKEW := (((Math__s_sqrt_1__hI(3) - jr_d(1.0D0))) / jr_d(2.0D0))
+    GDNoise2D__sv_UNSKEW := (((jr_d(3.0D0) - Math__s_sqrt_1__hI(3))) / jr_d(6.0D0))
+    GDNoise2D__sv_X := jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_newIntArray(12), 0, 1), 1, (-1)), 2, 1), 3, (-1)), 4, 1), 5, (-1)), 6, 1), 7, (-1)), 8, 0), 9, 0), 10, 0), 11, 0)
+    GDNoise2D__sv_Y := jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_newIntArray(12), 0, 1), 1, 1), 2, (-1)), 3, (-1)), 4, 0), 5, 0), 6, 0), 7, 0), 8, 1), 9, (-1)), 10, 1), 11, (-1))
+END GDNoise2D__clinit;
+PROCEDURE GDNoise2D__initFields*(this: GDNoise2D);
+BEGIN
+    this.f_permutation := jr_newIntArray(256)
+END GDNoise2D__initFields;
+PROCEDURE GDNoise2D__init_0__p*(this: GDNoise2D);
+BEGIN
+    Object__init_0__h(this)
+    GDNoise2D__initFields(this)
+        GDNoise2D__u_setSeed_1__hI(this, 0)
+END GDNoise2D__init_0__p;
+PROCEDURE GDNoise2D__new_0__p*(): Object;
+  VAR this: GDNoise2D
+BEGIN
+    GDNoise2D__clinit()
+    NEW(this)
+    GDNoise2D__init_0__p(this)
+    RETURN this
+END GDNoise2D__new_0__p;
+PROCEDURE (this: GDNoise2D) m_seed_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_seed
+    RETURN 0
+END m_seed_0__p_rI;
+PROCEDURE (this: GDNoise2D) m_setSeed_1__pI_rV*(l_seed: INT32);
+  VAR
+    l_random: Object
+    l_j: INT32
+    l_i: INT32
+BEGIN
+        this.f_seed := l_seed
+        l_random := Random__new_1__hI(l_seed)
+        l_i := 0
+        WHILE (l_i < jr_alen(this.f_permutation)) DO
+            l_j := jm_nextInt_1__hI__cRandom(l_random, (l_i + 1))
+            this.f_permutation.a[l_i] := this.f_permutation.a[l_j]
+            this.f_permutation.a[l_j] := l_i
+            l_i := l_i + 1
+        END
+END m_setSeed_1__pI_rV;
+PROCEDURE (this: GDNoise2D) m_contribution_4__pIIDD_rD*(l_i: INT32; l_j: INT32; l_x: LONGREAL; l_y: LONGREAL): LONGREAL;
+  VAR
+    l_weight: LONGREAL
+    l_gradient: INT32
+    l_square: LONGREAL
+BEGIN
+        l_weight := ((0.5D0 - (l_x * l_x)) - (l_y * l_y))
+        IF (l_weight <= jr_d(0.0D0)) THEN
+            RETURN 0.0D0
+        END
+        l_gradient := jr_irem(this.f_permutation.a[BITAND(((l_i + this.f_permutation.a[BITAND(l_j, 255)])), 255)], jr_alen(GDNoise2D__sget_X()))
+        l_square := (l_weight * l_weight)
+        RETURN ((l_square * l_square) * (((l_x * jr_d(jr_elemIntArray(GDNoise2D__sget_X(), l_gradient))) + (l_y * jr_d(jr_elemIntArray(GDNoise2D__sget_Y(), l_gradient))))))
+    RETURN 0.0D0
+END m_contribution_4__pIIDD_rD;
+PROCEDURE (this: GDNoise2D) m_value_2__pDD_rD*(l_x: LONGREAL; l_y: LONGREAL): LONGREAL;
+  VAR
+    l_skew: LONGREAL
+    l_i: INT32
+    l_j: INT32
+    l_unskew: LONGREAL
+    l_a: LONGREAL
+    l_b: LONGREAL
+    l_stepX: INT32
+    l_stepY: INT32
+    l_far: LONGREAL
+    l_total: LONGREAL
+  PROCEDURE jif_N67913(): INT32;
+  BEGIN
+    IF (l_a > l_b) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N67913;
+BEGIN
+        l_skew := (((l_x + l_y)) * GDNoise2D__sget_SKEW())
+        l_i := jr_d2i(Math__s_floor_1__hD((l_x + l_skew)))
+        l_j := jr_d2i(Math__s_floor_1__hD((l_y + l_skew)))
+        l_unskew := (jr_d(jr_d(((l_i + l_j)))) * GDNoise2D__sget_UNSKEW())
+        l_a := ((l_x - jr_d(jr_d(l_i))) + l_unskew)
+        l_b := ((l_y - jr_d(jr_d(l_j))) + l_unskew)
+        l_stepX := jif_N67913()
+        l_stepY := (1 - l_stepX)
+        l_far := ((jr_d(2.0D0) * GDNoise2D__sget_UNSKEW()) - jr_d(1.0D0))
+        l_total := ((GDNoise2D__u_contribution_4__hIIDD(this, l_i, l_j, l_a, l_b) + GDNoise2D__u_contribution_4__hIIDD(this, (l_i + l_stepX), (l_j + l_stepY), ((l_a - jr_d(jr_d(l_stepX))) + GDNoise2D__sget_UNSKEW()), ((l_b - jr_d(jr_d(l_stepY))) + GDNoise2D__sget_UNSKEW()))) + GDNoise2D__u_contribution_4__hIIDD(this, (l_i + 1), (l_j + 1), (l_a + l_far), (l_b + l_far)))
+        RETURN Math__s_max_2__hDD((-1.0D0), Math__s_min_2__hDD(1.0D0, (jr_d(70.0D0) * l_total)))
+    RETURN 0.0D0
+END m_value_2__pDD_rD;
+

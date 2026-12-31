@@ -1,0 +1,105 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDObjectSpawner extends Object*)
+TYPE
+  GDObjectSpawner* = POINTER TO RECORD (Object)
+    f_children*: Object
+    f_maximum*: INT32
+    f_offsetX*: INT32
+    f_offsetY*: INT32
+    f_last*: INT64
+    f_full*: BOOLEAN
+    f_unlimited*: BOOLEAN
+    f_capacity*: INT32
+    f_period*: LONGREAL
+    f_spawned*: BOOLEAN
+  END
+VAR
+  GDObjectSpawner__sinit: BOOLEAN
+PROCEDURE GDObjectSpawner__clinit*();
+BEGIN
+    IF GDObjectSpawner__sinit THEN RETURN END
+    GDObjectSpawner__sinit := TRUE
+    Object__clinit()
+END GDObjectSpawner__clinit;
+PROCEDURE GDObjectSpawner__initFields*(this: GDObjectSpawner);
+BEGIN
+    this.f_children := ArrayList__new_0__h()
+END GDObjectSpawner__initFields;
+PROCEDURE GDObjectSpawner__init_0__p*(this: GDObjectSpawner);
+BEGIN
+    Object__init_0__h(this)
+    GDObjectSpawner__initFields(this)
+END GDObjectSpawner__init_0__p;
+PROCEDURE GDObjectSpawner__new_0__p*(): Object;
+  VAR this: GDObjectSpawner
+BEGIN
+    GDObjectSpawner__clinit()
+    NEW(this)
+    GDObjectSpawner__init_0__p(this)
+    RETURN this
+END GDObjectSpawner__new_0__p;
+PROCEDURE (this: GDObjectSpawner) m_configure_6__pDIIIIZ_rV*(l_period: LONGREAL; l_capacity: INT32; l_maximum: INT32; l_offsetX: INT32; l_offsetY: INT32; l_unlimited: BOOLEAN);
+BEGIN
+        this.f_period := l_period
+        this.f_capacity := l_capacity
+        this.f_maximum := l_maximum
+        this.f_offsetX := l_offsetX
+        this.f_offsetY := l_offsetY
+        this.f_unlimited := l_unlimited
+END m_configure_6__pDIIIIZ_rV;
+PROCEDURE (this: GDObjectSpawner) m_capacity_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_capacity
+    RETURN 0
+END m_capacity_0__p_rI;
+PROCEDURE (this: GDObjectSpawner) m_period_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_period
+    RETURN 0.0D0
+END m_period_0__p_rD;
+PROCEDURE (this: GDObjectSpawner) m_active_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_size_0__h__cArrayList(this.f_children)
+    RETURN 0
+END m_active_0__p_rI;
+(*jparams GDObjectSpawner__m_spawn_3__pOOO_rV GDInstructionState,GDGameLayer,GDExtensionObjectList*)
+PROCEDURE (this: GDObjectSpawner) m_spawn_3__pOOO_rV*(l_state: Object; l_owner: Object; l_target: Object);
+  VAR
+    l_now: INT64
+    l_child: Object
+    l_i: INT32
+BEGIN
+        this.f_spawned := FALSE
+        l_now := jm_sceneTime_0__h__cGDInstructionState(l_state)
+        l_i := (jm_size_0__h__cArrayList(this.f_children) - 1)
+        WHILE (l_i >= 0) DO
+            l_child := jm_get_1__hI__cArrayList(this.f_children, l_i)
+            IF (jm_isDestroyed_0__h__cGDGameLayer(l_child) OR (~jm_contains_1__hO__cBasicArrayList(jgetf_instances__cGDExtensionObjectList(l_target), l_child))) THEN
+                jm_remove_1__hI__cArrayList(this.f_children, l_i)
+            END
+            l_i := l_i - 1
+        END
+        IF ((this.f_maximum > 0) & (jm_size_0__h__cArrayList(this.f_children) >= this.f_maximum)) THEN
+            this.f_full := TRUE
+            RETURN
+        END
+        IF (this.f_full OR (l_now < this.f_last)) THEN
+            this.f_last := l_now
+            this.f_full := FALSE
+        END
+        IF ((((~this.f_unlimited) & (this.f_capacity <= 0))) OR (jr_d(jr_d((l_now - this.f_last))) <= (jr_d(1000.0D0) * this.f_period))) THEN
+            RETURN
+        END
+        l_child := jm_create_4__hOIIT__cGDExtensionObjectList(l_target, l_state, (jm_BoundingBoxCenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_owner)) + this.f_offsetX), (jm_BoundingBoxCenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_owner)) + this.f_offsetY), jgetf_gdLayerName__cGDObject(jgetf_gdObject__cGDGameLayer(l_owner)))
+        jm_add_1__hO__cBasicArrayList(jgetf_linkedGDGameLayerList__cGDGameLayer(l_child), l_owner)
+        jm_add_1__hO__cBasicArrayList(jgetf_linkedGDGameLayerList__cGDGameLayer(l_owner), l_child)
+        jm_add_1__hO__cArrayList(this.f_children, l_child)
+        IF (~this.f_unlimited) THEN
+            this.f_capacity := this.f_capacity - 1
+        END
+        this.f_last := l_now
+        this.f_spawned := TRUE
+END m_spawn_3__pOOO_rV;
+

@@ -1,0 +1,48 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.behavior*)
+
+(*jclass DraggableBehavior extends GDBehavior*)
+TYPE
+  DraggableBehavior* = POINTER TO RECORD (GDBehavior)
+  END
+VAR
+  DraggableBehavior__sinit: BOOLEAN
+  DraggableBehavior__sv_instance*: Object
+PROCEDURE DraggableBehavior__sget_instance*(): Object; BEGIN DraggableBehavior__clinit(); RETURN DraggableBehavior__sv_instance END DraggableBehavior__sget_instance;
+PROCEDURE DraggableBehavior__sset_instance*(v: Object): Object; BEGIN DraggableBehavior__clinit(); DraggableBehavior__sv_instance := v; RETURN v END DraggableBehavior__sset_instance;
+PROCEDURE DraggableBehavior__clinit*();
+BEGIN
+    IF DraggableBehavior__sinit THEN RETURN END
+    DraggableBehavior__sinit := TRUE
+    GDBehavior__clinit()
+    DraggableBehavior__sv_instance := DraggableBehavior__new_0__h()
+END DraggableBehavior__clinit;
+PROCEDURE DraggableBehavior__initFields*(this: DraggableBehavior);
+BEGIN
+END DraggableBehavior__initFields;
+PROCEDURE DraggableBehavior__s_getInstance_0__p*(): Object;
+BEGIN
+    DraggableBehavior__clinit()
+        RETURN DraggableBehavior__sget_instance()
+    RETURN NIL
+END DraggableBehavior__s_getInstance_0__p;
+PROCEDURE DraggableBehavior__init_0__p*(this: DraggableBehavior);
+BEGIN
+    GDBehavior__init_0__h(this)
+    DraggableBehavior__initFields(this)
+END DraggableBehavior__init_0__p;
+PROCEDURE DraggableBehavior__new_0__p*(): Object;
+  VAR this: DraggableBehavior
+BEGIN
+    DraggableBehavior__clinit()
+    NEW(this)
+    DraggableBehavior__init_0__p(this)
+    RETURN this
+END DraggableBehavior__new_0__p;
+(*jparams DraggableBehavior__m_process_3__pOIO_rZ BasicArrayList,_,Graphics*)
+PROCEDURE (this: DraggableBehavior) m_process_3__pOIO_rZ*(l_gameLayerList: Object; l_index: INT32; l_graphics: Object): BOOLEAN;
+BEGIN
+        RETURN FALSE
+    RETURN FALSE
+END m_process_3__pOIO_rZ;
+

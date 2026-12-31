@@ -1,0 +1,61 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDResourceFolder extends Object*)
+TYPE
+  GDResourceFolder* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_name*: Object
+    f_resourceList*: Object
+  END
+VAR
+  GDResourceFolder__sinit: BOOLEAN
+  GDResourceFolder__sv_RESOURCES*: Object
+PROCEDURE GDResourceFolder__sget_RESOURCES*(): Object; BEGIN GDResourceFolder__clinit(); RETURN GDResourceFolder__sv_RESOURCES END GDResourceFolder__sget_RESOURCES;
+PROCEDURE GDResourceFolder__sset_RESOURCES*(v: Object): Object; BEGIN GDResourceFolder__clinit(); GDResourceFolder__sv_RESOURCES := v; RETURN v END GDResourceFolder__sset_RESOURCES;
+PROCEDURE GDResourceFolder__clinit*();
+BEGIN
+    IF GDResourceFolder__sinit THEN RETURN END
+    GDResourceFolder__sinit := TRUE
+    Object__clinit()
+    GDResourceFolder__sv_RESOURCES := jr_str("Resources: ")
+END GDResourceFolder__clinit;
+PROCEDURE GDResourceFolder__initFields*(this: GDResourceFolder);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_resourceList := BasicArrayListD__new_0__h()
+END GDResourceFolder__initFields;
+PROCEDURE GDResourceFolder__init_1__pO*(this: GDResourceFolder; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_jsonArray: Object
+    l_size: INT32
+    l_nextJSONObject: Object
+    l_index: INT32
+    l_commonStrings: Object
+BEGIN
+    Object__init_0__h(this)
+    GDResourceFolder__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_name := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+        l_jsonArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_RESOURCES__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_jsonArray)
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_jsonArray, l_index)
+            jm_add_1__hT__cBasicArrayList(this.f_resourceList, jm_getString_1__hT__cJSONObject(l_nextJSONObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings)))
+            l_index := l_index + 1
+        END
+        l_commonStrings := CommonStrings__s_getInstance_0__h()
+        jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jr_concat(GDResourceFolder__sget_RESOURCES(), jr_strI(jm_size_0__h__cBasicArrayList(this.f_resourceList))), this, jgetf_CONSTRUCTOR__cCommonStrings(l_commonStrings))
+END GDResourceFolder__init_1__pO;
+PROCEDURE GDResourceFolder__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDResourceFolder
+BEGIN
+    GDResourceFolder__clinit()
+    NEW(this)
+    GDResourceFolder__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDResourceFolder__new_1__pO;
+

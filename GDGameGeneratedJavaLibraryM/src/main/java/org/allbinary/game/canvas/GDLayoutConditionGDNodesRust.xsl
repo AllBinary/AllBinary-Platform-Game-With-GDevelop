@@ -18,8 +18,8 @@
 <xsl:variable name="node17119" select="number(substring(generate-id($conditions[1]),2)) - 65536"/>
 <xsl:variable name="node18820" select="number(substring(generate-id($events[32]),2)) - 65536"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/><xsl:call-template name="fragment31"/><xsl:call-template name="fragment32"/><xsl:call-template name="fragment33"/><xsl:call-template name="fragment34"/><xsl:call-template name="fragment35"/><xsl:call-template name="fragment36"/><xsl:call-template name="fragment37"/><xsl:call-template name="fragment38"/><xsl:call-template name="fragment39"/><xsl:call-template name="fragment40"/><xsl:call-template name="fragment41"/><xsl:call-template name="fragment42"/><xsl:call-template name="fragment43"/><xsl:call-template name="fragment44"/><xsl:call-template name="fragment45"/><xsl:call-template name="fragment46"/><xsl:call-template name="fragment47"/><xsl:call-template name="fragment48"/><xsl:call-template name="fragment49"/><xsl:call-template name="fragment50"/><xsl:call-template name="fragment51"/><xsl:call-template name="fragment52"/><xsl:call-template name="fragment53"/><xsl:call-template name="fragment54"/><xsl:call-template name="fragment55"/><xsl:call-template name="fragment56"/><xsl:call-template name="fragment57"/><xsl:call-template name="fragment58"/><xsl:call-template name="fragment59"/><xsl:call-template name="fragment60"/><xsl:call-template name="fragment61"/><xsl:call-template name="fragment62"/><xsl:call-template name="fragment63"/><xsl:call-template name="fragment64"/><xsl:call-template name="fragment65"/><xsl:call-template name="fragment66"/><xsl:call-template name="fragment67"/><xsl:call-template name="fragment68"/><xsl:call-template name="fragment69"/><xsl:call-template name="fragment70"/></xsl:when>
-<xsl:when test="$index=1"><xsl:call-template name="fragment71"/><xsl:call-template name="fragment72"/><xsl:call-template name="fragment73"/><xsl:call-template name="fragment74"/><xsl:call-template name="fragment75"/><xsl:call-template name="fragment76"/></xsl:when>
+<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/><xsl:call-template name="fragment22"/><xsl:call-template name="fragment23"/><xsl:call-template name="fragment24"/><xsl:call-template name="fragment25"/><xsl:call-template name="fragment26"/><xsl:call-template name="fragment27"/><xsl:call-template name="fragment28"/><xsl:call-template name="fragment29"/><xsl:call-template name="fragment30"/><xsl:call-template name="fragment31"/><xsl:call-template name="fragment32"/><xsl:call-template name="fragment33"/><xsl:call-template name="fragment34"/><xsl:call-template name="fragment35"/><xsl:call-template name="fragment36"/><xsl:call-template name="fragment37"/><xsl:call-template name="fragment38"/><xsl:call-template name="fragment39"/><xsl:call-template name="fragment40"/><xsl:call-template name="fragment41"/><xsl:call-template name="fragment42"/><xsl:call-template name="fragment43"/><xsl:call-template name="fragment44"/><xsl:call-template name="fragment45"/><xsl:call-template name="fragment46"/><xsl:call-template name="fragment47"/><xsl:call-template name="fragment48"/><xsl:call-template name="fragment49"/><xsl:call-template name="fragment50"/><xsl:call-template name="fragment51"/><xsl:call-template name="fragment52"/><xsl:call-template name="fragment53"/><xsl:call-template name="fragment54"/><xsl:call-template name="fragment55"/><xsl:call-template name="fragment56"/><xsl:call-template name="fragment57"/><xsl:call-template name="fragment58"/><xsl:call-template name="fragment59"/><xsl:call-template name="fragment60"/><xsl:call-template name="fragment61"/><xsl:call-template name="fragment62"/><xsl:call-template name="fragment63"/><xsl:call-template name="fragment64"/><xsl:call-template name="fragment65"/><xsl:call-template name="fragment66"/><xsl:call-template name="fragment67"/><xsl:call-template name="fragment68"/><xsl:call-template name="fragment69"/><xsl:call-template name="fragment70"/><xsl:call-template name="fragment71"/><xsl:call-template name="fragment72"/><xsl:call-template name="fragment73"/><xsl:call-template name="fragment74"/><xsl:call-template name="fragment75"/><xsl:call-template name="fragment76"/><xsl:call-template name="fragment77"/><xsl:call-template name="fragment78"/><xsl:call-template name="fragment79"/></xsl:when>
+<xsl:when test="$index=1"><xsl:call-template name="fragment80"/><xsl:call-template name="fragment81"/><xsl:call-template name="fragment82"/><xsl:call-template name="fragment83"/><xsl:call-template name="fragment84"/><xsl:call-template name="fragment85"/><xsl:call-template name="fragment86"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDLayoutConditionGDNodes</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -150,6 +150,63 @@ pub struct GD0SpecialAnimationConditionGDNodes {
     pub imageResources: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationImageResources&gt;&gt;&gt;,
     pub resources: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGDResources&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodes
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodes {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.touchScreenFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.touchMotionGestureFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.rectangleCollisionUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.smallIntegerSingletonFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.groupLayerManagerListener, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobalsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.objectStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdNodeStatsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameTickTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameTickDisplayInfoSingleton, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdBehaviorUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.imageResources, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.resources, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.touchScreenFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.touchMotionGestureFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.rectangleCollisionUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.smallIntegerSingletonFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.groupLayerManagerListener);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobalsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.objectStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdNodeStatsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameTickTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameTickDisplayInfoSingleton);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdBehaviorUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.imageResources);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.resources);
+    }
+}
 
 pub static mut GD0SpecialAnimationConditionGDNodes_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for GD0SpecialAnimationConditionGDNodes {
@@ -164,11 +221,7 @@ impl crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimati
 impl crate::org::allbinary::animation::SequenceInterface::SequenceInterface for GD0SpecialAnimationConditionGDNodes {
     fn setSequence(&amp;mut self, p1: Vec&lt;i32&gt;) { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::setSequence(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self), p1) }
     fn getSequence(&amp;mut self) -&gt; Vec&lt;i32&gt; { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::getSequence(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment1">
-<xsl:text>}
+}
 impl crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface for GD0SpecialAnimationConditionGDNodes {
     fn getSize(&amp;mut self) -&gt; i32 { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::getSize(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
     fn previousFrame(&amp;mut self) { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::previousFrame(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
@@ -232,7 +285,11 @@ impl GD0SpecialAnimationConditionGDNodes {
             let mut scaleLayout: i32 = 1;
             let mut scaleTouchButtons: f32 = 1.0_f32;
             let mut NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0SpecialAnimationConditionGDNodesAnonymous60::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodes&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
-            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>.clone(); java_field })) as usize])) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("</xsl:text><xsl:value-of select="$node17119"/><xsl:text>"))));
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>.clone(); java_field })) as usize] = NODE_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>.clone();
@@ -252,11 +309,7 @@ impl GD0SpecialAnimationConditionGDNodes {
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_18246.clone(); java_field })) as usize] = NODE_18246.clone();
             let mut NODE_18306: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0SpecialAnimationConditionGDNodesAnonymous56::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodes&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_18306.clone(); java_field })) as usize])) {
+            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_18306.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("18306"))));
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_18306.clone(); java_field })) as usize] = NODE_18306.clone();
@@ -286,7 +339,11 @@ impl GD0SpecialAnimationConditionGDNodes {
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_18615.clone(); java_field })) as usize] = NODE_18615.clone();
             let mut NODE_18617: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0SpecialAnimationConditionGDNodesAnonymous50::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodes&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
-            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_18617.clone(); java_field })) as usize])) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_18617.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("18617"))));
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_18617.clone(); java_field })) as usize] = NODE_18617.clone();
@@ -306,11 +363,7 @@ impl GD0SpecialAnimationConditionGDNodes {
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_18777.clone(); java_field })) as usize] = NODE_18777.clone();
             let mut NODE_18795: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0SpecialAnimationConditionGDNodesAnonymous46::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodes&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_18795.clone(); java_field })) as usize])) {
+            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_18795.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("18795"))));
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_18795.clone(); java_field })) as usize] = NODE_18795.clone();
@@ -340,7 +393,11 @@ impl GD0SpecialAnimationConditionGDNodes {
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19241.clone(); java_field })) as usize] = NODE_19241.clone();
             let mut NODE_19301: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0SpecialAnimationConditionGDNodesAnonymous40::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodes&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
-            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19301.clone(); java_field })) as usize])) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19301.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("19301"))));
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19301.clone(); java_field })) as usize] = NODE_19301.clone();
@@ -360,11 +417,7 @@ impl GD0SpecialAnimationConditionGDNodes {
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19481.clone(); java_field })) as usize] = NODE_19481.clone();
             let mut NODE_19564: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0SpecialAnimationConditionGDNodesAnonymous36::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodes&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19564.clone(); java_field })) as usize])) {
+            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19564.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("19564"))));
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19564.clone(); java_field })) as usize] = NODE_19564.clone();
@@ -392,7 +445,11 @@ impl GD0SpecialAnimationConditionGDNodes {
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19748.clone(); java_field })) as usize] = NODE_19748.clone();
             let mut NODE_19791: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0SpecialAnimationConditionGDNodesAnonymous29::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodes&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
             if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19791.clone(); java_field })) as usize])) {
-                panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("19791"))));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>                panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("19791"))));
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19791.clone(); java_field })) as usize] = NODE_19791.clone();
             { let java_arguments = (crate::java_into_object(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19791.clone(); java_field })) as usize].clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(({ let java_field = jcall!(this.gdNodes).runnableList.clone(); java_field })), java_arguments.0) };
@@ -412,11 +469,7 @@ impl GD0SpecialAnimationConditionGDNodes {
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19930.clone(); java_field })) as usize] = NODE_19930.clone();
             let mut NODE_19973: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0SpecialAnimationConditionGDNodesAnonymous22::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodes&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19973.clone(); java_field })) as usize])) {
+            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19973.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("19973"))));
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_19973.clone(); java_field })) as usize] = NODE_19973.clone();
@@ -446,7 +499,11 @@ impl GD0SpecialAnimationConditionGDNodes {
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_20263.clone(); java_field })) as usize] = NODE_20263.clone();
             let mut NODE_20359: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0SpecialAnimationConditionGDNodesAnonymous12::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodes&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
-            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_20359.clone(); java_field })) as usize])) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_20359.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("20359"))));
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_20359.clone(); java_field })) as usize] = NODE_20359.clone();
@@ -466,11 +523,7 @@ impl GD0SpecialAnimationConditionGDNodes {
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_20608.clone(); java_field })) as usize] = NODE_20608.clone();
             let mut NODE_20727: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0SpecialAnimationConditionGDNodesAnonymous8::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodes&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_20727.clone(); java_field })) as usize])) {
+            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_20727.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("20727"))));
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_20727.clone(); java_field })) as usize] = NODE_20727.clone();
@@ -500,7 +553,11 @@ impl GD0SpecialAnimationConditionGDNodes {
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_21177.clone(); java_field })) as usize] = NODE_21177.clone();
             let mut NODE_21179: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD0SpecialAnimationConditionGDNodesAnonymous2::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodes&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
-            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_21179.clone(); java_field })) as usize])) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_21179.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("21179"))));
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_21179.clone(); java_field })) as usize] = NODE_21179.clone();
@@ -521,7 +578,7 @@ impl GD0SpecialAnimationConditionGDNodes {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }
@@ -535,11 +592,7 @@ impl GD0SpecialAnimationConditionGDNodes {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::animation::SequenceInterface::SequenceInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::SequenceInterface::SequenceInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface&gt;&gt;));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::animation::special::SpecialAnimationInterface::SpecialAnimationInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::special::SpecialAnimationInterface::SpecialAnimationInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::animation::special::SpecialAnimationInterface::SpecialAnimationInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::special::SpecialAnimationInterface::SpecialAnimationInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodes SpecialAnimation IndexedAnimation Animation ");
@@ -591,7 +644,11 @@ impl GD0SpecialAnimationConditionGDNodes {
 }
 impl std::ops::Deref for GD0SpecialAnimationConditionGDNodes {
     type Target = SpecialAnimation;
-    fn deref(&amp;self) -&gt; &amp;Self::Target { &amp;self.base }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    fn deref(&amp;self) -&gt; &amp;Self::Target { &amp;self.base }
 }
 impl std::ops::DerefMut for GD0SpecialAnimationConditionGDNodes {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
@@ -624,6 +681,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous1 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous1 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous1 {
@@ -649,7 +723,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous1 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -661,11 +735,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous1 {
             self.base.processStats();
             let mut result: bool = false;
             let mut gdGameLayerList2: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).ShipGDGameLayerList.clone(); java_field }).clone();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>            let mut gdGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).BombGDGameLayerList.clone(); java_field }).clone();
+            let mut gdGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).BombGDGameLayerList.clone(); java_field }).clone();
             let mut index2: i32 = 0;
             while index2 &lt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList2)) } {
                 let mut initialSize2: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList2)) };
@@ -686,7 +756,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous1 {
                         result = true;
                     }
                     if initialSize &gt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) } {
-                        index -= 1;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>                        index -= 1;
                     }
                     index += 1;
                 }
@@ -741,11 +815,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous1 {
 
         // throws Exception
         pub fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>            let mut result: bool = false;
+            let mut result: bool = false;
             let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut ShipGDGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).ShipGDGameLayerList.clone(); java_field }).clone();
                 if ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(ShipGDGameLayerList)) }) == 0 {
@@ -760,7 +830,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous1 {
                 let mut BombGDGameLayer25: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (0,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(BombGDGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
                 let mut Bomb25: Option&lt;Rc&lt;RefCell&lt;Bomb&gt;&gt;&gt; = (({ let java_field = jcall!(BombGDGameLayer25).as_GDGameLayer_mut().gdObject.clone(); java_field })).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Bomb&gt;() }, "ClassCastException: not a Bomb"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Bomb&gt;) } });
                 if { let java_arguments = (BombGDGameLayer25.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;), ShipGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::isCollision(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(BombGDGameLayer25)) }), java_arguments.0, java_arguments.1) } {
-                    if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(BombGDGameLayer25)) } {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>                    if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(BombGDGameLayer25)) } {
                         jcall!(self.logUtil).putF(format!("{}{}", self.CONDITION_AS_STRING_21198, String::from(" GD Collision not allowed is already destroyed")), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
                         return Some(result.clone());
                     }
@@ -834,11 +908,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
     fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment10">
-<xsl:text>}
+}
 
 
 pub struct GD0SpecialAnimationConditionGDNodesAnonymous2 {
@@ -849,6 +919,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous2 {
     pub CONDITION_AS_STRING_21179: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous2
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous2 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -875,7 +962,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous2 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -890,7 +977,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous2 {
             let mut EnemySize3: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).EnemyGDGameLayerListOfList.clone(); java_field }))) };
             for EnemyIndex3 in (0..EnemySize3) {
                 let mut gdGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let erased = ({ let java_arguments = (EnemyIndex3.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(({ let java_field = jcall!(self.globals).EnemyGDGameLayerListOfList.clone(); java_field })), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::BasicArrayList::BasicArrayList&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;) }) });
-                let mut index2: i32 = 0;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment11">
+<xsl:text>                let mut index2: i32 = 0;
                 while index2 &lt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList2)) } {
                     let mut initialSize2: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList2)) };
                     let mut gameLayer2: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index2.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList2), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
@@ -934,11 +1025,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous2 {
             for EnemyIndex3 in (0..EnemySize3) {
                 let mut gdGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let erased = ({ let java_arguments = (EnemyIndex3.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(({ let java_field = jcall!(self.globals).EnemyGDGameLayerListOfList.clone(); java_field })), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::BasicArrayList::BasicArrayList&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;) }) });
                 let mut gameLayer2: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index3.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList2), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment11">
-<xsl:text>                let mut index: i32 = 0;
+                let mut index: i32 = 0;
                 while index &lt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) } {
                     let mut initialSize: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) };
                     let mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
@@ -951,7 +1038,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous2 {
                         jcall!(self.gameGlobals).tempGameLayerArray[(1) as usize] = gameLayer.clone();
                         jcall!(self.gameGlobals).tempGameLayerArray[(7) as usize] = gameLayer2.clone();
                         jcall!(self.gameGlobals).tempGameLayerArray[(25) as usize] = gameLayer.clone();
-                        result = true;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment12">
+<xsl:text>                        result = true;
                     }
                     if initialSize &gt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) } {
                         index -= 1;
@@ -999,11 +1090,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous2 {
                         result = true;
                     }
                 }None
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>            })) {
+            })) {
                 Ok(java_return) =&gt; java_return,
                 Err(e) =&gt; {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
@@ -1035,7 +1122,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous2 {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous2 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-        }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>        }
         this
     }
 
@@ -1081,6 +1172,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous3 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous3
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous3 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous3 {
@@ -1106,7 +1214,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous3 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -1173,11 +1281,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous3 {
 
         // throws Exception
         pub fn processMotionSub(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>            jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_21224.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
+            jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_21224.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
         }
         
 
@@ -1199,7 +1303,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous3 {
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)
     pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        if let Some(reference) = &amp;this {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>        if let Some(reference) = &amp;this {
             let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous3 GDNode ");
@@ -1255,6 +1363,25 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous4 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous4
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous4 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.groupLayerManagerListener, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.groupLayerManagerListener);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous4 {
@@ -1281,7 +1408,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous4 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -1343,7 +1470,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous4 {
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment14">
+<xsl:template name="fragment15">
 <xsl:text>            panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
         }
 
@@ -1403,6 +1530,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous5 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous5
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous5 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous5 {
@@ -1428,7 +1572,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous5 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -1450,17 +1594,17 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous5 {
                     let mut initialSize: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) };
                     let mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
                     if { let java_arguments = (gameLayer2.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;), gameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::isCollision(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(gameLayer2)) }), java_arguments.0, java_arguments.1) } {
-                        if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(gameLayer2)) } {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>                        if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(gameLayer2)) } {
                             jcall!(self.logUtil).putF(format!("{}{}", self.CONDITION_AS_STRING_20882, String::from(" Collision not allowed is already destroyed")), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
                             return result.clone();
                         }
                         jcall!(self.gameGlobals).tempGameLayerArray[(0) as usize] = gameLayer2.clone();
                         jcall!(self.gameGlobals).tempGameLayerArray[(1) as usize] = gameLayer.clone();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>                        jcall!(self.gameGlobals).tempGameLayerArray[(15) as usize] = gameLayer2.clone();
+                        jcall!(self.gameGlobals).tempGameLayerArray[(15) as usize] = gameLayer2.clone();
                         jcall!(self.gameGlobals).tempGameLayerArray[(34) as usize] = gameLayer.clone();
                         result = true;
                     }
@@ -1533,13 +1677,13 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous5 {
                     return Some(false);
                 }
                 let mut UFOGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (0,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(UFOGDGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
-                let mut UFO: Option&lt;Rc&lt;RefCell&lt;UFO&gt;&gt;&gt; = (({ let java_field = jcall!(UFOGDGameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field })).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;UFO&gt;() }, "ClassCastException: not a UFO"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;UFO&gt;) } });
-                if { let java_arguments = (BulletGDGameLayer25.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;), UFOGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::isCollision(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(BulletGDGameLayer25)) }), java_arguments.0, java_arguments.1) } {
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment16">
-<xsl:text>                    if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(BulletGDGameLayer25)) } {
+<xsl:template name="fragment17">
+<xsl:text>                let mut UFO: Option&lt;Rc&lt;RefCell&lt;UFO&gt;&gt;&gt; = (({ let java_field = jcall!(UFOGDGameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field })).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;UFO&gt;() }, "ClassCastException: not a UFO"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;UFO&gt;) } });
+                if { let java_arguments = (BulletGDGameLayer25.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;), UFOGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::isCollision(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(BulletGDGameLayer25)) }), java_arguments.0, java_arguments.1) } {
+                    if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(BulletGDGameLayer25)) } {
                         jcall!(self.logUtil).putF(format!("{}{}", self.CONDITION_AS_STRING_20882, String::from(" GD Collision not allowed is already destroyed")), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
                         return Some(result.clone());
                     }
@@ -1622,6 +1766,17 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous6 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous6
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous6 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous6 {
@@ -1644,7 +1799,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous6 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -1667,7 +1822,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous6 {
 
         // throws Exception
         pub fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool {
-            { let java_arguments = (gameLayerArray.clone(),); self.base.processGDStats(java_arguments.0) };
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>            { let java_arguments = (gameLayerArray.clone(),); self.base.processGDStats(java_arguments.0) };
             let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 return Some(self.process());
             })) {
@@ -1698,11 +1857,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous6 {
         if let Some(reference) = &amp;this {
             let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous6 GDNode ");
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous6 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous6 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
@@ -1749,6 +1904,25 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous7 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous7
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous7 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.groupLayerManagerListener, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.groupLayerManagerListener);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous7 {
@@ -1775,7 +1949,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous7 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -1809,7 +1983,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous7 {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
 
                 jcall!(self.logUtil).put(format!("{}{}", ({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }), self.CONDITION_AS_STRING_20749), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
-                None
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>                None
                 }
             };if let Some(java_return) = java_try_result { return java_return; }
             return true;
@@ -1870,11 +2048,7 @@ impl std::ops::Deref for GD0SpecialAnimationConditionGDNodesAnonymous7 {
 }
 impl std::ops::DerefMut for GD0SpecialAnimationConditionGDNodesAnonymous7 {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment18">
-<xsl:text>}
+}
 
 impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimationConditionGDNodesAnonymous7 {
     fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
@@ -1899,6 +2073,27 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous8 {
     pub CONDITION_AS_STRING_20727: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous8
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous8 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameTickTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.resources, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameTickTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.resources);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -1928,7 +2123,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous8 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -1956,7 +2151,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous8 {
 
         // throws Exception
         pub fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool {
-            { let java_arguments = (gameLayerArray.clone(),); self.base.processGDStats(java_arguments.0) };
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>            { let java_arguments = (gameLayerArray.clone(),); self.base.processGDStats(java_arguments.0) };
             let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 return Some(self.process());
             })) {
@@ -2027,11 +2226,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
     fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>}
+}
 
 
 pub struct GD0SpecialAnimationConditionGDNodesAnonymous9 {
@@ -2042,6 +2237,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous9 {
     pub CONDITION_AS_STRING_20608: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous9
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous9 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -2068,7 +2280,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous9 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -2085,7 +2297,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous9 {
             while index2 &lt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList2)) } {
                 let mut initialSize2: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList2)) };
                 let mut gameLayer2: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index2.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList2), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
-                let mut index: i32 = 0;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>                let mut index: i32 = 0;
                 while index &lt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) } {
                     let mut initialSize: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) };
                     let mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
@@ -2127,11 +2343,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous9 {
                 let mut initialSize: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) };
                 let mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
                 if { let java_arguments = (gameLayer2.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;), gameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::isCollision(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(gameLayer2)) }), java_arguments.0, java_arguments.1) } {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment20">
-<xsl:text>                    if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(gameLayer2)) } {
+                    if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(gameLayer2)) } {
                         jcall!(self.logUtil).putF(format!("{}{}", self.CONDITION_AS_STRING_20608, String::from(" Collision not allowed is already destroyed")), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
                         return result.clone();
                     }
@@ -2167,7 +2379,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous9 {
                     return Some(false);
                 }
                 let mut BombGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (0,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(BombGDGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
-                let mut Bomb: Option&lt;Rc&lt;RefCell&lt;Bomb&gt;&gt;&gt; = (({ let java_field = jcall!(BombGDGameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field })).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Bomb&gt;() }, "ClassCastException: not a Bomb"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Bomb&gt;) } });
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment22">
+<xsl:text>                let mut Bomb: Option&lt;Rc&lt;RefCell&lt;Bomb&gt;&gt;&gt; = (({ let java_field = jcall!(BombGDGameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field })).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Bomb&gt;() }, "ClassCastException: not a Bomb"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Bomb&gt;) } });
                 let mut BaseGDGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).BaseGDGameLayerList.clone(); java_field }).clone();
                 if ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(BaseGDGameLayerList)) }) == 0 {
                     return Some(false);
@@ -2221,11 +2437,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous9 {
 
     // The object before its constructor runs (two-phase construction, see new)
     pub fn default_struct() -&gt; Self {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment21">
-<xsl:text>        Self {
+        Self {
             base: GDNode::default_struct(),
             jouter: std::ptr::null_mut(),
             jouter_rc: None,
@@ -2266,6 +2478,29 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous10 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous10
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous10 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment23">
+<xsl:text>    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous10 {
@@ -2292,7 +2527,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous10 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -2386,11 +2621,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment22">
-<xsl:text>    fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
+    fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
     fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
 }
@@ -2405,6 +2636,29 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous11 {
     pub CONDITION_AS_STRING_20460: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous11
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous11 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment24">
+<xsl:text>        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -2432,7 +2686,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous11 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -2541,14 +2795,31 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous12 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
-
-
-impl GD0SpecialAnimationConditionGDNodesAnonymous12 {
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous12
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous12 {
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment23">
-<xsl:text>        
+<xsl:template name="fragment25">
+<xsl:text>    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
+
+
+impl GD0SpecialAnimationConditionGDNodesAnonymous12 {
+        
 
         pub fn new_struct(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Self {
             let mut java_value = Self::default_struct();
@@ -2570,7 +2841,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous12 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -2628,12 +2899,12 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous12 {
             while index &lt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) } {
                 let mut initialSize: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) };
                 let mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
-                if { let java_arguments = (gameLayer2.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;), gameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::isCollision(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(gameLayer2)) }), java_arguments.0, java_arguments.1) } {
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment24">
-<xsl:text>                    if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(gameLayer2)) } {
+<xsl:template name="fragment26">
+<xsl:text>                if { let java_arguments = (gameLayer2.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;), gameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::isCollision(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(gameLayer2)) }), java_arguments.0, java_arguments.1) } {
+                    if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(gameLayer2)) } {
                         jcall!(self.logUtil).putF(format!("{}{}", self.CONDITION_AS_STRING_20359, String::from(" Collision not allowed is already destroyed")), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
                         return result.clone();
                     }
@@ -2715,18 +2986,18 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous12 {
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous12 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous12 GDNode ");
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment27">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous12 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
         this
     }
 
     // The object before its constructor runs (two-phase construction, see new)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment25">
-<xsl:text>    pub fn default_struct() -&gt; Self {
+    pub fn default_struct() -&gt; Self {
         Self {
             base: GDNode::default_struct(),
             jouter: std::ptr::null_mut(),
@@ -2767,6 +3038,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous13 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous13
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous13 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous13 {
@@ -2792,7 +3080,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous13 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -2816,7 +3104,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous13 {
                     if { let java_arguments = (gameLayer2.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;), gameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::isCollision(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(gameLayer2)) }), java_arguments.0, java_arguments.1) } {
                         if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(gameLayer2)) } {
                             jcall!(self.logUtil).putF(format!("{}{}", self.CONDITION_AS_STRING_20263, String::from(" Collision not allowed is already destroyed")), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
-                            return result.clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment28">
+<xsl:text>                            return result.clone();
                         }
                         jcall!(self.gameGlobals).tempGameLayerArray[(0) as usize] = gameLayer2.clone();
                         jcall!(self.gameGlobals).tempGameLayerArray[(1) as usize] = gameLayer.clone();
@@ -2846,11 +3138,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous13 {
             let mut gdGameLayerList2: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).BulletGDGameLayerList.clone(); java_field }).clone();
             let mut gdGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).BombGDGameLayerList.clone(); java_field }).clone();
             let mut gameLayer2: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index3.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList2), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment26">
-<xsl:text>            let mut index: i32 = 0;
+            let mut index: i32 = 0;
             while index &lt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) } {
                 let mut initialSize: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) };
                 let mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
@@ -2898,7 +3186,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous13 {
                 }
                 let mut BombGDGameLayer25: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (0,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(BombGDGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
                 let mut Bomb25: Option&lt;Rc&lt;RefCell&lt;Bomb&gt;&gt;&gt; = (({ let java_field = jcall!(BombGDGameLayer25).as_GDGameLayer_mut().gdObject.clone(); java_field })).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Bomb&gt;() }, "ClassCastException: not a Bomb"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Bomb&gt;) } });
-                if { let java_arguments = (BombGDGameLayer25.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;), BulletGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::isCollision(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(BombGDGameLayer25)) }), java_arguments.0, java_arguments.1) } {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment29">
+<xsl:text>                if { let java_arguments = (BombGDGameLayer25.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;), BulletGDGameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::isCollision(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(BombGDGameLayer25)) }), java_arguments.0, java_arguments.1) } {
                     if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(BombGDGameLayer25)) } {
                         jcall!(self.logUtil).putF(format!("{}{}", self.CONDITION_AS_STRING_20263, String::from(" GD Collision not allowed is already destroyed")), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
                         return Some(result.clone());
@@ -2922,11 +3214,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous13 {
 
         pub fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) {
             let mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; = ({ let java_field = jcall!(gameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment27">
-<xsl:text>            self.processGDObject(gdObject.clone(), x.clone(), y.clone());
+            self.processGDObject(gdObject.clone(), x.clone(), y.clone());
         }
         
 
@@ -2989,6 +3277,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous14 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous14
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous14 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous14 {
@@ -3014,7 +3319,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous14 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -3027,7 +3332,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous14 {
             let mut result: bool = false;
             let mut gdGameLayerList2: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).BulletGDGameLayerList.clone(); java_field }).clone();
             let mut EnemySize3: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).EnemyGDGameLayerListOfList.clone(); java_field }))) };
-            for EnemyIndex3 in (0..EnemySize3) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment30">
+<xsl:text>            for EnemyIndex3 in (0..EnemySize3) {
                 let mut gdGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let erased = ({ let java_arguments = (EnemyIndex3.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(({ let java_field = jcall!(self.globals).EnemyGDGameLayerListOfList.clone(); java_field })), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::BasicArrayList::BasicArrayList&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;) }) });
                 let mut index2: i32 = 0;
                 while index2 &lt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList2)) } {
@@ -3038,11 +3347,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous14 {
                         let mut initialSize: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) };
                         let mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
                         if { let java_arguments = (gameLayer2.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;), gameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::isCollision(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(gameLayer2)) }), java_arguments.0, java_arguments.1) } {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment28">
-<xsl:text>                            if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(gameLayer2)) } {
+                            if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(gameLayer2)) } {
                                 jcall!(self.logUtil).putF(format!("{}{}", self.CONDITION_AS_STRING_20149, String::from(" Collision not allowed is already destroyed")), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
                                 return result.clone();
                             }
@@ -3082,7 +3387,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous14 {
                     let mut initialSize: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) };
                     let mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
                     if { let java_arguments = (gameLayer2.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;), gameLayer.clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::CollidableCompositeLayer::CollidableCompositeLayerDyn&gt;&gt;),); crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableBaseBehaviorDyn::isCollision(jcall!({ let java_arguments = (); crate::org::allbinary::game::collision::CollidableInterfaceCompositeInterface::CollidableInterfaceCompositeInterface::getCollidableInferface(jcall!(gameLayer2)) }), java_arguments.0, java_arguments.1) } {
-                        if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(gameLayer2)) } {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment31">
+<xsl:text>                        if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(gameLayer2)) } {
                             jcall!(self.logUtil).putF(format!("{}{}", self.CONDITION_AS_STRING_20149, String::from(" Collision not allowed is already destroyed")), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
                             return result.clone();
                         }
@@ -3121,11 +3430,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous14 {
                 let mut BulletGDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (0,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(BulletGDGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
                 let mut Bullet: Option&lt;Rc&lt;RefCell&lt;Bullet&gt;&gt;&gt; = (({ let java_field = jcall!(BulletGDGameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field })).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Bullet&gt;() }, "ClassCastException: not a Bullet"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Bullet&gt;) } });
                 let mut sizeG25: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(self.globals).EnemyGDGameLayerListOfList.clone(); java_field }))) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment29">
-<xsl:text>                for indexG25 in (0..sizeG25) {
+                for indexG25 in (0..sizeG25) {
                     let mut EnemyGDGameLayerList25: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (indexG25.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(({ let java_field = jcall!(self.globals).EnemyGDGameLayerListOfList.clone(); java_field })), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::BasicArrayList::BasicArrayList&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;) }) };
                     if ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(EnemyGDGameLayerList25)) }) == 0 {
                         return Some(false);
@@ -3171,7 +3476,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous14 {
             let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous14 GDNode ");
-            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment32">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous14 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
@@ -3221,6 +3530,25 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous15 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous15
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous15 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.groupLayerManagerListener, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.groupLayerManagerListener);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous15 {
@@ -3235,11 +3563,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous15 {
 
         // The Java constructor on the object (two-phase construction: this is registered)
         pub fn init_struct(&amp;mut self) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment30">
-<xsl:text>            let this: &amp;mut Self = self;
+            let this: &amp;mut Self = self;
             let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
         this.base.init_struct(20054);
         this.groupLayerManagerListener = GroupLayerManagerListener::getInstance();
@@ -3251,7 +3575,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous15 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -3320,7 +3644,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous15 {
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous15 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous15 GDNode ");
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment33">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous15 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
         this
@@ -3369,6 +3697,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous18 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous18
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous18 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous18 {
@@ -3394,7 +3739,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous18 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -3405,15 +3750,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous18 {
         pub fn process(&amp;mut self) -&gt; bool {
             self.base.processStats();
             jcall!(self.logUtil).putF(self.CONDITION_AS_STRING_20035.clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
-            jcall!(self.globals).inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_KEY_NUM0.with(Clone::clone)) as usize] = GD0SpecialAnimationConditionGDNodesAnonymous17::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous18&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self)));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment31">
-<xsl:text>            let mut size: i32 = ({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }).clone();
+            jcall!(self.globals).inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_KEY_NUM0.with(Clone::clone)) as usize] = GD0SpecialAnimationConditionGDNodesAnonymous17::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous18&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn&gt;&gt;);
+            let mut size: i32 = ({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }).clone();
             for index in (0..size) {
                 if index != crate::javax::microedition::lcdui::Canvas::Canvas_KEY_NUM0.with(Clone::clone) {
-                    jcall!(self.globals).unmappedInputProcessorArray[(index) as usize] = GD0SpecialAnimationConditionGDNodesAnonymous16::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous18&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self)));
+                    jcall!(self.globals).unmappedInputProcessorArray[(index) as usize] = GD0SpecialAnimationConditionGDNodesAnonymous16::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous18&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn&gt;&gt;);
                 }
             }
             jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_20035.clone(); java_field })) as usize] = GDNode::new(20035).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
@@ -3453,7 +3794,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous18 {
         
 
         pub fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) {
-            panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment34">
+<xsl:text>            panic!("{:?}", format!("{}: {:?}", "RuntimeException", ()));
         }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)
@@ -3509,6 +3854,21 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous16 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous18,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous18&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous16
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous16 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous16 {
@@ -3529,7 +3889,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous16 {
     }
 
     pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous18, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous18&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
             
 
@@ -3565,11 +3925,7 @@ impl crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorD
     fn as_GameInputProcessor_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessor { &amp;mut self.base }
     fn processEvent(&amp;mut self, mut allbinaryLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, mut gameKeyEvent: Option&lt;Rc&lt;RefCell&lt;GameKeyEvent&gt;&gt;&gt;) { Self::processEvent(self, allbinaryLayerManager, gameKeyEvent) }
     fn processReleasedEvent(&amp;mut self, mut allbinaryLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, mut gameKeyEvent: Option&lt;Rc&lt;RefCell&lt;GameKeyEvent&gt;&gt;&gt;) { Self::processReleasedEvent(self, allbinaryLayerManager, gameKeyEvent) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment32">
-<xsl:text>    fn process(&amp;mut self, mut allbinaryLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, mut keyAsInteger: Option&lt;i32&gt;) { Self::process(self, allbinaryLayerManager, keyAsInteger) }
+    fn process(&amp;mut self, mut allbinaryLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, mut keyAsInteger: Option&lt;i32&gt;) { Self::process(self, allbinaryLayerManager, keyAsInteger) }
     fn processReleased(&amp;mut self, mut allbinaryLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, mut keyAsInteger: Option&lt;i32&gt;) { Self::processReleased(self, allbinaryLayerManager, keyAsInteger) }
 }
 
@@ -3582,6 +3938,27 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous17 {
     pub hasPressed: bool,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous18,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous18&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous17
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous17 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment35">
+<xsl:text>    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -3605,7 +3982,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous17 {
     }
 
     pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous18, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous18&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
             
 
@@ -3652,6 +4029,25 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous19 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous19
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous19 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous19 {
@@ -3678,7 +4074,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous19 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -3699,7 +4095,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous19 {
                 }
             }
             self.base.processStatsE();
-            return false;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment36">
+<xsl:text>            return false;
         }
         
 
@@ -3721,11 +4121,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous19 {
                 Ok(_) =&gt; {}
                 Err(e) =&gt; {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
-</xsl:text>
-</xsl:template>
 
-<xsl:template name="fragment33">
-<xsl:text>
                 jcall!(self.logUtil).put(format!("{}{}", ({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }), self.CONDITION_AS_STRING_19992), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
                 }
             }
@@ -3798,6 +4194,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous22 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous22
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous22 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous22 {
@@ -3823,7 +4236,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous22 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -3834,11 +4247,15 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous22 {
         pub fn process(&amp;mut self) -&gt; bool {
             self.base.processStats();
             jcall!(self.logUtil).putF(self.CONDITION_AS_STRING_19973.clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
-            jcall!(self.globals).inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_RIGHT.with(Clone::clone)) as usize] = GD0SpecialAnimationConditionGDNodesAnonymous21::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous22&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self)));
+            jcall!(self.globals).inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_RIGHT.with(Clone::clone)) as usize] = GD0SpecialAnimationConditionGDNodesAnonymous21::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous22&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn&gt;&gt;);
             let mut size: i32 = ({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }).clone();
             for index in (0..size) {
-                if index != crate::javax::microedition::lcdui::Canvas::Canvas_RIGHT.with(Clone::clone) {
-                    jcall!(self.globals).unmappedInputProcessorArray[(index) as usize] = GD0SpecialAnimationConditionGDNodesAnonymous20::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous22&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self)));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment37">
+<xsl:text>                if index != crate::javax::microedition::lcdui::Canvas::Canvas_RIGHT.with(Clone::clone) {
+                    jcall!(self.globals).unmappedInputProcessorArray[(index) as usize] = GD0SpecialAnimationConditionGDNodesAnonymous20::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous22&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn&gt;&gt;);
                 }
             }
             jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19973.clone(); java_field })) as usize] = GDNode::new(19973).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
@@ -3873,11 +4290,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous22 {
 
         pub fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) {
             let mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; = ({ let java_field = jcall!(gameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment34">
-<xsl:text>            self.processGDObject(gdObject.clone(), x.clone(), y.clone());
+            self.processGDObject(gdObject.clone(), x.clone(), y.clone());
         }
         
 
@@ -3938,6 +4351,21 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous20 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous22,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous22&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous20
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous20 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous20 {
@@ -3958,7 +4386,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous20 {
     }
 
     pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous22, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous22&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
             
 
@@ -3979,7 +4407,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous20 {
 
             // throws Exception
             pub fn processReleased(&amp;mut self, mut allbinaryLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, mut keyAsInteger: Option&lt;i32&gt;) {
-            }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment38">
+<xsl:text>            }
 }
 impl std::ops::Deref for GD0SpecialAnimationConditionGDNodesAnonymous20 {
     type Target = GameInputProcessor;
@@ -4008,6 +4440,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous21 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous22,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous22&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous21
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous21 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous21 {
@@ -4030,7 +4479,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous21 {
     }
 
     pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous22, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous22&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
             
 
@@ -4042,11 +4491,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous21 {
             
 
             // throws Exception
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment35">
-<xsl:text>            pub fn processReleasedEvent(&amp;mut self, mut allbinaryLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, mut gameKeyEvent: Option&lt;Rc&lt;RefCell&lt;GameKeyEvent&gt;&gt;&gt;) {
+            pub fn processReleasedEvent(&amp;mut self, mut allbinaryLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, mut gameKeyEvent: Option&lt;Rc&lt;RefCell&lt;GameKeyEvent&gt;&gt;&gt;) {
                 jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19987.clone(); java_field })) as usize]).processReleased();
                 jcall!(self.releasedGameInputProcessor).processReleasedEvent(allbinaryLayerManager.clone(), gameKeyEvent.clone());
             }
@@ -4081,6 +4526,25 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous23 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous23
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous23 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous23 {
@@ -4096,7 +4560,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous23 {
         // The Java constructor on the object (two-phase construction: this is registered)
         pub fn init_struct(&amp;mut self) {
             let this: &amp;mut Self = self;
-            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment39">
+<xsl:text>            let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
         this.base.init_struct(19930);
         this.gdUtil = GDUtil::getInstance();
         this.gameGlobals = GDGameGlobals::getInstance();
@@ -4107,7 +4575,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous23 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -4182,11 +4650,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous23 {
     }
 
     // The object before its constructor runs (two-phase construction, see new)
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment36">
-<xsl:text>    pub fn default_struct() -&gt; Self {
+    pub fn default_struct() -&gt; Self {
         Self {
             base: GDNode::default_struct(),
             jouter: std::ptr::null_mut(),
@@ -4227,6 +4691,27 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous26 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous26
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous26 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment40">
+<xsl:text>        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous26 {
@@ -4252,7 +4737,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous26 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -4263,11 +4748,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous26 {
         pub fn process(&amp;mut self) -&gt; bool {
             self.base.processStats();
             jcall!(self.logUtil).putF(self.CONDITION_AS_STRING_19911.clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
-            jcall!(self.globals).inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_LEFT.with(Clone::clone)) as usize] = GD0SpecialAnimationConditionGDNodesAnonymous25::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous26&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self)));
+            jcall!(self.globals).inputProcessorArray[(crate::javax::microedition::lcdui::Canvas::Canvas_LEFT.with(Clone::clone)) as usize] = GD0SpecialAnimationConditionGDNodesAnonymous25::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous26&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn&gt;&gt;);
             let mut size: i32 = ({ let java_field = jcall!(InputFactory::getInstance()).MAX.clone(); java_field }).clone();
             for index in (0..size) {
                 if index != crate::javax::microedition::lcdui::Canvas::Canvas_LEFT.with(Clone::clone) {
-                    jcall!(self.globals).unmappedInputProcessorArray[(index) as usize] = GD0SpecialAnimationConditionGDNodesAnonymous24::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous26&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self)));
+                    jcall!(self.globals).unmappedInputProcessorArray[(index) as usize] = GD0SpecialAnimationConditionGDNodesAnonymous24::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous26&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn&gt;&gt;);
                 }
             }
             jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19911.clone(); java_field })) as usize] = GDNode::new(19911).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
@@ -4345,11 +4830,7 @@ impl std::ops::DerefMut for GD0SpecialAnimationConditionGDNodesAnonymous26 {
 }
 
 impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimationConditionGDNodesAnonymous26 {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment37">
-<xsl:text>    fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
+    fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
     fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
@@ -4366,6 +4847,25 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous24 {
     pub hasPressed: bool,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous26,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous26&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous24
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous24 {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment41">
+<xsl:text>    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -4387,7 +4887,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous24 {
     }
 
     pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous26, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous26&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
             
 
@@ -4437,6 +4937,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous25 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous26,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous26&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous25
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous25 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous25 {
@@ -4459,7 +4976,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous25 {
     }
 
     pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous26, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous26&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
             
 
@@ -4491,7 +5008,11 @@ impl crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorD
     fn processReleasedEvent(&amp;mut self, mut allbinaryLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, mut gameKeyEvent: Option&lt;Rc&lt;RefCell&lt;GameKeyEvent&gt;&gt;&gt;) { Self::processReleasedEvent(self, allbinaryLayerManager, gameKeyEvent) }
 }
 impl crate::org::allbinary::game::input::GDRGameInputProcessor::GDRGameInputProcessorDyn for GD0SpecialAnimationConditionGDNodesAnonymous25 {
-    fn as_GDRGameInputProcessor(&amp;self) -&gt; &amp;crate::org::allbinary::game::input::GDRGameInputProcessor::GDRGameInputProcessor { &amp;self.base }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment42">
+<xsl:text>    fn as_GDRGameInputProcessor(&amp;self) -&gt; &amp;crate::org::allbinary::game::input::GDRGameInputProcessor::GDRGameInputProcessor { &amp;self.base }
     fn as_GDRGameInputProcessor_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::input::GDRGameInputProcessor::GDRGameInputProcessor { &amp;mut self.base }
 }
 
@@ -4501,14 +5022,29 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous27 {
     pub groupLayerManagerListener: Option&lt;Rc&lt;RefCell&lt;GroupLayerManagerListener&gt;&gt;&gt;,
     pub gdUtil: Option&lt;Rc&lt;RefCell&lt;GDUtil&gt;&gt;&gt;,
     pub gameGlobals: Option&lt;Rc&lt;RefCell&lt;GDGameGlobals&gt;&gt;&gt;,
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment38">
-<xsl:text>    pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
+    pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub CONDITION_AS_STRING_19815: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous27
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous27 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.groupLayerManagerListener, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.groupLayerManagerListener);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -4536,7 +5072,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous27 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -4640,7 +5176,11 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
-    fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment43">
+<xsl:text>    fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
     fn processC(&amp;mut self) -&gt; bool { Self::processC(self) }
 }
 
@@ -4656,6 +5196,29 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous29 {
     pub runnable: Option&lt;Rc&lt;RefCell&lt;dyn Runnable&gt;&gt;&gt;,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous29
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous29 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.touchMotionGestureFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.rectangleCollisionUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.runnable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.touchMotionGestureFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.rectangleCollisionUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.runnable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -4681,15 +5244,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous29 {
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.CONDITION_AS_STRING_19791 = String::from("Condition nodeId=N85327 - 19791 type=SourisSurObjet parameters=Fire,,yes,,");
         this.runnable = GD0SpecialAnimationConditionGDNodesAnonymous28::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD0SpecialAnimationConditionGDNodes::GD0SpecialAnimationConditionGDNodesAnonymous29&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::Runnable&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::Runnable&gt;&gt;);
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment39">
-<xsl:text>            // super(...) is in the struct literal above
+            // super(...) is in the struct literal above
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -4749,7 +5308,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous29 {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
 
                 jcall!(self.logUtil).put(format!("{}{}", ({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }), self.CONDITION_AS_STRING_19791), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
-                None
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment44">
+<xsl:text>                None
                 }
             };if let Some(java_return) = java_try_result { return java_return; }
             return true;
@@ -4811,11 +5374,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment40">
-<xsl:text>    fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
+    fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
 }
 
 
@@ -4829,6 +5388,29 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous28 {
     pub gameGlobals: Option&lt;Rc&lt;RefCell&lt;GDGameGlobals&gt;&gt;&gt;,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous29,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous29&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous28
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous28 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdNodeStatsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdNodeStatsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 impl crate::org::allbinary::thread::RunnableInterface::RunnableInterface for GD0SpecialAnimationConditionGDNodesAnonymous28 {
@@ -4864,7 +5446,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous28 {
     }
 
     pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous29, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous29&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
             
 
@@ -4886,7 +5468,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous28 {
 impl std::ops::Deref for GD0SpecialAnimationConditionGDNodesAnonymous28 {
     type Target = ABRunnable;
     fn deref(&amp;self) -&gt; &amp;Self::Target { &amp;self.base }
-}
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment45">
+<xsl:text>}
 impl std::ops::DerefMut for GD0SpecialAnimationConditionGDNodesAnonymous28 {
     fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
@@ -4907,6 +5493,25 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous30 {
     pub CONDITION_AS_STRING_19748: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous30
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous30 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -4934,7 +5539,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous30 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -4979,11 +5584,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous30 {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
 
                 jcall!(self.logUtil).put(format!("{}{}", ({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }), self.CONDITION_AS_STRING_19748), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment41">
-<xsl:text>                }
+                }
             }
             return false;
         }
@@ -5019,7 +5620,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous30 {
             jouter: std::ptr::null_mut(),
             jouter_rc: None,
             gdUtil: None,
-            gameGlobals: None,
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment46">
+<xsl:text>            gameGlobals: None,
             gdExtensionGDNodes: None,
             globals: None,
             CONDITION_AS_STRING_19748: String::new(),
@@ -5057,6 +5662,29 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous32 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous32
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous32 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.touchMotionGestureFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.rectangleCollisionUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.runnable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.touchMotionGestureFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.rectangleCollisionUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.runnable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous32 {
@@ -5085,7 +5713,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous32 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -5110,17 +5738,17 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous32 {
                 let mut point: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::GPoint::GPointDyn&gt;&gt;&gt; = jcall!(motionGestureEvent).getCurrentPoint();
                 if { let java_receiver = self.rectangleCollisionUtil.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(gameLayer)) }; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(gameLayer)) }) - 2; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getX2(jcall!(gameLayer)) }; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getY2(jcall!(gameLayer)) }) + 2; java_argument }, { let java_argument = jcall!(point).getX(); java_argument }, { let java_argument = jcall!(point).getY(); java_argument },); let java_result = jcall!(java_receiver).isInside(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result } {
                     if match (&amp;lastMotionGestureInput, &amp;({ let java_field = jcall!(self.touchMotionGestureFactory).PRESSED.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment42">
-<xsl:text>                        return self.process();
+                        return self.process();
                     } else if match (&amp;lastMotionGestureInput, &amp;({ let java_field = jcall!(self.touchMotionGestureFactory).RELEASED.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
                         self.processReleased();
                     }
                 } else {
                     self.processReleased();
-                }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment47">
+<xsl:text>                }
             }
             return false;
         }
@@ -5226,6 +5854,29 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous31 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous32,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous32&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous31
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous31 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdNodeStatsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdNodeStatsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 impl crate::org::allbinary::thread::RunnableInterface::RunnableInterface for GD0SpecialAnimationConditionGDNodesAnonymous31 {
     fn isRunning(&amp;mut self) -&gt; bool { crate::org::allbinary::thread::ABRunnable::ABRunnable::isRunning(crate::org::allbinary::thread::ABRunnable::ABRunnableDyn::as_ABRunnable_mut(self)) }
@@ -5249,7 +5900,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous31 {
             gdNodeStatsFactory: None,
             gdUtil: None,
             gameGlobals: None,
-        };
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment48">
+<xsl:text>        };
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.logUtil = LogUtil::getInstance();
         this.commonStrings = CommonStrings::getInstance();
@@ -5260,7 +5915,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous31 {
     }
 
     pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous32, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous32&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
             
 
@@ -5275,11 +5930,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous31 {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
 
                     jcall!(self.logUtil).put(format!("{}{}", ({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }), String::from("Runnable")), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).RUN.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment43">
-<xsl:text>                    }
+                    }
                 }
             }
 }
@@ -5308,6 +5959,25 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous33 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous33
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous33 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous33 {
@@ -5334,7 +6004,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous33 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -5396,7 +6066,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous33 {
         }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)
-    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment49">
+<xsl:text>    pub fn java_self_new(this: Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
         if let Some(reference) = &amp;this {
             let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
@@ -5437,11 +6111,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment44">
-<xsl:text>    fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
+    fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
 }
 
 
@@ -5456,6 +6126,29 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous35 {
     pub runnable: Option&lt;Rc&lt;RefCell&lt;dyn Runnable&gt;&gt;&gt;,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous35
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous35 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.touchMotionGestureFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.rectangleCollisionUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.runnable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.touchMotionGestureFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.rectangleCollisionUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.runnable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -5485,7 +6178,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous35 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -5508,7 +6201,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous35 {
             for index in (0..size) {
                 gameLayer = { let java_value = ({ let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(({ let java_field = jcall!(self.globals).LeftGDGameLayerList.clone(); java_field })), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) }).clone(); java_value };
                 let mut point: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::GPoint::GPointDyn&gt;&gt;&gt; = jcall!(motionGestureEvent).getCurrentPoint();
-                if { let java_receiver = self.rectangleCollisionUtil.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(gameLayer)) }; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(gameLayer)) }) - 2; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getX2(jcall!(gameLayer)) }; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getY2(jcall!(gameLayer)) }) + 2; java_argument }, { let java_argument = jcall!(point).getX(); java_argument }, { let java_argument = jcall!(point).getY(); java_argument },); let java_result = jcall!(java_receiver).isInside(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result } {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment50">
+<xsl:text>                if { let java_receiver = self.rectangleCollisionUtil.clone(); let java_arguments = ({ let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getXP(jcall!(gameLayer)) }; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getYP(jcall!(gameLayer)) }) - 2; java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getX2(jcall!(gameLayer)) }; java_argument }, { let java_argument = ({ let java_arguments = (); crate::org::allbinary::layer::AllBinaryLayer::AllBinaryLayerDyn::getY2(jcall!(gameLayer)) }) + 2; java_argument }, { let java_argument = jcall!(point).getX(); java_argument }, { let java_argument = jcall!(point).getY(); java_argument },); let java_result = jcall!(java_receiver).isInside(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5); java_result } {
                     if match (&amp;lastMotionGestureInput, &amp;({ let java_field = jcall!(self.touchMotionGestureFactory).PRESSED.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
                         return self.process();
                     } else if match (&amp;lastMotionGestureInput, &amp;({ let java_field = jcall!(self.touchMotionGestureFactory).RELEASED.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
@@ -5569,11 +6266,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous35 {
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous35 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment45">
-<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous35 GDNode ");
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous35 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
         this
@@ -5626,6 +6319,33 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous34 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous35,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous35&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous34
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous34 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.commonStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdNodeStatsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.commonStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdNodeStatsFactory);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment51">
+<xsl:text>        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 impl crate::org::allbinary::thread::RunnableInterface::RunnableInterface for GD0SpecialAnimationConditionGDNodesAnonymous34 {
     fn isRunning(&amp;mut self) -&gt; bool { crate::org::allbinary::thread::ABRunnable::ABRunnable::isRunning(crate::org::allbinary::thread::ABRunnable::ABRunnableDyn::as_ABRunnable_mut(self)) }
@@ -5660,7 +6380,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous34 {
     }
 
     pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodesAnonymous35, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodesAnonymous35&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
             
 
@@ -5705,6 +6425,25 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous36 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous36
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous36 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.touchMotionGestureFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.touchMotionGestureFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous36 {
@@ -5732,7 +6471,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous36 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -5747,11 +6486,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous36 {
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19606.clone(); java_field })) as usize]).process();
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19620.clone(); java_field })) as usize]).process();
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19634.clone(); java_field })) as usize]).process();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment46">
-<xsl:text>            jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19652.clone(); java_field })) as usize]).process();
+            jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19652.clone(); java_field })) as usize]).process();
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19719.clone(); java_field })) as usize]).process();
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19786.clone(); java_field })) as usize]).process();
             return true;
@@ -5772,7 +6507,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous36 {
                 return false;
             }
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19578.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
-            jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19592.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment52">
+<xsl:text>            jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19592.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19606.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19620.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_19634.clone(); java_field })) as usize]).processMotion(motionGestureEvent.clone(), lastMotionGestureInput.clone());
@@ -5877,14 +6616,27 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous37 {
     pub base: GDNode,
     pub gdUtil: Option&lt;Rc&lt;RefCell&lt;GDUtil&gt;&gt;&gt;,
     pub gameGlobals: Option&lt;Rc&lt;RefCell&lt;GDGameGlobals&gt;&gt;&gt;,
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment47">
-<xsl:text>    pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
+    pub globals: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationGlobals&gt;&gt;&gt;,
     pub CONDITION_AS_STRING_19481: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous37
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous37 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -5893,7 +6645,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous37 {
 
         pub fn new_struct(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Self {
             let mut java_value = Self::default_struct();
-            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment53">
+<xsl:text>            java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
             java_value.init_struct();
             java_value
         }
@@ -5911,7 +6667,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous37 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -6021,6 +6777,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous38 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous38
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous38 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous38 {
@@ -6042,11 +6815,15 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous38 {
         this.gameGlobals = GDGameGlobals::getInstance();
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.CONDITION_AS_STRING_19421 = String::from("Condition nodeId=N84957 - 19421 type=VarScene parameters=enemyCount,&lt;,18,: ");
-            // super(...) is in the struct literal above
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment54">
+<xsl:text>            // super(...) is in the struct literal above
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -6056,11 +6833,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous38 {
         // throws Exception
         pub fn process(&amp;mut self) -&gt; bool {
             self.base.processStats();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment48">
-<xsl:text>            if ({ let java_field = jcall!(self.globals).enemyCount.clone(); java_field }) &lt; 18 {
+            if ({ let java_field = jcall!(self.globals).enemyCount.clone(); java_field }) &lt; 18 {
                 self.base.processStatsE();
                 return true;
             }
@@ -6160,6 +6933,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous39 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous39
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous39 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous39 {
@@ -6185,11 +6975,15 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous39 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
-        }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment55">
+<xsl:text>        }
         
 
         // throws Exception
@@ -6232,11 +7026,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous39 {
         
 
         pub fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment49">
-<xsl:text>            let mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; = ({ let java_field = jcall!(gameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
+            let mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; = ({ let java_field = jcall!(gameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
             self.processGDObject(gdObject.clone(), x.clone(), y.clone());
         }
         
@@ -6299,6 +7089,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous40 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous40
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous40 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous40 {
@@ -6324,7 +7131,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous40 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -6346,7 +7153,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous40 {
         // throws Exception
         pub fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool {
             { let java_arguments = (motionGestureEvent.clone(),); self.base.processMotionStats(java_arguments.0) };
-            return self.process();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment56">
+<xsl:text>            return self.process();
         }
         
 
@@ -6389,11 +7200,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous40 {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous40 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment50">
-<xsl:text>        }
+        }
         this
     }
 
@@ -6438,6 +7245,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous41 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous41
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous41 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous41 {
@@ -6463,7 +7287,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous41 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -6498,7 +7322,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous41 {
                 }None
             })) {
                 Ok(java_return) =&gt; java_return,
-                Err(e) =&gt; {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment57">
+<xsl:text>                Err(e) =&gt; {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
 
                 jcall!(self.logUtil).put(format!("{}{}", ({ let java_field = jcall!(self.commonStrings).EXCEPTION_LABEL.clone(); java_field }), self.CONDITION_AS_STRING_19241), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone(), crate::java_into_object(e.clone()));
@@ -6561,11 +7389,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
     fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment51">
-<xsl:text>}
+}
 
 
 pub struct GD0SpecialAnimationConditionGDNodesAnonymous42 {
@@ -6576,6 +7400,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous42 {
     pub CONDITION_AS_STRING_19171: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous42
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous42 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -6602,7 +7443,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous42 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -6621,7 +7462,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous42 {
                 while index2 &lt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList2)) } {
                     let mut initialSize2: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList2)) };
                     let mut gameLayer2: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index2.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList2), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
-                    let mut index: i32 = 0;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment58">
+<xsl:text>                    let mut index: i32 = 0;
                     while index &lt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) } {
                         let mut initialSize: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) };
                         let mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
@@ -6661,11 +7506,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous42 {
                 let mut gdGameLayerList2: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let erased = ({ let java_arguments = (EnemyIndex2.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(({ let java_field = jcall!(self.globals).EnemyGDGameLayerListOfList.clone(); java_field })), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::BasicArrayList::BasicArrayList&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;) }) });
                 let mut gdGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).BaseGDGameLayerList.clone(); java_field }).clone();
                 let mut gameLayer2: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index3.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList2), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment52">
-<xsl:text>                let mut index: i32 = 0;
+                let mut index: i32 = 0;
                 while index &lt; { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) } {
                     let mut initialSize: i32 = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(gdGameLayerList)) };
                     let mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(gdGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
@@ -6703,7 +7544,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous42 {
             let mut result: bool = false;
             let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut BaseGDGameLayerList: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn&gt;&gt;&gt; = ({ let java_field = jcall!(self.globals).BaseGDGameLayerList.clone(); java_field }).clone();
-                if ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(BaseGDGameLayerList)) }) == 0 {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment59">
+<xsl:text>                if ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(BaseGDGameLayerList)) }) == 0 {
                     return Some(false);
                 }
                 let mut BaseGDGameLayer25: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = { let erased = ({ let java_arguments = (0,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(BaseGDGameLayerList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;() { return view.clone(); } boxed.downcast_ref::&lt;Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer&gt;&gt;&gt;&gt;().expect("ClassCastException").clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;) }) };
@@ -6727,11 +7572,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous42 {
                     }
                 }None
             })) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment53">
-<xsl:text>                Ok(java_return) =&gt; java_return,
+                Ok(java_return) =&gt; java_return,
                 Err(e) =&gt; {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
 
@@ -6793,7 +7634,11 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processIndex(&amp;mut self, mut index3: i32) -&gt; bool { Self::processIndex(self, index3) }
-    fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment60">
+<xsl:text>    fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
     fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
 }
@@ -6808,6 +7653,25 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous43 {
     pub CONDITION_AS_STRING_19077: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous43
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous43 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -6835,7 +7699,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous43 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -6882,11 +7746,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous43 {
         pub fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) {
             let mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; = ({ let java_field = jcall!(gameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
             self.processGDObject(gdObject.clone(), x.clone(), y.clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment54">
-<xsl:text>        }
+        }
         
 
         pub fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) {
@@ -6932,7 +7792,11 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
     fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
-    fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment61">
+<xsl:text>    fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
     fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
@@ -6947,6 +7811,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous44 {
     pub CONDITION_AS_STRING_19034: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous44
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous44 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -6973,7 +7854,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous44 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7039,11 +7920,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous44 {
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous44 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous44 GDNode ");
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment55">
-<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
         this
     }
@@ -7073,7 +7950,11 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
     fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
-    fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment62">
+<xsl:text>    fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
     fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
@@ -7089,6 +7970,25 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous45 {
     pub CONDITION_AS_STRING_18975: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous45
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous45 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -7116,7 +8016,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous45 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7207,12 +8107,12 @@ impl std::ops::DerefMut for GD0SpecialAnimationConditionGDNodesAnonymous45 {
 
 impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimationConditionGDNodesAnonymous45 {
     fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
-    fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment56">
-<xsl:text>    fn process(&amp;mut self) -&gt; bool { Self::process(self) }
+<xsl:template name="fragment63">
+<xsl:text>    fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
+    fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
@@ -7228,6 +8128,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous46 {
     pub CONDITION_AS_STRING_18795: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous46
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous46 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -7254,7 +8171,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous46 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7343,7 +8260,11 @@ impl std::ops::Deref for GD0SpecialAnimationConditionGDNodesAnonymous46 {
     fn deref(&amp;self) -&gt; &amp;Self::Target { &amp;self.base }
 }
 impl std::ops::DerefMut for GD0SpecialAnimationConditionGDNodesAnonymous46 {
-    fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment64">
+<xsl:text>    fn deref_mut(&amp;mut self) -&gt; &amp;mut Self::Target { &amp;mut self.base }
 }
 
 impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimationConditionGDNodesAnonymous46 {
@@ -7354,11 +8275,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
     fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment57">
-<xsl:text>}
+}
 
 
 pub struct GD0SpecialAnimationConditionGDNodesAnonymous47 {
@@ -7369,6 +8286,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous47 {
     pub CONDITION_AS_STRING_18777: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous47
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous47 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -7395,7 +8329,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous47 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7474,7 +8408,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous47 {
             jouter_rc: None,
             gdUtil: None,
             gameGlobals: None,
-            globals: None,
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment65">
+<xsl:text>            globals: None,
             CONDITION_AS_STRING_18777: String::new(),
         }
     }
@@ -7507,6 +8445,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous48 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous48
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous48 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous48 {
@@ -7521,11 +8476,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous48 {
 
         // The Java constructor on the object (two-phase construction: this is registered)
         pub fn init_struct(&amp;mut self) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment58">
-<xsl:text>            let this: &amp;mut Self = self;
+            let this: &amp;mut Self = self;
             let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
         this.base.init_struct(18775);
         this.gdUtil = GDUtil::getInstance();
@@ -7536,7 +8487,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous48 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7617,7 +8568,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous48 {
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node18820"/><xsl:text>.clone(); java_field })) as usize]).processGD(({ let java_field = jcall!(self.gameGlobals).tempGameLayerArray.clone(); java_field }).clone());
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18842.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
             jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_18860.clone(); java_field })) as usize]).processGD(gameLayerArray.clone());
-            jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node18820"/><xsl:text>.clone(); java_field })) as usize]).processEnd();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment66">
+<xsl:text>            jcall!(jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_</xsl:text><xsl:value-of select="$node18820"/><xsl:text>.clone(); java_field })) as usize]).processEnd();
         }
         
 
@@ -7671,11 +8626,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment59">
-<xsl:text>    fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
+    fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
     fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
     fn processSub(&amp;mut self) { Self::processSub(self) }
     fn processMotionSub(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) { Self::processMotionSub(self, motionGestureEvent, lastMotionGestureInput) }
@@ -7691,6 +8642,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous49 {
     pub CONDITION_AS_STRING_18635: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous49
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous49 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -7717,7 +8685,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous49 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7749,7 +8717,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous49 {
             let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut Invader2GDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = gameLayerArray[(5) as usize].clone();
                 let mut Invader2: Option&lt;Rc&lt;RefCell&lt;Invader2&gt;&gt;&gt; = (({ let java_field = jcall!(Invader2GDGameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field })).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Invader2&gt;() }, "ClassCastException: not a Invader2"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Invader2&gt;) } });
-                if ({ let java_field = jcall!(self.globals).randomValue.clone(); java_field }) &lt; jcall!(self.gdUtil).Variable(({ let java_field = jcall!(self.globals).bombFrequency.clone(); java_field }).clone()) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment67">
+<xsl:text>                if ({ let java_field = jcall!(self.globals).randomValue.clone(); java_field }) &lt; jcall!(self.gdUtil).Variable(({ let java_field = jcall!(self.globals).bombFrequency.clone(); java_field }).clone()) {
                     return Some(true);
                 }None
             })) {
@@ -7817,11 +8789,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
     fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment60">
-<xsl:text>}
+}
 
 
 pub struct GD0SpecialAnimationConditionGDNodesAnonymous50 {
@@ -7832,6 +8800,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous50 {
     pub CONDITION_AS_STRING_18617: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous50
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous50 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -7858,7 +8843,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous50 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -7890,7 +8875,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous50 {
             let java_try_result = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 let mut Invader2GDGameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt; = gameLayerArray[(5) as usize].clone();
                 let mut Invader2: Option&lt;Rc&lt;RefCell&lt;Invader2&gt;&gt;&gt; = (({ let java_field = jcall!(Invader2GDGameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field })).clone().map(|reference| { assert!({ #[cfg(allbinary_desktop)] let java_borrowed = unsafe { &amp;*reference.as_ptr() }; #[cfg(not(allbinary_desktop))] let java_borrowed = reference.borrow(); let java_any: &amp;dyn std::any::Any = &amp;*java_borrowed; java_any.is::&lt;Invader2&gt;() }, "ClassCastException: not a Invader2"); unsafe { Rc::from_raw(Rc::into_raw(reference) as *const RefCell&lt;Invader2&gt;) } });
-                if ({ let java_field = jcall!(self.globals).bombCount.clone(); java_field }) &lt; jcall!(self.gdUtil).Variable(({ let java_field = jcall!(self.globals).BOMB_MAX.clone(); java_field }).clone()) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment68">
+<xsl:text>                if ({ let java_field = jcall!(self.globals).bombCount.clone(); java_field }) &lt; jcall!(self.gdUtil).Variable(({ let java_field = jcall!(self.globals).BOMB_MAX.clone(); java_field }).clone()) {
                     return Some(true);
                 }None
             })) {
@@ -7970,6 +8959,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous51 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous51
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous51 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous51 {
@@ -7984,11 +8990,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous51 {
 
         // The Java constructor on the object (two-phase construction: this is registered)
         pub fn init_struct(&amp;mut self) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment61">
-<xsl:text>            let this: &amp;mut Self = self;
+            let this: &amp;mut Self = self;
             let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
         this.base.init_struct(18615);
         this.gdUtil = GDUtil::getInstance();
@@ -7999,7 +9001,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous51 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8037,7 +9039,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous51 {
                 self.processMotionSub(motionGestureEvent.clone(), lastMotionGestureInput.clone());
             }
             return result.clone();
-        }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment69">
+<xsl:text>        }
         
 
         // throws Exception
@@ -8135,11 +9141,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
     fn processSub(&amp;mut self) { Self::processSub(self) }
     fn processMotionSub(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) { Self::processMotionSub(self, motionGestureEvent, lastMotionGestureInput) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment62">
-<xsl:text>    fn processArraySub(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) { Self::processArraySub(self, gameLayerArray) }
+    fn processArraySub(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) { Self::processArraySub(self, gameLayerArray) }
 }
 
 
@@ -8151,6 +9153,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous52 {
     pub CONDITION_AS_STRING_18481: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous52
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous52 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -8170,14 +9189,18 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous52 {
             let jouter = this.jouter; let jouter_rc = this.jouter_rc.clone();
         this.base.init_struct(18481);
         this.gdUtil = GDUtil::getInstance();
-        this.gameGlobals = GDGameGlobals::getInstance();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment70">
+<xsl:text>        this.gameGlobals = GDGameGlobals::getInstance();
         this.globals = GD0SpecialAnimationGlobals::getInstance();
         this.CONDITION_AS_STRING_18481 = String::from("Condition nodeId=N84017 - 18481 type=VarScene parameters=randomValue,&lt;,this.gdUtil.Variable(this.globals.bombFrequency),: ");
             // super(...) is in the struct literal above
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8289,6 +9312,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous53 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous53
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous53 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous53 {
@@ -8297,12 +9337,12 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous53 {
         pub fn new_struct(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Self {
             let mut java_value = Self::default_struct();
             java_value.jouter = jouter; java_value.jouter_rc = jouter_rc.clone();
+            java_value.init_struct();
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment63">
-<xsl:text>            java_value.init_struct();
-            java_value
+<xsl:template name="fragment71">
+<xsl:text>            java_value
         }
 
         // The Java constructor on the object (two-phase construction: this is registered)
@@ -8318,7 +9358,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous53 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8430,10 +9470,31 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous54 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous54
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous54 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous54 {
-        
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment72">
+<xsl:text>        
 
         pub fn new_struct(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Self {
             let mut java_value = Self::default_struct();
@@ -8455,13 +9516,9 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous54 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment64">
-<xsl:text>            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
         }
         
@@ -8592,7 +9649,11 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
-    fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment73">
+<xsl:text>    fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
     fn processSub(&amp;mut self) { Self::processSub(self) }
     fn processMotionSub(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) { Self::processMotionSub(self, motionGestureEvent, lastMotionGestureInput) }
     fn processArraySub(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) { Self::processArraySub(self, gameLayerArray) }
@@ -8610,11 +9671,28 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous55 {
     pub CONDITION_AS_STRING_18380: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment65">
-<xsl:text>}
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous55
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous55 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameTickTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.resources, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameTickTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.resources);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous55 {
@@ -8643,7 +9721,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous55 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8653,7 +9731,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous55 {
         // throws Exception
         pub fn process(&amp;mut self) -&gt; bool {
             self.base.processStats();
-            jcall!(({ let java_field = jcall!(self.globals).InvaderTimerTimeDelayHelper.clone(); java_field })).as_TimeDelayHelper_mut().delay = (((1000 * jcall!(self.gdUtil).Variable(({ let java_field = jcall!(self.globals).delayNominator.clone(); java_field }).clone()) / jcall!(self.gdUtil).GlobalVariable_int(({ let java_field = jcall!(self.gameGlobals).defaultDenominator.clone(); java_field }).clone()))) as i32);
+            jcall!(({ let java_field = jcall!(self.globals).InvaderTimerTimeDelayHelper.clone(); java_field })).as_TimeDelayHelper_mut().delay = (({ let java_value = 1000 * jcall!(self.gdUtil).Variable(({ let java_field = jcall!(self.globals).delayNominator.clone(); java_field }).clone()); java_value }) / jcall!(self.gdUtil).GlobalVariable_int(({ let java_field = jcall!(self.gameGlobals).defaultDenominator.clone(); java_field }).clone()));
             if jcall!(({ let java_field = jcall!(self.globals).InvaderTimerTimeDelayHelper.clone(); java_field })).isTime(({ let java_field = jcall!(self.gameTickTimeDelayHelper).startTime.clone(); java_field }).clone()) {
                 return true;
             } else {
@@ -8727,7 +9805,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous55 {
     }
 }
 impl std::ops::Deref for GD0SpecialAnimationConditionGDNodesAnonymous55 {
-    type Target = GDNode;
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment74">
+<xsl:text>    type Target = GDNode;
     fn deref(&amp;self) -&gt; &amp;Self::Target { &amp;self.base }
 }
 impl std::ops::DerefMut for GD0SpecialAnimationConditionGDNodesAnonymous55 {
@@ -8756,6 +9838,27 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous56 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous56
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous56 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameTickTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameTickTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous56 {
@@ -8778,16 +9881,12 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous56 {
         this.gameGlobals = GDGameGlobals::getInstance();
         this.gdExtensionGDNodes = GDExtensionGDNodes::getInstance();
         this.globals = GD0SpecialAnimationGlobals::getInstance();
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment66">
-<xsl:text>        this.CONDITION_AS_STRING_18306 = String::from("Condition nodeId=N83842 - 18306 type=NumberVariable parameters=controlsTimeoutTime,&lt;,gameTickTimeDelayHelper.startTime - 3000,");
+        this.CONDITION_AS_STRING_18306 = String::from("Condition nodeId=N83842 - 18306 type=NumberVariable parameters=controlsTimeoutTime,&lt;,gameTickTimeDelayHelper.startTime - 3000,");
             // super(...) is in the struct literal above
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8863,7 +9962,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous56 {
     }
 
     // The object before its constructor runs (two-phase construction, see new)
-    pub fn default_struct() -&gt; Self {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment75">
+<xsl:text>    pub fn default_struct() -&gt; Self {
         Self {
             base: GDNode::default_struct(),
             jouter: std::ptr::null_mut(),
@@ -8908,6 +10011,27 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous57 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous57
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous57 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameTickTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameTickTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous57 {
@@ -8935,7 +10059,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous57 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -8955,11 +10079,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous57 {
         }
         
 
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment67">
-<xsl:text>        // throws Exception
+        // throws Exception
         pub fn processIndex(&amp;mut self, mut index: i32) -&gt; bool {
             { let java_arguments = (index.clone(),); self.base.processIndexStats(java_arguments.0) };
             return self.process();
@@ -9009,7 +10129,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous57 {
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous57 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous57 GDNode ");
-            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment76">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
         this
     }
@@ -9058,6 +10182,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous58 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous58
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous58 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous58 {
@@ -9083,7 +10224,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous58 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -9130,11 +10271,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous58 {
         
 
         pub fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment68">
-<xsl:text>            let mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; = ({ let java_field = jcall!(gameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
+            let mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt; = ({ let java_field = jcall!(gameLayer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
             self.processGDObject(gdObject.clone(), x.clone(), y.clone());
         }
         
@@ -9160,7 +10297,11 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous58 {
     pub fn default_struct() -&gt; Self {
         Self {
             base: GDNode::default_struct(),
-            jouter: std::ptr::null_mut(),
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment77">
+<xsl:text>            jouter: std::ptr::null_mut(),
             jouter_rc: None,
             gdUtil: None,
             gameGlobals: None,
@@ -9197,6 +10338,23 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous59 {
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous59
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous59 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD0SpecialAnimationConditionGDNodesAnonymous59 {
@@ -9222,7 +10380,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous59 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -9287,11 +10445,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous59 {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD0SpecialAnimationConditionGDNodesAnonymous59 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment69">
-<xsl:text>        }
+        }
         this
     }
 
@@ -9318,7 +10472,11 @@ impl std::ops::DerefMut for GD0SpecialAnimationConditionGDNodesAnonymous59 {
 
 impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimationConditionGDNodesAnonymous59 {
     fn as_GDNode(&amp;self) -&gt; &amp;crate::org::allbinary::game::layout::GDNode::GDNode { &amp;self.base }
-    fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment78">
+<xsl:text>    fn as_GDNode_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::layout::GDNode::GDNode { &amp;mut self.base }
     fn process(&amp;mut self) -&gt; bool { Self::process(self) }
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
@@ -9333,6 +10491,19 @@ pub struct GD0SpecialAnimationConditionGDNodesAnonymous60 {
     pub CONDITION_AS_STRING_</xsl:text><xsl:value-of select="$node17119"/><xsl:text>: String,
     pub jouter: *mut GD0SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD0SpecialAnimationConditionGDNodesAnonymous60
+impl crate::java::lang::JavaCycles::JavaTrace for GD0SpecialAnimationConditionGDNodesAnonymous60 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobalsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobalsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -9357,7 +10528,7 @@ impl GD0SpecialAnimationConditionGDNodesAnonymous60 {
         }
 
         pub fn new(jouter: *mut GD0SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD0SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -9449,18 +10620,18 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD0SpecialAnimat
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
-    fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment70">
-<xsl:text>}
+<xsl:template name="fragment79">
+<xsl:text>    fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
+}
 
 
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment71">
+<xsl:template name="fragment80">
 <xsl:text>//objectsGroupsAsString=,
 // Generated Code Do Not Modify
 // package org.allbinary.game.canvas
@@ -9578,6 +10749,63 @@ pub struct GD1SpecialAnimationConditionGDNodes {
     pub imageResources: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationImageResources&gt;&gt;&gt;,
     pub resources: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationGDResources&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD1SpecialAnimationConditionGDNodes
+impl crate::java::lang::JavaCycles::JavaTrace for GD1SpecialAnimationConditionGDNodes {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.nullUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.arrayUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.touchScreenFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.touchMotionGestureFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.rectangleCollisionUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.smallIntegerSingletonFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.groupLayerManagerListener, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobalsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.objectStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdNodeStatsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameTickTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameTickDisplayInfoSingleton, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdBehaviorUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdObjectsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.imageResources, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.resources, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.nullUtil);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment81">
+<xsl:text>        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.arrayUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.touchScreenFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.touchMotionGestureFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.rectangleCollisionUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.smallIntegerSingletonFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.groupLayerManagerListener);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobalsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.objectStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdNodeStatsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameTickTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameTickDisplayInfoSingleton);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdBehaviorUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdObjectsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.imageResources);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.resources);
+    }
+}
 
 pub static mut GD1SpecialAnimationConditionGDNodes_instance: std::cell::LazyCell&lt;Option&lt;Rc&lt;RefCell&lt;Box&lt;dyn std::any::Any&gt;&gt;&gt;&gt;&gt; = std::cell::LazyCell::new(|| ({ let java_field = jcall!(NullUtil::getInstance()).NULL_OBJECT.clone(); java_field }).clone());
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for GD1SpecialAnimationConditionGDNodes {
@@ -9596,11 +10824,7 @@ impl crate::org::allbinary::animation::SequenceInterface::SequenceInterface for 
 impl crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface for GD1SpecialAnimationConditionGDNodes {
     fn getSize(&amp;mut self) -&gt; i32 { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::getSize(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
     fn previousFrame(&amp;mut self) { crate::org::allbinary::animation::IndexedAnimation::IndexedAnimation::previousFrame(crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::as_IndexedAnimation_mut(self)) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment72">
-<xsl:text>}
+}
 impl crate::org::allbinary::animation::special::SpecialAnimationInterface::SpecialAnimationInterface for GD1SpecialAnimationConditionGDNodes {
     fn setLastFrame(&amp;mut self) { crate::org::allbinary::animation::special::SpecialAnimation::SpecialAnimation::setLastFrame(crate::org::allbinary::animation::special::SpecialAnimation::SpecialAnimationDyn::as_SpecialAnimation_mut(self)) }
     fn isComplete(&amp;mut self) -&gt; bool { crate::org::allbinary::animation::special::SpecialAnimation::SpecialAnimation::isComplete(crate::org::allbinary::animation::special::SpecialAnimation::SpecialAnimationDyn::as_SpecialAnimation_mut(self)) }
@@ -9660,7 +10884,11 @@ impl GD1SpecialAnimationConditionGDNodes {
             let mut scaleLayout: i32 = 1;
             let mut scaleTouchButtons: f32 = jcall!(GDConfig::getInstance()).getGameScale(1.0_f32, 1.0_f32, 1.0_f32);
             let mut NODE_22255: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;&gt; = GD1SpecialAnimationConditionGDNodesAnonymous4::new(this as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD1SpecialAnimationConditionGDNodes::GD1SpecialAnimationConditionGDNodes&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*this))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
-            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_22255.clone(); java_field })) as usize])) {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment82">
+<xsl:text>            if !crate::java::lang::JavaSelf::java_is_null(&amp;(jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_22255.clone(); java_field })) as usize])) {
                 panic!("{:?}", format!("{}: {:?}", "RuntimeException", (String::from("22255"))));
             }
             jcall!(this.gameGlobals).nodeArray[(({ let java_field = jcall!(this.gameGlobals).NODE_22255.clone(); java_field })) as usize] = NODE_22255.clone();
@@ -9686,7 +10914,7 @@ impl GD1SpecialAnimationConditionGDNodes {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }
@@ -9699,11 +10927,7 @@ impl GD1SpecialAnimationConditionGDNodes {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::animation::AnimationInterface::AnimationInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::AnimationInterface::AnimationInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::IndexedAnimationInterface::IndexedAnimationInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::animation::SequenceInterface::SequenceInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::SequenceInterface::SequenceInterface&gt;&gt;));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment73">
-<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::SequentialAnimationInterface::SequentialAnimationInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::animation::special::SpecialAnimationInterface::SpecialAnimationInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::special::SpecialAnimationInterface::SpecialAnimationInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::paint::LocationPaintableInterface::LocationPaintableInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::OpenGLSurfaceChangedInterface&gt;&gt;));
@@ -9725,7 +10949,11 @@ impl GD1SpecialAnimationConditionGDNodes {
     }
 
     // The object before its constructor runs (two-phase construction, see new)
-    pub fn default_struct() -&gt; Self {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment83">
+<xsl:text>    pub fn default_struct() -&gt; Self {
         Self {
             base: SpecialAnimation::default_struct(),
             nullUtil: None,
@@ -9789,6 +11017,23 @@ pub struct GD1SpecialAnimationConditionGDNodesAnonymous2 {
     pub jouter: *mut GD1SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD1SpecialAnimationConditionGDNodesAnonymous2
+impl crate::java::lang::JavaCycles::JavaTrace for GD1SpecialAnimationConditionGDNodesAnonymous2 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD1SpecialAnimationConditionGDNodesAnonymous2 {
@@ -9814,13 +11059,9 @@ impl GD1SpecialAnimationConditionGDNodesAnonymous2 {
         }
 
         pub fn new(jouter: *mut GD1SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment74">
-<xsl:text>            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
+            unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
         }
         
@@ -9829,7 +11070,7 @@ impl GD1SpecialAnimationConditionGDNodesAnonymous2 {
         pub fn process(&amp;mut self) -&gt; bool {
             self.base.processStats();
             jcall!(self.logUtil).putF(self.CONDITION_AS_STRING_22429.clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).PROCESS.clone(); java_field }).clone());
-            jcall!(self.globals).anyKeyProcessorArray[(0) as usize] = GD1SpecialAnimationConditionGDNodesAnonymous1::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD1SpecialAnimationConditionGDNodes::GD1SpecialAnimationConditionGDNodesAnonymous2&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self)));
+            jcall!(self.globals).anyKeyProcessorArray[(0) as usize] = GD1SpecialAnimationConditionGDNodesAnonymous1::new(self as *const Self as *mut Self, crate::java::lang::JavaSelf::java_self::&lt;crate::org::allbinary::game::canvas::GD1SpecialAnimationConditionGDNodes::GD1SpecialAnimationConditionGDNodesAnonymous2&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;*self))).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorDyn&gt;&gt;);
             jcall!(self.gameGlobals).nodeArray[(({ let java_field = jcall!(self.gameGlobals).NODE_22429.clone(); java_field })) as usize] = GDNode::new(22429).map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;);
             return true;
         }
@@ -9876,7 +11117,11 @@ impl GD1SpecialAnimationConditionGDNodesAnonymous2 {
             let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GD1SpecialAnimationConditionGDNodesAnonymous2 GDNode ");
-            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment84">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GD1SpecialAnimationConditionGDNodesAnonymous2 GDNode ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDNode::GDNodeDyn&gt;&gt;));
         }
@@ -9923,6 +11168,23 @@ pub struct GD1SpecialAnimationConditionGDNodesAnonymous1 {
     pub jouter: *mut GD1SpecialAnimationConditionGDNodesAnonymous2,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationConditionGDNodesAnonymous2&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD1SpecialAnimationConditionGDNodesAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for GD1SpecialAnimationConditionGDNodesAnonymous1 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
+}
 
 
 impl GD1SpecialAnimationConditionGDNodesAnonymous1 {
@@ -9943,7 +11205,7 @@ impl GD1SpecialAnimationConditionGDNodesAnonymous1 {
     }
 
     pub fn new(jouter: *mut GD1SpecialAnimationConditionGDNodesAnonymous2, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationConditionGDNodesAnonymous2&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone()))))
     }
             
 
@@ -9972,11 +11234,7 @@ impl crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessorD
     fn as_GameInputProcessor(&amp;self) -&gt; &amp;crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessor { &amp;self.base.base }
     fn as_GameInputProcessor_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::input::GameInputProcessor::GameInputProcessor { &amp;mut self.base.base }
     fn processReleasedEvent(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, p2: Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::game::input::event::GameKeyEvent::GameKeyEvent&gt;&gt;&gt;) { crate::org::allbinary::game::input::GDRGameInputProcessor::GDRGameInputProcessor::processReleasedEvent(crate::org::allbinary::game::input::GDRGameInputProcessor::GDRGameInputProcessorDyn::as_GDRGameInputProcessor_mut(self), p1, p2) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment75">
-<xsl:text>    fn process(&amp;mut self, mut allbinaryLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, mut keyAsInteger: Option&lt;i32&gt;) { Self::process(self, allbinaryLayerManager, keyAsInteger) }
+    fn process(&amp;mut self, mut allbinaryLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, mut keyAsInteger: Option&lt;i32&gt;) { Self::process(self, allbinaryLayerManager, keyAsInteger) }
     fn processReleased(&amp;mut self, mut allbinaryLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::AllBinaryLayerManager::AllBinaryLayerManagerDyn&gt;&gt;&gt;, mut keyAsInteger: Option&lt;i32&gt;) { Self::processReleased(self, allbinaryLayerManager, keyAsInteger) }
 }
 impl crate::org::allbinary::game::input::GDRGameInputProcessor::GDRGameInputProcessorDyn for GD1SpecialAnimationConditionGDNodesAnonymous1 {
@@ -9995,6 +11253,29 @@ pub struct GD1SpecialAnimationConditionGDNodesAnonymous3 {
     pub released: bool,
     pub jouter: *mut GD1SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD1SpecialAnimationConditionGDNodesAnonymous3
+impl crate::java::lang::JavaCycles::JavaTrace for GD1SpecialAnimationConditionGDNodesAnonymous3 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.touchMotionGestureFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment85">
+<xsl:text>    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.touchMotionGestureFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -10023,7 +11304,7 @@ impl GD1SpecialAnimationConditionGDNodesAnonymous3 {
         }
 
         pub fn new(jouter: *mut GD1SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this
@@ -10135,11 +11416,7 @@ impl crate::org::allbinary::game::layout::GDNode::GDNodeDyn for GD1SpecialAnimat
     fn processMotion(&amp;mut self, mut motionGestureEvent: Option&lt;Rc&lt;RefCell&lt;MotionGestureEvent&gt;&gt;&gt;, mut lastMotionGestureInput: Option&lt;Rc&lt;RefCell&lt;MotionGestureInput&gt;&gt;&gt;) -&gt; bool { Self::processMotion(self, motionGestureEvent, lastMotionGestureInput) }
     fn processGD(&amp;mut self, mut gameLayerArray: Vec&lt;Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;&gt;) -&gt; bool { Self::processGD(self, gameLayerArray) }
     fn processGDGameLayer(&amp;mut self, mut gameLayer: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDGameLayer(self, gameLayer, x, y) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment76">
-<xsl:text>    fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
+    fn processGDObject(&amp;mut self, mut gdObject: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn&gt;&gt;&gt;, mut x: i32, mut y: i32) { Self::processGDObject(self, gdObject, x, y) }
 }
 
 
@@ -10149,6 +11426,23 @@ pub struct GD1SpecialAnimationConditionGDNodesAnonymous4 {
     pub CONDITION_AS_STRING_22255: String,
     pub jouter: *mut GD1SpecialAnimationConditionGDNodes,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationConditionGDNodes&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GD1SpecialAnimationConditionGDNodesAnonymous4
+impl crate::java::lang::JavaCycles::JavaTrace for GD1SpecialAnimationConditionGDNodesAnonymous4 {
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment86">
+<xsl:text>    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobalsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobalsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -10173,7 +11467,7 @@ impl GD1SpecialAnimationConditionGDNodesAnonymous4 {
         }
 
         pub fn new(jouter: *mut GD1SpecialAnimationConditionGDNodes, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GD1SpecialAnimationConditionGDNodes&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
             this

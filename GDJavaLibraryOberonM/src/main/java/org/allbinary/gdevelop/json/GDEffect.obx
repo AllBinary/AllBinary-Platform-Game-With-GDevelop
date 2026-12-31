@@ -1,0 +1,45 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDEffect extends Object*)
+TYPE
+  GDEffect* = POINTER TO RECORD (Object)
+    f_name*: Object
+    f_effectType*: Object
+    f_doubleParameterMap*: Object
+    f_stringParameterMap*: Object
+    f_booleanParameterMap*: Object
+  END
+VAR
+  GDEffect__sinit: BOOLEAN
+PROCEDURE GDEffect__clinit*();
+BEGIN
+    IF GDEffect__sinit THEN RETURN END
+    GDEffect__sinit := TRUE
+    Object__clinit()
+END GDEffect__clinit;
+PROCEDURE GDEffect__initFields*(this: GDEffect);
+BEGIN
+    this.f_doubleParameterMap := ABHashMap__new_0__h()
+    this.f_stringParameterMap := ABHashMap__new_0__h()
+    this.f_booleanParameterMap := ABHashMap__new_0__h()
+END GDEffect__initFields;
+PROCEDURE GDEffect__init_1__pO*(this: GDEffect; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+BEGIN
+    Object__init_0__h(this)
+    GDEffect__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_name := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+        this.f_effectType := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_EFFECT_TYPE__cGDProjectStrings(l_gdProjectStrings))
+END GDEffect__init_1__pO;
+PROCEDURE GDEffect__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDEffect
+BEGIN
+    GDEffect__clinit()
+    NEW(this)
+    GDEffect__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDEffect__new_1__pO;
+

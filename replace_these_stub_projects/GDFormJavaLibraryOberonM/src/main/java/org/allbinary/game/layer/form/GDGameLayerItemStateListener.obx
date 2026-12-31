@@ -1,0 +1,13 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.form*)
+
+(*jinterface GDGameLayerItemStateListener*)
+(*jabstract GDGameLayerItemStateListener m_itemStateChanged_1__pO_rV*)
+VAR
+  GDGameLayerItemStateListener__sinit: BOOLEAN
+PROCEDURE GDGameLayerItemStateListener__clinit*();
+BEGIN
+    IF GDGameLayerItemStateListener__sinit THEN RETURN END
+    GDGameLayerItemStateListener__sinit := TRUE
+END GDGameLayerItemStateListener__clinit;
+

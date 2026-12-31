@@ -2687,7 +2687,7 @@ fn c20_m5__process(this: jr.V, jargs: List(jr.V)) -&gt; jr.V {
                         let l_gd_game_layer_list2 = jr.call(jr.get_field(jr.get_field(this, "globals"), "EnemyGDGameLayerListOfList"), "get_1", [jr.get(l__enemy_index2)])
                         let l_gd_game_layer_list = jr.get_field(jr.get_field(this, "globals"), "BaseGDGameLayerList")
                         let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                        jr.while_simple(fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
+                        jr.collision_loop(l_gd_game_layer_list2, l_gd_game_layer_list, fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
                             let l_initial_size2 = jr.as_i(jr.call(l_gd_game_layer_list2, "size_0", []))
                             let l_game_layer2 = jr.call(l_gd_game_layer_list2, "get_1", [jr.get(l_index2)])
                             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
@@ -5524,7 +5524,7 @@ fn c48_m5__process(this: jr.V, jargs: List(jr.V)) -&gt; jr.V {
                         jr.for_simple(fn() { jr.lt(jr.get(l__enemy_index3), l__enemy_size3) }, fn() { jr.incr(fn() { jr.get(l__enemy_index3) }, fn(jv) { jr.set(l__enemy_index3, jv) }, 1, True) Nil }, fn() {
                         let l_gd_game_layer_list = jr.call(jr.get_field(jr.get_field(this, "globals"), "EnemyGDGameLayerListOfList"), "get_1", [jr.get(l__enemy_index3)])
                         let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                        jr.while_simple(fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
+                        jr.collision_loop(l_gd_game_layer_list2, l_gd_game_layer_list, fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
                             let l_initial_size2 = jr.as_i(jr.call(l_gd_game_layer_list2, "size_0", []))
                             let l_game_layer2 = jr.call(l_gd_game_layer_list2, "get_1", [jr.get(l_index2)])
                             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
@@ -5772,7 +5772,7 @@ fn c49_m5__process(this: jr.V, jargs: List(jr.V)) -&gt; jr.V {
                         let l_gd_game_layer_list2 = jr.get_field(jr.get_field(this, "globals"), "BulletGDGameLayerList")
                         let l_gd_game_layer_list = jr.get_field(jr.get_field(this, "globals"), "BombGDGameLayerList")
                         let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                        jr.while_simple(fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
+                        jr.collision_loop(l_gd_game_layer_list2, l_gd_game_layer_list, fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
                         let l_initial_size2 = jr.as_i(jr.call(l_gd_game_layer_list2, "size_0", []))
                         let l_game_layer2 = jr.call(l_gd_game_layer_list2, "get_1", [jr.get(l_index2)])
                         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
@@ -6004,7 +6004,7 @@ fn c50_m5__process(this: jr.V, jargs: List(jr.V)) -&gt; jr.V {
                         let l_gd_game_layer_list2 = jr.get_field(jr.get_field(this, "globals"), "BulletGDGameLayerList")
                         let l_gd_game_layer_list = jr.get_field(jr.get_field(this, "globals"), "BaseGDGameLayerList")
                         let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                        jr.while_simple(fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
+                        jr.collision_loop(l_gd_game_layer_list2, l_gd_game_layer_list, fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
                         let l_initial_size2 = jr.as_i(jr.call(l_gd_game_layer_list2, "size_0", []))
                         let l_game_layer2 = jr.call(l_gd_game_layer_list2, "get_1", [jr.get(l_index2)])
                         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
@@ -6426,7 +6426,7 @@ fn c53_m5__process(this: jr.V, jargs: List(jr.V)) -&gt; jr.V {
                         let l_gd_game_layer_list2 = jr.get_field(jr.get_field(this, "globals"), "BombGDGameLayerList")
                         let l_gd_game_layer_list = jr.get_field(jr.get_field(this, "globals"), "BaseGDGameLayerList")
                         let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                        jr.while_simple(fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
+                        jr.collision_loop(l_gd_game_layer_list2, l_gd_game_layer_list, fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
                         let l_initial_size2 = jr.as_i(jr.call(l_gd_game_layer_list2, "size_0", []))
                         let l_game_layer2 = jr.call(l_gd_game_layer_list2, "get_1", [jr.get(l_index2)])
                         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
@@ -6947,7 +6947,7 @@ fn c57_m5__process(this: jr.V, jargs: List(jr.V)) -&gt; jr.V {
                         let l_gd_game_layer_list2 = jr.get_field(jr.get_field(this, "globals"), "UFOGDGameLayerList")
                         let l_gd_game_layer_list = jr.get_field(jr.get_field(this, "globals"), "BulletGDGameLayerList")
                         let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                        jr.while_simple(fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
+                        jr.collision_loop(l_gd_game_layer_list2, l_gd_game_layer_list, fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
                         let l_initial_size2 = jr.as_i(jr.call(l_gd_game_layer_list2, "size_0", []))
                         let l_game_layer2 = jr.call(l_gd_game_layer_list2, "get_1", [jr.get(l_index2)])
                         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
@@ -7460,7 +7460,7 @@ fn c60_m5__process(this: jr.V, jargs: List(jr.V)) -&gt; jr.V {
                         jr.for_simple(fn() { jr.lt(jr.get(l__enemy_index3), l__enemy_size3) }, fn() { jr.incr(fn() { jr.get(l__enemy_index3) }, fn(jv) { jr.set(l__enemy_index3, jv) }, 1, True) Nil }, fn() {
                         let l_gd_game_layer_list = jr.call(jr.get_field(jr.get_field(this, "globals"), "EnemyGDGameLayerListOfList"), "get_1", [jr.get(l__enemy_index3)])
                         let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                        jr.while_simple(fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
+                        jr.collision_loop(l_gd_game_layer_list2, l_gd_game_layer_list, fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
                             let l_initial_size2 = jr.as_i(jr.call(l_gd_game_layer_list2, "size_0", []))
                             let l_game_layer2 = jr.call(l_gd_game_layer_list2, "get_1", [jr.get(l_index2)])
                             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
@@ -7708,7 +7708,7 @@ fn c61_m5__process(this: jr.V, jargs: List(jr.V)) -&gt; jr.V {
                         let l_gd_game_layer_list2 = jr.get_field(jr.get_field(this, "globals"), "ShipGDGameLayerList")
                         let l_gd_game_layer_list = jr.get_field(jr.get_field(this, "globals"), "BombGDGameLayerList")
                         let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                        jr.while_simple(fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
+                        jr.collision_loop(l_gd_game_layer_list2, l_gd_game_layer_list, fn() { jr.lt(jr.get(l_index2), jr.call(l_gd_game_layer_list2, "size_0", [])) }, fn() {
                         let l_initial_size2 = jr.as_i(jr.call(l_gd_game_layer_list2, "size_0", []))
                         let l_game_layer2 = jr.call(l_gd_game_layer_list2, "get_1", [jr.get(l_index2)])
                         let l_index = jr.cell(jr.as_i(jr.JInt(0)))

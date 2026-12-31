@@ -142,6 +142,7 @@ impl GDGamePhase1CanvasRunnable {
     }
 }
 
+
 </xsl:text>
 </xsl:template>
 
@@ -266,6 +267,7 @@ impl GDGameTitleCanvasRunnable {
         }
     }
 }
+
 
 </xsl:text>
 </xsl:template>

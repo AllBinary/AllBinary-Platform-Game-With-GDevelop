@@ -1,0 +1,62 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDFlagResources extends FlagGameResources*)
+TYPE
+  GDFlagResources* = POINTER TO RECORD (FlagGameResources)
+  END
+VAR
+  GDFlagResources__sinit: BOOLEAN
+  GDFlagResources__sv_instance*: Object
+PROCEDURE GDFlagResources__sget_instance*(): Object; BEGIN GDFlagResources__clinit(); RETURN GDFlagResources__sv_instance END GDFlagResources__sget_instance;
+PROCEDURE GDFlagResources__sset_instance*(v: Object): Object; BEGIN GDFlagResources__clinit(); GDFlagResources__sv_instance := v; RETURN v END GDFlagResources__sset_instance;
+PROCEDURE GDFlagResources__clinit*();
+BEGIN
+    IF GDFlagResources__sinit THEN RETURN END
+    GDFlagResources__sinit := TRUE
+    FlagGameResources__clinit()
+    GDFlagResources__sv_instance := jgetf_NULL_OBJECT__cNullUtil(NullUtil__s_getInstance_0__h())
+END GDFlagResources__clinit;
+PROCEDURE GDFlagResources__initFields*(this: GDFlagResources);
+BEGIN
+END GDFlagResources__initFields;
+PROCEDURE GDFlagResources__s_getInstance_0__p*(): Object;
+BEGIN
+    GDFlagResources__clinit()
+        IF (GDFlagResources__sget_instance() = jgetf_NULL_OBJECT__cNullUtil(NullUtil__s_getInstance_0__h())) THEN
+            GDFlagResources__sget_instance() := GDFlagResources__new_0__h()
+        END
+        RETURN jcast_GDFlagResources(GDFlagResources__sget_instance())
+    RETURN NIL
+END GDFlagResources__s_getInstance_0__p;
+PROCEDURE GDFlagResources__init_0__p*(this: GDFlagResources);
+  VAR
+    l_ROOT: Object
+    l_SMALL: Object
+    l_MEDIUM: Object
+    l_SIZE_FOUR: Object
+    l_SIZE_FIVE: Object
+    l_SIZE_SIX: Object
+    l_SIZE: JObjArray
+BEGIN
+    FlagGameResources__init_0__h(this)
+    GDFlagResources__initFields(this)
+        l_ROOT := jr_str("/gd_flag")
+        l_SMALL := jr_str("_64_by_64.png")
+        l_MEDIUM := l_SMALL
+        l_SIZE_FOUR := l_SMALL
+        l_SIZE_FIVE := l_SMALL
+        l_SIZE_SIX := l_SMALL
+        l_SIZE := jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_newObjArray(5), 0, l_SMALL), 1, l_MEDIUM), 2, l_SIZE_FOUR), 3, l_SIZE_FIVE), 4, l_SIZE_SIX)
+        GDFlagResources__super_init_2__hTAT(this, l_ROOT, l_SIZE)
+        this.f_NAME := jr_str("Player Waypoint")
+END GDFlagResources__init_0__p;
+PROCEDURE GDFlagResources__new_0__p*(): Object;
+  VAR this: GDFlagResources
+BEGIN
+    GDFlagResources__clinit()
+    NEW(this)
+    GDFlagResources__init_0__p(this)
+    RETURN this
+END GDFlagResources__new_0__p;
+

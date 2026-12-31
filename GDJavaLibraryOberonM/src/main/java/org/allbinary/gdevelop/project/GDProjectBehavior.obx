@@ -1,0 +1,38 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.project*)
+
+(*jclass GDProjectBehavior extends Object*)
+TYPE
+  GDProjectBehavior* = POINTER TO RECORD (Object)
+    f_type*: Object
+  END
+VAR
+  GDProjectBehavior__sinit: BOOLEAN
+  GDProjectBehavior__sv_NULL_GDBEHAVIOR*: Object
+PROCEDURE GDProjectBehavior__sget_NULL_GDBEHAVIOR*(): Object; BEGIN GDProjectBehavior__clinit(); RETURN GDProjectBehavior__sv_NULL_GDBEHAVIOR END GDProjectBehavior__sget_NULL_GDBEHAVIOR;
+PROCEDURE GDProjectBehavior__sset_NULL_GDBEHAVIOR*(v: Object): Object; BEGIN GDProjectBehavior__clinit(); GDProjectBehavior__sv_NULL_GDBEHAVIOR := v; RETURN v END GDProjectBehavior__sset_NULL_GDBEHAVIOR;
+PROCEDURE GDProjectBehavior__clinit*();
+BEGIN
+    IF GDProjectBehavior__sinit THEN RETURN END
+    GDProjectBehavior__sinit := TRUE
+    Object__clinit()
+    GDProjectBehavior__sv_NULL_GDBEHAVIOR := GDProjectBehavior__new_1__hT(jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h()))
+END GDProjectBehavior__clinit;
+PROCEDURE GDProjectBehavior__initFields*(this: GDProjectBehavior);
+BEGIN
+END GDProjectBehavior__initFields;
+PROCEDURE GDProjectBehavior__init_1__pT*(this: GDProjectBehavior; l_type: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDProjectBehavior__initFields(this)
+        this.f_type := l_type
+END GDProjectBehavior__init_1__pT;
+PROCEDURE GDProjectBehavior__new_1__pT*(l_type: Object): Object;
+  VAR this: GDProjectBehavior
+BEGIN
+    GDProjectBehavior__clinit()
+    NEW(this)
+    GDProjectBehavior__init_1__pT(this, l_type)
+    RETURN this
+END GDProjectBehavior__new_1__pT;
+

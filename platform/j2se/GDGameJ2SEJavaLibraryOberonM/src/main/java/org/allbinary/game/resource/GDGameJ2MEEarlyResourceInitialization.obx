@@ -1,0 +1,36 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.resource*)
+
+(*jclass GDGameJ2MEEarlyResourceInitialization extends ResourceInitialization*)
+TYPE
+  GDGameJ2MEEarlyResourceInitialization* = POINTER TO RECORD (ResourceInitialization)
+  END
+VAR
+  GDGameJ2MEEarlyResourceInitialization__sinit: BOOLEAN
+PROCEDURE GDGameJ2MEEarlyResourceInitialization__clinit*();
+BEGIN
+    IF GDGameJ2MEEarlyResourceInitialization__sinit THEN RETURN END
+    GDGameJ2MEEarlyResourceInitialization__sinit := TRUE
+    ResourceInitialization__clinit()
+END GDGameJ2MEEarlyResourceInitialization__clinit;
+PROCEDURE GDGameJ2MEEarlyResourceInitialization__initFields*(this: GDGameJ2MEEarlyResourceInitialization);
+BEGIN
+END GDGameJ2MEEarlyResourceInitialization__initFields;
+PROCEDURE GDGameJ2MEEarlyResourceInitialization__init_0__p*(this: GDGameJ2MEEarlyResourceInitialization);
+BEGIN
+    ResourceInitialization__init_0__h(this)
+    GDGameJ2MEEarlyResourceInitialization__initFields(this)
+END GDGameJ2MEEarlyResourceInitialization__init_0__p;
+PROCEDURE GDGameJ2MEEarlyResourceInitialization__new_0__p*(): Object;
+  VAR this: GDGameJ2MEEarlyResourceInitialization
+BEGIN
+    GDGameJ2MEEarlyResourceInitialization__clinit()
+    NEW(this)
+    GDGameJ2MEEarlyResourceInitialization__init_0__p(this)
+    RETURN this
+END GDGameJ2MEEarlyResourceInitialization__new_0__p;
+PROCEDURE (this: GDGameJ2MEEarlyResourceInitialization) m_init_0__p_rV*();
+BEGIN
+        GDGameJ2MEEarlyResourceInitialization__super_init_0__h(this)
+END m_init_0__p_rV;
+

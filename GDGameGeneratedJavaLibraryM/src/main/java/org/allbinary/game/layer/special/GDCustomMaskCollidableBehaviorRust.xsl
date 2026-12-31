@@ -316,6 +316,7 @@ impl crate::org::allbinary::game::collision::CollidableBaseBehavior::CollidableB
 }
 
 
+
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

@@ -23,6 +23,13 @@ macro_rules! jcall {
 // LinkTools searches expand from the targets through the caller's eligible objects. 
 pub struct GDLinkedGrid {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDLinkedGrid
+impl crate::java::lang::JavaCycles::JavaTrace for GDLinkedGrid {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 pub static GDLinkedGrid_DISTANCE: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("__linkTools.weightSum"));
 
@@ -40,7 +47,7 @@ impl GDLinkedGrid {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -56,7 +63,7 @@ impl GDLinkedGrid {
                 left = middle + 1;
             }
         }
-        jcall!(open).add(crate::java_into_object(left.clone()), node.clone());
+        { let java_list = (open).clone(); let java_index = left; let java_item = (node).clone(); jcall!(java_list).insertElementAt(crate::java_into_object(java_item), java_index); };
     }
     
 
@@ -149,7 +156,7 @@ impl GDLinkedGrid {
             if { let java_arguments = (); crate::org::allbinary::game::layer::special::CollidableDestroyableDamageableLayer::CollidableDestroyableDamageableLayerDyn::isDestroyed(jcall!(target)) } {
                 continue;
             }
-            let mut start: f64 = (if initial.is_empty() { ((0) as f64) } else { jcall!(data).numericVariable(({ let java_field = jcall!(target).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone(), initial.clone()) });
+            let mut start: f64 = (if initial.is_empty() { ((0) as f64) } else { jcall!(data).numericVariable(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(target).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), initial.clone()) });
             jcall!(({ let java_field = jcall!(data).variables.clone(); java_field })).set(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(target).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), GDLinkedGrid_DISTANCE.with(Clone::clone).clone(), crate::java_into_object(start.clone()));
             GDLinkedGrid::enqueue(open.clone(), Node::new(target.clone(), start.clone(), 0));
             }
@@ -169,7 +176,7 @@ impl GDLinkedGrid {
                 if ({ let java_value = !costClass.is_empty(); java_value }) && !jcall!(({ let java_field = jcall!(data).variables.clone(); java_field })).has(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(next).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), path.clone()) {
                     continue;
                 }
-                let mut terrain: f64 = (if costClass.is_empty() { ((1) as f64) } else { jcall!(data).numericVariable(({ let java_field = jcall!(next).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone(), path.clone()) });
+                let mut terrain: f64 = (if costClass.is_empty() { ((1) as f64) } else { jcall!(data).numericVariable(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(next).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), path.clone()) });
                 let mut cost: f64 = (if terrain == 0.0 || weighted { terrain.clone() } else { ((1) as f64) });
                 if ({ let java_field = jcall!(current).cost.clone(); java_field }) + cost > limit {
                     continue;
@@ -280,6 +287,15 @@ pub struct Node {
     pub cost: f64,
     pub depth: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Node
+impl crate::java::lang::JavaCycles::JavaTrace for Node {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.layer, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.layer);
+    }
+}
 
 
 impl Node {
@@ -302,7 +318,7 @@ impl Node {
         }
 
         pub fn new(mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut cost: f64, mut depth: i32) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(layer, cost, depth))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(layer, cost, depth))))
         }
 }
 
@@ -313,6 +329,15 @@ pub struct Motion {
     pub y: f64,
     pub speed: f64,
     pub atNode: bool,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Motion
+impl crate::java::lang::JavaCycles::JavaTrace for Motion {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.path, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.path);
+    }
 }
 
 
@@ -336,7 +361,7 @@ impl Motion {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
         
 
@@ -396,7 +421,7 @@ impl Motion {
                     if ({ let java_value = !costClass.is_empty(); java_value }) && !jcall!(({ let java_field = jcall!(data).variables.clone(); java_field })).has(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(adjacent).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), field.clone()) {
                         continue;
                     }
-                    let mut weight: f64 = (if costClass.is_empty() { ((1) as f64) } else { jcall!(data).numericVariable(({ let java_field = jcall!(adjacent).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone(), field.clone()) });
+                    let mut weight: f64 = (if costClass.is_empty() { ((1) as f64) } else { jcall!(data).numericVariable(crate::java::lang::JavaSelf::java_box_reference(({ let java_field = jcall!(adjacent).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone()), field.clone()) });
                     jcall!(toward).put(adjacent.clone(), ({ let java_field = jcall!(current).layer.clone(); java_field }).clone());
                     GDLinkedGrid::GDLinkedGrid::enqueue(open.clone(), Node::new(adjacent.clone(), ({ let java_field = jcall!(current).cost.clone(); java_field }) + weight, ({ let java_field = jcall!(current).depth.clone(); java_field }) + 1));
                 }
@@ -419,11 +444,11 @@ impl Motion {
                 return;
             }
             let mut dt: f64 = ((millis) as f64) / 1000.0;
-            self.speed = { let java_value = ((maximum).min(self.speed + acceleration * dt)).clone(); java_value };
+            self.speed = { let java_value = (((maximum) as f64).min((self.speed + acceleration * dt) as f64)).clone(); java_value };
             let mut target: Vec<i32> = jcall!(self.path).get(self.next.clone());
             let mut dx: f64 = ((target[(0) as usize]) as f64) - self.x;
             let mut dy: f64 = ((target[(1) as usize]) as f64) - self.y;
-            let mut remaining: f64 = ((dx.clone(), dy.clone()) as f64).hypot();
+            let mut remaining: f64 = ((dx) as f64).hypot((dy) as f64);
             let mut travel: f64 = self.speed * dt;
             self.atNode = remaining <= travel;
             if self.atNode {
@@ -440,9 +465,9 @@ impl Motion {
             if rotate {
                 let mut heading: f64 = ((((dy) as f64).atan2((dx) as f64)) as f64).to_degrees() + offset;
                 let mut angle: f64 = ((jcall!(({ let java_field = jcall!(actor).as_GDGameLayer_mut().gdObject.clone(); java_field })).Angle()) as f64);
-                let mut turn: f64 = ((heading - angle, 360) as f64).IEEEremainder();
+                let mut turn: f64 = { let x = (heading - angle) as f64; let d = ((360) as f64).abs(); let r = x % d; let other = d - r.abs(); if r.abs() > other || (r.abs() == other && (x % (2.0*d)).abs() >= d) { r - d.copysign(r) } else { r } };
                 let mut maxTurn: f64 = rotationSpeed * dt;
-                { let java_receiver = ({ let java_field = jcall!(actor).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone(); let java_arguments = (((((angle + (-maxTurn).max((maxTurn).min(turn))) as f64).round() as i64) as i16), actor.clone(),); jcall!(java_receiver).setAngle2(java_arguments.0, java_arguments.1); };
+                { let java_receiver = ({ let java_field = jcall!(actor).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone(); let java_arguments = (((((angle + ((-maxTurn) as f64).max((((maxTurn) as f64).min((turn) as f64)) as f64)) as f64).round() as i64) as i16), actor.clone(),); jcall!(java_receiver).setAngle2(java_arguments.0, java_arguments.1); };
             }
             { let java_arguments = ({ let java_argument = ((((self.x.clone()) as f64).round() as i64) as i32); java_argument }, { let java_argument = ((((self.y.clone()) as f64).round() as i64) as i32); java_argument }, { let java_argument = { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::getZP(jcall!(actor)) }; java_argument },); crate::org::allbinary::layer::Layer::LayerDyn::setPosition(jcall!(actor), java_arguments.0, java_arguments.1, java_arguments.2) };
             jcall!(actor).updateGDObject(0_i64.clone());

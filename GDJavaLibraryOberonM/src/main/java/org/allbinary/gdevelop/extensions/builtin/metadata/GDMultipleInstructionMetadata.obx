@@ -1,0 +1,55 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.metadata*)
+
+(*jclass GDMultipleInstructionMetadata extends Object*)
+TYPE
+  GDMultipleInstructionMetadata* = POINTER TO RECORD (Object)
+    f_expression*: Object
+    f_conditionInstructionMetadata*: Object
+    f_actionInstructionMetadata*: Object
+  END
+VAR
+  GDMultipleInstructionMetadata__sinit: BOOLEAN
+PROCEDURE GDMultipleInstructionMetadata__clinit*();
+BEGIN
+    IF GDMultipleInstructionMetadata__sinit THEN RETURN END
+    GDMultipleInstructionMetadata__sinit := TRUE
+    Object__clinit()
+END GDMultipleInstructionMetadata__clinit;
+PROCEDURE GDMultipleInstructionMetadata__initFields*(this: GDMultipleInstructionMetadata);
+BEGIN
+END GDMultipleInstructionMetadata__initFields;
+PROCEDURE GDMultipleInstructionMetadata__init_3__pOOO*(this: GDMultipleInstructionMetadata; l_expression: Object; l_conditionInstructionMetadata: Object; l_actionInstructionMetadata: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDMultipleInstructionMetadata__initFields(this)
+        this.f_expression := l_expression
+        this.f_conditionInstructionMetadata := l_conditionInstructionMetadata
+        this.f_actionInstructionMetadata := l_actionInstructionMetadata
+END GDMultipleInstructionMetadata__init_3__pOOO;
+PROCEDURE GDMultipleInstructionMetadata__new_3__pOOO*(l_expression: Object; l_conditionInstructionMetadata: Object; l_actionInstructionMetadata: Object): Object;
+  VAR this: GDMultipleInstructionMetadata
+BEGIN
+    GDMultipleInstructionMetadata__clinit()
+    NEW(this)
+    GDMultipleInstructionMetadata__init_3__pOOO(this, l_expression, l_conditionInstructionMetadata, l_actionInstructionMetadata)
+    RETURN this
+END GDMultipleInstructionMetadata__new_3__pOOO;
+(*jparams GDMultipleInstructionMetadata__m_addParameter_4__pTTTZ_rO String,String,String,_*)
+PROCEDURE (this: GDMultipleInstructionMetadata) m_addParameter_4__pTTTZ_rO*(l_type: Object; l_label: Object; l_optionalObjectType: Object; l_parameterIsOptional: BOOLEAN): Object;
+BEGIN
+        jm_addParameter_4__hTTTZ__cGDExpressionMetadata(this.f_expression, l_type, l_label, l_optionalObjectType, l_parameterIsOptional)
+        jm_addParameter_4__hTTTZ__cGDInstructionMetadata(this.f_conditionInstructionMetadata, l_type, l_label, l_optionalObjectType, l_parameterIsOptional)
+        jm_addParameter_4__hTTTZ__cGDInstructionMetadata(this.f_actionInstructionMetadata, l_type, l_label, l_optionalObjectType, l_parameterIsOptional)
+        RETURN this
+    RETURN NIL
+END m_addParameter_4__pTTTZ_rO;
+(*jparams GDMultipleInstructionMetadata__m_useStandardParameters_1__pT_rO String*)
+PROCEDURE (this: GDMultipleInstructionMetadata) m_useStandardParameters_1__pT_rO*(l_type: Object): Object;
+BEGIN
+        jm_useStandardRelationalOperatorParameters_1__hT__cGDInstructionMetadata(this.f_conditionInstructionMetadata, l_type)
+        jm_useStandardOperatorParameters_1__hT__cGDInstructionMetadata(this.f_actionInstructionMetadata, l_type)
+        RETURN this
+    RETURN NIL
+END m_useStandardParameters_1__pT_rO;
+

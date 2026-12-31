@@ -1,0 +1,47 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass PlacementAllBinaryJ2METiledLayer extends AllBinaryJ2METiledLayer*)
+TYPE
+  PlacementAllBinaryJ2METiledLayer* = POINTER TO RECORD (AllBinaryJ2METiledLayer)
+    f_colorArray*: JIntArray
+  END
+VAR
+  PlacementAllBinaryJ2METiledLayer__sinit: BOOLEAN
+PROCEDURE PlacementAllBinaryJ2METiledLayer__clinit*();
+BEGIN
+    IF PlacementAllBinaryJ2METiledLayer__sinit THEN RETURN END
+    PlacementAllBinaryJ2METiledLayer__sinit := TRUE
+    AllBinaryJ2METiledLayer__clinit()
+END PlacementAllBinaryJ2METiledLayer__clinit;
+PROCEDURE PlacementAllBinaryJ2METiledLayer__initFields*(this: PlacementAllBinaryJ2METiledLayer);
+BEGIN
+    this.f_colorArray := jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_newIntArray(4), 0, jm_intValue_0__h__cBasicColor(jgetf_RED__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h()))), 1, jm_intValue_0__h__cBasicColor(jgetf_GREEN__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h()))), 2, jm_intValue_0__h__cBasicColor(jgetf_YELLOW__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h()))), 3, jm_intValue_0__h__cBasicColor(jgetf_BLUE__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h())))
+END PlacementAllBinaryJ2METiledLayer__initFields;
+PROCEDURE PlacementAllBinaryJ2METiledLayer__init_4__pOOAI2I*(this: PlacementAllBinaryJ2METiledLayer; l_dataId: Object; l_tiledLayer: Object; l_i_Map2DArray: JObjArray; l_debugColor: INT32);
+BEGIN
+        AllBinaryJ2METiledLayer__init_4__hOOAI2I(this, l_dataId, l_tiledLayer, l_i_Map2DArray, l_debugColor)
+        PlacementAllBinaryJ2METiledLayer__initFields(this)
+END PlacementAllBinaryJ2METiledLayer__init_4__pOOAI2I;
+PROCEDURE PlacementAllBinaryJ2METiledLayer__new_4__pOOAI2I*(l_dataId: Object; l_tiledLayer: Object; l_i_Map2DArray: JObjArray; l_debugColor: INT32): Object;
+  VAR this: PlacementAllBinaryJ2METiledLayer
+BEGIN
+    PlacementAllBinaryJ2METiledLayer__clinit()
+    NEW(this)
+    PlacementAllBinaryJ2METiledLayer__init_4__pOOAI2I(this, l_dataId, l_tiledLayer, l_i_Map2DArray, l_debugColor)
+    RETURN this
+END PlacementAllBinaryJ2METiledLayer__new_4__pOOAI2I;
+PROCEDURE (this: PlacementAllBinaryJ2METiledLayer) m_setPosition_3__pIII_rV*(l_x: INT32; l_y: INT32; l_z: INT32);
+BEGIN
+        PlacementAllBinaryJ2METiledLayer__super_setPosition_3__hIII(this, l_x, l_y, l_z)
+END m_setPosition_3__pIII_rV;
+(*jparams PlacementAllBinaryJ2METiledLayer__m_paint_1__pO_rV Graphics*)
+PROCEDURE (this: PlacementAllBinaryJ2METiledLayer) m_paint_1__pO_rV*(l_graphics: Object);
+BEGIN
+        PlacementAllBinaryJ2METiledLayer__super_paint_1__hO(this, l_graphics)
+END m_paint_1__pO_rV;
+(*jparams PlacementAllBinaryJ2METiledLayer__m_paintPlacementDebug_1__pO_rV Graphics*)
+PROCEDURE (this: PlacementAllBinaryJ2METiledLayer) m_paintPlacementDebug_1__pO_rV*(l_graphics: Object);
+BEGIN
+END m_paintPlacementDebug_1__pO_rV;
+

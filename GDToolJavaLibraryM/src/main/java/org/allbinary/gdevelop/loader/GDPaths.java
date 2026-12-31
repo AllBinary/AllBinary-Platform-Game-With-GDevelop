@@ -296,7 +296,9 @@ public class GDPaths {
             || this.language == factory.PYTHON || this.language == factory.RUBY || this.language == factory.PERL
             || this.language == factory.HAXE || this.language == factory.SQUIRREL || this.language == factory.QUIRREL
             || this.language == factory.GO || this.language == factory.RUST || this.language == factory.ASM
-            || this.language == factory.GLEAM || this.language == factory.LEAN || this.language == factory.ASSEMBLYSCRIPT;
+            || this.language == factory.GLEAM || this.language == factory.LEAN || this.language == factory.ASSEMBLYSCRIPT
+            || this.language == factory.OBERON2 || this.language == factory.LISP
+            || this.language == factory.OBERON_PLUS;
     }
 
     // Haskell and Haxe emit sibling modules. Erlang places nested modules under the owner.

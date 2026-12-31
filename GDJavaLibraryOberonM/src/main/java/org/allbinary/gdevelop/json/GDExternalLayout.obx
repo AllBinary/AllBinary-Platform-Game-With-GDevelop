@@ -1,0 +1,54 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDExternalLayout extends Object*)
+TYPE
+  GDExternalLayout* = POINTER TO RECORD (Object)
+    f_name*: Object
+    f_initialInstanceList*: Object
+    f_associatedLayout*: Object
+  END
+VAR
+  GDExternalLayout__sinit: BOOLEAN
+PROCEDURE GDExternalLayout__clinit*();
+BEGIN
+    IF GDExternalLayout__sinit THEN RETURN END
+    GDExternalLayout__sinit := TRUE
+    Object__clinit()
+END GDExternalLayout__clinit;
+PROCEDURE GDExternalLayout__initFields*(this: GDExternalLayout);
+BEGIN
+    this.f_initialInstanceList := BasicArrayListD__new_0__h()
+END GDExternalLayout__initFields;
+PROCEDURE GDExternalLayout__init_1__pO*(this: GDExternalLayout; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_initialInstancesJSONArray: Object
+    l_size: INT32
+    l_nextJSONObject: Object
+    l_index: INT32
+BEGIN
+    Object__init_0__h(this)
+    GDExternalLayout__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_name := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+        l_initialInstancesJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_INSTANCES__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_initialInstancesJSONArray)
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_initialInstancesJSONArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_initialInstanceList, GDInitialInstance__new_1__hO(l_nextJSONObject))
+            l_index := l_index + 1
+        END
+        this.f_associatedLayout := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_ASSOCIATED_LAYOUT__cGDProjectStrings(l_gdProjectStrings))
+END GDExternalLayout__init_1__pO;
+PROCEDURE GDExternalLayout__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDExternalLayout
+BEGIN
+    GDExternalLayout__clinit()
+    NEW(this)
+    GDExternalLayout__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDExternalLayout__new_1__pO;
+

@@ -1,0 +1,38 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDObjectFactory extends Object*)
+TYPE
+  GDObjectFactory* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDObjectFactory__sinit: BOOLEAN
+PROCEDURE GDObjectFactory__clinit*();
+BEGIN
+    IF GDObjectFactory__sinit THEN RETURN END
+    GDObjectFactory__sinit := TRUE
+    Object__clinit()
+END GDObjectFactory__clinit;
+PROCEDURE GDObjectFactory__initFields*(this: GDObjectFactory);
+BEGIN
+END GDObjectFactory__initFields;
+PROCEDURE GDObjectFactory__init_0__p*(this: GDObjectFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDObjectFactory__initFields(this)
+END GDObjectFactory__init_0__p;
+PROCEDURE GDObjectFactory__new_0__p*(): Object;
+  VAR this: GDObjectFactory
+BEGIN
+    GDObjectFactory__clinit()
+    NEW(this)
+    GDObjectFactory__init_0__p(this)
+    RETURN this
+END GDObjectFactory__new_0__p;
+(*jparams GDObjectFactory__m_get_3__pIIT_rO _,_,String*)
+PROCEDURE (this: GDObjectFactory) m_get_3__pIIT_rO*(l_width: INT32; l_height: INT32; l_name: Object): Object;
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+    RETURN NIL
+END m_get_3__pIIT_rO;
+

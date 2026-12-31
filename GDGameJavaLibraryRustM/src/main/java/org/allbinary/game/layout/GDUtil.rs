@@ -53,6 +53,27 @@ pub struct GDUtil {
     pub currentSceneName: String,
     pub fStringMaker: Option<Rc<RefCell<StringMaker>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDUtil
+impl crate::java::lang::JavaCycles::JavaTrace for GDUtil {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commonSeps, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.smallIntegerSingletonFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.randomFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameGlobalsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameTickDisplayInfoSingleton, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.globalsGameTickTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.fStringMaker, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commonSeps);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.smallIntegerSingletonFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.randomFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameGlobalsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameTickDisplayInfoSingleton);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.globalsGameTickTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.fStringMaker);
+    }
+}
 
 pub static GDUtil_instance: crate::JavaStatic<Option<Rc<RefCell<GDUtil>>>> = crate::JavaStatic::new(|| GDUtil::new());
 
@@ -90,7 +111,7 @@ impl GDUtil {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -187,7 +208,7 @@ impl GDUtil {
     
 
     pub fn RandomInRange(&mut self, mut a: i32, mut b: i32) -> i32 {
-        return ({ let java_value = (a).min(b); java_value }) + { let java_arguments = ((b - a).abs(),); self.Random(java_arguments.0) };
+        return ({ let java_value = ((a) as i32).min((b) as i32); java_value }) + { let java_arguments = ((b - a).abs(),); self.Random(java_arguments.0) };
     }
     
 
@@ -309,8 +330,8 @@ impl GDUtil {
             return min.clone();
         }
         let mut intervals: f64 = (max - min) / step;
-        let mut choices: f64 = ((intervals + ((intervals.clone()) as f64).ulp()) as f64).floor() + 1.0;
-        return (max).min(min + ((crate::java::lang::Number::java_random() * choices) as f64).floor() * step);
+        let mut choices: f64 = ((intervals + { let x = ((intervals.clone()) as f64).abs(); if !x.is_finite() { x } else if x == f64::MAX { x - f64::from_bits(x.to_bits()-1) } else { f64::from_bits(x.to_bits()+1) - x } }) as f64).floor() + 1.0;
+        return ((max) as f64).min((min + ((crate::java::lang::Number::java_random() * choices) as f64).floor() * step) as f64);
     }
     
 
@@ -319,9 +340,9 @@ impl GDUtil {
         if max <= min {
             return min.clone();
         }
-        let mut stride: i64 = (((1).max(step)) as i64);
+        let mut stride: i64 = ((((1) as i32).max((step) as i32)) as i64);
         let mut choices: i64 = (((max) as i64) - ((min) as i64)) / stride + 1_i64;
-        if choices <= i32::MAX {
+        if choices <= ((i32::MAX) as i64) {
             return (((((min) as i64) + ((self.Random(((choices) as i32) - 1)) as i64) * stride)) as i32);
         }
         return (((((min) as i64) + (((crate::java::lang::Number::java_random() * ((choices) as f64))) as i64) * stride)) as i32);
@@ -680,7 +701,7 @@ impl GDUtil {
     
 
     pub fn AngleDifference(&mut self, mut first: f64, mut second: f64) -> f64 {
-        return ((first - second, 360.0) as f64).IEEEremainder();
+        return { let x = (first - second) as f64; let d = ((360.0) as f64).abs(); let r = x % d; let other = d - r.abs(); if r.abs() > other || (r.abs() == other && (x % (2.0*d)).abs() >= d) { r - d.copysign(r) } else { r } };
     }
     
 
@@ -690,7 +711,7 @@ impl GDUtil {
     
 
     pub fn clamp(&mut self, mut value: i32, mut minimum: i32, mut maximum: i32) -> i32 {
-        return (maximum).min((minimum).max(value));
+        return ((maximum) as i32).min((((minimum) as i32).max((value) as i32)) as i32);
     }
     
 
@@ -755,24 +776,24 @@ impl GDUtil {
     
 
     pub fn min(&mut self, mut first: f64, mut second: f64) -> f64 {
-        return (first).min(second);
+        return ((first) as f64).min((second) as f64);
     }
     
 
     pub fn max(&mut self, mut first: f64, mut second: f64) -> f64 {
-        return (first).max(second);
+        return ((first) as f64).max((second) as f64);
     }
     
 
     // Java overloaded method: Rust needs a different name
     pub fn min_int_int(&mut self, mut min: i32, mut max: i32) -> i32 {
-        return (min).min(max);
+        return ((min) as i32).min((max) as i32);
     }
     
 
     // Java overloaded method: Rust needs a different name
     pub fn max_int_int(&mut self, mut min: i32, mut max: i32) -> i32 {
-        return (min).max(max);
+        return ((min) as i32).max((max) as i32);
     }
     
 
@@ -793,28 +814,28 @@ impl GDUtil {
                 return jcall!(now).getTime();
             }
             switch_value if switch_value == String::from("hour") => {
-                return jcall!(now).getHours();
+                return (({ let mut java_date = crate::java::util::Calendar::Calendar::new_struct(); java_date.setTime((now).clone()); java_date.get(unsafe { crate::java::util::Calendar::Calendar_HOUR_OF_DAY }) }) as i64);
             }
             switch_value if switch_value == String::from("min") => {
-                return jcall!(now).getMinutes();
+                return (({ let mut java_date = crate::java::util::Calendar::Calendar::new_struct(); java_date.setTime((now).clone()); java_date.get(unsafe { crate::java::util::Calendar::Calendar_MINUTE }) }) as i64);
             }
             switch_value if switch_value == String::from("sec") => {
-                return jcall!(now).getSeconds();
+                return (({ let mut java_date = crate::java::util::Calendar::Calendar::new_struct(); java_date.setTime((now).clone()); java_date.get(unsafe { crate::java::util::Calendar::Calendar_SECOND }) }) as i64);
             }
             switch_value if switch_value == String::from("mday") => {
-                return jcall!(now).getDate();
+                return (({ let mut java_date = crate::java::util::Calendar::Calendar::new_struct(); java_date.setTime((now).clone()); java_date.get(unsafe { crate::java::util::Calendar::Calendar_DATE }) }) as i64);
             }
             switch_value if switch_value == String::from("mon") => {
-                return jcall!(now).getMonth();
+                return (({ let mut java_date = crate::java::util::Calendar::Calendar::new_struct(); java_date.setTime((now).clone()); java_date.get(unsafe { crate::java::util::Calendar::Calendar_MONTH }) }) as i64);
             }
             switch_value if switch_value == String::from("year") => {
-                return jcall!(now).getYear();
+                return (({ let mut java_date = crate::java::util::Calendar::Calendar::new_struct(); java_date.setTime((now).clone()); java_date.get(unsafe { crate::java::util::Calendar::Calendar_YEAR }) - 1900 }) as i64);
             }
             switch_value if switch_value == String::from("wday") => {
-                return jcall!(now).getDay();
+                return (({ let mut java_date = crate::java::util::Calendar::Calendar::new_struct(); java_date.setTime((now).clone()); java_date.get(unsafe { crate::java::util::Calendar::Calendar_DAY_OF_WEEK }) - 1 }) as i64);
             }
             switch_value if switch_value == String::from("yday") => {
-                return (jcall!(now).getTime() - jcall!(Date::new3({ let java_argument = jcall!(now).getYear(); java_argument }, 0, 0)).getTime()) / 86400000_i64;
+                return (jcall!(now).getTime() - jcall!({ let mut java_date = crate::java::util::Calendar::Calendar::new_struct(); java_date.set6(({ let mut java_date = crate::java::util::Calendar::Calendar::new_struct(); java_date.setTime((now).clone()); java_date.get(unsafe { crate::java::util::Calendar::Calendar_YEAR }) - 1900 }) + 1900, 0, 0, 0, 0, 0); java_date.set(unsafe { crate::java::util::Calendar::Calendar_MILLISECOND }, 0); java_date.getTime() }).getTime()) / 86400000_i64;
             }
             _ => {
                 return 0_i64;

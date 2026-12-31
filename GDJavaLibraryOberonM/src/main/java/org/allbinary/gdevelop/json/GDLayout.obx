@@ -1,0 +1,134 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDLayout extends Object*)
+TYPE
+  GDLayout* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_name*: Object
+    f_basicColor*: Object
+    f_title*: Object
+    f_standardSortMethod*: BOOLEAN
+    f_stopSoundsOnStartup*: BOOLEAN
+    f_disableInputWhenNotFocused*: BOOLEAN
+    f_objectList*: Object
+    f_initialInstanceList*: Object
+    f_layerList*: Object
+    f_variableList*: Object
+    f_behaviorContentList*: Object
+    f_eventList*: Object
+  END
+VAR
+  GDLayout__sinit: BOOLEAN
+PROCEDURE GDLayout__clinit*();
+BEGIN
+    IF GDLayout__sinit THEN RETURN END
+    GDLayout__sinit := TRUE
+    Object__clinit()
+END GDLayout__clinit;
+PROCEDURE GDLayout__initFields*(this: GDLayout);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_objectList := BasicArrayListD__new_0__h()
+    this.f_initialInstanceList := BasicArrayListD__new_0__h()
+    this.f_layerList := BasicArrayListD__new_0__h()
+    this.f_variableList := BasicArrayListD__new_0__h()
+    this.f_behaviorContentList := BasicArrayListD__new_0__h()
+    this.f_eventList := BasicArrayListD__new_0__h()
+END GDLayout__initFields;
+PROCEDURE GDLayout__init_1__pO*(this: GDLayout; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_objectFactory: Object
+    l_objectJSONArray: Object
+    l_size: INT32
+    l_nextJSONObject: Object
+    l_index: INT32
+    l_initialInstancesJSONArray: Object
+    l_variableJSONArray: Object
+    l_layersJSONArray: Object
+    l_behaviorsJSONArray: Object
+    l_eventFactory: Object
+    l_eventJSONArray: Object
+    l_event: Object
+    l_commonStrings: Object
+BEGIN
+    Object__init_0__h(this)
+    GDLayout__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_name := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+        this.f_basicColor := jm_createInstanceARGB_5__hIIIIT__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h(), jgetf_ALPHA__cBasicColorUtil(BasicColorUtil__s_getInstance_0__h()), jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_R__cGDProjectStrings(l_gdProjectStrings)), jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_G_V__cGDProjectStrings(l_gdProjectStrings)), jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_B__cGDProjectStrings(l_gdProjectStrings)), this.f_name)
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_TITLE__cGDProjectStrings(l_gdProjectStrings)) THEN
+            this.f_title := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_TITLE__cGDProjectStrings(l_gdProjectStrings))
+        ELSE
+            this.f_title := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+        END
+        this.f_standardSortMethod := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_STANDARD_SORT_METHOD__cGDProjectStrings(l_gdProjectStrings))
+        this.f_stopSoundsOnStartup := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_STOP_SOUNDS_ON_STARTUP__cGDProjectStrings(l_gdProjectStrings))
+        this.f_disableInputWhenNotFocused := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_DISABLE_INPUT_WHEN_NOT_FOCUSED__cGDProjectStrings(l_gdProjectStrings))
+        l_objectFactory := GDObjectFactory__s_getInstance_0__h()
+        l_objectJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_OBJECTS__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_objectJSONArray)
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_objectJSONArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_objectList, jm_create_1__hO__cGDObjectFactory(l_objectFactory, l_nextJSONObject))
+            l_index := l_index + 1
+        END
+        l_initialInstancesJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_INSTANCES__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_initialInstancesJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_initialInstancesJSONArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_initialInstanceList, GDInitialInstance__new_1__hO(l_nextJSONObject))
+            l_index := l_index + 1
+        END
+        l_variableJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_VARIABLES__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_variableJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_add_1__hO__cBasicArrayList(this.f_variableList, GDVariable__new_1__hO(jm_getJSONObject_1__hI__cJSONArray(l_variableJSONArray, l_index)))
+            l_index := l_index + 1
+        END
+        l_layersJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_LAYERS__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_layersJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_layersJSONArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_layerList, GDLayer__new_1__hO(l_nextJSONObject))
+            l_index := l_index + 1
+        END
+        l_behaviorsJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_BEHAVIORS_SHARED_DATA__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_behaviorsJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_behaviorsJSONArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_behaviorContentList, GDBehavior__new_1__hO(l_nextJSONObject))
+            l_index := l_index + 1
+        END
+        l_eventFactory := GDEventFactory__s_getInstance_0__h()
+        l_eventJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_EVENTS__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_eventJSONArray)
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_event := jm_create_1__hO__cGDEventFactory(l_eventFactory, jm_getJSONObject_1__hI__cJSONArray(l_eventJSONArray, l_index))
+            IF (l_event # GDEvent__sget_NULL_GDEVENT()) THEN
+                jm_add_1__hO__cBasicArrayList(this.f_eventList, l_event)
+            ELSE
+                l_commonStrings := CommonStrings__s_getInstance_0__h()
+                jm_put_4__hTOTO__cLogUtil(this.f_logUtil, jgetf_EXCEPTION__cCommonStrings(l_commonStrings), this, jgetf_CONSTRUCTOR__cCommonStrings(l_commonStrings), Exception__new_0__h())
+            END
+            l_index := l_index + 1
+        END
+END GDLayout__init_1__pO;
+PROCEDURE GDLayout__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDLayout
+BEGIN
+    GDLayout__clinit()
+    NEW(this)
+    GDLayout__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDLayout__new_1__pO;
+

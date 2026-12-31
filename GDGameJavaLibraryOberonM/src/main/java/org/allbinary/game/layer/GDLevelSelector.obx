@@ -1,0 +1,169 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDLevelSelector extends Object*)
+TYPE
+  GDLevelSelector* = POINTER TO RECORD (Object)
+    f_positions*: JIntArray
+    f_total*: INT32
+    f_slots*: INT32
+    f_atlas*: JObjArray
+    f_showStars*: BOOLEAN
+    f_stars*: JObjArray
+    f_unlocked*: INT32
+    f_chosen*: INT32
+    f_page*: INT32
+  END
+VAR
+  GDLevelSelector__sinit: BOOLEAN
+  GDLevelSelector__sv_NONE*: Object
+PROCEDURE GDLevelSelector__sget_NONE*(): Object; BEGIN GDLevelSelector__clinit(); RETURN GDLevelSelector__sv_NONE END GDLevelSelector__sget_NONE;
+PROCEDURE GDLevelSelector__sset_NONE*(v: Object): Object; BEGIN GDLevelSelector__clinit(); GDLevelSelector__sv_NONE := v; RETURN v END GDLevelSelector__sset_NONE;
+PROCEDURE GDLevelSelector__clinit*();
+BEGIN
+    IF GDLevelSelector__sinit THEN RETURN END
+    GDLevelSelector__sinit := TRUE
+    Object__clinit()
+    GDLevelSelector__sv_NONE := GDLevelSelector__new_0__h()
+END GDLevelSelector__clinit;
+PROCEDURE GDLevelSelector__initFields*(this: GDLevelSelector);
+BEGIN
+    this.f_stars := jr_newObjArray(0)
+END GDLevelSelector__initFields;
+PROCEDURE GDLevelSelector__init_0__p*(this: GDLevelSelector);
+BEGIN
+    Object__init_0__h(this)
+    GDLevelSelector__initFields(this)
+        this.f_positions := jr_newIntArray(0)
+        this.f_total := 0
+        this.f_slots := 0
+        this.f_atlas := jr_newObjArray(0)
+        this.f_showStars := FALSE
+END GDLevelSelector__init_0__p;
+PROCEDURE GDLevelSelector__new_0__p*(): Object;
+  VAR this: GDLevelSelector
+BEGIN
+    GDLevelSelector__clinit()
+    NEW(this)
+    GDLevelSelector__init_0__p(this)
+    RETURN this
+END GDLevelSelector__new_0__p;
+PROCEDURE GDLevelSelector__init_5__pTIIZAI*(this: GDLevelSelector; l_resource: Object; l_count: INT32; l_available: INT32; l_showStars: BOOLEAN; l_positions: JIntArray);
+BEGIN
+    Object__init_0__h(this)
+    GDLevelSelector__initFields(this)
+        this.f_positions := l_positions
+        this.f_total := l_count
+        this.f_unlocked := l_available
+        this.f_slots := (jr_idiv(jr_alen(l_positions), 2) - 3)
+        this.f_showStars := l_showStars
+        this.f_atlas := jr_putObj(jr_newObjArray(1), 0, GDWorldImage__s_load_1__hT(l_resource))
+END GDLevelSelector__init_5__pTIIZAI;
+PROCEDURE GDLevelSelector__new_5__pTIIZAI*(l_resource: Object; l_count: INT32; l_available: INT32; l_showStars: BOOLEAN; l_positions: JIntArray): Object;
+  VAR this: GDLevelSelector
+BEGIN
+    GDLevelSelector__clinit()
+    NEW(this)
+    GDLevelSelector__init_5__pTIIZAI(this, l_resource, l_count, l_available, l_showStars, l_positions)
+    RETURN this
+END GDLevelSelector__new_5__pTIIZAI;
+PROCEDURE (this: GDLevelSelector) m_setStars_1__pAO_rV*(l_values: JObjArray);
+BEGIN
+        this.f_stars := l_values
+END m_setStars_1__pAO_rV;
+PROCEDURE (this: GDLevelSelector) m_goToLevel_1__pI_rV*(l_level: INT32);
+BEGIN
+        IF (this.f_slots > 0) THEN
+            this.f_page := jr_idiv(Math__s_max_2__hII(0, (Math__s_min_2__hII(l_level, this.f_total) - 1)), this.f_slots)
+        END
+END m_goToLevel_1__pI_rV;
+PROCEDURE (this: GDLevelSelector) m_click_2__pII_rV*(l_x: INT32; l_y: INT32);
+  VAR
+    l_dx: INT32
+    l_dy: INT32
+    l_size: INT32
+    l_level: INT32
+    l_i: INT32
+  PROCEDURE jif_N71138(): INT32;
+  BEGIN
+    IF (l_i < this.f_slots) THEN RETURN 96 ELSE RETURN 64 END
+  END jif_N71138;
+BEGIN
+        l_i := 0
+        LOOP
+            IF ~((l_i < (this.f_slots + 2))) THEN EXIT END
+            LOOP
+            l_dx := (l_x - this.f_positions.a[(l_i * 2)])
+            l_dy := (l_y - this.f_positions.a[((l_i * 2) + 1)])
+            l_size := jif_N71138()
+            IF ((((l_dx < 0) OR (l_dy < 0)) OR (l_dx >= l_size)) OR (l_dy >= l_size)) THEN
+                EXIT
+            END
+            IF (l_i = this.f_slots) THEN
+                this.f_page := Math__s_max_2__hII(0, (this.f_page - 1))
+            ELSIF (l_i > this.f_slots) THEN
+                IF ((((this.f_page + 1)) * this.f_slots) < this.f_total) THEN
+                    this.f_page := this.f_page + 1
+                END
+            ELSE
+                l_level := (((this.f_page * this.f_slots) + l_i) + 1)
+                IF ((l_level <= this.f_unlocked) & (l_level <= this.f_total)) THEN
+                    this.f_chosen := l_level
+                END
+            END
+            RETURN
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+END m_click_2__pII_rV;
+(*jparams GDLevelSelector__m_region_6__pOIIIII_rV Graphics,_,_,_,_,_*)
+PROCEDURE (this: GDLevelSelector) m_region_6__pOIIIII_rV*(l_graphics: Object; l_index: INT32; l_width: INT32; l_height: INT32; l_x: INT32; l_y: INT32);
+BEGIN
+        jm_drawRegion_9__hOIIIIIIII__cGraphics(l_graphics, this.f_atlas.a[0], (jr_irem(l_index, 10) * 96), (jr_idiv(l_index, 10) * 96), l_width, l_height, 0, l_x, l_y, BITOR(Graphics__sget_TOP(), Graphics__sget_LEFT()))
+END m_region_6__pOIIIII_rV;
+(*jparams GDLevelSelector__m_paint_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDLevelSelector) m_paint_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_level: INT32
+    l_left: INT32
+    l_top: INT32
+    l_score: INT32
+    l_i: INT32
+    l_offset: INT32
+  PROCEDURE jif_N72464(): INT32;
+  BEGIN
+    IF (l_level <= this.f_unlocked) THEN RETURN l_level ELSE RETURN 0 END
+  END jif_N72464;
+  PROCEDURE jif_N72568(): INT32;
+  BEGIN
+    IF ((l_level <= jr_alen(this.f_stars)) & jisa_Number(this.f_stars.a[(l_level - 1)])) THEN RETURN jm_intValue_0__h__cNumber((jcast_Number(this.f_stars.a[(l_level - 1)]))) ELSE RETURN 0 END
+  END jif_N72568;
+BEGIN
+        l_i := 0
+        LOOP
+            IF ~((l_i < this.f_slots)) THEN EXIT END
+            l_level := (((this.f_page * this.f_slots) + l_i) + 1)
+            IF (l_level > this.f_total) THEN
+                EXIT
+            END
+            l_left := (l_x + this.f_positions.a[(2 * l_i)])
+            l_top := (l_y + this.f_positions.a[((2 * l_i) + 1)])
+            GDLevelSelector__u_region_6__hOIIIII(this, l_graphics, jif_N72464(), 96, 96, l_left, l_top)
+            IF this.f_showStars THEN
+                l_score := jif_N72568()
+                GDLevelSelector__u_region_6__hOIIIII(this, l_graphics, ((this.f_total + 1) + Math__s_max_2__hII(0, Math__s_min_2__hII(3, l_score))), 91, 35, (l_left + 2), (l_top + 98))
+            END
+            l_i := l_i + 1
+        END
+        IF (this.f_total > this.f_slots) THEN
+            GDLevelSelector__u_region_6__hOIIIII(this, l_graphics, ((this.f_total + 7) + this.f_page), 96, 40, (l_x + this.f_positions.a[(jr_alen(this.f_positions) - 2)]), (l_y + this.f_positions.a[(jr_alen(this.f_positions) - 1)]))
+            l_i := 0
+            WHILE (l_i < 2) DO
+                l_offset := (2 * ((this.f_slots + l_i)))
+                GDLevelSelector__u_region_6__hOIIIII(this, l_graphics, ((this.f_total + 5) + l_i), 64, 64, (l_x + this.f_positions.a[l_offset]), (l_y + this.f_positions.a[(l_offset + 1)]))
+                l_i := l_i + 1
+            END
+        END
+END m_paint_3__pOII_rV;
+

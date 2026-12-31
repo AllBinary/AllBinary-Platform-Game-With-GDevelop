@@ -131,6 +131,7 @@ impl GDResources {
     }
 }
 
+
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

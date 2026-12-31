@@ -1,0 +1,415 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDSceneSave extends Object*)
+TYPE
+  GDSceneSave* = POINTER TO RECORD (Object)
+    f_settings*: Object
+    f_saveFrame*: INT64
+    f_loadFrame*: INT64
+    f_lastSave*: INT64
+    f_lastLoad*: INT64
+    f_saved*: BOOLEAN
+    f_loaded*: BOOLEAN
+  END
+VAR
+  GDSceneSave__sinit: BOOLEAN
+  GDSceneSave__sv_DEFAULT*: Object
+PROCEDURE GDSceneSave__sget_DEFAULT*(): Object; BEGIN GDSceneSave__clinit(); RETURN GDSceneSave__sv_DEFAULT END GDSceneSave__sget_DEFAULT;
+PROCEDURE GDSceneSave__sset_DEFAULT*(v: Object): Object; BEGIN GDSceneSave__clinit(); GDSceneSave__sv_DEFAULT := v; RETURN v END GDSceneSave__sset_DEFAULT;
+PROCEDURE GDSceneSave__clinit*();
+BEGIN
+    IF GDSceneSave__sinit THEN RETURN END
+    GDSceneSave__sinit := TRUE
+    Object__clinit()
+    GDSceneSave__sv_DEFAULT := jr_str("default")
+END GDSceneSave__clinit;
+PROCEDURE GDSceneSave__initFields*(this: GDSceneSave);
+BEGIN
+    this.f_settings := HashMap__new_0__h()
+    this.f_saveFrame := (-1)
+    this.f_loadFrame := (-1)
+    this.f_lastSave := (-1)
+    this.f_lastLoad := (-1)
+END GDSceneSave__initFields;
+PROCEDURE GDSceneSave__init_0__p*(this: GDSceneSave);
+BEGIN
+    Object__init_0__h(this)
+    GDSceneSave__initFields(this)
+END GDSceneSave__init_0__p;
+PROCEDURE GDSceneSave__new_0__p*(): Object;
+  VAR this: GDSceneSave
+BEGIN
+    GDSceneSave__clinit()
+    NEW(this)
+    GDSceneSave__init_0__p(this)
+    RETURN this
+END GDSceneSave__new_0__p;
+PROCEDURE (this: GDSceneSave) m_clear_0__p_rV*();
+BEGIN
+        this.f_saveFrame := (-1)
+        this.f_loadFrame := (-1)
+        this.f_lastSave := (-1)
+        this.f_lastLoad := (-1)
+        jm_clear_0__h__cHashMap(this.f_settings)
+END m_clear_0__p_rV;
+(*jparams GDSceneSave__m_configure_3__pTZT_rV String,_,String*)
+PROCEDURE (this: GDSceneSave) m_configure_3__pTZT_rV*(l_name: Object; l_standard: BOOLEAN; l_profiles_j1: Object);
+BEGIN
+        jm_put_2__hTO__cHashMap(this.f_settings, l_name, Profiles__new_2__hZT(l_standard, l_profiles_j1))
+END m_configure_3__pTZT_rV;
+PROCEDURE (this: GDSceneSave) m_completed_3__pZZJ_rZ*(l_save: BOOLEAN; l_success: BOOLEAN; l_frame: INT64): BOOLEAN;
+  PROCEDURE jif_N94143(): BOOLEAN;
+  BEGIN
+    IF l_save THEN RETURN ((this.f_saveFrame = l_frame) & (this.f_saved = l_success)) ELSE RETURN ((this.f_loadFrame = l_frame) & (this.f_loaded = l_success)) END
+  END jif_N94143;
+BEGIN
+        RETURN jif_N94143()
+    RETURN FALSE
+END m_completed_3__pZZJ_rZ;
+PROCEDURE (this: GDSceneSave) m_elapsed_2__pZJ_rD*(l_save: BOOLEAN; l_now: INT64): LONGREAL;
+  VAR
+    l_then: INT64
+  PROCEDURE jif_N94362(): INT64;
+  BEGIN
+    IF l_save THEN RETURN this.f_lastSave ELSE RETURN this.f_lastLoad END
+  END jif_N94362;
+  PROCEDURE jif_N94411(): LONGREAL;
+  BEGIN
+    IF (l_then < 0) THEN RETURN (-1) ELSE RETURN (jr_d(jr_d(((l_now - l_then)))) * 0.001D0) END
+  END jif_N94411;
+BEGIN
+        l_then := jif_N94362()
+        RETURN jif_N94411()
+    RETURN 0.0D0
+END m_elapsed_2__pZJ_rD;
+(*jparams GDSceneSave__m_allowed_2__pTT_rZ String,String*)
+PROCEDURE (this: GDSceneSave) m_allowed_2__pTT_rZ*(l_variable: Object; l_profile: Object): BOOLEAN;
+BEGIN
+        IF jm_containsKey_1__hT__cHashMap(this.f_settings, l_variable) THEN
+            RETURN jm_allows_1__hT__cObject(jm_get_1__hT__cHashMap(this.f_settings, l_variable), l_profile)
+        END
+        RETURN (jm_isEmpty_0__h__cString(l_profile) OR jm_equals_1__hT__cString(GDSceneSave__sget_DEFAULT(), l_profile))
+    RETURN FALSE
+END m_allowed_2__pTT_rZ;
+(*jparams GDSceneSave__m_variables_6__pOOOTOZ_rV GDInstructionVariables,Object,ArrayList,String,JSONObject,_*)
+PROCEDURE (this: GDSceneSave) m_variables_6__pOOOTOZ_rV*(l_vars: Object; l_scope: Object; l_names_j2: Object; l_profile: Object; l_data: Object; l_save: BOOLEAN);
+  VAR
+    l_value_j1: Object
+    l_name: Object
+    jfi_N94769: INT32
+    jfit_N94769: Object
+BEGIN
+        jfit_N94769 := jm_iterator_0__h(l_names_j2)
+        jfi_N94769 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N94769) THEN EXIT END
+            LOOP
+                l_name := jm_next_0__h__cIterator(jfit_N94769)
+            IF (~GDSceneSave__u_allowed_2__hTT(this, l_name, l_profile)) THEN
+                EXIT
+            END
+            IF l_save THEN
+                l_value_j1 := jm_get_2__hOT__cGDInstructionVariables(l_vars, l_scope, l_name)
+                IF ((jisa_Number(l_value_j1) OR jisa_String(l_value_j1)) OR jisa_Boolean(l_value_j1)) THEN
+                    jm_put_2__hTO__cJSONObject(l_data, l_name, l_value_j1)
+                END
+            ELSIF jm_has_1__hT__cJSONObject(l_data, l_name) THEN
+                jm_set_3__hOTO__cGDInstructionVariables(l_vars, l_scope, l_name, jm_get_1__hT__cJSONObject(l_data, l_name))
+            END
+                EXIT
+            END
+        END
+END m_variables_6__pOOOTOZ_rV;
+(*jparams GDSceneSave__s_capture_1__pO GDExtensionObjectList*)
+PROCEDURE GDSceneSave__s_capture_1__pO*(l_factory: Object): Object;
+  VAR
+    l_records: Object
+    l_layer: Object
+    l_anyType: Object
+    l_row: Object
+    l_i: INT32
+BEGIN
+    GDSceneSave__clinit()
+        l_records := JSONArray__new_0__h()
+        l_i := 0
+        LOOP
+            IF ~((l_i < jm_size_0__h__cBasicArrayList(jgetf_instances__cGDExtensionObjectList(l_factory)))) THEN EXIT END
+            LOOP
+            l_layer := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(jgetf_instances__cGDExtensionObjectList(l_factory), l_i))
+            IF jm_isDestroyed_0__h__cGDGameLayer(l_layer) THEN
+                EXIT
+            END
+            l_anyType := jgetf_gdObject__cGDGameLayer(l_layer)
+            l_row := JSONObject__new_0__h()
+            jm_put_2__hTI__cJSONObject(l_row, jr_str("x"), jm_X_0__h__cGDObject(l_anyType))
+            jm_put_2__hTI__cJSONObject(l_row, jr_str("y"), jm_Y_0__h__cGDObject(l_anyType))
+            jm_put_2__hTI__cJSONObject(l_row, jr_str("angle"), jm_Angle_0__h__cGDObject(l_anyType))
+            jm_put_2__hTI__cJSONObject(l_row, jr_str("animation"), jgetf_animation__cGDObject(l_anyType))
+            jm_put_2__hTI__cJSONObject(l_row, jr_str("z"), jgetf_zOrder__cGDObject(l_anyType))
+            jm_put_2__hTT__cJSONObject(l_row, jr_str("layer"), jgetf_gdLayerName__cGDObject(l_anyType))
+            jm_put_2__hTZ__cJSONObject(l_row, jr_str("visible"), jm_isVisible_0__h__cGDGameLayer(l_layer))
+            jm_put_1__hO__cJSONArray(l_records, l_row)
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+        RETURN l_records
+    RETURN NIL
+END GDSceneSave__s_capture_1__pO;
+(*jparams GDSceneSave__s_restore_3__pOOO GDInstructionState,GDExtensionObjectList,JSONArray*)
+PROCEDURE GDSceneSave__s_restore_3__pOOO*(l_state: Object; l_factory: Object; l_records: Object);
+  VAR
+    l_i: INT32
+    l_row: Object
+    l_x: INT32
+    l_y: INT32
+    l_layerName: Object
+    l_layer: Object
+    l_anyType: Object
+  PROCEDURE jif_N96567(): Object;
+  BEGIN
+    IF (l_i < jm_size_0__h__cBasicArrayList(jgetf_instances__cGDExtensionObjectList(l_factory))) THEN RETURN jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(jgetf_instances__cGDExtensionObjectList(l_factory), l_i)) ELSE RETURN jm_create_4__hOIIT__cGDExtensionObjectList(l_factory, l_state, l_x, l_y, l_layerName) END
+  END jif_N96567;
+BEGIN
+    GDSceneSave__clinit()
+        l_i := (jm_size_0__h__cBasicArrayList(jgetf_instances__cGDExtensionObjectList(l_factory)) - 1)
+        WHILE (l_i >= jm_length_0__h__cJSONArray(l_records)) DO
+            jm_setDestroyed_1__hZ__cGDGameLayer((jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(jgetf_instances__cGDExtensionObjectList(l_factory), l_i))), TRUE)
+            l_i := l_i - 1
+        END
+        l_i := 0
+        WHILE (l_i < jm_length_0__h__cJSONArray(l_records)) DO
+            l_row := jm_getJSONObject_1__hI__cJSONArray(l_records, l_i)
+            l_x := jm_getInt_1__hT__cJSONObject(l_row, jr_str("x"))
+            l_y := jm_getInt_1__hT__cJSONObject(l_row, jr_str("y"))
+            l_layerName := jm_getString_1__hT__cJSONObject(l_row, jr_str("layer"))
+            l_layer := jif_N96567()
+            l_anyType := jgetf_gdObject__cGDGameLayer(l_layer)
+            jgetf_gdLayerName__cGDObject(l_anyType) := l_layerName
+            jgetf_zOrder__cGDObject(l_anyType) := jm_getInt_1__hT__cJSONObject(l_row, jr_str("z"))
+            jm_setPosition_3__hIII__cGDGameLayer(l_layer, l_x, l_y, jgetf_zOrder__cGDObject(l_anyType))
+            jm_updateGDObject_1__hI__cGDGameLayer(l_layer, 0)
+            IF jm_setAnimationByIndex_1__hI__cGDObject(l_anyType, jm_getInt_1__hT__cJSONObject(l_row, jr_str("animation"))) THEN
+                jm_resetAnimation_0__h__cGDGameLayer(l_layer)
+            END
+            jm_setAngle_2__hIO__cGDObject(l_anyType, jr_i16(jm_getInt_1__hT__cJSONObject(l_row, jr_str("angle"))), l_layer)
+            IF jm_hasPhysics_0__h__cGDInstructionState(l_state) THEN
+                jm_restorePlacement_1__hO__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(l_state), l_layer)
+            END
+            jm_setVisible_1__hZ__cGDGameLayer(l_layer, jm_getBoolean_1__hT__cJSONObject(l_row, jr_str("visible")))
+            l_i := l_i + 1
+        END
+END GDSceneSave__s_restore_3__pOOO;
+(*jparams GDSceneSave__m_run_8__pOOOOTTZO_rZ GDInstructionState,GDSceneGlobals,GDGlobals,Definition,String,String,_,AbeClientInformationInterface*)
+PROCEDURE (this: GDSceneSave) m_run_8__pOOOOTTZO_rZ*(l_state: Object; l_scene: Object; l_globals_j1: Object; l_definition: Object; l_slot: Object; l_profile: Object; l_save: BOOLEAN; l_client: Object): BOOLEAN;
+  VAR
+    l_name: Object
+    l_data: Object
+    l_sprites: Object
+    l_factory: Object
+    l_type: Object
+    l_failure: Object
+    jfi_N98011: INT32
+    jfit_N98011: Object
+    jres_N97460: JAny
+    jexc_N97460: Object
+    jtbrk_N97460: BOOLEAN
+    jtcont_N97460: BOOLEAN
+  PROCEDURE jif_N98824(): BOOLEAN;
+  BEGIN
+    IF l_save THEN RETURN this.f_saved ELSE RETURN this.f_loaded END
+  END jif_N98824;
+  PROCEDURE jtry_N97460();
+  BEGIN
+            
+            IF l_save THEN
+                l_data := JSONObject__new_0__h()
+                jm_put_2__hTO__cJSONObject(l_data, jr_str("globals"), JSONObject__new_0__h())
+                jm_put_2__hTO__cJSONObject(l_data, jr_str("scene"), JSONObject__new_0__h())
+                jm_put_2__hTO__cJSONObject(l_data, jr_str("sprites"), JSONObject__new_0__h())
+            ELSE
+                l_data := jm_getJSONObject_1__hT__cJSONObject(jm_getJSONObject_1__hT__cJSONObject(jm_load_3__hTOZ__cGDInstructionState(l_state, l_name, l_client, FALSE), jr_str("snapshot")), jr_str("value"))
+            END
+            GDSceneSave__u_variables_6__hOOOTOZ(this, jgetf_variables__cGDInstructionState(l_state), l_globals_j1, jgetf_globals__cDefinition(l_definition), l_profile, jm_getJSONObject_1__hT__cJSONObject(l_data, jr_str("globals")), l_save)
+            GDSceneSave__u_variables_6__hOOOTOZ(this, jgetf_variables__cGDInstructionState(l_state), l_scene, jgetf_locals__cDefinition(l_definition), l_profile, jm_getJSONObject_1__hT__cJSONObject(l_data, jr_str("scene")), l_save)
+            l_sprites := jm_getJSONObject_1__hT__cJSONObject(l_data, jr_str("sprites"))
+            jfit_N98011 := jm_iterator_0__h(jm_keySet_0__h__cHashMap(jgetf_types__cDefinition(l_definition)))
+            jfi_N98011 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N98011) THEN EXIT END
+                LOOP
+                    l_type := jm_next_0__h__cIterator(jfit_N98011)
+                IF (~jm_allows_1__hT__cObject(jm_get_1__hT__cHashMap(jgetf_profiles__cDefinition(l_definition), l_type), l_profile)) THEN
+                    EXIT
+                END
+                l_factory := jm_get_1__hT__cHashMap(jgetf_types__cDefinition(l_definition), l_type)
+                IF l_save THEN
+                    jm_put_2__hTO__cJSONObject(l_sprites, l_type, GDSceneSave__s_capture_1__hO(l_factory))
+                ELSIF jm_has_1__hT__cJSONObject(l_sprites, l_type) THEN
+                    GDSceneSave__s_restore_3__hOOO(l_state, l_factory, jm_getJSONArray_1__hT__cJSONObject(l_sprites, l_type))
+                END
+                    EXIT
+                END
+            END
+            IF l_save THEN
+                jm_storeValue_5__hTOTOO__cGDInstructionState(l_state, l_name, JSONObject__new_0__h(), jr_str("snapshot"), l_data, l_client)
+                this.f_lastSave := jm_sceneTime_0__h__cGDInstructionState(l_state)
+                this.f_saved := TRUE
+            ELSE
+                this.f_lastLoad := jm_sceneTime_0__h__cGDInstructionState(l_state)
+                this.f_loaded := TRUE
+            END
+  END jtry_N97460;
+BEGIN
+        l_name := jr_concat(jr_str("GDState_"), jm_replace_2__hCC__cString(jm_replace_2__hCC__cString(l_slot, 47, 95), 92, 95))
+        jtbrk_N97460 := FALSE; jtcont_N97460 := FALSE; jres_N97460 := NIL
+        PCALL(jres_N97460, jtry_N97460)
+        IF jres_N97460 # NIL THEN
+            jexc_N97460 := jr_excObj(jres_N97460)
+            IF jisa_Exception(jexc_N97460) THEN
+                l_failure := jexc_N97460
+            IF l_save THEN
+                this.f_saved := FALSE
+            ELSE
+                this.f_loaded := FALSE
+            END
+            ELSE
+                RAISE(jres_N97460)
+            END
+        END
+        IF l_save THEN
+            this.f_saveFrame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        ELSE
+            this.f_loadFrame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        END
+        RETURN jif_N98824()
+    RETURN FALSE
+END m_run_8__pOOOOTTZO_rZ;
+
+(*jclass Profiles extends Object*)
+(*jouter Profiles GDSceneSave static*)
+TYPE
+  Profiles* = POINTER TO RECORD (Object)
+    f_standard*: BOOLEAN
+    f_names*: JObjArray
+  END
+VAR
+  Profiles__sinit: BOOLEAN
+PROCEDURE Profiles__clinit*();
+BEGIN
+    IF Profiles__sinit THEN RETURN END
+    Profiles__sinit := TRUE
+    Object__clinit()
+END Profiles__clinit;
+PROCEDURE Profiles__initFields*(this: Profiles);
+BEGIN
+END Profiles__initFields;
+PROCEDURE Profiles__init_2__pZT*(this: Profiles; l_standard: BOOLEAN; l_names_j1: Object);
+BEGIN
+    Object__init_0__h(this)
+    Profiles__initFields(this)
+            this.f_standard := l_standard
+            this.f_names := jr_toObjArray(jm_split_1__hT__cString(l_names_j1, jr_str(",")))
+END Profiles__init_2__pZT;
+PROCEDURE Profiles__new_2__pZT*(l_standard: BOOLEAN; l_names_j1: Object): Object;
+  VAR this: Profiles
+BEGIN
+    Profiles__clinit()
+    NEW(this)
+    Profiles__init_2__pZT(this, l_standard, l_names_j1)
+    RETURN this
+END Profiles__new_2__pZT;
+(*jparams Profiles__m_allows_1__pT_rZ String*)
+PROCEDURE (this: Profiles) m_allows_1__pT_rZ*(l_profile: Object): BOOLEAN;
+  VAR
+    l_value: Object
+    l_name: Object
+    l_candidate: Object
+    jfi_N92489: INT32
+    jfit_N92489: Object
+    jfi_N92672: INT32
+    jfit_N92672: JObjArray
+BEGIN
+            jfit_N92489 := jm_iterator_0__h(jm_split_1__hT__cString(l_profile, jr_str(",")))
+            jfi_N92489 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N92489) THEN EXIT END
+                LOOP
+                    l_candidate := jm_next_0__h__cIterator(jfit_N92489)
+                l_value := jm_trim_0__h__cString(l_candidate)
+                IF (((jm_isEmpty_0__h__cString(l_value) OR jm_equals_1__hT__cString(GDSceneSave__sget_DEFAULT(), l_value))) & this.f_standard) THEN
+                    RETURN TRUE
+                END
+                IF jm_isEmpty_0__h__cString(l_value) THEN
+                    EXIT
+                END
+                jfit_N92672 := this.f_names
+                jfi_N92672 := 0
+                LOOP
+                    IF jfi_N92672 >= jfit_N92672.jlen THEN EXIT END
+                    l_name := jfit_N92672.a[jfi_N92672]; jfi_N92672 := jfi_N92672 + 1
+                    IF jm_equals_1__hT__cString(l_value, jm_trim_0__h__cString(l_name)) THEN
+                        RETURN TRUE
+                    END
+                END
+                    EXIT
+                END
+            END
+            RETURN FALSE
+    RETURN FALSE
+END m_allows_1__pT_rZ;
+
+(*jclass Definition extends Object*)
+(*jouter Definition GDSceneSave static*)
+TYPE
+  Definition* = POINTER TO RECORD (Object)
+    f_profiles*: Object
+    f_types*: Object
+    f_globals*: Object
+    f_locals*: Object
+  END
+VAR
+  Definition__sinit: BOOLEAN
+PROCEDURE Definition__clinit*();
+BEGIN
+    IF Definition__sinit THEN RETURN END
+    Definition__sinit := TRUE
+    Object__clinit()
+END Definition__clinit;
+PROCEDURE Definition__initFields*(this: Definition);
+BEGIN
+    this.f_profiles := HashMap__new_0__h()
+    this.f_types := HashMap__new_0__h()
+    this.f_globals := ArrayList__new_0__h()
+    this.f_locals := ArrayList__new_0__h()
+END Definition__initFields;
+PROCEDURE Definition__init_0__p*(this: Definition);
+BEGIN
+    Object__init_0__h(this)
+    Definition__initFields(this)
+END Definition__init_0__p;
+PROCEDURE Definition__new_0__p*(): Object;
+  VAR this: Definition
+BEGIN
+    Definition__clinit()
+    NEW(this)
+    Definition__init_0__p(this)
+    RETURN this
+END Definition__new_0__p;
+(*jparams Definition__m_variable_2__pTZ_rV String,_*)
+PROCEDURE (this: Definition) m_variable_2__pTZ_rV*(l_name: Object; l_global: BOOLEAN);
+BEGIN
+            IF l_global THEN
+                jm_add_1__hT__cArrayList(this.f_globals, l_name)
+            ELSE
+                jm_add_1__hT__cArrayList(this.f_locals, l_name)
+            END
+END m_variable_2__pTZ_rV;
+(*jparams Definition__m_anyType_4__pTOZT_rV String,GDExtensionObjectList,_,String*)
+PROCEDURE (this: Definition) m_anyType_4__pTOZT_rV*(l_name: Object; l_factory: Object; l_standard: BOOLEAN; l_profiles_j1: Object);
+BEGIN
+            jm_put_2__hTO__cHashMap(this.f_profiles, l_name, Profiles__new_2__hZT(l_standard, l_profiles_j1))
+            jm_put_2__hTO__cHashMap(this.f_types, l_name, l_factory)
+END m_anyType_4__pTOZT_rV;
+

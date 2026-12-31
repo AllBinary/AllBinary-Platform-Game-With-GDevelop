@@ -1,0 +1,373 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDCurvePath extends Object*)
+TYPE
+  GDCurvePath* = POINTER TO RECORD (Object)
+    f_paths*: Object
+    f_motions*: Object
+  END
+VAR
+  GDCurvePath__sinit: BOOLEAN
+PROCEDURE GDCurvePath__clinit*();
+BEGIN
+    IF GDCurvePath__sinit THEN RETURN END
+    GDCurvePath__sinit := TRUE
+    Object__clinit()
+END GDCurvePath__clinit;
+PROCEDURE GDCurvePath__initFields*(this: GDCurvePath);
+BEGIN
+    this.f_paths := HashMap__new_0__h()
+    this.f_motions := WeakHashMap__new_0__h()
+END GDCurvePath__initFields;
+PROCEDURE GDCurvePath__init_0__p*(this: GDCurvePath);
+BEGIN
+    Object__init_0__h(this)
+    GDCurvePath__initFields(this)
+END GDCurvePath__init_0__p;
+PROCEDURE GDCurvePath__new_0__p*(): Object;
+  VAR this: GDCurvePath
+BEGIN
+    GDCurvePath__clinit()
+    NEW(this)
+    GDCurvePath__init_0__p(this)
+    RETURN this
+END GDCurvePath__new_0__p;
+(*jparams GDCurvePath__m_create_2__pTT_rV String,String*)
+PROCEDURE (this: GDCurvePath) m_create_2__pTT_rV*(l_name: Object; l_svg: Object);
+  VAR
+    l_track: Object
+BEGIN
+        l_track := Track__new_0__h()
+        jm_parse_1__hT__cTrack(l_track, l_svg)
+        jm_put_2__hTO__cHashMap(this.f_paths, l_name, l_track)
+END m_create_2__pTT_rV;
+(*jparams GDCurvePath__m_endpoint_2__pTZ_rD String,_*)
+PROCEDURE (this: GDCurvePath) m_endpoint_2__pTZ_rD*(l_name: Object; l_horizontal: BOOLEAN): LONGREAL;
+  VAR
+    l_track: Object
+  PROCEDURE jif_N88791(): LONGREAL;
+  BEGIN
+    IF l_horizontal THEN RETURN jgetf_x__cTrack(l_track) ELSE RETURN jgetf_y__cTrack(l_track) END
+  END jif_N88791;
+BEGIN
+        IF (~jm_containsKey_1__hT__cHashMap(this.f_paths, l_name)) THEN
+            RETURN 0.0D0
+        END
+        l_track := jm_get_1__hT__cHashMap(this.f_paths, l_name)
+        RETURN jif_N88791()
+    RETURN 0.0D0
+END m_endpoint_2__pTZ_rD;
+(*jparams GDCurvePath__m_scale_3__pTDD_rV String,_,_*)
+PROCEDURE (this: GDCurvePath) m_scale_3__pTDD_rV*(l_name: Object; l_x: LONGREAL; l_y: LONGREAL);
+  VAR
+    l_result: Object
+    l_point: JDoubleArray
+    jfi_N88948: INT32
+    jfit_N88948: Object
+BEGIN
+        l_result := Track__new_0__h()
+        jfit_N88948 := jm_iterator_0__h(jgetf_points__cTrack(jm_get_1__hT__cHashMap(this.f_paths, l_name)))
+        jfi_N88948 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N88948) THEN EXIT END
+            l_point := jr_toDoubleArray(jm_next_0__h__cIterator(jfit_N88948))
+            jm_add_2__hDD__cTrack(l_result, (l_x * l_point.a[0]), (l_y * l_point.a[1]))
+        END
+        jm_put_2__hTO__cHashMap(this.f_paths, l_name, l_result)
+END m_scale_3__pTDD_rV;
+(*jparams GDCurvePath__m_assign_3__pOTZ_rV GDGameLayer,String,_*)
+PROCEDURE (this: GDCurvePath) m_assign_3__pOTZ_rV*(l_owner: Object; l_name: Object; l_repeat: BOOLEAN);
+BEGIN
+        jm_put_2__hOO__cWeakHashMap(this.f_motions, l_owner, GDCurvePath_Motion__new_3__hOOZ(jm_get_1__hT__cHashMap(this.f_paths, l_name), l_owner, l_repeat))
+END m_assign_3__pOTZ_rV;
+(*jparams GDCurvePath__m_position_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDCurvePath) m_position_2__pOD_rV*(l_owner: Object; l_offset: LONGREAL);
+BEGIN
+        IF jm_containsKey_1__hO__cWeakHashMap(this.f_motions, l_owner) THEN
+            jgetf_offset__cGDCurvePath_Motion(jm_get_1__hO__cWeakHashMap(this.f_motions, l_owner)) := l_offset
+        END
+END m_position_2__pOD_rV;
+(*jparams GDCurvePath__m_accelerate_3__pODD_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDCurvePath) m_accelerate_3__pODD_rV*(l_owner: Object; l_target: LONGREAL; l_amount: LONGREAL);
+  VAR
+    l_motion: Object
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_motions, l_owner)) THEN
+            RETURN
+        END
+        l_motion := jm_get_1__hO__cWeakHashMap(this.f_motions, l_owner)
+        jgetf_target__cGDCurvePath_Motion(l_motion) := l_target
+        jgetf_acceleration__cGDCurvePath_Motion(l_motion) := Math__s_abs_1__hD(l_amount)
+END m_accelerate_3__pODD_rV;
+(*jparams GDCurvePath__m_speed_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDCurvePath) m_speed_1__pO_rD*(l_owner: Object): LONGREAL;
+  PROCEDURE jif_N89867(): LONGREAL;
+  BEGIN
+    IF jm_containsKey_1__hO__cWeakHashMap(this.f_motions, l_owner) THEN RETURN jgetf_speed__cGDCurvePath_Motion(jm_get_1__hO__cWeakHashMap(this.f_motions, l_owner)) ELSE RETURN 0 END
+  END jif_N89867;
+BEGIN
+        RETURN jif_N89867()
+    RETURN 0.0D0
+END m_speed_1__pO_rD;
+(*jparams GDCurvePath__m_angle_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDCurvePath) m_angle_1__pO_rD*(l_owner: Object): LONGREAL;
+  PROCEDURE jif_N90000(): LONGREAL;
+  BEGIN
+    IF jm_containsKey_1__hO__cWeakHashMap(this.f_motions, l_owner) THEN RETURN jgetf_angle__cGDCurvePath_Motion(jm_get_1__hO__cWeakHashMap(this.f_motions, l_owner)) ELSE RETURN 0 END
+  END jif_N90000;
+BEGIN
+        RETURN jif_N90000()
+    RETURN 0.0D0
+END m_angle_1__pO_rD;
+(*jparams GDCurvePath__m_step_2__pOJ_rV GDGameLayer,_*)
+PROCEDURE (this: GDCurvePath) m_step_2__pOJ_rV*(l_layer: Object; l_delta: INT64);
+  VAR
+    l_motion: Object
+    l_change: LONGREAL
+    l_track: Object
+    l_high: INT32
+    l_low: INT32
+    l_middle: INT32
+    l_a_j1: JDoubleArray
+    l_b_j1: JDoubleArray
+    l_t: LONGREAL
+  PROCEDURE jif_N91511(): INT32;
+  BEGIN
+    IF (jgetf_speed__cGDCurvePath_Motion(l_motion) < jr_d(0)) THEN RETURN 180 ELSE RETURN 0 END
+  END jif_N91511;
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_motions, l_layer)) THEN
+            RETURN
+        END
+        l_motion := jm_get_1__hO__cWeakHashMap(this.f_motions, l_layer)
+        l_change := ((jgetf_acceleration__cGDCurvePath_Motion(l_motion) * jr_d(l_delta)) / 1000.0D0)
+        jgetf_speed__cGDCurvePath_Motion(l_motion) := (jgetf_speed__cGDCurvePath_Motion(l_motion) + Math__s_max_2__hDD((-l_change), Math__s_min_2__hDD(l_change, (jgetf_target__cGDCurvePath_Motion(l_motion) - jgetf_speed__cGDCurvePath_Motion(l_motion)))))
+        l_track := jgetf_track__cGDCurvePath_Motion(l_motion)
+        jgetf_offset__cGDCurvePath_Motion(l_motion) := (jgetf_offset__cGDCurvePath_Motion(l_motion) + ((jgetf_speed__cGDCurvePath_Motion(l_motion) * jr_d(l_delta)) / 1000.0D0))
+        IF jgetf_repeat__cGDCurvePath_Motion(l_motion) THEN
+            jgetf_offset__cGDCurvePath_Motion(l_motion) := (jgetf_offset__cGDCurvePath_Motion(l_motion) - (Math__s_floor_1__hD((jgetf_offset__cGDCurvePath_Motion(l_motion) / jr_d(jgetf_length__cTrack(l_track)))) * jr_d(jr_d(jgetf_length__cTrack(l_track)))))
+        ELSE
+            jgetf_offset__cGDCurvePath_Motion(l_motion) := Math__s_max_2__hID(0, Math__s_min_2__hID(jgetf_length__cTrack(l_track), jgetf_offset__cGDCurvePath_Motion(l_motion)))
+        END
+        l_high := (jm_size_0__h__cArrayList(jgetf_points__cTrack(l_track)) - 1)
+        l_low := 0
+        WHILE ((l_high - l_low) > 1) DO
+            l_middle := jr_idiv(((l_high + l_low)), 2)
+            IF (jr_elemDoubleArray(jr_toDoubleArray(jm_get_1__hI__cArrayList(jgetf_points__cTrack(l_track), l_middle)), 2) < jgetf_offset__cGDCurvePath_Motion(l_motion)) THEN
+                l_low := l_middle
+            ELSE
+                l_high := l_middle
+            END
+        END
+        l_a_j1 := jr_toDoubleArray(jm_get_1__hI__cArrayList(jgetf_points__cTrack(l_track), l_low))
+        l_b_j1 := jr_toDoubleArray(jm_get_1__hI__cArrayList(jgetf_points__cTrack(l_track), l_high))
+        l_t := (((jgetf_offset__cGDCurvePath_Motion(l_motion) - l_a_j1.a[2])) / Math__s_max_2__hDD(0.000001D0, (l_b_j1.a[2] - l_a_j1.a[2])))
+        jgetf_angle__cGDCurvePath_Motion(l_motion) := (Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD((l_b_j1.a[1] - l_a_j1.a[1]), (l_b_j1.a[0] - l_a_j1.a[0]))) + jr_d(jr_d((jif_N91511()))))
+        IF (jgetf_angle__cGDCurvePath_Motion(l_motion) < jr_d(0)) THEN
+            jgetf_angle__cGDCurvePath_Motion(l_motion) := (jgetf_angle__cGDCurvePath_Motion(l_motion) + 360)
+        END
+        jm_setX_1__hI__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), jr_l2i(Math__s_round_1__hD(((jgetf_x__cGDCurvePath_Motion(l_motion) + l_a_j1.a[0]) + (((l_b_j1.a[0] - l_a_j1.a[0])) * l_t)))))
+        jm_setY_1__hI__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), jr_l2i(Math__s_round_1__hD(((jgetf_y__cGDCurvePath_Motion(l_motion) + l_a_j1.a[1]) + (((l_b_j1.a[1] - l_a_j1.a[1])) * l_t)))))
+        jm_updatePosition_0__h__cGDGameLayer(l_layer)
+END m_step_2__pOJ_rV;
+
+(*jclass Track extends Object*)
+(*jouter Track GDCurvePath static*)
+TYPE
+  Track* = POINTER TO RECORD (Object)
+    f_points*: Object
+    f_length*: LONGREAL
+    f_x*: LONGREAL
+    f_y*: LONGREAL
+    f_cx*: LONGREAL
+    f_cy*: LONGREAL
+  END
+VAR
+  Track__sinit: BOOLEAN
+PROCEDURE Track__clinit*();
+BEGIN
+    IF Track__sinit THEN RETURN END
+    Track__sinit := TRUE
+    Object__clinit()
+END Track__clinit;
+PROCEDURE Track__initFields*(this: Track);
+BEGIN
+    this.f_points := ArrayList__new_0__h()
+END Track__initFields;
+PROCEDURE Track__init_0__p*(this: Track);
+BEGIN
+    Object__init_0__h(this)
+    Track__initFields(this)
+END Track__init_0__p;
+PROCEDURE Track__new_0__p*(): Object;
+  VAR this: Track
+BEGIN
+    Track__clinit()
+    NEW(this)
+    Track__init_0__p(this)
+    RETURN this
+END Track__new_0__p;
+PROCEDURE (this: Track) m_add_2__pDD_rV*(l_x: LONGREAL; l_y: LONGREAL);
+BEGIN
+            IF (~jm_isEmpty_0__h__cArrayList(this.f_points)) THEN
+                this.f_length := jr_d2i((jr_d(this.f_length) + Math__s_hypot_2__hDD((l_x - this.f_x), (l_y - this.f_y))))
+            END
+            this.f_x := l_x
+            this.f_y := l_y
+            jm_add_1__hAD__cArrayList(this.f_points, jr_putDouble(jr_putDouble(jr_putDouble(jr_newDoubleArray(3), 0, l_x), 1, l_y), 2, jr_d(this.f_length)))
+END m_add_2__pDD_rV;
+PROCEDURE (this: Track) m_cubic_6__pDDDDDD_rV*(l_a: LONGREAL; l_b: LONGREAL; l_c: LONGREAL; l_d: LONGREAL; l_e: LONGREAL; l_f: LONGREAL);
+  VAR
+    l_startX: LONGREAL
+    l_startY: LONGREAL
+    l_t: LONGREAL
+    l_u: LONGREAL
+    l_i: INT32
+BEGIN
+            l_startX := this.f_x
+            l_startY := this.f_y
+            l_i := 1
+            WHILE (l_i <= 48) DO
+                l_t := (jr_d(jr_d(l_i)) / 48.0D0)
+                l_u := (jr_d(1.0D0) - l_t)
+                Track__u_add_2__hDD(this, ((((((l_u * l_u) * l_u) * l_startX) + ((((jr_d(3.0D0) * l_u) * l_u) * l_t) * l_a)) + ((((jr_d(3.0D0) * l_u) * l_t) * l_t) * l_c)) + (((l_t * l_t) * l_t) * l_e)), ((((((l_u * l_u) * l_u) * l_startY) + ((((jr_d(3.0D0) * l_u) * l_u) * l_t) * l_b)) + ((((jr_d(3.0D0) * l_u) * l_t) * l_t) * l_d)) + (((l_t * l_t) * l_t) * l_f)))
+                l_i := l_i + 1
+            END
+            this.f_cx := l_c
+            this.f_cy := l_d
+END m_cubic_6__pDDDDDD_rV;
+(*jparams Track__m_parse_1__pT_rV String*)
+PROCEDURE (this: Track) m_parse_1__pT_rV*(l_svg: Object);
+  VAR
+    l_index: INT32
+    l_mode: INT32
+    l_values: JDoubleArray
+    l_count: INT32
+    l_first: INT32
+    l_start: INT32
+    l_base: LONGREAL
+    jsw_N87032: INT32
+    jswcont_N87032: BOOLEAN
+  PROCEDURE jif_N86828(): LONGREAL;
+  BEGIN
+    IF Character__s_isLowerCase_1__hC(l_mode) THEN RETURN (jif_N86865()) ELSE RETURN 0 END
+  END jif_N86828;
+  PROCEDURE jif_N86865(): LONGREAL;
+  BEGIN
+    IF (jr_irem(l_count, 2) = 0) THEN RETURN this.f_x ELSE RETURN this.f_y END
+  END jif_N86865;
+BEGIN
+            l_index := 0
+            l_mode := 77
+            l_values := jr_newDoubleArray(6)
+            l_count := 0
+            LOOP
+                IF ~((l_index < jm_length_0__h__cString(l_svg))) THEN EXIT END
+                LOOP
+                l_first := jm_charAt_1__hI__cString(l_svg, l_index)
+                IF (Character__s_isWhitespace_1__hC(l_first) OR (l_first = 44)) THEN
+                    l_index := l_index + 1
+                    EXIT
+                END
+                IF Character__s_isLetter_1__hC(l_first) THEN
+                    l_mode := l_first
+                    l_index := l_index + 1
+                    IF ((l_mode = 122) OR (l_mode = 90)) THEN
+                        Track__u_add_2__hUU(this, jr_elemDoubleArray(jr_toDoubleArray(jm_get_1__hI__cArrayList(this.f_points, 0)), 0), jr_elemDoubleArray(jr_toDoubleArray(jm_get_1__hI__cArrayList(this.f_points, 0)), 1))
+                    END
+                    EXIT
+                END
+                l_start := l_index
+                IF ((l_first = 45) OR (l_first = 43)) THEN
+                    l_index := l_index + 1
+                END
+                WHILE ((l_index < jm_length_0__h__cString(l_svg)) & Character__s_isDigit_1__hU(jm_charAt_1__hI__cString(l_svg, l_index))) DO
+                    l_index := l_index + 1
+                END
+                IF ((l_index < jm_length_0__h__cString(l_svg)) & (jm_charAt_1__hI__cString(l_svg, l_index) = 46)) THEN
+                    l_index := l_index + 1
+                    WHILE ((l_index < jm_length_0__h__cString(l_svg)) & Character__s_isDigit_1__hU(jm_charAt_1__hI__cString(l_svg, l_index))) DO
+                        l_index := l_index + 1
+                    END
+                END
+                l_base := jif_N86828()
+                l_values.a[jr_postincI(l_count)] := (l_base + Double__s_parseDouble_1__hT(jm_substring_2__hII__cString(l_svg, l_start, l_index)))
+                jswcont_N87032 := FALSE
+                jsw_N87032 := Character__s_toUpperCase_1__hC(l_mode)
+                LOOP
+                    IF FALSE THEN
+                    ELSIF (jsw_N87032 = 77) OR (jsw_N87032 = 76) THEN
+                        IF (l_count = 2) THEN
+                            Track__u_add_2__hDD(this, l_values.a[0], l_values.a[1])
+                            l_count := 0
+                        END
+                        EXIT
+                    ELSIF (jsw_N87032 = 67) THEN
+                        IF (l_count = 6) THEN
+                            Track__u_cubic_6__hDDDDDD(this, l_values.a[0], l_values.a[1], l_values.a[2], l_values.a[3], l_values.a[4], l_values.a[5])
+                            l_count := 0
+                        END
+                        EXIT
+                    ELSIF (jsw_N87032 = 83) THEN
+                        IF (l_count = 4) THEN
+                            Track__u_cubic_6__hDDDDDD(this, ((jr_d(2.0D0) * this.f_x) - this.f_cx), ((jr_d(2.0D0) * this.f_y) - this.f_cy), l_values.a[0], l_values.a[1], l_values.a[2], l_values.a[3])
+                            l_count := 0
+                        END
+                        EXIT
+                    ELSE
+                        jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Unsupported SVG command "), jr_strC(l_mode))))
+                    END
+                    EXIT
+                END
+                    EXIT
+                END
+            END
+            IF ((l_count # 0) OR (this.f_length = 0)) THEN
+                jr_throw(IllegalArgumentException__new_1__hT(jr_str("Incomplete SVG path")))
+            END
+END m_parse_1__pT_rV;
+
+(*jclass GDCurvePath_Motion extends Object*)
+(*jouter GDCurvePath_Motion GDCurvePath static*)
+TYPE
+  GDCurvePath_Motion* = POINTER TO RECORD (Object)
+    f_track*: Object
+    f_x*: LONGREAL
+    f_y*: LONGREAL
+    f_repeat*: BOOLEAN
+    f_speed*: LONGREAL
+    f_target*: LONGREAL
+    f_acceleration*: LONGREAL
+    f_offset*: LONGREAL
+    f_angle*: LONGREAL
+  END
+VAR
+  GDCurvePath_Motion__sinit: BOOLEAN
+PROCEDURE GDCurvePath_Motion__clinit*();
+BEGIN
+    IF GDCurvePath_Motion__sinit THEN RETURN END
+    GDCurvePath_Motion__sinit := TRUE
+    Object__clinit()
+END GDCurvePath_Motion__clinit;
+PROCEDURE GDCurvePath_Motion__initFields*(this: GDCurvePath_Motion);
+BEGIN
+END GDCurvePath_Motion__initFields;
+PROCEDURE GDCurvePath_Motion__init_3__pOOZ*(this: GDCurvePath_Motion; l_track: Object; l_layer: Object; l_repeat: BOOLEAN);
+BEGIN
+    Object__init_0__h(this)
+    GDCurvePath_Motion__initFields(this)
+            this.f_track := l_track
+            this.f_x := (jm_getXP_0__h__cGDGameLayer(l_layer) - jr_elemDoubleArray(jr_toDoubleArray(jm_get_1__hI__cArrayList(jgetf_points__cTrack(l_track), 0)), 0))
+            this.f_y := (jm_getYP_0__h__cGDGameLayer(l_layer) - jr_elemDoubleArray(jr_toDoubleArray(jm_get_1__hI__cArrayList(jgetf_points__cTrack(l_track), 0)), 1))
+            this.f_repeat := l_repeat
+END GDCurvePath_Motion__init_3__pOOZ;
+PROCEDURE GDCurvePath_Motion__new_3__pOOZ*(l_track: Object; l_layer: Object; l_repeat: BOOLEAN): Object;
+  VAR this: GDCurvePath_Motion
+BEGIN
+    GDCurvePath_Motion__clinit()
+    NEW(this)
+    GDCurvePath_Motion__init_3__pOOZ(this, l_track, l_layer, l_repeat)
+    RETURN this
+END GDCurvePath_Motion__new_3__pOOZ;
+

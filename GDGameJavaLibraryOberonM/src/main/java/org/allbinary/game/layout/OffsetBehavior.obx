@@ -1,0 +1,52 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass OffsetBehavior extends BaseOffsetBehavior*)
+TYPE
+  OffsetBehavior* = POINTER TO RECORD (BaseOffsetBehavior)
+  END
+VAR
+  OffsetBehavior__sinit: BOOLEAN
+  OffsetBehavior__sv_instance*: Object
+PROCEDURE OffsetBehavior__sget_instance*(): Object; BEGIN OffsetBehavior__clinit(); RETURN OffsetBehavior__sv_instance END OffsetBehavior__sget_instance;
+PROCEDURE OffsetBehavior__sset_instance*(v: Object): Object; BEGIN OffsetBehavior__clinit(); OffsetBehavior__sv_instance := v; RETURN v END OffsetBehavior__sset_instance;
+PROCEDURE OffsetBehavior__clinit*();
+BEGIN
+    IF OffsetBehavior__sinit THEN RETURN END
+    OffsetBehavior__sinit := TRUE
+    BaseOffsetBehavior__clinit()
+    OffsetBehavior__sv_instance := OffsetBehavior__new_0__h()
+END OffsetBehavior__clinit;
+PROCEDURE OffsetBehavior__initFields*(this: OffsetBehavior);
+BEGIN
+END OffsetBehavior__initFields;
+PROCEDURE OffsetBehavior__init_0__p*(this: OffsetBehavior);
+BEGIN
+    BaseOffsetBehavior__init_0__h(this)
+    OffsetBehavior__initFields(this)
+END OffsetBehavior__init_0__p;
+PROCEDURE OffsetBehavior__new_0__p*(): Object;
+  VAR this: OffsetBehavior
+BEGIN
+    OffsetBehavior__clinit()
+    NEW(this)
+    OffsetBehavior__init_0__p(this)
+    RETURN this
+END OffsetBehavior__new_0__p;
+PROCEDURE OffsetBehavior__s_getInstance_0__p*(): Object;
+BEGIN
+    OffsetBehavior__clinit()
+        RETURN OffsetBehavior__sget_instance()
+    RETURN NIL
+END OffsetBehavior__s_getInstance_0__p;
+PROCEDURE (this: OffsetBehavior) m_PointX_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN l_value
+    RETURN 0
+END m_PointX_1__pI_rI;
+PROCEDURE (this: OffsetBehavior) m_PointY_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN l_value
+    RETURN 0
+END m_PointY_1__pI_rI;
+

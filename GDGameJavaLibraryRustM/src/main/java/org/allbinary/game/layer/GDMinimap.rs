@@ -42,6 +42,15 @@ pub struct GDMinimap {
     pub scaleX: f64,
     pub scaleY: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDMinimap
+impl crate::java::lang::JavaCycles::JavaTrace for GDMinimap {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.dots, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.dots);
+    }
+}
 
 pub static GDMinimap_NONE: crate::JavaStatic<Option<Rc<RefCell<GDMinimap>>>> = crate::JavaStatic::new(|| GDMinimap::new());
 
@@ -80,7 +89,7 @@ impl GDMinimap {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -98,15 +107,15 @@ impl GDMinimap {
         self.focusX = left + areaWidth / 2.0;
         self.focusY = top + areaHeight / 2.0;
         self.angle = 0.0;
-        self.radiusX = { let java_value = ((1).max(((self.width) as f64) / 2.0 - padding)).clone(); java_value };
-        self.radiusY = { let java_value = ((1).max(((self.height) as f64) / 2.0 - padding)).clone(); java_value };
-        self.scaleX = { let java_value = (self.radiusX / (1).max((if follow { range.clone() } else { areaWidth / 2.0 }))).clone(); java_value };
-        self.scaleY = { let java_value = (self.radiusY / (1).max((if follow { range.clone() } else { areaHeight / 2.0 }))).clone(); java_value };
+        self.radiusX = { let java_value = (((1) as f64).max((((self.width) as f64) / 2.0 - padding) as f64)).clone(); java_value };
+        self.radiusY = { let java_value = (((1) as f64).max((((self.height) as f64) / 2.0 - padding) as f64)).clone(); java_value };
+        self.scaleX = { let java_value = (self.radiusX / ((1) as f64).max(((if follow { range.clone() } else { areaWidth / 2.0 })) as f64)).clone(); java_value };
+        self.scaleY = { let java_value = (self.radiusY / ((1) as f64).max(((if follow { range.clone() } else { areaHeight / 2.0 })) as f64)).clone(); java_value };
     }
     
 
     pub fn focus(&mut self, mut candidates: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>) {
-        if !self.follow || { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(candidates)) } == 0 {
+        if !self.follow || ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(candidates)) }) == 0 {
             return;
         }
         let mut target: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>> = { let erased = ({ let java_arguments = (0,); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(candidates), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>) }) };
@@ -132,7 +141,7 @@ impl GDMinimap {
             let mut dy: f64 = ((jcall!(({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field })).CenterY() + self.shiftY - ({ let java_field = jcall!(layer).as_GDGameLayer_mut().viewOriginY.clone(); java_field })) as f64) - self.focusY;
             let mut x: f64 = (dx * cos - dy * sin) * self.scaleX;
             let mut y: f64 = (dy * cos + dx * sin) * self.scaleY;
-            let mut distance: f64 = (if self.round { ((x / self.radiusX, y / self.radiusY) as f64).hypot() } else { ((x / self.radiusX).abs()).max((y / self.radiusY).abs()) });
+            let mut distance: f64 = (if self.round { ((x / self.radiusX) as f64).hypot((y / self.radiusY) as f64) } else { ((x / self.radiusX).abs()).max((y / self.radiusY).abs()) });
             if distance > 1.0 {
                 if !edge {
                     continue;
@@ -143,7 +152,7 @@ impl GDMinimap {
             if self.used == jcall!(self.dots).size() {
                 jcall!(self.dots).add(crate::java_into_object(vec![0; (6) as usize]));
             }
-            let mut dot: Vec<i32> = jcall!(self.dots).get({ let value = self.used; self.used += 1; value });
+            let mut dot: Vec<i32> = crate::java::lang::JavaSelf::java_for_each_value::<Vec<i32>>(jcall!(self.dots).get({ let value = self.used; self.used += 1; value }));
             dot[(0) as usize] = ((((x.clone()) as f64).round() as i64) as i32);
             dot[(1) as usize] = ((((y.clone()) as f64).round() as i64) as i32);
             dot[(2) as usize] = rgb.clone();
@@ -186,7 +195,7 @@ impl GDMinimap {
             { let java_arguments = (cx.clone(), cy.clone(), { let java_argument = cx + (((self.radiusX * ((((self.sweep.clone()) as f64).to_radians()) as f64).cos())) as i32); java_argument }, cy + (((self.radiusY * ((((self.sweep.clone()) as f64).to_radians()) as f64).sin())) as i32), 0x55bb99,); self.line(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4) };
         }
         for i in (0..self.count) {
-            let mut dot: Vec<i32> = jcall!(self.dots).get(i.clone());
+            let mut dot: Vec<i32> = crate::java::lang::JavaSelf::java_for_each_value::<Vec<i32>>(jcall!(self.dots).get(i.clone()));
             let mut x: i32 = cx + dot[(0) as usize];
             let mut y: i32 = cy + dot[(1) as usize];
             let mut r: i32 = dot[(3) as usize].clone();

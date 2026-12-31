@@ -1,0 +1,155 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDFlash extends Object*)
+TYPE
+  GDFlash* = POINTER TO RECORD (Object)
+    f_kind*: Object
+    f_halfPeriod*: LONGREAL
+    f_elapsed*: INT64
+    f_duration*: INT64
+    f_running*: BOOLEAN
+    f_original*: BOOLEAN
+    f_opacity*: REAL
+    f_target*: LONGREAL
+    f_color*: Object
+    f_tint*: Object
+    f_effect*: Object
+  END
+VAR
+  GDFlash__sinit: BOOLEAN
+PROCEDURE GDFlash__clinit*();
+BEGIN
+    IF GDFlash__sinit THEN RETURN END
+    GDFlash__sinit := TRUE
+    Object__clinit()
+END GDFlash__clinit;
+PROCEDURE GDFlash__initFields*(this: GDFlash);
+BEGIN
+    this.f_effect := jr_str("")
+END GDFlash__initFields;
+PROCEDURE GDFlash__init_2__pTD*(this: GDFlash; l_kind: Object; l_period: LONGREAL);
+BEGIN
+    Object__init_0__h(this)
+    GDFlash__initFields(this)
+        this.f_kind := l_kind
+        this.f_halfPeriod := l_period
+END GDFlash__init_2__pTD;
+PROCEDURE GDFlash__new_2__pTD*(l_kind: Object; l_period: LONGREAL): Object;
+  VAR this: GDFlash
+BEGIN
+    GDFlash__clinit()
+    NEW(this)
+    GDFlash__init_2__pTD(this, l_kind, l_period)
+    RETURN this
+END GDFlash__new_2__pTD;
+PROCEDURE (this: GDFlash) m_running_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_running
+    RETURN FALSE
+END m_running_0__p_rZ;
+PROCEDURE (this: GDFlash) m_period_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_halfPeriod
+    RETURN 0.0D0
+END m_period_0__p_rD;
+PROCEDURE (this: GDFlash) m_period_1__pD_rV*(l_seconds: LONGREAL);
+BEGIN
+        this.f_halfPeriod := Math__s_max_2__hDD(0.001D0, l_seconds)
+END m_period_1__pD_rV;
+(*jparams GDFlash__m_start_6__pOODODT_rV GDGameLayer,GDInstructionState,_,BasicColor,_,String*)
+PROCEDURE (this: GDFlash) m_start_6__pOODODT_rV*(l_layer: Object; l_state: Object; l_seconds: LONGREAL; l_tint: Object; l_target: LONGREAL; l_effect: Object);
+  PROCEDURE jif_N86539(): BOOLEAN;
+  BEGIN
+    IF jm_equals_1__hT__cString(this.f_kind, jr_str("FlashEffect")) THEN RETURN Boolean__s_parseBoolean_1__hU(jm_getOrDefault_2__hTT__cHashMap(jm_effects_1__hO__cGDInstructionState(l_state, l_layer), l_effect, jr_str("false"))) ELSE RETURN jm_isVisible_0__h__cGDGameLayer(l_layer) END
+  END jif_N86539;
+  PROCEDURE jif_N86855(): INT64;
+  BEGIN
+    IF (l_seconds > jr_d(0.0D0)) THEN RETURN (this.f_elapsed + Math__s_max_2__hJU(1L, Math__s_round_1__hD((l_seconds * jr_d(1000.0D0))))) ELSE RETURN 0 END
+  END jif_N86855;
+BEGIN
+        IF (this.f_running & (~jm_equals_1__hT__cString(this.f_effect, l_effect))) THEN
+            GDFlash__u_stop_2__hOO(this, l_layer, l_state)
+        END
+        IF (~this.f_running) THEN
+            this.f_color := jgetf_basicColor__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))
+            this.f_opacity := jgetf_opacity__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))
+            this.f_original := jif_N86539()
+            this.f_running := TRUE
+            this.f_elapsed := 0
+        END
+        this.f_tint := l_tint
+        this.f_effect := l_effect
+        this.f_target := Math__s_max_2__hID(0, Math__s_min_2__hID(255, l_target))
+        this.f_duration := jif_N86855()
+        GDFlash__u_step_3__hOOI(this, l_layer, l_state, 0)
+END m_start_6__pOODODT_rV;
+(*jparams GDFlash__m_stop_2__pOO_rV GDGameLayer,GDInstructionState*)
+PROCEDURE (this: GDFlash) m_stop_2__pOO_rV*(l_layer: Object; l_state: Object);
+BEGIN
+        IF this.f_running THEN
+            this.f_running := FALSE
+            GDFlash__u_apply_4__hOOZI(this, l_layer, l_state, FALSE, 0)
+        END
+END m_stop_2__pOO_rV;
+(*jparams GDFlash__m_step_3__pOOJ_rV GDGameLayer,GDInstructionState,_*)
+PROCEDURE (this: GDFlash) m_step_3__pOOJ_rV*(l_layer: Object; l_state: Object; l_delta: INT64);
+  VAR
+    l_phase: LONGREAL
+    l_t: LONGREAL
+    l_ease: LONGREAL
+  PROCEDURE jif_N87605(): LONGREAL;
+  BEGIN
+    IF (l_phase <= jr_d(1.0D0)) THEN RETURN l_phase ELSE RETURN (jr_d(2.0D0) - l_phase) END
+  END jif_N87605;
+  PROCEDURE jif_N87681(): LONGREAL;
+  BEGIN
+    IF (l_t < 0.5D0) THEN RETURN (((jr_d(4.0D0) * l_t) * l_t) * l_t) ELSE RETURN (jr_d(1.0D0) - (((jr_d(4.0D0) * ((jr_d(1.0D0) - l_t))) * ((jr_d(1.0D0) - l_t))) * ((jr_d(1.0D0) - l_t)))) END
+  END jif_N87681;
+BEGIN
+        IF (~this.f_running) THEN
+            RETURN
+        END
+        this.f_elapsed := (this.f_elapsed + l_delta)
+        IF ((this.f_duration > 0) & (this.f_elapsed >= this.f_duration)) THEN
+            GDFlash__u_stop_2__hOO(this, l_layer, l_state)
+            RETURN
+        END
+        l_phase := jr_drem((jr_d(this.f_elapsed) / Math__s_max_2__hDD(1.0D0, (jr_d(1000.0D0) * this.f_halfPeriod))), 2)
+        l_t := jif_N87605()
+        l_ease := jif_N87681()
+        GDFlash__u_apply_4__hOOZD(this, l_layer, l_state, (l_phase < jr_d(1.0D0)), l_ease)
+END m_step_3__pOOJ_rV;
+(*jparams GDFlash__m_apply_4__pOOZD_rV GDGameLayer,GDInstructionState,_,_*)
+PROCEDURE (this: GDFlash) m_apply_4__pOOZD_rV*(l_layer: Object; l_state: Object; l_on: BOOLEAN; l_ease: LONGREAL);
+  VAR
+    jsw_N88007: Object
+    jswcont_N88007: BOOLEAN
+  PROCEDURE jif_N88134(): Object;
+  BEGIN
+    IF l_on THEN RETURN this.f_tint ELSE RETURN this.f_color END
+  END jif_N88134;
+BEGIN
+        jswcont_N88007 := FALSE
+        jsw_N88007 := this.f_kind
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N88007 = jr_str("Flash")) THEN
+                jm_setVisible_1__hZ__cGDGameLayer(l_layer, (l_on # this.f_original))
+                EXIT
+            ELSIF (jsw_N88007 = jr_str("FlashColor")) THEN
+                jgetf_basicColor__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) := jif_N88134()
+                jm_setBasicColor_1__hO__cGDGameLayer(l_layer, jgetf_basicColor__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))
+                EXIT
+            ELSIF (jsw_N88007 = jr_str("FlashOpacity")) THEN
+                jgetf_opacity__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) := jr_d2f(((jr_d(this.f_opacity) + (((this.f_target - jr_d(this.f_opacity))) * l_ease))))
+                jm_updateGDObject_1__hI__cGDGameLayer(l_layer, 0)
+                EXIT
+            ELSIF (jsw_N88007 = jr_str("FlashEffect")) THEN
+                jm_put_2__hTT__cHashMap(jm_effects_1__hO__cGDInstructionState(l_state, l_layer), this.f_effect, Boolean__s_toString_1__hZ((l_on # this.f_original)))
+                EXIT
+            END
+            EXIT
+        END
+END m_apply_4__pOOZD_rV;
+

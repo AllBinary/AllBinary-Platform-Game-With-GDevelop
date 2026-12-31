@@ -1,0 +1,291 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDEventForces extends Object*)
+TYPE
+  GDEventForces* = POINTER TO RECORD (Object)
+    f_motions*: Object
+  END
+VAR
+  GDEventForces__sinit: BOOLEAN
+PROCEDURE GDEventForces__clinit*();
+BEGIN
+    IF GDEventForces__sinit THEN RETURN END
+    GDEventForces__sinit := TRUE
+    Object__clinit()
+END GDEventForces__clinit;
+PROCEDURE GDEventForces__initFields*(this: GDEventForces);
+BEGIN
+    this.f_motions := WeakHashMap__new_0__h()
+END GDEventForces__initFields;
+PROCEDURE GDEventForces__init_0__p*(this: GDEventForces);
+BEGIN
+    Object__init_0__h(this)
+    GDEventForces__initFields(this)
+END GDEventForces__init_0__p;
+PROCEDURE GDEventForces__new_0__p*(): Object;
+  VAR this: GDEventForces
+BEGIN
+    GDEventForces__clinit()
+    NEW(this)
+    GDEventForces__init_0__p(this)
+    RETURN this
+END GDEventForces__new_0__p;
+(*jparams GDEventForces__m_setVelocity_3__pODD_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDEventForces) m_setVelocity_3__pODD_rV*(l_layer: Object; l_x: LONGREAL; l_y: LONGREAL);
+  VAR
+    l_motion: Object
+BEGIN
+        l_motion := GDEventForces_Motion__new_0__h()
+        jgetf_vx__cGDEventForces_Motion(l_motion) := l_x
+        jgetf_vy__cGDEventForces_Motion(l_motion) := l_y
+        jm_put_2__hOO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer), l_motion)
+END m_setVelocity_3__pODD_rV;
+(*jparams GDEventForces__m_add_3__pODD_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDEventForces) m_add_3__pODD_rV*(l_layer: Object; l_degrees: LONGREAL; l_speed: LONGREAL);
+  VAR
+    l_motion: Object
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))) THEN
+            jm_put_2__hOO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer), GDEventForces_Motion__new_0__h())
+        END
+        l_motion := jm_get_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))
+        jgetf_vx__cGDEventForces_Motion(l_motion) := (jgetf_vx__cGDEventForces_Motion(l_motion) + (Math__s_cos_1__hD(Math__s_toRadians_1__hD(l_degrees)) * l_speed))
+        jgetf_vy__cGDEventForces_Motion(l_motion) := (jgetf_vy__cGDEventForces_Motion(l_motion) + (Math__s_sin_1__hD(Math__s_toRadians_1__hD(l_degrees)) * l_speed))
+END m_add_3__pODD_rV;
+(*jparams GDEventForces__m_speed_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDEventForces) m_speed_1__pO_rD*(l_layer: Object): LONGREAL;
+  VAR
+    l_motion: Object
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))) THEN
+            RETURN 0.0D0
+        END
+        l_motion := jm_get_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))
+        RETURN Math__s_hypot_2__hDD(jgetf_vx__cGDEventForces_Motion(l_motion), jgetf_vy__cGDEventForces_Motion(l_motion))
+    RETURN 0.0D0
+END m_speed_1__pO_rD;
+(*jparams GDEventForces__m_angle_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDEventForces) m_angle_1__pO_rD*(l_layer: Object): LONGREAL;
+  VAR
+    l_motion: Object
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))) THEN
+            RETURN jr_d(jm_ForceAngle_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))
+        END
+        l_motion := jm_get_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))
+        RETURN jr_drem(((jr_d(360.0D0) + Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD(jgetf_vy__cGDEventForces_Motion(l_motion), jgetf_vx__cGDEventForces_Motion(l_motion))))), 360.0D0)
+    RETURN 0.0D0
+END m_angle_1__pO_rD;
+(*jparams GDEventForces__m_reflectNormal_3__pODD_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDEventForces) m_reflectNormal_3__pODD_rV*(l_layer: Object; l_nx: LONGREAL; l_ny: LONGREAL);
+  VAR
+    l_motion: Object
+    l_dot: LONGREAL
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))) THEN
+            RETURN
+        END
+        l_motion := jm_get_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))
+        l_dot := ((jgetf_vx__cGDEventForces_Motion(l_motion) * l_nx) + (jgetf_vy__cGDEventForces_Motion(l_motion) * l_ny))
+        IF (l_dot >= jr_d(0.0D0)) THEN
+            RETURN
+        END
+        jgetf_vx__cGDEventForces_Motion(l_motion) := (jgetf_vx__cGDEventForces_Motion(l_motion) - ((jr_d(2.0D0) * l_dot) * l_nx))
+        jgetf_vy__cGDEventForces_Motion(l_motion) := (jgetf_vy__cGDEventForces_Motion(l_motion) - ((jr_d(2.0D0) * l_dot) * l_ny))
+        jgetf_xFraction__cGDEventForces_Motion(l_motion) := 0
+        jgetf_yFraction__cGDEventForces_Motion(l_motion) := 0
+END m_reflectNormal_3__pODD_rV;
+(*jparams GDEventForces__m_reflect_3__pOZI_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDEventForces) m_reflect_3__pOZI_rV*(l_layer: Object; l_horizontal: BOOLEAN; l_sign: INT32);
+  VAR
+    l_motion: Object
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))) THEN
+            RETURN
+        END
+        l_motion := jm_get_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))
+        IF l_horizontal THEN
+            jgetf_vx__cGDEventForces_Motion(l_motion) := (jr_d(l_sign) * Math__s_abs_1__hD(jgetf_vx__cGDEventForces_Motion(l_motion)))
+            jgetf_xFraction__cGDEventForces_Motion(l_motion) := 0
+        ELSE
+            jgetf_vy__cGDEventForces_Motion(l_motion) := (jr_d(l_sign) * Math__s_abs_1__hD(jgetf_vy__cGDEventForces_Motion(l_motion)))
+            jgetf_yFraction__cGDEventForces_Motion(l_motion) := 0
+        END
+END m_reflect_3__pOZI_rV;
+(*jparams GDEventForces__m_stop_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDEventForces) m_stop_1__pO_rV*(l_layer: Object);
+BEGIN
+        jm_remove_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))
+        jm_StopForce_0__h__cGDGameLayer(l_layer)
+END m_stop_1__pO_rV;
+(*jparams GDEventForces__m_impulse_4__pODDJ_rV GDGameLayer,_,_,_*)
+PROCEDURE (this: GDEventForces) m_impulse_4__pODDJ_rV*(l_layer: Object; l_degrees: LONGREAL; l_speed: LONGREAL; l_elapsed: INT64);
+  VAR
+    l_motion: Object
+    l_distance: LONGREAL
+BEGIN
+        IF ((l_elapsed <= 0) OR jm_isDestroyed_0__h__cGDGameLayer(l_layer)) THEN
+            RETURN
+        END
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))) THEN
+            jm_put_2__hOO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer), GDEventForces_Motion__new_0__h())
+        END
+        l_motion := jm_get_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))
+        l_distance := ((l_speed * jr_d(jr_d(l_elapsed))) / 1000.0D0)
+        GDEventForces__u_advance_5__hOODDJ(this, l_layer, l_motion, (Math__s_cos_1__hD(Math__s_toRadians_1__hD(l_degrees)) * l_distance), (Math__s_sin_1__hD(Math__s_toRadians_1__hD(l_degrees)) * l_distance), l_elapsed)
+END m_impulse_4__pODDJ_rV;
+(*jparams GDEventForces__m_component_3__pOZJ_rD GDGameLayer,_,_*)
+PROCEDURE (this: GDEventForces) m_component_3__pOZJ_rD*(l_layer: Object; l_horizontal: BOOLEAN; l_frame: INT64): LONGREAL;
+  VAR
+    l_motion: Object
+    l_base: LONGREAL
+  PROCEDURE jif_N82938(): LONGREAL;
+  BEGIN
+    IF l_horizontal THEN RETURN jgetf_vx__cGDEventForces_Motion(l_motion) ELSE RETURN jgetf_vy__cGDEventForces_Motion(l_motion) END
+  END jif_N82938;
+  PROCEDURE jif_N83064(): LONGREAL;
+  BEGIN
+    IF l_horizontal THEN RETURN jgetf_frameX__cGDEventForces_Motion(l_motion) ELSE RETURN jgetf_frameY__cGDEventForces_Motion(l_motion) END
+  END jif_N83064;
+BEGIN
+        l_motion := jm_get_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))
+        IF (l_motion = NIL) THEN
+            RETURN 0.0D0
+        END
+        l_base := jif_N82938()
+        IF (jgetf_impulseFrame__cGDEventForces_Motion(l_motion) # l_frame) THEN
+            RETURN l_base
+        END
+        RETURN (l_base + (jif_N83064()))
+    RETURN 0.0D0
+END m_component_3__pOZJ_rD;
+(*jparams GDEventForces__m_impulseXY_4__pODDJ_rV GDGameLayer,_,_,_*)
+PROCEDURE (this: GDEventForces) m_impulseXY_4__pODDJ_rV*(l_layer: Object; l_vx: LONGREAL; l_vy: LONGREAL; l_elapsed: INT64);
+BEGIN
+        GDEventForces__u_moveBy_4__hODDJ(this, l_layer, ((l_vx * jr_d(jr_d(l_elapsed))) / 1000.0D0), ((l_vy * jr_d(jr_d(l_elapsed))) / 1000.0D0), l_elapsed)
+END m_impulseXY_4__pODDJ_rV;
+(*jparams GDEventForces__m_impulseXY_5__pODDJJ_rV GDGameLayer,_,_,_,_*)
+PROCEDURE (this: GDEventForces) m_impulseXY_5__pODDJJ_rV*(l_layer: Object; l_vx: LONGREAL; l_vy: LONGREAL; l_elapsed: INT64; l_frame: INT64);
+  VAR
+    l_motion: Object
+BEGIN
+        GDEventForces__u_impulseXY_4__hODDJ(this, l_layer, l_vx, l_vy, l_elapsed)
+        l_motion := jm_get_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))
+        IF (jgetf_impulseFrame__cGDEventForces_Motion(l_motion) # l_frame) THEN
+            jgetf_frameX__cGDEventForces_Motion(l_motion) := 0
+            jgetf_frameY__cGDEventForces_Motion(l_motion) := 0
+            jgetf_impulseFrame__cGDEventForces_Motion(l_motion) := l_frame
+        END
+        jgetf_frameX__cGDEventForces_Motion(l_motion) := (jgetf_frameX__cGDEventForces_Motion(l_motion) + l_vx)
+        jgetf_frameY__cGDEventForces_Motion(l_motion) := (jgetf_frameY__cGDEventForces_Motion(l_motion) + l_vy)
+END m_impulseXY_5__pODDJJ_rV;
+(*jparams GDEventForces__m_moveBy_4__pODDJ_rV GDGameLayer,_,_,_*)
+PROCEDURE (this: GDEventForces) m_moveBy_4__pODDJ_rV*(l_layer: Object; l_dx: LONGREAL; l_dy: LONGREAL; l_elapsed: INT64);
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))) THEN
+            jm_put_2__hOO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer), GDEventForces_Motion__new_0__h())
+        END
+        GDEventForces__u_advance_5__hOODDJ(this, l_layer, jm_get_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer)), l_dx, l_dy, l_elapsed)
+END m_moveBy_4__pODDJ_rV;
+(*jparams GDEventForces__m_rotate_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDEventForces) m_rotate_2__pOD_rV*(l_layer: Object; l_degrees: LONGREAL);
+  VAR
+    l_motion: Object
+    l_turn: INT32
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))) THEN
+            jm_put_2__hOO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer), GDEventForces_Motion__new_0__h())
+        END
+        l_motion := jm_get_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))
+        jgetf_angleFraction__cGDEventForces_Motion(l_motion) := (jgetf_angleFraction__cGDEventForces_Motion(l_motion) + l_degrees)
+        l_turn := jr_l2i(Math__s_round_1__hD(jgetf_angleFraction__cGDEventForces_Motion(l_motion)))
+        jgetf_angleFraction__cGDEventForces_Motion(l_motion) := (jgetf_angleFraction__cGDEventForces_Motion(l_motion) - l_turn)
+        IF (l_turn # 0) THEN
+            jm_setAngle_2__hIO__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), jr_i16(((jm_Angle_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) + l_turn))), l_layer)
+        END
+END m_rotate_2__pOD_rV;
+(*jparams GDEventForces__m_advance_5__pOODDJ_rV GDGameLayer,GDEventForces_Motion,_,_,_*)
+PROCEDURE (this: GDEventForces) m_advance_5__pOODDJ_rV*(l_layer: Object; l_motion: Object; l_x: LONGREAL; l_y: LONGREAL; l_elapsed: INT64);
+  VAR
+    l_dx_j1: INT32
+    l_dy_j1: INT32
+BEGIN
+        jgetf_xFraction__cGDEventForces_Motion(l_motion) := (jgetf_xFraction__cGDEventForces_Motion(l_motion) + l_x)
+        jgetf_yFraction__cGDEventForces_Motion(l_motion) := (jgetf_yFraction__cGDEventForces_Motion(l_motion) + l_y)
+        l_dx_j1 := jr_l2i(Math__s_round_1__hD(jgetf_xFraction__cGDEventForces_Motion(l_motion)))
+        l_dy_j1 := jr_l2i(Math__s_round_1__hD(jgetf_yFraction__cGDEventForces_Motion(l_motion)))
+        jgetf_xFraction__cGDEventForces_Motion(l_motion) := (jgetf_xFraction__cGDEventForces_Motion(l_motion) - l_dx_j1)
+        jgetf_yFraction__cGDEventForces_Motion(l_motion) := (jgetf_yFraction__cGDEventForces_Motion(l_motion) - l_dy_j1)
+        jm_setPosition_3__hIII__cGDGameLayer(l_layer, (jm_getXP_0__h__cGDGameLayer(l_layer) + l_dx_j1), (jm_getYP_0__h__cGDGameLayer(l_layer) + l_dy_j1), jm_getZP_0__h__cGDGameLayer(l_layer))
+        jm_updateGDObject_1__hJ__cGDGameLayer(l_layer, l_elapsed)
+END m_advance_5__pOODDJ_rV;
+(*jparams GDEventForces__m_step_2__pOJ_rV BasicArrayList,_*)
+PROCEDURE (this: GDEventForces) m_step_2__pOJ_rV*(l_layers: Object; l_elapsed: INT64);
+  VAR
+    l_layer: Object
+    l_motion: Object
+    l_i: INT32
+BEGIN
+        IF (l_elapsed <= 0) THEN
+            RETURN
+        END
+        l_i := 0
+        LOOP
+            IF ~((l_i < jm_size_0__h__cBasicArrayList(l_layers))) THEN EXIT END
+            LOOP
+            l_layer := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_layers, l_i))
+            IF ((~jm_containsKey_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))) OR jm_isDestroyed_0__h__cGDGameLayer(l_layer)) THEN
+                EXIT
+            END
+            l_motion := jm_get_1__hO__cWeakHashMap(this.f_motions, jgetf_gdObject__cGDGameLayer(l_layer))
+            GDEventForces__u_advance_5__hOODDJ(this, l_layer, l_motion, ((jgetf_vx__cGDEventForces_Motion(l_motion) * jr_d(l_elapsed)) / 1000.0D0), ((jgetf_vy__cGDEventForces_Motion(l_motion) * jr_d(l_elapsed)) / 1000.0D0), l_elapsed)
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+END m_step_2__pOJ_rV;
+PROCEDURE (this: GDEventForces) m_reset_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cWeakHashMap(this.f_motions)
+END m_reset_0__p_rV;
+
+(*jclass GDEventForces_Motion extends Object*)
+(*jouter GDEventForces_Motion GDEventForces static*)
+TYPE
+  GDEventForces_Motion* = POINTER TO RECORD (Object)
+    f_vx*: LONGREAL
+    f_vy*: LONGREAL
+    f_xFraction*: LONGREAL
+    f_yFraction*: LONGREAL
+    f_angleFraction*: LONGREAL
+    f_impulseFrame*: INT64
+    f_frameX*: LONGREAL
+    f_frameY*: LONGREAL
+  END
+VAR
+  GDEventForces_Motion__sinit: BOOLEAN
+PROCEDURE GDEventForces_Motion__clinit*();
+BEGIN
+    IF GDEventForces_Motion__sinit THEN RETURN END
+    GDEventForces_Motion__sinit := TRUE
+    Object__clinit()
+END GDEventForces_Motion__clinit;
+PROCEDURE GDEventForces_Motion__initFields*(this: GDEventForces_Motion);
+BEGIN
+    this.f_impulseFrame := (-1)
+END GDEventForces_Motion__initFields;
+PROCEDURE GDEventForces_Motion__init_0__p*(this: GDEventForces_Motion);
+BEGIN
+    Object__init_0__h(this)
+    GDEventForces_Motion__initFields(this)
+END GDEventForces_Motion__init_0__p;
+PROCEDURE GDEventForces_Motion__new_0__p*(): Object;
+  VAR this: GDEventForces_Motion
+BEGIN
+    GDEventForces_Motion__clinit()
+    NEW(this)
+    GDEventForces_Motion__init_0__p(this)
+    RETURN this
+END GDEventForces_Motion__new_0__p;
+

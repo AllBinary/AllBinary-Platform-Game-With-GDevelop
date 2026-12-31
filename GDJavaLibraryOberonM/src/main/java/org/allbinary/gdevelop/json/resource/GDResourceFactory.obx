@@ -1,0 +1,135 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.resource*)
+
+(*jclass GDResourceFactory extends Object*)
+TYPE
+  GDResourceFactory* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_KIND*: Object
+    f_IMAGE*: Object
+    f_AUDIO*: Object
+    f_ATLAS*: Object
+    f_SPINE*: Object
+    f_MODEL_3D*: Object
+    f_FONT*: Object
+    f_VIDEO*: Object
+    f_JSON*: Object
+    f_BITMAP_FONT*: Object
+    f_TILE_MAP*: Object
+    f_TILE_SET*: Object
+  END
+VAR
+  GDResourceFactory__sinit: BOOLEAN
+  GDResourceFactory__sv_instance*: Object
+PROCEDURE GDResourceFactory__sget_instance*(): Object; BEGIN GDResourceFactory__clinit(); RETURN GDResourceFactory__sv_instance END GDResourceFactory__sget_instance;
+PROCEDURE GDResourceFactory__sset_instance*(v: Object): Object; BEGIN GDResourceFactory__clinit(); GDResourceFactory__sv_instance := v; RETURN v END GDResourceFactory__sset_instance;
+PROCEDURE GDResourceFactory__clinit*();
+BEGIN
+    IF GDResourceFactory__sinit THEN RETURN END
+    GDResourceFactory__sinit := TRUE
+    Object__clinit()
+    GDResourceFactory__sv_instance := GDResourceFactory__new_0__h()
+END GDResourceFactory__clinit;
+PROCEDURE GDResourceFactory__initFields*(this: GDResourceFactory);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_KIND := jr_str("kind")
+    this.f_IMAGE := jr_str("image")
+    this.f_AUDIO := jr_str("audio")
+    this.f_ATLAS := jr_str("atlas")
+    this.f_SPINE := jr_str("spine")
+    this.f_MODEL_3D := jr_str("model3D")
+    this.f_FONT := jr_str("font")
+    this.f_VIDEO := jr_str("video")
+    this.f_JSON := jr_str("json")
+    this.f_BITMAP_FONT := jr_str("bitmapFont")
+    this.f_TILE_MAP := jr_str("tilemap")
+    this.f_TILE_SET := jr_str("tileset")
+END GDResourceFactory__initFields;
+PROCEDURE GDResourceFactory__init_0__p*(this: GDResourceFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDResourceFactory__initFields(this)
+END GDResourceFactory__init_0__p;
+PROCEDURE GDResourceFactory__new_0__p*(): Object;
+  VAR this: GDResourceFactory
+BEGIN
+    GDResourceFactory__clinit()
+    NEW(this)
+    GDResourceFactory__init_0__p(this)
+    RETURN this
+END GDResourceFactory__new_0__p;
+PROCEDURE GDResourceFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDResourceFactory__clinit()
+        RETURN GDResourceFactory__sget_instance()
+    RETURN NIL
+END GDResourceFactory__s_getInstance_0__p;
+(*jparams GDResourceFactory__m_get_1__pT_rT String*)
+PROCEDURE (this: GDResourceFactory) m_get_1__pT_rT*(l_kind: Object): Object;
+  VAR
+    l_commonStrings: Object
+BEGIN
+        IF jm_equals_1__hT__cString(this.f_ATLAS, l_kind) THEN
+            RETURN this.f_ATLAS
+        END
+        IF jm_equals_1__hT__cString(this.f_SPINE, l_kind) THEN
+            RETURN this.f_SPINE
+        END
+        IF jm_equals_1__hT__cString(this.f_MODEL_3D, l_kind) THEN
+            RETURN this.f_MODEL_3D
+        END
+        IF (jm_compareTo_1__hT__cString(l_kind, this.f_IMAGE) = 0) THEN
+            RETURN this.f_IMAGE
+        ELSIF (jm_compareTo_1__hT__cString(l_kind, this.f_AUDIO) = 0) THEN
+            RETURN this.f_AUDIO
+        ELSIF (jm_compareTo_1__hT__cString(l_kind, this.f_FONT) = 0) THEN
+            RETURN this.f_FONT
+        ELSIF (jm_compareTo_1__hT__cString(l_kind, this.f_VIDEO) = 0) THEN
+            RETURN this.f_VIDEO
+        ELSIF (jm_compareTo_1__hT__cString(l_kind, this.f_JSON) = 0) THEN
+            RETURN this.f_JSON
+        ELSIF (jm_compareTo_1__hT__cString(l_kind, this.f_TILE_MAP) = 0) THEN
+            RETURN this.f_TILE_MAP
+        ELSIF (jm_compareTo_1__hT__cString(l_kind, this.f_TILE_SET) = 0) THEN
+            RETURN this.f_TILE_SET
+        ELSIF (jm_compareTo_1__hT__cString(l_kind, this.f_BITMAP_FONT) = 0) THEN
+            RETURN this.f_BITMAP_FONT
+        ELSE
+            l_commonStrings := CommonStrings__s_getInstance_0__h()
+            jm_putF_3__hTOT__cLogUtil(this.f_logUtil, l_kind, this, jgetf_CONSTRUCTOR__cCommonStrings(l_commonStrings))
+            jr_throw(RuntimeException__new_1__hT(l_kind))
+        END
+    RETURN NIL
+END m_get_1__pT_rT;
+(*jparams GDResourceFactory__m_create_1__pO_rO JSONObject*)
+PROCEDURE (this: GDResourceFactory) m_create_1__pO_rO*(l_jsonObject: Object): Object;
+  VAR
+    l_kind: Object
+BEGIN
+        l_kind := GDResourceFactory__u_get_1__hT(this, jm_getString_1__hT__cJSONObject(l_jsonObject, this.f_KIND))
+        IF (((l_kind = this.f_ATLAS) OR (l_kind = this.f_SPINE)) OR (l_kind = this.f_MODEL_3D)) THEN
+            RETURN GDResource__new_2__hTO(l_kind, l_jsonObject)
+        END
+        IF (l_kind = this.f_IMAGE) THEN
+            RETURN GDImageResource__new_2__hTO(l_kind, l_jsonObject)
+        ELSIF (l_kind = this.f_AUDIO) THEN
+            RETURN GDAudioResource__new_2__hTO(l_kind, l_jsonObject)
+        ELSIF (l_kind = this.f_FONT) THEN
+            RETURN GDFontResource__new_2__hTO(l_kind, l_jsonObject)
+        ELSIF (l_kind = this.f_VIDEO) THEN
+            RETURN GDVideoResource__new_2__hTO(l_kind, l_jsonObject)
+        ELSIF (l_kind = this.f_JSON) THEN
+            RETURN GDJsonResource__new_2__hTO(l_kind, l_jsonObject)
+        ELSIF (l_kind = this.f_TILE_MAP) THEN
+            RETURN GDJsonResource__new_2__hTO(l_kind, l_jsonObject)
+        ELSIF (l_kind = this.f_TILE_SET) THEN
+            RETURN GDJsonResource__new_2__hTO(l_kind, l_jsonObject)
+        ELSIF (l_kind = this.f_BITMAP_FONT) THEN
+            RETURN GDBitmapFontResource__new_2__hTO(l_kind, l_jsonObject)
+        ELSE
+            jr_throw(RuntimeException__new_1__hT(l_kind))
+        END
+    RETURN NIL
+END m_create_1__pO_rO;
+

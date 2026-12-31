@@ -1,0 +1,41 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event*)
+
+(*jclass GDEvent extends Object*)
+TYPE
+  GDEvent* = POINTER TO RECORD (Object)
+    f_type*: Object
+  END
+VAR
+  GDEvent__sinit: BOOLEAN
+  GDEvent__sv_NULL_GDEVENT*: Object
+PROCEDURE GDEvent__sget_NULL_GDEVENT*(): Object; BEGIN GDEvent__clinit(); RETURN GDEvent__sv_NULL_GDEVENT END GDEvent__sget_NULL_GDEVENT;
+PROCEDURE GDEvent__sset_NULL_GDEVENT*(v: Object): Object; BEGIN GDEvent__clinit(); GDEvent__sv_NULL_GDEVENT := v; RETURN v END GDEvent__sset_NULL_GDEVENT;
+PROCEDURE GDEvent__clinit*();
+BEGIN
+    IF GDEvent__sinit THEN RETURN END
+    GDEvent__sinit := TRUE
+    Object__clinit()
+    GDEvent__sv_NULL_GDEVENT := GDEvent__new_2__hTU(jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h()), JSONObject__sget_NULL_JSONOBJECT())
+END GDEvent__clinit;
+PROCEDURE GDEvent__initFields*(this: GDEvent);
+BEGIN
+END GDEvent__initFields;
+PROCEDURE GDEvent__init_2__pTO*(this: GDEvent; l_type: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+BEGIN
+    Object__init_0__h(this)
+    GDEvent__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_type := l_type
+END GDEvent__init_2__pTO;
+PROCEDURE GDEvent__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDEvent
+BEGIN
+    GDEvent__clinit()
+    NEW(this)
+    GDEvent__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDEvent__new_2__pTO;
+

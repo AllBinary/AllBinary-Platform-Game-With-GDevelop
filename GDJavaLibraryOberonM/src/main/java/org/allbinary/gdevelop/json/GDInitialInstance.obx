@@ -1,0 +1,113 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDInitialInstance extends Object*)
+TYPE
+  GDInitialInstance* = POINTER TO RECORD (Object)
+    f_numberPropertiesMap*: Object
+    f_stringPropertiesMap*: Object
+    f_name*: Object
+    f_x*: LONGREAL
+    f_y*: LONGREAL
+    f_angle*: LONGREAL
+    f_zOrder*: INT32
+    f_layer*: Object
+    f_personalizedSize*: BOOLEAN
+    f_width*: LONGREAL
+    f_height*: LONGREAL
+    f_initialVariableList*: Object
+    f_persistentUuid*: Object
+  END
+VAR
+  GDInitialInstance__sinit: BOOLEAN
+PROCEDURE GDInitialInstance__clinit*();
+BEGIN
+    IF GDInitialInstance__sinit THEN RETURN END
+    GDInitialInstance__sinit := TRUE
+    Object__clinit()
+END GDInitialInstance__clinit;
+PROCEDURE GDInitialInstance__initFields*(this: GDInitialInstance);
+BEGIN
+    this.f_numberPropertiesMap := ABHashMap__new_0__h()
+    this.f_stringPropertiesMap := ABHashMap__new_0__h()
+    this.f_initialVariableList := BasicArrayListD__new_0__h()
+END GDInitialInstance__initFields;
+PROCEDURE GDInitialInstance__init_1__pO*(this: GDInitialInstance; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_numberPropertiesJSONArray: Object
+    l_size: INT32
+    l_nextJSONObject: Object
+    l_name: Object
+    l_valueAsDouble: Object
+    l_index: INT32
+    l_stringPropertiesJSONArray: Object
+    l_value: Object
+    l_variableJSONArray: Object
+  PROCEDURE jif_N69398(): LONGREAL;
+  BEGIN
+    IF (this.f_personalizedSize OR jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_WIDTH__cGDProjectStrings(l_gdProjectStrings))) THEN RETURN jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_WIDTH__cGDProjectStrings(l_gdProjectStrings)) ELSE RETURN 0 END
+  END jif_N69398;
+  PROCEDURE jif_N69516(): LONGREAL;
+  BEGIN
+    IF (this.f_personalizedSize OR jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_HEIGHT__cGDProjectStrings(l_gdProjectStrings))) THEN RETURN jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_HEIGHT__cGDProjectStrings(l_gdProjectStrings)) ELSE RETURN 0 END
+  END jif_N69516;
+  PROCEDURE jif_N69630(): Object;
+  BEGIN
+    IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_PERSISTED_UUID__cGDProjectStrings(l_gdProjectStrings)) THEN RETURN jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_PERSISTED_UUID__cGDProjectStrings(l_gdProjectStrings)) ELSE RETURN jr_str("") END
+  END jif_N69630;
+BEGIN
+    Object__init_0__h(this)
+    GDInitialInstance__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_name := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+        this.f_x := jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_X__cGDProjectStrings(l_gdProjectStrings))
+        this.f_y := jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_Y__cGDProjectStrings(l_gdProjectStrings))
+        this.f_angle := jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_ANGLE__cGDProjectStrings(l_gdProjectStrings))
+        this.f_zOrder := jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_Z_ORDER__cGDProjectStrings(l_gdProjectStrings))
+        this.f_personalizedSize := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_CUSTOM_SIZE__cGDProjectStrings(l_gdProjectStrings))
+        this.f_layer := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_LAYER__cGDProjectStrings(l_gdProjectStrings))
+        this.f_width := jif_N69398()
+        this.f_height := jif_N69516()
+        this.f_persistentUuid := jif_N69630()
+        l_numberPropertiesJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_NUMBER_PROPERTIES__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_numberPropertiesJSONArray)
+        
+        
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_numberPropertiesJSONArray, l_index)
+            l_name := jm_getString_1__hT__cJSONObject(l_nextJSONObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+            l_valueAsDouble := Double__s_valueOf_1__hD(jm_getDouble_1__hT__cJSONObject(l_nextJSONObject, jgetf_VALUE__cGDProjectStrings(l_gdProjectStrings)))
+            jm_put_2__hTO__cABHashMap(this.f_numberPropertiesMap, l_name, l_valueAsDouble)
+            l_index := l_index + 1
+        END
+        l_stringPropertiesJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_STRING_PROPERTIES__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_stringPropertiesJSONArray)
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_stringPropertiesJSONArray, l_index)
+            l_name := jm_getString_1__hT__cJSONObject(l_nextJSONObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+            l_value := jm_getString_1__hT__cJSONObject(l_nextJSONObject, jgetf_VALUE__cGDProjectStrings(l_gdProjectStrings))
+            jm_put_2__hTT__cABHashMap(this.f_stringPropertiesMap, l_name, l_value)
+            l_index := l_index + 1
+        END
+        l_variableJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_INITIAL_VARIABLE__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_variableJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_add_1__hO__cBasicArrayList(this.f_initialVariableList, GDVariable__new_1__hO(jm_getJSONObject_1__hI__cJSONArray(l_variableJSONArray, l_index)))
+            l_index := l_index + 1
+        END
+END GDInitialInstance__init_1__pO;
+PROCEDURE GDInitialInstance__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDInitialInstance
+BEGIN
+    GDInitialInstance__clinit()
+    NEW(this)
+    GDInitialInstance__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDInitialInstance__new_1__pO;
+

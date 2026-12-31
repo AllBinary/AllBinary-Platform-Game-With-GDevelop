@@ -31,6 +31,17 @@ pub struct GDLightMap {
     pub ambient: i32,
     pub ready: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDLightMap
+impl crate::java::lang::JavaCycles::JavaTrace for GDLightMap {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.lights, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.obstacles, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.lights);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.obstacles);
+    }
+}
 
 pub static GDLightMap_NONE: crate::JavaStatic<Option<Rc<RefCell<GDLightMap>>>> = crate::JavaStatic::new(|| GDLightMap::new());
 pub static GDLightMap_RAYS: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 1024);
@@ -61,7 +72,7 @@ impl GDLightMap {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -138,7 +149,7 @@ impl GDLightMap {
                 let java_list = (self.obstacles).clone();
                 for java_index in 0..jcall!(java_list).size() {
                     let mut obstacle: Option<Rc<RefCell<Obstacle>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_list).get(java_index));
-                if { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::isVisible(jcall!(({ let java_field = jcall!(obstacle).layer.clone(); java_field }))) } && ({ let java_field = jcall!(({ let java_field = jcall!(obstacle).layer.clone(); java_field })).as_GDGameLayer_mut().sceneLayerVisible.clone(); java_field }) {
+                if ({ let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::isVisible(jcall!(({ let java_field = jcall!(obstacle).layer.clone(); java_field }))) }) && ({ let java_field = jcall!(({ let java_field = jcall!(obstacle).layer.clone(); java_field })).as_GDGameLayer_mut().sceneLayerVisible.clone(); java_field }) {
                     jcall!(light).shadow(({ let java_field = jcall!(obstacle).world.clone(); java_field }).clone());
                 }
                 }
@@ -218,6 +229,15 @@ pub struct Light {
     pub dx: Vec<f64>,
     pub dy: Vec<f64>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Light
+impl crate::java::lang::JavaCycles::JavaTrace for Light {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.layer, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.layer);
+    }
+}
 
 
 impl Light {
@@ -264,7 +284,7 @@ impl Light {
             for y in (0..side) {
                 for x in (0..side) {
                     let mut index: i32 = y * side + x;
-                    let mut distance: f64 = ((x - radius, y - radius) as f64).hypot();
+                    let mut distance: f64 = ((x - radius) as f64).hypot((y - radius) as f64);
                     if distance >= ((radius) as f64) {
                         continue;
                     }
@@ -279,7 +299,7 @@ impl Light {
         }
 
         pub fn new(mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut radius: i32, mut red: i32, mut green: i32, mut blue: i32, mut texture: String) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(layer, radius, red, green, blue, texture))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(layer, radius, red, green, blue, texture))))
         }
         
 
@@ -318,6 +338,15 @@ pub struct Obstacle {
     pub width: f64,
     pub height: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Obstacle
+impl crate::java::lang::JavaCycles::JavaTrace for Obstacle {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.layer, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.layer);
+    }
+}
 
 
 impl Obstacle {
@@ -344,7 +373,7 @@ impl Obstacle {
         }
 
         pub fn new(mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, mut width: f64, mut height: f64, mut vertices: Vec<f64>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(layer, width, height, vertices))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(layer, width, height, vertices))))
         }
         
 

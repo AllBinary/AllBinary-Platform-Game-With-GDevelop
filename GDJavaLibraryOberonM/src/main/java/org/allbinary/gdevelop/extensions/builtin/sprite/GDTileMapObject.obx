@@ -1,0 +1,39 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.sprite*)
+
+(*jclass GDTileMapObject extends GDObject*)
+TYPE
+  GDTileMapObject* = POINTER TO RECORD (GDObject)
+    f_content*: Object
+  END
+VAR
+  GDTileMapObject__sinit: BOOLEAN
+PROCEDURE GDTileMapObject__clinit*();
+BEGIN
+    IF GDTileMapObject__sinit THEN RETURN END
+    GDTileMapObject__sinit := TRUE
+    GDObject__clinit()
+END GDTileMapObject__clinit;
+PROCEDURE GDTileMapObject__initFields*(this: GDTileMapObject);
+BEGIN
+END GDTileMapObject__initFields;
+PROCEDURE GDTileMapObject__init_2__pTO*(this: GDTileMapObject; l_type: Object; l_jsonObject: Object);
+  VAR
+    l_projectStrings: Object
+    l_contentJSONObject: Object
+BEGIN
+        GDObject__init_2__hTO(this, l_type, l_jsonObject)
+        GDTileMapObject__initFields(this)
+        l_projectStrings := GDProjectStrings__s_getInstance_0__h()
+        l_contentJSONObject := jm_getJSONObject_1__hT__cJSONObject(l_jsonObject, jgetf_CONTENT__cGDProjectStrings(l_projectStrings))
+        this.f_content := GDContent__new_1__hO(l_contentJSONObject)
+END GDTileMapObject__init_2__pTO;
+PROCEDURE GDTileMapObject__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDTileMapObject
+BEGIN
+    GDTileMapObject__clinit()
+    NEW(this)
+    GDTileMapObject__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDTileMapObject__new_2__pTO;
+

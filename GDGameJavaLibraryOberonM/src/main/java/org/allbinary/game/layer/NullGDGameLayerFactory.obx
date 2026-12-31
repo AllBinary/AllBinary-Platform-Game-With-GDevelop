@@ -1,0 +1,42 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass NullGDGameLayerFactory extends GDGameLayerFactory*)
+TYPE
+  NullGDGameLayerFactory* = POINTER TO RECORD (GDGameLayerFactory)
+  END
+VAR
+  NullGDGameLayerFactory__sinit: BOOLEAN
+  NullGDGameLayerFactory__sv_NULL_GD_GAME_LAYER_FACTORY*: Object
+PROCEDURE NullGDGameLayerFactory__sget_NULL_GD_GAME_LAYER_FACTORY*(): Object; BEGIN NullGDGameLayerFactory__clinit(); RETURN NullGDGameLayerFactory__sv_NULL_GD_GAME_LAYER_FACTORY END NullGDGameLayerFactory__sget_NULL_GD_GAME_LAYER_FACTORY;
+PROCEDURE NullGDGameLayerFactory__sset_NULL_GD_GAME_LAYER_FACTORY*(v: Object): Object; BEGIN NullGDGameLayerFactory__clinit(); NullGDGameLayerFactory__sv_NULL_GD_GAME_LAYER_FACTORY := v; RETURN v END NullGDGameLayerFactory__sset_NULL_GD_GAME_LAYER_FACTORY;
+PROCEDURE NullGDGameLayerFactory__clinit*();
+BEGIN
+    IF NullGDGameLayerFactory__sinit THEN RETURN END
+    NullGDGameLayerFactory__sinit := TRUE
+    GDGameLayerFactory__clinit()
+    NullGDGameLayerFactory__sv_NULL_GD_GAME_LAYER_FACTORY := NullGDGameLayerFactory__new_0__h()
+END NullGDGameLayerFactory__clinit;
+PROCEDURE NullGDGameLayerFactory__initFields*(this: NullGDGameLayerFactory);
+BEGIN
+END NullGDGameLayerFactory__initFields;
+PROCEDURE NullGDGameLayerFactory__init_0__p*(this: NullGDGameLayerFactory);
+BEGIN
+        GDGameLayerFactory__init_10__hOOAOOAOAOOAO2OZ(this, jm_getImmutableInstance_0__h__cBasicArrayListUtil(BasicArrayListUtil__s_getInstance_0__h()), jm_getImmutableInstance_0__h__cBasicArrayListUtil(BasicArrayListUtil__s_getInstance_0__h()), jgetf_NULL_GROUP_ARRAY__cGroupFactory(GroupFactory__s_getInstance_0__h()), jm_getImmutableInstance_0__h__cBasicArrayListUtil(BasicArrayListUtil__s_getInstance_0__h()), jr_putObj(jr_newObjArray(1), 0, NullRotationAnimationFactory__s_getFactoryInstance_0__h()), jr_putObj(jr_newObjArray(1), 0, NullRotationAnimationFactory__s_getFactoryInstance_0__h()), RectangleFactory__sget_SINGLETON(), RectangleFactory__sget_ARRAY_OF_ARRAYS(), GDRotationBehaviorFactory__s_getInstance_0__h(), FALSE)
+        NullGDGameLayerFactory__initFields(this)
+END NullGDGameLayerFactory__init_0__p;
+PROCEDURE NullGDGameLayerFactory__new_0__p*(): Object;
+  VAR this: NullGDGameLayerFactory
+BEGIN
+    NullGDGameLayerFactory__clinit()
+    NEW(this)
+    NullGDGameLayerFactory__init_0__p(this)
+    RETURN this
+END NullGDGameLayerFactory__new_0__p;
+(*jparams NullGDGameLayerFactory__m_create_1__pO_rO GDObject*)
+PROCEDURE (this: NullGDGameLayerFactory) m_create_1__pO_rO*(l_gdObject: Object): Object;
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+    RETURN NIL
+END m_create_1__pO_rO;
+

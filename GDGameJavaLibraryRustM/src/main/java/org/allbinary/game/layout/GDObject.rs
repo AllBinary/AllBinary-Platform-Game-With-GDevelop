@@ -107,6 +107,31 @@ pub struct GDObject {
     pub offsetX: f32,
     pub offsetY: f32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDObject
+impl crate::java::lang::JavaCycles::JavaTrace for GDObject {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.noDecimalTrigTable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.initialVariables, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.behaviorArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.offsetBehavior, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.sharedFrame, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.video, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.turrets, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.basicColor, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.noDecimalTrigTable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.initialVariables);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.behaviorArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.offsetBehavior);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.sharedFrame);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.video);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.turrets);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.basicColor);
+    }
+}
 
 pub static GDObject_NO_SHARED_FRAME: crate::JavaStatic<Vec<Option<Rc<RefCell<GDWorldImage>>>>> = crate::JavaStatic::new(|| vec![None; (0) as usize]);
 pub static GDObject_NO_TURRETS: crate::JavaStatic<Vec<Option<Rc<RefCell<GDTurret>>>>> = crate::JavaStatic::new(|| vec![None; (0) as usize]);
@@ -185,7 +210,7 @@ impl GDObject {
     }
 
     pub fn new(mut width: i32, mut height: i32, mut name: String, mut r#type: String) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name, r#type);
         this
     }

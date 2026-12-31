@@ -1,0 +1,57 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.form*)
+
+(*jclass GDSliderAnimationBehavior extends GDItemAnimationBehavior implements GDGameLayerItemStateListener*)
+TYPE
+  GDSliderAnimationBehavior* = POINTER TO RECORD (GDItemAnimationBehavior)
+  END
+VAR
+  GDSliderAnimationBehavior__sinit: BOOLEAN
+PROCEDURE GDSliderAnimationBehavior__clinit*();
+BEGIN
+    IF GDSliderAnimationBehavior__sinit THEN RETURN END
+    GDSliderAnimationBehavior__sinit := TRUE
+    GDItemAnimationBehavior__clinit()
+END GDSliderAnimationBehavior__clinit;
+PROCEDURE GDSliderAnimationBehavior__initFields*(this: GDSliderAnimationBehavior);
+BEGIN
+END GDSliderAnimationBehavior__initFields;
+PROCEDURE GDSliderAnimationBehavior__init_0__p*(this: GDSliderAnimationBehavior);
+BEGIN
+    GDItemAnimationBehavior__init_0__h(this)
+    GDSliderAnimationBehavior__initFields(this)
+END GDSliderAnimationBehavior__init_0__p;
+PROCEDURE GDSliderAnimationBehavior__new_0__p*(): Object;
+  VAR this: GDSliderAnimationBehavior
+BEGIN
+    GDSliderAnimationBehavior__clinit()
+    NEW(this)
+    GDSliderAnimationBehavior__init_0__p(this)
+    RETURN this
+END GDSliderAnimationBehavior__new_0__p;
+(*jparams GDSliderAnimationBehavior__m_init_2__pOAO_rAO GDObject,_*)
+PROCEDURE (this: GDSliderAnimationBehavior) m_init_2__pOAO_rAO*(l_gdObject: Object; l_animationInterfaceFactoryInterfaceArray: JObjArray): JObjArray;
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+    RETURN NIL
+END m_init_2__pOAO_rAO;
+PROCEDURE (this: GDSliderAnimationBehavior) m_setAnimationArray_1__pAO_rV*(l_animationArray: JObjArray);
+BEGIN
+END m_setAnimationArray_1__pAO_rV;
+PROCEDURE (this: GDSliderAnimationBehavior) m_setValue_1__pI_rV*(l_value: INT32);
+BEGIN
+END m_setValue_1__pI_rV;
+(*jparams GDSliderAnimationBehavior__m_add_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDSliderAnimationBehavior) m_add_1__pO_rV*(l_gameLayer: Object);
+BEGIN
+END m_add_1__pO_rV;
+(*jparams GDSliderAnimationBehavior__m_itemStateChanged_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDSliderAnimationBehavior) m_itemStateChanged_1__pO_rV*(l_gameLayerAsItem: Object);
+BEGIN
+END m_itemStateChanged_1__pO_rV;
+PROCEDURE (this: GDSliderAnimationBehavior) m_Value_0__p_rI*(): INT32;
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+    RETURN 0
+END m_Value_0__p_rI;
+

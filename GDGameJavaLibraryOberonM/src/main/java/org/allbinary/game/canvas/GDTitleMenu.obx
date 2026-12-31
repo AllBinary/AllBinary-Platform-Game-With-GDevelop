@@ -1,0 +1,203 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDTitleMenu extends Object*)
+TYPE
+  GDTitleMenu* = POINTER TO RECORD (Object)
+    f_horizontal*: BOOLEAN
+    f_keyboard*: BOOLEAN
+    f_names*: JObjArray
+    f_disabled*: JBoolArray
+    f_bounds*: JIntArray
+    f_selected*: INT32
+    f_clicked*: Object
+    f_lastFrame*: INT64
+    f_focused*: BOOLEAN
+    f_initialized*: BOOLEAN
+    f_initialVisibility*: BOOLEAN
+  END
+VAR
+  GDTitleMenu__sinit: BOOLEAN
+  GDTitleMenu__sv_EMPTY*: Object
+PROCEDURE GDTitleMenu__sget_EMPTY*(): Object; BEGIN GDTitleMenu__clinit(); RETURN GDTitleMenu__sv_EMPTY END GDTitleMenu__sget_EMPTY;
+PROCEDURE GDTitleMenu__sset_EMPTY*(v: Object): Object; BEGIN GDTitleMenu__clinit(); GDTitleMenu__sv_EMPTY := v; RETURN v END GDTitleMenu__sset_EMPTY;
+PROCEDURE GDTitleMenu__clinit*();
+BEGIN
+    IF GDTitleMenu__sinit THEN RETURN END
+    GDTitleMenu__sinit := TRUE
+    Object__clinit()
+    GDTitleMenu__sv_EMPTY := GDTitleMenu__new_4__hZZATAI(FALSE, FALSE, jr_newObjArray(0), jr_newIntArray(0))
+END GDTitleMenu__clinit;
+PROCEDURE GDTitleMenu__initFields*(this: GDTitleMenu);
+BEGIN
+    this.f_clicked := jr_str("")
+    this.f_lastFrame := (-1)
+END GDTitleMenu__initFields;
+PROCEDURE GDTitleMenu__init_4__pZZATAI*(this: GDTitleMenu; l_horizontal: BOOLEAN; l_keyboard: BOOLEAN; l_names: JObjArray; l_bounds: JIntArray);
+BEGIN
+    Object__init_0__h(this)
+    GDTitleMenu__initFields(this)
+        this.f_horizontal := l_horizontal
+        this.f_keyboard := l_keyboard
+        this.f_names := l_names
+        this.f_disabled := jr_newBoolArray(jr_alen(l_names))
+        this.f_bounds := l_bounds
+END GDTitleMenu__init_4__pZZATAI;
+PROCEDURE GDTitleMenu__new_4__pZZATAI*(l_horizontal: BOOLEAN; l_keyboard: BOOLEAN; l_names: JObjArray; l_bounds: JIntArray): Object;
+  VAR this: GDTitleMenu
+BEGIN
+    GDTitleMenu__clinit()
+    NEW(this)
+    GDTitleMenu__init_4__pZZATAI(this, l_horizontal, l_keyboard, l_names, l_bounds)
+    RETURN this
+END GDTitleMenu__new_4__pZZATAI;
+PROCEDURE (this: GDTitleMenu) m_clicked_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_clicked
+    RETURN NIL
+END m_clicked_0__p_rT;
+PROCEDURE (this: GDTitleMenu) m_move_1__pI_rV*(l_step: INT32);
+  VAR
+    l_i: INT32
+BEGIN
+        l_i := 0
+        LOOP
+            IF ~((l_i < jr_alen(this.f_names))) THEN EXIT END
+            this.f_selected := jr_irem((((this.f_selected + l_step) + jr_alen(this.f_names))), jr_alen(this.f_names))
+            IF (~this.f_disabled.a[this.f_selected]) THEN
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+END m_move_1__pI_rV;
+(*jparams GDTitleMenu__m_enable_2__pTZ_rV String,_*)
+PROCEDURE (this: GDTitleMenu) m_enable_2__pTZ_rV*(l_name: Object; l_enabled: BOOLEAN);
+  VAR
+    l_i: INT32
+BEGIN
+        l_i := 0
+        WHILE (l_i < jr_alen(this.f_names)) DO
+            IF jm_equals_1__hT__cString(this.f_names.a[l_i], l_name) THEN
+                this.f_disabled.a[l_i] := (~l_enabled)
+                IF ((~l_enabled) & (this.f_selected = l_i)) THEN
+                    GDTitleMenu__u_move_1__hI(this, 1)
+                END
+            END
+            l_i := l_i + 1
+        END
+END m_enable_2__pTZ_rV;
+(*jparams GDTitleMenu__m_show_2__pOZ_rV GDGameLayer,_*)
+PROCEDURE (this: GDTitleMenu) m_show_2__pOZ_rV*(l_layer: Object; l_visible: BOOLEAN);
+BEGIN
+        IF (~this.f_initialized) THEN
+            this.f_initialVisibility := l_visible
+            this.f_initialized := TRUE
+        END
+        jm_setVisible_1__hZ__cGDGameLayer(l_layer, l_visible)
+        this.f_clicked := jr_str("")
+        this.f_focused := FALSE
+        this.f_selected := 0
+        IF ((jr_alen(this.f_disabled) > 0) & this.f_disabled.a[0]) THEN
+            GDTitleMenu__u_move_1__hI(this, 1)
+        END
+END m_show_2__pOZ_rV;
+(*jparams GDTitleMenu__m_reset_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDTitleMenu) m_reset_1__pO_rV*(l_layer: Object);
+  VAR
+    l_i: INT32
+BEGIN
+        this.f_lastFrame := (-1)
+        l_i := 0
+        WHILE (l_i < jr_alen(this.f_disabled)) DO
+            this.f_disabled.a[l_i] := FALSE
+            l_i := l_i + 1
+        END
+        GDTitleMenu__u_show_2__hOZ(this, l_layer, this.f_initialVisibility)
+END m_reset_1__pO_rV;
+(*jparams GDTitleMenu__m_input_2__pOO_rZ GDInstructionState,GDGameLayer*)
+PROCEDURE (this: GDTitleMenu) m_input_2__pOO_rZ*(l_state: Object; l_layer: Object): BOOLEAN;
+  VAR
+    l_hit: INT32
+    l_next: BOOLEAN
+    l_previous: BOOLEAN
+  PROCEDURE jif_N88232(): Object;
+  BEGIN
+    IF this.f_horizontal THEN RETURN jr_str("Right") ELSE RETURN jr_str("Down") END
+  END jif_N88232;
+  PROCEDURE jif_N88274(): Object;
+  BEGIN
+    IF this.f_horizontal THEN RETURN jr_str("d") ELSE RETURN jr_str("s") END
+  END jif_N88274;
+  PROCEDURE jif_N88351(): Object;
+  BEGIN
+    IF this.f_horizontal THEN RETURN jr_str("Left") ELSE RETURN jr_str("Up") END
+  END jif_N88351;
+  PROCEDURE jif_N88393(): Object;
+  BEGIN
+    IF this.f_horizontal THEN RETURN jr_str("a") ELSE RETURN jr_str("w") END
+  END jif_N88393;
+  PROCEDURE jif_N88475(): INT32;
+  BEGIN
+    IF l_next THEN RETURN 1 ELSE RETURN (-1) END
+  END jif_N88475;
+BEGIN
+        IF ((~jm_isVisible_0__h__cGDGameLayer(l_layer)) OR (jr_alen(this.f_names) = 0)) THEN
+            RETURN FALSE
+        END
+        IF (this.f_lastFrame = jm_frameIndex_0__h__cGDInstructionState(l_state)) THEN
+            RETURN (~jm_isEmpty_0__h__cString(this.f_clicked))
+        END
+        this.f_lastFrame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        this.f_clicked := jr_str("")
+        l_hit := jm_titleHit_2__hOAI__cGDInstructionState(l_state, l_layer, this.f_bounds)
+        IF ((l_hit >= 0) & (~this.f_disabled.a[l_hit])) THEN
+            this.f_selected := l_hit
+            this.f_focused := TRUE
+            this.f_clicked := this.f_names.a[l_hit]
+        ELSIF this.f_keyboard THEN
+            l_next := (jm_justPressed_1__hT__cGDInstructionState(l_state, jif_N88232()) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jif_N88274()))
+            l_previous := (jm_justPressed_1__hT__cGDInstructionState(l_state, jif_N88351()) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jif_N88393()))
+            IF (l_next OR l_previous) THEN
+                GDTitleMenu__u_move_1__hI(this, jif_N88475())
+                this.f_focused := TRUE
+            END
+            IF ((~this.f_disabled.a[this.f_selected]) & ((jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Return")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Space"))))) THEN
+                this.f_clicked := this.f_names.a[this.f_selected]
+            END
+        END
+        RETURN (~jm_isEmpty_0__h__cString(this.f_clicked))
+    RETURN FALSE
+END m_input_2__pOO_rZ;
+(*jparams GDTitleMenu__m_paint_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDTitleMenu) m_paint_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_index: INT32
+    l_left: INT32
+    l_top: INT32
+    l_width: INT32
+    l_height: INT32
+    l_row: INT32
+    l_i: INT32
+BEGIN
+        l_i := 0
+        WHILE (l_i < jr_alen(this.f_names)) DO
+            l_index := (2 + (4 * l_i))
+            l_left := (l_x + this.f_bounds.a[l_index])
+            l_top := (l_y + this.f_bounds.a[(l_index + 1)])
+            l_width := this.f_bounds.a[(l_index + 2)]
+            l_height := this.f_bounds.a[(l_index + 3)]
+            IF this.f_disabled.a[l_i] THEN
+                jm_setColor_1__hI__cGraphics(l_graphics, 3750201)
+                l_row := 0
+        WHILE (l_row < l_height) DO
+                    jm_fillRect_4__hIIII__cGraphics(l_graphics, l_left, (l_top + l_row), l_width, 1)
+            l_row := (l_row + 3)
+                END
+            ELSIF (this.f_focused & (l_i = this.f_selected)) THEN
+                jm_setColor_1__hI__cGraphics(l_graphics, 16777215)
+                jm_drawRect_4__hIIII__cGraphics(l_graphics, (l_left - 2), (l_top - 2), (l_width + 3), (l_height + 3))
+            END
+            l_i := l_i + 1
+        END
+END m_paint_3__pOII_rV;
+

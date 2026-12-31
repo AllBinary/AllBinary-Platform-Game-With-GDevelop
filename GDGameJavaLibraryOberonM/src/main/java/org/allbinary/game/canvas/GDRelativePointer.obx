@@ -1,0 +1,130 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDRelativePointer extends Object*)
+TYPE
+  GDRelativePointer* = POINTER TO RECORD (Object)
+    f_active*: BOOLEAN
+    f_contact*: BOOLEAN
+    f_releaseWithContact*: BOOLEAN
+    f_contactId*: INT32
+    f_x*: INT32
+    f_y*: INT32
+    f_sampled*: BOOLEAN
+    f_dx*: LONGREAL
+    f_dy*: LONGREAL
+    f_touchSpeed*: LONGREAL
+  END
+VAR
+  GDRelativePointer__sinit: BOOLEAN
+  GDRelativePointer__sv_DEFAULT_TOUCH_SPEED*: LONGREAL
+PROCEDURE GDRelativePointer__sget_DEFAULT_TOUCH_SPEED*(): LONGREAL; BEGIN GDRelativePointer__clinit(); RETURN GDRelativePointer__sv_DEFAULT_TOUCH_SPEED END GDRelativePointer__sget_DEFAULT_TOUCH_SPEED;
+PROCEDURE GDRelativePointer__sset_DEFAULT_TOUCH_SPEED*(v: LONGREAL): LONGREAL; BEGIN GDRelativePointer__clinit(); GDRelativePointer__sv_DEFAULT_TOUCH_SPEED := v; RETURN v END GDRelativePointer__sset_DEFAULT_TOUCH_SPEED;
+PROCEDURE GDRelativePointer__clinit*();
+BEGIN
+    IF GDRelativePointer__sinit THEN RETURN END
+    GDRelativePointer__sinit := TRUE
+    Object__clinit()
+    GDRelativePointer__sv_DEFAULT_TOUCH_SPEED := 2.0D0
+END GDRelativePointer__clinit;
+PROCEDURE GDRelativePointer__initFields*(this: GDRelativePointer);
+BEGIN
+    this.f_touchSpeed := GDRelativePointer__sget_DEFAULT_TOUCH_SPEED()
+END GDRelativePointer__initFields;
+PROCEDURE GDRelativePointer__init_0__p*(this: GDRelativePointer);
+BEGIN
+    Object__init_0__h(this)
+    GDRelativePointer__initFields(this)
+END GDRelativePointer__init_0__p;
+PROCEDURE GDRelativePointer__new_0__p*(): Object;
+  VAR this: GDRelativePointer
+BEGIN
+    GDRelativePointer__clinit()
+    NEW(this)
+    GDRelativePointer__init_0__p(this)
+    RETURN this
+END GDRelativePointer__new_0__p;
+PROCEDURE (this: GDRelativePointer) m_active_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_active
+    RETURN FALSE
+END m_active_0__p_rZ;
+PROCEDURE (this: GDRelativePointer) m_request_2__pII_rV*(l_mouseX: INT32; l_mouseY: INT32);
+BEGIN
+        IF this.f_active THEN
+            RETURN
+        END
+        this.f_active := TRUE
+        this.f_releaseWithContact := this.f_contact
+        IF (~this.f_contact) THEN
+            this.f_x := l_mouseX
+            this.f_y := l_mouseY
+        END
+        this.f_sampled := TRUE
+        this.f_dx := 0.0D0
+        this.f_dy := 0.0D0
+END m_request_2__pII_rV;
+PROCEDURE (this: GDRelativePointer) m_exit_0__p_rV*();
+BEGIN
+        this.f_active := FALSE
+        this.f_releaseWithContact := FALSE
+        this.f_dx := 0.0D0
+        this.f_dy := 0.0D0
+END m_exit_0__p_rV;
+PROCEDURE (this: GDRelativePointer) m_reset_0__p_rV*();
+BEGIN
+        GDRelativePointer__u_exit_0__h(this)
+        this.f_contact := FALSE
+        this.f_sampled := FALSE
+        this.f_touchSpeed := GDRelativePointer__sget_DEFAULT_TOUCH_SPEED()
+END m_reset_0__p_rV;
+(*jparams GDRelativePointer__m_pressed_2__pIO_rV _,GPoint*)
+PROCEDURE (this: GDRelativePointer) m_pressed_2__pIO_rV*(l_id: INT32; l_point: Object);
+BEGIN
+        IF (this.f_contact & (this.f_contactId # l_id)) THEN
+            RETURN
+        END
+        this.f_contact := TRUE
+        this.f_contactId := l_id
+        this.f_x := jm_getX_0__h__cGPoint(l_point)
+        this.f_y := jm_getY_0__h__cGPoint(l_point)
+        this.f_sampled := TRUE
+END m_pressed_2__pIO_rV;
+(*jparams GDRelativePointer__m_moved_3__pIOZ_rV _,GPoint,_*)
+PROCEDURE (this: GDRelativePointer) m_moved_3__pIOZ_rV*(l_id: INT32; l_point: Object; l_ended: BOOLEAN);
+BEGIN
+        IF ((~this.f_contact) OR (l_id # this.f_contactId)) THEN
+            RETURN
+        END
+        IF this.f_active THEN
+            this.f_dx := (this.f_dx + (jr_d(jr_d(((jm_getX_0__h__cGPoint(l_point) - this.f_x)))) * this.f_touchSpeed))
+            this.f_dy := (this.f_dy + (jr_d(jr_d(((jm_getY_0__h__cGPoint(l_point) - this.f_y)))) * this.f_touchSpeed))
+        END
+        this.f_x := jm_getX_0__h__cGPoint(l_point)
+        this.f_y := jm_getY_0__h__cGPoint(l_point)
+        this.f_sampled := TRUE
+        IF l_ended THEN
+            this.f_contact := FALSE
+            IF this.f_releaseWithContact THEN
+                GDRelativePointer__u_exit_0__h(this)
+            END
+        END
+END m_moved_3__pIOZ_rV;
+PROCEDURE (this: GDRelativePointer) m_hover_2__pII_rV*(l_mouseX: INT32; l_mouseY: INT32);
+BEGIN
+        IF (((~this.f_active) OR this.f_contact) OR this.f_sampled) THEN
+            RETURN
+        END
+        this.f_dx := (this.f_dx + jr_d(jr_d((l_mouseX - this.f_x))))
+        this.f_dy := (this.f_dy + jr_d(jr_d((l_mouseY - this.f_y))))
+        this.f_x := l_mouseX
+        this.f_y := l_mouseY
+        this.f_sampled := TRUE
+END m_hover_2__pII_rV;
+PROCEDURE (this: GDRelativePointer) m_finishFrame_0__p_rV*();
+BEGIN
+        this.f_sampled := FALSE
+        this.f_dx := 0.0D0
+        this.f_dy := 0.0D0
+END m_finishFrame_0__p_rV;
+

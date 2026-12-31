@@ -1,0 +1,2539 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDInstructionOperands extends Object*)
+TYPE
+  GDInstructionOperands* = POINTER TO RECORD (Object)
+    f_scene*: Object
+    f_game*: Object
+    f_state*: Object
+    f_variables*: Object
+    f_util*: Object
+    f_arguments*: Object
+    f_selection*: Object
+    f_other*: Object
+    f_context*: JObjArray
+    f_selected*: INT32
+    f_nearestNode*: INT32
+    f_instanceFilters*: JIntArray
+    f_pointerSource*: BOOLEAN
+    f_pointerSelection*: Object
+    f_countLayers*: Object
+    f_positionFilters*: Object
+    f_pointOffsetX*: INT32
+    f_pointOffsetY*: INT32
+  END
+VAR
+  GDInstructionOperands__sinit: BOOLEAN
+  GDInstructionOperands__sv_RANKS_PER_SUIT*: INT32
+  GDInstructionOperands__sv_SUITS*: INT32
+  GDInstructionOperands__sv_GRID_NEIGHBORS*: Object
+  GDInstructionOperands__sv_NO_FILTERS*: JIntArray
+PROCEDURE GDInstructionOperands__sget_RANKS_PER_SUIT*(): INT32; BEGIN GDInstructionOperands__clinit(); RETURN GDInstructionOperands__sv_RANKS_PER_SUIT END GDInstructionOperands__sget_RANKS_PER_SUIT;
+PROCEDURE GDInstructionOperands__sset_RANKS_PER_SUIT*(v: INT32): INT32; BEGIN GDInstructionOperands__clinit(); GDInstructionOperands__sv_RANKS_PER_SUIT := v; RETURN v END GDInstructionOperands__sset_RANKS_PER_SUIT;
+PROCEDURE GDInstructionOperands__sget_SUITS*(): INT32; BEGIN GDInstructionOperands__clinit(); RETURN GDInstructionOperands__sv_SUITS END GDInstructionOperands__sget_SUITS;
+PROCEDURE GDInstructionOperands__sset_SUITS*(v: INT32): INT32; BEGIN GDInstructionOperands__clinit(); GDInstructionOperands__sv_SUITS := v; RETURN v END GDInstructionOperands__sset_SUITS;
+PROCEDURE GDInstructionOperands__sget_GRID_NEIGHBORS*(): Object; BEGIN GDInstructionOperands__clinit(); RETURN GDInstructionOperands__sv_GRID_NEIGHBORS END GDInstructionOperands__sget_GRID_NEIGHBORS;
+PROCEDURE GDInstructionOperands__sset_GRID_NEIGHBORS*(v: Object): Object; BEGIN GDInstructionOperands__clinit(); GDInstructionOperands__sv_GRID_NEIGHBORS := v; RETURN v END GDInstructionOperands__sset_GRID_NEIGHBORS;
+PROCEDURE GDInstructionOperands__sget_NO_FILTERS*(): JIntArray; BEGIN GDInstructionOperands__clinit(); RETURN GDInstructionOperands__sv_NO_FILTERS END GDInstructionOperands__sget_NO_FILTERS;
+PROCEDURE GDInstructionOperands__sset_NO_FILTERS*(v: JIntArray): JIntArray; BEGIN GDInstructionOperands__clinit(); GDInstructionOperands__sv_NO_FILTERS := v; RETURN v END GDInstructionOperands__sset_NO_FILTERS;
+PROCEDURE GDInstructionOperands__clinit*();
+BEGIN
+    IF GDInstructionOperands__sinit THEN RETURN END
+    GDInstructionOperands__sinit := TRUE
+    Object__clinit()
+    GDInstructionOperands__sv_RANKS_PER_SUIT := 13
+    GDInstructionOperands__sv_SUITS := 4
+    GDInstructionOperands__sv_GRID_NEIGHBORS := jr_str("__Minesweeper.Neighbors")
+    GDInstructionOperands__sv_NO_FILTERS := jr_newIntArray(0)
+END GDInstructionOperands__clinit;
+PROCEDURE GDInstructionOperands__initFields*(this: GDInstructionOperands);
+BEGIN
+    this.f_util := GDUtil__s_getInstance_0__h()
+    this.f_arguments := HashMap__new_0__h()
+    this.f_selection := ArrayList__new_0__h()
+    this.f_other := ArrayList__new_0__h()
+    this.f_context := jr_newObjArray(0)
+    this.f_nearestNode := (-1)
+    this.f_instanceFilters := GDInstructionOperands__sget_NO_FILTERS()
+    this.f_pointerSelection := jr_str("")
+    this.f_countLayers := ArrayList__new_0__h()
+    this.f_positionFilters := ArrayList__new_0__h()
+END GDInstructionOperands__initFields;
+PROCEDURE GDInstructionOperands__s_cardColor_1__pD*(l_id: LONGREAL): Object;
+  PROCEDURE jif_N106337(): Object;
+  BEGIN
+    IF (l_id <= jr_d(jr_d(((2 * GDInstructionOperands__sget_RANKS_PER_SUIT()) - 1)))) THEN RETURN jr_str("Red") ELSE RETURN jr_str("Black") END
+  END jif_N106337;
+BEGIN
+    GDInstructionOperands__clinit()
+        RETURN jif_N106337()
+    RETURN NIL
+END GDInstructionOperands__s_cardColor_1__pD;
+(*jparams GDInstructionOperands__m_cardId_2__pOT_rD GDGameLayer,String*)
+PROCEDURE (this: GDInstructionOperands) m_cardId_2__pOT_rD*(l_layer: Object; l_behavior: Object): LONGREAL;
+  VAR
+    l_path: Object
+BEGIN
+        l_path := jr_concat(jr_concat(jr_str("__behavior."), l_behavior), jr_str(".CardId"))
+        IF (~jm_has_2__hOT__cGDInstructionVariables(this.f_variables, jgetf_gdObject__cGDGameLayer(l_layer), l_path)) THEN
+            RETURN 0.0D0
+        END
+        RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, jgetf_gdObject__cGDGameLayer(l_layer), l_path)
+    RETURN 0.0D0
+END m_cardId_2__pOT_rD;
+(*jparams GDInstructionOperands__m_setCardId_3__pOTD_rV GDGameLayer,String,_*)
+PROCEDURE (this: GDInstructionOperands) m_setCardId_3__pOTD_rV*(l_layer: Object; l_behavior: Object; l_id: LONGREAL);
+BEGIN
+        jm_set_3__hOTD__cGDInstructionVariables(this.f_variables, jgetf_gdObject__cGDGameLayer(l_layer), jr_concat(jr_concat(jr_str("__behavior."), l_behavior), jr_str(".CardId")), l_id)
+END m_setCardId_3__pOTD_rV;
+(*jparams GDInstructionOperands__s_cardNumber_2__pDT _,String*)
+PROCEDURE GDInstructionOperands__s_cardNumber_2__pDT*(l_id: LONGREAL; l_member: Object): LONGREAL;
+BEGIN
+    GDInstructionOperands__clinit()
+        IF jm_equals_1__hT__cString(jr_str("Value"), l_member) THEN
+            RETURN jr_drem(l_id, jr_d(GDInstructionOperands__sget_RANKS_PER_SUIT()))
+        END
+        IF jm_equals_1__hT__cString(jr_str("SuiteId"), l_member) THEN
+            RETURN Math__s_floor_1__hD((l_id / jr_d(jr_d(GDInstructionOperands__sget_RANKS_PER_SUIT()))))
+        END
+        IF jm_equals_1__hT__cString(jr_str("Id"), l_member) THEN
+            RETURN l_id
+        END
+        jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Unknown card property "), l_member)))
+    RETURN 0.0D0
+END GDInstructionOperands__s_cardNumber_2__pDT;
+(*jparams GDInstructionOperands__m_checkCard_4__pOTTT_rZ GDGameLayer,String,String,String*)
+PROCEDURE (this: GDInstructionOperands) m_checkCard_4__pOTTT_rZ*(l_layer: Object; l_type: Object; l_behavior: Object; l_expression: Object): BOOLEAN;
+  VAR
+    l_id: LONGREAL
+BEGIN
+        l_id := GDInstructionOperands__u_cardId_2__hOT(this, l_layer, l_behavior)
+        IF jm_endsWith_1__hT__cString(l_type, jr_str("::CheckColor")) THEN
+            RETURN jm_equals_1__hO__cString(GDInstructionOperands__s_cardColor_1__hD(l_id), GDInstructionOperands__u_text_1__hT(this, l_expression))
+        END
+        RETURN (GDInstructionOperands__s_cardNumber_2__hDT(l_id, jm_substring_1__hI__cString(l_type, (jm_lastIndexOf_1__hT__cString(l_type, jr_str("::Check")) + 7))) = GDInstructionOperands__u_number_1__hT(this, l_expression))
+    RETURN FALSE
+END m_checkCard_4__pOTTT_rZ;
+(*jparams GDInstructionOperands__m_sourceLayer_1__pO_rO ArrayList*)
+PROCEDURE (this: GDInstructionOperands) m_sourceLayer_1__pO_rO*(l_candidates: Object): Object;
+  VAR
+    l_candidate: Object
+    l_nearest: Object
+    jfi_N108225: INT32
+    jfit_N108225: Object
+    jfi_N108710: INT32
+    jfit_N108710: JObjArray
+BEGIN
+        IF this.f_pointerSource THEN
+            jfit_N108225 := jm_iterator_0__h(l_candidates)
+            jfi_N108225 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N108225) THEN EXIT END
+                l_candidate := jm_next_0__h__cIterator(jfit_N108225)
+                IF jm_overPointer_3__hOII__cGDInstructionState(this.f_state, l_candidate, jm_MouseX_0__h__cGDUtil(this.f_util), jm_MouseY_0__h__cGDUtil(this.f_util)) THEN
+                    RETURN l_candidate
+                END
+            END
+        END
+        IF ((this.f_nearestNode >= 0) & jm_containsKey_1__hI__cHashMap(jgetf_nearestByNode__cGDInstructionState(this.f_state), this.f_nearestNode)) THEN
+            l_nearest := jm_get_1__hI__cHashMap(jgetf_nearestByNode__cGDInstructionState(this.f_state), this.f_nearestNode)
+            IF jm_contains_1__hO__cArrayList(l_candidates, l_nearest) THEN
+                RETURN l_nearest
+            END
+        END
+        IF ((this.f_selected < jm_size_0__h__cArrayList(this.f_selection)) & jm_contains_1__hO__cArrayList(l_candidates, jm_get_1__hI__cArrayList(this.f_selection, this.f_selected))) THEN
+            RETURN jm_get_1__hI__cArrayList(this.f_selection, this.f_selected)
+        END
+        jfit_N108710 := this.f_context
+        jfi_N108710 := 0
+        LOOP
+            IF jfi_N108710 >= jfit_N108710.jlen THEN EXIT END
+            l_candidate := jfit_N108710.a[jfi_N108710]; jfi_N108710 := jfi_N108710 + 1
+            IF ((l_candidate # NIL) & jm_contains_1__hO__cArrayList(l_candidates, l_candidate)) THEN
+                RETURN l_candidate
+            END
+        END
+        RETURN jm_get_1__hI__cArrayList(l_candidates, 0)
+    RETURN NIL
+END m_sourceLayer_1__pO_rO;
+(*jparams GDInstructionOperands__m_addPositionFilter_5__pTZTTZ_rV String,_,String,String,_*)
+PROCEDURE (this: GDInstructionOperands) m_addPositionFilter_5__pTZTTZ_rV*(l_target: Object; l_horizontal: BOOLEAN; l_op: Object; l_threshold: Object; l_inverted: BOOLEAN);
+BEGIN
+        jm_add_1__hO__cArrayList(this.f_positionFilters, PositionFilter__new_5__hTZTTZ(l_target, l_horizontal, l_op, l_threshold, l_inverted))
+END m_addPositionFilter_5__pTZTTZ_rV;
+(*jparams GDInstructionOperands__m_pickedCount_2__pTO_rI String,ArrayList*)
+PROCEDURE (this: GDInstructionOperands) m_pickedCount_2__pTO_rI*(l_target: Object; l_candidates: Object): INT32;
+  VAR
+    l_count: INT32
+    l_picked: BOOLEAN
+    l_position: LONGREAL
+    l_filter: Object
+    l_candidate: Object
+    jfi_N109769: INT32
+    jfit_N109769: Object
+    jfi_N109804: INT32
+    jfit_N109804: Object
+  PROCEDURE jif_N109873(): LONGREAL;
+  BEGIN
+    IF jgetf_horizontal__cPositionFilter(l_filter) THEN RETURN jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_candidate)) ELSE RETURN jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_candidate)) END
+  END jif_N109873;
+BEGIN
+        IF jm_isEmpty_0__h__cArrayList(this.f_positionFilters) THEN
+            RETURN jm_size_0__h__cArrayList(l_candidates)
+        END
+        l_count := 0
+        jfit_N109769 := jm_iterator_0__h(l_candidates)
+        jfi_N109769 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N109769) THEN EXIT END
+            l_candidate := jm_next_0__h__cIterator(jfit_N109769)
+            l_picked := TRUE
+            jfit_N109804 := jm_iterator_0__h(this.f_positionFilters)
+            jfi_N109804 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N109804) THEN EXIT END
+                l_filter := jm_next_0__h__cIterator(jfit_N109804)
+                IF jm_equals_1__hT__cString(jgetf_target__cPositionFilter(l_filter), l_target) THEN
+                    l_position := jr_d(jif_N109873())
+                    IF (jgetf_inverted__cPositionFilter(l_filter) = GDInstructionOperands__s_compare_3__hDTD(l_position, jgetf_op__cPositionFilter(l_filter), GDInstructionOperands__u_number_1__hT(this, jgetf_threshold__cPositionFilter(l_filter)))) THEN
+                        l_picked := FALSE
+                        EXIT
+                    END
+                END
+            END
+            IF l_picked THEN
+                l_count := l_count + 1
+            END
+        END
+        RETURN l_count
+    RETURN 0
+END m_pickedCount_2__pTO_rI;
+(*jparams GDInstructionOperands__m_countInstances_2__pTZ_rI String,_*)
+PROCEDURE (this: GDInstructionOperands) m_countInstances_2__pTZ_rI*(l_target: Object; l_picked: BOOLEAN): INT32;
+  PROCEDURE jif_N110413(): INT32;
+  BEGIN
+    IF l_picked THEN RETURN GDInstructionOperands__u_pickedCount_2__hTO(this, l_target, this.f_countLayers) ELSE RETURN jm_size_0__h__cArrayList(this.f_countLayers) END
+  END jif_N110413;
+BEGIN
+        IF l_picked THEN
+            GDInstructionOperands__u_collect_2__hTO(this, l_target, this.f_countLayers)
+        ELSE
+            GDInstructionOperands__u_collectScene_2__hTO(this, l_target, this.f_countLayers)
+        END
+        RETURN jif_N110413()
+    RETURN 0
+END m_countInstances_2__pTZ_rI;
+PROCEDURE GDInstructionOperands__init_2__pOO*(this: GDInstructionOperands; l_scene: Object; l_game: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDInstructionOperands__initFields(this)
+        this.f_scene := l_scene
+        this.f_game := l_game
+        this.f_state := jgetf_instructions__cGDSceneGlobals(l_scene)
+        this.f_variables := jgetf_variables__cGDInstructionState(this.f_state)
+END GDInstructionOperands__init_2__pOO;
+PROCEDURE GDInstructionOperands__new_2__pOO*(l_scene: Object; l_game: Object): Object;
+  VAR this: GDInstructionOperands
+BEGIN
+    GDInstructionOperands__clinit()
+    NEW(this)
+    GDInstructionOperands__init_2__pOO(this, l_scene, l_game)
+    RETURN this
+END GDInstructionOperands__new_2__pOO;
+(*jparams GDInstructionOperands__m_collect_2__pTO_rV String,ArrayList*)
+PROCEDURE (this: GDInstructionOperands) m_collect_2__pTO_rV*(l_name: Object; l_list: Object);
+  VAR
+    l_n: INT32
+    l_node: INT32
+    jfi_N111081: INT32
+    jfit_N111081: JIntArray
+BEGIN
+        GDInstructionOperands__u_collectScene_2__hTO(this, l_name, l_list)
+        IF ((~jm_isEmpty_0__h__cString(this.f_pointerSelection)) & jm_equals_1__hT__cString(this.f_pointerSelection, l_name)) THEN
+            l_n := (jm_size_0__h__cArrayList(l_list) - 1)
+            WHILE (l_n >= 0) DO
+                IF (~jm_overPointer_3__hOII__cGDInstructionState(this.f_state, jm_get_1__hI__cArrayList(l_list, l_n), jm_MouseX_0__h__cGDUtil(this.f_util), jm_MouseY_0__h__cGDUtil(this.f_util))) THEN
+                    jm_remove_1__hI__cArrayList(l_list, l_n)
+                END
+                l_n := l_n - 1
+            END
+        END
+        jfit_N111081 := this.f_instanceFilters
+        jfi_N111081 := 0
+        LOOP
+            IF jfi_N111081 >= jfit_N111081.jlen THEN EXIT END
+            l_node := jfit_N111081.a[jfi_N111081]; jfi_N111081 := jfi_N111081 + 1
+            jm_restrict_1__hO__cGDInstanceSelection(jm_picks_1__hI__cGDInstructionState(this.f_state, l_node), l_list)
+        END
+END m_collect_2__pTO_rV;
+(*jparams GDInstructionOperands__m_copyGridFields_3__pOOAT2_rZ GDGameLayer,GDGameLayer,_*)
+PROCEDURE (this: GDInstructionOperands) m_copyGridFields_3__pOOAT2_rZ*(l_source: Object; l_target_j1: Object; l_fields: JObjArray): BOOLEAN;
+  VAR
+    l_path: Object
+    l_value: Object
+    l_field: JObjArray
+    jfi_N111371: INT32
+    jfit_N111371: JObjArray
+  PROCEDURE jif_N111517(): Object;
+  BEGIN
+    IF jm_has_2__hOT__cGDInstructionVariables(this.f_variables, jgetf_gdObject__cGDGameLayer(l_source), l_path) THEN RETURN jm_get_2__hOT__cGDInstructionVariables(this.f_variables, jgetf_gdObject__cGDGameLayer(l_source), l_path) ELSE RETURN l_field.a[2] END
+  END jif_N111517;
+BEGIN
+        IF ((((l_source = NIL) OR (l_target_j1 = NIL)) OR jm_isDestroyed_0__h__cGDGameLayer(l_source)) OR jm_isDestroyed_0__h__cGDGameLayer(l_target_j1)) THEN
+            RETURN FALSE
+        END
+        jfit_N111371 := l_fields
+        jfi_N111371 := 0
+        LOOP
+            IF jfi_N111371 >= jfit_N111371.jlen THEN EXIT END
+            LOOP
+                l_field := jr_toObjArray(jfit_N111371.a[jfi_N111371]); jfi_N111371 := jfi_N111371 + 1
+            IF (~jm_equals_1__hT__cString(jgetf_name__cGDObject(jgetf_gdObject__cGDGameLayer(l_source)), l_field.a[0])) THEN
+                EXIT
+            END
+            l_path := l_field.a[1]
+            l_value := jif_N111517()
+            jm_set_3__hOTO__cGDInstructionVariables(this.f_variables, jgetf_gdObject__cGDGameLayer(l_target_j1), l_path, l_value)
+                EXIT
+            END
+        END
+        RETURN TRUE
+    RETURN FALSE
+END m_copyGridFields_3__pOOAT2_rZ;
+(*jparams GDInstructionOperands__m_collectScene_2__pTO_rV String,ArrayList*)
+PROCEDURE (this: GDInstructionOperands) m_collectScene_2__pTO_rV*(l_name: Object; l_list: Object);
+  VAR
+    l_picked_j1: Object
+BEGIN
+        jm_clear_0__h__cArrayList(l_list)
+        IF jm_containsKey_1__hT__cHashMap(jgetf_releasedGroups__cGDInstructionState(this.f_state), l_name) THEN
+            l_picked_j1 := jm_get_1__hT__cHashMap(jgetf_releasedGroups__cGDInstructionState(this.f_state), l_name)
+            IF (~jm_isDestroyed_0__h__cGDGameLayer(l_picked_j1)) THEN
+                jm_add_1__hO__cArrayList(l_list, l_picked_j1)
+            END
+            RETURN
+        END
+        jm_collect_3__hOTO__cGDInstructionVariables(this.f_variables, this.f_scene, l_name, l_list)
+        IF jm_isEmpty_0__h__cArrayList(l_list) THEN
+            jm_collect_3__hOTO__cGDInstructionVariables(this.f_variables, this.f_game, l_name, l_list)
+        END
+END m_collectScene_2__pTO_rV;
+(*jparams GDInstructionOperands__m_owner_1__pT_rO String*)
+PROCEDURE (this: GDInstructionOperands) m_owner_1__pT_rO*(l_path: Object): Object;
+  VAR
+    l_dot: INT32
+    l_bracket: INT32
+    l_end: INT32
+    l_root: Object
+  PROCEDURE jif_N112438(): INT32;
+  BEGIN
+    IF (l_bracket < 0) THEN RETURN l_dot ELSE RETURN jif_N112458() END
+  END jif_N112438;
+  PROCEDURE jif_N112458(): INT32;
+  BEGIN
+    IF (l_dot < 0) THEN RETURN l_bracket ELSE RETURN Math__s_min_2__hII(l_dot, l_bracket) END
+  END jif_N112458;
+  PROCEDURE jif_N112561(): Object;
+  BEGIN
+    IF (l_end < 0) THEN RETURN l_path ELSE RETURN jm_substring_2__hII__cString(l_path, 0, l_end) END
+  END jif_N112561;
+BEGIN
+        l_dot := jm_indexOf_1__hC__cString(l_path, 46)
+        l_bracket := jm_indexOf_1__hC__cString(l_path, 91)
+        l_end := jif_N112438()
+        l_root := jif_N112561()
+        IF ((~jm_has_2__hOT__cGDInstructionVariables(this.f_variables, this.f_scene, l_root)) & jm_has_2__hOT__cGDInstructionVariables(this.f_variables, this.f_game, l_root)) THEN
+            RETURN this.f_game
+        END
+        RETURN this.f_scene
+    RETURN NIL
+END m_owner_1__pT_rO;
+(*jparams GDInstructionOperands__s_unquote_1__pT String*)
+PROCEDURE GDInstructionOperands__s_unquote_1__pT*(l_value_j1: Object): Object;
+  VAR
+    l_literal: Object
+    l_text: Object
+    l_ch: INT32
+    l_escaped: INT32
+    l_i: INT32
+BEGIN
+    GDInstructionOperands__clinit()
+        IF (((jm_length_0__h__cString(l_value_j1) >= 2) & jm_startsWith_1__hT__cString(l_value_j1, jr_strx('\"'))) & jm_endsWith_1__hT__cString(l_value_j1, jr_strx('\"'))) THEN
+            l_literal := jm_substring_2__hII__cString(l_value_j1, 1, (jm_length_0__h__cString(l_value_j1) - 1))
+            IF (jm_indexOf_1__hC__cString(l_literal, 92) < 0) THEN
+                RETURN l_literal
+            END
+            l_text := StringBuilder__new_0__h()
+            l_i := 0
+            WHILE (l_i < jm_length_0__h__cString(l_literal)) DO
+                l_ch := jm_charAt_1__hI__cString(l_literal, l_i)
+                IF ((l_ch = 92) & ((l_i + 1) < jm_length_0__h__cString(l_literal))) THEN
+                    l_escaped := jm_charAt_1__hI__cString(l_literal, jr_preincI(l_i))
+                    IF ((l_escaped # 92) & (l_escaped # 34)) THEN
+                        jm_append_1__hC__cStringBuilder(l_text, 92)
+                    END
+                    jm_append_1__hC__cStringBuilder(l_text, l_escaped)
+                ELSE
+                    jm_append_1__hC__cStringBuilder(l_text, l_ch)
+                END
+                l_i := l_i + 1
+            END
+            RETURN jm_toString_0__h__cStringBuilder(l_text)
+        END
+        RETURN l_value_j1
+    RETURN NIL
+END GDInstructionOperands__s_unquote_1__pT;
+(*jparams GDInstructionOperands__s_compare_3__pDTD _,String,_*)
+PROCEDURE GDInstructionOperands__s_compare_3__pDTD*(l_left: LONGREAL; l_op: Object; l_right: LONGREAL): BOOLEAN;
+  VAR
+    jsw_N113613: Object
+    jswcont_N113613: BOOLEAN
+BEGIN
+    GDInstructionOperands__clinit()
+        jswcont_N113613 := FALSE
+        jsw_N113613 := l_op
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N113613 = jr_str("=")) OR (jsw_N113613 = jr_str("==")) THEN
+                RETURN (l_left = l_right)
+            ELSIF (jsw_N113613 = jr_str("!=")) OR (jsw_N113613 = jr_str("<>")) THEN
+                RETURN (l_left # l_right)
+            ELSIF (jsw_N113613 = jr_str("<")) THEN
+                RETURN (l_left < l_right)
+            ELSIF (jsw_N113613 = jr_str("<=")) THEN
+                RETURN (l_left <= l_right)
+            ELSIF (jsw_N113613 = jr_str(">")) THEN
+                RETURN (l_left > l_right)
+            ELSIF (jsw_N113613 = jr_str(">=")) THEN
+                RETURN (l_left >= l_right)
+            ELSE
+                jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Comparison "), l_op)))
+            END
+            EXIT
+        END
+    RETURN FALSE
+END GDInstructionOperands__s_compare_3__pDTD;
+(*jparams GDInstructionOperands__m_expressionProperty_2__pOT_rD GDObject,String*)
+PROCEDURE (this: GDInstructionOperands) m_expressionProperty_2__pOT_rD*(l_anyType: Object; l_name: Object): LONGREAL;
+BEGIN
+        RETURN GDInstructionOperands__s_property_2__hOT(l_anyType, l_name)
+    RETURN 0.0D0
+END m_expressionProperty_2__pOT_rD;
+(*jparams GDInstructionOperands__s_halfExtent_2__pOZ GDObject,_*)
+PROCEDURE GDInstructionOperands__s_halfExtent_2__pOZ*(l_anyType: Object; l_horizontal: BOOLEAN): LONGREAL;
+  VAR
+    l_width: LONGREAL
+    l_height: LONGREAL
+    l_angle: INT32
+    l_radians: LONGREAL
+  PROCEDURE jif_N114203(): LONGREAL;
+  BEGIN
+    IF l_horizontal THEN RETURN jgetf_width__cGDObject(l_anyType) ELSE RETURN jgetf_height__cGDObject(l_anyType) END
+  END jif_N114203;
+  PROCEDURE jif_N114277(): LONGREAL;
+  BEGIN
+    IF l_horizontal THEN RETURN jgetf_height__cGDObject(l_anyType) ELSE RETURN jgetf_width__cGDObject(l_anyType) END
+  END jif_N114277;
+BEGIN
+    GDInstructionOperands__clinit()
+        l_width := jr_d(jif_N114203())
+        l_height := jr_d(jif_N114277())
+        l_angle := jr_irem(jm_Angle_0__h__cGDObject(l_anyType), 180)
+        IF (l_angle = 0) THEN
+            RETURN (l_width * 0.5D0)
+        END
+        IF (Math__s_abs_1__hI(l_angle) = 90) THEN
+            RETURN (l_height * 0.5D0)
+        END
+        l_radians := Math__s_toRadians_1__hI(l_angle)
+        RETURN ((((Math__s_abs_1__hD(Math__s_cos_1__hD(l_radians)) * l_width) + (Math__s_abs_1__hD(Math__s_sin_1__hD(l_radians)) * l_height))) * 0.5D0)
+    RETURN 0.0D0
+END GDInstructionOperands__s_halfExtent_2__pOZ;
+(*jparams GDInstructionOperands__s_edgeCoordinate_2__pOT GDGameLayer,String*)
+PROCEDURE GDInstructionOperands__s_edgeCoordinate_2__pOT*(l_layer: Object; l_side: Object): LONGREAL;
+  VAR
+    l_horizontal: BOOLEAN
+  PROCEDURE jif_N114913(): INT32;
+  BEGIN
+    IF l_horizontal THEN RETURN jm_spriteOriginX_0__h__cGDGameLayer(l_layer) ELSE RETURN jm_spriteOriginY_0__h__cGDGameLayer(l_layer) END
+  END jif_N114913;
+BEGIN
+    GDInstructionOperands__clinit()
+        l_horizontal := (jm_equals_1__hT__cString(jr_str("BoundingBoxLeft"), l_side) OR jm_equals_1__hT__cString(jr_str("BoundingBoxRight"), l_side))
+        RETURN (GDInstructionOperands__s_property_2__hOT(jgetf_gdObject__cGDGameLayer(l_layer), l_side) - jr_d((jif_N114913())))
+    RETURN 0.0D0
+END GDInstructionOperands__s_edgeCoordinate_2__pOT;
+(*jparams GDInstructionOperands__s_movingCenter_2__pOZ GDGameLayer,_*)
+PROCEDURE GDInstructionOperands__s_movingCenter_2__pOZ*(l_layer: Object; l_horizontal: BOOLEAN): LONGREAL;
+  VAR
+    l_origin: INT32
+  PROCEDURE jif_N115055(): INT32;
+  BEGIN
+    IF l_horizontal THEN RETURN jm_spriteOriginX_0__h__cGDGameLayer(l_layer) ELSE RETURN jm_spriteOriginY_0__h__cGDGameLayer(l_layer) END
+  END jif_N115055;
+  PROCEDURE jif_N115172(): Object;
+  BEGIN
+    IF l_horizontal THEN RETURN jr_str("BoundingBoxCenterX") ELSE RETURN jr_str("BoundingBoxCenterY") END
+  END jif_N115172;
+  PROCEDURE jif_N115208(): LONGREAL;
+  BEGIN
+    IF l_horizontal THEN RETURN (jr_d(jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))) + (jr_d(jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))) * 0.5D0)) ELSE RETURN (jr_d(jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))) + (jr_d(jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))) * 0.5D0)) END
+  END jif_N115208;
+BEGIN
+    GDInstructionOperands__clinit()
+        l_origin := jif_N115055()
+        IF (l_origin = 0) THEN
+            RETURN GDInstructionOperands__s_property_2__hOT(jgetf_gdObject__cGDGameLayer(l_layer), jif_N115172())
+        END
+        RETURN ((jif_N115208()) - jr_d(l_origin))
+    RETURN 0.0D0
+END GDInstructionOperands__s_movingCenter_2__pOZ;
+(*jparams GDInstructionOperands__s_distanceToClosestEdge_2__pOO GDGameLayer,GDGameLayer*)
+PROCEDURE GDInstructionOperands__s_distanceToClosestEdge_2__pOO*(l_center: Object; l_moving: Object): LONGREAL;
+  VAR
+    l_x: LONGREAL
+    l_y: LONGREAL
+    l_left: LONGREAL
+    l_right: LONGREAL
+    l_top: LONGREAL
+    l_bottom: LONGREAL
+BEGIN
+    GDInstructionOperands__clinit()
+        l_x := GDInstructionOperands__s_movingCenter_2__hOZ(l_moving, TRUE)
+        l_y := GDInstructionOperands__s_movingCenter_2__hOZ(l_moving, FALSE)
+        l_left := GDInstructionOperands__s_edgeCoordinate_2__hOT(l_center, jr_str("BoundingBoxLeft"))
+        l_right := GDInstructionOperands__s_edgeCoordinate_2__hOT(l_center, jr_str("BoundingBoxRight"))
+        l_top := GDInstructionOperands__s_edgeCoordinate_2__hOT(l_center, jr_str("BoundingBoxTop"))
+        l_bottom := GDInstructionOperands__s_edgeCoordinate_2__hOT(l_center, jr_str("BoundingBoxBottom"))
+        IF ((((l_x >= l_left) & (l_x <= l_right)) & (l_y >= l_top)) & (l_y <= l_bottom)) THEN
+            RETURN Math__s_min_2__hDD(Math__s_min_2__hDD((l_x - l_left), (l_right - l_x)), Math__s_min_2__hDD((l_y - l_top), (l_bottom - l_y)))
+        END
+        RETURN Math__s_hypot_2__hDD((l_x - Math__s_max_2__hDD(l_left, Math__s_min_2__hDD(l_right, l_x))), (l_y - Math__s_max_2__hDD(l_top, Math__s_min_2__hDD(l_bottom, l_y))))
+    RETURN 0.0D0
+END GDInstructionOperands__s_distanceToClosestEdge_2__pOO;
+(*jparams GDInstructionOperands__m_rectangleObjects_1__pT_rV String*)
+PROCEDURE (this: GDInstructionOperands) m_rectangleObjects_1__pT_rV*(l_name: Object);
+BEGIN
+        IF jisa_GDGameLayer(jm_get_1__hT__cHashMap(this.f_arguments, l_name)) THEN
+            jm_clear_0__h__cArrayList(this.f_other)
+            jm_add_1__hO__cArrayList(this.f_other, jcast_GDGameLayer(jm_get_1__hT__cHashMap(this.f_arguments, l_name)))
+        ELSE
+            GDInstructionOperands__u_collect_2__hTO(this, l_name, this.f_other)
+        END
+END m_rectangleObjects_1__pT_rV;
+(*jparams GDInstructionOperands__s_property_2__pOT GDObject,String*)
+PROCEDURE GDInstructionOperands__s_property_2__pOT*(l_anyType: Object; l_name: Object): LONGREAL;
+  VAR
+    jsw_N116550: Object
+    jswcont_N116550: BOOLEAN
+BEGIN
+    GDInstructionOperands__clinit()
+        jswcont_N116550 := FALSE
+        jsw_N116550 := l_name
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N116550 = jr_str("Opacity")) THEN
+                RETURN jr_d(jgetf_opacity__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("CurrentTime")) THEN
+                RETURN jm_time_0__h__cGDVideoTimeline(jgetf_video__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("Duration")) THEN
+                RETURN jm_duration_0__h__cGDVideoTimeline(jgetf_video__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("Volume")) THEN
+                RETURN jm_volume_0__h__cGDVideoTimeline(jgetf_video__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("PlaybackSpeed")) THEN
+                RETURN 1.0D0
+            ELSIF (jsw_N116550 = jr_str("Width")) THEN
+                RETURN jr_d(jgetf_width__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("Height")) THEN
+                RETURN jr_d(jgetf_height__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("X")) THEN
+                RETURN jr_d(jm_X_0__h__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("Y")) THEN
+                RETURN jr_d(jm_Y_0__h__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("BoundingBoxLeft")) THEN
+                RETURN ((jr_d(jr_d(jm_X_0__h__cGDObject(l_anyType))) + (jr_d(jr_d(jgetf_width__cGDObject(l_anyType))) * 0.5D0)) - GDInstructionOperands__s_halfExtent_2__hOZ(l_anyType, TRUE))
+            ELSIF (jsw_N116550 = jr_str("BoundingBoxTop")) THEN
+                RETURN ((jr_d(jr_d(jm_Y_0__h__cGDObject(l_anyType))) + (jr_d(jr_d(jgetf_height__cGDObject(l_anyType))) * 0.5D0)) - GDInstructionOperands__s_halfExtent_2__hOZ(l_anyType, FALSE))
+            ELSIF (jsw_N116550 = jr_str("CenterX")) OR (jsw_N116550 = jr_str("BoundingBoxCenterX")) THEN
+                RETURN (jr_d(jr_d(jm_X_0__h__cGDObject(l_anyType))) + (jr_d(jr_d(jgetf_width__cGDObject(l_anyType))) * ((0.5D0 - jgetf_maskAnchorX__cGDObject(l_anyType)))))
+            ELSIF (jsw_N116550 = jr_str("CenterY")) OR (jsw_N116550 = jr_str("BoundingBoxCenterY")) THEN
+                RETURN (jr_d(jr_d(jm_Y_0__h__cGDObject(l_anyType))) + (jr_d(jr_d(jgetf_height__cGDObject(l_anyType))) * ((0.5D0 - jgetf_maskAnchorY__cGDObject(l_anyType)))))
+            ELSIF (jsw_N116550 = jr_str("BoundingBoxRight")) THEN
+                RETURN ((jr_d(jr_d(jm_X_0__h__cGDObject(l_anyType))) + (jr_d(jr_d(jgetf_width__cGDObject(l_anyType))) * 0.5D0)) + GDInstructionOperands__s_halfExtent_2__hOZ(l_anyType, TRUE))
+            ELSIF (jsw_N116550 = jr_str("BoundingBoxBottom")) THEN
+                RETURN ((jr_d(jr_d(jm_Y_0__h__cGDObject(l_anyType))) + (jr_d(jr_d(jgetf_height__cGDObject(l_anyType))) * 0.5D0)) + GDInstructionOperands__s_halfExtent_2__hOZ(l_anyType, FALSE))
+            ELSIF (jsw_N116550 = jr_str("Animation")) THEN
+                RETURN jr_d(jgetf_animation__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("AnimationSpeedScale")) THEN
+                RETURN jr_d(jgetf_timeScale__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("SpineObject::Animation")) OR (jsw_N116550 = jr_str("SpineObject::SpineObject::Animation")) THEN
+                RETURN jr_d(jgetf_animationMixingDuration__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("ZOrder")) THEN
+                RETURN jr_d((jgetf_zOrder__cGDObject(l_anyType) - jgetf_placementDepthBase__cGDObject(l_anyType)))
+            ELSIF (jsw_N116550 = jr_str("Direction")) THEN
+                RETURN jr_d(jm_directionOrAngle_0__h__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("ScaleX")) THEN
+                RETURN jr_d(jgetf_scaleX__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("ScaleY")) THEN
+                RETURN jr_d(jgetf_scaleY__cGDObject(l_anyType))
+            ELSIF (jsw_N116550 = jr_str("Angle")) THEN
+                RETURN jr_d(jm_Angle_0__h__cGDObject(l_anyType))
+            ELSE
+                jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Object property "), l_name)))
+            END
+            EXIT
+        END
+    RETURN 0.0D0
+END GDInstructionOperands__s_property_2__pOT;
+(*jparams GDInstructionOperands__s_operator_2__pTT String,String*)
+PROCEDURE GDInstructionOperands__s_operator_2__pTT*(l_expression: Object; l_operators: Object): INT32;
+  VAR
+    l_depth: INT32
+    l_last: INT32
+    l_quoted: BOOLEAN
+    l_ch: INT32
+    l_previous: INT32
+    l_i: INT32
+BEGIN
+    GDInstructionOperands__clinit()
+        l_depth := 0
+        l_last := (-1)
+        l_quoted := FALSE
+        l_i := 0
+        LOOP
+            IF ~((l_i < jm_length_0__h__cString(l_expression))) THEN EXIT END
+            LOOP
+            l_ch := jm_charAt_1__hI__cString(l_expression, l_i)
+            IF (l_quoted & (l_ch = 92)) THEN
+                l_i := l_i + 1
+                EXIT
+            END
+            IF (l_ch = 34) THEN
+                l_quoted := (~l_quoted)
+            END
+            IF l_quoted THEN
+                EXIT
+            END
+            IF ((l_ch = 40) OR (l_ch = 91)) THEN
+                l_depth := l_depth + 1
+            END
+            IF ((l_ch = 41) OR (l_ch = 93)) THEN
+                l_depth := l_depth - 1
+            END
+            IF (l_depth < 0) THEN
+                jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Unbalanced expression "), l_expression)))
+            END
+            IF ((l_depth = 0) & (jm_indexOf_1__hC__cString(l_operators, l_ch) >= 0)) THEN
+                l_previous := (l_i - 1)
+                WHILE ((l_previous >= 0) & Character__s_isWhitespace_1__hC(jm_charAt_1__hI__cString(l_expression, l_previous))) DO
+                    l_previous := l_previous - 1
+                END
+                IF ((l_previous < 0) OR (jm_indexOf_1__hC__cString(jr_str("+-*/("), jm_charAt_1__hI__cString(l_expression, l_previous)) >= 0)) THEN
+                    EXIT
+                END
+                IF ((((l_previous > 0) & (jm_indexOf_1__hC__cString(jr_str("eE"), jm_charAt_1__hI__cString(l_expression, l_previous)) >= 0)) & Character__s_isDigit_1__hC(jm_charAt_1__hI__cString(l_expression, (l_previous - 1)))) & (((l_ch = 43) OR (l_ch = 45)))) THEN
+                    EXIT
+                END
+                l_last := l_i
+            END
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+        IF ((l_depth # 0) OR l_quoted) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Unbalanced expression "), l_expression)))
+        END
+        RETURN l_last
+    RETURN 0
+END GDInstructionOperands__s_operator_2__pTT;
+(*jparams GDInstructionOperands__s_term_1__pT String*)
+PROCEDURE GDInstructionOperands__s_term_1__pT*(l_value_j1: Object): Object;
+  VAR
+    l_term: Object
+BEGIN
+    GDInstructionOperands__clinit()
+        l_term := jm_trim_0__h__cString(l_value_j1)
+        IF jm_startsWith_1__hT__cString(l_term, jr_str("this.gdUtil.")) THEN
+            RETURN jm_substring_1__hI__cString(l_term, jm_length_0__h__cString(jr_str("this.gdUtil.")))
+        END
+        IF jm_startsWith_1__hT__cString(l_term, jr_str("gdUtil.")) THEN
+            RETURN jm_substring_1__hI__cString(l_term, jm_length_0__h__cString(jr_str("gdUtil.")))
+        END
+        RETURN l_term
+    RETURN NIL
+END GDInstructionOperands__s_term_1__pT;
+(*jparams GDInstructionOperands__s_path_1__pT String*)
+PROCEDURE GDInstructionOperands__s_path_1__pT*(l_value_j1: Object): Object;
+  VAR
+    l_name: Object
+BEGIN
+    GDInstructionOperands__clinit()
+        l_name := jm_trim_0__h__cString(l_value_j1)
+        IF jm_startsWith_1__hT__cString(l_name, jr_str("this.globals.")) THEN
+            RETURN jm_substring_1__hI__cString(l_name, jm_length_0__h__cString(jr_str("this.globals.")))
+        END
+        IF jm_startsWith_1__hT__cString(l_name, jr_str("this.gameGlobals.")) THEN
+            RETURN jm_substring_1__hI__cString(l_name, jm_length_0__h__cString(jr_str("this.gameGlobals.")))
+        END
+        IF jm_startsWith_1__hT__cString(l_name, jr_str("globals.")) THEN
+            RETURN jm_substring_1__hI__cString(l_name, jm_length_0__h__cString(jr_str("globals.")))
+        END
+        IF jm_startsWith_1__hT__cString(l_name, jr_str("gameGlobals.")) THEN
+            RETURN jm_substring_1__hI__cString(l_name, jm_length_0__h__cString(jr_str("gameGlobals.")))
+        END
+        IF jm_startsWith_1__hT__cString(l_name, jr_str("this.")) THEN
+            RETURN jm_substring_1__hI__cString(l_name, jm_length_0__h__cString(jr_str("this.")))
+        END
+        RETURN l_name
+    RETURN NIL
+END GDInstructionOperands__s_path_1__pT;
+(*jparams GDInstructionOperands__m_scope_1__pT_rO String*)
+PROCEDURE (this: GDInstructionOperands) m_scope_1__pT_rO*(l_expression: Object): Object;
+BEGIN
+        IF (jm_startsWith_1__hT__cString(l_expression, jr_str("this.gameGlobals.")) OR jm_startsWith_1__hT__cString(l_expression, jr_str("gameGlobals."))) THEN
+            RETURN this.f_game
+        END
+        IF (jm_startsWith_1__hT__cString(l_expression, jr_str("this.")) OR jm_startsWith_1__hT__cString(l_expression, jr_str("globals."))) THEN
+            RETURN this.f_scene
+        END
+        RETURN GDInstructionOperands__u_owner_1__hT(this, l_expression)
+    RETURN NIL
+END m_scope_1__pT_rO;
+(*jparams GDInstructionOperands__s_stringValue_1__pO Object*)
+PROCEDURE GDInstructionOperands__s_stringValue_1__pO*(l_value: Object): Object;
+  VAR
+    l_number: Object
+BEGIN
+    GDInstructionOperands__clinit()
+        IF jisa_Number(l_value) THEN
+            l_number := jcast_Number(l_value)
+            IF (jm_doubleValue_0__h__cNumber(l_number) = jr_d(jr_d(jm_longValue_0__h__cNumber(l_number)))) THEN
+                RETURN Long__s_toString_1__hJ(jm_longValue_0__h__cNumber(l_number))
+            END
+        END
+        RETURN String__s_valueOf_1__hO(l_value)
+    RETURN NIL
+END GDInstructionOperands__s_stringValue_1__pO;
+(*jparams GDInstructionOperands__m_variableText_2__pOT_rT Object,String*)
+PROCEDURE (this: GDInstructionOperands) m_variableText_2__pOT_rT*(l_owner: Object; l_path: Object): Object;
+  VAR
+    l_open: INT32
+    l_base: Object
+    l_array: Object
+    l_index: INT32
+BEGIN
+        l_open := jm_indexOf_1__hC__cString(l_path, 91)
+        IF (((l_open > 0) & jm_endsWith_1__hT__cString(l_path, jr_str("]"))) & (~jm_contains_1__hT__cString(l_path, jr_str("][")))) THEN
+            l_base := jm_substring_2__hII__cString(l_path, 0, l_open)
+            IF jm_has_2__hOT__cGDInstructionVariables(this.f_variables, l_owner, l_base) THEN
+                l_array := jm_get_2__hOT__cGDInstructionVariables(this.f_variables, l_owner, l_base)
+                IF jm_isArray_0__h(jr_classOf(l_array)) THEN
+                    l_index := jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_path, (l_open + 1), (jm_length_0__h__cString(l_path) - 1))))
+                    IF ((l_index < 0) OR (l_index >= Array__s_getLength_1__hO(l_array))) THEN
+                        RETURN jr_str("")
+                    END
+                    RETURN GDInstructionOperands__s_stringValue_1__hU(Array__s_get_2__hOI(l_array, l_index))
+                END
+            END
+        END
+        IF (~jm_has_2__hOT__cGDInstructionVariables(this.f_variables, l_owner, l_path)) THEN
+            RETURN jr_str("")
+        END
+        RETURN GDInstructionOperands__s_stringValue_1__hO(jm_get_2__hOT__cGDInstructionVariables(this.f_variables, l_owner, l_path))
+    RETURN NIL
+END m_variableText_2__pOT_rT;
+PROCEDURE GDInstructionOperands__s_channel_4__pDDDI*(l_hue: LONGREAL; l_saturation: LONGREAL; l_lightness: LONGREAL; l_offset: INT32): INT32;
+  VAR
+    l_k: LONGREAL
+    l_amplitude: LONGREAL
+    l_factor: LONGREAL
+BEGIN
+    GDInstructionOperands__clinit()
+        l_k := jr_drem(((jr_d(jr_d(l_offset)) + (l_hue / jr_d(30.0D0)))), 12.0D0)
+        l_amplitude := (l_saturation * Math__s_min_2__hDD(l_lightness, (jr_d(1.0D0) - l_lightness)))
+        l_factor := Math__s_max_2__hID((-1), Math__s_min_2__hID(1, Math__s_min_2__hDD((l_k - jr_d(3.0D0)), (jr_d(9.0D0) - l_k))))
+        RETURN jr_l2i(Math__s_round_1__hD((jr_d(255.0D0) * ((l_lightness - (l_amplitude * l_factor))))))
+    RETURN 0
+END GDInstructionOperands__s_channel_4__pDDDI;
+(*jparams GDInstructionOperands__m_rgbMean_1__pT_rT String*)
+PROCEDURE (this: GDInstructionOperands) m_rgbMean_1__pT_rT*(l_arguments_j1: Object): Object;
+  VAR
+    l_last: INT32
+    l_first: INT32
+    l_low: INT32
+    l_high: INT32
+    l_ratio: LONGREAL
+    l_color: Object
+    l_a: INT32
+    l_b: INT32
+    l_shift: INT32
+BEGIN
+        l_last := GDInstructionOperands__s_operator_2__hTT(l_arguments_j1, jr_str(","))
+        l_first := GDInstructionOperands__s_operator_2__hTT(jm_substring_2__hII__cString(l_arguments_j1, 0, l_last), jr_str(","))
+        l_low := GDRichText__s_rgb_1__hO(GDInstructionOperands__u_text_1__hT(this, jm_substring_2__hII__cString(l_arguments_j1, 0, l_first)))
+        l_high := GDRichText__s_rgb_1__hO(GDInstructionOperands__u_text_1__hT(this, jm_substring_2__hII__cString(l_arguments_j1, (l_first + 1), l_last)))
+        l_ratio := GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arguments_j1, (l_last + 1)))
+        l_color := StringBuilder__new_0__h()
+        l_shift := 16
+        WHILE (l_shift >= 0) DO
+            IF (l_shift < 16) THEN
+                jm_append_1__hC__cStringBuilder(l_color, 59)
+            END
+            l_a := BITAND((jr_iushr(l_low, l_shift)), 255)
+            l_b := BITAND((jr_iushr(l_high, l_shift)), 255)
+            jm_append_1__hI__cStringBuilder(l_color, Math__s_max_2__hII(0, Math__s_min_2__hII(255, jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_a)) + (l_ratio * jr_d(jr_d(((l_b - l_a)))))))))))
+            l_shift := (l_shift - 8)
+        END
+        RETURN jm_toString_0__h__cStringBuilder(l_color)
+    RETURN NIL
+END m_rgbMean_1__pT_rT;
+(*jparams GDInstructionOperands__m_hslToRgb_1__pT_rT String*)
+PROCEDURE (this: GDInstructionOperands) m_hslToRgb_1__pT_rT*(l_arguments_j1: Object): Object;
+  VAR
+    l_last: INT32
+    l_first: INT32
+    l_hue: LONGREAL
+    l_saturation: LONGREAL
+    l_lightness: LONGREAL
+BEGIN
+        l_last := GDInstructionOperands__s_operator_2__hTT(l_arguments_j1, jr_str(","))
+        IF (l_last <= 0) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Expected HSL components")))
+        END
+        l_first := GDInstructionOperands__s_operator_2__hTT(jm_substring_2__hII__cString(l_arguments_j1, 0, l_last), jr_str(","))
+        IF ((l_first <= 0) OR (GDInstructionOperands__s_operator_2__hTT(jm_substring_2__hII__cString(l_arguments_j1, 0, l_first), jr_str(",")) >= 0)) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Expected three HSL components")))
+        END
+        l_hue := jr_drem(((jr_drem(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arguments_j1, 0, l_first)), 360.0D0) + jr_d(360.0D0))), 360.0D0)
+        l_saturation := (Math__s_max_2__hID(0, Math__s_min_2__hID(100, GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arguments_j1, (l_first + 1), l_last)))) / jr_d(100))
+        l_lightness := (Math__s_max_2__hID(0, Math__s_min_2__hID(100, GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arguments_j1, (l_last + 1))))) / jr_d(100))
+        RETURN jr_concat(jr_concat(jr_concat(jr_concat(jr_strI(GDInstructionOperands__s_channel_4__hDDDI(l_hue, l_saturation, l_lightness, 0)), jr_str(";")), jr_strI(GDInstructionOperands__s_channel_4__hDDDI(l_hue, l_saturation, l_lightness, 8))), jr_str(";")), jr_strI(GDInstructionOperands__s_channel_4__hDDDI(l_hue, l_saturation, l_lightness, 4)))
+    RETURN NIL
+END m_hslToRgb_1__pT_rT;
+(*jparams GDInstructionOperands__m_cameraLayer_1__pT_rT String*)
+PROCEDURE (this: GDInstructionOperands) m_cameraLayer_1__pT_rT*(l_arguments_j1: Object): Object;
+  VAR
+    l_comma: INT32
+  PROCEDURE jif_N123739(): Object;
+  BEGIN
+    IF (l_comma < 0) THEN RETURN l_arguments_j1 ELSE RETURN jm_substring_2__hII__cString(l_arguments_j1, 0, l_comma) END
+  END jif_N123739;
+BEGIN
+        l_comma := GDInstructionOperands__s_operator_2__hTT(l_arguments_j1, jr_str(","))
+        RETURN GDInstructionOperands__u_text_1__hT(this, jif_N123739())
+    RETURN NIL
+END m_cameraLayer_1__pT_rT;
+(*jparams GDInstructionOperands__m_structurePath_1__pT_rT String*)
+PROCEDURE (this: GDInstructionOperands) m_structurePath_1__pT_rT*(l_raw: Object): Object;
+  VAR
+    l_path: Object
+    l_result: Object
+    l_start: INT32
+    l_open: INT32
+    l_end: INT32
+    l_identifier: Object
+    l_base: Object
+    l_arrayOwner: Object
+BEGIN
+        l_path := GDInstructionOperands__s_path_1__hT(l_raw)
+        l_result := StringBuilder__new_0__h()
+        l_start := 0
+        l_open := jm_indexOf_1__hC__cString(l_path, 91)
+        WHILE (l_open >= 0) DO
+            l_end := jm_indexOf_2__hCI__cString(l_path, 93, l_open)
+            IF (l_end = (-1)) THEN
+                RETURN l_path
+            END
+            l_identifier := jm_substring_2__hII__cString(l_path, (l_open + 1), l_end)
+            l_base := jm_substring_2__hII__cString(l_path, 0, l_open)
+            l_arrayOwner := GDInstructionOperands__u_owner_1__hT(this, l_base)
+            IF (((l_start = 0) & jm_has_2__hOT__cGDInstructionVariables(this.f_variables, l_arrayOwner, l_base)) & jm_isArray_0__h(jr_classOf(jm_get_2__hOT__cGDInstructionVariables(this.f_variables, l_arrayOwner, l_base)))) THEN
+                jm_append_1__hI__cStringBuilder(jm_append_1__hC__cStringBuilder(jm_append_1__hT__cStringBuilder(l_result, l_base), 46), jr_d2i(GDInstructionOperands__u_number_1__hT(this, l_identifier)))
+            ELSIF ((jm_indexOf_1__hC__cString(l_identifier, 46) > 0) & (~jm_startsWith_1__hT__cString(l_identifier, jr_strx('\"')))) THEN
+                jm_append_1__hO__cStringBuilder(jm_append_1__hC__cStringBuilder(jm_append_3__hTII__cStringBuilder(l_result, l_path, l_start, l_open), 46), GDInstructionOperands__u_text_1__hT(this, l_identifier))
+            ELSIF jm_containsKey_1__hT__cHashMap(this.f_arguments, l_identifier) THEN
+                jm_append_1__hO__cStringBuilder(jm_append_1__hC__cStringBuilder(jm_append_3__hTII__cStringBuilder(l_result, l_path, l_start, l_open), 46), jm_get_1__hT__cHashMap(this.f_arguments, l_identifier))
+            ELSIF (jm_startsWith_1__hT__cString(l_identifier, jr_strx('\"')) OR jm_endsWith_1__hT__cString(l_identifier, jr_str(")"))) THEN
+                jm_append_1__hO__cStringBuilder(jm_append_1__hC__cStringBuilder(jm_append_3__hTII__cStringBuilder(l_result, l_path, l_start, l_open), 46), GDInstructionOperands__u_text_1__hT(this, l_identifier))
+            ELSE
+                jm_append_1__hT__cStringBuilder(jm_append_1__hC__cStringBuilder(jm_append_3__hTII__cStringBuilder(l_result, l_path, l_start, l_open), 46), l_identifier)
+            END
+            l_start := (l_end + 1)
+            l_open := jm_indexOf_2__hCI__cString(l_path, 91, l_start)
+        END
+        RETURN jm_toString_0__h__cStringBuilder(jm_append_1__hT__cStringBuilder(l_result, jm_substring_1__hI__cString(l_path, l_start)))
+    RETURN NIL
+END m_structurePath_1__pT_rT;
+(*jparams GDInstructionOperands__m_objectText_2__pTT_rT String,String*)
+PROCEDURE (this: GDInstructionOperands) m_objectText_2__pTT_rT*(l_name: Object; l_field_j1: Object): Object;
+  VAR
+    l_owner_j1: Object
+  PROCEDURE jif_N125506(): Object;
+  BEGIN
+    IF jm_has_2__hOT__cGDInstructionVariables(this.f_variables, l_owner_j1, l_field_j1) THEN RETURN GDInstructionOperands__u_variableText_2__hOT(this, l_owner_j1, l_field_j1) ELSE RETURN jr_str("") END
+  END jif_N125506;
+BEGIN
+        GDInstructionOperands__u_collect_2__hTO(this, l_name, this.f_other)
+        IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN
+            RETURN jr_str("")
+        END
+        l_owner_j1 := jgetf_gdObject__cGDGameLayer(GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other))
+        RETURN jif_N125506()
+    RETURN NIL
+END m_objectText_2__pTT_rT;
+(*jparams GDInstructionOperands__m_choose_1__pT_rT String*)
+PROCEDURE (this: GDInstructionOperands) m_choose_1__pT_rT*(l_argument: Object): Object;
+  VAR
+    l_choices: JObjArray
+BEGIN
+        l_choices := jr_toObjArray(DesktopStringSupport__s_split_3__hTTI(GDInstructionOperands__u_text_1__hT(this, l_argument), jr_str(","), (-1)))
+        RETURN l_choices.a[jm_Random_1__hI__cGDUtil(this.f_util, (jr_alen(l_choices) - 1))]
+    RETURN NIL
+END m_choose_1__pT_rT;
+(*jparams GDInstructionOperands__s_parseChoice_1__pT String*)
+PROCEDURE GDInstructionOperands__s_parseChoice_1__pT*(l_raw: Object): LONGREAL;
+  VAR
+    l_value_j1: Object
+    l_index: INT32
+    l_start: INT32
+    l_digits: INT32
+    l_exp: INT32
+    l_after: INT32
+  PROCEDURE jif_N125952(): INT32;
+  BEGIN
+    IF (jm_startsWith_1__hT__cString(l_value_j1, jr_str("+")) OR jm_startsWith_1__hT__cString(l_value_j1, jr_str("-"))) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N125952;
+BEGIN
+    GDInstructionOperands__clinit()
+        l_value_j1 := jm_trim_0__h__cString(l_raw)
+        l_index := jif_N125952()
+        l_start := l_index
+        WHILE (((l_index < jm_length_0__h__cString(l_value_j1)) & (jm_charAt_1__hI__cString(l_value_j1, l_index) >= 48)) & (jm_charAt_1__hI__cString(l_value_j1, l_index) <= 57)) DO
+            l_index := l_index + 1
+        END
+        l_digits := (l_index - l_start)
+        IF ((l_index < jm_length_0__h__cString(l_value_j1)) & (jm_charAt_1__hI__cString(l_value_j1, l_index) = 46)) THEN
+            l_index := l_index + 1
+            WHILE (((l_index < jm_length_0__h__cString(l_value_j1)) & (jm_charAt_1__hI__cString(l_value_j1, l_index) >= 48)) & (jm_charAt_1__hI__cString(l_value_j1, l_index) <= 57)) DO
+                l_index := l_index + 1
+                l_digits := l_digits + 1
+            END
+        END
+        IF (l_digits = 0) THEN
+            RETURN Double__sget_NaN()
+        END
+        IF ((l_index < jm_length_0__h__cString(l_value_j1)) & (((jm_charAt_1__hI__cString(l_value_j1, l_index) = 69) OR (jm_charAt_1__hI__cString(l_value_j1, l_index) = 101)))) THEN
+            l_exp := jr_postincI(l_index)
+            IF ((l_index < jm_length_0__h__cString(l_value_j1)) & (((jm_charAt_1__hI__cString(l_value_j1, l_index) = 45) OR (jm_charAt_1__hI__cString(l_value_j1, l_index) = 43)))) THEN
+                l_index := l_index + 1
+            END
+            l_after := l_index
+            WHILE (((l_index < jm_length_0__h__cString(l_value_j1)) & (jm_charAt_1__hI__cString(l_value_j1, l_index) >= 48)) & (jm_charAt_1__hI__cString(l_value_j1, l_index) <= 57)) DO
+                l_index := l_index + 1
+            END
+            IF (l_index = l_after) THEN
+                l_index := l_exp
+            END
+        END
+        RETURN Double__s_parseDouble_1__hT(jm_substring_2__hII__cString(l_value_j1, 0, l_index))
+    RETURN 0.0D0
+END GDInstructionOperands__s_parseChoice_1__pT;
+PROCEDURE (this: GDInstructionOperands) m_digits_2__pJI_rT*(l_value_j2: INT64; l_size: INT32): Object;
+  VAR
+    l_text_j1: Object
+  PROCEDURE jif_N127275(): Object;
+  BEGIN
+    IF (jm_length_0__h__cString(l_text_j1) < l_size) THEN RETURN jr_concat(jm_substring_2__hII__cString(jr_str("000"), 0, (l_size - jm_length_0__h__cString(l_text_j1))), l_text_j1) ELSE RETURN l_text_j1 END
+  END jif_N127275;
+BEGIN
+        l_text_j1 := Long__s_toString_1__hJ(l_value_j2)
+        RETURN jif_N127275()
+    RETURN NIL
+END m_digits_2__pJI_rT;
+(*jparams GDInstructionOperands__m_text_1__pT_rT String*)
+PROCEDURE (this: GDInstructionOperands) m_text_1__pT_rT*(l_value_j1: Object): Object;
+  VAR
+    l_expression: Object
+    l_plus: INT32
+    l_objectName: Object
+    l_open: INT32
+    l_function: Object
+    l_arg: Object
+    l_operation: Object
+    l_box: Object
+    l_owner_j2: Object
+    l_shop: Object
+    l_globalTextPath: Object
+    l_comma: INT32
+    l_source_j1: Object
+    l_values: Object
+    l_end: INT32
+    l_split: INT32
+    l_original: Object
+    l_begin: INT32
+    l_length: INT32
+    l_layoutComma: INT32
+    l_seconds: INT64
+    l_partial: Object
+    l_millis: INT64
+    l_clock: Object
+    l_anyType: Object
+    l_animated: Object
+    l_name: Object
+    l_separator: INT32
+    l_data: Object
+    l_property: Object
+    l_arrayStart: INT32
+    l_bracket: INT32
+    l_close: INT32
+    l_index: INT32
+    l_field_j1: Object
+    l_childPath: Object
+    l_childOwner: Object
+    l_scope: Object
+    l_field_j2: INT32
+    jsw_N130450: Object
+    jswcont_N130450: BOOLEAN
+  PROCEDURE jif_N130019(): Object;
+  BEGIN
+    IF jm_endsWith_1__hT__cString(l_function, jr_str(".ItemIcon")) THEN RETURN jm_image_1__hO__cGDShopDialog(l_shop, GDInstructionOperands__u_text_1__hT(this, l_arg)) ELSE RETURN jm_equipped_1__hO__cGDShopDialog(l_shop, GDInstructionOperands__u_text_1__hT(this, l_arg)) END
+  END jif_N130019;
+  PROCEDURE jif_N130984(): Object;
+  BEGIN
+    IF jm_contains_1__hT__cString(l_arg, jr_str("[")) THEN RETURN GDInstructionOperands__u_structurePath_1__hT(this, l_arg) ELSE RETURN GDInstructionOperands__s_path_1__hT(l_arg) END
+  END jif_N130984;
+  PROCEDURE jif_N131097(): Object;
+  BEGIN
+    IF (jm_contains_1__hT__cString(l_arg, jr_str("][")) OR jm_contains_1__hT__cString(l_arg, jr_str("."))) THEN RETURN GDInstructionOperands__u_structurePath_1__hT(this, l_arg) ELSE RETURN GDInstructionOperands__s_path_1__hT(l_arg) END
+  END jif_N131097;
+  PROCEDURE jif_N133209(): Object;
+  BEGIN
+    IF (l_seconds < 3600) THEN RETURN l_partial ELSE RETURN jr_concat(jr_concat(GDInstructionOperands__u_digits_2__hJI(this, jr_ldiv(l_seconds, 3600), 2), jr_str(":")), l_partial) END
+  END jif_N133209;
+  PROCEDURE jif_N133647(): Object;
+  BEGIN
+    IF (l_millis < 3600000) THEN RETURN jm_substring_1__hI__cString(l_clock, 3) ELSE RETURN l_clock END
+  END jif_N133647;
+  PROCEDURE jif_N134694(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN RETURN jr_str("") ELSE RETURN jgetf_name(jgetf_gdObject__cGDGameLayer(jm_get_1__hI__cArrayList(this.f_other, 0))) END
+  END jif_N134694;
+  PROCEDURE jif_N134886(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN RETURN jr_str("") ELSE RETURN jm_Text_0__h__cGDGameLayer(jm_get_1__hI__cArrayList(this.f_other, 0)) END
+  END jif_N134886;
+  PROCEDURE jif_N135070(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN RETURN jr_str("") ELSE RETURN jm_Text_0__h__cGDGameLayer(GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other)) END
+  END jif_N135070;
+  PROCEDURE jif_N135961(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN RETURN jr_str("") ELSE RETURN jgetf_name(jgetf_gdObject__cGDGameLayer(jm_get_1__hI__cArrayList(this.f_other, 0))) END
+  END jif_N135961;
+  PROCEDURE jif_N136478(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN RETURN jr_str("") ELSE RETURN jgetf_gdLayerName(jgetf_gdObject__cGDGameLayer(jm_get_1__hI__cArrayList(this.f_other, 0))) END
+  END jif_N136478;
+BEGIN
+        l_expression := GDInstructionOperands__s_term_1__hT(l_value_j1)
+        IF (jm_isEmpty_0__h__cString(l_expression) OR jm_equals_1__hT__cString(l_expression, jr_str("EMPTY_STRING"))) THEN
+            RETURN jr_str("")
+        END
+        l_plus := GDInstructionOperands__s_operator_2__hTT(l_expression, jr_str("+"))
+        IF (l_plus > 0) THEN
+            RETURN jr_concat(GDInstructionOperands__u_text_1__hT(this, jm_substring_2__hII__cString(l_expression, 0, l_plus)), GDInstructionOperands__u_text_1__hT(this, jm_substring_1__hI__cString(l_expression, (l_plus + 1))))
+        END
+        IF jm_startsWith_1__hT__cString(l_expression, jr_strx('\"')) THEN
+            RETURN GDInstructionOperands__s_unquote_1__hT(l_expression)
+        END
+        IF jm_endsWith_1__hT__cString(l_expression, jr_str(".ClickedButtonId()")) THEN
+            l_objectName := GDInstructionOperands__s_path_1__hT(jm_substring_2__hII__cString(l_expression, 0, jm_indexOf_1__hT__cString(l_expression, jr_str(".ClickedButtonId()"))))
+            RETURN jm_getOrDefault_2__hTT__cHashMap(jgetf_titleClicks__cGDInstructionState(this.f_state), l_objectName, jr_str(""))
+        END
+        l_open := jm_indexOf_1__hC__cString(l_expression, 40)
+        IF ((l_open >= 0) & jm_endsWith_1__hT__cString(l_expression, jr_str(")"))) THEN
+            l_function := jm_substring_2__hII__cString(l_expression, 0, l_open)
+            l_arg := jm_trim_0__h__cString(jm_substring_2__hII__cString(l_expression, (l_open + 1), (jm_length_0__h__cString(l_expression) - 1)))
+            IF jm_startsWith_1__hT__cString(l_function, jr_str("DialogueTree::")) THEN
+                l_operation := GDInstructionOperands__s_term_1__hT(jm_substring_1__hI__cString(l_function, jm_length_0__h__cString(jr_str("DialogueTree::"))))
+                IF jm_equals_1__hT__cString(jr_str("Option"), l_operation) THEN
+                    RETURN jm_option_1__hI__cGDDialogueTree(jgetf_dialogue__cGDInstructionState(this.f_state), jr_d2i(GDInstructionOperands__u_number_1__hT(this, l_arg)))
+                END
+                IF jm_equals_1__hT__cString(jr_str("OptionsCount"), l_operation) THEN
+                    RETURN Integer__s_toString_1__hI(jm_optionCount_0__h__cGDDialogueTree(jgetf_dialogue__cGDInstructionState(this.f_state)))
+                END
+                RETURN jm_expression_2__hTT__cGDDialogueTree(jgetf_dialogue__cGDInstructionState(this.f_state), l_operation, GDInstructionOperands__s_unquote_1__hT(l_arg))
+            END
+            IF (((jm_endsWith_1__hT__cString(l_function, jr_str(".PickedChoice")) OR jm_endsWith_1__hT__cString(l_function, jr_str(".FocusedChoice"))) OR jm_endsWith_1__hT__cString(l_function, jr_str(".Speaker"))) OR jm_endsWith_1__hT__cString(l_function, jr_str(".Portrait"))) THEN
+                GDInstructionOperands__u_collect_2__hTO(this, jm_substring_2__hII__cString(l_function, 0, jm_indexOf_1__hC__cString(l_function, 46)), this.f_other)
+                IF (~jm_isEmpty_0__h__cArrayList(this.f_other)) THEN
+                    l_box := jgetf_dialogueBox__cGDGameLayer(GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other))
+                    IF (l_box # GDDialogueBox__sget_EMPTY()) THEN
+                        IF jm_endsWith_1__hT__cString(l_function, jr_str(".PickedChoice")) THEN
+                            RETURN jm_picked_1__hJ__cGDDialogueBox(l_box, jm_frameIndex_0__h__cGDInstructionState(this.f_state))
+                        END
+                        IF jm_endsWith_1__hT__cString(l_function, jr_str(".FocusedChoice")) THEN
+                            RETURN jm_focusedChoice_0__h__cGDDialogueBox(l_box)
+                        END
+                        IF jm_endsWith_1__hT__cString(l_function, jr_str(".Speaker")) THEN
+                            RETURN jm_speaker_0__h__cGDDialogueBox(l_box)
+                        END
+                        RETURN jm_portrait_0__h__cGDDialogueBox(l_box)
+                    END
+                END
+            END
+            IF ((jm_endsWith_1__hT__cString(l_function, jr_str(".SelectedItem")) OR jm_endsWith_1__hT__cString(l_function, jr_str(".LockedItemChoice"))) OR jm_endsWith_1__hT__cString(l_function, jr_str(".FocusedItem"))) THEN
+                GDInstructionOperands__u_collect_2__hTO(this, jm_substring_2__hII__cString(l_function, 0, jm_indexOf_1__hC__cString(l_function, 46)), this.f_other)
+                IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN
+                    RETURN jr_str("")
+                END
+                l_owner_j2 := GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other)
+                IF (jgetf_characterSelector__cGDGameLayer(l_owner_j2) # GDCharacterSelector__sget_EMPTY()) THEN
+                    IF jm_endsWith_1__hT__cString(l_function, jr_str(".LockedItemChoice")) THEN
+                        RETURN jm_lockedChoice_0__h__cGDCharacterSelector(jgetf_characterSelector__cGDGameLayer(l_owner_j2))
+                    END
+                    IF jm_endsWith_1__hT__cString(l_function, jr_str(".FocusedItem")) THEN
+                        RETURN jm_focused_0__h__cGDCharacterSelector(jgetf_characterSelector__cGDGameLayer(l_owner_j2))
+                    END
+                    RETURN jm_selected_0__h__cGDCharacterSelector(jgetf_characterSelector__cGDGameLayer(l_owner_j2))
+                END
+                RETURN GDInstructionOperands__u_variableText_2__hOT(this, jgetf_gdObject__cGDGameLayer(l_owner_j2), jr_str("SelectedItemId"))
+            END
+            IF ((jm_endsWith_1__hT__cString(l_function, jr_str(".ItemIcon")) OR jm_endsWith_1__hT__cString(l_function, jr_str(".EquippedItem"))) OR jm_endsWith_1__hT__cString(l_function, jr_str(".FailureReason"))) THEN
+                GDInstructionOperands__u_collect_2__hTO(this, jm_substring_2__hII__cString(l_function, 0, jm_indexOf_1__hC__cString(l_function, 46)), this.f_other)
+                IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN
+                    RETURN jr_str("")
+                END
+                l_shop := jgetf_shop__cGDGameLayer(jm_get_1__hI__cArrayList(this.f_other, 0))
+                IF jm_endsWith_1__hT__cString(l_function, jr_str(".FailureReason")) THEN
+                    RETURN jm_failure_0__h__cGDShopDialog(l_shop)
+                END
+                RETURN jif_N130019()
+            END
+            IF (jm_equals_1__hT__cString(l_function, jr_str("SettingsDialog::ChoiceValue")) OR jm_equals_1__hT__cString(l_function, jr_str("SettingsDialog::this.gdUtil.ChoiceValue"))) THEN
+                RETURN jm_label_1__hO__cValues(jgetf_dialogs__cGDInstructionState(this.f_state), GDInstructionOperands__u_text_1__hT(this, l_arg))
+            END
+            IF (jm_contains_1__hT__cString(l_function, jr_str(".Swipe::")) & jm_endsWith_1__hT__cString(l_function, jr_str("Average4Direction"))) THEN
+                RETURN jm_average_1__hZ__cSwipe(jgetf_objectSwipe__cGDInstructionState(this.f_state), FALSE)
+            END
+            IF (jm_contains_1__hT__cString(l_function, jr_str(".Swipe::")) & jm_endsWith_1__hT__cString(l_function, jr_str("Average8Direction"))) THEN
+                RETURN jm_average_1__hZ__cSwipe(jgetf_objectSwipe__cGDInstructionState(this.f_state), TRUE)
+            END
+            jswcont_N130450 := FALSE
+            jsw_N130450 := l_function
+            LOOP
+                IF FALSE THEN
+                ELSIF (jsw_N130450 = jr_str("")) THEN
+                    RETURN GDInstructionOperands__u_text_1__hT(this, l_arg)
+                ELSIF (jsw_N130450 = jr_str("FileSystem.DesktopPath")) OR (jsw_N130450 = jr_str("FileSystem::DesktopPath")) OR (jsw_N130450 = jr_str("FileSystem::this.gdUtil.DesktopPath")) THEN
+                    RETURN jm_desktopPath_0__h__cGDDirectories(GDDirectories__s_getInstance_0__h())
+                ELSIF (jsw_N130450 = jr_str("FileSystem.DocumentsPath")) OR (jsw_N130450 = jr_str("FileSystem::DocumentsPath")) OR (jsw_N130450 = jr_str("FileSystem::this.gdUtil.DocumentsPath")) THEN
+                    RETURN jm_documentsPath_0__h__cGDDirectories(GDDirectories__s_getInstance_0__h())
+                ELSIF (jsw_N130450 = jr_str("FileSystem.PathDelimiter")) OR (jsw_N130450 = jr_str("FileSystem::PathDelimiter")) OR (jsw_N130450 = jr_str("FileSystem::this.gdUtil.PathDelimiter")) THEN
+                    RETURN String__s_valueOf_1__hC(FileSystem__s_PathDelimiter_0__h())
+                ELSIF (jsw_N130450 = jr_str("LastPressedKey")) THEN
+                    RETURN jm_lastPressedKey_0__h__cGDInstructionState(this.f_state)
+                ELSIF (jsw_N130450 = jr_str("Toolbar::SelectedTool")) OR (jsw_N130450 = jr_str("Toolbar::this.gdUtil.SelectedTool")) THEN
+                    RETURN jgetf_selectedTool__cGDInstructionState(this.f_state)
+                ELSIF (jsw_N130450 = jr_str("NewLine")) THEN
+                    RETURN jr_strx("\n")
+                ELSIF (jsw_N130450 = jr_str("GetArgumentAsString")) THEN
+                    RETURN GDInstructionOperands__s_stringValue_1__hU(jm_getOrDefault_2__hTT__cHashMap(this.f_arguments, GDInstructionOperands__s_unquote_1__hT(l_arg), jr_str("")))
+                ELSIF (jsw_N130450 = jr_str("VariableString")) THEN
+                    RETURN GDInstructionOperands__u_variableText_2__hOO(this, GDInstructionOperands__u_scope_1__hT(this, l_arg), jif_N130984())
+                ELSIF (jsw_N130450 = jr_str("GlobalVariableString")) THEN
+                    l_globalTextPath := jif_N131097()
+                    IF jm_containsKey_1__hT__cHashMap(jgetf_implicitStructureStrings__cGDGlobals(this.f_game), l_globalTextPath) THEN
+                        RETURN jm_get_1__hT__cHashMap(jgetf_implicitStructureStrings__cGDGlobals(this.f_game), l_globalTextPath)
+                    END
+                    RETURN GDInstructionOperands__u_variableText_2__hOT(this, this.f_game, l_globalTextPath)
+                ELSIF (jsw_N130450 = jr_str("Choose::RandomString")) OR (jsw_N130450 = jr_str("Choose::this.gdUtil.RandomString")) THEN
+                    RETURN GDInstructionOperands__u_choose_1__hT(this, l_arg)
+                ELSIF (jsw_N130450 = jr_str("ArrayTools::Join")) OR (jsw_N130450 = jr_str("ArrayTools::this.gdUtil.Join")) THEN
+                    l_comma := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    l_source_j1 := jm_trim_0__h__cString(jm_substring_2__hII__cString(l_arg, 0, l_comma))
+                    l_values := jm_get_2__hOT__cGDInstructionVariables(this.f_variables, GDInstructionOperands__u_scope_1__hT(this, l_source_j1), GDInstructionOperands__s_path_1__hT(l_source_j1))
+                    IF (~(jr_isArray(l_values))) THEN
+                        RETURN jr_str("")
+                    END
+                    RETURN DesktopStringSupport__s_join_2__hTAT(GDInstructionOperands__u_text_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_comma + 1))), jr_toObjArray(l_values))
+                ELSIF (jsw_N130450 = jr_str("SubStr")) THEN
+                    l_end := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    l_split := GDInstructionOperands__s_operator_2__hTT(jm_substring_2__hII__cString(l_arg, 0, l_end), jr_str(","))
+                    l_original := GDInstructionOperands__u_text_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_split))
+                    l_begin := Math__s_min_2__hII(jm_length_0__h__cString(l_original), Math__s_max_2__hII(0, jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, (l_split + 1), l_end)))))
+                    l_length := Math__s_max_2__hII(0, jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_end + 1)))))
+                    RETURN jm_substring_2__hII__cString(l_original, l_begin, (l_begin + Math__s_min_2__hII(l_length, (jm_length_0__h__cString(l_original) - l_begin))))
+                ELSIF (jsw_N130450 = jr_str("VoiceRecognition::RetrieveStatus")) OR (jsw_N130450 = jr_str("VoiceRecognition::this.gdUtil.RetrieveStatus")) THEN
+                    RETURN jm_status_0__h__cGDVoiceRecognition(jgetf_voiceRecognition__cGDInstructionState(this.f_state))
+                ELSIF (jsw_N130450 = jr_str("VoiceRecognition::RetrieveError")) OR (jsw_N130450 = jr_str("VoiceRecognition::this.gdUtil.RetrieveError")) THEN
+                    RETURN jm_error_0__h__cGDVoiceRecognition(jgetf_voiceRecognition__cGDInstructionState(this.f_state))
+                ELSIF (jsw_N130450 = jr_str("VoiceRecognition::RetrievetResultText")) OR (jsw_N130450 = jr_str("VoiceRecognition::this.gdUtil.RetrievetResultText")) THEN
+                    RETURN jm_result_0__h__cGDVoiceRecognition(jgetf_voiceRecognition__cGDInstructionState(this.f_state))
+                ELSIF (jsw_N130450 = jr_str("Gamepads::this.gdUtil.GamepadType")) THEN
+                    RETURN jm_gamepadType_1__hI__cGDInstructionState(this.f_state, jr_d2i(GDInstructionOperands__u_number_1__hT(this, l_arg)))
+                ELSIF (jsw_N130450 = jr_str("Gamepads::this.gdUtil.LastButtonString")) THEN
+                    l_layoutComma := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    RETURN jm_lastGamepadButton_2__hIO__cGDInstructionState(this.f_state, jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_layoutComma))), GDInstructionOperands__u_text_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_layoutComma + 1))))
+                ELSIF (jsw_N130450 = jr_str("CommonUtils::this.gdUtil.ToLocaleString")) THEN
+                    RETURN jm_format_1__hD(NumberFormat__s_getNumberInstance_0__h(), GDInstructionOperands__u_number_1__hT(this, l_arg))
+                ELSIF (jsw_N130450 = jr_str("TimeFormatter::ClipTime")) OR (jsw_N130450 = jr_str("TimeFormatter::this.gdUtil.ClipTime")) THEN
+                    IF TRUE THEN
+                        l_seconds := Math__s_max_2__hJU(0L, Math__s_round_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg)))
+                        l_partial := jr_concat(jr_concat(GDInstructionOperands__u_digits_2__hJI(this, jr_lrem(jr_ldiv(l_seconds, 60), 60), 2), jr_str(":")), GDInstructionOperands__u_digits_2__hJI(this, jr_lrem(l_seconds, 60), 2))
+                        RETURN jif_N133209()
+                    END
+                ELSIF (jsw_N130450 = jr_str("TimeFormatter::this.gdUtil.SecondsToHHMMSS000")) THEN
+                    l_millis := Math__s_floorMod_2__hJJ(jr_d2l(((GDInstructionOperands__u_number_1__hT(this, l_arg) * jr_d(1000.0D0)))), 86400000L)
+                    l_clock := jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(GDInstructionOperands__u_digits_2__hJI(this, jr_ldiv(l_millis, 3600000), 2), jr_str(":")), GDInstructionOperands__u_digits_2__hJI(this, jr_lrem(jr_ldiv(l_millis, 60000), 60), 2)), jr_str(":")), GDInstructionOperands__u_digits_2__hJI(this, jr_lrem(jr_ldiv(l_millis, 1000), 60), 2)), jr_str(".")), GDInstructionOperands__u_digits_2__hJI(this, jr_lrem(l_millis, 1000), 3))
+                    RETURN jif_N133647()
+                ELSIF (jsw_N130450 = jr_str("PlayerAuthentication::this.gdUtil.Username")) THEN
+                    RETURN jr_str("")
+                ELSIF (jsw_N130450 = jr_str("SwipeGesture::Layer")) OR (jsw_N130450 = jr_str("SwipeGesture::this.gdUtil.Layer")) THEN
+                    RETURN jgetf_layer__cSwipe(jgetf_swipe__cGDInstructionState(this.f_state))
+                ELSIF (jsw_N130450 = jr_str("LargeNumberToString")) OR (jsw_N130450 = jr_str("ToString")) THEN
+                    RETURN GDInstructionOperands__s_stringValue_1__hO(Double__s_valueOf_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg)))
+                ELSIF (jsw_N130450 = jr_str("PlayingCard::Color")) OR (jsw_N130450 = jr_str("PlayingCard::this.gdUtil.Color")) THEN
+                    RETURN GDInstructionOperands__s_cardColor_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg))
+                ELSIF (jsw_N130450 = jr_str("ColorConversion::HslToRgb")) OR (jsw_N130450 = jr_str("ColorConversion::this.gdUtil.HslToRgb")) THEN
+                    RETURN GDInstructionOperands__u_hslToRgb_1__hT(this, l_arg)
+                ELSIF (jsw_N130450 = jr_str("ColorConversion::RgbMean")) OR (jsw_N130450 = jr_str("ColorConversion::this.gdUtil.RgbMean")) THEN
+                    RETURN GDInstructionOperands__u_rgbMean_1__hT(this, l_arg)
+                ELSE
+                    IF (jm_endsWith_1__hT__cString(l_function, jr_str(".VariableString")) & (this.f_selected < jm_size_0__h__cArrayList(this.f_selection))) THEN
+                        l_anyType := jgetf_gdObject__cGDGameLayer(jm_get_1__hI__cArrayList(this.f_selection, this.f_selected))
+                        IF jm_equals_1__hT__cString(l_function, jr_concat(jgetf_name__cGDObject(l_anyType), jr_str(".VariableString"))) THEN
+                            RETURN GDInstructionOperands__u_variableText_2__hOT(this, l_anyType, GDInstructionOperands__s_path_1__hT(l_arg))
+                        END
+                    END
+                    IF jm_endsWith_1__hT__cString(l_function, jr_str(".AnimationName")) THEN
+                        GDInstructionOperands__u_collect_2__hTO(this, jm_substring_2__hII__cString(l_function, 0, (jm_length_0__h__cString(l_function) - jm_length_0__h__cString(jr_str(".AnimationName")))), this.f_other)
+                        IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN
+                            RETURN jr_str("")
+                        END
+                        l_anyType := jgetf_gdObject__cGDGameLayer(GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other))
+                        RETURN jm_getAnimationFromIndex_1__hI__cGDObject(l_anyType, jgetf_animation__cGDObject(l_anyType))
+                    END
+                    IF jm_endsWith_1__hT__cString(l_function, jr_str(".ObjectName")) THEN
+                        GDInstructionOperands__u_collect_2__hTO(this, jm_substring_2__hII__cString(l_function, 0, (jm_length_0__h__cString(l_function) - jm_length_0__h__cString(jr_str(".ObjectName")))), this.f_other)
+                        RETURN jif_N134694()
+                    END
+                    IF jm_endsWith_1__hT__cString(l_function, jr_str(".String")) THEN
+                        GDInstructionOperands__u_collect_2__hTO(this, jm_substring_2__hII__cString(l_function, 0, (jm_length_0__h__cString(l_function) - jm_length_0__h__cString(jr_str(".String")))), this.f_other)
+                        RETURN jif_N134886()
+                    END
+                    IF jm_endsWith_1__hT__cString(l_function, jr_str("GDGameLayer.Text")) THEN
+                        GDInstructionOperands__u_collect_2__hTO(this, jm_substring_2__hII__cString(l_function, 0, (jm_length_0__h__cString(l_function) - jm_length_0__h__cString(jr_str("GDGameLayer.Text")))), this.f_other)
+                        RETURN jif_N135070()
+                    END
+                    IF jm_endsWith_1__hT__cString(l_function, jr_str(".VariableString")) THEN
+                        RETURN GDInstructionOperands__u_objectText_2__hTT(this, jm_substring_2__hII__cString(l_function, 0, jm_indexOf_1__hC__cString(l_function, 46)), l_arg)
+                    END
+                    IF (jm_endsWith_1__hT__cString(l_function, jr_str(".Animation::Name")) OR jm_endsWith_1__hT__cString(l_function, jr_str(".Animation::this.gdUtil.Name"))) THEN
+                        GDInstructionOperands__u_collect_2__hTO(this, jm_substring_2__hII__cString(l_function, 0, jm_indexOf_1__hC__cString(l_function, 46)), this.f_other)
+                        IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN
+                            RETURN jr_str("")
+                        END
+                        l_animated := jgetf_gdObject__cGDGameLayer(GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other))
+                        RETURN jm_getAnimationFromIndex_1__hI__cGDObject(l_animated, jgetf_animation__cGDObject(l_animated))
+                    END
+                    IF jm_endsWith_1__hT__cString(l_function, jr_str(".AnimationName")) THEN
+                        GDInstructionOperands__u_collect_2__hTO(this, jm_substring_2__hII__cString(l_function, 0, (jm_length_0__h__cString(l_function) - jm_length_0__h__cString(jr_str(".AnimationName")))), this.f_other)
+                        IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN
+                            RETURN jr_str("")
+                        END
+                        l_anyType := jgetf_gdObject__cGDGameLayer(GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other))
+                        RETURN jm_getAnimationFromIndex_1__hI__cGDObject(l_anyType, jgetf_animation__cGDObject(l_anyType))
+                    END
+                    IF jm_endsWith_1__hT__cString(l_function, jr_str(".ObjectName")) THEN
+                        IF (~jm_isEmpty_0__h__cString(jgetf_clickedObject__cGDInstructionState(this.f_state))) THEN
+                            RETURN jgetf_clickedObject__cGDInstructionState(this.f_state)
+                        END
+                        GDInstructionOperands__u_collect_2__hTO(this, jm_substring_2__hII__cString(l_function, 0, (jm_length_0__h__cString(l_function) - 11)), this.f_other)
+                        RETURN jif_N135961()
+                    END
+                    IF jm_endsWith_1__hT__cString(l_function, jr_str(".Layer")) THEN
+                        l_name := jm_substring_2__hII__cString(l_function, 0, (jm_length_0__h__cString(l_function) - 6))
+                        IF jisa_GDGameLayer(jm_get_1__hT__cHashMap(this.f_arguments, l_name)) THEN
+                            RETURN jgetf_gdLayerName__cGDObject(jgetf_gdObject__cGDGameLayer((jcast_GDGameLayer(jm_get_1__hT__cHashMap(this.f_arguments, l_name)))))
+                        END
+                        IF ((this.f_selected < jm_size_0__h__cArrayList(this.f_selection)) & jm_equals_1__hU__cString(l_name, jgetf_name(jgetf_gdObject__cGDGameLayer(jm_get_1__hI__cArrayList(this.f_selection, this.f_selected))))) THEN
+                            RETURN jgetf_gdLayerName(jgetf_gdObject__cGDGameLayer(jm_get_1__hI__cArrayList(this.f_selection, this.f_selected)))
+                        END
+                        GDInstructionOperands__u_collect_2__hTO(this, l_name, this.f_other)
+                        RETURN jif_N136478()
+                    END
+                    RETURN GDInstructionOperands__s_stringValue_1__hO(Double__s_valueOf_1__hD(GDInstructionOperands__u_number_1__hT(this, l_expression)))
+                END
+                EXIT
+            END
+        END
+        IF jm_containsKey_1__hT__cHashMap(jgetf_eventNumbers__cGDInstructionState(this.f_state), l_expression) THEN
+            RETURN GDInstructionOperands__s_stringValue_1__hO(jm_get_1__hT__cHashMap(jgetf_eventNumbers__cGDInstructionState(this.f_state), l_expression))
+        END
+        IF jm_containsKey_1__hT__cHashMap(this.f_arguments, l_expression) THEN
+            RETURN GDInstructionOperands__s_stringValue_1__hO(jm_get_1__hT__cHashMap(this.f_arguments, l_expression))
+        END
+        l_name := GDInstructionOperands__s_path_1__hT(l_expression)
+        l_separator := jm_indexOf_1__hC__cString(l_expression, 46)
+        IF ((((l_separator > 0) & (~jm_startsWith_1__hT__cString(l_expression, jr_str("this.")))) & (~jm_startsWith_1__hT__cString(l_expression, jr_str("globals.")))) & (~jm_startsWith_1__hT__cString(l_expression, jr_str("gameGlobals.")))) THEN
+            GDInstructionOperands__u_collect_2__hTO(this, jm_substring_2__hII__cString(l_expression, 0, l_separator), this.f_other)
+            IF (~jm_isEmpty_0__h__cArrayList(this.f_other)) THEN
+                l_data := jgetf_gdObject__cGDGameLayer(GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other))
+                l_property := jm_substring_1__hI__cString(l_expression, (l_separator + 1))
+                l_arrayStart := jm_indexOf_1__hC__cString(l_property, 91)
+                IF (((l_arrayStart > 0) & jm_endsWith_1__hT__cString(l_property, jr_str("]"))) & jm_has_2__hOT__cGDInstructionVariables(this.f_variables, l_data, jm_substring_2__hII__cString(l_property, 0, l_arrayStart))) THEN
+                    RETURN GDInstructionOperands__u_variableText_2__hOT(this, l_data, l_property)
+                END
+                IF jm_has_2__hOT__cGDInstructionVariables(this.f_variables, l_data, l_property) THEN
+                    RETURN GDInstructionOperands__u_variableText_2__hOT(this, l_data, l_property)
+                END
+            END
+        END
+        l_bracket := jm_indexOf_1__hC__cString(l_name, 91)
+        IF (((l_bracket > 0) & jm_endsWith_1__hT__cString(l_name, jr_str("]"))) & jm_has_2__hOT__cGDInstructionVariables(this.f_variables, GDInstructionOperands__u_owner_1__hT(this, l_name), jm_substring_2__hII__cString(l_name, 0, l_bracket))) THEN
+            RETURN GDInstructionOperands__u_variableText_2__hOT(this, GDInstructionOperands__u_owner_1__hT(this, l_name), l_name)
+        END
+        l_close := jm_indexOf_2__hTI__cString(l_name, jr_str("]."), (l_bracket + 1))
+        IF ((l_bracket > 0) & (l_close > l_bracket)) THEN
+            l_index := jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_name, (l_bracket + 1), l_close)))
+            l_field_j1 := jr_concat(jr_concat(jm_substring_2__hII__cString(l_name, 0, (l_bracket + 1)), jr_strI(l_index)), jm_substring_1__hI__cString(l_name, l_close))
+            IF jm_containsKey_1__hT__cHashMap(jgetf_structureStrings__cGDInstructionState(this.f_state), l_field_j1) THEN
+                RETURN jm_get_1__hT__cHashMap(jgetf_structureStrings__cGDInstructionState(this.f_state), l_field_j1)
+            END
+            l_childPath := GDInstructionOperands__u_structurePath_1__hT(this, l_field_j1)
+            l_childOwner := GDInstructionOperands__u_scope_1__hT(this, l_expression)
+            IF jm_has_2__hOT__cGDInstructionVariables(this.f_variables, l_childOwner, l_childPath) THEN
+                RETURN GDInstructionOperands__u_variableText_2__hOT(this, l_childOwner, l_childPath)
+            END
+        END
+        l_scope := GDInstructionOperands__u_scope_1__hT(this, l_expression)
+        IF jm_has_2__hOT__cGDInstructionVariables(this.f_variables, l_scope, l_name) THEN
+            RETURN GDInstructionOperands__u_variableText_2__hOT(this, l_scope, l_name)
+        END
+        l_field_j2 := jm_indexOf_1__hC__cString(l_expression, 46)
+        IF ((l_field_j2 > 0) & Character__s_isJavaIdentifierStart_1__hC(jm_charAt_1__hI__cString(l_expression, 0))) THEN
+            RETURN GDInstructionOperands__u_objectText_2__hTT(this, jm_substring_2__hII__cString(l_expression, 0, l_field_j2), jm_substring_1__hI__cString(l_expression, (l_field_j2 + 1)))
+        END
+        RETURN l_expression
+    RETURN NIL
+END m_text_1__pT_rT;
+(*jparams GDInstructionOperands__m_numericVariable_2__pOT_rD Object,String*)
+PROCEDURE (this: GDInstructionOperands) m_numericVariable_2__pOT_rD*(l_scope: Object; l_path: Object): LONGREAL;
+  VAR
+    l_value: Object
+    l_literal: Object
+  PROCEDURE jif_N139211(): LONGREAL;
+  BEGIN
+    IF jm_equals_1__hO(TRUE, l_value) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N139211;
+BEGIN
+        IF ((l_scope = this.f_scene) & jm_containsKey_1__hT__cHashMap(jgetf_sliderNumbers__cGDInstructionState(this.f_state), l_path)) THEN
+            RETURN jm_doubleValue_0__h__cNumber(jm_get_1__hT__cHashMap(jgetf_sliderNumbers__cGDInstructionState(this.f_state), l_path))
+        END
+        IF (~jm_has_2__hOT__cGDInstructionVariables(this.f_variables, l_scope, l_path)) THEN
+            RETURN 0.0D0
+        END
+        l_value := jm_get_2__hOT__cGDInstructionVariables(this.f_variables, l_scope, l_path)
+        IF jisa_Number(l_value) THEN
+            RETURN jm_doubleValue_0__h__cNumber((jcast_Number(l_value)))
+        END
+        IF jisa_Boolean(l_value) THEN
+            RETURN jr_d(jif_N139211())
+        END
+        l_literal := jm_trim_0__h__cString(jm_toString_0__h__cObject(l_value))
+        IF jm_isEmpty_0__h__cString(l_literal) THEN
+            RETURN 0.0D0
+        END
+        RETURN Double__s_parseDouble_1__hT(l_literal)
+    RETURN 0.0D0
+END m_numericVariable_2__pOT_rD;
+(*jparams GDInstructionOperands__m_behaviorValue_3__pOTT_rD GDGameLayer,String,String*)
+PROCEDURE (this: GDInstructionOperands) m_behaviorValue_3__pOTT_rD*(l_layer: Object; l_function: Object; l_argument: Object): LONGREAL;
+  VAR
+    l_method: Object
+    l_path_j1: Object
+    l_field_j1: Object
+  PROCEDURE jif_N139989(): LONGREAL;
+  BEGIN
+    IF jm_endsWith_1__hT__cString(l_method, jr_str("IntersectionX")) THEN RETURN jgetf_hitX__cGDFieldPath(l_path_j1) ELSE RETURN jgetf_hitY__cGDFieldPath(l_path_j1) END
+  END jif_N139989;
+BEGIN
+        l_method := jm_replace_2__hTT__cString(l_function, jr_str("::this.gdUtil."), jr_str("::"))
+        IF jm_contains_1__hT__cString(l_method, jr_str(".PlayingCard::")) THEN
+            RETURN GDInstructionOperands__s_cardNumber_2__hDT(GDInstructionOperands__u_cardId_2__hOT(this, l_layer, jr_str("PlayingCard")), jm_substring_1__hI__cString(l_method, (jm_lastIndexOf_1__hT__cString(l_method, jr_str("::")) + 2)))
+        END
+        IF jm_endsWith_1__hT__cString(l_method, jr_str("::AimingAngle")) THEN
+            RETURN jm_angle_0__h__cGDTurret(jm_turret_1__hT__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), jm_substring_2__hII__cString(l_method, (jm_indexOf_1__hC__cString(l_method, 46) + 1), jm_indexOf_1__hT__cString(l_method, jr_str("::")))))
+        END
+        IF (jm_endsWith_1__hT__cString(l_method, jr_str(".PathPainter::IntersectionX")) OR jm_endsWith_1__hT__cString(l_method, jr_str(".PathPainter::IntersectionY"))) THEN
+            IF jm_containsKey_1__hO__cWeakHashMap(jgetf_fieldPaths__cGDInstructionState(this.f_state), l_layer) THEN
+                l_path_j1 := jm_get_1__hO__cWeakHashMap(jgetf_fieldPaths__cGDInstructionState(this.f_state), l_layer)
+                RETURN jif_N139989()
+            END
+            l_field_j1 := jr_concat(jr_str("__behavior.PathPainter.MarchingSquare"), jm_substring_1__hI__cString(l_method, (jm_indexOf_1__hT__cString(l_method, jr_str("::")) + 2)))
+            IF jm_has_2__hOT__cGDInstructionVariables(this.f_variables, jgetf_gdObject__cGDGameLayer(l_layer), l_field_j1) THEN
+                RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, jgetf_gdObject__cGDGameLayer(l_layer), l_field_j1)
+            END
+        END
+        jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Unknown behavior expression "), l_function)))
+    RETURN 0.0D0
+END m_behaviorValue_3__pOTT_rD;
+(*jparams GDInstructionOperands__m_groupCenter_2__pTZ_rD String,_*)
+PROCEDURE (this: GDInstructionOperands) m_groupCenter_2__pTZ_rD*(l_group: Object; l_horizontal: BOOLEAN): LONGREAL;
+  VAR
+    l_layers: Object
+    l_min: LONGREAL
+    l_max: LONGREAL
+    l_layer: Object
+    jfi_N140568: INT32
+    jfit_N140568: Object
+  PROCEDURE jif_N140679(): Object;
+  BEGIN
+    IF l_horizontal THEN RETURN jr_str("BoundingBoxLeft") ELSE RETURN jr_str("BoundingBoxTop") END
+  END jif_N140679;
+  PROCEDURE jif_N140778(): Object;
+  BEGIN
+    IF l_horizontal THEN RETURN jr_str("BoundingBoxRight") ELSE RETURN jr_str("BoundingBoxBottom") END
+  END jif_N140778;
+  PROCEDURE jif_N140848(): LONGREAL;
+  BEGIN
+    IF (l_min <= l_max) THEN RETURN (((l_min + l_max)) * 0.5D0) ELSE RETURN 0 END
+  END jif_N140848;
+BEGIN
+        l_layers := ArrayList__new_0__h()
+        GDInstructionOperands__u_collect_2__hTO(this, jm_trim_0__h__cString(l_group), l_layers)
+        l_min := Double__sget_POSITIVE_INFINITY()
+        l_max := Double__sget_NEGATIVE_INFINITY()
+        jfit_N140568 := jm_iterator_0__h(l_layers)
+        jfi_N140568 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N140568) THEN EXIT END
+            LOOP
+                l_layer := jm_next_0__h__cIterator(jfit_N140568)
+            IF jm_isDestroyed_0__h__cGDGameLayer(l_layer) THEN
+                EXIT
+            END
+            l_min := Math__s_min_2__hDD(l_min, GDInstructionOperands__s_property_2__hOT(jgetf_gdObject__cGDGameLayer(l_layer), jif_N140679()))
+            l_max := Math__s_max_2__hDD(l_max, GDInstructionOperands__s_property_2__hOT(jgetf_gdObject__cGDGameLayer(l_layer), jif_N140778()))
+                EXIT
+            END
+        END
+        RETURN jif_N140848()
+    RETURN 0.0D0
+END m_groupCenter_2__pTZ_rD;
+(*jparams GDInstructionOperands__m_betweenPositions_2__pTZ_rD String,_*)
+PROCEDURE (this: GDInstructionOperands) m_betweenPositions_2__pTZ_rD*(l_coordinates: Object; l_distance: BOOLEAN): LONGREAL;
+  VAR
+    l_third: INT32
+    l_second: INT32
+    l_first: INT32
+    l_x1: LONGREAL
+    l_y1: LONGREAL
+    l_x2: LONGREAL
+    l_y2: LONGREAL
+BEGIN
+        l_third := GDInstructionOperands__s_operator_2__hTT(l_coordinates, jr_str(","))
+        l_second := GDInstructionOperands__s_operator_2__hTT(jm_substring_2__hII__cString(l_coordinates, 0, l_third), jr_str(","))
+        l_first := GDInstructionOperands__s_operator_2__hTT(jm_substring_2__hII__cString(l_coordinates, 0, l_second), jr_str(","))
+        l_x1 := GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_coordinates, 0, l_first))
+        l_y1 := GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_coordinates, (l_first + 1), l_second))
+        l_x2 := GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_coordinates, (l_second + 1), l_third))
+        l_y2 := GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_coordinates, (l_third + 1)))
+        IF l_distance THEN
+            RETURN Math__s_hypot_2__hDD((l_x2 - l_x1), (l_y2 - l_y1))
+        END
+        RETURN Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD((l_y2 - l_y1), (l_x2 - l_x1)))
+    RETURN 0.0D0
+END m_betweenPositions_2__pTZ_rD;
+(*jparams GDInstructionOperands__m_number_1__pT_rD String*)
+PROCEDURE (this: GDInstructionOperands) m_number_1__pT_rD*(l_value_j1: Object): LONGREAL;
+  VAR
+    l_expression: Object
+    l_notLiteral: Object
+    l_split: INT32
+    l_left: LONGREAL
+    l_right: LONGREAL
+    l_open: INT32
+    l_function: Object
+    l_arg: Object
+    l_separator: INT32
+    l_stickComma: INT32
+    l_lastComma: INT32
+    l_firstComma: INT32
+    l_searched: Object
+    l_axes: INT32
+    l_horizontal: BOOLEAN
+    l_min_j1: INT32
+    l_max_j1: INT32
+    l_item: Object
+    l_argument: Object
+    l_centerX: LONGREAL
+    l_mouseLayerX: Object
+    l_centerY: LONGREAL
+    l_mouseLayerY: Object
+    l_divider: INT32
+    l_lhs: LONGREAL
+    l_rhs: LONGREAL
+    l_weight: INT32
+    l_boundary: INT32
+    l_from: LONGREAL
+    l_last: INT32
+    l_first: INT32
+    l_idExpression: Object
+    l_touchSeparator: INT32
+    l_touchId: INT32
+    l_invalid: Object
+    l_moduloComma: INT32
+    l_divisor: LONGREAL
+    l_powerComma: INT32
+    l_pixelComma: INT32
+    l_px: INT32
+    l_py: INT32
+    l_roundSeparator: INT32
+    l_precision: LONGREAL
+    l_edgeSeparator: INT32
+    l_center: Object
+    l_splitAt: INT32
+    l_radians: LONGREAL
+    l_distance_j1: LONGREAL
+    l_stepSeparator: INT32
+    l_limitSeparator: INT32
+    l_noiseSeparator: INT32
+    l_noiseSecondComma: INT32
+    l_noiseFirstComma: INT32
+    l_generator: Object
+    l_numbers: JDoubleArray
+    l_end: INT32
+    l_start: INT32
+    l_index: INT32
+    l_floatComma: INT32
+    l_comma: INT32
+    l_angleSeparator: INT32
+    l_axis: Object
+    l_volumeChannel: Object
+    l_music: Object
+    l_sourceName: Object
+    l_items: Object
+    l_sought: LONGREAL
+    l_item_j1: Object
+    l_at: INT32
+    l_inventoryName: Object
+    l_itemName: Object
+    l_dot: INT32
+    l_name: Object
+    l_method: Object
+    l_layer: Object
+    l_behaviorSeparator: INT32
+    l_stat: Object
+    l_behavior: Object
+    l_property: Object
+    l_setting: Object
+    l_measurement: Object
+    l_jumpSeparator: INT32
+    l_fieldMethod: Object
+    l_normalSeparator: INT32
+    l_pointComma: INT32
+    l_center_j1: Object
+    l_angleSeparatorForPoint: INT32
+    l_distanceComma: INT32
+    l_target_j2: Object
+    l_point: Object
+    l_coordinate: INT32
+    l_scale: REAL
+    l_offset: INT32
+    l_dimension: INT32
+    l_arrayStart: INT32
+    l_arrayEnd: INT32
+    l_arrayName: Object
+    l_item_j2: INT32
+    l_key: Object
+    l_valueText: Object
+    l_owner_j1: Object
+    l_path: Object
+    l_bracket: INT32
+    l_fieldName: Object
+    l_array: Object
+    l_bracketStart: INT32
+    l_container: Object
+    l_parent: Object
+    l_field_j1: Object
+    l_values: Object
+    l_nested: INT32
+    l_row: INT32
+    l_col: INT32
+    l_rows: JObjArray
+    l_entry: Object
+    jfi_N145775: INT32
+    jfit_N145775: Object
+    jsw_N142383: INT32
+    jswcont_N142383: BOOLEAN
+    jsw_N143094: Object
+    jswcont_N143094: BOOLEAN
+    jsw_N162059: Object
+    jswcont_N162059: BOOLEAN
+    jres_N141997: JAny
+    jexc_N141997: Object
+    jtbrk_N141997: BOOLEAN
+    jtcont_N141997: BOOLEAN
+    jres_N149642: JAny
+    jexc_N149642: Object
+    jtbrk_N149642: BOOLEAN
+    jtcont_N149642: BOOLEAN
+    jret: BOOLEAN
+    jretv: LONGREAL
+  PROCEDURE jif_N145852(): INT32;
+  BEGIN
+    IF l_horizontal THEN RETURN jm_getXP_0__h__cGDGameLayer(l_item) ELSE RETURN jm_getYP_0__h__cGDGameLayer(l_item) END
+  END jif_N145852;
+  PROCEDURE jif_N145940(): INT32;
+  BEGIN
+    IF l_horizontal THEN RETURN jm_getX2_0__h__cGDGameLayer(l_item) ELSE RETURN jm_getY2_0__h__cGDGameLayer(l_item) END
+  END jif_N145940;
+  PROCEDURE jif_N146070(): INT32;
+  BEGIN
+    IF l_horizontal THEN RETURN (jm_cameraLeft_1__hT__cGDInstructionState(this.f_state, jr_str("")) + jr_idiv(jm_SceneWindowWidth_0__h__cGDUtil(this.f_util), 2)) ELSE RETURN (jm_cameraTop_1__hT__cGDInstructionState(this.f_state, jr_str("")) + jr_idiv(jm_SceneWindowHeight_0__h__cGDUtil(this.f_util), 2)) END
+  END jif_N146070;
+  PROCEDURE jif_N146367(): LONGREAL;
+  BEGIN
+    IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN RETURN 0 ELSE RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, jgetf_gdObject__cGDGameLayer(GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other)), jif_N146434()) END
+  END jif_N146367;
+  PROCEDURE jif_N146434(): Object;
+  BEGIN
+    IF jm_endsWith_1__hT__cString(l_function, jr_str("RoomID")) THEN RETURN jr_str("__DungeonGenerator.RoomID") ELSE RETURN jr_str("__DungeonGenerator.Neighbors") END
+  END jif_N146434;
+  PROCEDURE jif_N146565(): LONGREAL;
+  BEGIN
+    IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN RETURN 0 ELSE RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, jgetf_gdObject__cGDGameLayer(GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other)), GDInstructionOperands__sget_GRID_NEIGHBORS()) END
+  END jif_N146565;
+  PROCEDURE jif_N147168(): LONGREAL;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(l_argument) THEN RETURN 0.0D0 ELSE RETURN Double__s_parseDouble_1__hT(l_argument) END
+  END jif_N147168;
+  PROCEDURE jif_N148127(): LONGREAL;
+  BEGIN
+    IF jm_equals_1__hT__cString(jr_str("min"), l_function) THEN RETURN Math__s_min_2__hDD(l_lhs, l_rhs) ELSE RETURN Math__s_max_2__hDD(l_lhs, l_rhs) END
+  END jif_N148127;
+  PROCEDURE jif_N149965(): LONGREAL;
+  BEGIN
+    IF (l_divisor = jr_d(0.0D0)) THEN RETURN 0 ELSE RETURN jr_drem(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_moduloComma)), l_divisor) END
+  END jif_N149965;
+  PROCEDURE jif_N152425(): LONGREAL;
+  BEGIN
+    IF jm_startsWith_1__hT__cString(l_function, jr_str("X")) THEN RETURN Math__s_cos_1__hD(l_radians) ELSE RETURN Math__s_sin_1__hD(l_radians) END
+  END jif_N152425;
+  PROCEDURE jif_N155318(): LONGREAL;
+  BEGIN
+    IF jm_endsWith_1__hT__cString(l_function, jr_str("MovementX")) THEN RETURN jgetf_dx__cGDRelativePointer(jgetf_relativePointer__cGDInstructionState(this.f_state)) ELSE RETURN jgetf_dy__cGDRelativePointer(jgetf_relativePointer__cGDInstructionState(this.f_state)) END
+  END jif_N155318;
+  PROCEDURE jif_N156709(): Object;
+  BEGIN
+    IF jm_equals_1__hT__cString(jr_str("SoundChannelVolume"), l_function) THEN RETURN jgetf_soundChannels__cGDGlobals(this.f_game) ELSE RETURN jgetf_musicChannels__cGDGlobals(this.f_game) END
+  END jif_N156709;
+  PROCEDURE jif_N156836(): LONGREAL;
+  BEGIN
+    IF (l_volumeChannel = NIL) THEN RETURN 0 ELSE RETURN (jr_d(jr_d(jgetf_volume__cChannel(l_volumeChannel))) + jgetf_volumeFraction__cChannel(l_volumeChannel)) END
+  END jif_N156836;
+  PROCEDURE jif_N157021(): LONGREAL;
+  BEGIN
+    IF (l_music = NIL) THEN RETURN 0 ELSE RETURN (jr_d(jr_d(jm_getMediaTime_0__h__cPlayerComposite(jgetf_player__cChannel(l_music)))) / 1000000.0D0) END
+  END jif_N157021;
+  PROCEDURE jif_N159141(): Object;
+  BEGIN
+    IF jm_endsWith_1__hT__cString(l_function, jr_str("ItemCapacity")) THEN RETURN jr_str(".Capacity") ELSE RETURN jr_str(".Count") END
+  END jif_N159141;
+  PROCEDURE jif_N159372(): Object;
+  BEGIN
+    IF jm_contains_1__hT__cString(l_arg, jr_str("][")) THEN RETURN GDInstructionOperands__u_structurePath_1__hT(this, l_arg) ELSE RETURN GDInstructionOperands__s_path_1__hT(l_arg) END
+  END jif_N159372;
+  PROCEDURE jif_N169683(): INT32;
+  BEGIN
+    IF l_horizontal THEN RETURN 0 ELSE RETURN 1 END
+  END jif_N169683;
+  PROCEDURE jif_N169703(): INT32;
+  BEGIN
+    IF l_horizontal THEN RETURN this.f_pointOffsetX ELSE RETURN this.f_pointOffsetY END
+  END jif_N169703;
+  PROCEDURE jif_N169769(): REAL;
+  BEGIN
+    IF l_horizontal THEN RETURN jgetf_scaleX__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) ELSE RETURN jgetf_scaleY__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) END
+  END jif_N169769;
+  PROCEDURE jif_N169948(): INT32;
+  BEGIN
+    IF l_horizontal THEN RETURN jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) ELSE RETURN jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) END
+  END jif_N169948;
+  PROCEDURE jif_N170030(): INT32;
+  BEGIN
+    IF l_horizontal THEN RETURN jm_getXP_0__h__cGDGameLayer(l_layer) ELSE RETURN jm_getYP_0__h__cGDGameLayer(l_layer) END
+  END jif_N170030;
+  PROCEDURE jif_N170078(): INT32;
+  BEGIN
+    IF (l_scale < jr_d2f(jr_d(0.0S0))) THEN RETURN (l_dimension - l_offset) ELSE RETURN l_offset END
+  END jif_N170078;
+  PROCEDURE jif_N171023(): LONGREAL;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(l_valueText) THEN RETURN 0 ELSE RETURN Double__s_parseDouble_1__hT(l_valueText) END
+  END jif_N171023;
+  PROCEDURE jtry_N141997();
+  BEGIN
+            jretv := Double__s_parseDouble_1__hT(l_expression); jret := TRUE; RETURN
+  END jtry_N141997;
+  PROCEDURE jtry_N149642();
+  BEGIN
+                        jretv := Double__s_parseDouble_1__hO(GDInstructionOperands__u_text_1__hT(this, l_arg)); jret := TRUE; RETURN
+  END jtry_N149642;
+BEGIN
+        l_expression := GDInstructionOperands__s_term_1__hT(l_value_j1)
+        IF jm_isEmpty_0__h__cString(l_expression) THEN
+            RETURN 0.0D0
+        END
+        IF (jm_equals_1__hT__cString(l_expression, jr_str("gameTickTimeDelayHelper.startTime")) OR jm_equals_1__hT__cString(l_expression, jr_str("this.gameTickTimeDelayHelper.startTime"))) THEN
+            RETURN jr_d(jgetf_startTime__cGameTickTimeDelayHelper(jgetf_globalsGameTickTimeDelayHelper__cGDUtil(this.f_util)))
+        END
+        jtbrk_N141997 := FALSE; jtcont_N141997 := FALSE; jres_N141997 := NIL
+        PCALL(jres_N141997, jtry_N141997)
+        IF jres_N141997 # NIL THEN
+            jexc_N141997 := jr_excObj(jres_N141997)
+            IF jisa_NumberFormatException(jexc_N141997) THEN
+                l_notLiteral := jexc_N141997
+            ELSE
+                RAISE(jres_N141997)
+            END
+        END
+        IF jret THEN RETURN jretv END
+        l_split := GDInstructionOperands__s_operator_2__hTT(l_expression, jr_str("+-"))
+        IF (l_split < 0) THEN
+            l_split := GDInstructionOperands__s_operator_2__hTT(l_expression, jr_str("*/"))
+        END
+        IF (l_split > 0) THEN
+            l_left := GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_expression, 0, l_split))
+            l_right := GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_expression, (l_split + 1)))
+            jswcont_N142383 := FALSE
+            jsw_N142383 := jm_charAt_1__hI__cString(l_expression, l_split)
+            LOOP
+                IF FALSE THEN
+                ELSIF (jsw_N142383 = 43) THEN
+                    RETURN (l_left + l_right)
+                ELSIF (jsw_N142383 = 45) THEN
+                    RETURN (l_left - l_right)
+                ELSIF (jsw_N142383 = 42) THEN
+                    RETURN (l_left * l_right)
+                ELSE
+                    RETURN (l_left / l_right)
+                END
+                EXIT
+            END
+        END
+        IF jm_startsWith_1__hT__cString(l_expression, jr_str("-")) THEN
+            RETURN (-GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_expression, 1)))
+        END
+        l_open := jm_indexOf_1__hC__cString(l_expression, 40)
+        IF ((l_open >= 0) & jm_endsWith_1__hT__cString(l_expression, jr_str(")"))) THEN
+            l_function := jm_substring_2__hII__cString(l_expression, 0, l_open)
+            l_arg := jm_substring_2__hII__cString(l_expression, (l_open + 1), (jm_length_0__h__cString(l_expression) - 1))
+            IF jm_contains_1__hT__cString(l_function, jr_str(".Swipe::")) THEN
+                RETURN jm_measure_1__hT__cSwipe(jgetf_objectSwipe__cGDInstructionState(this.f_state), l_function)
+            END
+            IF jm_startsWith_1__hT__cString(l_function, jr_str("SwipeGesture::")) THEN
+                RETURN jm_value_2__hTJ__cSwipe(jgetf_swipe__cGDInstructionState(this.f_state), l_function, jm_sceneTime_0__h__cGDInstructionState(this.f_state))
+            END
+            jswcont_N143094 := FALSE
+            jsw_N143094 := l_function
+            LOOP
+                IF FALSE THEN
+                ELSIF (jsw_N143094 = jr_str("Gamepads::GamepadCount")) OR (jsw_N143094 = jr_str("Gamepads::this.gdUtil.GamepadCount")) THEN
+                    RETURN jr_d(jm_gamepadCount_0__h__cGDInstructionState(this.f_state))
+                ELSIF (jsw_N143094 = jr_str("SpriteMultitouchJoystick::StickAngle")) OR (jsw_N143094 = jr_str("SpriteMultitouchJoystick::this.gdUtil.StickAngle")) OR (jsw_N143094 = jr_str("SpriteMultitouchJoystick::StickForce")) OR (jsw_N143094 = jr_str("SpriteMultitouchJoystick::this.gdUtil.StickForce")) THEN
+                    IF TRUE THEN
+                        l_separator := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                        IF (l_separator < 0) THEN
+                            RETURN 0.0D0
+                        END
+                        RETURN jm_touchStick_3__hIOU__cGDInstructionState(this.f_state, jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_separator))), GDInstructionOperands__u_text_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_separator + 1))), jm_endsWith_1__hT__cString(l_function, jr_str("StickAngle")))
+                    END
+                ELSIF (jsw_N143094 = jr_str("Gamepads::StickAngle")) OR (jsw_N143094 = jr_str("Gamepads::this.gdUtil.StickAngle")) OR (jsw_N143094 = jr_str("Gamepads::StickForce")) OR (jsw_N143094 = jr_str("Gamepads::this.gdUtil.StickForce")) THEN
+                    IF TRUE THEN
+                        l_stickComma := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                        RETURN jm_stick_3__hIOU__cGDInstructionState(this.f_state, jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_stickComma))), GDInstructionOperands__u_text_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_stickComma + 1))), jm_endsWith_1__hT__cString(l_function, jr_str("StickAngle")))
+                    END
+                ELSIF (jsw_N143094 = jr_str("Gamepads::LastButtonID")) OR (jsw_N143094 = jr_str("Gamepads::this.gdUtil.LastButtonID")) THEN
+                    RETURN jr_d(jm_lastButtonId_1__hI__cGDInstructionState(this.f_state, jr_d2i(GDInstructionOperands__u_number_1__hT(this, l_arg))))
+                ELSIF (jsw_N143094 = jr_str("Gamepads::AxisValue")) OR (jsw_N143094 = jr_str("Gamepads::this.gdUtil.AxisValue")) THEN
+                    IF TRUE THEN
+                        l_lastComma := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                        l_firstComma := GDInstructionOperands__s_operator_2__hTT(jm_substring_2__hII__cString(l_arg, 0, l_lastComma), jr_str(","))
+                        RETURN jr_d(jm_axisValue_3__hIOO__cGDInstructionState(this.f_state, jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_firstComma))), GDInstructionOperands__u_text_1__hT(this, jm_substring_2__hII__cString(l_arg, (l_firstComma + 1), l_lastComma)), GDInstructionOperands__u_text_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_lastComma + 1)))))
+                    END
+                ELSIF (jsw_N143094 = jr_str("SettingsDialog::NumberValue")) OR (jsw_N143094 = jr_str("SettingsDialog::this.gdUtil.NumberValue")) THEN
+                    RETURN jm_number_1__hO__cValues(jgetf_dialogs__cGDInstructionState(this.f_state), GDInstructionOperands__u_text_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("StrFind")) THEN
+                    IF TRUE THEN
+                        l_separator := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                        IF (l_separator < 0) THEN
+                            RETURN jr_d((-1))
+                        END
+                        l_searched := GDInstructionOperands__u_text_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_separator))
+                        RETURN jr_d(jm_indexOf_1__hO__cString(l_searched, GDInstructionOperands__u_text_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_separator + 1)))))
+                    END
+                ELSIF (jsw_N143094 = jr_str("StrLength")) THEN
+                    RETURN jr_d(jm_length_0__h__cString(GDInstructionOperands__u_text_1__hT(this, l_arg)))
+                ELSIF (jsw_N143094 = jr_str("DistanceBetweenPositions")) THEN
+                    RETURN GDInstructionOperands__u_betweenPositions_2__hTZ(this, l_arg, TRUE)
+                ELSIF (jsw_N143094 = jr_str("DeviceSensors::OrientationAlpha")) OR (jsw_N143094 = jr_str("DeviceSensors::this.gdUtil.OrientationAlpha")) THEN
+                    RETURN jm_orientationAlpha_0__h__cGDInstructionState(this.f_state)
+                ELSIF (jsw_N143094 = jr_str("DeviceSensors::OrientationBeta")) OR (jsw_N143094 = jr_str("DeviceSensors::this.gdUtil.OrientationBeta")) THEN
+                    RETURN jm_orientationBeta_0__h__cGDInstructionState(this.f_state)
+                ELSIF (jsw_N143094 = jr_str("DeviceSensors::OrientationGamma")) OR (jsw_N143094 = jr_str("DeviceSensors::this.gdUtil.OrientationGamma")) THEN
+                    RETURN jm_orientationGamma_0__h__cGDInstructionState(this.f_state)
+                ELSIF (jsw_N143094 = jr_str("SaveState::TimeSinceLastSave")) OR (jsw_N143094 = jr_str("SaveState::this.gdUtil.TimeSinceLastSave")) THEN
+                    RETURN jm_elapsed_2__hZJ__cGDSceneSave(jgetf_saves__cGDInstructionState(this.f_state), TRUE, jm_sceneTime_0__h__cGDInstructionState(this.f_state))
+                ELSIF (jsw_N143094 = jr_str("SaveState::TimeSinceLastLoad")) OR (jsw_N143094 = jr_str("SaveState::this.gdUtil.TimeSinceLastLoad")) THEN
+                    RETURN jm_elapsed_2__hZJ__cGDSceneSave(jgetf_saves__cGDInstructionState(this.f_state), FALSE, jm_sceneTime_0__h__cGDInstructionState(this.f_state))
+                ELSIF (jsw_N143094 = jr_str("ToRad")) THEN
+                    RETURN Math__s_toRadians_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("ToDeg")) THEN
+                    RETURN Math__s_toDegrees_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("cos")) THEN
+                    RETURN Math__s_cos_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("sign")) THEN
+                    RETURN Math__s_signum_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("sin")) THEN
+                    RETURN Math__s_sin_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("atan2")) THEN
+                    l_axes := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    RETURN Math__s_atan2_2__hDD(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_axes)), GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_axes + 1))))
+                ELSIF (jsw_N143094 = jr_str("AngleBetweenPositions")) THEN
+                    RETURN GDInstructionOperands__u_betweenPositions_2__hTZ(this, l_arg, FALSE)
+                ELSIF (jsw_N143094 = jr_str("FindCenterOfObjects::CenterOfObjectsX")) OR (jsw_N143094 = jr_str("FindCenterOfObjects::this.gdUtil.CenterOfObjectsX")) OR (jsw_N143094 = jr_str("FindCenterOfObjects::CenterOfObjectsY")) OR (jsw_N143094 = jr_str("FindCenterOfObjects::this.gdUtil.CenterOfObjectsY")) THEN
+                    IF TRUE THEN
+                        GDInstructionOperands__u_collect_2__hTO(this, GDInstructionOperands__s_path_1__hT(l_arg), this.f_other)
+                        l_horizontal := jm_endsWith_1__hT__cString(l_function, jr_str("X"))
+                        l_min_j1 := Integer__sget_MAX_VALUE()
+                        l_max_j1 := Integer__sget_MIN_VALUE()
+                        jfit_N145775 := jm_iterator_0__h(this.f_other)
+                        jfi_N145775 := 0
+                        LOOP
+                            IF ~jm_hasNext_0__h__cIterator(jfit_N145775) THEN EXIT END
+                            l_item := jm_next_0__h__cIterator(jfit_N145775)
+                            IF (~jm_isDestroyed_0__h__cGDGameLayer(l_item)) THEN
+                                l_min_j1 := Math__s_min_2__hII(l_min_j1, jif_N145852())
+                                l_max_j1 := Math__s_max_2__hII(l_max_j1, jif_N145940())
+                            END
+                        END
+                        IF (l_max_j1 < l_min_j1) THEN
+                            RETURN jr_d((jif_N146070()))
+                        END
+                        RETURN (((jr_d(jr_d(l_max_j1)) + jr_d(l_min_j1))) / jr_d(2.0D0))
+                    END
+                ELSIF (jsw_N143094 = jr_str("DungeonGenerator::RoomID")) OR (jsw_N143094 = jr_str("DungeonGenerator::this.gdUtil.RoomID")) OR (jsw_N143094 = jr_str("DungeonGenerator::NeighborCount")) OR (jsw_N143094 = jr_str("DungeonGenerator::this.gdUtil.NeighborCount")) THEN
+                    GDInstructionOperands__u_collect_2__hTO(this, GDInstructionOperands__s_path_1__hT(l_arg), this.f_other)
+                    RETURN jif_N146367()
+                ELSIF (jsw_N143094 = jr_str("MinesweeperFunctions::NeighborCount")) OR (jsw_N143094 = jr_str("MinesweeperFunctions::this.gdUtil.NeighborCount")) THEN
+                    GDInstructionOperands__u_collect_2__hTO(this, GDInstructionOperands__s_path_1__hT(l_arg), this.f_other)
+                    RETURN jif_N146565()
+                ELSIF (jsw_N143094 = jr_str("Count")) THEN
+                    RETURN jr_d(GDInstructionOperands__u_countInstances_2__hTZ(this, GDInstructionOperands__s_path_1__hT(l_arg), TRUE))
+                ELSIF (jsw_N143094 = jr_str("")) OR (jsw_N143094 = jr_str("Variable")) OR (jsw_N143094 = jr_str("VariableNumber")) THEN
+                    IF (((jm_contains_1__hT__cString(l_arg, jr_str("][")) OR jm_contains_1__hT__cString(l_arg, jr_str("]."))) OR jm_contains_1__hT__cString(l_arg, jr_str(".VariableString("))) OR jm_contains_1__hT__cString(l_arg, jr_strx('[\"'))) THEN
+                        RETURN GDInstructionOperands__u_numericVariable_2__hOO(this, GDInstructionOperands__u_scope_1__hT(this, l_arg), GDInstructionOperands__u_structurePath_1__hT(this, l_arg))
+                    END
+                    RETURN GDInstructionOperands__u_number_1__hT(this, l_arg)
+                ELSIF (jsw_N143094 = jr_str("GlobalVariable")) THEN
+                    RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, this.f_game, GDInstructionOperands__s_path_1__hT(l_arg))
+                ELSIF (jsw_N143094 = jr_str("GetArgumentAsNumber")) THEN
+                    IF TRUE THEN
+                        l_argument := jm_trim_0__h__cString(jm_toString_0__h(jm_getOrDefault_2__hTI__cHashMap(this.f_arguments, GDInstructionOperands__s_unquote_1__hT(l_arg), 0)))
+                        RETURN jif_N147168()
+                    END
+                ELSIF (jsw_N143094 = jr_str("SceneWindowWidth")) OR (jsw_N143094 = jr_str("CameraWidth")) THEN
+                    RETURN jr_d(jm_SceneWindowWidth_0__h__cGDUtil(this.f_util))
+                ELSIF (jsw_N143094 = jr_str("ScreenHeight")) OR (jsw_N143094 = jr_str("SceneWindowHeight")) OR (jsw_N143094 = jr_str("CameraHeight")) THEN
+                    RETURN jr_d(jm_SceneWindowHeight_0__h__cGDUtil(this.f_util))
+                ELSIF (jsw_N143094 = jr_str("MouseX")) OR (jsw_N143094 = jr_str("CursorX")) THEN
+                    l_centerX := (jr_d(jr_d(jm_SceneWindowWidth_0__h__cGDUtil(this.f_util))) / 2.0D0)
+                    l_mouseLayerX := GDInstructionOperands__u_cameraLayer_1__hT(this, l_arg)
+                    RETURN ((jr_d(jr_d(jm_projectedOrigin_2__hTZ__cGDInstructionState(this.f_state, l_mouseLayerX, TRUE))) + l_centerX) + (((jr_d(jr_d(jm_MouseX_0__h__cGDUtil(this.f_util))) - l_centerX)) / jm_cameraZoom_1__hT__cGDInstructionState(this.f_state, l_mouseLayerX)))
+                ELSIF (jsw_N143094 = jr_str("MouseY")) OR (jsw_N143094 = jr_str("CursorY")) THEN
+                    l_centerY := (jr_d(jr_d(jm_SceneWindowHeight_0__h__cGDUtil(this.f_util))) / 2.0D0)
+                    l_mouseLayerY := GDInstructionOperands__u_cameraLayer_1__hT(this, l_arg)
+                    RETURN ((jr_d(jr_d(jm_projectedOrigin_2__hTZ__cGDInstructionState(this.f_state, l_mouseLayerY, FALSE))) + l_centerY) + (((jr_d(jr_d(jm_MouseY_0__h__cGDUtil(this.f_util))) - l_centerY)) / jm_cameraZoom_1__hT__cGDInstructionState(this.f_state, l_mouseLayerY)))
+                ELSIF (jsw_N143094 = jr_str("min")) OR (jsw_N143094 = jr_str("max")) THEN
+                    l_divider := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    l_lhs := GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_divider))
+                    l_rhs := GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_divider + 1)))
+                    RETURN jif_N148127()
+                ELSIF (jsw_N143094 = jr_str("lerp")) THEN
+                    l_weight := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    l_boundary := GDInstructionOperands__s_operator_2__hTT(jm_substring_2__hII__cString(l_arg, 0, l_weight), jr_str(","))
+                    l_from := GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_boundary))
+                    RETURN (l_from + (((GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, (l_boundary + 1), l_weight)) - l_from)) * GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_weight + 1)))))
+                ELSIF (jsw_N143094 = jr_str("clamp")) THEN
+                    l_last := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    l_first := GDInstructionOperands__s_operator_2__hTT(jm_substring_2__hII__cString(l_arg, 0, l_last), jr_str(","))
+                    RETURN Math__s_max_2__hDD(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, (l_first + 1), l_last)), Math__s_min_2__hDD(GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_last + 1))), GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_first))))
+                ELSIF (jsw_N143094 = jr_str("PinchGesture::CurrentCenterX")) OR (jsw_N143094 = jr_str("PinchGesture::this.gdUtil.CurrentCenterX")) THEN
+                    RETURN jm_pinchCenter_2__hZO__cGDInstructionState(this.f_state, TRUE, GDInstructionOperands__u_text_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("PinchGesture::CurrentCenterY")) OR (jsw_N143094 = jr_str("PinchGesture::this.gdUtil.CurrentCenterY")) THEN
+                    RETURN jm_pinchCenter_2__hZO__cGDInstructionState(this.f_state, FALSE, GDInstructionOperands__u_text_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("StartedTouchOrMouseCount")) OR (jsw_N143094 = jr_str("StartedTouchCount")) THEN
+                    RETURN jr_d(jm_startedTouches_0__h__cGDInstructionState(this.f_state))
+                ELSIF (jsw_N143094 = jr_str("StartedTouchOrMouseId")) OR (jsw_N143094 = jr_str("StartedTouchId")) THEN
+                    RETURN jr_d(jm_startedId_1__hI__cGDInstructionState(this.f_state, jr_d2i(GDInstructionOperands__u_number_1__hT(this, l_arg))))
+                ELSIF (jsw_N143094 = jr_str("TouchX")) OR (jsw_N143094 = jr_str("TouchY")) THEN
+                    l_idExpression := l_arg
+                    l_touchSeparator := GDInstructionOperands__s_operator_2__hTT(l_idExpression, jr_str(","))
+                    WHILE (l_touchSeparator >= 0) DO
+                        l_idExpression := jm_substring_2__hII__cString(l_idExpression, 0, l_touchSeparator)
+                        l_touchSeparator := GDInstructionOperands__s_operator_2__hTT(l_idExpression, jr_str(","))
+                    END
+                    l_touchId := jr_d2i(GDInstructionOperands__u_number_1__hT(this, l_idExpression))
+                    RETURN jr_d(jm_touchCoordinate_2__hIZ__cGDInstructionState(this.f_state, l_touchId, jm_equals_1__hT__cString(jr_str("TouchX"), l_function)))
+                ELSIF (jsw_N143094 = jr_str("ToNumber")) THEN
+                    jtbrk_N149642 := FALSE; jtcont_N149642 := FALSE; jres_N149642 := NIL
+                    PCALL(jres_N149642, jtry_N149642)
+                    IF jres_N149642 # NIL THEN
+                        jexc_N149642 := jr_excObj(jres_N149642)
+                        IF jisa_NumberFormatException(jexc_N149642) THEN
+                            l_invalid := jexc_N149642
+                        RETURN 0.0D0
+                        ELSE
+                            RAISE(jres_N149642)
+                        END
+                    END
+                    IF jret THEN RETURN jretv END
+                ELSIF (jsw_N143094 = jr_str("sqrt")) THEN
+                    RETURN Math__s_sqrt_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("mod")) THEN
+                    l_moduloComma := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    l_divisor := GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_moduloComma + 1)))
+                    RETURN jif_N149965()
+                ELSIF (jsw_N143094 = jr_str("pow")) THEN
+                    l_powerComma := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    RETURN Math__s_pow_2__hDD(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_powerComma)), GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_powerComma + 1))))
+                ELSIF (jsw_N143094 = jr_str("floor")) THEN
+                    RETURN Math__s_floor_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("ReadPixels::this.gdUtil.ReadPixelRed")) OR (jsw_N143094 = jr_str("ReadPixels::this.gdUtil.ReadPixelGreen")) OR (jsw_N143094 = jr_str("ReadPixels::this.gdUtil.ReadPixelBlue")) OR (jsw_N143094 = jr_str("ReadPixels::this.gdUtil.ReadPixelAlpha")) OR (jsw_N143094 = jr_str("ReadPixels::ReadPixelRed")) OR (jsw_N143094 = jr_str("ReadPixels::ReadPixelGreen")) OR (jsw_N143094 = jr_str("ReadPixels::ReadPixelBlue")) OR (jsw_N143094 = jr_str("ReadPixels::ReadPixelAlpha")) THEN
+                    l_pixelComma := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    l_px := jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_pixelComma)))
+                    l_py := jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_pixelComma + 1))))
+                    RETURN jm_channel_3__hTII__cGDInstructionState(this.f_state, l_function, l_px, l_py)
+                ELSIF (jsw_N143094 = jr_str("roundTo")) THEN
+                    l_roundSeparator := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    l_precision := Math__s_pow_2__hID(10, GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_roundSeparator + 1))))
+                    RETURN (Math__s_floor_1__hD(((GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_roundSeparator)) * l_precision) + 0.5D0)) / l_precision)
+                ELSIF (jsw_N143094 = jr_str("round")) THEN
+                    RETURN Math__s_floor_1__hD((GDInstructionOperands__u_number_1__hT(this, l_arg) + 0.5D0))
+                ELSIF (jsw_N143094 = jr_str("ceil")) THEN
+                    RETURN Math__s_ceil_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("ValuesOfMultipleObjects::AbsoluteCenterOfObjectsX")) OR (jsw_N143094 = jr_str("ValuesOfMultipleObjects::AbsoluteCenterOfObjectsY")) OR (jsw_N143094 = jr_str("ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsX")) OR (jsw_N143094 = jr_str("ValuesOfMultipleObjects::this.gdUtil.AbsoluteCenterOfObjectsY")) THEN
+                    RETURN GDInstructionOperands__u_groupCenter_2__hTU(this, l_arg, jm_endsWith_1__hT__cString(l_function, jr_str("X")))
+                ELSIF (jsw_N143094 = jr_str("PlayingCard::Value")) OR (jsw_N143094 = jr_str("PlayingCard::this.gdUtil.Value")) OR (jsw_N143094 = jr_str("PlayingCard::SuiteId")) OR (jsw_N143094 = jr_str("PlayingCard::this.gdUtil.SuiteId")) THEN
+                    RETURN GDInstructionOperands__s_cardNumber_2__hDT(GDInstructionOperands__u_number_1__hT(this, l_arg), jm_replace_2__hTT__cString(jm_substring_1__hI__cString(l_function, (jm_lastIndexOf_1__hT__cString(l_function, jr_str("::")) + 2)), jr_str("this.gdUtil."), jr_str("")))
+                ELSIF (jsw_N143094 = jr_str("PlayingCard::Count")) OR (jsw_N143094 = jr_str("PlayingCard::this.gdUtil.Count")) THEN
+                    RETURN jr_d((GDInstructionOperands__sget_RANKS_PER_SUIT() * GDInstructionOperands__sget_SUITS()))
+                ELSIF (jsw_N143094 = jr_str("RectangleMovement::DistanceToClosestEdge")) OR (jsw_N143094 = jr_str("RectangleMovement::this.gdUtil.DistanceToClosestEdge")) THEN
+                    IF TRUE THEN
+                        l_edgeSeparator := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                        IF (l_edgeSeparator < 0) THEN
+                            RETURN 0.0D0
+                        END
+                        GDInstructionOperands__u_rectangleObjects_1__hT(this, jm_trim_0__h__cString(jm_substring_2__hII__cString(l_arg, 0, l_edgeSeparator)))
+                        IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN
+                            RETURN 0.0D0
+                        END
+                        l_center := GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other)
+                        GDInstructionOperands__u_rectangleObjects_1__hT(this, jm_trim_0__h__cString(jm_substring_1__hI__cString(l_arg, (l_edgeSeparator + 1))))
+                        IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN
+                            RETURN 0.0D0
+                        END
+                        RETURN GDInstructionOperands__s_distanceToClosestEdge_2__hOO(l_center, GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other))
+                    END
+                ELSIF (jsw_N143094 = jr_str("PlayingCard::MaxValue")) OR (jsw_N143094 = jr_str("PlayingCard::this.gdUtil.MaxValue")) THEN
+                    RETURN jr_d((GDInstructionOperands__sget_RANKS_PER_SUIT() - 1))
+                ELSIF (jsw_N143094 = jr_str("CurvedMovement::PathEndX")) OR (jsw_N143094 = jr_str("CurvedMovement::PathEndY")) OR (jsw_N143094 = jr_str("CurvedMovement::this.gdUtil.PathEndX")) OR (jsw_N143094 = jr_str("CurvedMovement::this.gdUtil.PathEndY")) THEN
+                    RETURN jm_endpoint_2__hOU__cGDCurvePath(jgetf_curves__cGDInstructionState(this.f_state), GDInstructionOperands__u_text_1__hT(this, l_arg), jm_endsWith_1__hT__cString(l_function, jr_str("X")))
+                ELSIF (jsw_N143094 = jr_str("XFromAngleAndDistance")) OR (jsw_N143094 = jr_str("YFromAngleAndDistance")) THEN
+                    IF TRUE THEN
+                        l_splitAt := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                        IF (l_splitAt < 0) THEN
+                            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Expected angle and distance")))
+                        END
+                        l_radians := Math__s_toRadians_1__hD(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_splitAt)))
+                        l_distance_j1 := GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_splitAt + 1)))
+                        RETURN (l_distance_j1 * (jif_N152425()))
+                    END
+                ELSIF (jsw_N143094 = jr_str("Choose::RandomNumber")) OR (jsw_N143094 = jr_str("Choose::this.gdUtil.RandomNumber")) THEN
+                    RETURN GDInstructionOperands__s_parseChoice_1__hO(GDInstructionOperands__u_choose_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("RandomWithStep")) THEN
+                    l_stepSeparator := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    l_limitSeparator := GDInstructionOperands__s_operator_2__hTT(jm_substring_2__hII__cString(l_arg, 0, l_stepSeparator), jr_str(","))
+                    RETURN jm_RandomWithStep_3__hIII__cGDUtil(this.f_util, jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_limitSeparator))), jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, (l_limitSeparator + 1), l_stepSeparator))), jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_stepSeparator + 1)))))
+                ELSIF (jsw_N143094 = jr_str("Noise::Seed")) OR (jsw_N143094 = jr_str("Noise::this.gdUtil.Seed")) THEN
+                    RETURN jr_d(jm_seed_0__h__cGDNoise2D(jgetf_noise__cGDInstructionState(this.f_state)))
+                ELSIF (jsw_N143094 = jr_str("Noise::Simplex2")) OR (jsw_N143094 = jr_str("Noise::this.gdUtil.Simplex2")) THEN
+                    IF TRUE THEN
+                        l_noiseSeparator := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                        RETURN jm_noise2d_3__hTDD__cGDInstructionState(this.f_state, jr_str(""), GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_noiseSeparator)), GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_noiseSeparator + 1))))
+                    END
+                ELSIF (jsw_N143094 = jr_str("Noise::Noise2d")) OR (jsw_N143094 = jr_str("Noise::this.gdUtil.Noise2d")) THEN
+                    IF TRUE THEN
+                        l_noiseSecondComma := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                        l_noiseFirstComma := GDInstructionOperands__s_operator_2__hTT(jm_substring_2__hII__cString(l_arg, 0, l_noiseSecondComma), jr_str(","))
+                        l_generator := GDInstructionOperands__u_text_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_noiseFirstComma))
+                        RETURN jm_noise2d_3__hTDD__cGDInstructionState(this.f_state, l_generator, GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, (l_noiseFirstComma + 1), l_noiseSecondComma)), GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_noiseSecondComma + 1))))
+                    END
+                ELSIF (jsw_N143094 = jr_str("ExtendedMath::Map")) OR (jsw_N143094 = jr_str("ExtendedMath::this.gdUtil.Map")) THEN
+                    IF TRUE THEN
+                        l_numbers := jr_newDoubleArray(5)
+                        l_end := jm_length_0__h__cString(l_arg)
+                        l_index := 4
+                        WHILE (l_index >= 0) DO
+                            l_start := GDInstructionOperands__s_operator_2__hTT(jm_substring_2__hII__cString(l_arg, 0, l_end), jr_str(","))
+                            l_numbers.a[l_index] := GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, (l_start + 1), l_end))
+                            l_end := l_start
+                            l_index := l_index - 1
+                        END
+                        IF (l_numbers.a[2] = l_numbers.a[1]) THEN
+                            RETURN l_numbers.a[3]
+                        END
+                        RETURN (l_numbers.a[3] + ((((l_numbers.a[0] - l_numbers.a[1])) * ((l_numbers.a[4] - l_numbers.a[3]))) / ((l_numbers.a[2] - l_numbers.a[1]))))
+                    END
+                ELSIF (jsw_N143094 = jr_str("RandomFloat")) THEN
+                    RETURN jr_d(jm_RandomFloat_1__hD__cGDUtil(this.f_util, GDInstructionOperands__u_number_1__hT(this, l_arg)))
+                ELSIF (jsw_N143094 = jr_str("RandomFloatInRange")) THEN
+                    l_floatComma := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    RETURN jr_d(jm_RandomFloatInRange_2__hDD__cGDUtil(this.f_util, GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_floatComma)), GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_floatComma + 1)))))
+                ELSIF (jsw_N143094 = jr_str("RandomInRange")) THEN
+                    l_comma := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    RETURN jr_d(jm_RandomInRange_2__hII__cGDUtil(this.f_util, jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_comma))), jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_comma + 1))))))
+                ELSIF (jsw_N143094 = jr_str("Random")) THEN
+                    RETURN jm_Random_1__hI__cGDUtil(this.f_util, jr_d2i(GDInstructionOperands__u_number_1__hT(this, l_arg)))
+                ELSIF (jsw_N143094 = jr_str("DialogueTree::OptionsCount")) OR (jsw_N143094 = jr_str("DialogueTree::this.gdUtil.OptionsCount")) THEN
+                    RETURN jr_d(jm_optionCount_0__h__cGDDialogueTree(jgetf_dialogue__cGDInstructionState(this.f_state)))
+                ELSIF (jsw_N143094 = jr_str("AngleDifference")) THEN
+                    l_angleSeparator := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    RETURN Math__s_IEEEremainder_2__hDD((GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_angleSeparator)) - GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_angleSeparator + 1)))), 360.0D0)
+                ELSIF (jsw_N143094 = jr_str("exp")) THEN
+                    RETURN Math__s_exp_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("abs")) THEN
+                    RETURN Math__s_abs_1__hD(GDInstructionOperands__u_number_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("MousePointerLock::MovementX")) OR (jsw_N143094 = jr_str("MousePointerLock::this.gdUtil.MovementX")) OR (jsw_N143094 = jr_str("MousePointerLock::MovementY")) OR (jsw_N143094 = jr_str("MousePointerLock::this.gdUtil.MovementY")) THEN
+                    jm_hover_2__hII__cGDRelativePointer(jgetf_relativePointer__cGDInstructionState(this.f_state), jm_MouseX_0__h__cGDUtil(this.f_util), jm_MouseY_0__h__cGDUtil(this.f_util))
+                    RETURN jif_N155318()
+                ELSIF (jsw_N143094 = jr_str("MousePointerLock::TouchSpeedFactor")) OR (jsw_N143094 = jr_str("MousePointerLock::this.gdUtil.TouchSpeedFactor")) THEN
+                    RETURN jgetf_touchSpeed__cGDRelativePointer(jgetf_relativePointer__cGDInstructionState(this.f_state))
+                ELSIF (jsw_N143094 = jr_str("MousePointerLock::TouchX")) OR (jsw_N143094 = jr_str("MousePointerLock::this.gdUtil.TouchX")) OR (jsw_N143094 = jr_str("MousePointerLock::TouchY")) OR (jsw_N143094 = jr_str("MousePointerLock::this.gdUtil.TouchY")) THEN
+                    RETURN jr_d(jm_touchCoordinate_2__hIU__cGDInstructionState(this.f_state, jr_d2i(GDInstructionOperands__u_number_1__hT(this, l_arg)), jm_endsWith_1__hT__cString(l_function, jr_str("TouchX"))))
+                ELSIF (jsw_N143094 = jr_str("WithThreeJS::this.gdUtil.CameraAngle")) THEN
+                    l_axis := GDInstructionOperands__u_text_1__hT(this, l_arg)
+                    IF jm_equals_1__hT__cString(jr_str("X"), l_axis) THEN
+                        RETURN (-Math__s_IEEEremainder_2__hDI(jgetf_cameraPitch__cGDInstructionState(this.f_state), 360))
+                    END
+                    IF jm_equals_1__hT__cString(jr_str("Y"), l_axis) THEN
+                        RETURN Math__s_IEEEremainder_2__hDI(jgetf_cameraYaw__cGDInstructionState(this.f_state), 360)
+                    END
+                    jr_throw(UnsupportedOperationException__new_1__hT(jr_concat(jr_str("Camera axis "), l_axis)))
+                ELSIF (jsw_N143094 = jr_str("TimerElapsedTime")) THEN
+                    RETURN jm_timerSeconds_1__hO__cGDInstructionState(this.f_state, GDInstructionOperands__u_text_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("Raycaster3D::IntersectionX")) OR (jsw_N143094 = jr_str("Raycaster3D::this.gdUtil.IntersectionX")) THEN
+                    RETURN jgetf_intersectionX__cGDInstructionState(this.f_state)
+                ELSIF (jsw_N143094 = jr_str("Raycaster3D::IntersectionY")) OR (jsw_N143094 = jr_str("Raycaster3D::this.gdUtil.IntersectionY")) THEN
+                    RETURN jgetf_intersectionY__cGDInstructionState(this.f_state)
+                ELSIF (jsw_N143094 = jr_str("ColorConversion::Hue")) OR (jsw_N143094 = jr_str("ColorConversion::this.gdUtil.Hue")) THEN
+                    RETURN (jgetf_hue__cHsl(Hsl__new_1__hI(GDInstruction__s_tintColor_1__hO(GDInstructionOperands__u_text_1__hT(this, l_arg)))) * jr_d(360.0D0))
+                ELSIF (jsw_N143094 = jr_str("ColorConversion::Saturation")) OR (jsw_N143094 = jr_str("ColorConversion::this.gdUtil.Saturation")) THEN
+                    RETURN (jgetf_saturation__cHsl(Hsl__new_1__hI(GDInstruction__s_tintColor_1__hO(GDInstructionOperands__u_text_1__hT(this, l_arg)))) * jr_d(100.0D0))
+                ELSIF (jsw_N143094 = jr_str("ColorConversion::Lightness")) OR (jsw_N143094 = jr_str("ColorConversion::this.gdUtil.Lightness")) THEN
+                    RETURN (jgetf_lightness__cHsl(Hsl__new_1__hI(GDInstruction__s_tintColor_1__hO(GDInstructionOperands__u_text_1__hT(this, l_arg)))) * jr_d(100.0D0))
+                ELSIF (jsw_N143094 = jr_str("LinkTools::CostSum")) OR (jsw_N143094 = jr_str("LinkTools::this.gdUtil.CostSum")) THEN
+                    GDInstructionOperands__u_collect_2__hTO(this, jm_trim_0__h__cString(l_arg), this.f_other)
+                    IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN
+                        RETURN 0.0D0
+                    END
+                    RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, jgetf_gdObject__cGDGameLayer(GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other)), GDLinkedGrid__sget_DISTANCE())
+                ELSIF (jsw_N143094 = jr_str("FPS::FPS")) OR (jsw_N143094 = jr_str("FPS::PreciseFPS")) THEN
+                    RETURN jm_frameRate_0__h__cGDInstructionState(this.f_state)
+                ELSIF (jsw_N143094 = jr_str("TimeDelta")) THEN
+                    RETURN jm_TimeDelta_0__h__cGDUtil(this.f_util)
+                ELSIF (jsw_N143094 = jr_str("SoundChannelVolume")) OR (jsw_N143094 = jr_str("MusicChannelVolume")) THEN
+                    IF TRUE THEN
+                        l_volumeChannel := jm_get_1__hI((jif_N156709()), jr_d2i(GDInstructionOperands__u_number_1__hT(this, l_arg)))
+                        RETURN jif_N156836()
+                    END
+                ELSIF (jsw_N143094 = jr_str("MusicChannelPlayingOffset")) THEN
+                    l_music := jm_get_1__hI__cHashMap(jgetf_musicChannels__cGDGlobals(this.f_game), jr_d2i(GDInstructionOperands__u_number_1__hT(this, l_arg)))
+                    RETURN jif_N157021()
+                ELSIF (jsw_N143094 = jr_str("TimeFromStart")) THEN
+                    RETURN (jr_d(jr_d(jm_sceneTime_0__h__cGDInstructionState(this.f_state))) * 0.001D0)
+                ELSIF (jsw_N143094 = jr_str("TimeScale")) THEN
+                    RETURN jgetf_timeScale__cGDInstructionState(this.f_state)
+                ELSIF (jsw_N143094 = jr_str("LayerTimeScale")) THEN
+                    RETURN jm_doubleValue_0__h__cNumber(jm_getOrDefault_2__hOD__cHashMap(jgetf_layerTimeScale__cGDInstructionState(this.f_state), GDInstructionOperands__u_text_1__hT(this, l_arg), 1.0D0))
+                ELSIF (jsw_N143094 = jr_str("Time")) THEN
+                    RETURN jr_d(jm_Time_1__hO__cGDUtil(this.f_util, GDInstructionOperands__u_text_1__hT(this, l_arg)))
+                ELSIF (jsw_N143094 = jr_str("CameraZoom")) THEN
+                    RETURN jm_cameraZoom_1__hO__cGDInstructionState(this.f_state, GDInstructionOperands__u_cameraLayer_1__hT(this, l_arg))
+                ELSIF (jsw_N143094 = jr_str("CameraX")) OR (jsw_N143094 = jr_str("CameraCenterX")) THEN
+                    RETURN (jr_d(jr_d(jm_cameraLeft_1__hO__cGDInstructionState(this.f_state, GDInstructionOperands__u_cameraLayer_1__hT(this, l_arg)))) + (jr_d(jr_d(jm_SceneWindowWidth_0__h__cGDUtil(this.f_util))) / 2.0D0))
+                ELSIF (jsw_N143094 = jr_str("CameraY")) OR (jsw_N143094 = jr_str("CameraCenterY")) THEN
+                    RETURN (jr_d(jr_d(jm_cameraTop_1__hO__cGDInstructionState(this.f_state, GDInstructionOperands__u_cameraLayer_1__hT(this, l_arg)))) + (jr_d(jr_d(jm_SceneWindowHeight_0__h__cGDUtil(this.f_util))) / 2.0D0))
+                ELSIF (jsw_N143094 = jr_str("CameraRotation")) OR (jsw_N143094 = jr_str("VueRotation")) OR (jsw_N143094 = jr_str("CameraAngle")) THEN
+                    RETURN jm_doubleValue_0__h__cNumber(jm_getOrDefault_2__hOD__cHashMap(jgetf_cameraAngles__cGDInstructionState(this.f_state), GDInstructionOperands__u_cameraLayer_1__hT(this, l_arg), 0.0D0))
+                ELSIF (jsw_N143094 = jr_str("CameraBorderLeft")) THEN
+                    RETURN jr_d(jm_cameraLeft_1__hO__cGDInstructionState(this.f_state, GDInstructionOperands__u_cameraLayer_1__hT(this, l_arg)))
+                ELSIF (jsw_N143094 = jr_str("CameraBorderTop")) THEN
+                    RETURN jr_d(jm_cameraTop_1__hO__cGDInstructionState(this.f_state, GDInstructionOperands__u_cameraLayer_1__hT(this, l_arg)))
+                ELSIF (jsw_N143094 = jr_str("CameraBorderRight")) THEN
+                    RETURN jr_d((jm_cameraLeft_1__hO__cGDInstructionState(this.f_state, GDInstructionOperands__u_cameraLayer_1__hT(this, l_arg)) + jm_SceneWindowWidth_0__h__cGDUtil(this.f_util)))
+                ELSIF (jsw_N143094 = jr_str("CameraBorderBottom")) THEN
+                    RETURN jr_d((jm_cameraTop_1__hO__cGDInstructionState(this.f_state, GDInstructionOperands__u_cameraLayer_1__hT(this, l_arg)) + jm_SceneWindowHeight_0__h__cGDUtil(this.f_util)))
+                ELSIF (jsw_N143094 = jr_str("ArrayTools::IndexOf")) OR (jsw_N143094 = jr_str("ArrayTools::this.gdUtil.IndexOf")) THEN
+                    l_splitAt := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    IF (l_splitAt < 0) THEN
+                        RETURN jr_d((-1))
+                    END
+                    l_sourceName := GDInstructionOperands__s_path_1__hT(jm_trim_0__h__cString(jm_substring_2__hII__cString(l_arg, 0, l_splitAt)))
+                    l_items := jm_get_2__hOT__cGDInstructionVariables(this.f_variables, GDInstructionOperands__u_scope_1__hT(this, l_sourceName), l_sourceName)
+                    IF (~jm_isArray_0__h(jr_classOf(l_items))) THEN
+                        RETURN jr_d((-1))
+                    END
+                    l_sought := GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_splitAt + 1)))
+                    l_at := 0
+                    WHILE (l_at < Array__s_getLength_1__hO(l_items)) DO
+                        l_item_j1 := Array__s_get_2__hOI(l_items, l_at)
+                        IF (jisa_Number(l_item_j1) & (jm_doubleValue_0__h__cNumber((jcast_Number(l_item_j1))) = l_sought)) THEN
+                            RETURN jr_d(l_at)
+                        END
+                        l_at := l_at + 1
+                    END
+                    RETURN jr_d((-1))
+                ELSIF (jsw_N143094 = jr_str("Inventory::Count")) OR (jsw_N143094 = jr_str("Inventories::ItemCount")) OR (jsw_N143094 = jr_str("Inventories::this.gdUtil.ItemCount")) OR (jsw_N143094 = jr_str("Inventories::ItemCapacity")) OR (jsw_N143094 = jr_str("Inventories::this.gdUtil.ItemCapacity")) THEN
+                    l_separator := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                    IF (l_separator < 0) THEN
+                        RETURN 0.0D0
+                    END
+                    l_inventoryName := GDInstructionOperands__u_text_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_separator))
+                    l_itemName := GDInstructionOperands__u_text_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_separator + 1)))
+                    IF jm_isEmpty_0__h__cString(l_itemName) THEN
+                        RETURN 0.0D0
+                    END
+                    RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, this.f_scene, jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Inventories."), l_inventoryName), jr_str(".")), l_itemName), (jif_N159141())))
+                ELSIF (jsw_N143094 = jr_str("SceneInstancesCount")) THEN
+                    RETURN jr_d(GDInstructionOperands__u_countInstances_2__hTZ(this, GDInstructionOperands__s_path_1__hT(l_arg), FALSE))
+                ELSIF (jsw_N143094 = jr_str("PickedInstancesCount")) THEN
+                    RETURN jr_d(GDInstructionOperands__u_countInstances_2__hTZ(this, GDInstructionOperands__s_path_1__hT(l_arg), TRUE))
+                ELSIF (jsw_N143094 = jr_str("VariableChildCount")) THEN
+                    RETURN jr_d(jm_count_2__hOO__cGDInstructionVariables(this.f_variables, GDInstructionOperands__u_scope_1__hT(this, l_arg), jif_N159372()))
+                ELSIF (jsw_N143094 = jr_str("GlobalVariableChildCount")) THEN
+                    RETURN jr_d(jm_count_2__hOT__cGDInstructionVariables(this.f_variables, this.f_game, GDInstructionOperands__s_path_1__hT(l_arg)))
+                ELSE
+                    l_dot := jm_indexOf_1__hC__cString(l_function, 46)
+                    IF (l_dot > 0) THEN
+                        l_name := jm_substring_2__hII__cString(l_function, 0, l_dot)
+                        l_method := jm_substring_1__hI__cString(l_function, (l_dot + 1))
+                        
+                        IF ((this.f_selected < jm_size_0__h__cArrayList(this.f_selection)) & jm_equals_1__hU__cString(l_name, jgetf_name(jgetf_gdObject__cGDGameLayer(jm_get_1__hI__cArrayList(this.f_selection, this.f_selected))))) THEN
+                            l_layer := jm_get_1__hI__cArrayList(this.f_selection, this.f_selected)
+                        ELSE
+                            GDInstructionOperands__u_collect_2__hTO(this, l_name, this.f_other)
+                            IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN
+                                RETURN 0.0D0
+                            END
+                            l_layer := GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other)
+                        END
+                        l_behaviorSeparator := jm_indexOf_1__hT__cString(l_method, jr_str("::"))
+                        IF (jgetf_dialogueBox__cGDGameLayer(l_layer) # GDDialogueBox__sget_EMPTY()) THEN
+                            IF jm_equals_1__hT__cString(l_method, jr_str("LineCount")) THEN
+                                RETURN jr_d(jm_lineCount_0__h__cGDDialogueBox(jgetf_dialogueBox__cGDGameLayer(l_layer)))
+                            END
+                            IF jm_equals_1__hT__cString(l_method, jr_str("CurrentLineIndex")) THEN
+                                RETURN jr_d(jm_lineIndex_0__h__cGDDialogueBox(jgetf_dialogueBox__cGDGameLayer(l_layer)))
+                            END
+                        END
+                        IF ((jgetf_weaponHud__cGDGameLayer(l_layer) # GDWeaponHud__sget_EMPTY()) & jm_equals_1__hT__cString(l_method, jr_str("ActiveSlot"))) THEN
+                            RETURN jm_selected_0__h__cGDWeaponHud(jgetf_weaponHud__cGDGameLayer(l_layer))
+                        END
+                        IF jm_startsWith_1__hT__cString(l_method, jr_str("FireBullet::")) THEN
+                            l_stat := GDInstructionOperands__s_term_1__hT(jm_substring_1__hI__cString(l_method, jm_length_0__h__cString(jr_str("FireBullet::"))))
+                            IF jm_equals_1__hT__cString(l_stat, jr_str("ReloadTimeLeft")) THEN
+                                RETURN Math__s_max_2__hID(0, (GDInstructionOperands__u_numericVariable_2__hOT(this, jgetf_gdObject__cGDGameLayer(l_layer), jr_str("__behavior.FireBullet.ReloadDuration")) - jm_readObjectTimer_2__hOT__cGDInstructionState(this.f_state, l_layer, jr_str("__FireBullet.ReloadingTimer"))))
+                            END
+                            IF (((jm_equals_1__hT__cString(l_stat, jr_str("ShotsPerReload")) OR jm_equals_1__hT__cString(l_stat, jr_str("ShotsBeforeNextReload"))) OR jm_equals_1__hT__cString(l_stat, jr_str("AmmoQuantity"))) OR jm_equals_1__hT__cString(l_stat, jr_str("ReloadDuration"))) THEN
+                                RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, jgetf_gdObject__cGDGameLayer(l_layer), jr_concat(jr_str("__behavior.FireBullet."), l_stat))
+                            END
+                        END
+                        IF (jgetf_upgradePicker__cGDGameLayer(l_layer) # GDUpgradePicker__sget_EMPTY()) THEN
+                            IF (jm_equals_1__hT__cString(l_method, jr_str("RerollCount")) OR jm_equals_1__hT__cString(l_method, jr_str("this.gdUtil.RerollCount"))) THEN
+                                RETURN jr_d(jgetf_rerolls__cGDUpgradePicker(jgetf_upgradePicker__cGDGameLayer(l_layer)))
+                            END
+                            IF (jm_equals_1__hT__cString(l_method, jr_str("CardCount")) OR jm_equals_1__hT__cString(l_method, jr_str("this.gdUtil.CardCount"))) THEN
+                                RETURN jr_d(jm_count_0__h__cGDUpgradePicker(jgetf_upgradePicker__cGDGameLayer(l_layer)))
+                            END
+                        END
+                        IF jm_startsWith_1__hT__cString(l_method, jr_str("PlayingCard::")) THEN
+                            RETURN GDInstructionOperands__u_behaviorValue_3__hOTT(this, l_layer, l_function, l_arg)
+                        END
+                        IF (((l_behaviorSeparator > 0) & jm_endsWith_1__hT__cString(l_method, jr_str("Id"))) & jm_isEmpty_0__h__cString(l_arg)) THEN
+                            l_behavior := jm_substring_2__hII__cString(l_method, 0, (l_behaviorSeparator + 2))
+                            l_property := GDInstructionOperands__s_term_1__hT(jm_substring_1__hI__cString(l_method, (l_behaviorSeparator + 2)))
+                            RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, jgetf_gdObject__cGDGameLayer(l_layer), jr_concat(l_behavior, l_property))
+                        END
+                        IF (jm_equals_1__hT__cString(l_method, jr_str("TweenBehavior::Progress")) OR jm_equals_1__hT__cString(l_method, jr_str("TweenBehavior::this.gdUtil.Progress"))) THEN
+                            RETURN jm_progress_3__hOOJ__cGDPositionTweens(jgetf_tweens__cGDInstructionState(this.f_state), l_layer, GDInstructionOperands__u_text_1__hT(this, l_arg), jm_sceneTime_0__h__cGDInstructionState(this.f_state))
+                        END
+                        IF ((jm_equals_1__hT__cString(jr_str("JoystickAngle"), l_method) OR jm_equals_1__hT__cString(jr_str("JoystickForce"), l_method)) OR jm_equals_1__hT__cString(jr_str("StickAngle"), l_method)) THEN
+                            RETURN jm_joystick_2__hOZ__cGDInstructionState(this.f_state, l_layer, (~jm_equals_1__hT__cString(jr_str("JoystickForce"), l_method)))
+                        END
+                        IF (jm_equals_1__hT__cString(jr_str("StickForce"), l_method) & jisa_SoftJoystickInterface(jgetf_gdObject__cGDGameLayer(l_layer))) THEN
+                            RETURN jm_joystick_2__hOZ__cGDInstructionState(this.f_state, l_layer, FALSE)
+                        END
+                        IF (jm_equals_1__hT__cString(l_method, jr_str("PlatformerObject::MaxSpeed")) OR jm_equals_1__hT__cString(l_method, jr_str("PlatformerObject::this.gdUtil.MaxSpeed"))) THEN
+                            RETURN jm_maximumSpeed_1__hO__cGDPlatformMotion(jgetf_platforms__cGDInstructionState(this.f_state), l_layer)
+                        END
+                        IF jm_startsWith_1__hT__cString(l_method, jr_str("PlatformerObject::")) THEN
+                            l_setting := jm_replace_2__hTT__cString(jm_substring_1__hI__cString(l_method, (l_behaviorSeparator + 2)), jr_str("this.gdUtil."), jr_str(""))
+                            jswcont_N162059 := FALSE
+                            jsw_N162059 := l_setting
+                            LOOP
+                                IF FALSE THEN
+                                ELSIF (jsw_N162059 = jr_str("Gravity")) THEN
+                                    RETURN jm_gravity_1__hO__cGDPlatformMotion(jgetf_platforms__cGDInstructionState(this.f_state), l_layer)
+                                ELSIF (jsw_N162059 = jr_str("MaxFallingSpeed")) THEN
+                                    RETURN jm_maxFall_1__hO__cGDPlatformMotion(jgetf_platforms__cGDInstructionState(this.f_state), l_layer)
+                                ELSIF (jsw_N162059 = jr_str("JumpSustainTime")) THEN
+                                    RETURN jm_sustain_1__hO__cGDPlatformMotion(jgetf_platforms__cGDInstructionState(this.f_state), l_layer)
+                                ELSIF (jsw_N162059 = jr_str("JumpSpeed")) THEN
+                                    RETURN jm_jumpSpeed_1__hO__cGDPlatformMotion(jgetf_platforms__cGDInstructionState(this.f_state), l_layer)
+                                END
+                                EXIT
+                            END
+                        END
+                        IF jm_startsWith_1__hT__cString(l_method, jr_str("PlatformerEvaluator::")) THEN
+                            l_measurement := jm_replace_2__hTT__cString(jm_substring_1__hI__cString(l_method, (l_behaviorSeparator + 2)), jr_str("this.gdUtil."), jr_str(""))
+                            l_jumpSeparator := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                            IF (jm_equals_1__hT__cString(l_measurement, jr_str("JumpPeakY")) OR jm_equals_1__hT__cString(l_measurement, jr_str("JumpPeakTime"))) THEN
+                                RETURN jm_evaluateJump_4__hOTID__cGDPlatformMotion(jgetf_platforms__cGDInstructionState(this.f_state), l_layer, l_measurement, 0, GDInstructionOperands__u_number_1__hT(this, l_arg))
+                            END
+                            IF ((l_jumpSeparator >= 0) & (((jm_equals_1__hT__cString(l_measurement, jr_str("JumpY")) OR jm_equals_1__hT__cString(l_measurement, jr_str("JumpUpTime"))) OR jm_equals_1__hT__cString(l_measurement, jr_str("JumpDownTime"))))) THEN
+                                RETURN jm_evaluateJump_4__hOTDD__cGDPlatformMotion(jgetf_platforms__cGDInstructionState(this.f_state), l_layer, l_measurement, GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_jumpSeparator)), GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_jumpSeparator + 1))))
+                            END
+                        END
+                        IF (jm_endsWith_1__hT__cString(l_method, jr_str("::CurrentSpeed")) OR jm_endsWith_1__hT__cString(l_method, jr_str("::this.gdUtil.CurrentSpeed"))) THEN
+                            RETURN jm_horizontalSpeed_1__hO__cGDPlatformMotion(jgetf_platforms__cGDInstructionState(this.f_state), l_layer)
+                        END
+                        IF (jm_startsWith_1__hT__cString(l_method, jr_str("Physics2::")) OR jm_startsWith_1__hT__cString(l_method, jr_str("Physics2Behavior::"))) THEN
+                            l_property := jm_replace_2__hTT__cString(jm_substring_1__hI__cString(l_method, (jm_indexOf_1__hT__cString(l_method, jr_str("::")) + 2)), jr_str("this.gdUtil."), jr_str(""))
+                            IF jm_equals_1__hT__cString(l_property, jr_str("TimeScale")) THEN
+                                RETURN jm_timeScale_0__h__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state))
+                            END
+                            IF (jm_contains_1__hT__cString(l_property, jr_str("Joint")) & (~jm_equals_1__hT__cString(l_property, jr_str("JointReactionForce")))) THEN
+                                RETURN jm_jointValue_2__hTI__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state), l_property, jr_d2i(GDInstructionOperands__u_number_1__hT(this, l_arg)))
+                            END
+                            IF jm_equals_1__hT__cString(l_property, jr_str("Mass")) THEN
+                                RETURN jm_mass_1__hO__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state), l_layer)
+                            END
+                            IF jm_equals_1__hT__cString(l_property, jr_str("MassCenterX")) THEN
+                                RETURN jm_massCenter_2__hOZ__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state), l_layer, TRUE)
+                            END
+                            IF jm_equals_1__hT__cString(l_property, jr_str("MassCenterY")) THEN
+                                RETURN jm_massCenter_2__hOZ__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state), l_layer, FALSE)
+                            END
+                            IF jm_equals_1__hT__cString(l_property, jr_str("LinearVelocityAngle")) THEN
+                                IF (~jm_ready_0__h__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state))) THEN
+                                    RETURN 0.0D0
+                                END
+                                RETURN Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD(jm_velocity_2__hOZ__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state), l_layer, FALSE), jm_velocity_2__hOZ__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state), l_layer, TRUE)))
+                            END
+                            IF (jm_equals_1__hT__cString(l_property, jr_str("LinearVelocity")) OR jm_equals_1__hT__cString(l_property, jr_str("LinearVelocityLength"))) THEN
+                                IF (~jm_ready_0__h__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state))) THEN
+                                    RETURN 0.0D0
+                                END
+                                RETURN Math__s_hypot_2__hDD(jm_velocity_2__hOZ__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state), l_layer, TRUE), jm_velocity_2__hOZ__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state), l_layer, FALSE))
+                            END
+                            IF (jm_equals_1__hT__cString(l_property, jr_str("LinearVelocityX")) OR jm_equals_1__hT__cString(l_property, jr_str("LinearVelocityY"))) THEN
+                                IF jm_ready_0__h__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state)) THEN
+                                    RETURN jm_velocity_2__hOU__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state), l_layer, jm_endsWith_1__hT__cString(l_property, jr_str("X")))
+                                END
+                            END
+                        END
+                        IF (jm_endsWith_1__hT__cString(l_method, jr_str("::JointReactionForce")) OR jm_endsWith_1__hT__cString(l_method, jr_str("::this.gdUtil.JointReactionForce"))) THEN
+                            RETURN jm_reactionForce_1__hI__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state), jr_d2i(GDInstructionOperands__u_number_1__hT(this, l_arg)))
+                        END
+                        IF jm_startsWith_1__hT__cString(l_method, jr_str("RectangleMovement::")) THEN
+                            RETURN jm_value_1__hT__cGDRectanglePath(jgetf_rectanglePath__cGDGameLayer(l_layer), jm_replace_2__hTT__cString(jm_substring_1__hI__cString(l_method, (jm_lastIndexOf_1__hC__cString(l_method, 58) + 1)), jr_str("this.gdUtil."), jr_str("")))
+                        END
+                        IF (jm_startsWith_1__hT__cString(l_method, jr_str("SpeedPathMovement::")) & jm_endsWith_1__hT__cString(l_method, jr_str("MovementAngle"))) THEN
+                            RETURN jm_angle_1__hO__cGDCurvePath(jgetf_curves__cGDInstructionState(this.f_state), l_layer)
+                        END
+                        IF (jm_startsWith_1__hT__cString(l_method, jr_str("SpeedPathMovement::")) & jm_endsWith_1__hT__cString(l_method, jr_str("Speed"))) THEN
+                            RETURN jm_speed_1__hO__cGDCurvePath(jgetf_curves__cGDInstructionState(this.f_state), l_layer)
+                        END
+                        IF (jm_equals_1__hT__cString(jr_str("TopDownMovement::Angle"), l_method) OR jm_equals_1__hT__cString(jr_str("TopDownMovement::this.gdUtil.Angle"), l_method)) THEN
+                            RETURN jm_angle_1__hO__cGDTopDownMotion(jgetf_topDown__cGDInstructionState(this.f_state), l_layer)
+                        END
+                        IF (jm_equals_1__hT__cString(l_method, jr_str("Territory::Completion")) OR jm_equals_1__hT__cString(l_method, jr_str("Territory::this.gdUtil.Completion"))) THEN
+                            RETURN jr_d(jm_completion_0__h__cGDMarchingField(jgetf_field__cGDGameLayer(l_layer)))
+                        END
+                        IF jm_startsWith_1__hT__cString(l_method, jr_str("MarchingSquaresBehavior::")) THEN
+                            l_fieldMethod := GDInstructionOperands__s_term_1__hT(jm_substring_1__hI__cString(l_method, (jm_indexOf_1__hT__cString(l_method, jr_str("::")) + 2)))
+                            IF jm_equals_1__hT__cString(jr_str("CellWidth"), l_fieldMethod) THEN
+                                RETURN jm_cellWidth_0__h__cGDMarchingField(jgetf_field__cGDGameLayer(l_layer))
+                            END
+                            IF jm_equals_1__hT__cString(jr_str("CellHeight"), l_fieldMethod) THEN
+                                RETURN jm_cellHeight_0__h__cGDMarchingField(jgetf_field__cGDGameLayer(l_layer))
+                            END
+                            IF jm_equals_1__hT__cString(jr_str("ContourThreshold"), l_fieldMethod) THEN
+                                RETURN jm_threshold_0__h__cGDMarchingField(jgetf_field__cGDGameLayer(l_layer))
+                            END
+                            IF jm_equals_1__hT__cString(jr_str("DimensionX"), l_fieldMethod) THEN
+                                RETURN jr_d(jm_columns_0__h__cGDMarchingField(jgetf_field__cGDGameLayer(l_layer)))
+                            END
+                            IF jm_equals_1__hT__cString(jr_str("DimensionY"), l_fieldMethod) THEN
+                                RETURN jr_d(jm_rows_0__h__cGDMarchingField(jgetf_field__cGDGameLayer(l_layer)))
+                            END
+                            IF (jm_equals_1__hT__cString(jr_str("AreaLeft"), l_fieldMethod) OR jm_equals_1__hT__cString(jr_str("AreaTop"), l_fieldMethod)) THEN
+                                RETURN 0.0D0
+                            END
+                            IF jm_equals_1__hT__cString(jr_str("AreaRight"), l_fieldMethod) THEN
+                                RETURN jr_d(jm_width_0__h__cGDMarchingField(jgetf_field__cGDGameLayer(l_layer)))
+                            END
+                            IF jm_equals_1__hT__cString(jr_str("AreaBottom"), l_fieldMethod) THEN
+                                RETURN jr_d(jm_height_0__h__cGDMarchingField(jgetf_field__cGDGameLayer(l_layer)))
+                            END
+                            IF ((jm_equals_1__hT__cString(jr_str("NormalX"), l_fieldMethod) OR jm_equals_1__hT__cString(jr_str("NormalY"), l_fieldMethod)) OR jm_equals_1__hT__cString(jr_str("NormalZ"), l_fieldMethod)) THEN
+                                l_normalSeparator := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                                RETURN jm_normal_3__hDDI__cGDMarchingField(jgetf_field__cGDGameLayer(l_layer), GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_normalSeparator)), GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_normalSeparator + 1))), (jm_charAt_1__hI__cString(l_fieldMethod, 6) - 88))
+                            END
+                            IF jm_equals_1__hT__cString(jr_str("FieldValue"), l_fieldMethod) THEN
+                                l_pointComma := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                                RETURN jm_valueAt_2__hDD__cGDMarchingField(jgetf_field__cGDGameLayer(l_layer), GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_pointComma)), GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_pointComma + 1))))
+                            END
+                        END
+                        IF ((jm_contains_1__hT__cString(l_method, jr_str("::")) & (~jm_startsWith_1__hT__cString(l_method, jr_str("DraggableSliderControl::")))) & (~jm_startsWith_1__hT__cString(l_method, jr_str("Physics2::this.gdUtil.LinearVelocity")))) THEN
+                            RETURN GDInstructionOperands__u_behaviorValue_3__hOTT(this, l_layer, l_function, l_arg)
+                        END
+                        IF (jm_equals_1__hT__cString(l_method, jr_str("Charges")) OR jm_equals_1__hT__cString(l_method, jr_str("this.gdUtil.Charges"))) THEN
+                            RETURN jr_d(jm_charges_1__hO__cGDAbilityBar(jgetf_abilities__cGDGameLayer(l_layer), GDInstructionOperands__u_text_1__hT(this, l_arg)))
+                        END
+                        IF jm_equals_1__hT__cString(l_method, jr_str("ForceLength")) THEN
+                            RETURN jm_speed_1__hO__cGDEventForces(jgetf_eventForces__cGDInstructionState(this.f_state), l_layer)
+                        END
+                        IF (jm_equals_1__hT__cString(l_method, jr_str("ForceX")) OR jm_equals_1__hT__cString(l_method, jr_str("ForceY"))) THEN
+                            RETURN jm_component_3__hOZJ__cGDEventForces(jgetf_eventForces__cGDInstructionState(this.f_state), l_layer, jm_equals_1__hT__cString(l_method, jr_str("ForceX")), jm_frameIndex_0__h__cGDInstructionState(this.f_state))
+                        END
+                        IF jm_equals_1__hT__cString(l_method, jr_str("ForceAngle")) THEN
+                            RETURN jm_angle_1__hO__cGDEventForces(jgetf_eventForces__cGDInstructionState(this.f_state), l_layer)
+                        END
+                        IF jm_equals_1__hT__cString(l_method, jr_str("ObjectTimerElapsedTime")) THEN
+                            RETURN jm_readObjectTimer_2__hOO__cGDInstructionState(this.f_state, l_layer, GDInstructionOperands__u_text_1__hT(this, l_arg))
+                        END
+                        IF jm_equals_1__hT__cString(l_method, jr_str("AngleToObject")) THEN
+                            GDInstructionOperands__u_collect_2__hTO(this, jm_trim_0__h__cString(l_arg), this.f_other)
+                            IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN
+                                RETURN 0.0D0
+                            END
+                            l_center_j1 := jgetf_gdObject__cGDGameLayer(GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other))
+                            RETURN Math__s_toDegrees_1__hD(Math__s_atan2_2__hII((jm_CenterY_0__h__cGDObject(l_center_j1) - jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))), (jm_CenterX_0__h__cGDObject(l_center_j1) - jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))))
+                        END
+                        IF jm_equals_1__hT__cString(l_method, jr_str("AngleToPosition")) THEN
+                            l_angleSeparatorForPoint := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                            RETURN Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD((GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_angleSeparatorForPoint + 1))) - jr_d(jr_d(jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))), (GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_angleSeparatorForPoint)) - jr_d(jr_d(jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))))))
+                        END
+                        IF jm_equals_1__hT__cString(l_method, jr_str("VariableChildCount")) THEN
+                            RETURN jr_d(jm_count_2__hOT__cGDInstructionVariables(this.f_variables, jgetf_gdObject__cGDGameLayer(l_layer), GDInstructionOperands__s_path_1__hT(l_arg)))
+                        END
+                        IF jm_equals_1__hT__cString(l_method, jr_str("Sprite")) THEN
+                            RETURN jm_getFrame_0__h__cIndexedAnimation(jm_getIndexedAnimationInterface_0__h__cGDGameLayer(l_layer))
+                        END
+                        IF jm_equals_1__hT__cString(l_method, jr_str("XOffset")) THEN
+                            RETURN jgetf_textureOffsetX__cGDGameLayer(l_layer)
+                        END
+                        IF jm_equals_1__hT__cString(l_method, jr_str("YOffset")) THEN
+                            RETURN jgetf_textureOffsetY__cGDGameLayer(l_layer)
+                        END
+                        IF jm_equals_1__hT__cString(l_method, jr_str("ClaimedReward")) THEN
+                            RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, jgetf_gdObject__cGDGameLayer(l_layer), jr_str("ClaimedAmount"))
+                        END
+                        IF jm_equals_1__hT__cString(l_method, jr_str("ActiveSlot")) THEN
+                            RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, jgetf_gdObject__cGDGameLayer(l_layer), jr_str("ActiveSlotNum"))
+                        END
+                        IF jm_equals_1__hT__cString(l_method, jr_str("Variable")) THEN
+                            RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, jgetf_gdObject__cGDGameLayer(l_layer), l_arg)
+                        END
+                        IF jm_equals_1__hT__cString(jr_str("Physics2::this.gdUtil.LinearVelocityX"), l_method) THEN
+                            RETURN jr_d(jm_isMovingX_0__h__cGDGameLayer(l_layer))
+                        END
+                        IF jm_equals_1__hT__cString(jr_str("Physics2::this.gdUtil.LinearVelocityY"), l_method) THEN
+                            RETURN jr_d(jm_isMovingY_0__h__cGDGameLayer(l_layer))
+                        END
+                        IF jm_equals_1__hT__cString(jr_str("DistanceToPosition"), l_method) THEN
+                            l_distanceComma := GDInstructionOperands__s_operator_2__hTT(l_arg, jr_str(","))
+                            RETURN Math__s_hypot_2__hDD((GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_arg, 0, l_distanceComma)) - jr_d(jr_d(jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))), (GDInstructionOperands__u_number_1__hT(this, jm_substring_1__hI__cString(l_arg, (l_distanceComma + 1))) - jr_d(jr_d(jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))))
+                        END
+                        IF jm_equals_1__hT__cString(jr_str("Distance"), l_method) THEN
+                            GDInstructionOperands__u_collect_2__hTO(this, l_arg, this.f_other)
+                            IF jm_isEmpty_0__h__cArrayList(this.f_other) THEN
+                                RETURN 0.0D0
+                            END
+                            l_target_j2 := jgetf_gdObject__cGDGameLayer(jm_get_1__hI__cArrayList(this.f_other, 0))
+                            RETURN Math__s_hypot_2__hII((jm_CenterX_0__h__cGDObject(l_target_j2) - jm_CenterX_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))), (jm_CenterY_0__h__cGDObject(l_target_j2) - jm_CenterY_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))
+                        END
+                        IF jm_equals_1__hT__cString(jr_str("ChosenLevel"), l_method) THEN
+                            RETURN jr_d(jgetf_chosen__cGDLevelSelector(jgetf_selector__cGDGameLayer(l_layer)))
+                        END
+                        IF jm_equals_1__hT__cString(jr_str("ItemLevel"), l_method) THEN
+                            RETURN jr_d(jm_level_1__hO__cGDShopDialog(jgetf_shop__cGDGameLayer(l_layer), GDInstructionOperands__u_text_1__hT(this, l_arg)))
+                        END
+                        IF jm_equals_1__hT__cString(jr_str("Money"), l_method) THEN
+                            RETURN jr_d(jm_money_1__hO__cGDShopDialog(jgetf_shop__cGDGameLayer(l_layer), GDInstructionOperands__u_text_1__hT(this, l_arg)))
+                        END
+                        IF (jm_equals_1__hT__cString(jr_str("Scale::Value"), l_method) OR jm_equals_1__hT__cString(jr_str("Scale::this.gdUtil.Value"), l_method)) THEN
+                            RETURN jgetf_scaleX__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))
+                        END
+                        IF (jm_equals_1__hT__cString(jr_str("Value"), l_method) OR jm_equals_1__hT__cString(jr_str("this.gdUtil.Value"), l_method)) THEN
+                            RETURN jm_get_1__hO__cGDPanelControls(jgetf_panelControls__cGDInstructionState(this.f_state), l_layer)
+                        END
+                        IF (jm_equals_1__hT__cString(jr_str("DraggableSliderControl::this.gdUtil.Value"), l_method) OR jm_equals_1__hT__cString(jr_str("DraggableSliderControl::Value"), l_method)) THEN
+                            RETURN jm_doubleValue_0__h__cNumber(jm_getOrDefault_2__hOD__cWeakHashMap(jgetf_sliderValues__cGDInstructionState(this.f_state), l_layer, 0.0D0))
+                        END
+                        IF ((((jm_equals_1__hT__cString(jr_str("PointX"), l_method) OR jm_equals_1__hT__cString(jr_str("PointY"), l_method))) & jm_hasPhysics_0__h__cGDInstructionState(this.f_state)) & jm_hasAnchor_2__hOT__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state), l_layer, GDInstructionOperands__s_path_1__hT(GDInstructionOperands__s_unquote_1__hT(l_arg)))) THEN
+                            RETURN jm_anchorValue_3__hOTZ__cGDPhysicsWorld(jm_physics_0__h__cGDInstructionState(this.f_state), l_layer, GDInstructionOperands__s_path_1__hT(GDInstructionOperands__s_unquote_1__hT(l_arg)), jm_equals_1__hT__cString(jr_str("PointX"), l_method))
+                        END
+                        IF (jm_equals_1__hT__cString(jr_str("PointX"), l_method) OR jm_equals_1__hT__cString(jr_str("PointY"), l_method)) THEN
+                            l_horizontal := jm_equals_1__hT__cString(jr_str("PointX"), l_method)
+                            l_point := GDInstructionOperands__s_path_1__hT(GDInstructionOperands__s_unquote_1__hT(l_arg))
+                            IF (jm_hasOffsetOrigin_2__hOT__cGDInstructionState(this.f_state, jgetf_gdObject__cGDGameLayer(l_layer), l_point) & (~jm_usesLayerBounds_1__hO__cGDPlatformMotion(jgetf_platforms__cGDInstructionState(this.f_state), l_layer))) THEN
+                                RETURN jr_d(jm_spriteWorldPoint_3__hOTZ__cGDInstructionState(this.f_state, jgetf_gdObject__cGDGameLayer(l_layer), l_point, l_horizontal))
+                            END
+                            l_coordinate := jm_pointOffset_4__hOTII__cGDInstructionState(this.f_state, l_layer, l_point, jif_N169683(), jif_N169703())
+                            l_scale := jif_N169769()
+                            l_offset := Math__s_round_1__hF((Math__s_abs_1__hF(l_scale) * jr_d2f(jr_d(l_coordinate))))
+                            l_dimension := jif_N169948()
+                            RETURN jr_d(((jif_N170030()) + (jif_N170078())))
+                        END
+                        RETURN GDInstructionOperands__u_expressionProperty_2__hOT(this, jgetf_gdObject__cGDGameLayer(l_layer), l_method)
+                    END
+                END
+                EXIT
+            END
+            jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Unsupported numeric expression "), l_expression)))
+        END
+        IF jm_containsKey_1__hT__cHashMap(this.f_arguments, l_expression) THEN
+            RETURN Double__s_parseDouble_1__hT(jm_toString_0__h__cObject(jm_get_1__hT__cHashMap(this.f_arguments, l_expression)))
+        END
+        IF jm_containsKey_1__hT__cHashMap(jgetf_eventNumbers__cGDInstructionState(this.f_state), l_expression) THEN
+            RETURN jm_doubleValue_0__h__cNumber(jm_get_1__hT__cHashMap(jgetf_eventNumbers__cGDInstructionState(this.f_state), l_expression))
+        END
+        l_arrayStart := jm_indexOf_1__hC__cString(l_expression, 91)
+        l_arrayEnd := jm_indexOf_2__hTI__cString(l_expression, jr_str("]."), (l_arrayStart + 1))
+        IF (((l_arrayStart > 0) & (l_arrayEnd > l_arrayStart)) & (~jm_isEmpty_0__h__cHashMap(jgetf_structureStrings__cGDInstructionState(this.f_state)))) THEN
+            l_arrayName := GDInstructionOperands__s_path_1__hT(jm_substring_2__hII__cString(l_expression, 0, l_arrayStart))
+            l_item_j2 := jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_expression, (l_arrayStart + 1), l_arrayEnd)))
+            l_key := jr_concat(jr_concat(jr_concat(l_arrayName, jr_strC(91)), jr_strI(l_item_j2)), jm_substring_1__hI__cString(l_expression, l_arrayEnd))
+            IF jm_containsKey_1__hT__cHashMap(jgetf_structureStrings__cGDInstructionState(this.f_state), l_key) THEN
+                l_valueText := jm_get_1__hT__cHashMap(jgetf_structureStrings__cGDInstructionState(this.f_state), l_key)
+                RETURN jif_N171023()
+            END
+        END
+        l_dot := jm_indexOf_1__hC__cString(l_expression, 46)
+        IF ((l_dot > 0) & (~jm_startsWith_1__hT__cString(l_expression, jr_str("this.")))) THEN
+            GDInstructionOperands__u_collect_2__hTO(this, jm_substring_2__hII__cString(l_expression, 0, l_dot), this.f_other)
+            IF (~jm_isEmpty_0__h__cArrayList(this.f_other)) THEN
+                l_owner_j1 := jgetf_gdObject__cGDGameLayer(GDInstructionOperands__u_sourceLayer_1__hO(this, this.f_other))
+                l_path := jm_substring_1__hI__cString(l_expression, (l_dot + 1))
+                l_bracket := jm_indexOf_1__hC__cString(l_path, 91)
+                IF ((l_bracket > 0) & jm_endsWith_1__hT__cString(l_path, jr_str("]"))) THEN
+                    l_fieldName := jm_substring_2__hII__cString(l_path, 0, l_bracket)
+                    IF (~jm_has_2__hOT__cGDInstructionVariables(this.f_variables, l_owner_j1, l_fieldName)) THEN
+                        RETURN 0.0D0
+                    END
+                    l_array := jm_get_2__hOT__cGDInstructionVariables(this.f_variables, l_owner_j1, l_fieldName)
+                    l_index := jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_path, (l_bracket + 1), (jm_length_0__h__cString(l_path) - 1))))
+                    IF (((~jm_isArray_0__h(jr_classOf(l_array))) OR (l_index < 0)) OR (l_index >= Array__s_getLength_1__hO(l_array))) THEN
+                        RETURN 0.0D0
+                    END
+                    RETURN Double__s_parseDouble_1__hT(jm_toString_0__h(Array__s_get_2__hOI(l_array, l_index)))
+                END
+                RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, l_owner_j1, l_path)
+            END
+        END
+        l_bracketStart := jm_indexOf_1__hC__cString(l_expression, 91)
+        IF ((l_bracketStart > 0) & jm_endsWith_1__hT__cString(l_expression, jr_str("]"))) THEN
+            l_container := jm_substring_2__hII__cString(l_expression, 0, l_bracketStart)
+            l_parent := GDInstructionOperands__u_scope_1__hT(this, l_container)
+            l_field_j1 := GDInstructionOperands__s_path_1__hT(l_container)
+            IF (~jm_has_2__hOT__cGDInstructionVariables(this.f_variables, l_parent, l_field_j1)) THEN
+                RETURN 0.0D0
+            END
+            l_values := jm_get_2__hOT__cGDInstructionVariables(this.f_variables, l_parent, l_field_j1)
+            IF ((~jm_isArray_0__h(jr_classOf(l_values))) & jm_contains_1__hT__cString(jm_substring_1__hI__cString(l_expression, l_bracketStart), jr_str("."))) THEN
+                RETURN GDInstructionOperands__u_numericVariable_2__hOO(this, l_parent, GDInstructionOperands__u_structurePath_1__hT(this, l_expression))
+            END
+            l_nested := jm_indexOf_2__hTI__cString(l_expression, jr_str("]["), (l_bracketStart + 1))
+            IF ((l_nested > 0) & jr_isArray(l_values)) THEN
+                l_row := jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_expression, (l_bracketStart + 1), l_nested)))
+                l_col := jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_expression, (l_nested + 2), (jm_length_0__h__cString(l_expression) - 1))))
+                l_rows := jr_toObjArray(l_values)
+                IF ((((l_row < 0) OR (l_row >= jr_alen(l_rows))) OR (l_col < 0)) OR (l_col >= jr_alen(jr_toObjArray(l_rows.a[l_row])))) THEN
+                    RETURN 0.0D0
+                END
+                RETURN Double__s_parseDouble_1__hT(l_rows.a[l_row](JObjArray).a[l_col])
+            END
+            l_index := jr_d2i(GDInstructionOperands__u_number_1__hT(this, jm_substring_2__hII__cString(l_expression, (l_bracketStart + 1), (jm_length_0__h__cString(l_expression) - 1))))
+            IF (((~jm_isArray_0__h(jr_classOf(l_values))) OR (l_index < 0)) OR (l_index >= Array__s_getLength_1__hO(l_values))) THEN
+                RETURN 0.0D0
+            END
+            l_entry := Array__s_get_2__hOI(l_values, l_index)
+            IF (l_entry = NIL) THEN
+                RETURN 0.0D0
+            END
+            IF jisa_Number(l_entry) THEN
+                RETURN jm_doubleValue_0__h__cNumber((jcast_Number(l_entry)))
+            END
+            RETURN Double__s_parseDouble_1__hT(jm_toString_0__h__cObject(l_entry))
+        END
+        RETURN GDInstructionOperands__u_numericVariable_2__hOT(this, GDInstructionOperands__u_scope_1__hT(this, l_expression), GDInstructionOperands__s_path_1__hT(l_expression))
+    RETURN 0.0D0
+END m_number_1__pT_rD;
+
+(*jclass PositionFilter extends Object*)
+(*jouter PositionFilter GDInstructionOperands static*)
+TYPE
+  PositionFilter* = POINTER TO RECORD (Object)
+    f_target*: Object
+    f_horizontal*: BOOLEAN
+    f_op*: Object
+    f_threshold*: Object
+    f_inverted*: BOOLEAN
+  END
+VAR
+  PositionFilter__sinit: BOOLEAN
+PROCEDURE PositionFilter__clinit*();
+BEGIN
+    IF PositionFilter__sinit THEN RETURN END
+    PositionFilter__sinit := TRUE
+    Object__clinit()
+END PositionFilter__clinit;
+PROCEDURE PositionFilter__initFields*(this: PositionFilter);
+BEGIN
+END PositionFilter__initFields;
+PROCEDURE PositionFilter__init_5__pTZTTZ*(this: PositionFilter; l_target: Object; l_horizontal: BOOLEAN; l_op: Object; l_threshold: Object; l_inverted: BOOLEAN);
+BEGIN
+    Object__init_0__h(this)
+    PositionFilter__initFields(this)
+            this.f_target := l_target
+            this.f_horizontal := l_horizontal
+            this.f_op := l_op
+            this.f_threshold := l_threshold
+            this.f_inverted := l_inverted
+END PositionFilter__init_5__pTZTTZ;
+PROCEDURE PositionFilter__new_5__pTZTTZ*(l_target: Object; l_horizontal: BOOLEAN; l_op: Object; l_threshold: Object; l_inverted: BOOLEAN): Object;
+  VAR this: PositionFilter
+BEGIN
+    PositionFilter__clinit()
+    NEW(this)
+    PositionFilter__init_5__pTZTTZ(this, l_target, l_horizontal, l_op, l_threshold, l_inverted)
+    RETURN this
+END PositionFilter__new_5__pTZTTZ;
+

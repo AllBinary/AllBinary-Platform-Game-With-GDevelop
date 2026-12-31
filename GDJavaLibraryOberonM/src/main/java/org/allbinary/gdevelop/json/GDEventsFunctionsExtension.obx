@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDEventsFunctionsExtension extends Object*)
+TYPE
+  GDEventsFunctionsExtension* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDEventsFunctionsExtension__sinit: BOOLEAN
+PROCEDURE GDEventsFunctionsExtension__clinit*();
+BEGIN
+    IF GDEventsFunctionsExtension__sinit THEN RETURN END
+    GDEventsFunctionsExtension__sinit := TRUE
+    Object__clinit()
+END GDEventsFunctionsExtension__clinit;
+PROCEDURE GDEventsFunctionsExtension__initFields*(this: GDEventsFunctionsExtension);
+BEGIN
+END GDEventsFunctionsExtension__initFields;
+PROCEDURE GDEventsFunctionsExtension__init_0__p*(this: GDEventsFunctionsExtension);
+BEGIN
+    Object__init_0__h(this)
+    GDEventsFunctionsExtension__initFields(this)
+END GDEventsFunctionsExtension__init_0__p;
+PROCEDURE GDEventsFunctionsExtension__new_0__p*(): Object;
+  VAR this: GDEventsFunctionsExtension
+BEGIN
+    GDEventsFunctionsExtension__clinit()
+    NEW(this)
+    GDEventsFunctionsExtension__init_0__p(this)
+    RETURN this
+END GDEventsFunctionsExtension__new_0__p;
+

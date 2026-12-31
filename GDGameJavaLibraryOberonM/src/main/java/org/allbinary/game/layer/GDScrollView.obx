@@ -1,0 +1,187 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDScrollView extends Object*)
+TYPE
+  GDScrollView* = POINTER TO RECORD (Object)
+    f_width*: INT32
+    f_height*: INT32
+    f_track*: INT32
+    f_thumb*: INT32
+    f_stride*: INT32
+    f_limit*: INT32
+    f_pixels*: JIntArray
+    f_view*: JIntArray
+    f_pointer*: INT32
+    f_start*: INT32
+    f_initial*: INT32
+    f_thumbDrag*: BOOLEAN
+    f_page*: BOOLEAN
+    f_offset*: INT32
+  END
+VAR
+  GDScrollView__sinit: BOOLEAN
+  GDScrollView__sv_EMPTY*: Object
+PROCEDURE GDScrollView__sget_EMPTY*(): Object; BEGIN GDScrollView__clinit(); RETURN GDScrollView__sv_EMPTY END GDScrollView__sget_EMPTY;
+PROCEDURE GDScrollView__sset_EMPTY*(v: Object): Object; BEGIN GDScrollView__clinit(); GDScrollView__sv_EMPTY := v; RETURN v END GDScrollView__sset_EMPTY;
+PROCEDURE GDScrollView__clinit*();
+BEGIN
+    IF GDScrollView__sinit THEN RETURN END
+    GDScrollView__sinit := TRUE
+    Object__clinit()
+    GDScrollView__sv_EMPTY := GDScrollView__new_0__h()
+END GDScrollView__clinit;
+PROCEDURE GDScrollView__initFields*(this: GDScrollView);
+BEGIN
+    this.f_pixels := jr_newIntArray(0)
+    this.f_view := jr_newIntArray(0)
+    this.f_pointer := (-1)
+END GDScrollView__initFields;
+PROCEDURE GDScrollView__init_0__p*(this: GDScrollView);
+BEGIN
+    Object__init_0__h(this)
+    GDScrollView__initFields(this)
+END GDScrollView__init_0__p;
+PROCEDURE GDScrollView__new_0__p*(): Object;
+  VAR this: GDScrollView
+BEGIN
+    GDScrollView__clinit()
+    NEW(this)
+    GDScrollView__init_0__p(this)
+    RETURN this
+END GDScrollView__new_0__p;
+PROCEDURE GDScrollView__init_5__pTIIII*(this: GDScrollView; l_asset: Object; l_width: INT32; l_height: INT32; l_track: INT32; l_thumb: INT32);
+  VAR
+    l_atlas: Object
+BEGIN
+    Object__init_0__h(this)
+    GDScrollView__initFields(this)
+        l_atlas := GDWorldImage__s_load_1__hT(l_asset)
+        this.f_width := l_width
+        this.f_height := l_height
+        this.f_track := l_track
+        this.f_thumb := l_thumb
+        this.f_stride := jm_getWidth_0__h__cImage(l_atlas)
+        this.f_limit := (jm_getHeight_0__h__cImage(l_atlas) - l_height)
+        IF (((this.f_limit < 0) OR (this.f_stride < (l_width + l_track))) OR (l_thumb > l_height)) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(l_asset))
+        END
+        this.f_pixels := jr_newIntArray((this.f_stride * jm_getHeight_0__h__cImage(l_atlas)))
+        this.f_view := jr_newIntArray((l_width * l_height))
+        jm_getRGB_7__hAIIIIIII__cImage(l_atlas, this.f_pixels, 0, this.f_stride, 0, 0, this.f_stride, jm_getHeight_0__h__cImage(l_atlas))
+END GDScrollView__init_5__pTIIII;
+PROCEDURE GDScrollView__new_5__pTIIII*(l_asset: Object; l_width: INT32; l_height: INT32; l_track: INT32; l_thumb: INT32): Object;
+  VAR this: GDScrollView
+BEGIN
+    GDScrollView__clinit()
+    NEW(this)
+    GDScrollView__init_5__pTIIII(this, l_asset, l_width, l_height, l_track, l_thumb)
+    RETURN this
+END GDScrollView__new_5__pTIIII;
+PROCEDURE (this: GDScrollView) m_position_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_offset
+    RETURN 0
+END m_position_0__p_rI;
+PROCEDURE (this: GDScrollView) m_range_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_limit
+    RETURN 0
+END m_range_0__p_rI;
+PROCEDURE (this: GDScrollView) m_thumbY_1__pI_rI*(l_position: INT32): INT32;
+  PROCEDURE jif_N71745(): INT32;
+  BEGIN
+    IF (this.f_limit = 0) THEN RETURN 0 ELSE RETURN Math__s_round_1__hF(((jr_d2f(l_position) * jr_d2f(jr_d(jr_d2f(((this.f_height - this.f_thumb)))))) / jr_d2f(jr_d(jr_d2f(this.f_limit))))) END
+  END jif_N71745;
+BEGIN
+        RETURN jif_N71745()
+    RETURN 0
+END m_thumbY_1__pI_rI;
+PROCEDURE (this: GDScrollView) m_drag_5__pIIIIZ_rV*(l_id: INT32; l_x: INT32; l_y: INT32; l_currentY: INT32; l_released: BOOLEAN);
+  VAR
+    l_top: INT32
+    l_delta: INT32
+    l_change: INT32
+  PROCEDURE jif_N72541(): INT32;
+  BEGIN
+    IF this.f_thumbDrag THEN RETURN Math__s_round_1__hF(((jr_d2f(l_delta) * jr_d2f(jr_d(jr_d2f(this.f_limit)))) / jr_d2f(jr_d(Math__s_max_2__hII(1, (this.f_height - this.f_thumb)))))) ELSE RETURN (-l_delta) END
+  END jif_N72541;
+  PROCEDURE jif_N72825(): INT32;
+  BEGIN
+    IF (l_currentY < GDScrollView__u_thumbY_1__hI(this, this.f_initial)) THEN RETURN 0 ELSE RETURN this.f_limit END
+  END jif_N72825;
+BEGIN
+        IF (((((this.f_limit = 0) OR (l_x < 0)) OR (l_y < 0)) OR (l_x >= this.f_width)) OR (l_y >= this.f_height)) THEN
+            RETURN
+        END
+        IF (this.f_pointer = (-1)) THEN
+            this.f_pointer := l_id
+            this.f_initial := this.f_offset
+            this.f_start := l_y
+            this.f_thumbDrag := ((this.f_track > 0) & (l_x >= (this.f_width - this.f_track)))
+            l_top := GDScrollView__u_thumbY_1__hI(this, this.f_offset)
+            this.f_page := (this.f_thumbDrag & (((l_y < l_top) OR (l_y >= (l_top + this.f_thumb)))))
+        END
+        IF (this.f_pointer # l_id) THEN
+            RETURN
+        END
+        IF this.f_page THEN
+            IF l_released THEN
+                this.f_offset := jif_N72825()
+            END
+        ELSE
+            l_delta := (l_currentY - this.f_start)
+            l_change := jif_N72541()
+            this.f_offset := Math__s_max_2__hII(0, Math__s_min_2__hII(this.f_limit, (this.f_initial + l_change)))
+        END
+        IF l_released THEN
+            this.f_pointer := (-1)
+        END
+END m_drag_5__pIIIIZ_rV;
+PROCEDURE (this: GDScrollView) m_end_0__p_rV*();
+BEGIN
+        this.f_pointer := (-1)
+END m_end_0__p_rV;
+(*jparams GDScrollView__m_paint_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDScrollView) m_paint_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_position: INT32
+    l_top: INT32
+    l_textWidth: INT32
+    l_dest: INT32
+    l_start: INT32
+    l_color: INT32
+    l_col: INT32
+    l_row: INT32
+BEGIN
+        l_position := this.f_offset
+        l_top := GDScrollView__u_thumbY_1__hI(this, l_position)
+        l_textWidth := (this.f_width - this.f_track)
+        l_row := 0
+        LOOP
+            IF ~((l_row < this.f_height)) THEN EXIT END
+            LOOP
+            l_dest := (l_row * this.f_width)
+            System__s_arraycopy_5__hAIIAIII(this.f_pixels, (((l_position + l_row)) * this.f_stride), this.f_view, l_dest, l_textWidth)
+            IF (this.f_track = 0) THEN
+                EXIT
+            END
+            System__s_arraycopy_5__hAIIAIII(this.f_pixels, ((l_row * this.f_stride) + l_textWidth), this.f_view, (l_dest + l_textWidth), this.f_track)
+            IF ((l_row >= l_top) & (l_row < (l_top + this.f_thumb))) THEN
+                l_start := ((((l_row - l_top)) * this.f_stride) + this.f_width)
+                l_col := 0
+        WHILE (l_col < this.f_track) DO
+                    l_color := this.f_pixels.a[(l_start + l_col)]
+                    IF ((jr_iushr(l_color, 24)) > 127) THEN
+                        this.f_view.a[((l_dest + l_textWidth) + l_col)] := l_color
+                    END
+            l_col := l_col + 1
+                END
+            END
+                EXIT
+            END
+            l_row := l_row + 1
+        END
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_view, 0, this.f_width, l_x, l_y, this.f_width, this.f_height, TRUE)
+END m_paint_3__pOII_rV;
+

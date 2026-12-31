@@ -1,0 +1,76 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event.builtin*)
+
+(*jclass GDStandardEvent extends GDEvent*)
+TYPE
+  GDStandardEvent* = POINTER TO RECORD (GDEvent)
+    f_conditionList*: Object
+    f_actionList*: Object
+    f_eventList*: Object
+  END
+VAR
+  GDStandardEvent__sinit: BOOLEAN
+PROCEDURE GDStandardEvent__clinit*();
+BEGIN
+    IF GDStandardEvent__sinit THEN RETURN END
+    GDStandardEvent__sinit := TRUE
+    GDEvent__clinit()
+END GDStandardEvent__clinit;
+PROCEDURE GDStandardEvent__initFields*(this: GDStandardEvent);
+BEGIN
+    this.f_conditionList := BasicArrayListD__new_0__h()
+    this.f_actionList := BasicArrayListD__new_0__h()
+    this.f_eventList := BasicArrayListD__new_0__h()
+END GDStandardEvent__initFields;
+PROCEDURE GDStandardEvent__init_2__pTO*(this: GDStandardEvent; l_type: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_eventFactory: Object
+    l_conditionJSONArray: Object
+    l_size: INT32
+    l_nextJSONObject: Object
+    l_index: INT32
+    l_actionJSONArray: Object
+    l_eventJSONArray: Object
+BEGIN
+        GDEvent__init_2__hTO(this, l_type, l_jsonObject)
+        GDStandardEvent__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        l_eventFactory := GDEventFactory__s_getInstance_0__h()
+        l_conditionJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_CONDITIIONS__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_conditionJSONArray)
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_conditionJSONArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_conditionList, GDInstruction__new_1__hO(l_nextJSONObject))
+            l_index := l_index + 1
+        END
+        l_actionJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_ACTIONS__cGDProjectStrings(l_gdProjectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_actionJSONArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_actionJSONArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_actionList, GDInstruction__new_1__hO(l_nextJSONObject))
+            l_index := l_index + 1
+        END
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_EVENTS__cGDProjectStrings(l_gdProjectStrings)) THEN
+            l_eventJSONArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_EVENTS__cGDProjectStrings(l_gdProjectStrings))
+            l_size := jm_length_0__h__cJSONArray(l_eventJSONArray)
+            l_index := 0
+            WHILE (l_index < l_size) DO
+                l_nextJSONObject := jm_getJSONObject_1__hI__cJSONArray(l_eventJSONArray, l_index)
+                jm_add_1__hO__cBasicArrayList(this.f_eventList, jm_create_1__hO__cGDEventFactory(l_eventFactory, l_nextJSONObject))
+                l_index := l_index + 1
+            END
+        END
+END GDStandardEvent__init_2__pTO;
+PROCEDURE GDStandardEvent__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDStandardEvent
+BEGIN
+    GDStandardEvent__clinit()
+    NEW(this)
+    GDStandardEvent__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDStandardEvent__new_2__pTO;
+

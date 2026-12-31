@@ -59,6 +59,33 @@ pub struct GDPrimitiveDrawing {
     pub outlineSize: i32,
     pub outlineOpacity: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDPrimitiveDrawing
+impl crate::java::lang::JavaCycles::JavaTrace for GDPrimitiveDrawing {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationListArray, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.circularIndexUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.colorAnimationInUseList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.colorAnimationCacheList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.aRetangleFilledAnimationInUseList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.aRetangleFilledAnimationCacheList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.animationList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.strokes, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationListArray);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.circularIndexUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.colorAnimationInUseList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.colorAnimationCacheList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.aRetangleFilledAnimationInUseList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.aRetangleFilledAnimationCacheList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.animationList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.strokes);
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for GDPrimitiveDrawing {
     fn nextFrame(&mut self) { Self::nextFrame(self) }
@@ -114,7 +141,7 @@ impl GDPrimitiveDrawing {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
     
 
@@ -148,19 +175,19 @@ impl GDPrimitiveDrawing {
             let mut radius: i32 = (if ({ let java_field = jcall!(stroke).circle.clone(); java_field }) { ({ let java_field = jcall!(stroke).size.clone(); java_field }).clone() } else { (({ let java_field = jcall!(stroke).size.clone(); java_field }) + 1) / 2 });
             let mut bx: i32 = (if ({ let java_field = jcall!(stroke).circle.clone(); java_field }) { ({ let java_field = jcall!(stroke).x1.clone(); java_field }).clone() } else { ({ let java_field = jcall!(stroke).x2.clone(); java_field }).clone() });
             let mut by: i32 = (if ({ let java_field = jcall!(stroke).circle.clone(); java_field }) { ({ let java_field = jcall!(stroke).y1.clone(); java_field }).clone() } else { ({ let java_field = jcall!(stroke).y2.clone(); java_field }).clone() });
-            left = { let java_value = ((left).min(x + (({ let java_field = jcall!(stroke).x1.clone(); java_field })).min(bx) - radius)).clone(); java_value };
-            right = { let java_value = ((right).max(x + (({ let java_field = jcall!(stroke).x1.clone(); java_field })).max(bx) + radius + 1)).clone(); java_value };
-            top = { let java_value = ((top).min(y + (({ let java_field = jcall!(stroke).y1.clone(); java_field })).min(by) - radius)).clone(); java_value };
-            bottom = { let java_value = ((bottom).max(y + (({ let java_field = jcall!(stroke).y1.clone(); java_field })).max(by) + radius + 1)).clone(); java_value };
+            left = { let java_value = (((left) as i32).min((x + ((({ let java_field = jcall!(stroke).x1.clone(); java_field })) as i32).min((bx) as i32) - radius) as i32)).clone(); java_value };
+            right = { let java_value = (((right) as i32).max((x + ((({ let java_field = jcall!(stroke).x1.clone(); java_field })) as i32).max((bx) as i32) + radius + 1) as i32)).clone(); java_value };
+            top = { let java_value = (((top) as i32).min((y + ((({ let java_field = jcall!(stroke).y1.clone(); java_field })) as i32).min((by) as i32) - radius) as i32)).clone(); java_value };
+            bottom = { let java_value = (((bottom) as i32).max((y + ((({ let java_field = jcall!(stroke).y1.clone(); java_field })) as i32).max((by) as i32) + radius + 1) as i32)).clone(); java_value };
             end += 1;
         }
         if end <= start + 1 {
             return start.clone();
         }
-        left = { let java_value = ((left).max(jcall!(graphics).getClipX())).clone(); java_value };
-        top = { let java_value = ((top).max(jcall!(graphics).getClipY())).clone(); java_value };
-        right = { let java_value = ((right).min(({ let java_value = jcall!(graphics).getClipX(); java_value }) + jcall!(graphics).getClipWidth())).clone(); java_value };
-        bottom = { let java_value = ((bottom).min(({ let java_value = jcall!(graphics).getClipY(); java_value }) + jcall!(graphics).getClipHeight())).clone(); java_value };
+        left = { let java_value = (((left) as i32).max((jcall!(graphics).getClipX()) as i32)).clone(); java_value };
+        top = { let java_value = (((top) as i32).max((jcall!(graphics).getClipY()) as i32)).clone(); java_value };
+        right = { let java_value = (((right) as i32).min((({ let java_value = jcall!(graphics).getClipX(); java_value }) + jcall!(graphics).getClipWidth()) as i32)).clone(); java_value };
+        bottom = { let java_value = (((bottom) as i32).min((({ let java_value = jcall!(graphics).getClipY(); java_value }) + jcall!(graphics).getClipHeight()) as i32)).clone(); java_value };
         let mut width: i32 = right - left;
         let mut height: i32 = bottom - top;
         if width <= 0 || height <= 0 {
@@ -169,7 +196,7 @@ impl GDPrimitiveDrawing {
         if (self.composite.len() as i32) < width * height {
             self.composite = vec![0; (width * height) as usize];
         }
-        Arrays::fill(self.composite.clone(), 0, width * height, 0);
+        { let java_from = 0; let java_to = width * height; let java_fill = (0).clone(); self.composite[java_from as usize..java_to as usize].fill(java_fill); };
         for i in (start..end) {
             let mut stroke: Option<Rc<RefCell<Stroke>>> = { let java_object = ({ let java_arguments = (i.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(list), java_arguments.0) }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<Stroke, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<Stroke>>>>().expect("ClassCastException").clone() }) };
             jcall!(stroke).raster(self.composite.clone(), left.clone(), top.clone(), width.clone(), height.clone(), x.clone(), y.clone());
@@ -195,7 +222,7 @@ impl GDPrimitiveDrawing {
 
     pub fn rectangle(&mut self, mut x: i32, mut y: i32, mut x2: i32, mut y2: i32) {
         self.draw(false, x.clone(), y.clone(), x2.clone(), y2.clone(), 1);
-        jcall!(jcall!(self.strokes).get(self.strokeIndex - 2)).rectangle = true;
+        jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<Stroke>>>>(jcall!(self.strokes).get(self.strokeIndex - 2))).rectangle = true;
     }
     
 
@@ -221,7 +248,7 @@ impl GDPrimitiveDrawing {
         jcall!(stroke).y1 = y.clone();
         jcall!(stroke).x2 = endX.clone();
         jcall!(stroke).y2 = endY.clone();
-        jcall!(stroke).size = (1).max(size);
+        jcall!(stroke).size = ((1) as i32).max((size) as i32);
         jcall!(stroke).fill = (if self.filled { self.fill.clone() } else { -1 });
         jcall!(stroke).opacity = self.fillOpacity.clone();
         jcall!(stroke).outline = self.outline.clone();
@@ -248,13 +275,13 @@ impl GDPrimitiveDrawing {
     
 
     pub fn addFillColor(&mut self, mut basicColor: Option<Rc<RefCell<BasicColor>>>) {
-        if { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.colorAnimationCacheList)) } == 0 {
+        if ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.colorAnimationCacheList)) }) == 0 {
             let mut colorAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> = Animation::new().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>);
             { let java_arguments = (basicColor.clone(),); crate::org::allbinary::animation::Animation::AnimationDyn::setBasicColorP(jcall!(colorAnimation), java_arguments.0) };
             { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(colorAnimation.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.animationListArray[(jcall!(self.circularIndexUtil).getIndex()) as usize]), java_arguments.0) };
             { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(colorAnimation.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.colorAnimationInUseList), java_arguments.0) };
         } else {
-            let mut colorAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> = { let erased = ({ let java_receiver = self.colorAnimationCacheList.clone(); let java_arguments = ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.colorAnimationCacheList)) } - 1,); let java_result = jcall!(java_receiver).removeAt(java_arguments.0); java_result }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::animation::Animation::Animation>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>) }) };
+            let mut colorAnimation: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>> = { let erased = ({ let java_receiver = self.colorAnimationCacheList.clone(); let java_arguments = (({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.colorAnimationCacheList)) }) - 1,); let java_result = jcall!(java_receiver).removeAt(java_arguments.0); java_result }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::animation::Animation::Animation>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>) }) };
             { let java_arguments = (basicColor.clone(),); crate::org::allbinary::animation::Animation::AnimationDyn::setBasicColorP(jcall!(colorAnimation), java_arguments.0) };
             { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(colorAnimation.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.animationListArray[(jcall!(self.circularIndexUtil).getIndex()) as usize]), java_arguments.0) };
             { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(colorAnimation.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.colorAnimationInUseList), java_arguments.0) };
@@ -263,7 +290,7 @@ impl GDPrimitiveDrawing {
     
 
     pub fn addFillRectangle(&mut self, mut x: i32, mut y: i32, mut x2: i32, mut y2: i32) {
-        if { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.aRetangleFilledAnimationCacheList)) } == 0 {
+        if ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.aRetangleFilledAnimationCacheList)) }) == 0 {
             let mut rectangleFilledAnimation: Option<Rc<RefCell<ARectangleFilledAnimation>>> = ARectangleFilledAnimation::new();
             jcall!(rectangleFilledAnimation).x = x.clone();
             jcall!(rectangleFilledAnimation).y = y.clone();
@@ -272,7 +299,7 @@ impl GDPrimitiveDrawing {
             { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(rectangleFilledAnimation.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.animationListArray[(jcall!(self.circularIndexUtil).getIndex()) as usize]), java_arguments.0) };
             { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(rectangleFilledAnimation.clone()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(self.aRetangleFilledAnimationInUseList), java_arguments.0) };
         } else {
-            let mut rectangleFilledAnimation: Option<Rc<RefCell<ARectangleFilledAnimation>>> = { let java_object = ({ let java_receiver = self.aRetangleFilledAnimationCacheList.clone(); let java_arguments = ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.aRetangleFilledAnimationCacheList)) } - 1,); let java_result = jcall!(java_receiver).removeAt(java_arguments.0); java_result }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::animation::vector::RectangleFilledAnimation::RectangleFilledAnimationDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<ARectangleFilledAnimation, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<ARectangleFilledAnimation>>>>().expect("ClassCastException").clone() }) };
+            let mut rectangleFilledAnimation: Option<Rc<RefCell<ARectangleFilledAnimation>>> = { let java_object = ({ let java_receiver = self.aRetangleFilledAnimationCacheList.clone(); let java_arguments = (({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(self.aRetangleFilledAnimationCacheList)) }) - 1,); let java_result = jcall!(java_receiver).removeAt(java_arguments.0); java_result }).clone(); java_object.as_ref().and_then(|object| { let boxed = object.borrow(); if let Some(parent) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::animation::vector::RectangleFilledAnimation::RectangleFilledAnimationDyn>>>>() { return parent.as_ref().map(|_| crate::java::lang::JavaSelf::java_interface_cast::<ARectangleFilledAnimation, _>(parent).expect("ClassCastException: incompatible Java class")); } boxed.downcast_ref::<Option<Rc<RefCell<ARectangleFilledAnimation>>>>().expect("ClassCastException").clone() }) };
             jcall!(rectangleFilledAnimation).x = x.clone();
             jcall!(rectangleFilledAnimation).y = y.clone();
             jcall!(rectangleFilledAnimation).setWidth(x2 - x);
@@ -289,12 +316,12 @@ impl GDPrimitiveDrawing {
         {
             let mut index: i32 = 0;
             while index < size {
-                'java_next_N77005: {
+                'java_next_N77013: {
             if ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(animationList), java_arguments.0) }).as_ref().is_some_and(|object| crate::java::lang::JavaSelf::java_unbox_reference::<crate::org::allbinary::game::layer::GDPrimitiveDrawing::Stroke>(object).is_some() || object.borrow().downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::GDPrimitiveDrawing::Stroke>>>>().is_some_and(Option::is_some)) {
                 let mut end: i32 = self.paintStrokes(graphics.clone(), animationList.clone(), index.clone(), x.clone(), y.clone());
                 if end > index {
                     index = end - 1;
-                    break 'java_next_N77005;
+                    break 'java_next_N77013;
                 }
             }
             { let java_arguments = (graphics.clone(), x.clone(), y.clone(),); crate::org::allbinary::animation::Animation::AnimationDyn::paintXY(jcall!(({ let erased = ({ let java_arguments = (index.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(animationList), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::animation::Animation::Animation>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>) }) })), java_arguments.0, java_arguments.1, java_arguments.2) };
@@ -367,6 +394,15 @@ pub struct Stroke {
     pub outlineAlpha: i32,
     pub pixels: Vec<i32>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Stroke
+impl crate::java::lang::JavaCycles::JavaTrace for Stroke {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for Stroke {
     fn nextFrame(&mut self) { crate::org::allbinary::animation::Animation::Animation::nextFrame(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self)) }
@@ -400,21 +436,21 @@ impl Stroke {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct()))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct()))))
     }
         
 
         pub fn paintWithOutline(&mut self, mut graphics: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn>>>, mut ax: i32, mut ay: i32, mut bx: i32, mut by: i32) {
             let mut sizeRadius: f64 = (if self.rectangle { 0 } else { ((if self.circle { ((self.size.clone()) as f64) } else { ((self.size) as f64) * 0.5 })) });
             let mut extent: i32 = ((((sizeRadius.clone()) as f64).ceil()) as i32) + self.thickness;
-            let mut minX: i32 = (ax).min(bx);
-            let mut minY: i32 = (ay).min(by);
-            let mut maxX: i32 = (ax).max(bx);
-            let mut maxY: i32 = (ay).max(by);
-            let mut left: i32 = (jcall!(graphics).getClipX()).max(minX - extent);
-            let mut top: i32 = (jcall!(graphics).getClipY()).max(minY - extent);
-            let mut right: i32 = (({ let java_value = jcall!(graphics).getClipX(); java_value }) + jcall!(graphics).getClipWidth()).min(maxX + extent + 1);
-            let mut bottom: i32 = (({ let java_value = jcall!(graphics).getClipY(); java_value }) + jcall!(graphics).getClipHeight()).min(maxY + extent + 1);
+            let mut minX: i32 = ((ax) as i32).min((bx) as i32);
+            let mut minY: i32 = ((ay) as i32).min((by) as i32);
+            let mut maxX: i32 = ((ax) as i32).max((bx) as i32);
+            let mut maxY: i32 = ((ay) as i32).max((by) as i32);
+            let mut left: i32 = ((jcall!(graphics).getClipX()) as i32).max((minX - extent) as i32);
+            let mut top: i32 = ((jcall!(graphics).getClipY()) as i32).max((minY - extent) as i32);
+            let mut right: i32 = ((({ let java_value = jcall!(graphics).getClipX(); java_value }) + jcall!(graphics).getClipWidth()) as i32).min((maxX + extent + 1) as i32);
+            let mut bottom: i32 = ((({ let java_value = jcall!(graphics).getClipY(); java_value }) + jcall!(graphics).getClipHeight()) as i32).min((maxY + extent + 1) as i32);
             let mut width: i32 = right - left;
             let mut height: i32 = bottom - top;
             if width <= 0 || height <= 0 {
@@ -433,10 +469,10 @@ impl Stroke {
             for row in (top..bottom) {
                 for col in (left..right) {
                     if self.rectangle {
-                        let mut distance: i32 = ((minX - col).max(col - maxX + 1)).max((minY - row).max(row - maxY + 1));
+                        let mut distance: i32 = ((((minX - col) as i32).max((col - maxX + 1) as i32)) as i32).max((((minY - row) as i32).max((row - maxY + 1) as i32)) as i32);
                         { let java_index = ({ let value = index; index += 1; value }) as usize; self.pixels[java_index] = (if distance <= 0 { inside.clone() } else { (if distance <= self.thickness { outside.clone() } else { 0 }) }); };
                     } else {
-                        let mut s: f64 = (if length == 0.0 { ((0) as f64) } else { (1).min((0).max(((((col - ax)) as f64) * dx + (((row - ay)) as f64) * dy) / length)) });
+                        let mut s: f64 = (if length == 0.0 { ((0) as f64) } else { ((1) as f64).min((((0) as f64).max((((((col - ax)) as f64) * dx + (((row - ay)) as f64) * dy) / length) as f64)) as f64) });
                         let mut x: f64 = ((col - ax) as f64) - s * dx;
                         let mut y: f64 = ((row - ay) as f64) - s * dy;
                         let mut square: f64 = x * x + y * y;
@@ -453,10 +489,10 @@ impl Stroke {
                 return;
             }
             let mut radius: i32 = (if self.circle { self.size.clone() } else { (self.size + 1) / 2 });
-            let mut left: i32 = (jcall!(graphics).getClipX()).max((ax).min(bx) - radius);
-            let mut top: i32 = (jcall!(graphics).getClipY()).max((ay).min(by) - radius);
-            let mut right: i32 = (({ let java_value = jcall!(graphics).getClipX(); java_value }) + jcall!(graphics).getClipWidth()).min((ax).max(bx) + radius + 1);
-            let mut bottom: i32 = (({ let java_value = jcall!(graphics).getClipY(); java_value }) + jcall!(graphics).getClipHeight()).min((ay).max(by) + radius + 1);
+            let mut left: i32 = ((jcall!(graphics).getClipX()) as i32).max((((ax) as i32).min((bx) as i32) - radius) as i32);
+            let mut top: i32 = ((jcall!(graphics).getClipY()) as i32).max((((ay) as i32).min((by) as i32) - radius) as i32);
+            let mut right: i32 = ((({ let java_value = jcall!(graphics).getClipX(); java_value }) + jcall!(graphics).getClipWidth()) as i32).min((((ax) as i32).max((bx) as i32) + radius + 1) as i32);
+            let mut bottom: i32 = ((({ let java_value = jcall!(graphics).getClipY(); java_value }) + jcall!(graphics).getClipHeight()) as i32).min((((ay) as i32).max((by) as i32) + radius + 1) as i32);
             let mut width: i32 = right - left;
             let mut height: i32 = bottom - top;
             if width <= 0 || height <= 0 {
@@ -465,7 +501,7 @@ impl Stroke {
             if (self.pixels.len() as i32) < width * height {
                 self.pixels = vec![0; (width * height) as usize];
             }
-            Arrays::fill(self.pixels.clone(), 0, width * height, 0);
+            { let java_from = 0; let java_to = width * height; let java_fill = (0).clone(); self.pixels[java_from as usize..java_to as usize].fill(java_fill); };
             { let java_arguments = (self.pixels.clone(), left.clone(), top.clone(), width.clone(), height.clone(), ax - self.x1, ay - self.y1,); self.raster(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4, java_arguments.5, java_arguments.6) };
             jcall!(graphics).drawRGB(self.pixels.clone(), 0, width.clone(), left.clone(), top.clone(), width.clone(), height.clone(), true);
         }
@@ -480,10 +516,10 @@ impl Stroke {
             let mut bx: i32 = (if self.circle { ax.clone() } else { originX + self.x2 });
             let mut by: i32 = (if self.circle { ay.clone() } else { originY + self.y2 });
             let mut radius: i32 = (if self.circle { self.size.clone() } else { (self.size + 1) / 2 });
-            let mut left: i32 = (minX).max((ax).min(bx) - radius);
-            let mut top: i32 = (minY).max((ay).min(by) - radius);
-            let mut right: i32 = (minX + width).min((ax).max(bx) + radius + 1);
-            let mut bottom: i32 = (minY + height).min((ay).max(by) + radius + 1);
+            let mut left: i32 = ((minX) as i32).max((((ax) as i32).min((bx) as i32) - radius) as i32);
+            let mut top: i32 = ((minY) as i32).max((((ay) as i32).min((by) as i32) - radius) as i32);
+            let mut right: i32 = ((minX + width) as i32).min((((ax) as i32).max((bx) as i32) + radius + 1) as i32);
+            let mut bottom: i32 = ((minY + height) as i32).min((((ay) as i32).max((by) as i32) + radius + 1) as i32);
             let mut color: i32 = (self.opacity << 24) | (self.fill & 0xffffff);
             let mut dx: f64 = ((bx - ax) as f64);
             let mut dy: f64 = ((by - ay) as f64);
@@ -492,7 +528,7 @@ impl Stroke {
             for row in (top..bottom) {
                 let mut index: i32 = (row - minY) * width + left - minX;
                 for col in (left..right) {
-                    let mut t: f64 = (if length == 0.0 { ((0) as f64) } else { (0).max((1).min(((((col - ax)) as f64) * dx + (((row - ay)) as f64) * dy) / length)) });
+                    let mut t: f64 = (if length == 0.0 { ((0) as f64) } else { ((0) as f64).max((((1) as f64).min((((((col - ax)) as f64) * dx + (((row - ay)) as f64) * dy) / length) as f64)) as f64) });
                     let mut x: f64 = ((col - ax) as f64) - t * dx;
                     let mut y: f64 = ((row - ay) as f64) - t * dy;
                     if x * x + y * y <= extent * extent {
@@ -591,6 +627,15 @@ pub struct Band {
     pub outline: i32,
     pub thickness: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Band
+impl crate::java::lang::JavaCycles::JavaTrace for Band {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+    }
+}
 
 impl crate::org::allbinary::animation::AnimationInterface::AnimationInterface for Band {
     fn nextFrame(&mut self) { crate::org::allbinary::animation::Animation::Animation::nextFrame(crate::org::allbinary::animation::Animation::AnimationDyn::as_Animation_mut(self)) }
@@ -623,7 +668,7 @@ impl Band {
         }
 
         pub fn new(mut x: Vec<i32>, mut upper: Vec<i32>, mut lower: Vec<i32>, mut painter: Option<Rc<RefCell<GDPrimitiveDrawing>>>) -> Option<Rc<RefCell<Self>>> {
-            Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(x, upper, lower, painter)))))
+            Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(x, upper, lower, painter)))))
         }
         
 
@@ -635,8 +680,8 @@ impl Band {
                 for i in (1..(self.x.len() as i32)) {
                     let mut start: i32 = self.x[(i - 1) as usize].clone();
                     let mut width: i32 = self.x[(i) as usize] - start;
-                    let mut end: i32 = (max).min(self.x[(i) as usize]);
-                    for column in ((min).max(start)..end) {
+                    let mut end: i32 = ((max) as i32).min((self.x[(i) as usize]) as i32);
+                    for column in (((min) as i32).max((start) as i32)..end) {
                         let mut fraction: f64 = (((column - start)) as f64) / ((width) as f64);
                         let mut a: i32 = self.upper[(i - 1) as usize] + ((((fraction * (((self.upper[(i) as usize] - self.upper[(i - 1) as usize])) as f64)) as f64).round() as i64) as i32);
                         let mut b: i32 = self.lower[(i - 1) as usize] + ((((fraction * (((self.lower[(i) as usize] - self.lower[(i - 1) as usize])) as f64)) as f64).round() as i64) as i32);

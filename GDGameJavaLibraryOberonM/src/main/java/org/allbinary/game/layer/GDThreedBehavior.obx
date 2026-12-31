@@ -1,0 +1,81 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDThreedBehavior extends GDTwodBehavior*)
+TYPE
+  GDThreedBehavior* = POINTER TO RECORD (GDTwodBehavior)
+    f_rotationAnimationInterfaceArray*: JObjArray
+    f_rotationRemainderZ*: REAL
+  END
+VAR
+  GDThreedBehavior__sinit: BOOLEAN
+PROCEDURE GDThreedBehavior__clinit*();
+BEGIN
+    IF GDThreedBehavior__sinit THEN RETURN END
+    GDThreedBehavior__sinit := TRUE
+    GDTwodBehavior__clinit()
+END GDThreedBehavior__clinit;
+PROCEDURE GDThreedBehavior__initFields*(this: GDThreedBehavior);
+BEGIN
+END GDThreedBehavior__initFields;
+PROCEDURE GDThreedBehavior__init_2__pOAO*(this: GDThreedBehavior; l_animationBehavior: Object; l_rotationAnimationInterfaceArray: JObjArray);
+BEGIN
+        GDTwodBehavior__init_1__hO(this, l_animationBehavior)
+        GDThreedBehavior__initFields(this)
+        this.f_rotationAnimationInterfaceArray := l_rotationAnimationInterfaceArray
+END GDThreedBehavior__init_2__pOAO;
+PROCEDURE GDThreedBehavior__new_2__pOAO*(l_animationBehavior: Object; l_rotationAnimationInterfaceArray: JObjArray): Object;
+  VAR this: GDThreedBehavior
+BEGIN
+    GDThreedBehavior__clinit()
+    NEW(this)
+    GDThreedBehavior__init_2__pOAO(this, l_animationBehavior, l_rotationAnimationInterfaceArray)
+    RETURN this
+END GDThreedBehavior__new_2__pOAO;
+(*jparams GDThreedBehavior__m_reset_2__pOO_rV GDGameLayer,GDObject*)
+PROCEDURE (this: GDThreedBehavior) m_reset_2__pOO_rV*(l_gameLayer: Object; l_gdObject: Object);
+BEGIN
+        GDThreedBehavior__super_reset_2__hOO(this, l_gameLayer, l_gdObject)
+        this.f_rotationRemainderZ := 0.0S0
+END m_reset_2__pOO_rV;
+(*jparams GDThreedBehavior__m_updateRotation_2__pOJ_rV GDGameLayer,_*)
+PROCEDURE (this: GDThreedBehavior) m_updateRotation_2__pOJ_rV*(l_gameLayer: Object; l_timeDelta: INT64);
+  VAR
+    l_gdObject: Object
+    l_newPortion: REAL
+    l_angleAdjustment: INT32
+BEGIN
+        GDThreedBehavior__super_updateRotation_2__hOJ(this, l_gameLayer, l_timeDelta)
+        l_gdObject := jgetf_gdObject__cGDGameLayer(l_gameLayer)
+        l_newPortion := (((jgetf_rotationZP__cGDObject(l_gdObject) * jr_d2f(jr_d(jr_d2f(l_timeDelta)))) / 1000.0S0))
+        this.f_rotationRemainderZ := (this.f_rotationRemainderZ + l_newPortion)
+        l_angleAdjustment := jr_i16(jr_d2i(this.f_rotationRemainderZ))
+        IF (l_angleAdjustment # 0) THEN
+            jgetf_angleP__cGDObject(l_gdObject) := jr_i16(((jgetf_angleP__cGDObject(l_gdObject) + l_angleAdjustment)))
+            GDThreedBehavior__u_setRotationZ_2__hOI(this, l_gdObject, l_angleAdjustment)
+            this.f_rotationRemainderZ := (this.f_rotationRemainderZ - jr_d2f(jr_d(jr_d2f(l_angleAdjustment))))
+        ELSE
+        END
+END m_updateRotation_2__pOJ_rV;
+(*jparams GDThreedBehavior__m_setRotationZ_2__pOI_rV GDObject,_*)
+PROCEDURE (this: GDThreedBehavior) m_setRotationZ_2__pOI_rV*(l_gdObject: Object; l_angleAdjustment: INT32);
+  VAR
+    l_rotationAnimation: Object
+    l_value: INT32
+BEGIN
+        l_rotationAnimation := this.f_rotationAnimationInterfaceArray.a[jgetf_animation__cGDObject(l_gdObject)]
+        IF (l_angleAdjustment > 0) THEN
+            l_value := l_angleAdjustment
+            WHILE (l_value > 0) DO
+                jm_nextRotationZ_0__h__cRotationAnimation(l_rotationAnimation)
+                l_value := jr_i16(l_value - 1)
+            END
+        ELSE
+            l_value := l_angleAdjustment
+            WHILE (l_value < 0) DO
+                jm_previousRotationZ_0__h__cRotationAnimation(l_rotationAnimation)
+                l_value := jr_i16(l_value + 1)
+            END
+        END
+END m_setRotationZ_2__pOI_rV;
+

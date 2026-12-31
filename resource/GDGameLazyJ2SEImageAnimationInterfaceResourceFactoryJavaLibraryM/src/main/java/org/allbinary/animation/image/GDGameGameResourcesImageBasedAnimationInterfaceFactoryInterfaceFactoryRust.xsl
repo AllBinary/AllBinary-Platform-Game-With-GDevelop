@@ -722,6 +722,7 @@ impl crate::org::allbinary::animation::image::LazyImageRotationAnimationFactory:
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
@@ -1116,6 +1117,7 @@ impl crate::org::allbinary::animation::image::LazyImageRotationAnimationFactory:
     fn as_LazyImageRotationAnimationFactory_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::animation::image::LazyImageRotationAnimationFactory::LazyImageRotationAnimationFactory { &amp;mut self.base }
     fn setInitialScale(&amp;mut self, mut scaleProperties: Option&lt;Rc&lt;RefCell&lt;ScaleProperties&gt;&gt;&gt;) { Self::setInitialScale(self, scaleProperties) }
 }
+
 
 
 </xsl:text>

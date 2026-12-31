@@ -1,0 +1,56 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.resource*)
+
+(*jclass GDResource extends Object*)
+TYPE
+  GDResource* = POINTER TO RECORD (Object)
+    f_kind*: Object
+    f_name*: Object
+    f_metadata*: Object
+    f_originName*: Object
+    f_originIdentifier*: Object
+    f_userAdded*: BOOLEAN
+    f_fileAsString*: Object
+  END
+VAR
+  GDResource__sinit: BOOLEAN
+PROCEDURE GDResource__clinit*();
+BEGIN
+    IF GDResource__sinit THEN RETURN END
+    GDResource__sinit := TRUE
+    Object__clinit()
+END GDResource__clinit;
+PROCEDURE GDResource__initFields*(this: GDResource);
+BEGIN
+END GDResource__initFields;
+PROCEDURE GDResource__init_2__pTO*(this: GDResource; l_kind: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_originJSONObject: Object
+BEGIN
+    Object__init_0__h(this)
+    GDResource__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_kind := l_kind
+        this.f_name := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+        this.f_metadata := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_METADATA__cGDProjectStrings(l_gdProjectStrings))
+        this.f_userAdded := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_USER_ADDED__cGDProjectStrings(l_gdProjectStrings))
+        IF jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_ORIGIN__cGDProjectStrings(l_gdProjectStrings)) THEN
+            l_originJSONObject := jm_getJSONObject_1__hT__cJSONObject(l_jsonObject, jgetf_ORIGIN__cGDProjectStrings(l_gdProjectStrings))
+            this.f_originName := jm_getString_1__hT__cJSONObject(l_originJSONObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+            this.f_originIdentifier := jm_getString_1__hT__cJSONObject(l_originJSONObject, jgetf_IDENTIFIER__cGDProjectStrings(l_gdProjectStrings))
+        ELSE
+            this.f_originName := jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+            this.f_originIdentifier := jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+        END
+        this.f_fileAsString := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_FILE__cGDProjectStrings(l_gdProjectStrings))
+END GDResource__init_2__pTO;
+PROCEDURE GDResource__new_2__pTO*(l_kind: Object; l_jsonObject: Object): Object;
+  VAR this: GDResource
+BEGIN
+    GDResource__clinit()
+    NEW(this)
+    GDResource__init_2__pTO(this, l_kind, l_jsonObject)
+    RETURN this
+END GDResource__new_2__pTO;
+

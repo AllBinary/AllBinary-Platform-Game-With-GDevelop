@@ -1,0 +1,54 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.map*)
+
+(*jclass GDTiledLayerFactory extends Object implements AllBinaryTiledLayerFactoryInterface*)
+TYPE
+  GDTiledLayerFactory* = POINTER TO RECORD (Object)
+    f_tileLayer*: Object
+    f_map*: Object
+    f_tileSetImage*: Object
+    f_debugColor*: Object
+    f_useAsMiniAllBinaryTiledLayerLateInit*: Object
+  END
+VAR
+  GDTiledLayerFactory__sinit: BOOLEAN
+PROCEDURE GDTiledLayerFactory__clinit*();
+BEGIN
+    IF GDTiledLayerFactory__sinit THEN RETURN END
+    GDTiledLayerFactory__sinit := TRUE
+    Object__clinit()
+END GDTiledLayerFactory__clinit;
+PROCEDURE GDTiledLayerFactory__initFields*(this: GDTiledLayerFactory);
+BEGIN
+END GDTiledLayerFactory__initFields;
+PROCEDURE GDTiledLayerFactory__init_5__pOAIOOO*(this: GDTiledLayerFactory; l_tileLayer: Object; l_cellTypeIdToGeographicMapCellType: JIntArray; l_map: Object; l_tileSetImage: Object; l_debugColor: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDTiledLayerFactory__initFields(this)
+        this.f_tileLayer := l_tileLayer
+        this.f_map := l_map
+        this.f_tileSetImage := l_tileSetImage
+        this.f_debugColor := l_debugColor
+END GDTiledLayerFactory__init_5__pOAIOOO;
+PROCEDURE GDTiledLayerFactory__new_5__pOAIOOO*(l_tileLayer: Object; l_cellTypeIdToGeographicMapCellType: JIntArray; l_map: Object; l_tileSetImage: Object; l_debugColor: Object): Object;
+  VAR this: GDTiledLayerFactory
+BEGIN
+    GDTiledLayerFactory__clinit()
+    NEW(this)
+    GDTiledLayerFactory__init_5__pOAIOOO(this, l_tileLayer, l_cellTypeIdToGeographicMapCellType, l_map, l_tileSetImage, l_debugColor)
+    RETURN this
+END GDTiledLayerFactory__new_5__pOAIOOO;
+(*jparams GDTiledLayerFactory__m_getInstance_2__pOO_rO RaceTrackInfo,RaceTrackData*)
+PROCEDURE (this: GDTiledLayerFactory) m_getInstance_2__pOO_rO*(l_raceTrackInfo: Object; l_raceTrackData: Object): Object;
+BEGIN
+        this.f_useAsMiniAllBinaryTiledLayerLateInit := PlacementAllBinaryJ2METiledLayer__new_4__hOOAI2I(jm_getAt_1__hI__cSmallIntegerSingletonFactory(SmallIntegerSingletonFactory__s_getInstance_0__h(), (-1)), TiledLayer__new_5__hIIOII(jm_getWidth_0__h__cTiledMap(this.f_map), jm_getHeight_0__h__cTiledMap(this.f_map), this.f_tileSetImage, (jm_getTileWidth_0__h__cTiledMap(this.f_map)), (jm_getTileHeight_0__h__cTiledMap(this.f_map))), jm_getMapArray_0__h__cTileLayer(this.f_tileLayer), jm_intValue_0__h__cBasicColor(this.f_debugColor))
+        RETURN this.f_useAsMiniAllBinaryTiledLayerLateInit
+    RETURN NIL
+END m_getInstance_2__pOO_rO;
+(*jparams GDTiledLayerFactory__m_getMiniInstance_1__pO_rO RaceTrackData*)
+PROCEDURE (this: GDTiledLayerFactory) m_getMiniInstance_1__pO_rO*(l_raceTrackData: Object): Object;
+BEGIN
+        RETURN this.f_useAsMiniAllBinaryTiledLayerLateInit
+    RETURN NIL
+END m_getMiniInstance_1__pO_rO;
+

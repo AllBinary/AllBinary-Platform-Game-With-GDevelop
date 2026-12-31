@@ -1,0 +1,32 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.resource*)
+
+(*jclass GDVideoResource extends GDResource*)
+TYPE
+  GDVideoResource* = POINTER TO RECORD (GDResource)
+  END
+VAR
+  GDVideoResource__sinit: BOOLEAN
+PROCEDURE GDVideoResource__clinit*();
+BEGIN
+    IF GDVideoResource__sinit THEN RETURN END
+    GDVideoResource__sinit := TRUE
+    GDResource__clinit()
+END GDVideoResource__clinit;
+PROCEDURE GDVideoResource__initFields*(this: GDVideoResource);
+BEGIN
+END GDVideoResource__initFields;
+PROCEDURE GDVideoResource__init_2__pTO*(this: GDVideoResource; l_kind: Object; l_jsonObject: Object);
+BEGIN
+        GDResource__init_2__hTO(this, l_kind, l_jsonObject)
+        GDVideoResource__initFields(this)
+END GDVideoResource__init_2__pTO;
+PROCEDURE GDVideoResource__new_2__pTO*(l_kind: Object; l_jsonObject: Object): Object;
+  VAR this: GDVideoResource
+BEGIN
+    GDVideoResource__clinit()
+    NEW(this)
+    GDVideoResource__init_2__pTO(this, l_kind, l_jsonObject)
+    RETURN this
+END GDVideoResource__new_2__pTO;
+

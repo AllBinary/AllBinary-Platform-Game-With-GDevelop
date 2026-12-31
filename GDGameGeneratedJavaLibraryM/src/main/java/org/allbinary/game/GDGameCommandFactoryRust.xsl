@@ -90,6 +90,7 @@ impl GDGameCommandFactory {
     }
 }
 
+
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

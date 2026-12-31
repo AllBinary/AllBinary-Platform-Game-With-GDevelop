@@ -1,0 +1,37 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.microemu.app*)
+
+(*jclass NativeBareMain extends Object*)
+TYPE
+  NativeBareMain* = POINTER TO RECORD (Object)
+  END
+VAR
+  NativeBareMain__sinit: BOOLEAN
+PROCEDURE NativeBareMain__clinit*();
+BEGIN
+    IF NativeBareMain__sinit THEN RETURN END
+    NativeBareMain__sinit := TRUE
+    Object__clinit()
+END NativeBareMain__clinit;
+PROCEDURE NativeBareMain__initFields*(this: NativeBareMain);
+BEGIN
+END NativeBareMain__initFields;
+PROCEDURE NativeBareMain__init_0__p*(this: NativeBareMain);
+BEGIN
+    Object__init_0__h(this)
+    NativeBareMain__initFields(this)
+END NativeBareMain__init_0__p;
+PROCEDURE NativeBareMain__new_0__p*(): Object;
+  VAR this: NativeBareMain
+BEGIN
+    NativeBareMain__clinit()
+    NEW(this)
+    NativeBareMain__init_0__p(this)
+    RETURN this
+END NativeBareMain__new_0__p;
+PROCEDURE NativeBareMain__s_main_1__pAT*(l_args: JObjArray);
+BEGIN
+    NativeBareMain__clinit()
+        BareMain__s_main2_7__hATTTIIZZ(l_args, jr_str("GDGameDesktopMIDlet"), jr_str("/gd_icon.ico"), 1280, 720, FALSE, FALSE)
+END NativeBareMain__s_main_1__pAT;
+

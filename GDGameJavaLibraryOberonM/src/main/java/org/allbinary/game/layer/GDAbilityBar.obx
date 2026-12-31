@@ -1,0 +1,427 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDAbilityBar extends Object*)
+TYPE
+  GDAbilityBar* = POINTER TO RECORD (Object)
+    f_slots*: Object
+    f_icons*: Object
+    f_startX*: INT32
+    f_startY*: INT32
+    f_stepX*: INT32
+    f_stepY*: INT32
+    f_size*: INT32
+    f_width*: INT32
+    f_height*: INT32
+    f_stride*: INT32
+    f_pixels*: JIntArray
+    f_useKeys*: BOOLEAN
+    f_time*: INT64
+  END
+VAR
+  GDAbilityBar__sinit: BOOLEAN
+  GDAbilityBar__sv_EMPTY*: Object
+PROCEDURE GDAbilityBar__sget_EMPTY*(): Object; BEGIN GDAbilityBar__clinit(); RETURN GDAbilityBar__sv_EMPTY END GDAbilityBar__sget_EMPTY;
+PROCEDURE GDAbilityBar__sset_EMPTY*(v: Object): Object; BEGIN GDAbilityBar__clinit(); GDAbilityBar__sv_EMPTY := v; RETURN v END GDAbilityBar__sset_EMPTY;
+PROCEDURE GDAbilityBar__clinit*();
+BEGIN
+    IF GDAbilityBar__sinit THEN RETURN END
+    GDAbilityBar__sinit := TRUE
+    Object__clinit()
+    GDAbilityBar__sv_EMPTY := GDAbilityBar__new_0__h()
+END GDAbilityBar__clinit;
+PROCEDURE GDAbilityBar__initFields*(this: GDAbilityBar);
+BEGIN
+    this.f_slots := ArrayList__new_0__h()
+    this.f_icons := ArrayList__new_0__h()
+    this.f_pixels := jr_newIntArray(0)
+END GDAbilityBar__initFields;
+PROCEDURE GDAbilityBar__init_0__p*(this: GDAbilityBar);
+BEGIN
+    Object__init_0__h(this)
+    GDAbilityBar__initFields(this)
+END GDAbilityBar__init_0__p;
+PROCEDURE GDAbilityBar__new_0__p*(): Object;
+  VAR this: GDAbilityBar
+BEGIN
+    GDAbilityBar__clinit()
+    NEW(this)
+    GDAbilityBar__init_0__p(this)
+    RETURN this
+END GDAbilityBar__new_0__p;
+PROCEDURE GDAbilityBar__init_10__pTTIIIIIIZZ*(this: GDAbilityBar; l_atlas: Object; l_names: Object; l_width: INT32; l_height: INT32; l_x: INT32; l_y: INT32; l_size: INT32; l_spacing: INT32; l_vertical: BOOLEAN; l_keys: BOOLEAN);
+  VAR
+    l_icon_j1: Object
+    l_image: Object
+    jfi_N76667: INT32
+    jfit_N76667: Object
+  PROCEDURE jif_N76543(): INT32;
+  BEGIN
+    IF l_vertical THEN RETURN 0 ELSE RETURN (l_size + l_spacing) END
+  END jif_N76543;
+  PROCEDURE jif_N76600(): INT32;
+  BEGIN
+    IF l_vertical THEN RETURN (l_size + l_spacing) ELSE RETURN 0 END
+  END jif_N76600;
+BEGIN
+    Object__init_0__h(this)
+    GDAbilityBar__initFields(this)
+        this.f_width := l_width
+        this.f_height := l_height
+        this.f_startX := l_x
+        this.f_startY := l_y
+        this.f_size := l_size
+        this.f_stepX := jif_N76543()
+        this.f_stepY := jif_N76600()
+        this.f_useKeys := l_keys
+        jfit_N76667 := jm_iterator_0__h(jm_split_1__hT__cString(l_names, jr_str(",")))
+        jfi_N76667 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N76667) THEN EXIT END
+            l_icon_j1 := jm_next_0__h__cIterator(jfit_N76667)
+            jm_add_1__hT__cArrayList(this.f_icons, l_icon_j1)
+        END
+        l_image := GDWorldImage__s_load_1__hT(l_atlas)
+        this.f_stride := jm_getWidth_0__h__cImage(l_image)
+        this.f_pixels := jr_newIntArray((this.f_stride * jm_getHeight_0__h__cImage(l_image)))
+        jm_getRGB_7__hAIIIIIII__cImage(l_image, this.f_pixels, 0, this.f_stride, 0, 0, this.f_stride, jm_getHeight_0__h__cImage(l_image))
+END GDAbilityBar__init_10__pTTIIIIIIZZ;
+PROCEDURE GDAbilityBar__new_10__pTTIIIIIIZZ*(l_atlas: Object; l_names: Object; l_width: INT32; l_height: INT32; l_x: INT32; l_y: INT32; l_size: INT32; l_spacing: INT32; l_vertical: BOOLEAN; l_keys: BOOLEAN): Object;
+  VAR this: GDAbilityBar
+BEGIN
+    GDAbilityBar__clinit()
+    NEW(this)
+    GDAbilityBar__init_10__pTTIIIIIIZZ(this, l_atlas, l_names, l_width, l_height, l_x, l_y, l_size, l_spacing, l_vertical, l_keys)
+    RETURN this
+END GDAbilityBar__new_10__pTTIIIIIIZZ;
+(*jparams GDAbilityBar__m_slot_1__pT_rO String*)
+PROCEDURE (this: GDAbilityBar) m_slot_1__pT_rO*(l_id: Object): Object;
+  VAR
+    l_slot: Object
+    jfi_N77257: INT32
+    jfit_N77257: Object
+BEGIN
+        jfit_N77257 := jm_iterator_0__h(this.f_slots)
+        jfi_N77257 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N77257) THEN EXIT END
+            l_slot := jm_next_0__h__cIterator(jfit_N77257)
+            IF jm_equals_1__hT__cString(jgetf_id__cGDAbilityBar_Slot(l_slot), l_id) THEN
+                RETURN l_slot
+            END
+        END
+        jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Unknown ability "), l_id)))
+    RETURN NIL
+END m_slot_1__pT_rO;
+(*jparams GDAbilityBar__m_add_6__pTTTTDI_rV String,String,String,String,_,_*)
+PROCEDURE (this: GDAbilityBar) m_add_6__pTTTTDI_rV*(l_id: Object; l_name: Object; l_icon_j1: Object; l_key: Object; l_seconds: LONGREAL; l_maximum: INT32);
+  VAR
+    l_found: BOOLEAN
+    l_existing: Object
+    l_slot: Object
+    jfi_N77545: INT32
+    jfit_N77545: Object
+  PROCEDURE jif_N77685(): Object;
+  BEGIN
+    IF l_found THEN RETURN GDAbilityBar__u_slot_1__hT(this, l_id) ELSE RETURN GDAbilityBar_Slot__new_0__h() END
+  END jif_N77685;
+BEGIN
+        IF (this = GDAbilityBar__sget_EMPTY()) THEN
+            jr_throw(IllegalStateException__new_1__hT(jr_str("Uninitialized ability bar")))
+        END
+        l_found := FALSE
+        jfit_N77545 := jm_iterator_0__h(this.f_slots)
+        jfi_N77545 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N77545) THEN EXIT END
+            l_existing := jm_next_0__h__cIterator(jfit_N77545)
+            IF jm_equals_1__hT__cString(jgetf_id__cGDAbilityBar_Slot(l_existing), l_id) THEN
+                l_found := TRUE
+                EXIT
+            END
+        END
+        l_slot := jif_N77685()
+        jgetf_id__cGDAbilityBar_Slot(l_slot) := l_id
+        jgetf_name__cGDAbilityBar_Slot(l_slot) := l_name
+        jgetf_key__cGDAbilityBar_Slot(l_slot) := l_key
+        jgetf_icon__cGDAbilityBar_Slot(l_slot) := jm_indexOf_1__hT__cArrayList(this.f_icons, l_icon_j1)
+        IF (jgetf_icon__cGDAbilityBar_Slot(l_slot) < 0) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_concat(jr_str("Missing ability icon "), l_icon_j1)))
+        END
+        jgetf_interval__cGDAbilityBar_Slot(l_slot) := Math__s_max_2__hJU(0L, Math__s_round_1__hD((l_seconds * jr_d(1000.0D0))))
+        jgetf_maximum__cGDAbilityBar_Slot(l_slot) := Math__s_max_2__hII(0, l_maximum)
+        jm_reset_0__h__cGDAbilityBar_Slot(l_slot)
+        IF (~l_found) THEN
+            jm_add_1__hO__cArrayList(this.f_slots, l_slot)
+        END
+END m_add_6__pTTTTDI_rV;
+PROCEDURE (this: GDAbilityBar) m_reset_0__p_rV*();
+  VAR
+    l_item: Object
+    jfi_N78355: INT32
+    jfit_N78355: Object
+BEGIN
+        jfit_N78355 := jm_iterator_0__h(this.f_slots)
+        jfi_N78355 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N78355) THEN EXIT END
+            l_item := jm_next_0__h__cIterator(jfit_N78355)
+            jm_reset_0__h__cGDAbilityBar_Slot(l_item)
+        END
+END m_reset_0__p_rV;
+(*jparams GDAbilityBar__m_lock_2__pTZ_rV String,_*)
+PROCEDURE (this: GDAbilityBar) m_lock_2__pTZ_rV*(l_id: Object; l_locked: BOOLEAN);
+BEGIN
+        jgetf_locked__cGDAbilityBar_Slot(GDAbilityBar__u_slot_1__hT(this, l_id)) := l_locked
+END m_lock_2__pTZ_rV;
+(*jparams GDAbilityBar__m_highlight_2__pTZ_rV String,_*)
+PROCEDURE (this: GDAbilityBar) m_highlight_2__pTZ_rV*(l_id: Object; l_active: BOOLEAN);
+BEGIN
+        jgetf_highlighted__cGDAbilityBar_Slot(GDAbilityBar__u_slot_1__hT(this, l_id)) := l_active
+END m_highlight_2__pTZ_rV;
+(*jparams GDAbilityBar__m_triggered_1__pT_rZ String*)
+PROCEDURE (this: GDAbilityBar) m_triggered_1__pT_rZ*(l_id: Object): BOOLEAN;
+BEGIN
+        RETURN jgetf_triggered__cGDAbilityBar_Slot(GDAbilityBar__u_slot_1__hT(this, l_id))
+    RETURN FALSE
+END m_triggered_1__pT_rZ;
+(*jparams GDAbilityBar__m_locked_1__pT_rZ String*)
+PROCEDURE (this: GDAbilityBar) m_locked_1__pT_rZ*(l_id: Object): BOOLEAN;
+BEGIN
+        RETURN jgetf_locked__cGDAbilityBar_Slot(GDAbilityBar__u_slot_1__hT(this, l_id))
+    RETURN FALSE
+END m_locked_1__pT_rZ;
+(*jparams GDAbilityBar__m_charges_1__pT_rI String*)
+PROCEDURE (this: GDAbilityBar) m_charges_1__pT_rI*(l_id: Object): INT32;
+BEGIN
+        RETURN jgetf_charges__cGDAbilityBar_Slot(GDAbilityBar__u_slot_1__hT(this, l_id))
+    RETURN 0
+END m_charges_1__pT_rI;
+PROCEDURE (this: GDAbilityBar) m_count_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_size_0__h__cArrayList(this.f_slots)
+    RETURN 0
+END m_count_0__p_rI;
+PROCEDURE (this: GDAbilityBar) m_key_1__pI_rT*(l_index: INT32): Object;
+BEGIN
+        RETURN jgetf_key__cGDAbilityBar_Slot(jm_get_1__hI__cArrayList(this.f_slots, l_index))
+    RETURN NIL
+END m_key_1__pI_rT;
+PROCEDURE (this: GDAbilityBar) m_keys_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_useKeys
+    RETURN FALSE
+END m_keys_0__p_rZ;
+(*jparams GDAbilityBar__m_remaining_1__pT_rJ String*)
+PROCEDURE (this: GDAbilityBar) m_remaining_1__pT_rJ*(l_id: Object): INT64;
+BEGIN
+        RETURN Math__s_max_2__hIJ(0, (jgetf_deadline__cGDAbilityBar_Slot(GDAbilityBar__u_slot_1__hT(this, l_id)) - this.f_time))
+    RETURN 0
+END m_remaining_1__pT_rJ;
+PROCEDURE (this: GDAbilityBar) m_begin_1__pJ_rV*(l_now: INT64);
+  VAR
+    l_item: Object
+    jfi_N79290: INT32
+    jfit_N79290: Object
+BEGIN
+        this.f_time := l_now
+        jfit_N79290 := jm_iterator_0__h(this.f_slots)
+        jfi_N79290 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N79290) THEN EXIT END
+            l_item := jm_next_0__h__cIterator(jfit_N79290)
+            jm_advance_1__hJ__cGDAbilityBar_Slot(l_item, l_now)
+        END
+END m_begin_1__pJ_rV;
+PROCEDURE (this: GDAbilityBar) m_input_3__pIZZ_rV*(l_index: INT32; l_held: BOOLEAN; l_pressed: BOOLEAN);
+  VAR
+    l_slot: Object
+BEGIN
+        l_slot := jm_get_1__hI__cArrayList(this.f_slots, l_index)
+        IF (l_pressed OR ((l_held & (~jgetf_held__cGDAbilityBar_Slot(l_slot))))) THEN
+            jm_trigger_1__hJ__cGDAbilityBar_Slot(l_slot, this.f_time)
+        END
+        jgetf_held__cGDAbilityBar_Slot(l_slot) := l_held
+END m_input_3__pIZZ_rV;
+PROCEDURE (this: GDAbilityBar) m_at_2__pII_rI*(l_x: INT32; l_y: INT32): INT32;
+  VAR
+    l_dx: INT32
+    l_dy: INT32
+    l_index: INT32
+BEGIN
+        l_index := 0
+        WHILE (l_index < jm_size_0__h__cArrayList(this.f_slots)) DO
+            l_dx := ((l_x - this.f_startX) - (l_index * this.f_stepX))
+            l_dy := ((l_y - this.f_startY) - (l_index * this.f_stepY))
+            IF ((((l_dx >= 0) & (l_dx < this.f_size)) & (l_dy >= 0)) & (l_dy < this.f_size)) THEN
+                RETURN l_index
+            END
+            l_index := l_index + 1
+        END
+        RETURN (-1)
+    RETURN 0
+END m_at_2__pII_rI;
+PROCEDURE (this: GDAbilityBar) m_click_4__pIIII_rV*(l_x1: INT32; l_y1: INT32; l_x2: INT32; l_y2: INT32);
+  VAR
+    l_index: INT32
+BEGIN
+        l_index := GDAbilityBar__u_at_2__hII(this, l_x1, l_y1)
+        IF ((l_index >= 0) & (l_index = GDAbilityBar__u_at_2__hII(this, l_x2, l_y2))) THEN
+            jm_trigger_1__hJ__cObject(jm_get_1__hI__cArrayList(this.f_slots, l_index), this.f_time)
+        END
+END m_click_4__pIIII_rV;
+(*jparams GDAbilityBar__m_draw_5__pOIIII_rV Graphics,_,_,_,_*)
+PROCEDURE (this: GDAbilityBar) m_draw_5__pOIIII_rV*(l_graphics: Object; l_index: INT32; l_x: INT32; l_y: INT32; l_rows: INT32);
+  VAR
+    l_start: INT32
+    l_offset: INT32
+BEGIN
+        l_start := (this.f_size - l_rows)
+        IF (l_rows > 0) THEN
+            l_offset := (((((this.f_height + (jr_idiv(l_index, 4) * this.f_size)) + l_start)) * this.f_stride) + (jr_irem(l_index, 4) * this.f_size))
+            jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, l_offset, this.f_stride, l_x, (l_y + l_start), this.f_size, l_rows, TRUE)
+        END
+END m_draw_5__pOIIII_rV;
+(*jparams GDAbilityBar__m_label_5__pOTIII_rV Graphics,String,_,_,_*)
+PROCEDURE (this: GDAbilityBar) m_label_5__pOTIII_rV*(l_graphics: Object; l_value: Object; l_kind: INT32; l_x: INT32; l_y: INT32);
+  VAR
+    l_first: INT32
+    l_glyph: INT32
+    l_offset: INT32
+    l_i: INT32
+BEGIN
+        l_first := (this.f_height + (this.f_size * (jr_idiv(((jm_size_0__h__cArrayList(this.f_icons) + 6)), 4))))
+        l_i := 0
+        LOOP
+            IF ~((l_i < jm_length_0__h__cString(l_value))) THEN EXIT END
+            LOOP
+            l_glyph := jm_indexOf_1__hC__cString(jr_str("0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"), Character__s_toUpperCase_1__hU(jm_charAt_1__hI__cString(l_value, l_i)))
+            IF (l_glyph < 0) THEN
+                EXIT
+            END
+            l_offset := ((((l_first + (((l_kind + jr_idiv(l_glyph, 10))) * 30))) * this.f_stride) + (jr_irem(l_glyph, 10) * 28))
+            jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, l_offset, this.f_stride, (l_x + (l_i * 16)), l_y, 28, 30, TRUE)
+                EXIT
+            END
+            l_i := l_i + 1
+        END
+END m_label_5__pOTIII_rV;
+(*jparams GDAbilityBar__m_paint_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDAbilityBar) m_paint_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_slot: Object
+    l_left: INT32
+    l_top: INT32
+    l_remaining: INT64
+    l_index: INT32
+BEGIN
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, 0, this.f_stride, l_x, l_y, this.f_width, this.f_height, TRUE)
+        l_index := 0
+        WHILE (l_index < jm_size_0__h__cArrayList(this.f_slots)) DO
+            l_slot := jm_get_1__hI__cArrayList(this.f_slots, l_index)
+            l_left := ((l_x + this.f_startX) + (l_index * this.f_stepX))
+            l_top := ((l_y + this.f_startY) + (l_index * this.f_stepY))
+            GDAbilityBar__u_draw_5__hOIIII(this, l_graphics, jgetf_icon__cGDAbilityBar_Slot(l_slot), l_left, l_top, this.f_size)
+            IF jgetf_highlighted__cGDAbilityBar_Slot(l_slot) THEN
+                GDAbilityBar__u_draw_5__hOIIII(this, l_graphics, (jm_size_0__h__cArrayList(this.f_icons) + 1), l_left, l_top, this.f_size)
+            END
+            IF jgetf_locked__cGDAbilityBar_Slot(l_slot) THEN
+                GDAbilityBar__u_draw_5__hOIIII(this, l_graphics, jm_size_0__h__cArrayList(this.f_icons), l_left, l_top, this.f_size)
+            END
+            l_remaining := Math__s_max_2__hIJ(0, (jgetf_deadline__cGDAbilityBar_Slot(l_slot) - this.f_time))
+            IF ((l_remaining > 0) & (jgetf_interval__cGDAbilityBar_Slot(l_slot) > 0)) THEN
+                GDAbilityBar__u_draw_5__hOIIII(this, l_graphics, (jm_size_0__h__cArrayList(this.f_icons) + 2), l_left, l_top, jr_l2i(Math__s_min_2__hIJ(this.f_size, jr_ldiv((l_remaining * this.f_size), jgetf_interval__cGDAbilityBar_Slot(l_slot)))))
+                GDAbilityBar__u_label_5__hOTIII(this, l_graphics, Long__s_toString_1__hJ(jr_ldiv(((l_remaining + 999)), 1000)), 5, ((l_left + jr_idiv(this.f_size, 2)) - 14), ((l_top + jr_idiv(this.f_size, 2)) - 12))
+            END
+            IF this.f_useKeys THEN
+                GDAbilityBar__u_label_5__hOTIII(this, l_graphics, jgetf_key__cGDAbilityBar_Slot(l_slot), 0, l_left, (l_top - 3))
+            END
+            IF (jgetf_maximum__cGDAbilityBar_Slot(l_slot) > 0) THEN
+                GDAbilityBar__u_label_5__hOTIII(this, l_graphics, Integer__s_toString_1__hI(jgetf_charges__cGDAbilityBar_Slot(l_slot)), 4, ((l_left + this.f_size) - 29), ((l_top + this.f_size) - 31))
+            END
+            l_index := l_index + 1
+        END
+END m_paint_3__pOII_rV;
+
+(*jclass GDAbilityBar_Slot extends Object*)
+(*jouter GDAbilityBar_Slot GDAbilityBar static*)
+TYPE
+  GDAbilityBar_Slot* = POINTER TO RECORD (Object)
+    f_id*: Object
+    f_name*: Object
+    f_key*: Object
+    f_icon*: INT32
+    f_interval*: INT64
+    f_deadline*: INT64
+    f_maximum*: INT32
+    f_charges*: INT32
+    f_locked*: BOOLEAN
+    f_highlighted*: BOOLEAN
+    f_triggered*: BOOLEAN
+    f_held*: BOOLEAN
+  END
+VAR
+  GDAbilityBar_Slot__sinit: BOOLEAN
+PROCEDURE GDAbilityBar_Slot__clinit*();
+BEGIN
+    IF GDAbilityBar_Slot__sinit THEN RETURN END
+    GDAbilityBar_Slot__sinit := TRUE
+    Object__clinit()
+END GDAbilityBar_Slot__clinit;
+PROCEDURE GDAbilityBar_Slot__initFields*(this: GDAbilityBar_Slot);
+BEGIN
+    this.f_id := jr_str("")
+    this.f_name := jr_str("")
+    this.f_key := jr_str("")
+END GDAbilityBar_Slot__initFields;
+PROCEDURE GDAbilityBar_Slot__init_0__p*(this: GDAbilityBar_Slot);
+BEGIN
+    Object__init_0__h(this)
+    GDAbilityBar_Slot__initFields(this)
+END GDAbilityBar_Slot__init_0__p;
+PROCEDURE GDAbilityBar_Slot__new_0__p*(): Object;
+  VAR this: GDAbilityBar_Slot
+BEGIN
+    GDAbilityBar_Slot__clinit()
+    NEW(this)
+    GDAbilityBar_Slot__init_0__p(this)
+    RETURN this
+END GDAbilityBar_Slot__new_0__p;
+PROCEDURE (this: GDAbilityBar_Slot) m_reset_0__p_rV*();
+BEGIN
+            this.f_deadline := 0
+            this.f_charges := this.f_maximum
+END m_reset_0__p_rV;
+PROCEDURE (this: GDAbilityBar_Slot) m_advance_1__pJ_rV*(l_now: INT64);
+  PROCEDURE jif_N75914(): INT64;
+  BEGIN
+    IF (this.f_charges < this.f_maximum) THEN RETURN (l_now + this.f_interval) ELSE RETURN 0 END
+  END jif_N75914;
+BEGIN
+            this.f_triggered := FALSE
+            IF ((this.f_deadline = 0) OR (this.f_deadline > l_now)) THEN
+                RETURN
+            END
+            IF ((this.f_maximum > 0) & (this.f_charges < this.f_maximum)) THEN
+                this.f_charges := this.f_charges + 1
+            END
+            this.f_deadline := jif_N75914()
+END m_advance_1__pJ_rV;
+PROCEDURE (this: GDAbilityBar_Slot) m_trigger_1__pJ_rV*(l_now: INT64);
+  PROCEDURE jif_N76053(): BOOLEAN;
+  BEGIN
+    IF (this.f_maximum = 0) THEN RETURN (this.f_deadline > l_now) ELSE RETURN (this.f_charges = 0) END
+  END jif_N76053;
+BEGIN
+            IF ((this.f_locked OR this.f_triggered) OR (jif_N76053())) THEN
+                RETURN
+            END
+            IF (this.f_maximum > 0) THEN
+                this.f_charges := this.f_charges - 1
+            END
+            IF ((this.f_interval > 0) & (this.f_deadline = 0)) THEN
+                this.f_deadline := (l_now + this.f_interval)
+            END
+            this.f_triggered := TRUE
+END m_trigger_1__pJ_rV;
+

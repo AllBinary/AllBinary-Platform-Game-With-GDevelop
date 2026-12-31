@@ -1,0 +1,174 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.metadata*)
+
+(*jclass GDBehaviorMetadata extends Object*)
+TYPE
+  GDBehaviorMetadata* = POINTER TO RECORD (Object)
+    f_commonSeps*: Object
+    f_parameterFactory*: Object
+    f_extensionNamespace*: Object
+    f_aname*: Object
+    f_fullname*: Object
+    f_defaultName*: Object
+    f_description*: Object
+    f_group*: Object
+    f_icon24x24*: Object
+    f_className*: Object
+    f_behavior*: Object
+    f_behaviorsSharedData*: Object
+    f_conditionInstructionMetadataList*: Object
+    f_actionInstructionMetadataList*: Object
+    f_nameToConditionInstructionMetadataMap*: Object
+    f_nameToActionInstructionMetadataMap*: Object
+    f_nameToExpressionMetadataMap*: Object
+    f_nameToStrExpressionMetadataMap*: Object
+  END
+VAR
+  GDBehaviorMetadata__sinit: BOOLEAN
+  GDBehaviorMetadata__sv_RETURN_*: Object
+  GDBehaviorMetadata__sv_COMPARE_*: Object
+PROCEDURE GDBehaviorMetadata__sget_RETURN_*(): Object; BEGIN GDBehaviorMetadata__clinit(); RETURN GDBehaviorMetadata__sv_RETURN_ END GDBehaviorMetadata__sget_RETURN_;
+PROCEDURE GDBehaviorMetadata__sset_RETURN_*(v: Object): Object; BEGIN GDBehaviorMetadata__clinit(); GDBehaviorMetadata__sv_RETURN_ := v; RETURN v END GDBehaviorMetadata__sset_RETURN_;
+PROCEDURE GDBehaviorMetadata__sget_COMPARE_*(): Object; BEGIN GDBehaviorMetadata__clinit(); RETURN GDBehaviorMetadata__sv_COMPARE_ END GDBehaviorMetadata__sget_COMPARE_;
+PROCEDURE GDBehaviorMetadata__sset_COMPARE_*(v: Object): Object; BEGIN GDBehaviorMetadata__clinit(); GDBehaviorMetadata__sv_COMPARE_ := v; RETURN v END GDBehaviorMetadata__sset_COMPARE_;
+PROCEDURE GDBehaviorMetadata__clinit*();
+BEGIN
+    IF GDBehaviorMetadata__sinit THEN RETURN END
+    GDBehaviorMetadata__sinit := TRUE
+    Object__clinit()
+    GDBehaviorMetadata__sv_RETURN_ := jr_str("Return ")
+    GDBehaviorMetadata__sv_COMPARE_ := jr_str("Compare ")
+END GDBehaviorMetadata__clinit;
+PROCEDURE GDBehaviorMetadata__initFields*(this: GDBehaviorMetadata);
+BEGIN
+    this.f_commonSeps := CommonSeps__s_getInstance_0__h()
+    this.f_parameterFactory := GDParameterFactory__s_getInstance_0__h()
+    this.f_conditionInstructionMetadataList := BasicArrayListD__new_0__h()
+    this.f_actionInstructionMetadataList := BasicArrayListD__new_0__h()
+    this.f_nameToConditionInstructionMetadataMap := ABHashMap__new_0__h()
+    this.f_nameToActionInstructionMetadataMap := ABHashMap__new_0__h()
+    this.f_nameToExpressionMetadataMap := ABHashMap__new_0__h()
+    this.f_nameToStrExpressionMetadataMap := ABHashMap__new_0__h()
+END GDBehaviorMetadata__initFields;
+PROCEDURE GDBehaviorMetadata__init_10__pTTTTTTTTOO*(this: GDBehaviorMetadata; l_extensionNamespace: Object; l_name: Object; l_fullname: Object; l_defaultName: Object; l_description: Object; l_group: Object; l_icon24x24: Object; l_className: Object; l_behavior: Object; l_behaviorsSharedData: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDBehaviorMetadata__initFields(this)
+        this.f_extensionNamespace := l_extensionNamespace
+        this.f_aname := l_name
+        this.f_fullname := l_fullname
+        this.f_defaultName := l_defaultName
+        this.f_description := l_description
+        this.f_group := l_group
+        this.f_icon24x24 := l_icon24x24
+        this.f_className := l_className
+        this.f_behavior := l_behavior
+        this.f_behaviorsSharedData := l_behaviorsSharedData
+END GDBehaviorMetadata__init_10__pTTTTTTTTOO;
+PROCEDURE GDBehaviorMetadata__new_10__pTTTTTTTTOO*(l_extensionNamespace: Object; l_name: Object; l_fullname: Object; l_defaultName: Object; l_description: Object; l_group: Object; l_icon24x24: Object; l_className: Object; l_behavior: Object; l_behaviorsSharedData: Object): Object;
+  VAR this: GDBehaviorMetadata
+BEGIN
+    GDBehaviorMetadata__clinit()
+    NEW(this)
+    GDBehaviorMetadata__init_10__pTTTTTTTTOO(this, l_extensionNamespace, l_name, l_fullname, l_defaultName, l_description, l_group, l_icon24x24, l_className, l_behavior, l_behaviorsSharedData)
+    RETURN this
+END GDBehaviorMetadata__new_10__pTTTTTTTTOO;
+(*jparams GDBehaviorMetadata__m_addCondition_7__pTTTTTTT_rO String,String,String,String,String,String,String*)
+PROCEDURE (this: GDBehaviorMetadata) m_addCondition_7__pTTTTTTT_rO*(l_name: Object; l_fullname: Object; l_description: Object; l_sentence: Object; l_group: Object; l_icon: Object; l_smallicon: Object): Object;
+  VAR
+    l_nameWithNamespace: Object
+    l_instructionMetadata: Object
+  PROCEDURE jif_N69177(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(this.f_extensionNamespace) THEN RETURN l_name ELSE RETURN jr_concat(this.f_extensionNamespace, l_name) END
+  END jif_N69177;
+BEGIN
+        l_nameWithNamespace := jif_N69177()
+        l_instructionMetadata := GDInstructionMetadata__new_8__hTTTTTTTT(this.f_extensionNamespace, l_nameWithNamespace, l_fullname, l_description, l_sentence, l_group, l_icon, l_smallicon)
+        jm_add_1__hO__cBasicArrayList(this.f_conditionInstructionMetadataList, l_instructionMetadata)
+        RETURN l_instructionMetadata
+    RETURN NIL
+END m_addCondition_7__pTTTTTTT_rO;
+(*jparams GDBehaviorMetadata__m_addAction_7__pTTTTTTT_rO String,String,String,String,String,String,String*)
+PROCEDURE (this: GDBehaviorMetadata) m_addAction_7__pTTTTTTT_rO*(l_name: Object; l_fullname: Object; l_description: Object; l_sentence: Object; l_group: Object; l_icon: Object; l_smallicon: Object): Object;
+  VAR
+    l_nameWithNamespace: Object
+    l_instructionMetadata: Object
+  PROCEDURE jif_N69633(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(this.f_extensionNamespace) THEN RETURN l_name ELSE RETURN jr_concat(this.f_extensionNamespace, l_name) END
+  END jif_N69633;
+BEGIN
+        l_nameWithNamespace := jif_N69633()
+        l_instructionMetadata := GDInstructionMetadata__new_8__hTTTTTTTT(this.f_extensionNamespace, l_nameWithNamespace, l_fullname, l_description, l_sentence, l_group, l_icon, l_smallicon)
+        jm_add_1__hO__cBasicArrayList(this.f_actionInstructionMetadataList, l_instructionMetadata)
+        RETURN l_instructionMetadata
+    RETURN NIL
+END m_addAction_7__pTTTTTTT_rO;
+(*jparams GDBehaviorMetadata__m_addScopedCondition_7__pTTTTTTT_rO String,String,String,String,String,String,String*)
+PROCEDURE (this: GDBehaviorMetadata) m_addScopedCondition_7__pTTTTTTT_rO*(l_name: Object; l_fullname: Object; l_description: Object; l_sentence: Object; l_group: Object; l_icon: Object; l_smallicon: Object): Object;
+  VAR
+    l_nameWithNamespace: Object
+    l_instructionMetadata: Object
+BEGIN
+        l_nameWithNamespace := jm_toString_0__h__cStringBuilder(jm_append_1__hT__cStringBuilder(jm_append_1__hT__cStringBuilder(jm_append_1__hT__cStringBuilder(StringBuilder__new_0__h(), GDBehaviorMetadata__u_getName_0__h(this)), jgetf_NAMESPACE_SEP__cGDPlatformExtension(GDPlatformExtension__s_getInstance_0__h())), l_name))
+        l_instructionMetadata := GDInstructionMetadata__new_8__hTTTTTTTT(this.f_extensionNamespace, l_nameWithNamespace, l_fullname, l_description, l_sentence, l_group, l_icon, l_smallicon)
+        jm_put_2__hTO__cABHashMap(this.f_nameToConditionInstructionMetadataMap, l_nameWithNamespace, l_instructionMetadata)
+        RETURN l_instructionMetadata
+    RETURN NIL
+END m_addScopedCondition_7__pTTTTTTT_rO;
+(*jparams GDBehaviorMetadata__m_addScopedAction_7__pTTTTTTT_rO String,String,String,String,String,String,String*)
+PROCEDURE (this: GDBehaviorMetadata) m_addScopedAction_7__pTTTTTTT_rO*(l_name: Object; l_fullname: Object; l_description: Object; l_sentence: Object; l_group: Object; l_icon: Object; l_smallicon: Object): Object;
+  VAR
+    l_nameWithNamespace: Object
+    l_instructionMetadata: Object
+BEGIN
+        l_nameWithNamespace := jm_toString_0__h__cStringBuilder(jm_append_1__hT__cStringBuilder(jm_append_1__hT__cStringBuilder(jm_append_1__hT__cStringBuilder(StringBuilder__new_0__h(), GDBehaviorMetadata__u_getName_0__h(this)), jgetf_NAMESPACE_SEP__cGDPlatformExtension(GDPlatformExtension__s_getInstance_0__h())), l_name))
+        l_instructionMetadata := GDInstructionMetadata__new_8__hTTTTTTTT(this.f_extensionNamespace, l_nameWithNamespace, l_fullname, l_description, l_sentence, l_group, l_icon, l_smallicon)
+        jm_put_2__hTO__cABHashMap(this.f_nameToActionInstructionMetadataMap, l_nameWithNamespace, l_instructionMetadata)
+        RETURN l_instructionMetadata
+    RETURN NIL
+END m_addScopedAction_7__pTTTTTTT_rO;
+(*jparams GDBehaviorMetadata__m_addExpression_5__pTTTTT_rO String,String,String,String,String*)
+PROCEDURE (this: GDBehaviorMetadata) m_addExpression_5__pTTTTT_rO*(l_name: Object; l_fullname: Object; l_description: Object; l_group: Object; l_smallicon: Object): Object;
+  VAR
+    l_expressionMetadata: Object
+BEGIN
+        l_expressionMetadata := GDExpressionMetadata__new_7__hTTTTTTT(jgetf_NUMBER__cGDParameterFactory(this.f_parameterFactory), this.f_extensionNamespace, l_name, l_fullname, l_description, l_group, l_smallicon)
+        jm_put_2__hTO__cABHashMap(this.f_nameToExpressionMetadataMap, l_name, l_expressionMetadata)
+        RETURN l_expressionMetadata
+    RETURN NIL
+END m_addExpression_5__pTTTTT_rO;
+(*jparams GDBehaviorMetadata__m_addStrExpression_5__pTTTTT_rO String,String,String,String,String*)
+PROCEDURE (this: GDBehaviorMetadata) m_addStrExpression_5__pTTTTT_rO*(l_name: Object; l_fullname: Object; l_description: Object; l_group: Object; l_smallicon: Object): Object;
+  VAR
+    l_expressionMetadata: Object
+BEGIN
+        l_expressionMetadata := GDExpressionMetadata__new_7__hTTTTTTT(jgetf_STRING__cGDParameterFactory(this.f_parameterFactory), this.f_extensionNamespace, l_name, l_fullname, l_description, l_group, l_smallicon)
+        jm_put_2__hTO__cABHashMap(this.f_nameToStrExpressionMetadataMap, l_name, l_expressionMetadata)
+        RETURN l_expressionMetadata
+    RETURN NIL
+END m_addStrExpression_5__pTTTTT_rO;
+(*jparams GDBehaviorMetadata__m_addExpressionAndConditionAndAction_7__pTTTTTTT_rO String,String,String,String,String,String,String*)
+PROCEDURE (this: GDBehaviorMetadata) m_addExpressionAndConditionAndAction_7__pTTTTTTT_rO*(l_type: Object; l_name: Object; l_fullname: Object; l_descriptionSubject: Object; l_sentenceName: Object; l_group: Object; l_icon: Object): Object;
+  VAR
+    l_expression: Object
+    l_conditionInstructionMetadata: Object
+    l_actionInstructionMetadata: Object
+  PROCEDURE jif_N71759(): Object;
+  BEGIN
+    IF ((l_type = jgetf_NUMBER__cGDParameterFactory(this.f_parameterFactory))) THEN RETURN GDBehaviorMetadata__u_addExpression_5__hTTTTT(this, l_name, l_fullname, jm_toString_0__h__cStringBuilder(jm_append_1__hT__cStringBuilder(jm_append_1__hT__cStringBuilder(jm_append_1__hT__cStringBuilder(StringBuilder__new_0__h(), GDBehaviorMetadata__sget_RETURN_()), l_descriptionSubject), jgetf_PERIOD__cCommonSeps(this.f_commonSeps))), l_group, l_icon) ELSE RETURN GDBehaviorMetadata__u_addStrExpression_5__hTTTTT(this, l_name, l_fullname, jm_toString_0__h__cStringBuilder(jm_append_1__hT__cStringBuilder(jm_append_1__hT__cStringBuilder(jm_append_1__hT__cStringBuilder(StringBuilder__new_0__h(), GDBehaviorMetadata__sget_RETURN_()), l_descriptionSubject), jgetf_PERIOD__cCommonSeps(this.f_commonSeps))), l_group, l_icon) END
+  END jif_N71759;
+BEGIN
+        l_expression := jif_N71759()
+        l_conditionInstructionMetadata := GDBehaviorMetadata__u_addScopedCondition_7__hTTTTTTT(this, l_name, l_fullname, jm_toString_0__h__cStringBuilder(jm_append_1__hT__cStringBuilder(jm_append_1__hT__cStringBuilder(jm_append_1__hT__cStringBuilder(StringBuilder__new_0__h(), GDBehaviorMetadata__sget_COMPARE_()), l_descriptionSubject), jgetf_PERIOD__cCommonSeps(this.f_commonSeps))), l_sentenceName, l_group, l_icon, l_icon)
+        l_actionInstructionMetadata := GDBehaviorMetadata__u_addScopedAction_7__hTTTTTTT(this, jr_concat(jr_str("Set"), l_name), l_fullname, jm_toString_0__h__cStringBuilder(jm_append_1__hT__cStringBuilder(jm_append_1__hT__cStringBuilder(jm_append_1__hT__cStringBuilder(StringBuilder__new_0__h(), GDBehaviorMetadata__sget_COMPARE_()), l_descriptionSubject), jgetf_PERIOD__cCommonSeps(this.f_commonSeps))), l_sentenceName, l_group, l_icon, l_icon)
+        RETURN GDMultipleInstructionMetadata__new_3__hOOO(l_expression, l_conditionInstructionMetadata, l_actionInstructionMetadata)
+    RETURN NIL
+END m_addExpressionAndConditionAndAction_7__pTTTTTTT_rO;
+PROCEDURE (this: GDBehaviorMetadata) m_getName_0__p_rT*(): Object;
+BEGIN
+        RETURN jgetf_type__cGDProjectBehavior(this.f_behavior)
+    RETURN NIL
+END m_getName_0__p_rT;
+

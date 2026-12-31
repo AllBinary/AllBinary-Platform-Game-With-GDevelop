@@ -1,0 +1,52 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass BaseOffsetBehavior extends Object*)
+TYPE
+  BaseOffsetBehavior* = POINTER TO RECORD (Object)
+  END
+VAR
+  BaseOffsetBehavior__sinit: BOOLEAN
+  BaseOffsetBehavior__sv_instance*: Object
+PROCEDURE BaseOffsetBehavior__sget_instance*(): Object; BEGIN BaseOffsetBehavior__clinit(); RETURN BaseOffsetBehavior__sv_instance END BaseOffsetBehavior__sget_instance;
+PROCEDURE BaseOffsetBehavior__sset_instance*(v: Object): Object; BEGIN BaseOffsetBehavior__clinit(); BaseOffsetBehavior__sv_instance := v; RETURN v END BaseOffsetBehavior__sset_instance;
+PROCEDURE BaseOffsetBehavior__clinit*();
+BEGIN
+    IF BaseOffsetBehavior__sinit THEN RETURN END
+    BaseOffsetBehavior__sinit := TRUE
+    Object__clinit()
+    BaseOffsetBehavior__sv_instance := BaseOffsetBehavior__new_0__h()
+END BaseOffsetBehavior__clinit;
+PROCEDURE BaseOffsetBehavior__initFields*(this: BaseOffsetBehavior);
+BEGIN
+END BaseOffsetBehavior__initFields;
+PROCEDURE BaseOffsetBehavior__init_0__p*(this: BaseOffsetBehavior);
+BEGIN
+    Object__init_0__h(this)
+    BaseOffsetBehavior__initFields(this)
+END BaseOffsetBehavior__init_0__p;
+PROCEDURE BaseOffsetBehavior__new_0__p*(): Object;
+  VAR this: BaseOffsetBehavior
+BEGIN
+    BaseOffsetBehavior__clinit()
+    NEW(this)
+    BaseOffsetBehavior__init_0__p(this)
+    RETURN this
+END BaseOffsetBehavior__new_0__p;
+PROCEDURE BaseOffsetBehavior__s_getInstance_0__p*(): Object;
+BEGIN
+    BaseOffsetBehavior__clinit()
+        RETURN BaseOffsetBehavior__sget_instance()
+    RETURN NIL
+END BaseOffsetBehavior__s_getInstance_0__p;
+PROCEDURE (this: BaseOffsetBehavior) m_PointX_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN 0
+    RETURN 0
+END m_PointX_1__pI_rI;
+PROCEDURE (this: BaseOffsetBehavior) m_PointY_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN 0
+    RETURN 0
+END m_PointY_1__pI_rI;
+

@@ -23,6 +23,15 @@ macro_rules! jcall {
 pub struct GDHedgehogMotion {
     pub bodies: Option<Rc<RefCell<IdentityHashMap<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>, Option<Rc<RefCell<Body>>>>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDHedgehogMotion
+impl crate::java::lang::JavaCycles::JavaTrace for GDHedgehogMotion {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.bodies, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.bodies);
+    }
+}
 
 
 impl GDHedgehogMotion {
@@ -40,7 +49,7 @@ impl GDHedgehogMotion {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -97,8 +106,8 @@ impl GDHedgehogMotion {
         if !({ let java_field = jcall!(body).jump.clone(); java_field }) && ({ let java_field = jcall!(body).previousJump.clone(); java_field }) && ({ let java_field = jcall!(body).vy.clone(); java_field }) < -jump * jumpReducer {
             jcall!(body).vy = -jump * jumpReducer;
         }
-        let mut steps: i32 = (1).max((((((((100).min(milliseconds)) as f64) / 8.0) as f64).ceil()) as i32));
-        let mut dt: f64 = (((100).min(milliseconds)) as f64) * 0.001 / ((steps) as f64);
+        let mut steps: i32 = (1).max(((((((((100) as i64).min((milliseconds) as i64)) as f64) / 8.0) as f64).ceil()) as i32));
+        let mut dt: f64 = ((((100) as i64).min((milliseconds) as i64)) as f64) * 0.001 / ((steps) as f64);
         for i in (0..steps) {
             let mut bottom: f64 = ({ let java_field = jcall!(body).y.clone(); java_field }) + foot;
             let mut rate: f64 = (if ({ let java_field = jcall!(body).grounded.clone(); java_field }) { ((if direction == 0 { friction.clone() } else { ((if ({ let java_field = jcall!(body).vx.clone(); java_field }) * ((direction) as f64) < 0.0 { braking.clone() } else { acceleration.clone() })) })) } else { airAcceleration.clone() });
@@ -113,7 +122,7 @@ impl GDHedgehogMotion {
             jcall!(body).x += dx.clone();
             jcall!(body).vy = { let assigned = (fallLimit).min(({ let java_field = jcall!(body).vy.clone(); java_field }) + gravity * dt); assigned };
             let mut dy: f64 = ({ let java_field = jcall!(body).vy.clone(); java_field }) * dt;
-            let mut snap: f64 = (if ({ let java_field = jcall!(body).grounded.clone(); java_field }) { (3).max((dx.clone()).abs() + 1.0) } else { ((1) as f64) });
+            let mut snap: f64 = (if ({ let java_field = jcall!(body).grounded.clone(); java_field }) { ((3) as f64).max(((dx.clone()).abs() + 1.0) as f64) } else { ((1) as f64) });
             let mut surface: f64 = { let java_receiver = profile.clone(); let java_arguments = (({ let java_field = jcall!(body).x.clone(); java_field }) + sensor, bottom.clone(), snap.clone(), (snap).max(dy),); let java_result = jcall!(java_receiver).support(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3); java_result };
             if ({ let java_field = jcall!(body).vy.clone(); java_field }) >= 0.0 && (surface.clone()).is_finite() {
                 jcall!(body).y = surface - foot;
@@ -161,6 +170,13 @@ pub struct Body {
     pub jump: bool,
     pub previousJump: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Body
+impl crate::java::lang::JavaCycles::JavaTrace for Body {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Body {
@@ -189,12 +205,21 @@ impl Body {
         }
 
         pub fn new(mut layer: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(layer))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(layer))))
         }
 }
 
 pub struct Profile {
     pub edges: Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Profile
+impl crate::java::lang::JavaCycles::JavaTrace for Profile {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.edges, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.edges);
+    }
 }
 
 
@@ -224,7 +249,7 @@ impl Profile {
         }
 
         pub fn new(mut encoded: String) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(encoded))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(encoded))))
         }
         
 

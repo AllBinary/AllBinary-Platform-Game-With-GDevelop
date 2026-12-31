@@ -1,0 +1,192 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDPhysicsJoints extends Object*)
+TYPE
+  GDPhysicsJoints* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDPhysicsJoints__sinit: BOOLEAN
+PROCEDURE GDPhysicsJoints__clinit*();
+BEGIN
+    IF GDPhysicsJoints__sinit THEN RETURN END
+    GDPhysicsJoints__sinit := TRUE
+    Object__clinit()
+END GDPhysicsJoints__clinit;
+PROCEDURE GDPhysicsJoints__initFields*(this: GDPhysicsJoints);
+BEGIN
+END GDPhysicsJoints__initFields;
+PROCEDURE GDPhysicsJoints__init_0__p*(this: GDPhysicsJoints);
+BEGIN
+    Object__init_0__h(this)
+    GDPhysicsJoints__initFields(this)
+END GDPhysicsJoints__init_0__p;
+PROCEDURE GDPhysicsJoints__new_0__p*(): Object;
+  VAR this: GDPhysicsJoints
+BEGIN
+    GDPhysicsJoints__clinit()
+    NEW(this)
+    GDPhysicsJoints__init_0__p(this)
+    RETURN this
+END GDPhysicsJoints__new_0__p;
+(*jparams GDPhysicsJoints__s_enabled_1__pT String*)
+PROCEDURE GDPhysicsJoints__s_enabled_1__pT*(l_value: Object): BOOLEAN;
+BEGIN
+    GDPhysicsJoints__clinit()
+        RETURN ((jm_equalsIgnoreCase_1__hT__cString(jr_str("yes"), l_value) OR jm_equals_1__hT__cString(jr_str("1"), l_value)) OR Boolean__s_parseBoolean_1__hT(l_value))
+    RETURN FALSE
+END GDPhysicsJoints__s_enabled_1__pT;
+PROCEDURE GDPhysicsJoints__s_angle_1__pD*(l_degrees: LONGREAL): REAL;
+BEGIN
+    GDPhysicsJoints__clinit()
+        RETURN jr_d2f(Math__s_toRadians_1__hD(l_degrees))
+    RETURN 0.0S0
+END GDPhysicsJoints__s_angle_1__pD;
+(*jparams GDPhysicsJoints__s_axis_2__pOD Body,_*)
+PROCEDURE GDPhysicsJoints__s_axis_2__pOD*(l_owner: Object; l_degrees: LONGREAL): Object;
+  VAR
+    l_angle: LONGREAL
+BEGIN
+    GDPhysicsJoints__clinit()
+        l_angle := (Math__s_toRadians_1__hD(l_degrees) - jr_d(jm_getAngle_0__h__cBody(l_owner)))
+        RETURN Vec2__s_of_2__hFF(jr_d2f(Math__s_cos_1__hD(l_angle)), jr_d2f(Math__s_sin_1__hD(l_angle)))
+    RETURN NIL
+END GDPhysicsJoints__s_axis_2__pOD;
+(*jparams GDPhysicsJoints__s_position_3__pOIF GDInstruction,_,_*)
+PROCEDURE GDPhysicsJoints__s_position_3__pOIF*(l_action: Object; l_index: INT32; l_scale: REAL): Object;
+BEGIN
+    GDPhysicsJoints__clinit()
+        RETURN Vec2__s_of_2__hFF((jr_d2f(jm_n_1__hI__cGDInstruction(l_action, l_index)) / l_scale), (jr_d2f(jm_n_1__hI__cGDInstruction(l_action, (l_index + 1))) / l_scale))
+    RETURN NIL
+END GDPhysicsJoints__s_position_3__pOIF;
+(*jparams GDPhysicsJoints__s_create_5__pTOOOF String,Body,Body,GDInstruction,_*)
+PROCEDURE GDPhysicsJoints__s_create_5__pTOOOF*(l_type: Object; l_a: Object; l_b: Object; l_data: Object; l_scale: REAL): Object;
+  VAR
+    l_first: Object
+    l_second: Object
+    l_localA: Object
+    l_localB: Object
+    l_result: Object
+    l_friction: Object
+    l_rope: Object
+    l_weld: Object
+    l_wheel: Object
+    l_pulley: Object
+    l_ratio: REAL
+    l_slider: Object
+    l_pivot: Object
+    l_distance: Object
+  PROCEDURE jif_N81505(): REAL;
+  BEGIN
+    IF (jm_n_1__hI__cGDInstruction(l_data, 7) > jr_d(0.0D0)) THEN RETURN (jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 7)) / l_scale) ELSE RETURN jm_length_0__h__cVec2(jm_sub_1__hO__cVec2(l_second, l_first)) END
+  END jif_N81505;
+  PROCEDURE jif_N81869(): REAL;
+  BEGIN
+    IF (jm_n_1__hI__cGDInstruction(l_data, 8) > jr_d(0.0D0)) THEN RETURN jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 8)) ELSE RETURN 1 END
+  END jif_N81869;
+  PROCEDURE jif_N82282(): REAL;
+  BEGIN
+    IF (jm_n_1__hI__cGDInstruction(l_data, 8) > jr_d(0.0D0)) THEN RETURN jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 8)) ELSE RETURN 1 END
+  END jif_N82282;
+  PROCEDURE jif_N82917(): REAL;
+  BEGIN
+    IF (l_ratio > jr_d2f(jr_d(0.0S0))) THEN RETURN l_ratio ELSE RETURN 1 END
+  END jif_N82917;
+  PROCEDURE jif_N84888(): REAL;
+  BEGIN
+    IF (jm_length_0__h__cString(jm_p_1__hI__cGDInstruction(l_data, 9)) = 0) THEN RETURN 1 ELSE RETURN jr_d2f(Math__s_max_2__hID(0, jm_n_1__hI__cGDInstruction(l_data, 9))) END
+  END jif_N84888;
+BEGIN
+    GDPhysicsJoints__clinit()
+        l_first := GDPhysicsJoints__s_position_3__hOIF(l_data, 2, l_scale)
+        l_second := GDPhysicsJoints__s_position_3__hOIF(l_data, 5, l_scale)
+        l_localA := jm_getLocalPoint_1__hO__cBody(l_a, l_first)
+        l_localB := jm_getLocalPoint_1__hO__cBody(l_b, l_second)
+        
+        IF jm_equals_1__hT__cString(jr_str("Physics2::AddDistanceJoint"), l_type) THEN
+            l_distance := DistanceJointDef__new_0__h()
+            jm_initialize_4__hOOOO__cDistanceJointDef(l_distance, l_a, l_b, l_first, l_second)
+            IF (jm_n_1__hI__cGDInstruction(l_data, 7) > jr_d(0.0D0)) THEN
+                jgetf_length__cDistanceJointDef(l_distance) := jr_d2i((jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 7)) / l_scale))
+            END
+            jgetf_frequencyHz__cDistanceJointDef(l_distance) := jr_d2f(Math__s_max_2__hID(0, jm_n_1__hI__cGDInstruction(l_data, 8)))
+            jgetf_dampingRatio__cDistanceJointDef(l_distance) := jif_N84888()
+            l_result := l_distance
+        ELSIF jm_equals_1__hT__cString(jr_str("Physics2::AddRevoluteJointBetweenTwoBodies"), l_type) THEN
+            l_pivot := RevoluteJointDef__new_0__h()
+            jm_set_1__hO__cVec2(jgetf_localAnchorA__cRevoluteJointDef(l_pivot), l_localA)
+            jm_set_1__hO__cVec2(jgetf_localAnchorB__cRevoluteJointDef(l_pivot), l_localB)
+            jgetf_enableLimit__cRevoluteJointDef(l_pivot) := GDPhysicsJoints__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_data, 7))
+            jgetf_referenceAngle__cRevoluteJointDef(l_pivot) := GDPhysicsJoints__s_angle_1__hD(jm_n_1__hI__cGDInstruction(l_data, 8))
+            jgetf_lowerAngle__cRevoluteJointDef(l_pivot) := GDPhysicsJoints__s_angle_1__hD(jm_n_1__hI__cGDInstruction(l_data, 9))
+            jgetf_upperAngle__cRevoluteJointDef(l_pivot) := GDPhysicsJoints__s_angle_1__hD(jm_n_1__hI__cGDInstruction(l_data, 10))
+            jgetf_enableMotor__cRevoluteJointDef(l_pivot) := GDPhysicsJoints__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_data, 11))
+            jgetf_motorSpeed__cRevoluteJointDef(l_pivot) := GDPhysicsJoints__s_angle_1__hD(jm_n_1__hI__cGDInstruction(l_data, 12))
+            jgetf_maxMotorTorque__cRevoluteJointDef(l_pivot) := jr_d2f(Math__s_max_2__hID(0, jm_n_1__hI__cGDInstruction(l_data, 13)))
+            l_result := l_pivot
+        ELSIF jm_equals_1__hT__cString(jr_str("Physics2::AddPrismaticJoint"), l_type) THEN
+            l_slider := PrismaticJointDef__new_0__h()
+            jm_set_1__hO__cVec2(jgetf_localAnchorA__cPrismaticJointDef(l_slider), l_localA)
+            jm_set_1__hO__cVec2(jgetf_localAnchorB__cPrismaticJointDef(l_slider), l_localB)
+            jm_set_1__hO__cVec2(jgetf_localAxisA__cPrismaticJointDef(l_slider), GDPhysicsJoints__s_axis_2__hOD(l_a, jm_n_1__hI__cGDInstruction(l_data, 7)))
+            jgetf_referenceAngle__cPrismaticJointDef(l_slider) := GDPhysicsJoints__s_angle_1__hD(jm_n_1__hI__cGDInstruction(l_data, 8))
+            jgetf_enableLimit__cPrismaticJointDef(l_slider) := GDPhysicsJoints__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_data, 9))
+            jgetf_lowerTranslation__cPrismaticJointDef(l_slider) := (jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 10)) / l_scale)
+            jgetf_upperTranslation__cPrismaticJointDef(l_slider) := (jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 11)) / l_scale)
+            jgetf_enableMotor__cPrismaticJointDef(l_slider) := GDPhysicsJoints__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_data, 12))
+            jgetf_motorSpeed__cPrismaticJointDef(l_slider) := (jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 13)) / l_scale)
+            jgetf_maxMotorForce__cPrismaticJointDef(l_slider) := jr_d2f(Math__s_max_2__hID(0, jm_n_1__hI__cGDInstruction(l_data, 14)))
+            l_result := l_slider
+        ELSIF jm_equals_1__hT__cString(jr_str("Physics2::AddPulleyJoint"), l_type) THEN
+            l_pulley := PulleyJointDef__new_0__h()
+            l_ratio := jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 13))
+            jm_initialize_7__hOOOOOOF__cPulleyJointDef(l_pulley, l_a, l_b, GDPhysicsJoints__s_position_3__hOIF(l_data, 7, l_scale), GDPhysicsJoints__s_position_3__hOIF(l_data, 9, l_scale), l_first, l_second, jif_N82917())
+            IF (jm_n_1__hI__cGDInstruction(l_data, 11) > jr_d(0.0D0)) THEN
+                jgetf_lengthA__cPulleyJointDef(l_pulley) := (jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 11)) / l_scale)
+            END
+            IF (jm_n_1__hI__cGDInstruction(l_data, 12) > jr_d(0.0D0)) THEN
+                jgetf_lengthB__cPulleyJointDef(l_pulley) := (jr_d2f(jm_n_1__hI__cGDInstruction(l_data, 12)) / l_scale)
+            END
+            l_result := l_pulley
+        ELSIF jm_equals_1__hT__cString(jr_str("Physics2::AddWheelJoint"), l_type) THEN
+            l_wheel := WheelJointDef__new_0__h()
+            jm_set_1__hO__cVec2(jgetf_localAnchorA__cWheelJointDef(l_wheel), l_localA)
+            jm_set_1__hO__cVec2(jgetf_localAnchorB__cWheelJointDef(l_wheel), l_localB)
+            jm_set_1__hO__cVec2(jgetf_localAxisA__cWheelJointDef(l_wheel), GDPhysicsJoints__s_axis_2__hOD(l_a, jm_n_1__hI__cGDInstruction(l_data, 7)))
+            jgetf_frequencyHz__cWheelJointDef(l_wheel) := jif_N82282()
+            jgetf_dampingRatio__cWheelJointDef(l_wheel) := jr_d2f(Math__s_max_2__hID(0, jm_n_1__hI__cGDInstruction(l_data, 9)))
+            jgetf_enableMotor__cWheelJointDef(l_wheel) := GDPhysicsJoints__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_data, 10))
+            jgetf_motorSpeed__cWheelJointDef(l_wheel) := GDPhysicsJoints__s_angle_1__hD(jm_n_1__hI__cGDInstruction(l_data, 11))
+            jgetf_maxMotorTorque__cWheelJointDef(l_wheel) := jr_d2f(Math__s_max_2__hID(0, jm_n_1__hI__cGDInstruction(l_data, 12)))
+            l_result := l_wheel
+        ELSIF jm_equals_1__hT__cString(jr_str("Physics2::AddWeldJoint"), l_type) THEN
+            l_weld := WeldJointDef__new_0__h()
+            jm_set_1__hO__cVec2(jgetf_localAnchorA__cWeldJointDef(l_weld), l_localA)
+            jm_set_1__hO__cVec2(jgetf_localAnchorB__cWeldJointDef(l_weld), l_localB)
+            jgetf_referenceAngle__cWeldJointDef(l_weld) := GDPhysicsJoints__s_angle_1__hD(jm_n_1__hI__cGDInstruction(l_data, 7))
+            jgetf_frequencyHz__cWeldJointDef(l_weld) := jif_N81869()
+            jgetf_dampingRatio__cWeldJointDef(l_weld) := jr_d2f(Math__s_max_2__hID(0, jm_n_1__hI__cGDInstruction(l_data, 9)))
+            l_result := l_weld
+        ELSIF jm_equals_1__hT__cString(jr_str("Physics2::AddRopeJoint"), l_type) THEN
+            l_rope := RopeJointDef__new_0__h()
+            jm_set_1__hO__cVec2(jgetf_localAnchorA__cRopeJointDef(l_rope), l_localA)
+            jm_set_1__hO__cVec2(jgetf_localAnchorB__cRopeJointDef(l_rope), l_localB)
+            jgetf_maxLength__cRopeJointDef(l_rope) := jif_N81505()
+            l_result := l_rope
+        ELSIF jm_equals_1__hT__cString(jr_str("Physics2::AddFrictionJoint"), l_type) THEN
+            l_friction := FrictionJointDef__new_0__h()
+            jm_set_1__hO__cVec2(jgetf_localAnchorA__cFrictionJointDef(l_friction), l_localA)
+            jm_set_1__hO__cVec2(jgetf_localAnchorB__cFrictionJointDef(l_friction), l_localB)
+            jgetf_maxForce__cFrictionJointDef(l_friction) := jr_d2f(Math__s_max_2__hID(0, jm_n_1__hI__cGDInstruction(l_data, 7)))
+            jgetf_maxTorque__cFrictionJointDef(l_friction) := jr_d2f(Math__s_max_2__hID(0, jm_n_1__hI__cGDInstruction(l_data, 8)))
+            l_result := l_friction
+        ELSE
+            jr_throw(IllegalArgumentException__new_1__hT(l_type))
+        END
+        jgetf_bodyA__cJointDef(l_result) := l_a
+        jgetf_bodyB__cJointDef(l_result) := l_b
+        jgetf_collideConnected__cJointDef(l_result) := GDPhysicsJoints__s_enabled_1__hT(jm_p_1__hI__cGDInstruction(l_data, (jm_parameterCount_0__h__cGDInstruction(l_data) - 2)))
+        RETURN l_result
+    RETURN NIL
+END GDPhysicsJoints__s_create_5__pTOOOF;
+

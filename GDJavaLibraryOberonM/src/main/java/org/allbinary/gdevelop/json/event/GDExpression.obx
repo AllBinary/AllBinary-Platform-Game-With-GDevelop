@@ -1,0 +1,39 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event*)
+
+(*jclass GDExpression extends Object*)
+TYPE
+  GDExpression* = POINTER TO RECORD (Object)
+    f_plainString*: Object
+  END
+VAR
+  GDExpression__sinit: BOOLEAN
+PROCEDURE GDExpression__clinit*();
+BEGIN
+    IF GDExpression__sinit THEN RETURN END
+    GDExpression__sinit := TRUE
+    Object__clinit()
+END GDExpression__clinit;
+PROCEDURE GDExpression__initFields*(this: GDExpression);
+BEGIN
+END GDExpression__initFields;
+PROCEDURE GDExpression__init_1__pT*(this: GDExpression; l_plainString: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDExpression__initFields(this)
+        this.f_plainString := l_plainString
+END GDExpression__init_1__pT;
+PROCEDURE GDExpression__new_1__pT*(l_plainString: Object): Object;
+  VAR this: GDExpression
+BEGIN
+    GDExpression__clinit()
+    NEW(this)
+    GDExpression__init_1__pT(this, l_plainString)
+    RETURN this
+END GDExpression__new_1__pT;
+PROCEDURE (this: GDExpression) m_toString_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_plainString
+    RETURN NIL
+END m_toString_0__p_rT;
+

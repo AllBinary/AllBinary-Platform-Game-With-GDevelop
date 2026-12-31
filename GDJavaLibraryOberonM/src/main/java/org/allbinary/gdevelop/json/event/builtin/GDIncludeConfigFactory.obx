@@ -1,0 +1,46 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event.builtin*)
+
+(*jclass GDIncludeConfigFactory extends Object*)
+TYPE
+  GDIncludeConfigFactory* = POINTER TO RECORD (Object)
+    f_INCLUDE_ALL*: INT32
+    f_INCLUDE_EVENTS_GROUP*: INT32
+  END
+VAR
+  GDIncludeConfigFactory__sinit: BOOLEAN
+  GDIncludeConfigFactory__sv_instance*: Object
+PROCEDURE GDIncludeConfigFactory__sget_instance*(): Object; BEGIN GDIncludeConfigFactory__clinit(); RETURN GDIncludeConfigFactory__sv_instance END GDIncludeConfigFactory__sget_instance;
+PROCEDURE GDIncludeConfigFactory__sset_instance*(v: Object): Object; BEGIN GDIncludeConfigFactory__clinit(); GDIncludeConfigFactory__sv_instance := v; RETURN v END GDIncludeConfigFactory__sset_instance;
+PROCEDURE GDIncludeConfigFactory__clinit*();
+BEGIN
+    IF GDIncludeConfigFactory__sinit THEN RETURN END
+    GDIncludeConfigFactory__sinit := TRUE
+    Object__clinit()
+    GDIncludeConfigFactory__sv_instance := GDIncludeConfigFactory__new_0__h()
+END GDIncludeConfigFactory__clinit;
+PROCEDURE GDIncludeConfigFactory__initFields*(this: GDIncludeConfigFactory);
+BEGIN
+    this.f_INCLUDE_ALL := 0
+    this.f_INCLUDE_EVENTS_GROUP := 1
+END GDIncludeConfigFactory__initFields;
+PROCEDURE GDIncludeConfigFactory__init_0__p*(this: GDIncludeConfigFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDIncludeConfigFactory__initFields(this)
+END GDIncludeConfigFactory__init_0__p;
+PROCEDURE GDIncludeConfigFactory__new_0__p*(): Object;
+  VAR this: GDIncludeConfigFactory
+BEGIN
+    GDIncludeConfigFactory__clinit()
+    NEW(this)
+    GDIncludeConfigFactory__init_0__p(this)
+    RETURN this
+END GDIncludeConfigFactory__new_0__p;
+PROCEDURE GDIncludeConfigFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDIncludeConfigFactory__clinit()
+        RETURN GDIncludeConfigFactory__sget_instance()
+    RETURN NIL
+END GDIncludeConfigFactory__s_getInstance_0__p;
+

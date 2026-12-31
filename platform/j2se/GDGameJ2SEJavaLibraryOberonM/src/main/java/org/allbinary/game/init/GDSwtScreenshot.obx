@@ -1,0 +1,82 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.init*)
+
+(*jclass GDSwtScreenshot extends GDScreenshot*)
+TYPE
+  GDSwtScreenshot* = POINTER TO RECORD (GDScreenshot)
+  END
+VAR
+  GDSwtScreenshot__sinit: BOOLEAN
+PROCEDURE GDSwtScreenshot__clinit*();
+BEGIN
+    IF GDSwtScreenshot__sinit THEN RETURN END
+    GDSwtScreenshot__sinit := TRUE
+    GDScreenshot__clinit()
+END GDSwtScreenshot__clinit;
+PROCEDURE GDSwtScreenshot__initFields*(this: GDSwtScreenshot);
+BEGIN
+END GDSwtScreenshot__initFields;
+PROCEDURE GDSwtScreenshot__init_0__p*(this: GDSwtScreenshot);
+BEGIN
+    GDScreenshot__init_0__h(this)
+    GDSwtScreenshot__initFields(this)
+END GDSwtScreenshot__init_0__p;
+PROCEDURE GDSwtScreenshot__new_0__p*(): Object;
+  VAR this: GDSwtScreenshot
+BEGIN
+    GDSwtScreenshot__clinit()
+    NEW(this)
+    GDSwtScreenshot__init_0__p(this)
+    RETURN this
+END GDSwtScreenshot__new_0__p;
+(*jparams GDSwtScreenshot__m_save_1__pT_rV String*)
+PROCEDURE (this: GDSwtScreenshot) m_save_1__pT_rV*(l_filename: Object);
+  VAR
+    l_target: Object
+    l_display: Object
+    l_loader: Object
+BEGIN
+        l_target := jm_normalize_0__h(jm_toAbsolutePath_0__h(Paths__s_get_1__hT(l_filename)))
+        l_display := EclipseDisplay__s_getDefault_0__h()
+        l_loader := ImageLoader__new_0__h()
+        jm_syncExec_1__hO__cEclipseDisplay(l_display, GDSwtScreenshot_1__anew(this, l_loader))
+        Files__s_createDirectories_1__hU(jm_getParent_0__h__cPath(l_target))
+        jm_save_2__hTI__cImageLoader(l_loader, jm_toString_0__h__cPath(l_target), SWT__sget_IMAGE_PNG())
+END m_save_1__pT_rV;
+
+(*jclass GDSwtScreenshot_1 extends Runnable*)
+(*jouter GDSwtScreenshot_1 GDSwtScreenshot inner*)
+TYPE
+  GDSwtScreenshot_1* = POINTER TO RECORD (Runnable)
+    f_jouter_GDSwtScreenshot_1*: Object
+    f_c_loader*: Object
+  END
+VAR
+  GDSwtScreenshot_1__sinit: BOOLEAN
+PROCEDURE GDSwtScreenshot_1__clinit*(); BEGIN END GDSwtScreenshot_1__clinit;
+PROCEDURE GDSwtScreenshot_1__initFields*(this: GDSwtScreenshot_1);
+BEGIN
+END GDSwtScreenshot_1__initFields;
+PROCEDURE GDSwtScreenshot_1__anew*(l_jouter: Object; c_loader: Object): Object;
+  VAR this: GDSwtScreenshot_1
+BEGIN
+    NEW(this)
+    this.f_jouter_GDSwtScreenshot_1 := l_jouter
+    this.f_c_loader := c_loader
+    Runnable__init_0__h(this)
+    GDSwtScreenshot_1__initFields(this)
+    RETURN this
+END GDSwtScreenshot_1__anew;
+PROCEDURE (this: GDSwtScreenshot_1) m_run_0__p_rV*();
+  VAR
+    l_device: Object
+    l_frame: Object
+BEGIN
+                l_device := jcast_SwtDeviceDisplay(jm_getDeviceDisplay_0__h__cDevice(DeviceFactory__s_getDevice_0__h()))
+                l_frame := jm_getDisplayImage_0__h__cSwtDeviceDisplay(l_device)
+                IF ((l_frame = NIL) OR jm_isDisposed_0__h__cImage(jgetf_image__cSwtMutableImage(l_frame))) THEN
+                    jr_throw(IllegalStateException__new_1__hT(jr_str("No game frame available")))
+                END
+                jgetf_data__cImageLoader(this.f_c_loader) := jr_putObj(jr_newObjArray(1), 0, jm_getImageData_0__h__cImage(jgetf_image__cSwtMutableImage(l_frame)))
+END m_run_0__p_rV;
+

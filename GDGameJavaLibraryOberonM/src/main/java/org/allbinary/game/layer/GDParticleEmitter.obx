@@ -1,0 +1,418 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDParticleEmitter extends Object*)
+TYPE
+  GDParticleEmitter* = POINTER TO RECORD (Object)
+    f_particles*: JObjArray
+    f_random*: Object
+    f_count*: INT32
+    f_remaining*: INT32
+    f_credit*: LONGREAL
+    f_flow*: LONGREAL
+    f_autoDestroy*: BOOLEAN
+    f_radius*: LONGREAL
+    f_angle*: LONGREAL
+    f_arc*: LONGREAL
+    f_force*: LONGREAL
+    f_forceRange*: LONGREAL
+    f_lifetime*: LONGREAL
+    f_lifeRange*: LONGREAL
+    f_gravityX*: LONGREAL
+    f_gravityY*: LONGREAL
+    f_start*: JIntArray
+    f_end*: JIntArray
+    f_additive*: BOOLEAN
+    f_line*: BOOLEAN
+    f_width*: LONGREAL
+    f_height*: LONGREAL
+    f_initialSize*: LONGREAL
+    f_sizeChange*: LONGREAL
+    f_texture*: JIntArray
+    f_textureWidth*: INT32
+    f_textureHeight*: INT32
+    f_pixels*: JIntArray
+    f_disk*: BOOLEAN
+    f_minSpin*: LONGREAL
+    f_spinRange*: LONGREAL
+  END
+VAR
+  GDParticleEmitter__sinit: BOOLEAN
+PROCEDURE GDParticleEmitter__clinit*();
+BEGIN
+    IF GDParticleEmitter__sinit THEN RETURN END
+    GDParticleEmitter__sinit := TRUE
+    Object__clinit()
+END GDParticleEmitter__clinit;
+PROCEDURE GDParticleEmitter__initFields*(this: GDParticleEmitter);
+BEGIN
+    this.f_random := Random__new_0__h()
+    this.f_texture := jr_putInt(jr_newIntArray(1), 0, (-1))
+    this.f_textureWidth := 1
+    this.f_textureHeight := 1
+    this.f_pixels := jr_newIntArray(0)
+END GDParticleEmitter__initFields;
+PROCEDURE GDParticleEmitter__init_22__pIIDZDDDDDDDDDAIAIZZDDDDT*(this: GDParticleEmitter; l_capacity: INT32; l_tank: INT32; l_flow: LONGREAL; l_autoDestroy: BOOLEAN; l_radius: LONGREAL; l_fromAngle: LONGREAL; l_toAngle: LONGREAL; l_minForce: LONGREAL; l_maxForce: LONGREAL; l_minLife: LONGREAL; l_maxLife: LONGREAL; l_gravityX: LONGREAL; l_gravityY: LONGREAL; l_start: JIntArray; l_end: JIntArray; l_additive: BOOLEAN; l_line: BOOLEAN; l_width: LONGREAL; l_height: LONGREAL; l_initialSize: LONGREAL; l_finalSize: LONGREAL; l_resource: Object);
+  VAR
+    l_image: Object
+BEGIN
+    Object__init_0__h(this)
+    GDParticleEmitter__initFields(this)
+        this.f_particles := jr_newObjArray(Math__s_max_2__hII(1, l_capacity))
+        this.f_flow := l_flow
+        this.f_autoDestroy := l_autoDestroy
+        this.f_radius := l_radius
+        this.f_angle := l_fromAngle
+        this.f_arc := (l_toAngle - l_fromAngle)
+        this.f_force := l_minForce
+        this.f_forceRange := (l_maxForce - l_minForce)
+        this.f_lifetime := l_minLife
+        this.f_lifeRange := (l_maxLife - l_minLife)
+        this.f_gravityX := l_gravityX
+        this.f_gravityY := l_gravityY
+        this.f_start := l_start
+        this.f_end := l_end
+        this.f_additive := l_additive
+        this.f_line := l_line
+        this.f_width := l_width
+        this.f_height := l_height
+        this.f_initialSize := (l_initialSize * 0.01D0)
+        this.f_sizeChange := (((l_finalSize - l_initialSize)) * 0.01D0)
+        IF ((~l_line) & (~jm_isEmpty_0__h__cString(l_resource))) THEN
+            l_image := GDWorldImage__s_load_1__hT(l_resource)
+            this.f_textureWidth := jm_getWidth_0__h__cImage(l_image)
+            this.f_textureHeight := jm_getHeight_0__h__cImage(l_image)
+            this.f_texture := jr_newIntArray((this.f_textureWidth * this.f_textureHeight))
+            jm_getRGB_7__hAIIIIIII__cImage(l_image, this.f_texture, 0, this.f_textureWidth, 0, 0, this.f_textureWidth, this.f_textureHeight)
+        END
+        this.f_remaining := l_tank
+END GDParticleEmitter__init_22__pIIDZDDDDDDDDDAIAIZZDDDDT;
+PROCEDURE GDParticleEmitter__new_22__pIIDZDDDDDDDDDAIAIZZDDDDT*(l_capacity: INT32; l_tank: INT32; l_flow: LONGREAL; l_autoDestroy: BOOLEAN; l_radius: LONGREAL; l_fromAngle: LONGREAL; l_toAngle: LONGREAL; l_minForce: LONGREAL; l_maxForce: LONGREAL; l_minLife: LONGREAL; l_maxLife: LONGREAL; l_gravityX: LONGREAL; l_gravityY: LONGREAL; l_start: JIntArray; l_end: JIntArray; l_additive: BOOLEAN; l_line: BOOLEAN; l_width: LONGREAL; l_height: LONGREAL; l_initialSize: LONGREAL; l_finalSize: LONGREAL; l_resource: Object): Object;
+  VAR this: GDParticleEmitter
+BEGIN
+    GDParticleEmitter__clinit()
+    NEW(this)
+    GDParticleEmitter__init_22__pIIDZDDDDDDDDDAIAIZZDDDDT(this, l_capacity, l_tank, l_flow, l_autoDestroy, l_radius, l_fromAngle, l_toAngle, l_minForce, l_maxForce, l_minLife, l_maxLife, l_gravityX, l_gravityY, l_start, l_end, l_additive, l_line, l_width, l_height, l_initialSize, l_finalSize, l_resource)
+    RETURN this
+END GDParticleEmitter__new_22__pIIDZDDDDDDDDDAIAIZZDDDDT;
+PROCEDURE (this: GDParticleEmitter) m_configureRendering_3__pZDD_rV*(l_disk: BOOLEAN; l_minSpin: LONGREAL; l_maxSpin: LONGREAL);
+BEGIN
+        this.f_disk := l_disk
+        this.f_minSpin := Math__s_toRadians_1__hD(l_minSpin)
+        this.f_spinRange := Math__s_toRadians_1__hD((l_maxSpin - l_minSpin))
+END m_configureRendering_3__pZDD_rV;
+PROCEDURE (this: GDParticleEmitter) m_size_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_count
+    RETURN 0
+END m_size_0__p_rI;
+PROCEDURE (this: GDParticleEmitter) m_emit_0__p_rV*();
+  VAR
+    l_particle: Object
+    l_direction: LONGREAL
+    l_speed: LONGREAL
+    l_distance: LONGREAL
+    l_bearing: LONGREAL
+BEGIN
+        IF (this.f_particles.a[this.f_count] = NIL) THEN
+            this.f_particles.a[this.f_count] := Particle__new_0__h()
+        END
+        l_particle := this.f_particles.a[jr_postincI(this.f_count)]
+        l_direction := Math__s_toRadians_1__hD((this.f_angle + (this.f_arc * jm_nextDouble_0__h__cRandom(this.f_random))))
+        l_speed := (this.f_force + (this.f_forceRange * jm_nextDouble_0__h__cRandom(this.f_random)))
+        l_distance := (this.f_radius * Math__s_sqrt_1__hD(jm_nextDouble_0__h__cRandom(this.f_random)))
+        l_bearing := ((jm_nextDouble_0__h__cRandom(this.f_random) * jr_d(2.0D0)) * Math__sget_PI())
+        jgetf_x__cParticle(l_particle) := (l_distance * Math__s_cos_1__hD(l_bearing))
+        jgetf_y__cParticle(l_particle) := (l_distance * Math__s_sin_1__hD(l_bearing))
+        jgetf_vx__cParticle(l_particle) := (l_speed * Math__s_cos_1__hD(l_direction))
+        jgetf_vy__cParticle(l_particle) := (l_speed * Math__s_sin_1__hD(l_direction))
+        jgetf_age__cParticle(l_particle) := 0
+        jgetf_spin__cParticle(l_particle) := (this.f_minSpin + (this.f_spinRange * jm_nextDouble_0__h__cRandom(this.f_random)))
+        jgetf_bearing__cParticle(l_particle) := l_direction
+        jgetf_life__cParticle(l_particle) := Math__s_max_2__hDD(0.001D0, (this.f_lifetime + (this.f_lifeRange * jm_nextDouble_0__h__cRandom(this.f_random))))
+        IF (this.f_remaining > 0) THEN
+            this.f_remaining := this.f_remaining - 1
+        END
+END m_emit_0__p_rV;
+PROCEDURE (this: GDParticleEmitter) m_step_1__pJ_rZ*(l_elapsed: INT64): BOOLEAN;
+  VAR
+    l_seconds: LONGREAL
+    l_particle: Object
+    l_i: INT32
+    l_requested: INT32
+  PROCEDURE jif_N76498(): LONGREAL;
+  BEGIN
+    IF (this.f_flow < jr_d(0.0D0)) THEN RETURN jr_alen(this.f_particles) ELSE RETURN (this.f_flow * l_seconds) END
+  END jif_N76498;
+BEGIN
+        l_seconds := (jr_d(jr_d(l_elapsed)) * 0.001D0)
+        l_i := (this.f_count - 1)
+        LOOP
+            IF ~((l_i >= 0)) THEN EXIT END
+            LOOP
+            l_particle := this.f_particles.a[l_i]
+            jgetf_age__cParticle(l_particle) := (jgetf_age__cParticle(l_particle) + l_seconds)
+            IF (jgetf_age__cParticle(l_particle) >= jgetf_life__cParticle(l_particle)) THEN
+                this.f_particles.a[l_i] := this.f_particles.a[jr_predecI(this.f_count)]
+                this.f_particles.a[this.f_count] := l_particle
+                EXIT
+            END
+            jgetf_x__cParticle(l_particle) := (jgetf_x__cParticle(l_particle) + (((jgetf_vx__cParticle(l_particle) + ((this.f_gravityX * l_seconds) * 0.5D0))) * l_seconds))
+            jgetf_y__cParticle(l_particle) := (jgetf_y__cParticle(l_particle) + (((jgetf_vy__cParticle(l_particle) + ((this.f_gravityY * l_seconds) * 0.5D0))) * l_seconds))
+            jgetf_vx__cParticle(l_particle) := (jgetf_vx__cParticle(l_particle) + (this.f_gravityX * l_seconds))
+            jgetf_vy__cParticle(l_particle) := (jgetf_vy__cParticle(l_particle) + (this.f_gravityY * l_seconds))
+                EXIT
+            END
+            l_i := l_i - 1
+        END
+        this.f_credit := (this.f_credit + jif_N76498())
+        l_requested := jr_d2i(this.f_credit)
+        this.f_credit := (this.f_credit - jr_d(jr_d(l_requested)))
+        l_i := 0
+        WHILE (((l_i < l_requested) & (this.f_remaining # 0)) & (this.f_count < jr_alen(this.f_particles))) DO
+            GDParticleEmitter__u_emit_0__h(this)
+            l_i := l_i + 1
+        END
+        RETURN ((this.f_autoDestroy & (this.f_remaining = 0)) & (this.f_count = 0))
+    RETURN FALSE
+END m_step_1__pJ_rZ;
+PROCEDURE (this: GDParticleEmitter) m_channel_2__pID_rI*(l_index: INT32; l_t: LONGREAL): INT32;
+BEGIN
+        RETURN Math__s_max_2__hII(0, Math__s_min_2__hII(255, jr_d2i(((jr_d(jr_d(this.f_start.a[l_index])) + (jr_d(jr_d(((this.f_end.a[l_index] - this.f_start.a[l_index])))) * l_t))))))
+    RETURN 0
+END m_channel_2__pID_rI;
+PROCEDURE (this: GDParticleEmitter) m_blend_5__pIIIII_rV*(l_index: INT32; l_alpha: INT32; l_red: INT32; l_green: INT32; l_blue: INT32);
+  VAR
+    l_previous: INT32
+    l_weight: INT32
+    l_a: INT32
+    l_r: INT32
+    l_g: INT32
+    l_b: INT32
+  PROCEDURE jif_N77241(): INT32;
+  BEGIN
+    IF this.f_additive THEN RETURN 255 ELSE RETURN (255 - l_alpha) END
+  END jif_N77241;
+BEGIN
+        IF (l_alpha = 0) THEN
+            RETURN
+        END
+        l_previous := this.f_pixels.a[l_index]
+        l_weight := jif_N77241()
+        l_a := Math__s_min_2__hII(255, (l_alpha + jr_idiv(((jr_iushr(l_previous, 24)) * l_weight), 255)))
+        l_r := Math__s_min_2__hII(255, jr_idiv((((l_red * l_alpha) + ((BITAND((jr_iushr(l_previous, 16)), 255)) * l_weight))), 255))
+        l_g := Math__s_min_2__hII(255, jr_idiv((((l_green * l_alpha) + ((BITAND((jr_iushr(l_previous, 8)), 255)) * l_weight))), 255))
+        l_b := Math__s_min_2__hII(255, jr_idiv((((l_blue * l_alpha) + ((BITAND(l_previous, 255)) * l_weight))), 255))
+        this.f_pixels.a[l_index] := BITOR(BITOR(BITOR((jr_ishl(l_a, 24)), (jr_ishl(l_r, 16))), (jr_ishl(l_g, 8))), l_b)
+END m_blend_5__pIIIII_rV;
+(*jparams GDParticleEmitter__m_paint_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDParticleEmitter) m_paint_3__pOII_rV*(l_graphics: Object; l_x_j1: INT32; l_y_j1: INT32);
+  VAR
+    l_left: INT32
+    l_top: INT32
+    l_right: INT32
+    l_bottom: INT32
+    l_pad: INT32
+    l_p: Object
+    l_i: INT32
+    l_stride: INT32
+    l_rows: INT32
+    l_length: INT32
+    l_t: LONGREAL
+    l_alpha: INT32
+    l_red: INT32
+    l_green: INT32
+    l_blue: INT32
+    l_scale: LONGREAL
+    l_w: INT32
+    l_h: INT32
+    l_cx: INT32
+    l_cy: INT32
+    l_ox: INT32
+    l_oy: INT32
+    l_sy: INT32
+    l_sample: INT32
+    l_px: INT32
+    l_py: INT32
+    l_cos: LONGREAL
+    l_sin: LONGREAL
+    l_radius_j1: INT32
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_sx: INT32
+    l_direction: LONGREAL
+    l_k: INT32
+    l_j: INT32
+    l_extent: INT32
+    l_dx_j1: INT32
+    l_dy_j1: INT32
+    l_pixel: INT32
+  PROCEDURE jif_N82761(): LONGREAL;
+  BEGIN
+    IF ((jgetf_spin__cParticle(l_p) = jr_d(0)) & (((jgetf_vx__cParticle(l_p) # jr_d(0)) OR (jgetf_vy__cParticle(l_p) # jr_d(0))))) THEN RETURN Math__s_atan2_2__hDD(jgetf_vy__cParticle(l_p), jgetf_vx__cParticle(l_p)) ELSE RETURN (jgetf_bearing__cParticle(l_p) + (jgetf_age__cParticle(l_p) * jgetf_spin__cParticle(l_p))) END
+  END jif_N82761;
+BEGIN
+        IF (this.f_count = 0) THEN
+            RETURN
+        END
+        l_left := Integer__sget_MAX_VALUE()
+        l_top := Integer__sget_MAX_VALUE()
+        l_right := Integer__sget_MIN_VALUE()
+        l_bottom := Integer__sget_MIN_VALUE()
+        l_pad := (2 + jr_d2i(Math__s_ceil_1__hD((((this.f_width + this.f_height)) * Math__s_max_2__hDD(this.f_initialSize, (this.f_initialSize + this.f_sizeChange))))))
+        l_i := 0
+        WHILE (l_i < this.f_count) DO
+            l_p := this.f_particles.a[l_i]
+            l_left := Math__s_min_2__hII(l_left, (jr_d2i(jgetf_x__cParticle(l_p)) - l_pad))
+            l_right := Math__s_max_2__hII(l_right, (jr_d2i(jgetf_x__cParticle(l_p)) + l_pad))
+            l_top := Math__s_min_2__hII(l_top, (jr_d2i(jgetf_y__cParticle(l_p)) - l_pad))
+            l_bottom := Math__s_max_2__hII(l_bottom, (jr_d2i(jgetf_y__cParticle(l_p)) + l_pad))
+            l_i := l_i + 1
+        END
+        l_left := Math__s_max_2__hII(l_left, (jm_getClipX_0__h__cGraphics(l_graphics) - l_x_j1))
+        l_top := Math__s_max_2__hII(l_top, (jm_getClipY_0__h__cGraphics(l_graphics) - l_y_j1))
+        l_right := Math__s_min_2__hII(l_right, ((jm_getClipX_0__h__cGraphics(l_graphics) + jm_getClipWidth_0__h__cGraphics(l_graphics)) - l_x_j1))
+        l_bottom := Math__s_min_2__hII(l_bottom, ((jm_getClipY_0__h__cGraphics(l_graphics) + jm_getClipHeight_0__h__cGraphics(l_graphics)) - l_y_j1))
+        l_stride := (l_right - l_left)
+        l_rows := (l_bottom - l_top)
+        IF ((l_stride <= 0) OR (l_rows <= 0)) THEN
+            RETURN
+        END
+        l_length := (l_stride * l_rows)
+        IF (jr_alen(this.f_pixels) < l_length) THEN
+            this.f_pixels := jr_newIntArray((l_length + jr_idiv(l_length, 4)))
+        END
+        Arrays__s_fill_4__hAIIII(this.f_pixels, 0, l_length, 0)
+        l_i := 0
+        WHILE (l_i < this.f_count) DO
+            l_p := this.f_particles.a[l_i]
+            l_t := (jgetf_age__cParticle(l_p) / jgetf_life__cParticle(l_p))
+            l_alpha := GDParticleEmitter__u_channel_2__hID(this, 3, l_t)
+            l_red := GDParticleEmitter__u_channel_2__hID(this, 0, l_t)
+            l_green := GDParticleEmitter__u_channel_2__hID(this, 1, l_t)
+            l_blue := GDParticleEmitter__u_channel_2__hID(this, 2, l_t)
+            l_scale := (this.f_initialSize + (l_t * this.f_sizeChange))
+            l_w := Math__s_max_2__hII(1, jr_l2i(Math__s_round_1__hD((this.f_width * l_scale))))
+            l_h := Math__s_max_2__hII(1, jr_l2i(Math__s_round_1__hD((this.f_height * l_scale))))
+            l_cx := (jr_l2i(Math__s_round_1__hD(jgetf_x__cParticle(l_p))) - l_left)
+            l_cy := (jr_l2i(Math__s_round_1__hD(jgetf_y__cParticle(l_p))) - l_top)
+            IF this.f_disk THEN
+                l_dy_j1 := Math__s_max_2__hII((-l_w), (-l_cy))
+        WHILE (l_dy_j1 <= Math__s_min_2__hII(l_w, ((l_rows - 1) - l_cy))) DO
+                    l_extent := jr_d2i(Math__s_sqrt_1__hD(((jr_d(l_w) * jr_d(jr_d(l_w))) - (jr_d(l_dy_j1) * jr_d(jr_d(l_dy_j1))))))
+                    l_dx_j1 := Math__s_max_2__hII((-l_extent), (-l_cx))
+        WHILE (l_dx_j1 <= Math__s_min_2__hII(l_extent, ((l_stride - 1) - l_cx))) DO
+                        GDParticleEmitter__u_blend_5__hIIIII(this, (((((l_cy + l_dy_j1)) * l_stride) + l_cx) + l_dx_j1), l_alpha, l_red, l_green, l_blue)
+            l_dx_j1 := l_dx_j1 + 1
+                    END
+            l_dy_j1 := l_dy_j1 + 1
+                END
+            ELSIF this.f_line THEN
+                l_direction := jif_N82761()
+                l_cos := Math__s_cos_1__hD(l_direction)
+                l_sin := Math__s_sin_1__hD(l_direction)
+                l_j := jr_idiv((-l_w), 2)
+        WHILE (l_j < (l_w - jr_idiv(l_w, 2))) DO
+                    l_k := jr_idiv((-l_h), 2)
+        WHILE (l_k < (l_h - jr_idiv(l_h, 2))) DO
+                        l_px := (l_cx + jr_l2i(Math__s_round_1__hD(((l_cos * jr_d(jr_d(l_j))) - (l_sin * jr_d(jr_d(l_k)))))))
+                        l_py := (l_cy + jr_l2i(Math__s_round_1__hD(((l_sin * jr_d(jr_d(l_j))) + (l_cos * jr_d(jr_d(l_k)))))))
+                        IF ((((l_px >= 0) & (l_py >= 0)) & (l_px < l_stride)) & (l_py < l_rows)) THEN
+                            GDParticleEmitter__u_blend_5__hIIIII(this, ((l_py * l_stride) + l_px), l_alpha, l_red, l_green, l_blue)
+                        END
+            l_k := l_k + 1
+                    END
+            l_j := l_j + 1
+                END
+            ELSIF (jgetf_spin__cParticle(l_p) # jr_d(0)) THEN
+                l_cos := Math__s_cos_1__hD((jgetf_age__cParticle(l_p) * jgetf_spin__cParticle(l_p)))
+                l_sin := Math__s_sin_1__hD((jgetf_age__cParticle(l_p) * jgetf_spin__cParticle(l_p)))
+                l_radius_j1 := jr_d2i(Math__s_ceil_1__hD((Math__s_hypot_2__hII(l_w, l_h) / jr_d(2.0D0))))
+                l_py := Math__s_max_2__hII(0, (l_cy - l_radius_j1))
+        WHILE (l_py < Math__s_min_2__hII(l_rows, (l_cy + l_radius_j1))) DO
+                    l_px := Math__s_max_2__hII(0, (l_cx - l_radius_j1))
+        LOOP
+                        IF ~((l_px < Math__s_min_2__hII(l_stride, (l_cx + l_radius_j1)))) THEN EXIT END
+                        LOOP
+                        l_dx := (jr_d(jr_d((l_px - l_cx))) + 0.5D0)
+                        l_dy := (jr_d(jr_d((l_py - l_cy))) + 0.5D0)
+                        l_sx := jr_d2i(Math__s_floor_1__hD((((0.5D0 + ((((l_dx * l_cos) + (l_dy * l_sin))) / jr_d(jr_d(l_w))))) * jr_d(jr_d(this.f_textureWidth)))))
+                        l_sy := jr_d2i(Math__s_floor_1__hD((((0.5D0 + ((((l_dy * l_cos) - (l_dx * l_sin))) / jr_d(jr_d(l_h))))) * jr_d(jr_d(this.f_textureHeight)))))
+                        IF ((((l_sx < 0) OR (l_sy < 0)) OR (l_sx >= this.f_textureWidth)) OR (l_sy >= this.f_textureHeight)) THEN
+                            EXIT
+                        END
+                        l_sample := this.f_texture.a[((l_sy * this.f_textureWidth) + l_sx)]
+                        GDParticleEmitter__u_blend_5__hIIIII(this, ((l_py * l_stride) + l_px), jr_idiv((l_alpha * (jr_iushr(l_sample, 24))), 255), jr_idiv((l_red * (BITAND((jr_iushr(l_sample, 16)), 255))), 255), jr_idiv((l_green * (BITAND((jr_iushr(l_sample, 8)), 255))), 255), jr_idiv((l_blue * (BITAND(l_sample, 255))), 255))
+                            EXIT
+                        END
+            l_px := l_px + 1
+                    END
+            l_py := l_py + 1
+                END
+            ELSE
+                l_ox := (l_cx - jr_idiv(l_w, 2))
+                l_oy := (l_cy - jr_idiv(l_h, 2))
+                l_py := Math__s_max_2__hII(0, l_oy)
+        WHILE (l_py < Math__s_min_2__hII(l_rows, (l_oy + l_h))) DO
+                    l_sy := jr_idiv((((l_py - l_oy)) * this.f_textureHeight), l_h)
+                    l_px := Math__s_max_2__hII(0, l_ox)
+        WHILE (l_px < Math__s_min_2__hII(l_stride, (l_ox + l_w))) DO
+                        l_sample := this.f_texture.a[((l_sy * this.f_textureWidth) + jr_idiv((((l_px - l_ox)) * this.f_textureWidth), l_w))]
+                        GDParticleEmitter__u_blend_5__hIIIII(this, ((l_py * l_stride) + l_px), jr_idiv((l_alpha * (jr_iushr(l_sample, 24))), 255), jr_idiv((l_red * (BITAND((jr_iushr(l_sample, 16)), 255))), 255), jr_idiv((l_green * (BITAND((jr_iushr(l_sample, 8)), 255))), 255), jr_idiv((l_blue * (BITAND(l_sample, 255))), 255))
+            l_px := l_px + 1
+                    END
+            l_py := l_py + 1
+                END
+            END
+            l_i := l_i + 1
+        END
+        l_i := 0
+        WHILE (l_i < l_length) DO
+            l_pixel := this.f_pixels.a[l_i]
+            l_alpha := jr_iushr(l_pixel, 24)
+            IF ((l_alpha > 0) & (l_alpha < 255)) THEN
+                this.f_pixels.a[l_i] := BITOR(BITOR(BITOR((jr_ishl(l_alpha, 24)), (jr_ishl((jr_idiv(((BITAND((jr_iushr(l_pixel, 16)), 255)) * 255), l_alpha)), 16))), (jr_ishl((jr_idiv(((BITAND((jr_iushr(l_pixel, 8)), 255)) * 255), l_alpha)), 8))), (jr_idiv(((BITAND(l_pixel, 255)) * 255), l_alpha)))
+            END
+            l_i := l_i + 1
+        END
+        jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_pixels, 0, l_stride, (l_x_j1 + l_left), (l_y_j1 + l_top), l_stride, l_rows, TRUE)
+END m_paint_3__pOII_rV;
+
+(*jclass Particle extends Object*)
+(*jouter Particle GDParticleEmitter static*)
+TYPE
+  Particle* = POINTER TO RECORD (Object)
+    f_x*: LONGREAL
+    f_y*: LONGREAL
+    f_vx*: LONGREAL
+    f_vy*: LONGREAL
+    f_age*: LONGREAL
+    f_life*: LONGREAL
+    f_spin*: LONGREAL
+    f_bearing*: LONGREAL
+  END
+VAR
+  Particle__sinit: BOOLEAN
+PROCEDURE Particle__clinit*();
+BEGIN
+    IF Particle__sinit THEN RETURN END
+    Particle__sinit := TRUE
+    Object__clinit()
+END Particle__clinit;
+PROCEDURE Particle__initFields*(this: Particle);
+BEGIN
+END Particle__initFields;
+PROCEDURE Particle__init_0__p*(this: Particle);
+BEGIN
+    Object__init_0__h(this)
+    Particle__initFields(this)
+END Particle__init_0__p;
+PROCEDURE Particle__new_0__p*(): Object;
+  VAR this: Particle
+BEGIN
+    Particle__clinit()
+    NEW(this)
+    Particle__init_0__p(this)
+    RETURN this
+END Particle__new_0__p;
+

@@ -1,0 +1,50 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDObjectStrings extends Object*)
+TYPE
+  GDObjectStrings* = POINTER TO RECORD (Object)
+    f_GDOBJECT*: Object
+    f_NAME*: Object
+    f_GD_GAME_LAYER_WAS_NULL*: Object
+    f_CALLING_GDNODE*: Object
+  END
+VAR
+  GDObjectStrings__sinit: BOOLEAN
+  GDObjectStrings__sv_instance*: Object
+PROCEDURE GDObjectStrings__sget_instance*(): Object; BEGIN GDObjectStrings__clinit(); RETURN GDObjectStrings__sv_instance END GDObjectStrings__sget_instance;
+PROCEDURE GDObjectStrings__sset_instance*(v: Object): Object; BEGIN GDObjectStrings__clinit(); GDObjectStrings__sv_instance := v; RETURN v END GDObjectStrings__sset_instance;
+PROCEDURE GDObjectStrings__clinit*();
+BEGIN
+    IF GDObjectStrings__sinit THEN RETURN END
+    GDObjectStrings__sinit := TRUE
+    Object__clinit()
+    GDObjectStrings__sv_instance := GDObjectStrings__new_0__h()
+END GDObjectStrings__clinit;
+PROCEDURE GDObjectStrings__initFields*(this: GDObjectStrings);
+BEGIN
+    this.f_GDOBJECT := jr_str("GDObject")
+    this.f_NAME := jr_str("name")
+    this.f_GD_GAME_LAYER_WAS_NULL := jr_str("GDGameLayer was null")
+    this.f_CALLING_GDNODE := jr_str(" calling GDNode: ")
+END GDObjectStrings__initFields;
+PROCEDURE GDObjectStrings__init_0__p*(this: GDObjectStrings);
+BEGIN
+    Object__init_0__h(this)
+    GDObjectStrings__initFields(this)
+END GDObjectStrings__init_0__p;
+PROCEDURE GDObjectStrings__new_0__p*(): Object;
+  VAR this: GDObjectStrings
+BEGIN
+    GDObjectStrings__clinit()
+    NEW(this)
+    GDObjectStrings__init_0__p(this)
+    RETURN this
+END GDObjectStrings__new_0__p;
+PROCEDURE GDObjectStrings__s_getInstance_0__p*(): Object;
+BEGIN
+    GDObjectStrings__clinit()
+        RETURN GDObjectStrings__sget_instance()
+    RETURN NIL
+END GDObjectStrings__s_getInstance_0__p;
+

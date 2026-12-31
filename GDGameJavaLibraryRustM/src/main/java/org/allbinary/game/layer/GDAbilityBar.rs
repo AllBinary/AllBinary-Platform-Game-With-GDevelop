@@ -33,6 +33,17 @@ pub struct GDAbilityBar {
     pub useKeys: bool,
     pub time: i64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDAbilityBar
+impl crate::java::lang::JavaCycles::JavaTrace for GDAbilityBar {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.slots, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.icons, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.slots);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.icons);
+    }
+}
 
 pub static GDAbilityBar_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDAbilityBar>>>> = crate::JavaStatic::new(|| GDAbilityBar::new());
 
@@ -66,7 +77,7 @@ impl GDAbilityBar {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -108,7 +119,7 @@ impl GDAbilityBar {
     }
 
     pub fn new10(mut atlas: String, mut names: String, mut width: i32, mut height: i32, mut x: i32, mut y: i32, mut size: i32, mut spacing: i32, mut vertical: bool, mut keys: bool) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct10(atlas, names, width, height, x, y, size, spacing, vertical, keys))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct10(atlas, names, width, height, x, y, size, spacing, vertical, keys))))
     }
     
 
@@ -210,7 +221,7 @@ impl GDAbilityBar {
     
 
     pub fn remaining(&mut self, mut id: String) -> i64 {
-        return (0).max(({ let java_field = jcall!(self.slot(id.clone())).deadline.clone(); java_field }) - self.time);
+        return ((0) as i64).max((({ let java_field = jcall!(self.slot(id.clone())).deadline.clone(); java_field }) - self.time) as i64);
     }
     
 
@@ -290,9 +301,9 @@ impl GDAbilityBar {
             if ({ let java_field = jcall!(slot).locked.clone(); java_field }) {
                 { let java_arguments = (graphics.clone(), jcall!(self.icons).size(), left.clone(), top.clone(), self.size.clone(),); self.draw(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4) };
             }
-            let mut remaining: i64 = (0).max(({ let java_field = jcall!(slot).deadline.clone(); java_field }) - self.time);
+            let mut remaining: i64 = ((0) as i64).max((({ let java_field = jcall!(slot).deadline.clone(); java_field }) - self.time) as i64);
             if remaining > 0_i64 && ({ let java_field = jcall!(slot).interval.clone(); java_field }) > 0_i64 {
-                { let java_arguments = (graphics.clone(), { let java_argument = jcall!(self.icons).size() + 2; java_argument }, left.clone(), top.clone(), (((self.size).min(remaining * ((self.size) as i64) / ({ let java_field = jcall!(slot).interval.clone(); java_field }))) as i32),); self.draw(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4) };
+                { let java_arguments = (graphics.clone(), { let java_argument = jcall!(self.icons).size() + 2; java_argument }, left.clone(), top.clone(), ((((self.size) as i64).min((remaining * ((self.size) as i64) / ({ let java_field = jcall!(slot).interval.clone(); java_field })) as i64)) as i32),); self.draw(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4) };
                 { let java_arguments = (graphics.clone(), ((remaining + 999_i64) / 1000_i64).to_string(), 5, left + self.size / 2 - 14, top + self.size / 2 - 12,); self.label(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3, java_arguments.4) };
             }
             if self.useKeys {
@@ -338,6 +349,13 @@ pub struct Slot {
     pub triggered: bool,
     pub held: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Slot
+impl crate::java::lang::JavaCycles::JavaTrace for Slot {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Slot {
@@ -368,7 +386,7 @@ impl Slot {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
         
 

@@ -1,0 +1,1005 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDPlatformMotion extends Object*)
+TYPE
+  GDPlatformMotion* = POINTER TO RECORD (Object)
+    f_bodies*: Object
+    f_bounds*: Object
+    f_surfaces*: Object
+    f_ladders*: Object
+  END
+VAR
+  GDPlatformMotion__sinit: BOOLEAN
+  GDPlatformMotion__sv_WHOLE_OBJECT*: JIntArray
+PROCEDURE GDPlatformMotion__sget_WHOLE_OBJECT*(): JIntArray; BEGIN GDPlatformMotion__clinit(); RETURN GDPlatformMotion__sv_WHOLE_OBJECT END GDPlatformMotion__sget_WHOLE_OBJECT;
+PROCEDURE GDPlatformMotion__sset_WHOLE_OBJECT*(v: JIntArray): JIntArray; BEGIN GDPlatformMotion__clinit(); GDPlatformMotion__sv_WHOLE_OBJECT := v; RETURN v END GDPlatformMotion__sset_WHOLE_OBJECT;
+PROCEDURE GDPlatformMotion__clinit*();
+BEGIN
+    IF GDPlatformMotion__sinit THEN RETURN END
+    GDPlatformMotion__sinit := TRUE
+    Object__clinit()
+    GDPlatformMotion__sv_WHOLE_OBJECT := jr_newIntArray(0)
+END GDPlatformMotion__clinit;
+PROCEDURE GDPlatformMotion__initFields*(this: GDPlatformMotion);
+BEGIN
+    this.f_bodies := WeakHashMap__new_0__h()
+    this.f_bounds := IdentityHashMap__new_0__h()
+    this.f_surfaces := ArrayList__new_0__h()
+    this.f_ladders := ArrayList__new_0__h()
+END GDPlatformMotion__initFields;
+PROCEDURE GDPlatformMotion__init_0__p*(this: GDPlatformMotion);
+BEGIN
+    Object__init_0__h(this)
+    GDPlatformMotion__initFields(this)
+END GDPlatformMotion__init_0__p;
+PROCEDURE GDPlatformMotion__new_0__p*(): Object;
+  VAR this: GDPlatformMotion
+BEGIN
+    GDPlatformMotion__clinit()
+    NEW(this)
+    GDPlatformMotion__init_0__p(this)
+    RETURN this
+END GDPlatformMotion__new_0__p;
+(*jparams GDPlatformMotion__m_body_1__pO_rO GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_body_1__pO_rO*(l_layer: Object): Object;
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_bodies, l_layer)) THEN
+            jm_put_2__hOO__cWeakHashMap(this.f_bodies, l_layer, GDPlatformMotion_Body__new_0__h())
+        END
+        RETURN jm_get_1__hO__cWeakHashMap(this.f_bodies, l_layer)
+    RETURN NIL
+END m_body_1__pO_rO;
+PROCEDURE (this: GDPlatformMotion) m_reset_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cArrayList(this.f_surfaces)
+        jm_clear_0__h__cArrayList(this.f_ladders)
+        jm_clear_0__h__cWeakHashMap(this.f_bodies)
+        jm_clear_0__h__cIdentityHashMap(this.f_bounds)
+END m_reset_0__p_rV;
+PROCEDURE (this: GDPlatformMotion) m_beginFrame_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cArrayList(this.f_surfaces)
+        jm_clear_0__h__cArrayList(this.f_ladders)
+END m_beginFrame_0__p_rV;
+(*jparams GDPlatformMotion__m_addLadders_1__pO_rV BasicArrayList*)
+PROCEDURE (this: GDPlatformMotion) m_addLadders_1__pO_rV*(l_platforms: Object);
+BEGIN
+        jm_add_1__hO__cArrayList(this.f_ladders, l_platforms)
+END m_addLadders_1__pO_rV;
+(*jparams GDPlatformMotion__m_addLadders_2__pOAI_rV BasicArrayList,_*)
+PROCEDURE (this: GDPlatformMotion) m_addLadders_2__pOAI_rV*(l_platforms: Object; l_rectangles: JIntArray);
+BEGIN
+        GDPlatformMotion__u_addLadders_1__hO(this, l_platforms)
+        jm_put_2__hOAI__cIdentityHashMap(this.f_bounds, l_platforms, l_rectangles)
+END m_addLadders_2__pOAI_rV;
+(*jparams GDPlatformMotion__m_addJumpThroughTiles_2__pOAI_rV BasicArrayList,_*)
+PROCEDURE (this: GDPlatformMotion) m_addJumpThroughTiles_2__pOAI_rV*(l_platforms: Object; l_rectangles: JIntArray);
+  VAR
+    l_i: INT32
+BEGIN
+        GDPlatformMotion__u_addSurfaces_2__hOAI(this, l_platforms, l_rectangles)
+        l_i := 0
+        WHILE (l_i < jm_size_0__h__cBasicArrayList(l_platforms)) DO
+            GDPlatformMotion__u_jumpThrough_2__hOZ(this, jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_platforms, l_i)), TRUE)
+            l_i := l_i + 1
+        END
+END m_addJumpThroughTiles_2__pOAI_rV;
+(*jparams GDPlatformMotion__m_onLadder_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_onLadder_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN jgetf_climbing__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer))
+    RETURN FALSE
+END m_onLadder_1__pO_rZ;
+(*jparams GDPlatformMotion__m_nearLadder_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_nearLadder_1__pO_rZ*(l_layer: Object): BOOLEAN;
+  VAR
+    l_mid: INT32
+    l_ladder: Object
+    l_rectangles: JIntArray
+    l_left: INT32
+    l_top: INT32
+    l_r: INT32
+    l_i: INT32
+    l_list: Object
+    jfi_N92713: INT32
+    jfit_N92713: Object
+BEGIN
+        l_mid := (jm_getXP_0__h__cGDGameLayer(l_layer) + jr_idiv(jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)), 2))
+        jfit_N92713 := jm_iterator_0__h(this.f_ladders)
+        jfi_N92713 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N92713) THEN EXIT END
+            l_list := jm_next_0__h__cIterator(jfit_N92713)
+            l_i := 0
+            LOOP
+                IF ~((l_i < jm_size_0__h__cBasicArrayList(l_list))) THEN EXIT END
+                LOOP
+                l_ladder := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_list, l_i))
+                IF jm_isDestroyed_0__h__cGDGameLayer(l_ladder) THEN
+                    EXIT
+                END
+                IF jm_containsKey_1__hO__cIdentityHashMap(this.f_bounds, l_list) THEN
+                    l_rectangles := jr_toIntArray(jm_get_1__hO__cIdentityHashMap(this.f_bounds, l_list))
+                    l_r := 0
+            WHILE (l_r < jr_alen(l_rectangles)) DO
+                        l_left := (jm_getXP_0__h__cGDGameLayer(l_ladder) + l_rectangles.a[l_r])
+                        l_top := (jm_getYP_0__h__cGDGameLayer(l_ladder) + l_rectangles.a[(l_r + 1)])
+                        IF ((((l_mid >= l_left) & (l_mid < (l_left + l_rectangles.a[(l_r + 2)]))) & (jm_getY2_0__h__cGDGameLayer(l_layer) > l_top)) & (jm_getYP_0__h__cGDGameLayer(l_layer) < (l_top + l_rectangles.a[(l_r + 3)]))) THEN
+                            RETURN TRUE
+                        END
+                l_r := (l_r + 4)
+                    END
+                    EXIT
+                END
+                IF ((((l_mid >= jm_getXP_0__h__cGDGameLayer(l_ladder)) & (l_mid < jm_getX2_0__h__cGDGameLayer(l_ladder))) & (jm_getY2_0__h__cGDGameLayer(l_layer) > jm_getYP_0__h__cGDGameLayer(l_ladder))) & (jm_getYP_0__h__cGDGameLayer(l_layer) < jm_getY2_0__h__cGDGameLayer(l_ladder))) THEN
+                    RETURN TRUE
+                END
+                    EXIT
+                END
+                l_i := l_i + 1
+            END
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_nearLadder_1__pO_rZ;
+(*jparams GDPlatformMotion__m_addSurfaces_1__pO_rV BasicArrayList*)
+PROCEDURE (this: GDPlatformMotion) m_addSurfaces_1__pO_rV*(l_platforms: Object);
+BEGIN
+        jm_add_1__hO__cArrayList(this.f_surfaces, l_platforms)
+END m_addSurfaces_1__pO_rV;
+(*jparams GDPlatformMotion__m_contains_3__pOII_rZ GDGameLayer,_,_*)
+PROCEDURE (this: GDPlatformMotion) m_contains_3__pOII_rZ*(l_target: Object; l_x: INT32; l_y: INT32): BOOLEAN;
+  VAR
+    l_rectangles: JIntArray
+    l_left: INT32
+    l_top: INT32
+    l_r: INT32
+    l_list: Object
+    jfi_N93822: INT32
+    jfit_N93822: Object
+BEGIN
+        jfit_N93822 := jm_iterator_0__h(jm_keySet_0__h__cIdentityHashMap(this.f_bounds))
+        jfi_N93822 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N93822) THEN EXIT END
+            LOOP
+                l_list := jm_next_0__h__cIterator(jfit_N93822)
+            IF (~jm_contains_1__hO__cBasicArrayList(l_list, l_target)) THEN
+                EXIT
+            END
+            l_rectangles := jr_toIntArray(jm_get_1__hO__cIdentityHashMap(this.f_bounds, l_list))
+            l_r := 0
+            WHILE (l_r < jr_alen(l_rectangles)) DO
+                l_left := (jm_getXP_0__h__cGDGameLayer(l_target) + l_rectangles.a[l_r])
+                l_top := (jm_getYP_0__h__cGDGameLayer(l_target) + l_rectangles.a[(l_r + 1)])
+                IF ((((l_x >= l_left) & (l_x < (l_left + l_rectangles.a[(l_r + 2)]))) & (l_y >= l_top)) & (l_y < (l_top + l_rectangles.a[(l_r + 3)]))) THEN
+                    RETURN TRUE
+                END
+                l_r := (l_r + 4)
+            END
+            RETURN FALSE
+                EXIT
+            END
+        END
+        RETURN ((((l_x >= jm_getXP_0__h__cGDGameLayer(l_target)) & (l_x < jm_getX2_0__h__cGDGameLayer(l_target))) & (l_y >= jm_getYP_0__h__cGDGameLayer(l_target))) & (l_y < jm_getY2_0__h__cGDGameLayer(l_target)))
+    RETURN FALSE
+END m_contains_3__pOII_rZ;
+(*jparams GDPlatformMotion__m_addSurfaces_2__pOAI_rV BasicArrayList,_*)
+PROCEDURE (this: GDPlatformMotion) m_addSurfaces_2__pOAI_rV*(l_platforms: Object; l_rectangles: JIntArray);
+BEGIN
+        GDPlatformMotion__u_addSurfaces_1__hO(this, l_platforms)
+        jm_put_2__hOAI__cIdentityHashMap(this.f_bounds, l_platforms, l_rectangles)
+END m_addSurfaces_2__pOAI_rV;
+(*jparams GDPlatformMotion__m_falling_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_falling_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN (jgetf_vy__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer)) > jr_d(0))
+    RETURN FALSE
+END m_falling_1__pO_rZ;
+(*jparams GDPlatformMotion__m_grounded_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_grounded_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN jgetf_grounded__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer))
+    RETURN FALSE
+END m_grounded_1__pO_rZ;
+(*jparams GDPlatformMotion__m_markFootOrigin_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_markFootOrigin_1__pO_rV*(l_layer: Object);
+BEGIN
+        jgetf_footOrigin__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer)) := TRUE
+END m_markFootOrigin_1__pO_rV;
+(*jparams GDPlatformMotion__m_canJump_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_canJump_1__pO_rZ*(l_layer: Object): BOOLEAN;
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        RETURN ((~jgetf_paused__cGDPlatformMotion_Body(l_body)) & ((jgetf_canJump__cGDPlatformMotion_Body(l_body) OR (jgetf_remainingMillis__cGDPlatformMotion_Body(l_body) > 0))))
+    RETURN FALSE
+END m_canJump_1__pO_rZ;
+(*jparams GDPlatformMotion__m_allowJump_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_allowJump_1__pO_rV*(l_layer: Object);
+BEGIN
+        jgetf_canJump__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer)) := TRUE
+END m_allowJump_1__pO_rV;
+(*jparams GDPlatformMotion__m_jumpSpeed_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_jumpSpeed_1__pO_rD*(l_layer: Object): LONGREAL;
+BEGIN
+        RETURN jgetf_jumpSpeed__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer))
+    RETURN 0.0D0
+END m_jumpSpeed_1__pO_rD;
+(*jparams GDPlatformMotion__m_configureEvaluator_6__pODDDDD_rV BasicArrayList,_,_,_,_,_*)
+PROCEDURE (this: GDPlatformMotion) m_configureEvaluator_6__pODDDDD_rV*(l_characters: Object; l_gravity: LONGREAL; l_maxFall: LONGREAL; l_maxSpeed: LONGREAL; l_sustain: LONGREAL; l_height: LONGREAL);
+  VAR
+    l_layer: Object
+    l_body: Object
+    l_index: INT32
+BEGIN
+        l_index := 0
+        LOOP
+            IF ~((l_index < jm_size_0__h__cBasicArrayList(l_characters))) THEN EXIT END
+            LOOP
+            l_layer := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_characters, l_index))
+            l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+            IF jgetf_evaluator__cGDPlatformMotion_Body(l_body) THEN
+                EXIT
+            END
+            jgetf_evaluator__cGDPlatformMotion_Body(l_body) := TRUE
+            jgetf_gravity__cGDPlatformMotion_Body(l_body) := l_gravity
+            jgetf_maxFall__cGDPlatformMotion_Body(l_body) := l_maxFall
+            jgetf_maxSpeed__cGDPlatformMotion_Body(l_body) := l_maxSpeed
+            GDPlatformMotion__u_setJumpSustain_2__hOD(this, l_layer, l_sustain)
+            GDPlatformMotion__u_jumpHeight_2__hOD(this, l_layer, l_height)
+                EXIT
+            END
+            l_index := l_index + 1
+        END
+END m_configureEvaluator_6__pODDDDD_rV;
+(*jparams GDPlatformMotion__m_gravity_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_gravity_1__pO_rD*(l_layer: Object): LONGREAL;
+BEGIN
+        RETURN jgetf_gravity__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer))
+    RETURN 0.0D0
+END m_gravity_1__pO_rD;
+(*jparams GDPlatformMotion__m_maxFall_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_maxFall_1__pO_rD*(l_layer: Object): LONGREAL;
+BEGIN
+        RETURN jgetf_maxFall__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer))
+    RETURN 0.0D0
+END m_maxFall_1__pO_rD;
+(*jparams GDPlatformMotion__m_sustain_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_sustain_1__pO_rD*(l_layer: Object): LONGREAL;
+BEGIN
+        RETURN jgetf_sustainDuration__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer))
+    RETURN 0.0D0
+END m_sustain_1__pO_rD;
+(*jparams GDPlatformMotion__m_gravity_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDPlatformMotion) m_gravity_2__pOD_rV*(l_layer: Object; l_value: LONGREAL);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        jgetf_gravity__cGDPlatformMotion_Body(l_body) := Math__s_max_2__hID(0, l_value)
+        jgetf_customGravity__cGDPlatformMotion_Body(l_body) := TRUE
+END m_gravity_2__pOD_rV;
+(*jparams GDPlatformMotion__m_maxFall_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDPlatformMotion) m_maxFall_2__pOD_rV*(l_layer: Object; l_value: LONGREAL);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        jgetf_maxFall__cGDPlatformMotion_Body(l_body) := Math__s_max_2__hID(0, l_value)
+        jgetf_customMaxFall__cGDPlatformMotion_Body(l_body) := TRUE
+END m_maxFall_2__pOD_rV;
+(*jparams GDPlatformMotion__m_sustain_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDPlatformMotion) m_sustain_2__pOD_rV*(l_layer: Object; l_value: LONGREAL);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        jgetf_sustainDuration__cGDPlatformMotion_Body(l_body) := Math__s_max_2__hID(0, l_value)
+        jgetf_customSustain__cGDPlatformMotion_Body(l_body) := TRUE
+END m_sustain_2__pOD_rV;
+(*jparams GDPlatformMotion__m_jumpHeight_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDPlatformMotion) m_jumpHeight_2__pOD_rV*(l_layer: Object; l_height: LONGREAL);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        GDPlatformMotion__u_jumpSpeed_2__hOD(this, l_layer, GDPlatformerTrajectory__s_speedForHeight_4__hDDDD(l_height, jgetf_sustainDuration__cGDPlatformMotion_Body(l_body), jgetf_gravity__cGDPlatformMotion_Body(l_body), jgetf_maxFall__cGDPlatformMotion_Body(l_body)))
+END m_jumpHeight_2__pOD_rV;
+(*jparams GDPlatformMotion__m_drawJump_2__pOO_rV GDGameLayer,GDPrimitiveDrawing*)
+PROCEDURE (this: GDPlatformMotion) m_drawJump_2__pOO_rV*(l_layer: Object; l_painter: Object);
+  VAR
+    l_body: Object
+    l_frequency: INT32
+    l_samples: INT32
+    l_x_j1: JIntArray
+    l_held: JIntArray
+    l_released: JIntArray
+    l_speed: LONGREAL
+    l_time: LONGREAL
+    l_index: INT32
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        l_frequency := 30
+        l_samples := (3 * l_frequency)
+        l_x_j1 := jr_newIntArray(l_samples)
+        l_held := jr_newIntArray(l_samples)
+        l_released := jr_newIntArray(l_samples)
+        l_speed := GDPlatformMotion__u_maximumSpeed_1__hO(this, l_layer)
+        l_index := 0
+        WHILE (l_index < l_samples) DO
+            l_time := (jr_d(l_index) / jr_d(jr_d(l_frequency)))
+            l_x_j1.a[l_index] := jr_l2i(Math__s_round_1__hD((l_speed * l_time)))
+            l_held.a[l_index] := jr_l2i(Math__s_round_1__hD(GDPlatformerTrajectory__s_jumpY_5__hDDDDD(l_time, jgetf_sustainDuration__cGDPlatformMotion_Body(l_body), jgetf_jumpSpeed__cGDPlatformMotion_Body(l_body), jgetf_gravity__cGDPlatformMotion_Body(l_body), jgetf_maxFall__cGDPlatformMotion_Body(l_body))))
+            l_released.a[l_index] := jr_l2i(Math__s_round_1__hD(GDPlatformerTrajectory__s_jumpY_5__hDIDDD(l_time, 0, jgetf_jumpSpeed__cGDPlatformMotion_Body(l_body), jgetf_gravity__cGDPlatformMotion_Body(l_body), jgetf_maxFall__cGDPlatformMotion_Body(l_body))))
+            l_index := l_index + 1
+        END
+        jm_drawBand_3__hAIAIAI__cGDPrimitiveDrawing(l_painter, l_x_j1, l_held, l_released)
+END m_drawJump_2__pOO_rV;
+(*jparams GDPlatformMotion__m_evaluateJump_4__pOTDD_rD GDGameLayer,String,_,_*)
+PROCEDURE (this: GDPlatformMotion) m_evaluateJump_4__pOTDD_rD*(l_layer: Object; l_property: Object; l_value: LONGREAL; l_sustain: LONGREAL): LONGREAL;
+  VAR
+    l_body: Object
+    l_speed: LONGREAL
+    l_peak: LONGREAL
+  PROCEDURE jif_N98433(): LONGREAL;
+  BEGIN
+    IF jm_equals_1__hT__cString(l_property, jr_str("JumpPeakTime")) THEN RETURN l_peak ELSE RETURN GDPlatformerTrajectory__s_jumpY_5__hDDDDD(l_peak, l_sustain, l_speed, jgetf_gravity__cGDPlatformMotion_Body(l_body), jgetf_maxFall__cGDPlatformMotion_Body(l_body)) END
+  END jif_N98433;
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        l_speed := jgetf_jumpSpeed__cGDPlatformMotion_Body(l_body)
+        IF jm_equals_1__hT__cString(l_property, jr_str("JumpY")) THEN
+            RETURN GDPlatformerTrajectory__s_jumpY_5__hDDDDD(l_value, l_sustain, l_speed, jgetf_gravity__cGDPlatformMotion_Body(l_body), jgetf_maxFall__cGDPlatformMotion_Body(l_body))
+        END
+        IF (jm_equals_1__hT__cString(l_property, jr_str("JumpPeakTime")) OR jm_equals_1__hT__cString(l_property, jr_str("JumpPeakY"))) THEN
+            l_peak := GDPlatformerTrajectory__s_peakTime_4__hDDDD(l_sustain, l_speed, jgetf_gravity__cGDPlatformMotion_Body(l_body), jgetf_maxFall__cGDPlatformMotion_Body(l_body))
+            RETURN jif_N98433()
+        END
+        RETURN GDPlatformerTrajectory__s_crossingTime_6__hDZDDDD(l_value, jm_equals_1__hT__cString(l_property, jr_str("JumpDownTime")), l_sustain, l_speed, jgetf_gravity__cGDPlatformMotion_Body(l_body), jgetf_maxFall__cGDPlatformMotion_Body(l_body))
+    RETURN 0.0D0
+END m_evaluateJump_4__pOTDD_rD;
+(*jparams GDPlatformMotion__m_jumpSpeed_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDPlatformMotion) m_jumpSpeed_2__pOD_rV*(l_layer: Object; l_value: LONGREAL);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        jgetf_jumpSpeed__cGDPlatformMotion_Body(l_body) := Math__s_max_2__hID(0, l_value)
+        jgetf_customJumpSpeed__cGDPlatformMotion_Body(l_body) := TRUE
+END m_jumpSpeed_2__pOD_rV;
+(*jparams GDPlatformMotion__m_coyoteTime_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDPlatformMotion) m_coyoteTime_2__pOD_rV*(l_layer: Object; l_seconds: LONGREAL);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        IF jgetf_initialStep__cGDPlatformMotion_Body(l_body) THEN
+            jgetf_canJump__cGDPlatformMotion_Body(l_body) := FALSE
+        END
+        jgetf_graceMillis__cGDPlatformMotion_Body(l_body) := Math__s_max_2__hJU(0L, Math__s_round_1__hD((l_seconds * jr_d(1000.0D0))))
+END m_coyoteTime_2__pOD_rV;
+(*jparams GDPlatformMotion__m_canCoyoteJump_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_canCoyoteJump_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN (jgetf_remainingMillis__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer)) > 0)
+    RETURN FALSE
+END m_canCoyoteJump_1__pO_rZ;
+(*jparams GDPlatformMotion__m_jumping_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_jumping_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN ((~GDPlatformMotion__u_onLadder_1__hO(this, l_layer)) & (jgetf_vy__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer)) < jr_d(0)))
+    RETURN FALSE
+END m_jumping_1__pO_rZ;
+PROCEDURE (this: GDPlatformMotion) m_hasBodies_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN (~jm_isEmpty_0__h__cWeakHashMap(this.f_bodies))
+    RETURN FALSE
+END m_hasBodies_0__p_rZ;
+(*jparams GDPlatformMotion__m_usesLayerBounds_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_usesLayerBounds_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN (jm_containsKey_1__hO__cWeakHashMap(this.f_bodies, l_layer) & (jgetf_maxSpeed__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer)) > jr_d(0)))
+    RETURN FALSE
+END m_usesLayerBounds_1__pO_rZ;
+(*jparams GDPlatformMotion__m_horizontalSpeed_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_horizontalSpeed_1__pO_rD*(l_layer: Object): LONGREAL;
+BEGIN
+        RETURN jgetf_vx__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer))
+    RETURN 0.0D0
+END m_horizontalSpeed_1__pO_rD;
+(*jparams GDPlatformMotion__m_moving_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_moving_1__pO_rZ*(l_layer: Object): BOOLEAN;
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        RETURN (((jgetf_vx__cGDPlatformMotion_Body(l_body) # jr_d(0)) OR (jgetf_vy__cGDPlatformMotion_Body(l_body) # jr_d(0))) OR (jgetf_move__cGDPlatformMotion_Body(l_body) # 0))
+    RETURN FALSE
+END m_moving_1__pO_rZ;
+(*jparams GDPlatformMotion__m_movingEvenALittle_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_movingEvenALittle_1__pO_rZ*(l_layer: Object): BOOLEAN;
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        RETURN ((jgetf_vx__cGDPlatformMotion_Body(l_body) # jr_d(0)) OR (jgetf_vy__cGDPlatformMotion_Body(l_body) # jr_d(0)))
+    RETURN FALSE
+END m_movingEvenALittle_1__pO_rZ;
+(*jparams GDPlatformMotion__m_setMaximumSpeed_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDPlatformMotion) m_setMaximumSpeed_2__pOD_rV*(l_layer: Object; l_value: LONGREAL);
+BEGIN
+        jgetf_speedLimit__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer)) := Math__s_max_2__hID(0, l_value)
+END m_setMaximumSpeed_2__pOD_rV;
+(*jparams GDPlatformMotion__m_maximumSpeed_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_maximumSpeed_1__pO_rD*(l_layer: Object): LONGREAL;
+  VAR
+    l_body: Object
+  PROCEDURE jif_N100244(): LONGREAL;
+  BEGIN
+    IF (jgetf_speedLimit__cGDPlatformMotion_Body(l_body) >= jr_d(0)) THEN RETURN jgetf_speedLimit__cGDPlatformMotion_Body(l_body) ELSE RETURN jgetf_maxSpeed__cGDPlatformMotion_Body(l_body) END
+  END jif_N100244;
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        RETURN jif_N100244()
+    RETURN 0.0D0
+END m_maximumSpeed_1__pO_rD;
+(*jparams GDPlatformMotion__m_ignoreControls_2__pOZ_rV GDGameLayer,_*)
+PROCEDURE (this: GDPlatformMotion) m_ignoreControls_2__pOZ_rV*(l_layer: Object; l_ignore: BOOLEAN);
+BEGIN
+        jgetf_ignoreControls__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer)) := l_ignore
+END m_ignoreControls_2__pOZ_rV;
+(*jparams GDPlatformMotion__m_jumpThrough_2__pOZ_rV GDGameLayer,_*)
+PROCEDURE (this: GDPlatformMotion) m_jumpThrough_2__pOZ_rV*(l_layer: Object; l_jumpThrough: BOOLEAN);
+BEGIN
+        jgetf_jumpThrough__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer)) := l_jumpThrough
+END m_jumpThrough_2__pOZ_rV;
+(*jparams GDPlatformMotion__m_active_2__pOZ_rV GDGameLayer,_*)
+PROCEDURE (this: GDPlatformMotion) m_active_2__pOZ_rV*(l_layer: Object; l_active: BOOLEAN);
+BEGIN
+        jgetf_paused__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer)) := (~l_active)
+END m_active_2__pOZ_rV;
+(*jparams GDPlatformMotion__m_configureDive_4__pODDD_rV GDGameLayer,_,_,_*)
+PROCEDURE (this: GDPlatformMotion) m_configureDive_4__pODDD_rV*(l_layer: Object; l_speed: LONGREAL; l_gravity: LONGREAL; l_limit: LONGREAL);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        jgetf_diveSpeed__cGDPlatformMotion_Body(l_body) := l_speed
+        jgetf_diveGravity__cGDPlatformMotion_Body(l_body) := l_gravity
+        jgetf_diveLimit__cGDPlatformMotion_Body(l_body) := l_limit
+END m_configureDive_4__pODDD_rV;
+(*jparams GDPlatformMotion__m_configureDash_7__pODDDDDD_rV GDGameLayer,_,_,_,_,_,_*)
+PROCEDURE (this: GDPlatformMotion) m_configureDash_7__pODDDDDD_rV*(l_layer: Object; l_initial: LONGREAL; l_acceleration: LONGREAL; l_maximum: LONGREAL; l_gravity: LONGREAL; l_minimumTime: LONGREAL; l_maximumTime: LONGREAL);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        jgetf_dashInitial__cGDPlatformMotion_Body(l_body) := l_initial
+        jgetf_dashAcceleration__cGDPlatformMotion_Body(l_body) := l_acceleration
+        jgetf_dashMax__cGDPlatformMotion_Body(l_body) := l_maximum
+        jgetf_dashGravity__cGDPlatformMotion_Body(l_body) := l_gravity
+        jgetf_minDuration__cGDPlatformMotion_Body(l_body) := l_minimumTime
+        jgetf_maxDuration__cGDPlatformMotion_Body(l_body) := l_maximumTime
+END m_configureDash_7__pODDDDDD_rV;
+(*jparams GDPlatformMotion__m_dash_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_dash_1__pO_rV*(l_layer: Object);
+BEGIN
+        jgetf_dashHeld__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer)) := TRUE
+END m_dash_1__pO_rV;
+(*jparams GDPlatformMotion__m_dive_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDPlatformMotion) m_dive_1__pO_rV*(l_layer: Object);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        IF ((((~jgetf_paused__cGDPlatformMotion_Body(l_body)) & (~jgetf_grounded__cGDPlatformMotion_Body(l_body))) & (~jgetf_diving__cGDPlatformMotion_Body(l_body))) & (jgetf_vy__cGDPlatformMotion_Body(l_body) # jr_d(0))) THEN
+            jgetf_requestDive__cGDPlatformMotion_Body(l_body) := TRUE
+        END
+END m_dive_1__pO_rV;
+(*jparams GDPlatformMotion__m_setJumpSustain_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDPlatformMotion) m_setJumpSustain_2__pOD_rV*(l_layer: Object; l_seconds: LONGREAL);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        IF (~jgetf_customSustain__cGDPlatformMotion_Body(l_body)) THEN
+            jgetf_sustainDuration__cGDPlatformMotion_Body(l_body) := Math__s_max_2__hID(0, l_seconds)
+        END
+END m_setJumpSustain_2__pOD_rV;
+(*jparams GDPlatformMotion__m_mapControls_6__pOTTTTT_rV GDGameLayer,String,String,String,String,String*)
+PROCEDURE (this: GDPlatformMotion) m_mapControls_6__pOTTTTT_rV*(l_layer: Object; l_up: Object; l_left_j1: Object; l_down: Object; l_right: Object; l_jump_j1: Object);
+BEGIN
+        jgetf_controls__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_layer)) := jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_putObj(jr_newObjArray(5), 0, l_up), 1, l_left_j1), 2, l_down), 3, l_right), 4, l_jump_j1)
+END m_mapControls_6__pOTTTTT_rV;
+(*jparams GDPlatformMotion__m_remappedControls_3__pOOZ_rV GDGameLayer,GDInstructionState,_*)
+PROCEDURE (this: GDPlatformMotion) m_remappedControls_3__pOOZ_rV*(l_layer: Object; l_state: Object; l_defaults: BOOLEAN);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        IF (jr_alen(jgetf_controls__cGDPlatformMotion_Body(l_body)) = 0) THEN
+            IF l_defaults THEN
+                GDPlatformMotion__u_defaultControls_2__hOO(this, l_layer, l_state)
+            END
+            RETURN
+        END
+        IF (jgetf_ignoreControls__cGDPlatformMotion_Body(l_body) OR jgetf_paused__cGDPlatformMotion_Body(l_body)) THEN
+            RETURN
+        END
+        IF jm_held_1__hT__cGDInstructionState(l_state, jr_elemObjArray(jgetf_controls__cGDPlatformMotion_Body(l_body), 0)) THEN
+            GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Up"))
+        END
+        IF jm_held_1__hT__cGDInstructionState(l_state, jr_elemObjArray(jgetf_controls__cGDPlatformMotion_Body(l_body), 1)) THEN
+            GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Left"))
+        END
+        IF jm_held_1__hT__cGDInstructionState(l_state, jr_elemObjArray(jgetf_controls__cGDPlatformMotion_Body(l_body), 2)) THEN
+            GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Down"))
+        END
+        IF jm_held_1__hT__cGDInstructionState(l_state, jr_elemObjArray(jgetf_controls__cGDPlatformMotion_Body(l_body), 3)) THEN
+            GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Right"))
+        END
+        jgetf_jumpHeld__cGDPlatformMotion_Body(l_body) := jm_held_1__hT__cGDInstructionState(l_state, jr_elemObjArray(jgetf_controls__cGDPlatformMotion_Body(l_body), 4))
+        IF jm_justPressed_1__hT__cGDInstructionState(l_state, jr_elemObjArray(jgetf_controls__cGDPlatformMotion_Body(l_body), 4)) THEN
+            GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Jump"))
+        END
+END m_remappedControls_3__pOOZ_rV;
+(*jparams GDPlatformMotion__m_defaultControls_2__pOO_rV GDGameLayer,GDInstructionState*)
+PROCEDURE (this: GDPlatformMotion) m_defaultControls_2__pOO_rV*(l_layer: Object; l_state: Object);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        IF (jgetf_ignoreControls__cGDPlatformMotion_Body(l_body) OR jgetf_paused__cGDPlatformMotion_Body(l_body)) THEN
+            RETURN
+        END
+        IF (~jm_isEmpty_0__h__cArrayList(this.f_ladders)) THEN
+            IF jm_held_1__hT__cGDInstructionState(l_state, jr_str("Up")) THEN
+                GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Up"))
+            END
+            IF jm_held_1__hT__cGDInstructionState(l_state, jr_str("Down")) THEN
+                GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Down"))
+            END
+        END
+        IF jm_held_1__hT__cGDInstructionState(l_state, jr_str("Left")) THEN
+            GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Left"))
+        END
+        IF jm_held_1__hT__cGDInstructionState(l_state, jr_str("Right")) THEN
+            GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Right"))
+        END
+        jgetf_jumpHeld__cGDPlatformMotion_Body(l_body) := ((jm_held_1__hT__cGDInstructionState(l_state, jr_str("Space")) OR jm_held_1__hT__cGDInstructionState(l_state, jr_str("Up"))) OR jm_held_1__hT__cGDInstructionState(l_state, jr_str("LShift")))
+        IF ((jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Space")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Up"))) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("LShift"))) THEN
+            GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Jump"))
+        END
+END m_defaultControls_2__pOO_rV;
+(*jparams GDPlatformMotion__m_touchControls_5__pOOTOO_rV GDGameLayer,GDInstructionState,String,BasicArrayList,BasicArrayList*)
+PROCEDURE (this: GDPlatformMotion) m_touchControls_5__pOOTOO_rV*(l_layer: Object; l_state: Object; l_mapper: Object; l_sticks: Object; l_buttons: Object);
+  VAR
+    l_body: Object
+    l_stick: Object
+    l_direction: LONGREAL
+    l_angle: LONGREAL
+    l_i: INT32
+    l_pressed: BOOLEAN
+    jbrk_N103852: BOOLEAN
+  PROCEDURE jif_N104320(): Object;
+  BEGIN
+    IF (l_direction < jr_d(0.0D0)) THEN RETURN jr_str("Up") ELSE RETURN jr_str("Down") END
+  END jif_N104320;
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        IF (jgetf_paused__cGDPlatformMotion_Body(l_body) OR (~jm_enabled_2__hOT__cGDInstructionState(l_state, l_layer, l_mapper))) THEN
+            jgetf_touchJumpHeld__cGDPlatformMotion_Body(l_body) := FALSE
+            RETURN
+        END
+        l_i := 0
+        jbrk_N103852 := FALSE
+        LOOP
+            IF ~((l_i < jm_size_0__h__cBasicArrayList(l_sticks))) THEN EXIT END
+            LOOP
+            l_stick := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_sticks, l_i))
+            IF (jm_joystick_2__hOZ__cGDInstructionState(l_state, l_stick, FALSE) <= 0.2D0) THEN
+                EXIT
+            END
+            l_direction := jm_joystick_2__hOZ__cGDInstructionState(l_state, l_stick, TRUE)
+            l_angle := Math__s_abs_1__hD(l_direction)
+            IF (l_angle < 67.5D0) THEN
+                GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Right"))
+            END
+            IF (l_angle > 112.5D0) THEN
+                GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Left"))
+            END
+            IF (((~jm_isEmpty_0__h__cArrayList(this.f_ladders)) & (l_angle > 22.5D0)) & (l_angle < 157.5D0)) THEN
+                GDPlatformMotion__u_control_2__hOT(this, l_layer, jif_N104320())
+            END
+            jbrk_N103852 := TRUE; EXIT
+                EXIT
+            END
+            IF jbrk_N103852 THEN EXIT END
+            l_i := l_i + 1
+        END
+        l_pressed := jm_pressingAny_1__hO__cGDInstructionState(l_state, l_buttons)
+        IF (l_pressed & (~jgetf_touchJumpHeld__cGDPlatformMotion_Body(l_body))) THEN
+            GDPlatformMotion__u_control_2__hOT(this, l_layer, jr_str("Jump"))
+        END
+        jgetf_touchJumpHeld__cGDPlatformMotion_Body(l_body) := l_pressed
+        jgetf_jumpHeld__cGDPlatformMotion_Body(l_body) := (jgetf_jumpHeld__cGDPlatformMotion_Body(l_body) OR l_pressed)
+END m_touchControls_5__pOOTOO_rV;
+(*jparams GDPlatformMotion__m_control_2__pOT_rV GDGameLayer,String*)
+PROCEDURE (this: GDPlatformMotion) m_control_2__pOT_rV*(l_layer: Object; l_command: Object);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Jump"), l_command) THEN
+            jgetf_jump__cGDPlatformMotion_Body(l_body) := TRUE
+            jgetf_jumpHeld__cGDPlatformMotion_Body(l_body) := TRUE
+        END
+        IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Ladder"), l_command) THEN
+            jgetf_grabLadder__cGDPlatformMotion_Body(l_body) := TRUE
+        END
+        IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Up"), l_command) THEN
+            jgetf_climb__cGDPlatformMotion_Body(l_body) := (-1)
+        END
+        IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Down"), l_command) THEN
+            jgetf_climb__cGDPlatformMotion_Body(l_body) := 1
+        END
+        IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Right"), l_command) THEN
+            jgetf_move__cGDPlatformMotion_Body(l_body) := jgetf_move__cGDPlatformMotion_Body(l_body) + 1
+        END
+        IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Left"), l_command) THEN
+            jgetf_move__cGDPlatformMotion_Body(l_body) := jgetf_move__cGDPlatformMotion_Body(l_body) - 1
+        END
+END m_control_2__pOT_rV;
+(*jparams GDPlatformMotion__m_step_8__pOJDDDDDD_rV GDGameLayer,_,_,_,_,_,_,_*)
+PROCEDURE (this: GDPlatformMotion) m_step_8__pOJDDDDDD_rV*(l_layer: Object; l_elapsed: INT64; l_gravity: LONGREAL; l_maxFall: LONGREAL; l_jump_j2: LONGREAL; l_maxSpeed: LONGREAL; l_acceleration: LONGREAL; l_deceleration: LONGREAL);
+  VAR
+    l_body: Object
+    l_limit: LONGREAL
+    l_seconds: LONGREAL
+    l_ladder_j1: BOOLEAN
+    l_takingOff: BOOLEAN
+    l_sustained: LONGREAL
+    l_before: LONGREAL
+    l_after: LONGREAL
+    l_dx: INT32
+    l_dy: INT32
+    l_x: INT32
+    l_y: INT32
+    l_height_j1: INT32
+    l_wasGrounded: BOOLEAN
+    l_fixed: JIntArray
+    l_platform: Object
+    l_field: BOOLEAN
+    l_grid: BOOLEAN
+    l_rectangles: JIntArray
+    l_whole: BOOLEAN
+    l_left: INT32
+    l_right_j1: INT32
+    l_top: INT32
+    l_bottom: INT32
+    l_footAtTop: BOOLEAN
+    l_startsOnFloor: BOOLEAN
+    l_r: INT32
+    l_i: INT32
+    l_platforms: Object
+    jfi_N110212: INT32
+    jfit_N110212: Object
+  PROCEDURE jif_N106823(): INT32;
+  BEGIN
+    IF (jgetf_move__cGDPlatformMotion_Body(l_body) < 0) THEN RETURN (-1) ELSE RETURN 1 END
+  END jif_N106823;
+  PROCEDURE jif_N108962(): LONGREAL;
+  BEGIN
+    IF jgetf_diving__cGDPlatformMotion_Body(l_body) THEN RETURN Math__s_min_2__hDD(jgetf_diveLimit__cGDPlatformMotion_Body(l_body), (jgetf_vy__cGDPlatformMotion_Body(l_body) + (jgetf_diveGravity__cGDPlatformMotion_Body(l_body) * l_seconds))) ELSE RETURN Math__s_min_2__hDD(jgetf_maxFall__cGDPlatformMotion_Body(l_body), (jgetf_vy__cGDPlatformMotion_Body(l_body) + ((jif_N109041()) * ((l_seconds - l_sustained))))) END
+  END jif_N108962;
+  PROCEDURE jif_N109041(): LONGREAL;
+  BEGIN
+    IF jgetf_dashing__cGDPlatformMotion_Body(l_body) THEN RETURN jgetf_dashGravity__cGDPlatformMotion_Body(l_body) ELSE RETURN jgetf_gravity__cGDPlatformMotion_Body(l_body) END
+  END jif_N109041;
+  PROCEDURE jif_N110590(): JIntArray;
+  BEGIN
+    IF l_field THEN RETURN jm_hitboxes_0__h__cGDMarchingField(jgetf_field__cGDGameLayer(l_platform)) ELSE RETURN jif_N110601() END
+  END jif_N110590;
+  PROCEDURE jif_N110601(): JIntArray;
+  BEGIN
+    IF l_grid THEN RETURN jgetf_bounds__cGDMutableGrid(jgetf_grid__cGDGameLayer(l_platform)) ELSE RETURN l_fixed END
+  END jif_N110601;
+  PROCEDURE jif_N110827(): INT32;
+  BEGIN
+    IF l_field THEN RETURN 0 ELSE RETURN jm_getXP_0__h__cGDGameLayer(l_platform) END
+  END jif_N110827;
+  PROCEDURE jif_N110863(): INT32;
+  BEGIN
+    IF l_whole THEN RETURN 0 ELSE RETURN l_rectangles.a[l_r] END
+  END jif_N110863;
+  PROCEDURE jif_N110931(): INT32;
+  BEGIN
+    IF l_whole THEN RETURN jm_getX2_0__h__cGDGameLayer(l_platform) ELSE RETURN (l_left + l_rectangles.a[(l_r + 2)]) END
+  END jif_N110931;
+  PROCEDURE jif_N111120(): INT32;
+  BEGIN
+    IF l_field THEN RETURN 0 ELSE RETURN jm_getYP_0__h__cGDGameLayer(l_platform) END
+  END jif_N111120;
+  PROCEDURE jif_N111156(): INT32;
+  BEGIN
+    IF l_whole THEN RETURN 0 ELSE RETURN l_rectangles.a[(l_r + 1)] END
+  END jif_N111156;
+  PROCEDURE jif_N111233(): INT32;
+  BEGIN
+    IF l_whole THEN RETURN jm_getY2_0__h__cGDGameLayer(l_platform) ELSE RETURN (l_top + l_rectangles.a[(l_r + 3)]) END
+  END jif_N111233;
+BEGIN
+        IF ((l_elapsed <= 0) OR jm_isDestroyed_0__h__cGDGameLayer(l_layer)) THEN
+            RETURN
+        END
+        l_body := GDPlatformMotion__u_body_1__hO(this, l_layer)
+        IF (~jgetf_customJumpSpeed__cGDPlatformMotion_Body(l_body)) THEN
+            jgetf_jumpSpeed__cGDPlatformMotion_Body(l_body) := l_jump_j2
+        END
+        IF (~jgetf_customGravity__cGDPlatformMotion_Body(l_body)) THEN
+            jgetf_gravity__cGDPlatformMotion_Body(l_body) := l_gravity
+        END
+        IF (~jgetf_customMaxFall__cGDPlatformMotion_Body(l_body)) THEN
+            jgetf_maxFall__cGDPlatformMotion_Body(l_body) := l_maxFall
+        END
+        IF jgetf_paused__cGDPlatformMotion_Body(l_body) THEN
+            RETURN
+        END
+        jgetf_maxSpeed__cGDPlatformMotion_Body(l_body) := l_maxSpeed
+        l_limit := GDPlatformMotion__u_maximumSpeed_1__hO(this, l_layer)
+        l_seconds := (jr_d(Math__s_min_2__hJJ(l_elapsed, 100L)) / 1000.0D0)
+        IF (jgetf_remainingMillis__cGDPlatformMotion_Body(l_body) > 0) THEN
+            jgetf_remainingMillis__cGDPlatformMotion_Body(l_body) := Math__s_max_2__hJJ(0L, (jgetf_remainingMillis__cGDPlatformMotion_Body(l_body) - l_elapsed))
+        END
+        l_ladder_j1 := ((((~jm_isEmpty_0__h__cArrayList(this.f_ladders)) & (((jgetf_climbing__cGDPlatformMotion_Body(l_body) OR jgetf_grabLadder__cGDPlatformMotion_Body(l_body)) OR (jgetf_climb__cGDPlatformMotion_Body(l_body) # 0))))) & GDPlatformMotion__u_nearLadder_1__hO(this, l_layer))
+        jgetf_climbing__cGDPlatformMotion_Body(l_body) := (l_ladder_j1 & (((~jgetf_jump__cGDPlatformMotion_Body(l_body)) OR (jgetf_climb__cGDPlatformMotion_Body(l_body) # 0))))
+        jgetf_grabLadder__cGDPlatformMotion_Body(l_body) := FALSE
+        IF jgetf_climbing__cGDPlatformMotion_Body(l_body) THEN
+            jgetf_jump__cGDPlatformMotion_Body(l_body) := FALSE
+            jgetf_canJump__cGDPlatformMotion_Body(l_body) := TRUE
+            jgetf_sustainLeft__cGDPlatformMotion_Body(l_body) := 0
+        END
+        l_takingOff := (((jgetf_canJump__cGDPlatformMotion_Body(l_body) OR (jgetf_remainingMillis__cGDPlatformMotion_Body(l_body) > 0))) & jgetf_jump__cGDPlatformMotion_Body(l_body))
+        IF l_takingOff THEN
+            jgetf_remainingMillis__cGDPlatformMotion_Body(l_body) := 0
+            jgetf_vy__cGDPlatformMotion_Body(l_body) := (-jgetf_jumpSpeed__cGDPlatformMotion_Body(l_body))
+            IF jgetf_evaluator__cGDPlatformMotion_Body(l_body) THEN
+                jgetf_flightTime__cGDPlatformMotion_Body(l_body) := 0
+                jgetf_flightSpeed__cGDPlatformMotion_Body(l_body) := jgetf_jumpSpeed__cGDPlatformMotion_Body(l_body)
+                jgetf_flightSustain__cGDPlatformMotion_Body(l_body) := jgetf_sustainDuration__cGDPlatformMotion_Body(l_body)
+            END
+            jgetf_sustainLeft__cGDPlatformMotion_Body(l_body) := jgetf_sustainDuration__cGDPlatformMotion_Body(l_body)
+            jgetf_canJump__cGDPlatformMotion_Body(l_body) := FALSE
+        END
+        jgetf_jump__cGDPlatformMotion_Body(l_body) := FALSE
+        IF ((~jgetf_dashing__cGDPlatformMotion_Body(l_body)) & (jgetf_move__cGDPlatformMotion_Body(l_body) # 0)) THEN
+            jgetf_facing__cGDPlatformMotion_Body(l_body) := jif_N106823()
+        END
+        IF ((jgetf_dashHeld__cGDPlatformMotion_Body(l_body) & jgetf_dashReady__cGDPlatformMotion_Body(l_body)) & (jgetf_maxDuration__cGDPlatformMotion_Body(l_body) > jr_d(0))) THEN
+            jgetf_dashReady__cGDPlatformMotion_Body(l_body) := FALSE
+            jgetf_dashing__cGDPlatformMotion_Body(l_body) := TRUE
+            jgetf_dashTime__cGDPlatformMotion_Body(l_body) := 0
+            jgetf_vx__cGDPlatformMotion_Body(l_body) := (jr_d(jgetf_facing__cGDPlatformMotion_Body(l_body)) * jgetf_dashInitial__cGDPlatformMotion_Body(l_body))
+            jgetf_vy__cGDPlatformMotion_Body(l_body) := 0
+            jgetf_remainderY__cGDPlatformMotion_Body(l_body) := 0
+        END
+        IF (jgetf_dashing__cGDPlatformMotion_Body(l_body) & (((jgetf_requestDive__cGDPlatformMotion_Body(l_body) OR (jgetf_dashTime__cGDPlatformMotion_Body(l_body) >= jgetf_maxDuration__cGDPlatformMotion_Body(l_body))) OR (((~jgetf_dashHeld__cGDPlatformMotion_Body(l_body)) & (jgetf_dashTime__cGDPlatformMotion_Body(l_body) >= jgetf_minDuration__cGDPlatformMotion_Body(l_body))))))) THEN
+            jgetf_dashing__cGDPlatformMotion_Body(l_body) := FALSE
+        END
+        IF (((~jgetf_dashHeld__cGDPlatformMotion_Body(l_body)) & jgetf_grounded__cGDPlatformMotion_Body(l_body)) & (~jgetf_dashing__cGDPlatformMotion_Body(l_body))) THEN
+            jgetf_dashReady__cGDPlatformMotion_Body(l_body) := TRUE
+        END
+        jgetf_dashHeld__cGDPlatformMotion_Body(l_body) := FALSE
+        IF jgetf_dashing__cGDPlatformMotion_Body(l_body) THEN
+            jgetf_dashTime__cGDPlatformMotion_Body(l_body) := (jgetf_dashTime__cGDPlatformMotion_Body(l_body) + l_seconds)
+            jgetf_vx__cGDPlatformMotion_Body(l_body) := (jr_d(jgetf_facing__cGDPlatformMotion_Body(l_body)) * Math__s_min_2__hDD(jgetf_dashMax__cGDPlatformMotion_Body(l_body), (Math__s_abs_1__hD(jgetf_vx__cGDPlatformMotion_Body(l_body)) + (jgetf_dashAcceleration__cGDPlatformMotion_Body(l_body) * l_seconds))))
+        ELSIF (jgetf_move__cGDPlatformMotion_Body(l_body) # 0) THEN
+            jgetf_vx__cGDPlatformMotion_Body(l_body) := Math__s_max_2__hDU((-l_limit), Math__s_min_2__hDU(l_limit, (jgetf_vx__cGDPlatformMotion_Body(l_body) + ((Math__s_signum_1__hI(jgetf_move__cGDPlatformMotion_Body(l_body)) * l_acceleration) * l_seconds))))
+        ELSE
+            jgetf_vx__cGDPlatformMotion_Body(l_body) := (Math__s_signum_1__hD(jgetf_vx__cGDPlatformMotion_Body(l_body)) * Math__s_max_2__hID(0, (Math__s_abs_1__hD(jgetf_vx__cGDPlatformMotion_Body(l_body)) - (l_deceleration * l_seconds))))
+        END
+        jgetf_move__cGDPlatformMotion_Body(l_body) := 0
+        IF (jgetf_requestDive__cGDPlatformMotion_Body(l_body) & (jgetf_diveLimit__cGDPlatformMotion_Body(l_body) > jr_d(0))) THEN
+            jgetf_diving__cGDPlatformMotion_Body(l_body) := TRUE
+            jgetf_remainingMillis__cGDPlatformMotion_Body(l_body) := 0
+            jgetf_canJump__cGDPlatformMotion_Body(l_body) := FALSE
+            jgetf_vy__cGDPlatformMotion_Body(l_body) := jgetf_diveSpeed__cGDPlatformMotion_Body(l_body)
+            jgetf_remainderY__cGDPlatformMotion_Body(l_body) := 0
+        END
+        jgetf_requestDive__cGDPlatformMotion_Body(l_body) := FALSE
+        IF ((~jgetf_jumpHeld__cGDPlatformMotion_Body(l_body)) & jgetf_evaluator__cGDPlatformMotion_Body(l_body)) THEN
+            jgetf_flightSustain__cGDPlatformMotion_Body(l_body) := Math__s_min_2__hDD(jgetf_flightTime__cGDPlatformMotion_Body(l_body), jgetf_flightSustain__cGDPlatformMotion_Body(l_body))
+        END
+        IF ((((~jgetf_jumpHeld__cGDPlatformMotion_Body(l_body)) OR (jgetf_vy__cGDPlatformMotion_Body(l_body) >= jr_d(0))) OR jgetf_dashing__cGDPlatformMotion_Body(l_body)) OR jgetf_diving__cGDPlatformMotion_Body(l_body)) THEN
+            jgetf_sustainLeft__cGDPlatformMotion_Body(l_body) := 0
+        END
+        jgetf_jumpHeld__cGDPlatformMotion_Body(l_body) := FALSE
+        l_sustained := Math__s_min_2__hDD(l_seconds, jgetf_sustainLeft__cGDPlatformMotion_Body(l_body))
+        jgetf_sustainLeft__cGDPlatformMotion_Body(l_body) := (jgetf_sustainLeft__cGDPlatformMotion_Body(l_body) - l_sustained)
+        jgetf_remainderX__cGDPlatformMotion_Body(l_body) := (jgetf_remainderX__cGDPlatformMotion_Body(l_body) + (jgetf_vx__cGDPlatformMotion_Body(l_body) * l_seconds))
+        IF ((((jgetf_evaluator__cGDPlatformMotion_Body(l_body) & (jgetf_flightSpeed__cGDPlatformMotion_Body(l_body) > jr_d(0))) & (~jgetf_diving__cGDPlatformMotion_Body(l_body))) & (~jgetf_dashing__cGDPlatformMotion_Body(l_body))) & (~jgetf_climbing__cGDPlatformMotion_Body(l_body))) THEN
+            l_before := GDPlatformerTrajectory__s_jumpY_5__hDDDDD(jgetf_flightTime__cGDPlatformMotion_Body(l_body), jgetf_flightSustain__cGDPlatformMotion_Body(l_body), jgetf_flightSpeed__cGDPlatformMotion_Body(l_body), jgetf_gravity__cGDPlatformMotion_Body(l_body), jgetf_maxFall__cGDPlatformMotion_Body(l_body))
+            jgetf_flightTime__cGDPlatformMotion_Body(l_body) := (jgetf_flightTime__cGDPlatformMotion_Body(l_body) + l_seconds)
+            l_after := GDPlatformerTrajectory__s_jumpY_5__hDDDDD(jgetf_flightTime__cGDPlatformMotion_Body(l_body), jgetf_flightSustain__cGDPlatformMotion_Body(l_body), jgetf_flightSpeed__cGDPlatformMotion_Body(l_body), jgetf_gravity__cGDPlatformMotion_Body(l_body), jgetf_maxFall__cGDPlatformMotion_Body(l_body))
+            jgetf_vy__cGDPlatformMotion_Body(l_body) := (((l_after - l_before)) / l_seconds)
+            jgetf_remainderY__cGDPlatformMotion_Body(l_body) := (jgetf_remainderY__cGDPlatformMotion_Body(l_body) + (l_after - l_before))
+        ELSE
+            jgetf_flightSpeed__cGDPlatformMotion_Body(l_body) := 0
+            jgetf_vy__cGDPlatformMotion_Body(l_body) := jif_N108962()
+            IF jgetf_climbing__cGDPlatformMotion_Body(l_body) THEN
+                jgetf_vy__cGDPlatformMotion_Body(l_body) := (jr_d(jgetf_climb__cGDPlatformMotion_Body(l_body)) * l_limit)
+            END
+            jgetf_remainderY__cGDPlatformMotion_Body(l_body) := (jgetf_remainderY__cGDPlatformMotion_Body(l_body) + (jgetf_vy__cGDPlatformMotion_Body(l_body) * l_seconds))
+        END
+        jgetf_climb__cGDPlatformMotion_Body(l_body) := 0
+        l_dx := jr_d2i(jgetf_remainderX__cGDPlatformMotion_Body(l_body))
+        l_dy := jr_d2i(jgetf_remainderY__cGDPlatformMotion_Body(l_body))
+        jgetf_remainderX__cGDPlatformMotion_Body(l_body) := (jgetf_remainderX__cGDPlatformMotion_Body(l_body) - l_dx)
+        jgetf_remainderY__cGDPlatformMotion_Body(l_body) := (jgetf_remainderY__cGDPlatformMotion_Body(l_body) - l_dy)
+        l_x := (jm_getXP_0__h__cGDGameLayer(l_layer) + l_dx)
+        l_y := (jm_getYP_0__h__cGDGameLayer(l_layer) + l_dy)
+        l_height_j1 := (jm_getY2_0__h__cGDGameLayer(l_layer) - jm_getYP_0__h__cGDGameLayer(l_layer))
+        l_wasGrounded := jgetf_grounded__cGDPlatformMotion_Body(l_body)
+        jgetf_grounded__cGDPlatformMotion_Body(l_body) := FALSE
+        jfit_N110212 := jm_iterator_0__h(this.f_surfaces)
+        jfi_N110212 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N110212) THEN EXIT END
+            l_platforms := jm_next_0__h__cIterator(jfit_N110212)
+            l_fixed := jr_toIntArray(jm_getOrDefault_2__hOAI__cIdentityHashMap(this.f_bounds, l_platforms, GDPlatformMotion__sget_WHOLE_OBJECT()))
+            l_i := 0
+            LOOP
+                IF ~((l_i < jm_size_0__h__cBasicArrayList(l_platforms))) THEN EXIT END
+                LOOP
+                l_platform := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_platforms, l_i))
+                IF ((l_platform = l_layer) OR jm_isDestroyed_0__h__cGDGameLayer(l_platform)) THEN
+                    EXIT
+                END
+                l_field := (jgetf_field__cGDGameLayer(l_platform) # GDMarchingField__sget_EMPTY())
+                l_grid := (jgetf_grid__cGDGameLayer(l_platform) # GDMutableGrid__sget_EMPTY())
+                l_rectangles := jif_N110590()
+                l_whole := (jr_alen(l_rectangles) = 0)
+                IF (((l_field OR l_grid)) & l_whole) THEN
+                    EXIT
+                END
+                l_r := 0
+            LOOP
+                    IF ~((l_r < Math__s_max_2__hII(4, jr_alen(l_rectangles)))) THEN EXIT END
+                    LOOP
+                    l_left := ((jif_N110827()) + (jif_N110863()))
+                    l_right_j1 := jif_N110931()
+                    IF ((l_x >= l_right_j1) OR ((jm_getX2_0__h__cGDGameLayer(l_layer) + l_dx) <= l_left)) THEN
+                        EXIT
+                    END
+                    l_top := ((jif_N111120()) + (jif_N111156()))
+                    l_bottom := jif_N111233()
+                    l_footAtTop := ((jgetf_initialStep__cGDPlatformMotion_Body(l_body) & jgetf_footOrigin__cGDPlatformMotion_Body(l_body)) & (jm_getYP_0__h__cGDGameLayer(l_layer) = l_top))
+                    l_startsOnFloor := (((((jgetf_initialStep__cGDPlatformMotion_Body(l_body) OR l_grid)) & (~jgetf_jumpThrough__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_platform)))) & ((l_footAtTop OR ((jm_getYP_0__h__cGDGameLayer(l_layer) + jr_idiv(l_height_j1, 2)) <= l_top)))) & (jm_getY2_0__h__cGDGameLayer(l_layer) > l_top))
+                    IF (((jgetf_vy__cGDPlatformMotion_Body(l_body) >= jr_d(0)) & (((jm_getY2_0__h__cGDGameLayer(l_layer) <= l_top) OR l_startsOnFloor))) & ((l_y + l_height_j1) >= l_top)) THEN
+                        l_y := (l_top - l_height_j1)
+                        jgetf_flightSpeed__cGDPlatformMotion_Body(l_body) := 0
+                        jgetf_grounded__cGDPlatformMotion_Body(l_body) := TRUE
+                        jgetf_diving__cGDPlatformMotion_Body(l_body) := FALSE
+                        jgetf_canJump__cGDPlatformMotion_Body(l_body) := TRUE
+                        jgetf_vy__cGDPlatformMotion_Body(l_body) := 0
+                        jgetf_remainderY__cGDPlatformMotion_Body(l_body) := 0
+                    ELSIF ((((~jgetf_jumpThrough__cGDPlatformMotion_Body(GDPlatformMotion__u_body_1__hO(this, l_platform))) & (jgetf_vy__cGDPlatformMotion_Body(l_body) < jr_d(0))) & (jm_getYP_0__h__cGDGameLayer(l_layer) >= l_bottom)) & (l_y <= l_bottom)) THEN
+                        l_y := l_bottom
+                        jgetf_flightSpeed__cGDPlatformMotion_Body(l_body) := 0
+                        jgetf_vy__cGDPlatformMotion_Body(l_body) := 0
+                        jgetf_remainderY__cGDPlatformMotion_Body(l_body) := 0
+                    END
+                        EXIT
+                    END
+                l_r := (l_r + 4)
+                END
+                    EXIT
+                END
+                l_i := l_i + 1
+            END
+        END
+        IF jgetf_grounded__cGDPlatformMotion_Body(l_body) THEN
+            jgetf_remainingMillis__cGDPlatformMotion_Body(l_body) := 0
+        ELSIF ((l_wasGrounded & (~l_takingOff)) & (jgetf_graceMillis__cGDPlatformMotion_Body(l_body) >= 0)) THEN
+            jgetf_canJump__cGDPlatformMotion_Body(l_body) := FALSE
+            jgetf_remainingMillis__cGDPlatformMotion_Body(l_body) := jgetf_graceMillis__cGDPlatformMotion_Body(l_body)
+        END
+        jgetf_initialStep__cGDPlatformMotion_Body(l_body) := FALSE
+        jm_setPosition_3__hIII__cGDGameLayer(l_layer, l_x, l_y, jm_getZP_0__h__cGDGameLayer(l_layer))
+        jm_updateGDObject_1__hJ__cGDGameLayer(l_layer, l_elapsed)
+END m_step_8__pOJDDDDDD_rV;
+
+(*jclass GDPlatformMotion_Body extends Object*)
+(*jouter GDPlatformMotion_Body GDPlatformMotion static*)
+TYPE
+  GDPlatformMotion_Body* = POINTER TO RECORD (Object)
+    f_controls*: JObjArray
+    f_vx*: LONGREAL
+    f_vy*: LONGREAL
+    f_remainderX*: LONGREAL
+    f_remainderY*: LONGREAL
+    f_grounded*: BOOLEAN
+    f_footOrigin*: BOOLEAN
+    f_graceMillis*: INT64
+    f_remainingMillis*: INT64
+    f_initialStep*: BOOLEAN
+    f_paused*: BOOLEAN
+    f_canJump*: BOOLEAN
+    f_jump*: BOOLEAN
+    f_jumpHeld*: BOOLEAN
+    f_touchJumpHeld*: BOOLEAN
+    f_jumpSpeed*: LONGREAL
+    f_customJumpSpeed*: BOOLEAN
+    f_evaluator*: BOOLEAN
+    f_customSustain*: BOOLEAN
+    f_gravity*: LONGREAL
+    f_maxFall*: LONGREAL
+    f_customGravity*: BOOLEAN
+    f_customMaxFall*: BOOLEAN
+    f_flightTime*: LONGREAL
+    f_flightSpeed*: LONGREAL
+    f_flightSustain*: LONGREAL
+    f_sustainLeft*: LONGREAL
+    f_sustainDuration*: LONGREAL
+    f_diving*: BOOLEAN
+    f_requestDive*: BOOLEAN
+    f_dashHeld*: BOOLEAN
+    f_dashing*: BOOLEAN
+    f_dashReady*: BOOLEAN
+    f_facing*: INT32
+    f_dashTime*: LONGREAL
+    f_dashInitial*: LONGREAL
+    f_dashAcceleration*: LONGREAL
+    f_dashMax*: LONGREAL
+    f_dashGravity*: LONGREAL
+    f_minDuration*: LONGREAL
+    f_maxDuration*: LONGREAL
+    f_diveSpeed*: LONGREAL
+    f_diveGravity*: LONGREAL
+    f_diveLimit*: LONGREAL
+    f_move*: INT32
+    f_speedLimit*: LONGREAL
+    f_maxSpeed*: LONGREAL
+    f_ignoreControls*: BOOLEAN
+    f_jumpThrough*: BOOLEAN
+    f_climbing*: BOOLEAN
+    f_grabLadder*: BOOLEAN
+    f_climb*: INT32
+  END
+VAR
+  GDPlatformMotion_Body__sinit: BOOLEAN
+PROCEDURE GDPlatformMotion_Body__clinit*();
+BEGIN
+    IF GDPlatformMotion_Body__sinit THEN RETURN END
+    GDPlatformMotion_Body__sinit := TRUE
+    Object__clinit()
+END GDPlatformMotion_Body__clinit;
+PROCEDURE GDPlatformMotion_Body__initFields*(this: GDPlatformMotion_Body);
+BEGIN
+    this.f_controls := jr_newObjArray(0)
+    this.f_graceMillis := (-1)
+    this.f_initialStep := TRUE
+    this.f_canJump := TRUE
+    this.f_gravity := 1000.0D0
+    this.f_maxFall := 700.0D0
+    this.f_dashReady := TRUE
+    this.f_facing := 1
+    this.f_speedLimit := jr_d((-1))
+END GDPlatformMotion_Body__initFields;
+PROCEDURE GDPlatformMotion_Body__init_0__p*(this: GDPlatformMotion_Body);
+BEGIN
+    Object__init_0__h(this)
+    GDPlatformMotion_Body__initFields(this)
+END GDPlatformMotion_Body__init_0__p;
+PROCEDURE GDPlatformMotion_Body__new_0__p*(): Object;
+  VAR this: GDPlatformMotion_Body
+BEGIN
+    GDPlatformMotion_Body__clinit()
+    NEW(this)
+    GDPlatformMotion_Body__init_0__p(this)
+    RETURN this
+END GDPlatformMotion_Body__new_0__p;
+

@@ -1,0 +1,74 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDGameLayerManager extends AllBinaryGameLayerManager implements GeographicMapCompositeInterface*)
+TYPE
+  GDGameLayerManager* = POINTER TO RECORD (AllBinaryGameLayerManager)
+    f_geographicMapInterfaceArray*: JObjArray
+    f_geographicMapCellTypeArray*: JObjArray
+    f_layout*: INT32
+  END
+VAR
+  GDGameLayerManager__sinit: BOOLEAN
+  GDGameLayerManager__sv_MAX_LEVEL*: INT32
+PROCEDURE GDGameLayerManager__sget_MAX_LEVEL*(): INT32; BEGIN GDGameLayerManager__clinit(); RETURN GDGameLayerManager__sv_MAX_LEVEL END GDGameLayerManager__sget_MAX_LEVEL;
+PROCEDURE GDGameLayerManager__sset_MAX_LEVEL*(v: INT32): INT32; BEGIN GDGameLayerManager__clinit(); GDGameLayerManager__sv_MAX_LEVEL := v; RETURN v END GDGameLayerManager__sset_MAX_LEVEL;
+PROCEDURE GDGameLayerManager__clinit*();
+BEGIN
+    IF GDGameLayerManager__sinit THEN RETURN END
+    GDGameLayerManager__sinit := TRUE
+    AllBinaryGameLayerManager__clinit()
+    GDGameLayerManager__sv_MAX_LEVEL := 7
+END GDGameLayerManager__clinit;
+PROCEDURE GDGameLayerManager__initFields*(this: GDGameLayerManager);
+BEGIN
+    this.f_geographicMapInterfaceArray := BasicGeographicMap__sget_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY()
+    this.f_geographicMapCellTypeArray := GeographicMapCellType__sget_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY()
+    this.f_layout := 0
+END GDGameLayerManager__initFields;
+PROCEDURE GDGameLayerManager__init_3__pOOO*(this: GDGameLayerManager; l_backgroundBasicColor: Object; l_foregroundBasicColor: Object; l_gameInfo: Object);
+BEGIN
+        AllBinaryGameLayerManager__init_3__hOOO(this, l_backgroundBasicColor, l_foregroundBasicColor, l_gameInfo)
+        GDGameLayerManager__initFields(this)
+END GDGameLayerManager__init_3__pOOO;
+PROCEDURE GDGameLayerManager__new_3__pOOO*(l_backgroundBasicColor: Object; l_foregroundBasicColor: Object; l_gameInfo: Object): Object;
+  VAR this: GDGameLayerManager
+BEGIN
+    GDGameLayerManager__clinit()
+    NEW(this)
+    GDGameLayerManager__init_3__pOOO(this, l_backgroundBasicColor, l_foregroundBasicColor, l_gameInfo)
+    RETURN this
+END GDGameLayerManager__new_3__pOOO;
+(*jparams GDGameLayerManager__m_remove_1__pO_rV AllBinaryLayer*)
+PROCEDURE (this: GDGameLayerManager) m_remove_1__pO_rV*(l_layerInterface: Object);
+BEGIN
+        IF (l_layerInterface = NIL) THEN
+            jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jr_str("Remove: null"), this, jr_str("remove"))
+            RETURN
+        END
+        GDGameLayerManager__super_remove_1__hO(this, l_layerInterface)
+END m_remove_1__pO_rV;
+PROCEDURE (this: GDGameLayerManager) m_getGeographicMapInterface_0__p_rAO*(): JObjArray;
+BEGIN
+        RETURN this.f_geographicMapInterfaceArray
+    RETURN NIL
+END m_getGeographicMapInterface_0__p_rAO;
+PROCEDURE (this: GDGameLayerManager) m_setGeographicMapInterface_1__pAO_rV*(l_geographicMapInterfaceArray: JObjArray);
+  VAR
+    l_commonStrings: Object
+    l_geographicMapEventHandler: Object
+BEGIN
+        l_commonStrings := CommonStrings__s_getInstance_0__h()
+        jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jr_concat(jgetf_START__cCommonStrings(l_commonStrings), jr_strO(this)), this, jgetf_PROCESS__cCommonStrings(l_commonStrings))
+        this.f_geographicMapInterfaceArray := l_geographicMapInterfaceArray
+        this.f_geographicMapCellTypeArray := jr_newObjArray(jr_alen(this.f_geographicMapInterfaceArray))
+        l_geographicMapEventHandler := GeographicMapEventHandler__s_getInstance_0__h()
+        jm_fireEvent_0__h__cGeographicMapEventHandler(l_geographicMapEventHandler)
+        jm_removeAllListeners_0__h__cGeographicMapEventHandler(l_geographicMapEventHandler)
+END m_setGeographicMapInterface_1__pAO_rV;
+PROCEDURE (this: GDGameLayerManager) m_geographicMapCellTypeArray_0__p_rAO*(): JObjArray;
+BEGIN
+        RETURN this.f_geographicMapCellTypeArray
+    RETURN NIL
+END m_geographicMapCellTypeArray_0__p_rAO;
+

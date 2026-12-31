@@ -1,0 +1,50 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.sprite*)
+
+(*jclass GDPolygon2d extends Object*)
+TYPE
+  GDPolygon2d* = POINTER TO RECORD (Object)
+    f_pointList*: Object
+  END
+VAR
+  GDPolygon2d__sinit: BOOLEAN
+PROCEDURE GDPolygon2d__clinit*();
+BEGIN
+    IF GDPolygon2d__sinit THEN RETURN END
+    GDPolygon2d__sinit := TRUE
+    Object__clinit()
+END GDPolygon2d__clinit;
+PROCEDURE GDPolygon2d__initFields*(this: GDPolygon2d);
+BEGIN
+    this.f_pointList := BasicArrayListD__new_0__h()
+END GDPolygon2d__initFields;
+PROCEDURE GDPolygon2d__init_1__pO*(this: GDPolygon2d; l_jsonArray: Object);
+  VAR
+    l_pointFactory: Object
+    l_projectStrings: Object
+    l_size: INT32
+    l_jsonObject: Object
+    l_index: INT32
+BEGIN
+    Object__init_0__h(this)
+    GDPolygon2d__initFields(this)
+        l_pointFactory := PointFactory__s_getInstance_0__h()
+        l_projectStrings := GDProjectStrings__s_getInstance_0__h()
+        l_size := jm_length_0__h__cJSONArray(l_jsonArray)
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_jsonObject := jm_getJSONObject_1__hI__cJSONArray(l_jsonArray, l_index)
+            jm_add_1__hO__cBasicArrayList(this.f_pointList, jm_createXY_2__hII__cPointFactory(l_pointFactory, jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_X__cGDProjectStrings(l_projectStrings)), jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_Y__cGDProjectStrings(l_projectStrings))))
+            l_index := l_index + 1
+        END
+END GDPolygon2d__init_1__pO;
+PROCEDURE GDPolygon2d__new_1__pO*(l_jsonArray: Object): Object;
+  VAR this: GDPolygon2d
+BEGIN
+    GDPolygon2d__clinit()
+    NEW(this)
+    GDPolygon2d__init_1__pO(this, l_jsonArray)
+    RETURN this
+END GDPolygon2d__new_1__pO;
+

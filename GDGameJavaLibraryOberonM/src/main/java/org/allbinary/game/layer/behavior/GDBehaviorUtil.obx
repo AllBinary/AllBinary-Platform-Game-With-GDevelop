@@ -1,0 +1,65 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.behavior*)
+
+(*jclass GDBehaviorUtil extends Object*)
+TYPE
+  GDBehaviorUtil* = POINTER TO RECORD (Object)
+    f_PATHFINDING_BEHAVIOR_INDEX*: INT32
+    f_DRAGGABLE_BEHAVIOR_INDEX*: INT32
+    f_PHYSICS2_BEHAVIOR_INDEX*: INT32
+    f_TOPDOWNMOVEMENT_BEHAVIOR_INDEX*: INT32
+    f_SPRITEPROJECTION_BEHAVIOR_INDEX*: INT32
+    f_MAX*: INT32
+  END
+VAR
+  GDBehaviorUtil__sinit: BOOLEAN
+  GDBehaviorUtil__sv_instance*: Object
+PROCEDURE GDBehaviorUtil__sget_instance*(): Object; BEGIN GDBehaviorUtil__clinit(); RETURN GDBehaviorUtil__sv_instance END GDBehaviorUtil__sget_instance;
+PROCEDURE GDBehaviorUtil__sset_instance*(v: Object): Object; BEGIN GDBehaviorUtil__clinit(); GDBehaviorUtil__sv_instance := v; RETURN v END GDBehaviorUtil__sset_instance;
+PROCEDURE GDBehaviorUtil__clinit*();
+BEGIN
+    IF GDBehaviorUtil__sinit THEN RETURN END
+    GDBehaviorUtil__sinit := TRUE
+    Object__clinit()
+    GDBehaviorUtil__sv_instance := GDBehaviorUtil__new_0__h()
+END GDBehaviorUtil__clinit;
+PROCEDURE GDBehaviorUtil__initFields*(this: GDBehaviorUtil);
+BEGIN
+    this.f_PATHFINDING_BEHAVIOR_INDEX := 0
+    this.f_DRAGGABLE_BEHAVIOR_INDEX := 1
+    this.f_PHYSICS2_BEHAVIOR_INDEX := 2
+    this.f_TOPDOWNMOVEMENT_BEHAVIOR_INDEX := (this.f_PHYSICS2_BEHAVIOR_INDEX + 1)
+    this.f_SPRITEPROJECTION_BEHAVIOR_INDEX := (this.f_TOPDOWNMOVEMENT_BEHAVIOR_INDEX + 1)
+    this.f_MAX := (this.f_SPRITEPROJECTION_BEHAVIOR_INDEX + 1)
+END GDBehaviorUtil__initFields;
+PROCEDURE GDBehaviorUtil__init_0__p*(this: GDBehaviorUtil);
+BEGIN
+    Object__init_0__h(this)
+    GDBehaviorUtil__initFields(this)
+END GDBehaviorUtil__init_0__p;
+PROCEDURE GDBehaviorUtil__new_0__p*(): Object;
+  VAR this: GDBehaviorUtil
+BEGIN
+    GDBehaviorUtil__clinit()
+    NEW(this)
+    GDBehaviorUtil__init_0__p(this)
+    RETURN this
+END GDBehaviorUtil__new_0__p;
+PROCEDURE GDBehaviorUtil__s_getInstance_0__p*(): Object;
+BEGIN
+    GDBehaviorUtil__clinit()
+        RETURN GDBehaviorUtil__sget_instance()
+    RETURN NIL
+END GDBehaviorUtil__s_getInstance_0__p;
+PROCEDURE (this: GDBehaviorUtil) m_getInstance_1__pI_rO*(l_index: INT32): Object;
+BEGIN
+        IF (l_index = this.f_PATHFINDING_BEHAVIOR_INDEX) THEN
+            RETURN PathFindingBehavior__s_getInstance_0__h()
+        ELSIF (l_index = this.f_DRAGGABLE_BEHAVIOR_INDEX) THEN
+            RETURN DraggableBehavior__s_getInstance_0__h()
+        ELSE
+            jr_throw(RuntimeException__new_0__h())
+        END
+    RETURN NIL
+END m_getInstance_1__pI_rO;
+

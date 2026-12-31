@@ -1,0 +1,222 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDProject extends Object*)
+TYPE
+  GDProject* = POINTER TO GDProjectDesc;
+  GDProjectDesc* = RECORD (ObjectDesc)
+    f90logUtil*: Object;
+    f90LOAD*: Object;
+    f90OBJECTS*: Object;
+    f90VARIABLES*: Object;
+    f90LAYOUTS*: Object;
+    f90EXTERNAL90LAYOUT*: Object;
+    f90gdIde*: Object;
+    f90packageName*: Object;
+    f90name*: Object;
+    f90version*: Object;
+    f90gameResolutionSize*: Object;
+    f90maxFPS*: INTEGER;
+    f90minFPS*: INTEGER;
+    f90verticalSyncActivatedByDefault*: BOOLEAN;
+    f90scaleMode*: Object;
+    f90adaptGameResolutionAtRuntime*: BOOLEAN;
+    f90sizeOnStartupMode*: Object;
+    f90projectUuid*: Object;
+    f90resourcesManager*: Object;
+    f90objectList*: Object;
+    f90variableList*: Object;
+    f90layoutList*: Object;
+    f90externalLayoutList*: Object;
+  END;
+VAR
+  GDProject9090sinit: BOOLEAN;
+PROCEDURE GDProject9090clinit*();
+BEGIN
+    IF GDProject9090sinit THEN RETURN END;
+    GDProject9090sinit := TRUE;
+    Object9090clinit();
+    IF jr90exc # NIL THEN RETURN END;
+END GDProject9090clinit;
+PROCEDURE GDProject9090initFields*(this: GDProject);
+BEGIN
+    this.f90logUtil := LogUtil9090s90getInstance9009090h();
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90LOAD := jr90str("load");
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90OBJECTS := jr90str("GDObjects: ");
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90VARIABLES := jr90str("GDVariables: ");
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90LAYOUTS := jr90str("GDLayouts: ");
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90EXTERNAL90LAYOUT := jr90str("GDExternalLayouts: ");
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90gdIde := GDIde9090new9009090h();
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90packageName := jgetf90EMPTY90STRING9090cStringUtil(StringUtil9090s90getInstance9009090h());
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90name := jgetf90EMPTY90STRING9090cStringUtil(StringUtil9090s90getInstance9009090h());
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90version := jgetf90EMPTY90STRING9090cStringUtil(StringUtil9090s90getInstance9009090h());
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90gameResolutionSize := RectangleFactory9090sget90SINGLETON();
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90scaleMode := jgetf90EMPTY90STRING9090cStringUtil(StringUtil9090s90getInstance9009090h());
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90sizeOnStartupMode := jgetf90EMPTY90STRING9090cStringUtil(StringUtil9090s90getInstance9009090h());
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90projectUuid := jgetf90EMPTY90STRING9090cStringUtil(StringUtil9090s90getInstance9009090h());
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90resourcesManager := GDResourcesManager9090sget90NULL90GDRESOURCEMANAGER();
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90objectList := BasicArrayListD9090new9009090h();
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90variableList := BasicArrayListD9090new9009090h();
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90layoutList := BasicArrayListD9090new9009090h();
+    IF jr90exc # NIL THEN RETURN END;
+    this.f90externalLayoutList := BasicArrayListD9090new9009090h();
+    IF jr90exc # NIL THEN RETURN END;
+END GDProject9090initFields;
+PROCEDURE GDProject9090init9009090p*(this: GDProject);
+BEGIN
+    Object9090init9009090h(this);
+    IF jr90exc # NIL THEN RETURN END;
+    GDProject9090initFields(this);
+    IF jr90exc # NIL THEN RETURN END;
+END GDProject9090init9009090p;
+PROCEDURE GDProject9090new9009090p*(): Object;
+  VAR this: GDProject;
+BEGIN
+    GDProject9090clinit();
+    IF jr90exc # NIL THEN RETURN NIL END;
+    NEW(this); this.jself := this;
+    GDProject9090init9009090p(this);
+    IF jr90exc # NIL THEN RETURN NIL END;
+    RETURN this;
+END GDProject9090new9009090p;
+(*jparams GDProject__m_load_1__pO_rV JSONObject*)
+PROCEDURE (VAR this: GDProjectDesc) m90load9019090pO90rV*(l90gameAsConfiguration: Object);
+  VAR
+    l90gdProjectStrings: Object;
+    l90properties: Object;
+    l90width: INTEGER;
+    l90height: INTEGER;
+    l90resourceJSONObject: Object;
+    l90objectFactory: Object;
+    l90objectJSONArray: Object;
+    l90size: INTEGER;
+    l90objectJSONObject: Object;
+    l90index: INTEGER;
+    l90variableJSONArray: Object;
+    l90layoutsJSONArray: Object;
+    l90externalLayoutsJSONArray: Object;
+  PROCEDURE jif90N71455(): Object;
+  BEGIN
+    IF jm90has9019090hT9090cJSONObject(l90properties, jgetf90PROJECT90UUID9090cGDProjectStrings(l90gdProjectStrings)) THEN RETURN jm90getString9019090hT9090cJSONObject(l90properties, jgetf90PROJECT90UUID9090cGDProjectStrings(l90gdProjectStrings)) ELSE RETURN jgetf90EMPTY90STRING9090cStringUtil(StringUtil9090s90getInstance9009090h()) END;
+  END jif90N71455;
+BEGIN
+        l90gdProjectStrings := GDProjectStrings9090s90getInstance9009090h();
+        IF jr90exc # NIL THEN RETURN END;
+        jm90load9019090hO9090cGDIde(this.f90gdIde, l90gameAsConfiguration);
+        IF jr90exc # NIL THEN RETURN END;
+        l90properties := jm90getJSONObject9019090hT9090cJSONObject(l90gameAsConfiguration, jgetf90PROPERTIES9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        this.f90packageName := jm90getString9019090hT9090cJSONObject(l90properties, jgetf90PACKAGE90NAME9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        this.f90name := jm90getString9019090hT9090cJSONObject(l90properties, jgetf90NAME9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        this.f90version := jm90getString9019090hT9090cJSONObject(l90properties, jgetf90VERSION9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        l90width := jm90getInt9019090hT9090cJSONObject(l90properties, jgetf90WINDOW90WIDTH9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        l90height := jm90getInt9019090hT9090cJSONObject(l90properties, jgetf90WINDOW90HEIGHT9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        this.f90gameResolutionSize := Rectangle9090new9039090hOII(jgetf90ZERO90ZERO9090cPointFactory(PointFactory9090s90getInstance9009090h()), l90width, l90height);
+        IF jr90exc # NIL THEN RETURN END;
+        this.f90maxFPS := jm90getInt9019090hT9090cJSONObject(l90properties, jgetf90MAX90FPS9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        this.f90minFPS := jm90getInt9019090hT9090cJSONObject(l90properties, jgetf90MIN90FPS9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        this.f90verticalSyncActivatedByDefault := jm90getBoolean9019090hT9090cJSONObject(l90properties, jgetf90VERTICAL90SYNC9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        this.f90scaleMode := jm90getString9019090hT9090cJSONObject(l90properties, jgetf90SCALE90MODE9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        this.f90adaptGameResolutionAtRuntime := (jm90has9019090hT9090cJSONObject(l90properties, jgetf90ADAPT90GAME90RESOLUTION90AT90RUNTIME9090cGDProjectStrings(l90gdProjectStrings)) & jm90getBoolean9019090hT9090cJSONObject(l90properties, jgetf90ADAPT90GAME90RESOLUTION90AT90RUNTIME9090cGDProjectStrings(l90gdProjectStrings)));
+        IF jr90exc # NIL THEN RETURN END;
+        this.f90sizeOnStartupMode := jm90getString9019090hT9090cJSONObject(l90properties, jgetf90SIZE90ON90STARTUP90MODE9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        this.f90projectUuid := jif90N71455();
+        IF jr90exc # NIL THEN RETURN END;
+        l90resourceJSONObject := jm90getJSONObject9019090hT9090cJSONObject(l90gameAsConfiguration, jgetf90RESOURCES9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        this.f90resourcesManager := GDResourcesManager9090new9019090hO(l90resourceJSONObject);
+        IF jr90exc # NIL THEN RETURN END;
+        l90objectFactory := GDObjectFactory9090s90getInstance9009090h();
+        IF jr90exc # NIL THEN RETURN END;
+        l90objectJSONArray := jm90getJSONArray9019090hT9090cJSONObject(l90gameAsConfiguration, jgetf90OBJECTS9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        l90size := jm90length9009090h9090cJSONArray(l90objectJSONArray);
+        IF jr90exc # NIL THEN RETURN END;
+        
+        l90index := 0;
+        WHILE (l90index < l90size) DO
+            IF jr90exc # NIL THEN RETURN END;
+            l90objectJSONObject := jm90getJSONObject9019090hI9090cJSONArray(l90objectJSONArray, l90index);
+            IF jr90exc # NIL THEN RETURN END;
+            jm90add9019090hO9090cBasicArrayList(this.f90objectList, jm90create9019090hO9090cGDObjectFactory(l90objectFactory, l90objectJSONObject));
+            IF jr90exc # NIL THEN RETURN END;
+            l90index := l90index + 1;
+        END;
+        IF jr90exc # NIL THEN RETURN END;
+        jm90putF9039090hTOT9090cLogUtil(this.f90logUtil, jr90concat(this.f90OBJECTS, jr90strI(jm90size9009090h9090cBasicArrayList(this.f90objectList))), this.jself, this.f90LOAD);
+        IF jr90exc # NIL THEN RETURN END;
+        l90variableJSONArray := jm90getJSONArray9019090hT9090cJSONObject(l90gameAsConfiguration, jgetf90VARIABLES9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        l90size := jm90length9009090h9090cJSONArray(l90variableJSONArray);
+        IF jr90exc # NIL THEN RETURN END;
+        l90index := 0;
+        WHILE (l90index < l90size) DO
+            IF jr90exc # NIL THEN RETURN END;
+            jm90add9019090hO9090cBasicArrayList(this.f90variableList, GDVariable9090new9019090hO(jm90getJSONObject9019090hI9090cJSONArray(l90variableJSONArray, l90index)));
+            IF jr90exc # NIL THEN RETURN END;
+            l90index := l90index + 1;
+        END;
+        IF jr90exc # NIL THEN RETURN END;
+        jm90putF9039090hTOT9090cLogUtil(this.f90logUtil, jr90concat(this.f90VARIABLES, jr90strI(jm90size9009090h9090cBasicArrayList(this.f90variableList))), this.jself, this.f90LOAD);
+        IF jr90exc # NIL THEN RETURN END;
+        l90layoutsJSONArray := jm90getJSONArray9019090hT9090cJSONObject(l90gameAsConfiguration, jgetf90LAYOUTS9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        l90size := jm90length9009090h9090cJSONArray(l90layoutsJSONArray);
+        IF jr90exc # NIL THEN RETURN END;
+        l90index := 0;
+        WHILE (l90index < l90size) DO
+            IF jr90exc # NIL THEN RETURN END;
+            l90objectJSONObject := jm90getJSONObject9019090hI9090cJSONArray(l90layoutsJSONArray, l90index);
+            IF jr90exc # NIL THEN RETURN END;
+            jm90add9019090hO9090cBasicArrayList(this.f90layoutList, GDLayout9090new9019090hO(l90objectJSONObject));
+            IF jr90exc # NIL THEN RETURN END;
+            l90index := l90index + 1;
+        END;
+        IF jr90exc # NIL THEN RETURN END;
+        jm90putF9039090hTOT9090cLogUtil(this.f90logUtil, jr90concat(this.f90LAYOUTS, jr90strI(jm90size9009090h9090cBasicArrayList(this.f90layoutList))), this.jself, this.f90LOAD);
+        IF jr90exc # NIL THEN RETURN END;
+        l90externalLayoutsJSONArray := jm90getJSONArray9019090hT9090cJSONObject(l90gameAsConfiguration, jgetf90EXTERNAL90LAYOUTS9090cGDProjectStrings(l90gdProjectStrings));
+        IF jr90exc # NIL THEN RETURN END;
+        l90size := jm90length9009090h9090cJSONArray(l90externalLayoutsJSONArray);
+        IF jr90exc # NIL THEN RETURN END;
+        l90index := 0;
+        WHILE (l90index < l90size) DO
+            IF jr90exc # NIL THEN RETURN END;
+            l90objectJSONObject := jm90getJSONObject9019090hI9090cJSONArray(l90externalLayoutsJSONArray, l90index);
+            IF jr90exc # NIL THEN RETURN END;
+            jm90add9019090hO9090cBasicArrayList(this.f90externalLayoutList, GDExternalLayout9090new9019090hO(l90objectJSONObject));
+            IF jr90exc # NIL THEN RETURN END;
+            l90index := l90index + 1;
+        END;
+        IF jr90exc # NIL THEN RETURN END;
+        jm90putF9039090hTOT9090cLogUtil(this.f90logUtil, jr90concat(this.f90EXTERNAL90LAYOUT, jr90strI(jm90size9009090h9090cBasicArrayList(this.f90externalLayoutList))), this.jself, this.f90LOAD);
+        IF jr90exc # NIL THEN RETURN END;
+END m90load9019090pO90rV;
+

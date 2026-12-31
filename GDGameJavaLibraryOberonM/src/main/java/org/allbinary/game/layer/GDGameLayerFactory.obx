@@ -1,0 +1,75 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDGameLayerFactory extends Object*)
+TYPE
+  GDGameLayerFactory* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_behaviorList*: Object
+    f_groupInterface*: JObjArray
+    f_animationInterfaceFactoryInterfaceArray*: JObjArray
+    f_proceduralAnimationInterfaceFactoryInterfaceArray*: JObjArray
+    f_layerInfo*: Object
+    f_rectangleArrayOfArrays*: JObjArray
+    f_animationBehaviorFactory*: Object
+    f_gameLayerList*: Object
+    f_gameLayerDestroyedList*: Object
+    f_resetAnimationBehavior*: BOOLEAN
+  END
+VAR
+  GDGameLayerFactory__sinit: BOOLEAN
+PROCEDURE GDGameLayerFactory__clinit*();
+BEGIN
+    IF GDGameLayerFactory__sinit THEN RETURN END
+    GDGameLayerFactory__sinit := TRUE
+    Object__clinit()
+END GDGameLayerFactory__clinit;
+PROCEDURE GDGameLayerFactory__initFields*(this: GDGameLayerFactory);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+END GDGameLayerFactory__initFields;
+PROCEDURE GDGameLayerFactory__init_10__pOOAOOAOAOOAO2OZ*(this: GDGameLayerFactory; l_gameLayerList: Object; l_gameLayerDestroyedList: Object; l_groupInterface: JObjArray; l_behaviorList: Object; l_animationInterfaceFactoryInterfaceArray: JObjArray; l_proceduralAnimationInterfaceFactoryInterfaceArray: JObjArray; l_layerInfo: Object; l_rectangleArrayOfArrays: JObjArray; l_animationBehaviorFactory: Object; l_resetAnimationBehavior: BOOLEAN);
+BEGIN
+    Object__init_0__h(this)
+    GDGameLayerFactory__initFields(this)
+        this.f_groupInterface := l_groupInterface
+        this.f_behaviorList := l_behaviorList
+        this.f_animationInterfaceFactoryInterfaceArray := l_animationInterfaceFactoryInterfaceArray
+        this.f_proceduralAnimationInterfaceFactoryInterfaceArray := l_proceduralAnimationInterfaceFactoryInterfaceArray
+        this.f_layerInfo := l_layerInfo
+        this.f_rectangleArrayOfArrays := l_rectangleArrayOfArrays
+        this.f_animationBehaviorFactory := l_animationBehaviorFactory
+        this.f_gameLayerList := l_gameLayerList
+        this.f_gameLayerDestroyedList := l_gameLayerDestroyedList
+        this.f_resetAnimationBehavior := l_resetAnimationBehavior
+END GDGameLayerFactory__init_10__pOOAOOAOAOOAO2OZ;
+PROCEDURE GDGameLayerFactory__new_10__pOOAOOAOAOOAO2OZ*(l_gameLayerList: Object; l_gameLayerDestroyedList: Object; l_groupInterface: JObjArray; l_behaviorList: Object; l_animationInterfaceFactoryInterfaceArray: JObjArray; l_proceduralAnimationInterfaceFactoryInterfaceArray: JObjArray; l_layerInfo: Object; l_rectangleArrayOfArrays: JObjArray; l_animationBehaviorFactory: Object; l_resetAnimationBehavior: BOOLEAN): Object;
+  VAR this: GDGameLayerFactory
+BEGIN
+    GDGameLayerFactory__clinit()
+    NEW(this)
+    GDGameLayerFactory__init_10__pOOAOOAOAOOAO2OZ(this, l_gameLayerList, l_gameLayerDestroyedList, l_groupInterface, l_behaviorList, l_animationInterfaceFactoryInterfaceArray, l_proceduralAnimationInterfaceFactoryInterfaceArray, l_layerInfo, l_rectangleArrayOfArrays, l_animationBehaviorFactory, l_resetAnimationBehavior)
+    RETURN this
+END GDGameLayerFactory__new_10__pOOAOOAOAOOAO2OZ;
+(*jparams GDGameLayerFactory__m_create_6__pITOFFO_rO _,String,GDObject,_,_,GDConditionWithGroupActions*)
+PROCEDURE (this: GDGameLayerFactory) m_create_6__pITOFFO_rO*(l_layoutIndex: INT32; l_name: Object; l_gdObject: Object; l_scaleX: REAL; l_scaleY: REAL; l_collidableBehavior: Object): Object;
+  VAR
+    l_animationName: Object
+    l_rectangle: Object
+    l_gameLayer: Object
+  PROCEDURE jif_N81845(): Object;
+  BEGIN
+    IF (jr_alen(this.f_animationInterfaceFactoryInterfaceArray) > 0) THEN RETURN jm_toString_0__h__cAnimationInterfaceFactoryInterface(this.f_animationInterfaceFactoryInterfaceArray.a[0]) ELSE RETURN jr_str("empty") END
+  END jif_N81845;
+BEGIN
+        IF (~jm_startsWith_1__hT__cString(l_name, jgetf_name__cGDObject(l_gdObject))) THEN
+            l_animationName := jif_N81845()
+            jm_put_4__hTOTO__cLogUtil(this.f_logUtil, jm_toString_0__h__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(StringMaker__new_0__h(), l_name), jr_str(" GDObject name: ")), jgetf_name__cGDObject(l_gdObject)), jr_str(" animationInterfaceFactoryInterfaceArray size: ")), jr_alen(this.f_animationInterfaceFactoryInterfaceArray)), jr_str(" animationInterfaceFactoryInterfaceArray[0]: ")), l_animationName)), this, jr_str("create"), Exception__new_0__h())
+        END
+        l_rectangle := Rectangle__new_3__hOII(jgetf_ZERO_ZERO__cPointFactory(PointFactory__s_getInstance_0__h()), jr_d2i(((jr_d2f(jr_d(jr_d2f(jm_getWidth_0__h__cRectangle(this.f_layerInfo)))) * l_scaleX))), jr_d2i(((jr_d2f(jr_d(jr_d2f(jm_getHeight_0__h__cRectangle(this.f_layerInfo)))) * l_scaleY))))
+        jm_updateScale_2__hFF__cGDObject(l_gdObject, l_scaleX, l_scaleY)
+        l_gameLayer := GDGameLayer__new_16__hOOOOOOAOTAOAOOAO2OOOZ(jm_getInstance_1__hI__cNullAnimationFactory(NullAnimationFactory__s_getFactoryInstance_0__h(), 0), this.f_gameLayerList, this.f_gameLayerDestroyedList, this.f_behaviorList, VelocityProperties__new_2__hII(9600, 9600), RemoteInfo__sget_REMOTE_INFO(), this.f_groupInterface, l_name, this.f_animationInterfaceFactoryInterfaceArray, this.f_proceduralAnimationInterfaceFactoryInterfaceArray, l_rectangle, this.f_rectangleArrayOfArrays, ViewPosition__s_getInstanceD_0__h(), l_gdObject, jm_create_0__h__cGDAnimationBehaviorBaseFactory(this.f_animationBehaviorFactory), this.f_resetAnimationBehavior)
+        RETURN l_gameLayer
+    RETURN NIL
+END m_create_6__pITOFFO_rO;
+

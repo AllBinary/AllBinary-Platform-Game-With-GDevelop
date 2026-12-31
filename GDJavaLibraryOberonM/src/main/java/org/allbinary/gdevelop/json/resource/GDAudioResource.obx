@@ -1,0 +1,39 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.resource*)
+
+(*jclass GDAudioResource extends GDResource*)
+TYPE
+  GDAudioResource* = POINTER TO RECORD (GDResource)
+    f_preloadAsSound*: BOOLEAN
+    f_preloadAsMusic*: BOOLEAN
+  END
+VAR
+  GDAudioResource__sinit: BOOLEAN
+PROCEDURE GDAudioResource__clinit*();
+BEGIN
+    IF GDAudioResource__sinit THEN RETURN END
+    GDAudioResource__sinit := TRUE
+    GDResource__clinit()
+END GDAudioResource__clinit;
+PROCEDURE GDAudioResource__initFields*(this: GDAudioResource);
+BEGIN
+END GDAudioResource__initFields;
+PROCEDURE GDAudioResource__init_2__pTO*(this: GDAudioResource; l_kind: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+BEGIN
+        GDResource__init_2__hTO(this, l_kind, l_jsonObject)
+        GDAudioResource__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_preloadAsSound := (jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_PRELOAD_AS_SOUND__cGDProjectStrings(l_gdProjectStrings)) & jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_PRELOAD_AS_SOUND__cGDProjectStrings(l_gdProjectStrings)))
+        this.f_preloadAsMusic := (jm_has_1__hT__cJSONObject(l_jsonObject, jgetf_PRELOAD_AS_MUSIC__cGDProjectStrings(l_gdProjectStrings)) & jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_PRELOAD_AS_MUSIC__cGDProjectStrings(l_gdProjectStrings)))
+END GDAudioResource__init_2__pTO;
+PROCEDURE GDAudioResource__new_2__pTO*(l_kind: Object; l_jsonObject: Object): Object;
+  VAR this: GDAudioResource
+BEGIN
+    GDAudioResource__clinit()
+    NEW(this)
+    GDAudioResource__init_2__pTO(this, l_kind, l_jsonObject)
+    RETURN this
+END GDAudioResource__new_2__pTO;
+

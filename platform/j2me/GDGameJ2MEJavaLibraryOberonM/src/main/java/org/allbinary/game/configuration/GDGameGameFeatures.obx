@@ -1,0 +1,54 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.configuration*)
+
+(*jclass GDGameGameFeatures extends Object implements InitInterface*)
+TYPE
+  GDGameGameFeatures* = POINTER TO RECORD (Object)
+    f_GRAPHICS_OPTIONS*: Object
+  END
+VAR
+  GDGameGameFeatures__sinit: BOOLEAN
+PROCEDURE GDGameGameFeatures__clinit*();
+BEGIN
+    IF GDGameGameFeatures__sinit THEN RETURN END
+    GDGameGameFeatures__sinit := TRUE
+    Object__clinit()
+END GDGameGameFeatures__clinit;
+PROCEDURE GDGameGameFeatures__initFields*(this: GDGameGameFeatures);
+BEGIN
+    this.f_GRAPHICS_OPTIONS := jr_str("Graphics Options")
+END GDGameGameFeatures__initFields;
+PROCEDURE GDGameGameFeatures__init_0__p*(this: GDGameGameFeatures);
+BEGIN
+    Object__init_0__h(this)
+    GDGameGameFeatures__initFields(this)
+END GDGameGameFeatures__init_0__p;
+PROCEDURE GDGameGameFeatures__new_0__p*(): Object;
+  VAR this: GDGameGameFeatures
+BEGIN
+    GDGameGameFeatures__clinit()
+    NEW(this)
+    GDGameGameFeatures__init_0__p(this)
+    RETURN this
+END GDGameGameFeatures__new_0__p;
+PROCEDURE (this: GDGameGameFeatures) m_init_0__p_rV*();
+  VAR
+    l_sensorFeatureFactory: Object
+    l_gameFeatureFactory: Object
+    l_gameConfigurationSingleton: Object
+    l_gameConfigurationCentral: Object
+    l_multipleList: Object
+BEGIN
+        l_sensorFeatureFactory := SensorFeatureFactory__s_getInstance_0__h()
+        l_gameFeatureFactory := GameFeatureFactory__s_getInstance_0__h()
+        l_gameConfigurationSingleton := GameConfigurationSingleton__s_getInstance_0__h()
+        l_gameConfigurationCentral := GameConfigurationCentral__s_getInstance_0__h()
+        jm_add_1__hO__cGameConfigurationSingleton(l_gameConfigurationSingleton, jgetf_VIBRATION__cGameConfigurationCentral(l_gameConfigurationCentral))
+        jm_add_1__hO__cGameConfigurationSingleton(l_gameConfigurationSingleton, jgetf_ORIENTATION__cGameConfigurationCentral(l_gameConfigurationCentral))
+        jm_add_1__hO__cGameConfigurationSingleton(l_gameConfigurationSingleton, jgetf_SPEED__cGameConfigurationCentral(l_gameConfigurationCentral))
+        l_multipleList := BasicArrayListD__new_0__h()
+        jm_add_1__hO__cBasicArrayList(l_multipleList, jgetf_SOUND__cGameFeatureFactory(l_gameFeatureFactory))
+        jm_add_1__hO__cBasicArrayList(l_multipleList, jgetf_SCREEN_SHAKE__cGameFeatureFactory(l_gameFeatureFactory))
+        jm_add_2__hTO__cGameFeatureChoiceGroups(GameFeatureChoiceGroups__s_getMultipleInstance_0__h(), this.f_GRAPHICS_OPTIONS, l_multipleList)
+END m_init_0__p_rV;
+

@@ -1,0 +1,51 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDCamera extends Object*)
+TYPE
+  GDCamera* = POINTER TO RECORD (Object)
+    f_defaultSize*: BOOLEAN
+    f_defaultViewport*: BOOLEAN
+    f_x1*: LONGREAL
+    f_y1*: LONGREAL
+    f_x2*: LONGREAL
+    f_y2*: LONGREAL
+    f_width*: LONGREAL
+    f_height*: LONGREAL
+  END
+VAR
+  GDCamera__sinit: BOOLEAN
+PROCEDURE GDCamera__clinit*();
+BEGIN
+    IF GDCamera__sinit THEN RETURN END
+    GDCamera__sinit := TRUE
+    Object__clinit()
+END GDCamera__clinit;
+PROCEDURE GDCamera__initFields*(this: GDCamera);
+BEGIN
+END GDCamera__initFields;
+PROCEDURE GDCamera__init_1__pO*(this: GDCamera; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+BEGIN
+    Object__init_0__h(this)
+    GDCamera__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_defaultSize := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_DEFAULT_SIZE__cGDProjectStrings(l_gdProjectStrings))
+        this.f_defaultViewport := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_DEFAULT_VIEWPORT__cGDProjectStrings(l_gdProjectStrings))
+        this.f_width := jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_WIDTH__cGDProjectStrings(l_gdProjectStrings))
+        this.f_height := jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_HEIGHT__cGDProjectStrings(l_gdProjectStrings))
+        this.f_x1 := jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_VIEWPORT_LEFT__cGDProjectStrings(l_gdProjectStrings))
+        this.f_y1 := jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_VIEWPORT_TOP__cGDProjectStrings(l_gdProjectStrings))
+        this.f_x2 := jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_VIEWPORT_RIGHT__cGDProjectStrings(l_gdProjectStrings))
+        this.f_y2 := jm_getDouble_1__hT__cJSONObject(l_jsonObject, jgetf_VIEWPORT_BOTTOM__cGDProjectStrings(l_gdProjectStrings))
+END GDCamera__init_1__pO;
+PROCEDURE GDCamera__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDCamera
+BEGIN
+    GDCamera__clinit()
+    NEW(this)
+    GDCamera__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDCamera__new_1__pO;
+

@@ -1,0 +1,35 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.init*)
+
+(*jclass GDGameStaticInitializer extends CommonGameInitialization*)
+TYPE
+  GDGameStaticInitializer* = POINTER TO RECORD (CommonGameInitialization)
+  END
+VAR
+  GDGameStaticInitializer__sinit: BOOLEAN
+PROCEDURE GDGameStaticInitializer__clinit*();
+BEGIN
+    IF GDGameStaticInitializer__sinit THEN RETURN END
+    GDGameStaticInitializer__sinit := TRUE
+    CommonGameInitialization__clinit()
+END GDGameStaticInitializer__clinit;
+PROCEDURE GDGameStaticInitializer__initFields*(this: GDGameStaticInitializer);
+BEGIN
+END GDGameStaticInitializer__initFields;
+PROCEDURE GDGameStaticInitializer__init_2__pAOI*(this: GDGameStaticInitializer; l_resourceInitializationArray: JObjArray; l_portion: INT32);
+BEGIN
+        CommonGameInitialization__init_2__hAOI(this, l_resourceInitializationArray, l_portion)
+        GDGameStaticInitializer__initFields(this)
+END GDGameStaticInitializer__init_2__pAOI;
+PROCEDURE GDGameStaticInitializer__new_2__pAOI*(l_resourceInitializationArray: JObjArray; l_portion: INT32): Object;
+  VAR this: GDGameStaticInitializer
+BEGIN
+    GDGameStaticInitializer__clinit()
+    NEW(this)
+    GDGameStaticInitializer__init_2__pAOI(this, l_resourceInitializationArray, l_portion)
+    RETURN this
+END GDGameStaticInitializer__new_2__pAOI;
+PROCEDURE (this: GDGameStaticInitializer) m_initGame_0__p_rV*();
+BEGIN
+END m_initGame_0__p_rV;
+

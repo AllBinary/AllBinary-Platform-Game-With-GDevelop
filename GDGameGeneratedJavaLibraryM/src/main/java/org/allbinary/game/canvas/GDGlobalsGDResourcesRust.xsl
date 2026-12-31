@@ -253,6 +253,7 @@ impl crate::org::allbinary::image::opengles::OpenGLSurfaceChangedInterface::Open
 }
 
 
+
 </xsl:text>
 </xsl:template>
 </xsl:stylesheet>

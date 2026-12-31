@@ -1,0 +1,40 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.logic.system.security.licensing*)
+
+(*jclass GDGamePCClientInformation extends AbeClientInformation*)
+TYPE
+  GDGamePCClientInformation* = POINTER TO RECORD (AbeClientInformation)
+  END
+VAR
+  GDGamePCClientInformation__sinit: BOOLEAN
+  GDGamePCClientInformation__sv_instance*: Object
+  GDGamePCClientInformation__sv_PC_DESC*: Object
+PROCEDURE GDGamePCClientInformation__sget_instance*(): Object; BEGIN GDGamePCClientInformation__clinit(); RETURN GDGamePCClientInformation__sv_instance END GDGamePCClientInformation__sget_instance;
+PROCEDURE GDGamePCClientInformation__sset_instance*(v: Object): Object; BEGIN GDGamePCClientInformation__clinit(); GDGamePCClientInformation__sv_instance := v; RETURN v END GDGamePCClientInformation__sset_instance;
+PROCEDURE GDGamePCClientInformation__sget_PC_DESC*(): Object; BEGIN GDGamePCClientInformation__clinit(); RETURN GDGamePCClientInformation__sv_PC_DESC END GDGamePCClientInformation__sget_PC_DESC;
+PROCEDURE GDGamePCClientInformation__sset_PC_DESC*(v: Object): Object; BEGIN GDGamePCClientInformation__clinit(); GDGamePCClientInformation__sv_PC_DESC := v; RETURN v END GDGamePCClientInformation__sset_PC_DESC;
+PROCEDURE GDGamePCClientInformation__clinit*();
+BEGIN
+    IF GDGamePCClientInformation__sinit THEN RETURN END
+    GDGamePCClientInformation__sinit := TRUE
+    AbeClientInformation__clinit()
+    GDGamePCClientInformation__sv_instance := GDGamePCClientInformation__new_0__h()
+    GDGamePCClientInformation__sv_PC_DESC := jr_str("PC")
+END GDGamePCClientInformation__clinit;
+PROCEDURE GDGamePCClientInformation__initFields*(this: GDGamePCClientInformation);
+BEGIN
+END GDGamePCClientInformation__initFields;
+PROCEDURE GDGamePCClientInformation__init_0__p*(this: GDGamePCClientInformation);
+BEGIN
+        AbeClientInformation__init_4__hTTTT(this, jr_concat(jm_getName_0__h__cSoftwareInformation(GDGameSoftwareInfo__s_getInstance_0__h()), GDGamePCClientInformation__sget_PC_DESC()), jm_getVersion_0__h__cSoftwareInformation(GDGameSoftwareInfo__s_getInstance_0__h()), jr_concat(jr_concat(jr_concat(jm_getName_0__h__cSoftwareInformation(GDGameSoftwareInfo__s_getInstance_0__h()), GDGamePCClientInformation__sget_PC_DESC()), jgetf_SPACE__cCommonSeps(CommonSeps__s_getInstance_0__h())), jm_getVersion_0__h__cSoftwareInformation(GDGameSoftwareInfo__s_getInstance_0__h())), jm_toShortString_0__h__cSoftwareInformation(GDGameSoftwareInfo__s_getInstance_0__h()))
+        GDGamePCClientInformation__initFields(this)
+END GDGamePCClientInformation__init_0__p;
+PROCEDURE GDGamePCClientInformation__new_0__p*(): Object;
+  VAR this: GDGamePCClientInformation
+BEGIN
+    GDGamePCClientInformation__clinit()
+    NEW(this)
+    GDGamePCClientInformation__init_0__p(this)
+    RETURN this
+END GDGamePCClientInformation__new_0__p;
+

@@ -1,0 +1,649 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDTopDownMotion extends Object*)
+TYPE
+  GDTopDownMotion* = POINTER TO RECORD (Object)
+    f_motions*: Object
+    f_bounds*: Object
+  END
+VAR
+  GDTopDownMotion__sinit: BOOLEAN
+PROCEDURE GDTopDownMotion__clinit*();
+BEGIN
+    IF GDTopDownMotion__sinit THEN RETURN END
+    GDTopDownMotion__sinit := TRUE
+    Object__clinit()
+END GDTopDownMotion__clinit;
+PROCEDURE GDTopDownMotion__initFields*(this: GDTopDownMotion);
+BEGIN
+    this.f_motions := WeakHashMap__new_0__h()
+    this.f_bounds := HashMap__new_0__h()
+END GDTopDownMotion__initFields;
+PROCEDURE GDTopDownMotion__init_0__p*(this: GDTopDownMotion);
+BEGIN
+    Object__init_0__h(this)
+    GDTopDownMotion__initFields(this)
+END GDTopDownMotion__init_0__p;
+PROCEDURE GDTopDownMotion__new_0__p*(): Object;
+  VAR this: GDTopDownMotion
+BEGIN
+    GDTopDownMotion__clinit()
+    NEW(this)
+    GDTopDownMotion__init_0__p(this)
+    RETURN this
+END GDTopDownMotion__new_0__p;
+PROCEDURE (this: GDTopDownMotion) m_reset_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cWeakHashMap(this.f_motions)
+        jm_clear_0__h__cHashMap(this.f_bounds)
+END m_reset_0__p_rV;
+(*jparams GDTopDownMotion__m_grid_4__pOIII_rV GDGameLayer,_,_,_*)
+PROCEDURE (this: GDTopDownMotion) m_grid_4__pOIII_rV*(l_layer: Object; l_cellSize: INT32; l_offsetX: INT32; l_offsetY: INT32);
+  VAR
+    l_motion: Object
+BEGIN
+        l_motion := GDTopDownMotion__u_motion_1__hO(this, l_layer)
+        jgetf_cellSize__cGDTopDownMotion_Motion(l_motion) := l_cellSize
+        jgetf_offsetX__cGDTopDownMotion_Motion(l_motion) := l_offsetX
+        jgetf_offsetY__cGDTopDownMotion_Motion(l_motion) := l_offsetY
+END m_grid_4__pOIII_rV;
+(*jparams GDTopDownMotion__m_usesGrid_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDTopDownMotion) m_usesGrid_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN (jm_containsKey_1__hO__cWeakHashMap(this.f_motions, l_layer) & (jgetf_cellSize__cGDTopDownMotion_Motion(jm_get_1__hO__cWeakHashMap(this.f_motions, l_layer)) > 0))
+    RETURN FALSE
+END m_usesGrid_1__pO_rZ;
+(*jparams GDTopDownMotion__m_velocity_2__pOZ_rD GDGameLayer,_*)
+PROCEDURE (this: GDTopDownMotion) m_velocity_2__pOZ_rD*(l_layer: Object; l_horizontal: BOOLEAN): LONGREAL;
+  VAR
+    l_motion: Object
+  PROCEDURE jif_N90838(): LONGREAL;
+  BEGIN
+    IF l_horizontal THEN RETURN jgetf_vx__cGDTopDownMotion_Motion(l_motion) ELSE RETURN jgetf_vy__cGDTopDownMotion_Motion(l_motion) END
+  END jif_N90838;
+BEGIN
+        l_motion := GDTopDownMotion__u_motion_1__hO(this, l_layer)
+        RETURN jif_N90838()
+    RETURN 0.0D0
+END m_velocity_2__pOZ_rD;
+(*jparams GDTopDownMotion__m_angle_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDTopDownMotion) m_angle_1__pO_rD*(l_layer: Object): LONGREAL;
+BEGIN
+        RETURN jgetf_movementAngle__cGDTopDownMotion_Motion(GDTopDownMotion__u_motion_1__hO(this, l_layer))
+    RETURN 0.0D0
+END m_angle_1__pO_rD;
+PROCEDURE GDTopDownMotion__s_stoppingCell_5__pIDDII*(l_position: INT32; l_speed: LONGREAL; l_deceleration: LONGREAL; l_cellSize: INT32; l_offset: INT32): INT32;
+  VAR
+    l_distance: LONGREAL
+    l_index: LONGREAL
+  PROCEDURE jif_N91047(): LONGREAL;
+  BEGIN
+    IF (l_deceleration > jr_d(0.0D0)) THEN RETURN ((l_speed * Math__s_abs_1__hD(l_speed)) / ((jr_d(2.0D0) * l_deceleration))) ELSE RETURN 0 END
+  END jif_N91047;
+  PROCEDURE jif_N91264(): LONGREAL;
+  BEGIN
+    IF (l_speed < jr_d(0.0D0)) THEN RETURN Math__s_floor_1__hD(l_index) ELSE RETURN Math__s_ceil_1__hD(l_index) END
+  END jif_N91264;
+BEGIN
+    GDTopDownMotion__clinit()
+        l_distance := jif_N91047()
+        l_index := (((jr_d(jr_d((l_position - l_offset))) + l_distance)) / jr_d(jr_d(l_cellSize)))
+        RETURN (l_offset + (l_cellSize * jr_d2i((jif_N91264()))))
+    RETURN 0
+END GDTopDownMotion__s_stoppingCell_5__pIDDII;
+PROCEDURE GDTopDownMotion__s_arrivalVelocity_4__pIDDD*(l_distance_j1: INT32; l_limit: LONGREAL; l_deceleration: LONGREAL; l_dt: LONGREAL): LONGREAL;
+  VAR
+    l_speed: LONGREAL
+  PROCEDURE jif_N91535(): LONGREAL;
+  BEGIN
+    IF (l_deceleration > jr_d(0.0D0)) THEN RETURN Math__s_min_2__hDD(l_limit, Math__s_sqrt_1__hD(((jr_d(2.0D0) * l_deceleration) * jr_d(Math__s_abs_1__hI(l_distance_j1))))) ELSE RETURN l_limit END
+  END jif_N91535;
+BEGIN
+    GDTopDownMotion__clinit()
+        IF (l_dt <= jr_d(0.0D0)) THEN
+            RETURN 0.0D0
+        END
+        l_speed := jif_N91535()
+        RETURN Math__s_copySign_2__hDI(Math__s_min_2__hDD(l_speed, (jr_d(Math__s_abs_1__hI(l_distance_j1)) / l_dt)), l_distance_j1)
+    RETURN 0.0D0
+END GDTopDownMotion__s_arrivalVelocity_4__pIDDD;
+(*jparams GDTopDownMotion__m_animateDirection_4__pOTID_rV GDGameLayer,String,_,_*)
+PROCEDURE (this: GDTopDownMotion) m_animateDirection_4__pOTID_rV*(l_layer: Object; l_prefix: Object; l_directions: INT32; l_offset_j1: LONGREAL);
+  VAR
+    l_body: Object
+    l_degrees: LONGREAL
+    l_heading: INT32
+    l_animation: Object
+BEGIN
+        l_body := GDTopDownMotion__u_motion_1__hO(this, l_layer)
+        IF ((l_directions < 1) OR (~GDTopDownMotion__u_moving_1__hO(this, l_layer))) THEN
+            RETURN
+        END
+        l_degrees := (Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD(jgetf_vy__cGDTopDownMotion_Motion(l_body), jgetf_vx__cGDTopDownMotion_Motion(l_body))) - l_offset_j1)
+        l_heading := Math__s_floorMod_2__hII(jr_l2i(Math__s_round_1__hD(((l_degrees * jr_d(jr_d(l_directions))) / 360.0D0))), l_directions)
+        l_animation := jm_getAnimation_1__hT__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), jr_concat(l_prefix, jr_strI(l_heading)))
+        IF jm_setAnimation_1__hT__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), l_animation) THEN
+            jm_resetAnimation_0__h__cGDGameLayer(l_layer)
+        END
+END m_animateDirection_4__pOTID_rV;
+(*jparams GDTopDownMotion__m_active_3__pOOT_rZ GDGameLayer,GDInstructionState,String*)
+PROCEDURE (this: GDTopDownMotion) m_active_3__pOOT_rZ*(l_layer: Object; l_state: Object; l_behavior: Object): BOOLEAN;
+  VAR
+    l_body: Object
+BEGIN
+        IF jm_enabled_2__hOT__cGDInstructionState(l_state, l_layer, l_behavior) THEN
+            RETURN TRUE
+        END
+        l_body := GDTopDownMotion__u_motion_1__hO(this, l_layer)
+        jgetf_controls__cGDTopDownMotion_Motion(l_body) := 0
+        jgetf_vx__cGDTopDownMotion_Motion(l_body) := 0
+        jgetf_vy__cGDTopDownMotion_Motion(l_body) := 0
+        jgetf_remainderX__cGDTopDownMotion_Motion(l_body) := 0
+        jgetf_remainderY__cGDTopDownMotion_Motion(l_body) := 0
+        jgetf_brakingX__cGDTopDownMotion_Motion(l_body) := FALSE
+        jgetf_brakingY__cGDTopDownMotion_Motion(l_body) := FALSE
+        jm_clear_0__h__cArrayList(jgetf_barriers__cGDTopDownMotion_Motion(l_body))
+        RETURN FALSE
+    RETURN FALSE
+END m_active_3__pOOT_rZ;
+(*jparams GDTopDownMotion__m_usePixelIsometry_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDTopDownMotion) m_usePixelIsometry_1__pO_rV*(l_layer: Object);
+BEGIN
+        jgetf_pixelIsometric__cGDTopDownMotion_Motion(GDTopDownMotion__u_motion_1__hO(this, l_layer)) := TRUE
+END m_usePixelIsometry_1__pO_rV;
+PROCEDURE (this: GDTopDownMotion) m_needsBounds_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN jm_isEmpty_0__h__cHashMap(this.f_bounds)
+    RETURN FALSE
+END m_needsBounds_0__p_rZ;
+(*jparams GDTopDownMotion__m_registerBounds_5__pTIDDAD2_rV String,_,_,_,_*)
+PROCEDURE (this: GDTopDownMotion) m_registerBounds_5__pTIDDAD2_rV*(l_name: Object; l_animation_j1: INT32; l_originX: LONGREAL; l_originY: LONGREAL; l_polygons: JObjArray);
+  VAR
+    l_rectangles: Object
+    l_left: LONGREAL
+    l_right: LONGREAL
+    l_top: LONGREAL
+    l_bottom: LONGREAL
+    l_i: INT32
+    l_points: JDoubleArray
+    jfi_N93157: INT32
+    jfit_N93157: JObjArray
+BEGIN
+        l_rectangles := ArrayList__new_0__h()
+        jfit_N93157 := l_polygons
+        jfi_N93157 := 0
+        LOOP
+            IF jfi_N93157 >= jfit_N93157.jlen THEN EXIT END
+            LOOP
+                l_points := jr_toDoubleArray(jfit_N93157.a[jfi_N93157]); jfi_N93157 := jfi_N93157 + 1
+            IF (jr_alen(l_points) < 6) THEN
+                EXIT
+            END
+            l_left := l_points.a[0]
+            l_right := l_left
+            l_top := l_points.a[1]
+            l_bottom := l_top
+            l_i := 2
+            WHILE (l_i < jr_alen(l_points)) DO
+                l_left := Math__s_min_2__hDD(l_left, l_points.a[l_i])
+                l_right := Math__s_max_2__hDD(l_right, l_points.a[l_i])
+                l_top := Math__s_min_2__hDD(l_top, l_points.a[(l_i + 1)])
+                l_bottom := Math__s_max_2__hDD(l_bottom, l_points.a[(l_i + 1)])
+                l_i := (l_i + 2)
+            END
+            IF ((l_right > l_left) & (l_bottom > l_top)) THEN
+                jm_add_1__hAI__cArrayList(l_rectangles, jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_newIntArray(4), 0, jr_d2i(Math__s_floor_1__hD((l_left - l_originX)))), 1, jr_d2i(Math__s_floor_1__hD((l_top - l_originY)))), 2, jr_d2i(Math__s_ceil_1__hD((l_right - l_originX)))), 3, jr_d2i(Math__s_ceil_1__hD((l_bottom - l_originY)))))
+            END
+                EXIT
+            END
+        END
+        jm_put_2__hTAO__cHashMap(this.f_bounds, jr_concat(jr_concat(l_name, jr_str("/")), jr_strI(l_animation_j1)), jm_toArray_1__hAI2__cArrayList(l_rectangles, jr_newObjArray(0)))
+END m_registerBounds_5__pTIDDAD2_rV;
+(*jparams GDTopDownMotion__m_motion_1__pO_rO GDGameLayer*)
+PROCEDURE (this: GDTopDownMotion) m_motion_1__pO_rO*(l_layer: Object): Object;
+BEGIN
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_motions, l_layer)) THEN
+            jm_put_2__hOO__cWeakHashMap(this.f_motions, l_layer, GDTopDownMotion_Motion__new_0__h())
+        END
+        RETURN jm_get_1__hO__cWeakHashMap(this.f_motions, l_layer)
+    RETURN NIL
+END m_motion_1__pO_rO;
+(*jparams GDTopDownMotion__m_movingAround_3__pODD_rZ GDGameLayer,_,_*)
+PROCEDURE (this: GDTopDownMotion) m_movingAround_3__pODD_rZ*(l_layer: Object; l_center: LONGREAL; l_tolerance: LONGREAL): BOOLEAN;
+  VAR
+    l_body: Object
+    l_delta: LONGREAL
+BEGIN
+        IF (~GDTopDownMotion__u_moving_1__hO(this, l_layer)) THEN
+            RETURN FALSE
+        END
+        l_body := GDTopDownMotion__u_motion_1__hO(this, l_layer)
+        l_delta := (Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD(jgetf_vy__cGDTopDownMotion_Motion(l_body), jgetf_vx__cGDTopDownMotion_Motion(l_body))) - l_center)
+        RETURN (Math__s_abs_1__hU(Math__s_IEEEremainder_2__hDD(l_delta, 360.0D0)) <= l_tolerance)
+    RETURN FALSE
+END m_movingAround_3__pODD_rZ;
+(*jparams GDTopDownMotion__m_moving_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDTopDownMotion) m_moving_1__pO_rZ*(l_layer: Object): BOOLEAN;
+  VAR
+    l_body: Object
+BEGIN
+        l_body := jm_get_1__hO__cWeakHashMap(this.f_motions, l_layer)
+        RETURN ((l_body # NIL) & (((jgetf_vx__cGDTopDownMotion_Motion(l_body) # jr_d(0)) OR (jgetf_vy__cGDTopDownMotion_Motion(l_body) # jr_d(0)))))
+    RETURN FALSE
+END m_moving_1__pO_rZ;
+(*jparams GDTopDownMotion__m_remappedControls_7__pOOTTTTT_rV GDGameLayer,GDInstructionState,String,String,String,String,String*)
+PROCEDURE (this: GDTopDownMotion) m_remappedControls_7__pOOTTTTT_rV*(l_layer: Object; l_state: Object; l_behavior: Object; l_up: Object; l_left_j1: Object; l_down: Object; l_right_j1: Object);
+BEGIN
+        IF (~jm_enabled_2__hOT__cGDInstructionState(l_state, l_layer, l_behavior)) THEN
+            RETURN
+        END
+        IF ((~jm_isEmpty_0__h__cString(l_up)) & jm_held_1__hT__cGDInstructionState(l_state, l_up)) THEN
+            GDTopDownMotion__u_control_2__hOT(this, l_layer, jr_str("Up"))
+        END
+        IF ((~jm_isEmpty_0__h__cString(l_left_j1)) & jm_held_1__hT__cGDInstructionState(l_state, l_left_j1)) THEN
+            GDTopDownMotion__u_control_2__hOT(this, l_layer, jr_str("Left"))
+        END
+        IF ((~jm_isEmpty_0__h__cString(l_down)) & jm_held_1__hT__cGDInstructionState(l_state, l_down)) THEN
+            GDTopDownMotion__u_control_2__hOT(this, l_layer, jr_str("Down"))
+        END
+        IF ((~jm_isEmpty_0__h__cString(l_right_j1)) & jm_held_1__hT__cGDInstructionState(l_state, l_right_j1)) THEN
+            GDTopDownMotion__u_control_2__hOT(this, l_layer, jr_str("Right"))
+        END
+END m_remappedControls_7__pOOTTTTT_rV;
+(*jparams GDTopDownMotion__m_control_2__pOT_rV GDGameLayer,String*)
+PROCEDURE (this: GDTopDownMotion) m_control_2__pOT_rV*(l_layer: Object; l_name: Object);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDTopDownMotion__u_motion_1__hO(this, l_layer)
+        IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Left"), l_name) THEN
+            jgetf_controls__cGDTopDownMotion_Motion(l_body) := BITOR(jgetf_controls__cGDTopDownMotion_Motion(l_body), 1)
+        END
+        IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Right"), l_name) THEN
+            jgetf_controls__cGDTopDownMotion_Motion(l_body) := BITOR(jgetf_controls__cGDTopDownMotion_Motion(l_body), 2)
+        END
+        IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Up"), l_name) THEN
+            jgetf_controls__cGDTopDownMotion_Motion(l_body) := BITOR(jgetf_controls__cGDTopDownMotion_Motion(l_body), 4)
+        END
+        IF jm_equalsIgnoreCase_1__hT__cString(jr_str("Down"), l_name) THEN
+            jgetf_controls__cGDTopDownMotion_Motion(l_body) := BITOR(jgetf_controls__cGDTopDownMotion_Motion(l_body), 8)
+        END
+END m_control_2__pOT_rV;
+(*jparams GDTopDownMotion__m_useNavigationCollision_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDTopDownMotion) m_useNavigationCollision_1__pO_rV*(l_layer: Object);
+BEGIN
+        jgetf_navigationCollision__cGDTopDownMotion_Motion(GDTopDownMotion__u_motion_1__hO(this, l_layer)) := TRUE
+END m_useNavigationCollision_1__pO_rV;
+(*jparams GDTopDownMotion__m_separate_2__pOO_rV GDGameLayer,GDGameLayer*)
+PROCEDURE (this: GDTopDownMotion) m_separate_2__pOO_rV*(l_layer: Object; l_obstacle: Object);
+  VAR
+    l_body: Object
+BEGIN
+        l_body := GDTopDownMotion__u_motion_1__hO(this, l_layer)
+        IF (~jm_contains_1__hO__cArrayList(jgetf_barriers__cGDTopDownMotion_Motion(l_body), l_obstacle)) THEN
+            jm_add_1__hO__cArrayList(jgetf_barriers__cGDTopDownMotion_Motion(l_body), l_obstacle)
+        END
+        GDTopDownMotion__u_pushOut_3__hOOO(this, l_layer, l_obstacle, l_body)
+END m_separate_2__pOO_rV;
+(*jparams GDTopDownMotion__m_pushOut_3__pOOO_rV GDGameLayer,GDGameLayer,GDTopDownMotion_Motion*)
+PROCEDURE (this: GDTopDownMotion) m_pushOut_3__pOOO_rV*(l_layer: Object; l_obstacle: Object; l_body: Object);
+  VAR
+    l_surfaces: JIntArray
+    l_i: INT32
+    l_key: Object
+    l_rectangle: JIntArray
+    jfi_N97074: INT32
+    jfit_N97074: Object
+BEGIN
+        l_surfaces := jgetf_tileSurfaces__cGDGameLayer(l_obstacle)
+        IF (l_surfaces # GDGameLayer__sget_NO_TILE_SURFACES()) THEN
+            l_i := 0
+            WHILE (l_i < jr_alen(l_surfaces)) DO
+                GDTopDownMotion__u_separateRectangle_6__hOOIIII(this, l_layer, l_body, (jm_getXP_0__h__cGDGameLayer(l_obstacle) + l_surfaces.a[l_i]), (jm_getYP_0__h__cGDGameLayer(l_obstacle) + l_surfaces.a[(l_i + 1)]), (jm_getXP_0__h__cGDGameLayer(l_obstacle) + l_surfaces.a[(l_i + 2)]), (jm_getYP_0__h__cGDGameLayer(l_obstacle) + l_surfaces.a[(l_i + 3)]))
+                l_i := (l_i + 4)
+            END
+            RETURN
+        END
+        l_key := jr_concat(jr_concat(jgetf_name__cGDObject(jgetf_gdObject__cGDGameLayer(l_obstacle)), jr_str("/")), jr_strI(jgetf_animation__cGDObject(jgetf_gdObject__cGDGameLayer(l_obstacle))))
+        IF jm_containsKey_1__hT__cHashMap(this.f_bounds, l_key) THEN
+            jfit_N97074 := jm_iterator_0__h(jm_get_1__hT__cHashMap(this.f_bounds, l_key))
+            jfi_N97074 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N97074) THEN EXIT END
+                l_rectangle := jr_toIntArray(jm_next_0__h__cIterator(jfit_N97074))
+                GDTopDownMotion__u_separateRectangle_6__hOOIIII(this, l_layer, l_body, (jm_getXP_0__h__cGDGameLayer(l_obstacle) + l_rectangle.a[0]), (jm_getYP_0__h__cGDGameLayer(l_obstacle) + l_rectangle.a[1]), (jm_getXP_0__h__cGDGameLayer(l_obstacle) + l_rectangle.a[2]), (jm_getYP_0__h__cGDGameLayer(l_obstacle) + l_rectangle.a[3]))
+            END
+        ELSE
+            GDTopDownMotion__u_separateRectangle_6__hOOIIII(this, l_layer, l_body, jm_getXP_0__h__cGDGameLayer(l_obstacle), jm_getYP_0__h__cGDGameLayer(l_obstacle), (jm_getXP_0__h__cGDGameLayer(l_obstacle) + jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_obstacle))), (jm_getYP_0__h__cGDGameLayer(l_obstacle) + jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_obstacle))))
+        END
+END m_pushOut_3__pOOO_rV;
+(*jparams GDTopDownMotion__m_separateRectangle_6__pOOIIII_rV GDGameLayer,GDTopDownMotion_Motion,_,_,_,_*)
+PROCEDURE (this: GDTopDownMotion) m_separateRectangle_6__pOOIIII_rV*(l_layer: Object; l_body: Object; l_minX: INT32; l_minY: INT32; l_maxX: INT32; l_maxY: INT32);
+  VAR
+    l_x: INT32
+    l_y: INT32
+    l_key: Object
+    l_shapes: JObjArray
+    l_shape: JIntArray
+    jfi_N97896: INT32
+    jfit_N97896: JObjArray
+BEGIN
+        l_x := jm_getXP_0__h__cGDGameLayer(l_layer)
+        l_y := jm_getYP_0__h__cGDGameLayer(l_layer)
+        l_key := jr_concat(jr_concat(jgetf_name__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)), jr_str("/")), jr_strI(jgetf_animation__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))
+        l_shapes := jr_toObjArray(jm_get_1__hT__cHashMap(this.f_bounds, l_key))
+        IF (l_shapes # NIL) THEN
+            jfit_N97896 := l_shapes
+            jfi_N97896 := 0
+            LOOP
+                IF jfi_N97896 >= jfit_N97896.jlen THEN EXIT END
+                l_shape := jr_toIntArray(jfit_N97896.a[jfi_N97896]); jfi_N97896 := jfi_N97896 + 1
+                GDTopDownMotion__u_resolveOverlap_6__hOOIIII(this, l_layer, l_body, ((jm_getXP_0__h__cGDGameLayer(l_layer) + l_shape.a[2]) - l_minX), ((l_maxX - jm_getXP_0__h__cGDGameLayer(l_layer)) - l_shape.a[0]), ((jm_getYP_0__h__cGDGameLayer(l_layer) + l_shape.a[3]) - l_minY), ((l_maxY - jm_getYP_0__h__cGDGameLayer(l_layer)) - l_shape.a[1]))
+            END
+        ELSE
+            GDTopDownMotion__u_resolveOverlap_6__hOOIIII(this, l_layer, l_body, ((l_x + jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))) - l_minX), (l_maxX - l_x), ((l_y + jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))) - l_minY), (l_maxY - l_y))
+        END
+END m_separateRectangle_6__pOOIIII_rV;
+(*jparams GDTopDownMotion__m_resolveOverlap_6__pOOIIII_rV GDGameLayer,GDTopDownMotion_Motion,_,_,_,_*)
+PROCEDURE (this: GDTopDownMotion) m_resolveOverlap_6__pOOIIII_rV*(l_layer: Object; l_body: Object; l_left_j2: INT32; l_right_j2: INT32; l_top_j1: INT32; l_bottom_j1: INT32);
+  VAR
+    l_x: INT32
+    l_y: INT32
+  PROCEDURE jif_N98658(): INT32;
+  BEGIN
+    IF (l_top_j1 < l_bottom_j1) THEN RETURN (-l_top_j1) ELSE RETURN l_bottom_j1 END
+  END jif_N98658;
+  PROCEDURE jif_N98825(): INT32;
+  BEGIN
+    IF (l_left_j2 < l_right_j2) THEN RETURN (-l_left_j2) ELSE RETURN l_right_j2 END
+  END jif_N98825;
+BEGIN
+        l_x := jm_getXP_0__h__cGDGameLayer(l_layer)
+        l_y := jm_getYP_0__h__cGDGameLayer(l_layer)
+        IF ((((l_left_j2 <= 0) OR (l_right_j2 <= 0)) OR (l_top_j1 <= 0)) OR (l_bottom_j1 <= 0)) THEN
+            RETURN
+        END
+        IF (Math__s_min_2__hII(l_left_j2, l_right_j2) < Math__s_min_2__hII(l_top_j1, l_bottom_j1)) THEN
+            jm_setPosition_3__hIII__cGDGameLayer(l_layer, (l_x + (jif_N98825())), l_y, jm_getZP_0__h__cGDGameLayer(l_layer))
+            jgetf_vx__cGDTopDownMotion_Motion(l_body) := 0
+            jgetf_remainderX__cGDTopDownMotion_Motion(l_body) := 0
+        ELSE
+            jm_setPosition_3__hIII__cGDGameLayer(l_layer, l_x, (l_y + (jif_N98658())), jm_getZP_0__h__cGDGameLayer(l_layer))
+            jgetf_vy__cGDTopDownMotion_Motion(l_body) := 0
+            jgetf_remainderY__cGDTopDownMotion_Motion(l_body) := 0
+        END
+        jm_updateGDObject_1__hI__cGDGameLayer(l_layer, 0)
+END m_resolveOverlap_6__pOOIIII_rV;
+(*jparams GDTopDownMotion__m_ignoreDefaultControls_2__pOZ_rV GDGameLayer,_*)
+PROCEDURE (this: GDTopDownMotion) m_ignoreDefaultControls_2__pOZ_rV*(l_layer: Object; l_ignore: BOOLEAN);
+  PROCEDURE jif_N99181(): INT32;
+  BEGIN
+    IF l_ignore THEN RETURN 0 ELSE RETURN 1 END
+  END jif_N99181;
+BEGIN
+        jgetf_defaultControls__cGDTopDownMotion_Motion(GDTopDownMotion__u_motion_1__hO(this, l_layer)) := jif_N99181()
+END m_ignoreDefaultControls_2__pOZ_rV;
+(*jparams GDTopDownMotion__m_setting_3__pOZD_rD GDGameLayer,_,_*)
+PROCEDURE (this: GDTopDownMotion) m_setting_3__pOZD_rD*(l_layer: Object; l_speed_j1: BOOLEAN; l_initial: LONGREAL): LONGREAL;
+  VAR
+    l_motion: Object
+    l_setting: LONGREAL
+  PROCEDURE jif_N99342(): LONGREAL;
+  BEGIN
+    IF l_speed_j1 THEN RETURN jgetf_speedSetting__cGDTopDownMotion_Motion(l_motion) ELSE RETURN jgetf_decelerationSetting__cGDTopDownMotion_Motion(l_motion) END
+  END jif_N99342;
+  PROCEDURE jif_N99401(): LONGREAL;
+  BEGIN
+    IF (l_setting < jr_d(0.0D0)) THEN RETURN l_initial ELSE RETURN l_setting END
+  END jif_N99401;
+BEGIN
+        l_motion := GDTopDownMotion__u_motion_1__hO(this, l_layer)
+        l_setting := jif_N99342()
+        RETURN jif_N99401()
+    RETURN 0.0D0
+END m_setting_3__pOZD_rD;
+(*jparams GDTopDownMotion__m_configure_3__pOZD_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDTopDownMotion) m_configure_3__pOZD_rV*(l_layer: Object; l_speed_j1: BOOLEAN; l_value: LONGREAL);
+BEGIN
+        IF l_speed_j1 THEN
+            jgetf_speedSetting__cGDTopDownMotion_Motion(GDTopDownMotion__u_motion_1__hO(this, l_layer)) := Math__s_max_2__hID(0, l_value)
+        ELSE
+            jgetf_decelerationSetting__cGDTopDownMotion_Motion(GDTopDownMotion__u_motion_1__hO(this, l_layer)) := Math__s_max_2__hID(0, l_value)
+        END
+END m_configure_3__pOZD_rV;
+(*jparams GDTopDownMotion__m_step_12__pOOJZZDDDZDDD_rV GDGameLayer,GDInstructionState,_,_,_,_,_,_,_,_,_,_*)
+PROCEDURE (this: GDTopDownMotion) m_step_12__pOOJZZDDDZDDD_rV*(l_layer: Object; l_state: Object; l_elapsed: INT64; l_initialControls: BOOLEAN; l_diagonals: BOOLEAN; l_defaultSpeed: LONGREAL; l_acceleration: LONGREAL; l_defaultDeceleration: LONGREAL; l_rotate: BOOLEAN; l_turnRate: LONGREAL; l_offset_j1: LONGREAL; l_movementOffset: LONGREAL);
+  VAR
+    l_body: Object
+    l_speed: LONGREAL
+    l_defaults: BOOLEAN
+    l_deceleration: LONGREAL
+    l_dt: LONGREAL
+    l_keys: INT32
+    l_x: INT32
+    l_y: INT32
+    l_grid: BOOLEAN
+    l_brakeX: BOOLEAN
+    l_brakeY: BOOLEAN
+    l_active: BOOLEAN
+    l_heading_j1: LONGREAL
+    l_goalX: LONGREAL
+    l_goalY: LONGREAL
+    l_difference: LONGREAL
+    l_limit: LONGREAL
+    l_projected: LONGREAL
+    l_dx: INT32
+    l_dy: INT32
+    l_diff: LONGREAL
+    l_change: INT32
+    l_nextX: INT32
+    l_nextY: INT32
+    l_barrier: Object
+    jfi_N104570: INT32
+    jfit_N104570: Object
+  PROCEDURE jif_N99850(): LONGREAL;
+  BEGIN
+    IF (jgetf_speedSetting__cGDTopDownMotion_Motion(l_body) < jr_d(0)) THEN RETURN l_defaultSpeed ELSE RETURN jgetf_speedSetting__cGDTopDownMotion_Motion(l_body) END
+  END jif_N99850;
+  PROCEDURE jif_N99933(): BOOLEAN;
+  BEGIN
+    IF (jgetf_defaultControls__cGDTopDownMotion_Motion(l_body) < 0) THEN RETURN l_initialControls ELSE RETURN (jgetf_defaultControls__cGDTopDownMotion_Motion(l_body) = 1) END
+  END jif_N99933;
+  PROCEDURE jif_N100025(): LONGREAL;
+  BEGIN
+    IF (jgetf_decelerationSetting__cGDTopDownMotion_Motion(l_body) < jr_d(0)) THEN RETURN l_defaultDeceleration ELSE RETURN jgetf_decelerationSetting__cGDTopDownMotion_Motion(l_body) END
+  END jif_N100025;
+  PROCEDURE jif_N100260(): INT32;
+  BEGIN
+    IF (((BITAND(l_keys, 2)) # 0) OR (l_defaults & jm_held_1__hT__cGDInstructionState(l_state, jr_str("Right")))) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N100260;
+  PROCEDURE jif_N100347(): INT32;
+  BEGIN
+    IF (((BITAND(l_keys, 1)) # 0) OR (l_defaults & jm_held_1__hT__cGDInstructionState(l_state, jr_str("Left")))) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N100347;
+  PROCEDURE jif_N100462(): INT32;
+  BEGIN
+    IF ((~l_diagonals) & (l_x # 0)) THEN RETURN 0 ELSE RETURN ((jif_N100507()) - (jif_N100594())) END
+  END jif_N100462;
+  PROCEDURE jif_N100507(): INT32;
+  BEGIN
+    IF (((BITAND(l_keys, 8)) # 0) OR (l_defaults & jm_held_1__hT__cGDInstructionState(l_state, jr_str("Down")))) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N100507;
+  PROCEDURE jif_N100594(): INT32;
+  BEGIN
+    IF (((BITAND(l_keys, 4)) # 0) OR (l_defaults & jm_held_1__hT__cGDInstructionState(l_state, jr_str("Up")))) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N100594;
+  PROCEDURE jif_N101563(): LONGREAL;
+  BEGIN
+    IF l_active THEN RETURN (l_speed * Math__s_cos_1__hD(l_heading_j1)) ELSE RETURN 0 END
+  END jif_N101563;
+  PROCEDURE jif_N101649(): LONGREAL;
+  BEGIN
+    IF l_active THEN RETURN (l_speed * Math__s_sin_1__hD(l_heading_j1)) ELSE RETURN 0 END
+  END jif_N101649;
+  PROCEDURE jif_N101857(): LONGREAL;
+  BEGIN
+    IF l_active THEN RETURN l_acceleration ELSE RETURN l_deceleration END
+  END jif_N101857;
+BEGIN
+        l_body := GDTopDownMotion__u_motion_1__hO(this, l_layer)
+        l_speed := jif_N99850()
+        l_defaults := jif_N99933()
+        l_deceleration := jif_N100025()
+        l_dt := (jr_d(Math__s_max_2__hIJ(0, l_elapsed)) * 0.001D0)
+        l_keys := jgetf_controls__cGDTopDownMotion_Motion(l_body)
+        jgetf_controls__cGDTopDownMotion_Motion(l_body) := 0
+        l_x := ((jif_N100260()) - (jif_N100347()))
+        l_y := jif_N100462()
+        l_grid := ((jgetf_cellSize__cGDTopDownMotion_Motion(l_body) > 0) & (l_movementOffset = jr_d(0.0D0)))
+        l_brakeX := ((l_grid & (l_x = 0)) & (Math__s_abs_1__hD(jgetf_vx__cGDTopDownMotion_Motion(l_body)) > 0.00001D0))
+        l_brakeY := ((l_grid & (l_y = 0)) & (Math__s_abs_1__hD(jgetf_vy__cGDTopDownMotion_Motion(l_body)) > 0.00001D0))
+        IF (l_brakeX & (~jgetf_brakingX__cGDTopDownMotion_Motion(l_body))) THEN
+            jgetf_targetX__cGDTopDownMotion_Motion(l_body) := GDTopDownMotion__s_stoppingCell_5__hIDDII(jm_getXP_0__h__cGDGameLayer(l_layer), jgetf_vx__cGDTopDownMotion_Motion(l_body), l_deceleration, jgetf_cellSize__cGDTopDownMotion_Motion(l_body), jgetf_offsetX__cGDTopDownMotion_Motion(l_body))
+        END
+        IF (l_brakeY & (~jgetf_brakingY__cGDTopDownMotion_Motion(l_body))) THEN
+            jgetf_targetY__cGDTopDownMotion_Motion(l_body) := GDTopDownMotion__s_stoppingCell_5__hIDDII(jm_getYP_0__h__cGDGameLayer(l_layer), jgetf_vy__cGDTopDownMotion_Motion(l_body), l_deceleration, jgetf_cellSize__cGDTopDownMotion_Motion(l_body), jgetf_offsetY__cGDTopDownMotion_Motion(l_body))
+        END
+        jgetf_brakingX__cGDTopDownMotion_Motion(l_body) := l_brakeX
+        jgetf_brakingY__cGDTopDownMotion_Motion(l_body) := l_brakeY
+        l_active := ((l_x # 0) OR (l_y # 0))
+        l_heading_j1 := (Math__s_atan2_2__hII(l_y, l_x) + Math__s_toRadians_1__hD(l_movementOffset))
+        l_goalX := jif_N101563()
+        l_goalY := jif_N101649()
+        l_difference := Math__s_hypot_2__hDD((l_goalX - jgetf_vx__cGDTopDownMotion_Motion(l_body)), (l_goalY - jgetf_vy__cGDTopDownMotion_Motion(l_body)))
+        l_limit := (l_dt * (jif_N101857()))
+        IF (l_difference <= l_limit) THEN
+            jgetf_vx__cGDTopDownMotion_Motion(l_body) := l_goalX
+            jgetf_vy__cGDTopDownMotion_Motion(l_body) := l_goalY
+        ELSE
+            jgetf_vx__cGDTopDownMotion_Motion(l_body) := (jgetf_vx__cGDTopDownMotion_Motion(l_body) + ((((l_goalX - jgetf_vx__cGDTopDownMotion_Motion(l_body))) * l_limit) / l_difference))
+            jgetf_vy__cGDTopDownMotion_Motion(l_body) := (jgetf_vy__cGDTopDownMotion_Motion(l_body) + ((((l_goalY - jgetf_vy__cGDTopDownMotion_Motion(l_body))) * l_limit) / l_difference))
+        END
+        IF l_brakeX THEN
+            jgetf_vx__cGDTopDownMotion_Motion(l_body) := GDTopDownMotion__s_arrivalVelocity_4__hIDDD((jgetf_targetX__cGDTopDownMotion_Motion(l_body) - jm_getXP_0__h__cGDGameLayer(l_layer)), l_speed, l_deceleration, l_dt)
+            IF (~l_diagonals) THEN
+                jgetf_vy__cGDTopDownMotion_Motion(l_body) := 0
+            END
+        END
+        IF l_brakeY THEN
+            jgetf_vy__cGDTopDownMotion_Motion(l_body) := GDTopDownMotion__s_arrivalVelocity_4__hIDDD((jgetf_targetY__cGDTopDownMotion_Motion(l_body) - jm_getYP_0__h__cGDGameLayer(l_layer)), l_speed, l_deceleration, l_dt)
+            IF (~l_diagonals) THEN
+                jgetf_vx__cGDTopDownMotion_Motion(l_body) := 0
+            END
+        END
+        IF (~GDTopDownMotion__u_moving_1__hO(this, l_layer)) THEN
+            jm_clear_0__h__cArrayList(jgetf_barriers__cGDTopDownMotion_Motion(l_body))
+            RETURN
+        END
+        jgetf_movementAngle__cGDTopDownMotion_Motion(l_body) := Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD(jgetf_vy__cGDTopDownMotion_Motion(l_body), jgetf_vx__cGDTopDownMotion_Motion(l_body)))
+        IF jgetf_pixelIsometric__cGDTopDownMotion_Motion(l_body) THEN
+            l_projected := (Math__s_sqrt_1__hD(0.5D0) * l_dt)
+            jgetf_remainderX__cGDTopDownMotion_Motion(l_body) := (jgetf_remainderX__cGDTopDownMotion_Motion(l_body) + (((jgetf_vx__cGDTopDownMotion_Motion(l_body) - jgetf_vy__cGDTopDownMotion_Motion(l_body))) * l_projected))
+            jgetf_remainderY__cGDTopDownMotion_Motion(l_body) := (jgetf_remainderY__cGDTopDownMotion_Motion(l_body) + ((((jgetf_vx__cGDTopDownMotion_Motion(l_body) + jgetf_vy__cGDTopDownMotion_Motion(l_body))) * l_projected) * 0.5D0))
+        ELSE
+            jgetf_remainderX__cGDTopDownMotion_Motion(l_body) := (jgetf_remainderX__cGDTopDownMotion_Motion(l_body) + (jgetf_vx__cGDTopDownMotion_Motion(l_body) * l_dt))
+            jgetf_remainderY__cGDTopDownMotion_Motion(l_body) := (jgetf_remainderY__cGDTopDownMotion_Motion(l_body) + (jgetf_vy__cGDTopDownMotion_Motion(l_body) * l_dt))
+        END
+        l_dx := jr_d2i(jgetf_remainderX__cGDTopDownMotion_Motion(l_body))
+        l_dy := jr_d2i(jgetf_remainderY__cGDTopDownMotion_Motion(l_body))
+        jgetf_remainderX__cGDTopDownMotion_Motion(l_body) := (jgetf_remainderX__cGDTopDownMotion_Motion(l_body) - l_dx)
+        jgetf_remainderY__cGDTopDownMotion_Motion(l_body) := (jgetf_remainderY__cGDTopDownMotion_Motion(l_body) - l_dy)
+        IF l_rotate THEN
+            l_diff := Math__s_IEEEremainder_2__hDI(((Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD(jgetf_vy__cGDTopDownMotion_Motion(l_body), jgetf_vx__cGDTopDownMotion_Motion(l_body))) + l_offset_j1) - jr_d(jr_d(jm_Angle_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))))), 360)
+            jgetf_remainderAngle__cGDTopDownMotion_Motion(l_body) := (jgetf_remainderAngle__cGDTopDownMotion_Motion(l_body) + Math__s_max_2__hDD(((-l_turnRate) * l_dt), Math__s_min_2__hDD(l_diff, (l_turnRate * l_dt))))
+            l_change := jr_d2i(jgetf_remainderAngle__cGDTopDownMotion_Motion(l_body))
+            jgetf_remainderAngle__cGDTopDownMotion_Motion(l_body) := (jgetf_remainderAngle__cGDTopDownMotion_Motion(l_body) - l_change)
+            IF (l_change # 0) THEN
+                jm_setAngle_2__hIO__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), jr_i16(((jm_Angle_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) + l_change))), l_layer)
+            END
+        END
+        IF (l_brakeX & ((jm_getXP_0__h__cGDGameLayer(l_layer) + l_dx) = jgetf_targetX__cGDTopDownMotion_Motion(l_body))) THEN
+            jgetf_vx__cGDTopDownMotion_Motion(l_body) := 0
+            jgetf_remainderX__cGDTopDownMotion_Motion(l_body) := 0
+        END
+        IF (l_brakeY & ((jm_getYP_0__h__cGDGameLayer(l_layer) + l_dy) = jgetf_targetY__cGDTopDownMotion_Motion(l_body))) THEN
+            jgetf_vy__cGDTopDownMotion_Motion(l_body) := 0
+            jgetf_remainderY__cGDTopDownMotion_Motion(l_body) := 0
+        END
+        l_nextX := (jm_getXP_0__h__cGDGameLayer(l_layer) + l_dx)
+        l_nextY := (jm_getYP_0__h__cGDGameLayer(l_layer) + l_dy)
+        IF (jgetf_navigationCollision__cGDTopDownMotion_Motion(l_body) & (~jm_traversable_2__hII__cGDPathMotion(jgetf_navigation__cGDInstructionState(l_state), l_nextX, l_nextY))) THEN
+            IF jm_traversable_2__hII__cGDPathMotion(jgetf_navigation__cGDInstructionState(l_state), l_nextX, jm_getYP_0__h__cGDGameLayer(l_layer)) THEN
+                l_nextY := jm_getYP_0__h__cGDGameLayer(l_layer)
+            ELSIF jm_traversable_2__hII__cGDPathMotion(jgetf_navigation__cGDInstructionState(l_state), jm_getXP_0__h__cGDGameLayer(l_layer), l_nextY) THEN
+                l_nextX := jm_getXP_0__h__cGDGameLayer(l_layer)
+            ELSE
+                l_nextX := jm_getXP_0__h__cGDGameLayer(l_layer)
+                l_nextY := jm_getYP_0__h__cGDGameLayer(l_layer)
+            END
+        END
+        jgetf_navigationCollision__cGDTopDownMotion_Motion(l_body) := FALSE
+        jm_setPosition_3__hIII__cGDGameLayer(l_layer, l_nextX, l_nextY, jm_getZP_0__h__cGDGameLayer(l_layer))
+        jm_updateGDObject_1__hJ__cGDGameLayer(l_layer, l_elapsed)
+        jfit_N104570 := jm_iterator_0__h(jgetf_barriers__cGDTopDownMotion_Motion(l_body))
+        jfi_N104570 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N104570) THEN EXIT END
+            l_barrier := jm_next_0__h__cIterator(jfit_N104570)
+            IF (~jm_isDestroyed_0__h__cGDGameLayer(l_barrier)) THEN
+                GDTopDownMotion__u_pushOut_3__hOOO(this, l_layer, l_barrier, l_body)
+            END
+        END
+        jm_clear_0__h__cArrayList(jgetf_barriers__cGDTopDownMotion_Motion(l_body))
+END m_step_12__pOOJZZDDDZDDD_rV;
+
+(*jclass GDTopDownMotion_Motion extends Object*)
+(*jouter GDTopDownMotion_Motion GDTopDownMotion static*)
+TYPE
+  GDTopDownMotion_Motion* = POINTER TO RECORD (Object)
+    f_vx*: LONGREAL
+    f_vy*: LONGREAL
+    f_remainderX*: LONGREAL
+    f_remainderY*: LONGREAL
+    f_remainderAngle*: LONGREAL
+    f_movementAngle*: LONGREAL
+    f_speedSetting*: LONGREAL
+    f_decelerationSetting*: LONGREAL
+    f_defaultControls*: INT32
+    f_controls*: INT32
+    f_cellSize*: INT32
+    f_offsetX*: INT32
+    f_offsetY*: INT32
+    f_brakingX*: BOOLEAN
+    f_brakingY*: BOOLEAN
+    f_pixelIsometric*: BOOLEAN
+    f_navigationCollision*: BOOLEAN
+    f_targetX*: INT32
+    f_targetY*: INT32
+    f_barriers*: Object
+  END
+VAR
+  GDTopDownMotion_Motion__sinit: BOOLEAN
+PROCEDURE GDTopDownMotion_Motion__clinit*();
+BEGIN
+    IF GDTopDownMotion_Motion__sinit THEN RETURN END
+    GDTopDownMotion_Motion__sinit := TRUE
+    Object__clinit()
+END GDTopDownMotion_Motion__clinit;
+PROCEDURE GDTopDownMotion_Motion__initFields*(this: GDTopDownMotion_Motion);
+BEGIN
+    this.f_speedSetting := jr_d((-1))
+    this.f_decelerationSetting := jr_d((-1))
+    this.f_defaultControls := (-1)
+    this.f_barriers := ArrayList__new_0__h()
+END GDTopDownMotion_Motion__initFields;
+PROCEDURE GDTopDownMotion_Motion__init_0__p*(this: GDTopDownMotion_Motion);
+BEGIN
+    Object__init_0__h(this)
+    GDTopDownMotion_Motion__initFields(this)
+END GDTopDownMotion_Motion__init_0__p;
+PROCEDURE GDTopDownMotion_Motion__new_0__p*(): Object;
+  VAR this: GDTopDownMotion_Motion
+BEGIN
+    GDTopDownMotion_Motion__clinit()
+    NEW(this)
+    GDTopDownMotion_Motion__init_0__p(this)
+    RETURN this
+END GDTopDownMotion_Motion__new_0__p;
+

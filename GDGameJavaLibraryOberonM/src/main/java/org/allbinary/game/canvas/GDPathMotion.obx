@@ -1,0 +1,777 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDPathMotion extends Object*)
+TYPE
+  GDPathMotion* = POINTER TO RECORD (Object)
+    f_provider*: Object
+    f_obstacles*: Object
+    f_speedLimits*: Object
+    f_grids*: Object
+    f_routes*: Object
+    f_navigationCells*: Object
+    f_originX*: INT32
+    f_originY*: INT32
+    f_columns*: INT32
+    f_rows*: INT32
+    f_cellWidth*: INT32
+    f_cellHeight*: INT32
+    f_navigationObstacles*: Object
+  END
+VAR
+  GDPathMotion__sinit: BOOLEAN
+  GDPathMotion__sv_GRID*: Object
+  GDPathMotion__sv_factory*: Object
+  GDPathMotion__sv_EMPTY*: Object
+PROCEDURE GDPathMotion__sget_GRID*(): Object; BEGIN GDPathMotion__clinit(); RETURN GDPathMotion__sv_GRID END GDPathMotion__sget_GRID;
+PROCEDURE GDPathMotion__sset_GRID*(v: Object): Object; BEGIN GDPathMotion__clinit(); GDPathMotion__sv_GRID := v; RETURN v END GDPathMotion__sset_GRID;
+PROCEDURE GDPathMotion__sget_factory*(): Object; BEGIN GDPathMotion__clinit(); RETURN GDPathMotion__sv_factory END GDPathMotion__sget_factory;
+PROCEDURE GDPathMotion__sset_factory*(v: Object): Object; BEGIN GDPathMotion__clinit(); GDPathMotion__sv_factory := v; RETURN v END GDPathMotion__sset_factory;
+PROCEDURE GDPathMotion__sget_EMPTY*(): Object; BEGIN GDPathMotion__clinit(); RETURN GDPathMotion__sv_EMPTY END GDPathMotion__sget_EMPTY;
+PROCEDURE GDPathMotion__sset_EMPTY*(v: Object): Object; BEGIN GDPathMotion__clinit(); GDPathMotion__sv_EMPTY := v; RETURN v END GDPathMotion__sset_EMPTY;
+PROCEDURE GDPathMotion__clinit*();
+BEGIN
+    IF GDPathMotion__sinit THEN RETURN END
+    GDPathMotion__sinit := TRUE
+    Object__clinit()
+    GDPathMotion__sv_GRID := GDPathMotion_1__anew(NIL)
+    GDPathMotion__sv_factory := GDPathMotion_2__anew(NIL)
+    GDPathMotion__sv_EMPTY := GDPathMotion__new_0__h()
+END GDPathMotion__clinit;
+PROCEDURE GDPathMotion__initFields*(this: GDPathMotion);
+BEGIN
+    this.f_provider := GDPathMotion__sget_GRID()
+    this.f_obstacles := ArrayList__new_0__h()
+    this.f_speedLimits := WeakHashMap__new_0__h()
+    this.f_grids := WeakHashMap__new_0__h()
+    this.f_routes := WeakHashMap__new_0__h()
+    this.f_navigationCells := jr_str("")
+    this.f_navigationObstacles := jr_str("")
+END GDPathMotion__initFields;
+PROCEDURE GDPathMotion__init_0__p*(this: GDPathMotion);
+BEGIN
+    Object__init_0__h(this)
+    GDPathMotion__initFields(this)
+END GDPathMotion__init_0__p;
+PROCEDURE GDPathMotion__new_0__p*(): Object;
+  VAR this: GDPathMotion
+BEGIN
+    GDPathMotion__clinit()
+    NEW(this)
+    GDPathMotion__init_0__p(this)
+    RETURN this
+END GDPathMotion__new_0__p;
+(*jparams GDPathMotion__s_registerNavigation_1__pO NavigationFactory*)
+PROCEDURE GDPathMotion__s_registerNavigation_1__pO*(l_factory: Object);
+BEGIN
+    GDPathMotion__clinit()
+        GDPathMotion__sget_factory() := l_factory
+END GDPathMotion__s_registerNavigation_1__pO;
+(*jparams GDPathMotion__m_movingAround_3__pODD_rZ GDGameLayer,_,_*)
+PROCEDURE (this: GDPathMotion) m_movingAround_3__pODD_rZ*(l_layer: Object; l_angle: LONGREAL; l_tolerance: LONGREAL): BOOLEAN;
+  VAR
+    l_route: Object
+BEGIN
+        l_route := jm_get_1__hO__cWeakHashMap(this.f_routes, l_layer)
+        RETURN (((l_route # NIL) & (jgetf_speed__cRoute(l_route) > jr_d(0))) & (Math__s_abs_1__hU(Math__s_IEEEremainder_2__hDI((jgetf_heading__cRoute(l_route) - l_angle), 360)) <= l_tolerance))
+    RETURN FALSE
+END m_movingAround_3__pODD_rZ;
+(*jparams GDPathMotion__m_speed_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDPathMotion) m_speed_1__pO_rD*(l_layer: Object): LONGREAL;
+  VAR
+    l_route: Object
+  PROCEDURE jif_N92725(): LONGREAL;
+  BEGIN
+    IF (l_route = NIL) THEN RETURN 0.0D0 ELSE RETURN jgetf_speed__cRoute(l_route) END
+  END jif_N92725;
+BEGIN
+        l_route := jm_get_1__hO__cWeakHashMap(this.f_routes, l_layer)
+        RETURN jif_N92725()
+    RETURN 0.0D0
+END m_speed_1__pO_rD;
+(*jparams GDPathMotion__m_found_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPathMotion) m_found_1__pO_rZ*(l_layer: Object): BOOLEAN;
+  VAR
+    l_route: Object
+BEGIN
+        l_route := jm_get_1__hO__cWeakHashMap(this.f_routes, l_layer)
+        RETURN ((((l_route # NIL) & (~jgetf_pending__cRoute(l_route))) & (~jgetf_failedRefresh__cRoute(l_route))) & (~jm_isEmpty_0__h__cArrayList(jgetf_points__cRoute(l_route))))
+    RETURN FALSE
+END m_found_1__pO_rZ;
+(*jparams GDPathMotion__m_paint_4__pOOII_rV GDGameLayer,Graphics,_,_*)
+PROCEDURE (this: GDPathMotion) m_paint_4__pOOII_rV*(l_layer: Object; l_graphics: Object; l_x_j2: INT32; l_y_j2: INT32);
+  VAR
+    l_route: Object
+    l_previous: INT32
+    l_startX_j1: INT32
+    l_startY_j1: INT32
+    l_node: JIntArray
+    l_nextX: INT32
+    l_nextY: INT32
+    l_index: INT32
+BEGIN
+        l_route := jm_get_1__hO__cWeakHashMap(this.f_routes, l_layer)
+        IF ((l_route = NIL) OR jgetf_pending__cRoute(l_route)) THEN
+            RETURN
+        END
+        l_previous := jm_getColor_0__h__cGraphics(l_graphics)
+        jm_setColor_1__hI__cGraphics(l_graphics, 4868682)
+        l_startX_j1 := (l_x_j2 + jr_idiv(jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)), 2))
+        l_startY_j1 := (l_y_j2 + jr_idiv(jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)), 2))
+        l_index := jgetf_next__cRoute(l_route)
+        WHILE (l_index < jm_size_0__h__cArrayList(jgetf_points__cRoute(l_route))) DO
+            l_node := jr_toIntArray(jm_get_1__hI__cArrayList(jgetf_points__cRoute(l_route), l_index))
+            l_nextX := (((l_x_j2 + l_node.a[0]) - jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))) + jr_idiv(jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)), 2))
+            l_nextY := (((l_y_j2 + l_node.a[1]) - jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer))) + jr_idiv(jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)), 2))
+            jm_drawLine_4__hIIII__cGraphics(l_graphics, l_startX_j1, l_startY_j1, l_nextX, l_nextY)
+            jm_drawLine_4__hIIII__cGraphics(l_graphics, l_startX_j1, (l_startY_j1 + 1), l_nextX, (l_nextY + 1))
+            l_startX_j1 := l_nextX
+            l_startY_j1 := l_nextY
+            l_index := l_index + 1
+        END
+        jm_setColor_1__hI__cGraphics(l_graphics, l_previous)
+END m_paint_4__pOOII_rV;
+(*jparams GDPathMotion__m_limit_1__pO_rD GDGameLayer*)
+PROCEDURE (this: GDPathMotion) m_limit_1__pO_rD*(l_layer: Object): LONGREAL;
+BEGIN
+        RETURN jm_doubleValue_0__h__cNumber(jm_getOrDefault_2__hOD__cWeakHashMap(this.f_speedLimits, l_layer, 0.0D0))
+    RETURN 0.0D0
+END m_limit_1__pO_rD;
+(*jparams GDPathMotion__m_setSpeedLimit_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDPathMotion) m_setSpeedLimit_2__pOD_rV*(l_layer: Object; l_limit: LONGREAL);
+BEGIN
+        jm_put_2__hOD__cWeakHashMap(this.f_speedLimits, l_layer, Math__s_max_2__hID(0, l_limit))
+END m_setSpeedLimit_2__pOD_rV;
+(*jparams GDPathMotion__m_containsObstacle_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPathMotion) m_containsObstacle_1__pO_rZ*(l_obstacle: Object): BOOLEAN;
+BEGIN
+        RETURN ((~jm_isEmpty_0__h__cString(this.f_navigationCells)) & jm_contains_1__hT__cString(this.f_navigationObstacles, jr_concat(jr_concat(jr_str("|"), jgetf_name__cGDObject(jgetf_gdObject__cGDGameLayer(l_obstacle))), jr_str("|"))))
+    RETURN FALSE
+END m_containsObstacle_1__pO_rZ;
+PROCEDURE (this: GDPathMotion) m_traversable_2__pII_rZ*(l_x_j2: INT32; l_y_j2: INT32): BOOLEAN;
+BEGIN
+        RETURN (GDPathMotion__u_cost_4__hIIII(this, l_x_j2, l_y_j2, 0, 0) > jr_d(0.0D0))
+    RETURN FALSE
+END m_traversable_2__pII_rZ;
+(*jparams GDPathMotion__m_setNavigation_8__pTIIIIIIT_rV String,_,_,_,_,_,_,String*)
+PROCEDURE (this: GDPathMotion) m_setNavigation_8__pTIIIIIIT_rV*(l_cells: Object; l_x_j2: INT32; l_y_j2: INT32; l_width: INT32; l_height: INT32; l_cellWidth: INT32; l_cellHeight: INT32; l_obstacles_j1: Object);
+BEGIN
+        IF ((((((((this.f_columns = l_width) & (this.f_rows = l_height)) & (this.f_originX = l_x_j2)) & (this.f_originY = l_y_j2)) & (this.f_cellWidth = l_cellWidth)) & (this.f_cellHeight = l_cellHeight)) & jm_equals_1__hT__cString(this.f_navigationCells, l_cells)) & jm_equals_1__hT__cString(this.f_navigationObstacles, l_obstacles_j1)) THEN
+            RETURN
+        END
+        IF (((jm_length_0__h__cString(l_cells) # (l_width * l_height)) OR (l_cellWidth < 1)) OR (l_cellHeight < 1)) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Invalid scene navigation dimensions")))
+        END
+        this.f_provider := jm_bake_3__hTII__cNavigationFactory(GDPathMotion__sget_factory(), l_cells, l_width, l_height)
+        this.f_navigationCells := l_cells
+        this.f_navigationObstacles := l_obstacles_j1
+        this.f_originX := l_x_j2
+        this.f_originY := l_y_j2
+        this.f_columns := l_width
+        this.f_rows := l_height
+        this.f_cellWidth := l_cellWidth
+        this.f_cellHeight := l_cellHeight
+END m_setNavigation_8__pTIIIIIIT_rV;
+(*jparams GDPathMotion__m_distanceSquared_1__pO_rI GDGameLayer*)
+PROCEDURE (this: GDPathMotion) m_distanceSquared_1__pO_rI*(l_layer: Object): INT32;
+  VAR
+    l_route: Object
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+BEGIN
+        l_route := jm_get_1__hO__cWeakHashMap(this.f_routes, l_layer)
+        IF (l_route = NIL) THEN
+            RETURN 0
+        END
+        l_dx := (jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) - jgetf_targetX__cRoute(l_route))
+        l_dy := (jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)) - jgetf_targetY__cRoute(l_route))
+        RETURN jr_d2i((((l_dx * l_dx) + (l_dy * l_dy))))
+    RETURN 0
+END m_distanceSquared_1__pO_rI;
+(*jparams GDPathMotion__m_moving_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPathMotion) m_moving_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN (GDPathMotion__u_found_1__hO(this, l_layer) & (GDPathMotion__u_speed_1__hO(this, l_layer) > jr_d(0.0D0)))
+    RETURN FALSE
+END m_moving_1__pO_rZ;
+(*jparams GDPathMotion__m_reached_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDPathMotion) m_reached_1__pO_rZ*(l_layer: Object): BOOLEAN;
+BEGIN
+        RETURN (~jm_containsKey_1__hO__cWeakHashMap(this.f_routes, l_layer))
+    RETURN FALSE
+END m_reached_1__pO_rZ;
+(*jparams GDPathMotion__m_stepNavigation_12__pOOTJDDZDDTID_rV GDGameLayer,GDInstructionState,String,_,_,_,_,_,_,String,_,_*)
+PROCEDURE (this: GDPathMotion) m_stepNavigation_12__pOOTJDDZDDTID_rV*(l_layer: Object; l_state: Object; l_behavior: Object; l_elapsed: INT64; l_speed: LONGREAL; l_acceleration: LONGREAL; l_rotate: BOOLEAN; l_rotation: LONGREAL; l_offset: LONGREAL; l_prefix: Object; l_directions: INT32; l_directionOffset: LONGREAL);
+  VAR
+    l_width: INT32
+    l_height: INT32
+    l_route: Object
+    l_angle: LONGREAL
+    l_direction: INT32
+    l_animation: Object
+BEGIN
+        IF (~jm_enabled_2__hOT__cGDInstructionState(l_state, l_layer, l_behavior)) THEN
+            jm_remove_1__hO__cWeakHashMap(this.f_routes, l_layer)
+            RETURN
+        END
+        l_width := Math__s_max_2__hII(1, this.f_cellWidth)
+        l_height := Math__s_max_2__hII(1, this.f_cellHeight)
+        GDPathMotion__u_step_13__hOJIIZDDZDDIII(this, l_layer, l_elapsed, l_width, l_height, TRUE, l_speed, l_acceleration, l_rotate, l_rotation, l_offset, 0, this.f_originX, this.f_originY)
+        IF (((~GDPathMotion__u_moving_1__hO(this, l_layer)) OR (l_directions <= 0)) OR jm_isEmpty_0__h__cString(l_prefix)) THEN
+            RETURN
+        END
+        l_route := jm_get_1__hO__cWeakHashMap(this.f_routes, l_layer)
+        l_angle := (jgetf_heading__cRoute(l_route) - l_directionOffset)
+        l_direction := Math__s_floorMod_2__hII(jr_l2i(Math__s_round_1__hD(((l_angle * jr_d(jr_d(l_directions))) / 360.0D0))), l_directions)
+        l_animation := jm_getAnimation_1__hT__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), jr_concat(l_prefix, jr_strI(l_direction)))
+        IF jm_setAnimation_1__hT__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), l_animation) THEN
+            jm_resetAnimation_0__h__cGDGameLayer(l_layer)
+        END
+END m_stepNavigation_12__pOOTJDDZDDTID_rV;
+PROCEDURE (this: GDPathMotion) m_clear_0__p_rV*();
+BEGIN
+        this.f_provider := GDPathMotion__sget_GRID()
+        this.f_navigationCells := jr_str("")
+        jm_clear_0__h__cArrayList(this.f_obstacles)
+        jm_clear_0__h__cWeakHashMap(this.f_speedLimits)
+        jm_clear_0__h__cWeakHashMap(this.f_grids)
+        jm_clear_0__h__cWeakHashMap(this.f_routes)
+END m_clear_0__p_rV;
+PROCEDURE (this: GDPathMotion) m_beginFrame_0__p_rV*();
+BEGIN
+        jm_clear_0__h__cArrayList(this.f_obstacles)
+END m_beginFrame_0__p_rV;
+(*jparams GDPathMotion__m_obstacles_3__pOZD_rV BasicArrayList,_,_*)
+PROCEDURE (this: GDPathMotion) m_obstacles_3__pOZD_rV*(l_objects: Object; l_blocked: BOOLEAN; l_cost: LONGREAL);
+  PROCEDURE jif_N97952(): LONGREAL;
+  BEGIN
+    IF l_blocked THEN RETURN (-1) ELSE RETURN Math__s_max_2__hID(1, l_cost) END
+  END jif_N97952;
+BEGIN
+        jm_add_1__hO__cArrayList(this.f_obstacles, GDPathMotion_Obstacle__new_2__hOD(l_objects, jif_N97952()))
+END m_obstacles_3__pOZD_rV;
+(*jparams GDPathMotion__m_destination_3__pOII_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDPathMotion) m_destination_3__pOII_rV*(l_layer: Object; l_x_j2: INT32; l_y_j2: INT32);
+  VAR
+    l_previous_j1: Object
+    l_route: Object
+    l_grid: JIntArray
+BEGIN
+        l_previous_j1 := jm_get_1__hO__cWeakHashMap(this.f_routes, l_layer)
+        IF (((l_previous_j1 # NIL) & (jgetf_targetX__cRoute(l_previous_j1) = l_x_j2)) & (jgetf_targetY__cRoute(l_previous_j1) = l_y_j2)) THEN
+            jgetf_failedRefresh__cRoute(l_previous_j1) := FALSE
+            RETURN
+        END
+        l_route := Route__new_3__hOII(jgetf_gdObject__cGDGameLayer(l_layer), l_x_j2, l_y_j2)
+        IF (((l_previous_j1 # NIL) & (Math__s_round_1__hD(jgetf_x__cRoute(l_previous_j1)) = jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))) & (Math__s_round_1__hD(jgetf_y__cRoute(l_previous_j1)) = jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))) THEN
+            jgetf_x__cRoute(l_route) := jgetf_x__cRoute(l_previous_j1)
+            jgetf_y__cRoute(l_route) := jgetf_y__cRoute(l_previous_j1)
+            jgetf_speed__cRoute(l_route) := jgetf_speed__cRoute(l_previous_j1)
+            jgetf_angle__cRoute(l_route) := jgetf_angle__cRoute(l_previous_j1)
+            jgetf_heading__cRoute(l_route) := jgetf_heading__cRoute(l_previous_j1)
+        END
+        jm_put_2__hOO__cWeakHashMap(this.f_routes, l_layer, l_route)
+        l_grid := jr_toIntArray(jm_get_1__hO__cWeakHashMap(this.f_grids, l_layer))
+        IF (l_grid # NIL) THEN
+            GDPathMotion__u_plan_8__hOOIIZIII(this, l_route, l_layer, l_grid.a[0], l_grid.a[1], (l_grid.a[2] # 0), l_grid.a[3], l_grid.a[4], l_grid.a[5])
+            IF ((((jm_isEmpty_0__h__cArrayList(jgetf_points__cRoute(l_route)) & (l_previous_j1 # NIL)) & (jgetf_next__cRoute(l_previous_j1) < jm_size_0__h__cArrayList(jgetf_points__cRoute(l_previous_j1)))) & (Math__s_round_1__hD(jgetf_x__cRoute(l_previous_j1)) = jm_X_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))) & (Math__s_round_1__hD(jgetf_y__cRoute(l_previous_j1)) = jm_Y_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer)))) THEN
+                jgetf_failedRefresh__cRoute(l_previous_j1) := TRUE
+                jm_put_2__hOO__cWeakHashMap(this.f_routes, l_layer, l_previous_j1)
+            END
+        END
+END m_destination_3__pOII_rV;
+PROCEDURE (this: GDPathMotion) m_cellCost_6__pADIIIII_rD*(l_costs: JDoubleArray; l_index: INT32; l_x_j2: INT32; l_y_j2: INT32; l_borderX: INT32; l_borderY: INT32): LONGREAL;
+BEGIN
+        IF (l_costs.a[l_index] = jr_d(0.0D0)) THEN
+            l_costs.a[l_index] := GDPathMotion__u_cost_4__hIIII(this, l_x_j2, l_y_j2, l_borderX, l_borderY)
+        END
+        RETURN l_costs.a[l_index]
+    RETURN 0.0D0
+END m_cellCost_6__pADIIIII_rD;
+PROCEDURE (this: GDPathMotion) m_cost_4__pIIII_rD*(l_x_j2: INT32; l_y_j2: INT32; l_borderX: INT32; l_borderY: INT32): LONGREAL;
+  VAR
+    l_col: INT32
+    l_row: INT32
+    l_rate: LONGREAL
+    l_obstacle: Object
+    l_obj: Object
+    l_i: INT32
+    l_set: Object
+    jfi_N100190: INT32
+    jfit_N100190: Object
+  PROCEDURE jif_N100074(): LONGREAL;
+  BEGIN
+    IF (jm_charAt_1__hI__cString(this.f_navigationCells, ((l_row * this.f_columns) + l_col)) = 49) THEN RETURN (-1) ELSE RETURN 1 END
+  END jif_N100074;
+BEGIN
+        IF (~jm_isEmpty_0__h__cString(this.f_navigationCells)) THEN
+            l_col := Math__s_floorDiv_2__hII((l_x_j2 - this.f_originX), this.f_cellWidth)
+            l_row := Math__s_floorDiv_2__hII((l_y_j2 - this.f_originY), this.f_cellHeight)
+            IF ((((l_col < 0) OR (l_row < 0)) OR (l_col >= this.f_columns)) OR (l_row >= this.f_rows)) THEN
+                RETURN jr_d((-1))
+            END
+            RETURN jr_d(jif_N100074())
+        END
+        l_rate := 1.0D0
+        jfit_N100190 := jm_iterator_0__h(this.f_obstacles)
+        jfi_N100190 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N100190) THEN EXIT END
+            l_set := jm_next_0__h__cIterator(jfit_N100190)
+            l_i := 0
+            LOOP
+                IF ~((l_i < jm_size_0__h__cBasicArrayList(jgetf_objects__cGDPathMotion_Obstacle(l_set)))) THEN EXIT END
+                LOOP
+                l_obstacle := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(jgetf_objects__cGDPathMotion_Obstacle(l_set), l_i))
+                IF jm_isDestroyed_0__h__cGDGameLayer(l_obstacle) THEN
+                    EXIT
+                END
+                l_obj := jgetf_gdObject__cGDGameLayer(l_obstacle)
+                IF ((((l_x_j2 >= (jm_X_0__h__cGDObject(l_obj) - l_borderX)) & (l_x_j2 < ((jm_X_0__h__cGDObject(l_obj) + jgetf_width__cGDObject(l_obj)) + l_borderX))) & (l_y_j2 >= (jm_Y_0__h__cGDObject(l_obj) - l_borderY))) & (l_y_j2 < ((jm_Y_0__h__cGDObject(l_obj) + jgetf_height__cGDObject(l_obj)) + l_borderY))) THEN
+                    IF (jgetf_cost__cGDPathMotion_Obstacle(l_set) < jr_d(0)) THEN
+                        RETURN jr_d((-1))
+                    END
+                    l_rate := Math__s_max_2__hDD(l_rate, jgetf_cost__cGDPathMotion_Obstacle(l_set))
+                END
+                    EXIT
+                END
+                l_i := l_i + 1
+            END
+        END
+        RETURN l_rate
+    RETURN 0.0D0
+END m_cost_4__pIIII_rD;
+(*jparams GDPathMotion__m_plan_8__pOOIIZIII_rV Route,GDGameLayer,_,_,_,_,_,_*)
+PROCEDURE (this: GDPathMotion) m_plan_8__pOOIIZIII_rV*(l_route: Object; l_layer: Object; l_width: INT32; l_height: INT32; l_diagonal: BOOLEAN; l_border: INT32; l_offsetX: INT32; l_offsetY: INT32);
+  VAR
+    l_obj: Object
+    l_halfWidth: INT32
+    l_halfHeight: INT32
+    l_borderX: INT32
+    l_borderY: INT32
+    l_sx: INT32
+    l_sy: INT32
+    l_tx_j1: INT32
+    l_ty_j1: INT32
+    l_left: INT32
+    l_top: INT32
+    l_cols: INT32
+    l_rows: INT32
+    l_size: INT32
+    l_start: INT32
+    l_end: INT32
+    l_distances: JDoubleArray
+    l_costs: JDoubleArray
+    l_parent: JIntArray
+    l_visited: JBoolArray
+    l_queue: Object
+    l_id: INT32
+    l_x_j2: INT32
+    l_y_j2: INT32
+    l_next: INT32
+    l_px: INT32
+    l_py: INT32
+    l_cost: LONGREAL
+    l_d: LONGREAL
+    l_dx_j1: INT32
+    l_dy_j1: INT32
+    l_v: INT32
+    jbrk_N103114: BOOLEAN
+  PROCEDURE jif_N101211(): INT32;
+  BEGIN
+    IF (jm_hasPathOrigin_0__h__cGDGameLayer(l_layer) OR (~jm_isEmpty_0__h__cString(this.f_navigationCells))) THEN RETURN 0 ELSE RETURN jr_idiv(jgetf_width__cGDObject(l_obj), 2) END
+  END jif_N101211;
+  PROCEDURE jif_N101323(): INT32;
+  BEGIN
+    IF (jm_hasPathOrigin_0__h__cGDGameLayer(l_layer) OR (~jm_isEmpty_0__h__cString(this.f_navigationCells))) THEN RETURN 0 ELSE RETURN jr_idiv(jgetf_height__cGDObject(l_obj), 2) END
+  END jif_N101323;
+BEGIN
+        jgetf_pending__cRoute(l_route) := FALSE
+        l_obj := jgetf_gdObject__cGDGameLayer(l_layer)
+        IF (this.f_provider # GDPathMotion__sget_GRID()) THEN
+            GDPathMotion__u_findRoute_5__hIIIIO(this, jm_X_0__h__cGDObject(l_obj), jm_Y_0__h__cGDObject(l_obj), jgetf_targetX__cRoute(l_route), jgetf_targetY__cRoute(l_route), jgetf_points__cRoute(l_route))
+            RETURN
+        END
+        l_halfWidth := jif_N101211()
+        l_halfHeight := jif_N101323()
+        l_borderX := (l_halfWidth + l_border)
+        l_borderY := (l_halfHeight + l_border)
+        l_sx := Math__s_floorDiv_2__hII(((jm_X_0__h__cGDObject(l_obj) + l_halfWidth) - l_offsetX), l_width)
+        l_sy := Math__s_floorDiv_2__hII(((jm_Y_0__h__cGDObject(l_obj) + l_halfHeight) - l_offsetY), l_height)
+        l_tx_j1 := Math__s_floorDiv_2__hII(((jgetf_targetX__cRoute(l_route) + l_halfWidth) - l_offsetX), l_width)
+        l_ty_j1 := Math__s_floorDiv_2__hII(((jgetf_targetY__cRoute(l_route) + l_halfHeight) - l_offsetY), l_height)
+        IF ((((l_sx # l_tx_j1) OR (l_sy # l_ty_j1))) & (GDPathMotion__u_cost_4__hIIII(this, ((l_offsetX + (l_tx_j1 * l_width)) + jr_idiv(l_width, 2)), ((l_offsetY + (l_ty_j1 * l_height)) + jr_idiv(l_height, 2)), l_borderX, l_borderY) < jr_d(0.0D0))) THEN
+            RETURN
+        END
+        l_left := (Math__s_min_2__hII(l_sx, l_tx_j1) - 32)
+        l_top := (Math__s_min_2__hII(l_sy, l_ty_j1) - 32)
+        l_cols := (Math__s_abs_1__hI((l_tx_j1 - l_sx)) + 65)
+        l_rows := (Math__s_abs_1__hI((l_ty_j1 - l_sy)) + 65)
+        IF (((l_cols < 1) OR (l_rows < 1)) OR ((l_cols * l_rows) > 1000000)) THEN
+            RETURN
+        END
+        l_size := (l_cols * l_rows)
+        l_start := (((((l_sy - l_top)) * l_cols) + l_sx) - l_left)
+        l_end := (((((l_ty_j1 - l_top)) * l_cols) + l_tx_j1) - l_left)
+        l_distances := jr_newDoubleArray(l_size)
+        l_costs := jr_newDoubleArray(l_size)
+        l_parent := jr_newIntArray(l_size)
+        l_visited := jr_newBoolArray(l_size)
+        l_queue := PriorityQueue__new_0__h()
+        jm_add_1__hO__cPriorityQueue(l_queue, GDPathMotion_Node__new_2__hII(l_start, 0))
+        jbrk_N103114 := FALSE
+        LOOP
+            IF ~((~jm_isEmpty_0__h__cPriorityQueue(l_queue))) THEN EXIT END
+            LOOP
+            l_id := jgetf_id__cGDPathMotion_Node(jm_remove_0__h__cPriorityQueue(l_queue))
+            IF l_visited.a[l_id] THEN
+                EXIT
+            END
+            l_visited.a[l_id] := TRUE
+            IF (l_id = l_end) THEN
+                jbrk_N103114 := TRUE; EXIT
+            END
+            l_x_j2 := jr_irem(l_id, l_cols)
+            l_y_j2 := jr_idiv(l_id, l_cols)
+            l_dy_j1 := (-1)
+            WHILE (l_dy_j1 <= 1) DO
+                l_dx_j1 := (-1)
+            LOOP
+                    IF ~((l_dx_j1 <= 1)) THEN EXIT END
+                    LOOP
+                    IF (((((((~l_diagonal) & ((l_dx_j1 * l_dy_j1) # 0))) OR ((l_x_j2 + l_dx_j1) < 0)) OR ((l_x_j2 + l_dx_j1) >= l_cols)) OR ((l_y_j2 + l_dy_j1) < 0)) OR ((l_y_j2 + l_dy_j1) >= l_rows)) THEN
+                        EXIT
+                    END
+                    l_next := ((l_id + l_dx_j1) + (l_dy_j1 * l_cols))
+                    IF l_visited.a[l_next] THEN
+                        EXIT
+                    END
+                    l_px := ((l_offsetX + ((((l_x_j2 + l_dx_j1) + l_left)) * l_width)) + jr_idiv(l_width, 2))
+                    l_py := ((l_offsetY + ((((l_y_j2 + l_dy_j1) + l_top)) * l_height)) + jr_idiv(l_height, 2))
+                    l_cost := GDPathMotion__u_cellCost_6__hADIIIII(this, l_costs, l_next, l_px, l_py, l_borderX, l_borderY)
+                    IF ((l_cost < jr_d(0.0D0)) OR ((((l_dx_j1 * l_dy_j1) # 0) & (((GDPathMotion__u_cellCost_6__hADIIIII(this, l_costs, (l_next - l_dx_j1), (l_px - (l_dx_j1 * l_width)), l_py, l_borderX, l_borderY) < jr_d(0.0D0)) OR (GDPathMotion__u_cellCost_6__hADIIIII(this, l_costs, (l_next - (l_dy_j1 * l_cols)), l_px, (l_py - (l_dy_j1 * l_height)), l_borderX, l_borderY) < jr_d(0.0D0))))))) THEN
+                        EXIT
+                    END
+                    l_d := (l_distances.a[l_id] + (Math__s_hypot_2__hII((l_dx_j1 * l_width), (l_dy_j1 * l_height)) * l_cost))
+                    IF ((l_distances.a[l_next] # jr_d(0.0D0)) & (l_distances.a[l_next] <= l_d)) THEN
+                        EXIT
+                    END
+                    l_distances.a[l_next] := l_d
+                    l_parent.a[l_next] := l_id
+                    jm_add_1__hO__cPriorityQueue(l_queue, GDPathMotion_Node__new_2__hID(l_next, (l_d + Math__s_hypot_2__hII((((((l_tx_j1 - l_x_j2) - l_dx_j1) - l_left)) * l_width), (((((l_ty_j1 - l_y_j2) - l_dy_j1) - l_top)) * l_height)))))
+                        EXIT
+                    END
+                l_dx_j1 := l_dx_j1 + 1
+                END
+                l_dy_j1 := l_dy_j1 + 1
+            END
+                EXIT
+            END
+            IF jbrk_N103114 THEN EXIT END
+        END
+        IF (~l_visited.a[l_end]) THEN
+            RETURN
+        END
+        jm_add_1__hAI__cArrayList(jgetf_points__cRoute(l_route), jr_putInt(jr_putInt(jr_newIntArray(2), 0, jgetf_targetX__cRoute(l_route)), 1, jgetf_targetY__cRoute(l_route)))
+        IF (l_end # l_start) THEN
+            l_v := l_parent.a[l_end]
+            WHILE (l_v # l_start) DO
+                jm_add_1__hAI__cArrayList(jgetf_points__cRoute(l_route), jr_putInt(jr_putInt(jr_newIntArray(2), 0, (((l_offsetX + (((jr_irem(l_v, l_cols) + l_left)) * l_width)) + jr_idiv(l_width, 2)) - l_halfWidth)), 1, (((l_offsetY + (((jr_idiv(l_v, l_cols) + l_top)) * l_height)) + jr_idiv(l_height, 2)) - l_halfHeight)))
+                l_v := l_parent.a[l_v]
+            END
+        END
+        Collections__s_reverse_1__hO(jgetf_points__cRoute(l_route))
+END m_plan_8__pOOIIZIII_rV;
+(*jparams GDPathMotion__m_findRoute_5__pIIIIO_rV _,_,_,_,ArrayList*)
+PROCEDURE (this: GDPathMotion) m_findRoute_5__pIIIIO_rV*(l_x_j2: INT32; l_y_j2: INT32; l_tx_j1: INT32; l_ty_j1: INT32; l_points: Object);
+  VAR
+    l_path: JFloatArray
+    l_i: INT32
+BEGIN
+        IF ((~GDPathMotion__u_traversable_2__hII(this, l_x_j2, l_y_j2)) OR (~GDPathMotion__u_traversable_2__hII(this, l_tx_j1, l_ty_j1))) THEN
+            RETURN
+        END
+        l_path := jm_findPath_4__hUUUU__cNavigation(this.f_provider, (Math__s_floorDiv_2__hII((l_x_j2 - this.f_originX), this.f_cellWidth) + 0.5S0), (Math__s_floorDiv_2__hII((l_y_j2 - this.f_originY), this.f_cellHeight) + 0.5S0), (Math__s_floorDiv_2__hII((l_tx_j1 - this.f_originX), this.f_cellWidth) + 0.5S0), (Math__s_floorDiv_2__hII((l_ty_j1 - this.f_originY), this.f_cellHeight) + 0.5S0))
+        IF (jr_alen(l_path) = 0) THEN
+            RETURN
+        END
+        l_i := 3
+        WHILE (l_i < (jr_alen(l_path) - 3)) DO
+            jm_add_1__hAI__cArrayList(l_points, jr_putInt(jr_putInt(jr_newIntArray(2), 0, (this.f_originX + Math__s_round_1__hF((l_path.a[l_i] * jr_d2f(jr_d(jr_d2f(this.f_cellWidth))))))), 1, (this.f_originY + Math__s_round_1__hF((l_path.a[(l_i + 1)] * jr_d2f(jr_d(jr_d2f(this.f_cellHeight))))))))
+            l_i := (l_i + 3)
+        END
+        jm_add_1__hAI__cArrayList(l_points, jr_putInt(jr_putInt(jr_newIntArray(2), 0, l_tx_j1), 1, l_ty_j1))
+END m_findRoute_5__pIIIIO_rV;
+(*jparams GDPathMotion__m_step_13__pOJIIZDDZDDIII_rV GDGameLayer,_,_,_,_,_,_,_,_,_,_,_,_*)
+PROCEDURE (this: GDPathMotion) m_step_13__pOJIIZDDZDDIII_rV*(l_layer: Object; l_milliseconds: INT64; l_cellWidth: INT32; l_cellHeight: INT32; l_diagonal: BOOLEAN; l_speed: LONGREAL; l_acceleration: LONGREAL; l_rotate: BOOLEAN; l_rotationSpeed: LONGREAL; l_offset: LONGREAL; l_border: INT32; l_offsetX: INT32; l_offsetY: INT32);
+  VAR
+    l_route: Object
+    l_obj: Object
+    l_seconds: LONGREAL
+    l_limitSpeed: LONGREAL
+    l_remaining: LONGREAL
+    l_point: JIntArray
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+    l_distance: LONGREAL
+    l_turn: LONGREAL
+    l_limit: LONGREAL
+  PROCEDURE jif_N106922(): INT32;
+  BEGIN
+    IF l_diagonal THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N106922;
+  PROCEDURE jif_N107376(): LONGREAL;
+  BEGIN
+    IF (l_acceleration > jr_d(0.0D0)) THEN RETURN Math__s_min_2__hDD(l_limitSpeed, (jgetf_speed__cRoute(l_route) + (l_acceleration * l_seconds))) ELSE RETURN l_limitSpeed END
+  END jif_N107376;
+BEGIN
+        l_route := jm_get_1__hO__cWeakHashMap(this.f_routes, l_layer)
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_grids, l_layer)) THEN
+            jm_put_2__hOAI__cWeakHashMap(this.f_grids, l_layer, jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_newIntArray(6), 0, Math__s_max_2__hII(1, l_cellWidth)), 1, Math__s_max_2__hII(1, l_cellHeight)), 2, jif_N106922()), 3, l_border), 4, l_offsetX), 5, l_offsetY))
+        END
+        IF ((l_route = NIL) OR (l_milliseconds <= 0)) THEN
+            RETURN
+        END
+        l_obj := jgetf_gdObject__cGDGameLayer(l_layer)
+        IF jgetf_pending__cRoute(l_route) THEN
+            GDPathMotion__u_plan_8__hOOIIZIII(this, l_route, l_layer, Math__s_max_2__hII(1, l_cellWidth), Math__s_max_2__hII(1, l_cellHeight), l_diagonal, l_border, l_offsetX, l_offsetY)
+        END
+        l_seconds := (jr_d(jr_d(l_milliseconds)) * 0.001D0)
+        l_limitSpeed := jm_doubleValue_0__h__cNumber(jm_getOrDefault_2__hOD__cWeakHashMap(this.f_speedLimits, l_layer, l_speed))
+        jgetf_speed__cRoute(l_route) := jif_N107376()
+        l_remaining := (jgetf_speed__cRoute(l_route) * l_seconds)
+        LOOP
+            IF ~(((jgetf_next__cRoute(l_route) < jm_size_0__h__cArrayList(jgetf_points__cRoute(l_route))) & (l_remaining > jr_d(0.0D0)))) THEN EXIT END
+            l_point := jr_toIntArray(jm_get_1__hI__cArrayList(jgetf_points__cRoute(l_route), jgetf_next__cRoute(l_route)))
+            l_dx := (jr_d(l_point.a[0]) - jgetf_x__cRoute(l_route))
+            l_dy := (jr_d(l_point.a[1]) - jgetf_y__cRoute(l_route))
+            l_distance := Math__s_hypot_2__hDD(l_dx, l_dy)
+            IF (l_distance > jr_d(0.0D0)) THEN
+                jgetf_heading__cRoute(l_route) := Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD(l_dy, l_dx))
+            END
+            IF (l_rotate & (l_distance > jr_d(0.0D0))) THEN
+                l_turn := Math__s_IEEEremainder_2__hDI(((jgetf_heading__cRoute(l_route) + l_offset) - jgetf_angle__cRoute(l_route)), 360)
+                l_limit := (l_rotationSpeed * l_seconds)
+                jgetf_angle__cRoute(l_route) := (jgetf_angle__cRoute(l_route) + Math__s_max_2__hDD((-l_limit), Math__s_min_2__hDD(l_turn, l_limit)))
+                jm_setAngle_2__hIO__cGDObject(l_obj, jr_i16(jr_l2i(Math__s_round_1__hD(jgetf_angle__cRoute(l_route)))), l_layer)
+            END
+            IF (l_distance <= l_remaining) THEN
+                jgetf_x__cRoute(l_route) := l_point.a[0]
+                jgetf_y__cRoute(l_route) := l_point.a[1]
+                l_remaining := (l_remaining - l_distance)
+                jgetf_next__cRoute(l_route) := jgetf_next__cRoute(l_route) + 1
+            ELSE
+                jgetf_x__cRoute(l_route) := (jgetf_x__cRoute(l_route) + ((l_dx * l_remaining) / l_distance))
+                jgetf_y__cRoute(l_route) := (jgetf_y__cRoute(l_route) + ((l_dy * l_remaining) / l_distance))
+                EXIT
+            END
+        END
+        IF (~jm_isEmpty_0__h__cArrayList(jgetf_points__cRoute(l_route))) THEN
+            jm_setX_1__hI__cGDObject(l_obj, jr_l2i(Math__s_round_1__hD(jgetf_x__cRoute(l_route))))
+            jm_setY_1__hI__cGDObject(l_obj, jr_l2i(Math__s_round_1__hD(jgetf_y__cRoute(l_route))))
+            jm_updatePosition_0__h__cGDGameLayer(l_layer)
+        END
+        IF (jgetf_next__cRoute(l_route) >= jm_size_0__h__cArrayList(jgetf_points__cRoute(l_route))) THEN
+            jm_remove_1__hO__cWeakHashMap(this.f_routes, l_layer)
+        END
+END m_step_13__pOJIIZDDZDDIII_rV;
+
+(*jinterface Navigation*)
+(*jouter Navigation GDPathMotion static*)
+(*jabstract Navigation m_findPath_4__pFFFF_rAF*)
+VAR
+  Navigation__sinit: BOOLEAN
+PROCEDURE Navigation__clinit*();
+BEGIN
+    IF Navigation__sinit THEN RETURN END
+    Navigation__sinit := TRUE
+END Navigation__clinit;
+
+(*jinterface NavigationFactory*)
+(*jouter NavigationFactory GDPathMotion static*)
+(*jabstract NavigationFactory m_bake_3__pTII_rO*)
+VAR
+  NavigationFactory__sinit: BOOLEAN
+PROCEDURE NavigationFactory__clinit*();
+BEGIN
+    IF NavigationFactory__sinit THEN RETURN END
+    NavigationFactory__sinit := TRUE
+END NavigationFactory__clinit;
+
+(*jclass GDPathMotion_Obstacle extends Object*)
+(*jouter GDPathMotion_Obstacle GDPathMotion static*)
+TYPE
+  GDPathMotion_Obstacle* = POINTER TO RECORD (Object)
+    f_objects*: Object
+    f_cost*: LONGREAL
+  END
+VAR
+  GDPathMotion_Obstacle__sinit: BOOLEAN
+PROCEDURE GDPathMotion_Obstacle__clinit*();
+BEGIN
+    IF GDPathMotion_Obstacle__sinit THEN RETURN END
+    GDPathMotion_Obstacle__sinit := TRUE
+    Object__clinit()
+END GDPathMotion_Obstacle__clinit;
+PROCEDURE GDPathMotion_Obstacle__initFields*(this: GDPathMotion_Obstacle);
+BEGIN
+END GDPathMotion_Obstacle__initFields;
+PROCEDURE GDPathMotion_Obstacle__init_2__pOD*(this: GDPathMotion_Obstacle; l_objects: Object; l_cost: LONGREAL);
+BEGIN
+    Object__init_0__h(this)
+    GDPathMotion_Obstacle__initFields(this)
+            this.f_objects := l_objects
+            this.f_cost := l_cost
+END GDPathMotion_Obstacle__init_2__pOD;
+PROCEDURE GDPathMotion_Obstacle__new_2__pOD*(l_objects: Object; l_cost: LONGREAL): Object;
+  VAR this: GDPathMotion_Obstacle
+BEGIN
+    GDPathMotion_Obstacle__clinit()
+    NEW(this)
+    GDPathMotion_Obstacle__init_2__pOD(this, l_objects, l_cost)
+    RETURN this
+END GDPathMotion_Obstacle__new_2__pOD;
+
+(*jclass GDPathMotion_Node extends Object implements Comparable*)
+(*jouter GDPathMotion_Node GDPathMotion static*)
+TYPE
+  GDPathMotion_Node* = POINTER TO RECORD (Object)
+    f_id*: INT32
+    f_score*: LONGREAL
+  END
+VAR
+  GDPathMotion_Node__sinit: BOOLEAN
+PROCEDURE GDPathMotion_Node__clinit*();
+BEGIN
+    IF GDPathMotion_Node__sinit THEN RETURN END
+    GDPathMotion_Node__sinit := TRUE
+    Object__clinit()
+END GDPathMotion_Node__clinit;
+PROCEDURE GDPathMotion_Node__initFields*(this: GDPathMotion_Node);
+BEGIN
+END GDPathMotion_Node__initFields;
+PROCEDURE GDPathMotion_Node__init_2__pID*(this: GDPathMotion_Node; l_id: INT32; l_score: LONGREAL);
+BEGIN
+    Object__init_0__h(this)
+    GDPathMotion_Node__initFields(this)
+            this.f_id := l_id
+            this.f_score := l_score
+END GDPathMotion_Node__init_2__pID;
+PROCEDURE GDPathMotion_Node__new_2__pID*(l_id: INT32; l_score: LONGREAL): Object;
+  VAR this: GDPathMotion_Node
+BEGIN
+    GDPathMotion_Node__clinit()
+    NEW(this)
+    GDPathMotion_Node__init_2__pID(this, l_id, l_score)
+    RETURN this
+END GDPathMotion_Node__new_2__pID;
+(*jparams GDPathMotion_Node__m_compareTo_1__pO_rI GDPathMotion_Node*)
+PROCEDURE (this: GDPathMotion_Node) m_compareTo_1__pO_rI*(l_other: Object): INT32;
+BEGIN
+            RETURN Double__s_compare_2__hDD(this.f_score, jgetf_score__cGDPathMotion_Node(l_other))
+    RETURN 0
+END m_compareTo_1__pO_rI;
+
+(*jclass Route extends Object*)
+(*jouter Route GDPathMotion static*)
+TYPE
+  Route* = POINTER TO RECORD (Object)
+    f_points*: Object
+    f_x*: LONGREAL
+    f_y*: LONGREAL
+    f_speed*: LONGREAL
+    f_angle*: LONGREAL
+    f_heading*: LONGREAL
+    f_targetX*: INT32
+    f_targetY*: INT32
+    f_next*: INT32
+    f_pending*: BOOLEAN
+    f_failedRefresh*: BOOLEAN
+  END
+VAR
+  Route__sinit: BOOLEAN
+PROCEDURE Route__clinit*();
+BEGIN
+    IF Route__sinit THEN RETURN END
+    Route__sinit := TRUE
+    Object__clinit()
+END Route__clinit;
+PROCEDURE Route__initFields*(this: Route);
+BEGIN
+    this.f_points := ArrayList__new_0__h()
+    this.f_pending := TRUE
+END Route__initFields;
+PROCEDURE Route__init_3__pOII*(this: Route; l_anyType: Object; l_x_j2: INT32; l_y_j2: INT32);
+BEGIN
+    Object__init_0__h(this)
+    Route__initFields(this)
+            this.f_x := jr_d(jm_X_0__h__cGDObject(l_anyType))
+            this.f_y := jr_d(jm_Y_0__h__cGDObject(l_anyType))
+            this.f_angle := jr_d(jm_Angle_0__h__cGDObject(l_anyType))
+            this.f_targetX := l_x_j2
+            this.f_targetY := l_y_j2
+END Route__init_3__pOII;
+PROCEDURE Route__new_3__pOII*(l_anyType: Object; l_x_j2: INT32; l_y_j2: INT32): Object;
+  VAR this: Route
+BEGIN
+    Route__clinit()
+    NEW(this)
+    Route__init_3__pOII(this, l_anyType, l_x_j2, l_y_j2)
+    RETURN this
+END Route__new_3__pOII;
+
+(*jclass GDPathMotion_1 extends Navigation*)
+(*jouter GDPathMotion_1 GDPathMotion inner*)
+TYPE
+  GDPathMotion_1* = POINTER TO RECORD (Navigation)
+    f_jouter_GDPathMotion_1*: Object
+  END
+VAR
+  GDPathMotion_1__sinit: BOOLEAN
+PROCEDURE GDPathMotion_1__clinit*(); BEGIN END GDPathMotion_1__clinit;
+PROCEDURE GDPathMotion_1__initFields*(this: GDPathMotion_1);
+BEGIN
+END GDPathMotion_1__initFields;
+PROCEDURE GDPathMotion_1__anew*(l_jouter: Object): Object;
+  VAR this: GDPathMotion_1
+BEGIN
+    NEW(this)
+    this.f_jouter_GDPathMotion_1 := l_jouter
+    Navigation__init_0__h(this)
+    GDPathMotion_1__initFields(this)
+    RETURN this
+END GDPathMotion_1__anew;
+PROCEDURE (this: GDPathMotion_1) m_findPath_4__pFFFF_rAF*(l_x_j1: REAL; l_y_j1: REAL; l_tx: REAL; l_ty: REAL): JFloatArray;
+BEGIN
+            RETURN jr_newFloatArray(0)
+    RETURN NIL
+END m_findPath_4__pFFFF_rAF;
+
+(*jclass GDPathMotion_2 extends NavigationFactory*)
+(*jouter GDPathMotion_2 GDPathMotion inner*)
+TYPE
+  GDPathMotion_2* = POINTER TO RECORD (NavigationFactory)
+    f_jouter_GDPathMotion_2*: Object
+  END
+VAR
+  GDPathMotion_2__sinit: BOOLEAN
+PROCEDURE GDPathMotion_2__clinit*(); BEGIN END GDPathMotion_2__clinit;
+PROCEDURE GDPathMotion_2__initFields*(this: GDPathMotion_2);
+BEGIN
+END GDPathMotion_2__initFields;
+PROCEDURE GDPathMotion_2__anew*(l_jouter: Object): Object;
+  VAR this: GDPathMotion_2
+BEGIN
+    NEW(this)
+    this.f_jouter_GDPathMotion_2 := l_jouter
+    NavigationFactory__init_0__h(this)
+    GDPathMotion_2__initFields(this)
+    RETURN this
+END GDPathMotion_2__anew;
+(*jparams GDPathMotion_2__m_bake_3__pTII_rO String,_,_*)
+PROCEDURE (this: GDPathMotion_2) m_bake_3__pTII_rO*(l_cells: Object; l_columns: INT32; l_rows: INT32): Object;
+BEGIN
+            RETURN GDPathMotion__sget_GRID()
+    RETURN NIL
+END m_bake_3__pTII_rO;
+

@@ -1,0 +1,47 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDSoftJoystickAnimationBehaviorBaseFactory extends GDAnimationBehaviorBaseFactory*)
+TYPE
+  GDSoftJoystickAnimationBehaviorBaseFactory* = POINTER TO RECORD (GDAnimationBehaviorBaseFactory)
+  END
+VAR
+  GDSoftJoystickAnimationBehaviorBaseFactory__sinit: BOOLEAN
+  GDSoftJoystickAnimationBehaviorBaseFactory__sv_instance*: Object
+PROCEDURE GDSoftJoystickAnimationBehaviorBaseFactory__sget_instance*(): Object; BEGIN GDSoftJoystickAnimationBehaviorBaseFactory__clinit(); RETURN GDSoftJoystickAnimationBehaviorBaseFactory__sv_instance END GDSoftJoystickAnimationBehaviorBaseFactory__sget_instance;
+PROCEDURE GDSoftJoystickAnimationBehaviorBaseFactory__sset_instance*(v: Object): Object; BEGIN GDSoftJoystickAnimationBehaviorBaseFactory__clinit(); GDSoftJoystickAnimationBehaviorBaseFactory__sv_instance := v; RETURN v END GDSoftJoystickAnimationBehaviorBaseFactory__sset_instance;
+PROCEDURE GDSoftJoystickAnimationBehaviorBaseFactory__clinit*();
+BEGIN
+    IF GDSoftJoystickAnimationBehaviorBaseFactory__sinit THEN RETURN END
+    GDSoftJoystickAnimationBehaviorBaseFactory__sinit := TRUE
+    GDAnimationBehaviorBaseFactory__clinit()
+    GDSoftJoystickAnimationBehaviorBaseFactory__sv_instance := GDSoftJoystickAnimationBehaviorBaseFactory__new_0__h()
+END GDSoftJoystickAnimationBehaviorBaseFactory__clinit;
+PROCEDURE GDSoftJoystickAnimationBehaviorBaseFactory__initFields*(this: GDSoftJoystickAnimationBehaviorBaseFactory);
+BEGIN
+END GDSoftJoystickAnimationBehaviorBaseFactory__initFields;
+PROCEDURE GDSoftJoystickAnimationBehaviorBaseFactory__init_0__p*(this: GDSoftJoystickAnimationBehaviorBaseFactory);
+BEGIN
+    GDAnimationBehaviorBaseFactory__init_0__h(this)
+    GDSoftJoystickAnimationBehaviorBaseFactory__initFields(this)
+END GDSoftJoystickAnimationBehaviorBaseFactory__init_0__p;
+PROCEDURE GDSoftJoystickAnimationBehaviorBaseFactory__new_0__p*(): Object;
+  VAR this: GDSoftJoystickAnimationBehaviorBaseFactory
+BEGIN
+    GDSoftJoystickAnimationBehaviorBaseFactory__clinit()
+    NEW(this)
+    GDSoftJoystickAnimationBehaviorBaseFactory__init_0__p(this)
+    RETURN this
+END GDSoftJoystickAnimationBehaviorBaseFactory__new_0__p;
+PROCEDURE GDSoftJoystickAnimationBehaviorBaseFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDSoftJoystickAnimationBehaviorBaseFactory__clinit()
+        RETURN GDSoftJoystickAnimationBehaviorBaseFactory__sget_instance()
+    RETURN NIL
+END GDSoftJoystickAnimationBehaviorBaseFactory__s_getInstance_0__p;
+PROCEDURE (this: GDSoftJoystickAnimationBehaviorBaseFactory) m_create_0__p_rO*(): Object;
+BEGIN
+        RETURN GDSoftJoystickAnimationBehavior__new_0__h()
+    RETURN NIL
+END m_create_0__p_rO;
+

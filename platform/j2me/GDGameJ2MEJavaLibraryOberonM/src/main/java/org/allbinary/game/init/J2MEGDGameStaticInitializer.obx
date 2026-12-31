@@ -1,0 +1,57 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.init*)
+
+(*jclass J2MEGDGameStaticInitializer extends GDGameStaticInitializer*)
+TYPE
+  J2MEGDGameStaticInitializer* = POINTER TO RECORD (GDGameStaticInitializer)
+    f_platformGameInitialized*: BOOLEAN
+  END
+VAR
+  J2MEGDGameStaticInitializer__sinit: BOOLEAN
+PROCEDURE J2MEGDGameStaticInitializer__clinit*();
+BEGIN
+    IF J2MEGDGameStaticInitializer__sinit THEN RETURN END
+    J2MEGDGameStaticInitializer__sinit := TRUE
+    GDGameStaticInitializer__clinit()
+END J2MEGDGameStaticInitializer__clinit;
+PROCEDURE J2MEGDGameStaticInitializer__initFields*(this: J2MEGDGameStaticInitializer);
+BEGIN
+END J2MEGDGameStaticInitializer__initFields;
+PROCEDURE J2MEGDGameStaticInitializer__init_2__pAOI*(this: J2MEGDGameStaticInitializer; l_resourceInitializationArray: JObjArray; l_portion: INT32);
+BEGIN
+        GDGameStaticInitializer__init_2__hAOI(this, l_resourceInitializationArray, l_portion)
+        J2MEGDGameStaticInitializer__initFields(this)
+END J2MEGDGameStaticInitializer__init_2__pAOI;
+PROCEDURE J2MEGDGameStaticInitializer__new_2__pAOI*(l_resourceInitializationArray: JObjArray; l_portion: INT32): Object;
+  VAR this: J2MEGDGameStaticInitializer
+BEGIN
+    J2MEGDGameStaticInitializer__clinit()
+    NEW(this)
+    J2MEGDGameStaticInitializer__init_2__pAOI(this, l_resourceInitializationArray, l_portion)
+    RETURN this
+END J2MEGDGameStaticInitializer__new_2__pAOI;
+PROCEDURE (this: J2MEGDGameStaticInitializer) m_initKey_1__pI_rV*(l_portion: INT32);
+BEGIN
+        J2MEGDGameStaticInitializer__super_initKey_1__hI(this, l_portion)
+END m_initKey_1__pI_rV;
+(*jparams J2MEGDGameStaticInitializer__m_init_3__pOOI_rV AbeClientInformationInterface,CommandListener,_*)
+PROCEDURE (this: J2MEGDGameStaticInitializer) m_init_3__pOOI_rV*(l_abeClientInformation: Object; l_commandListener: Object; l_level: INT32);
+BEGIN
+        J2MEGDGameStaticInitializer__super_init_3__hOOI(this, l_abeClientInformation, l_commandListener, l_level)
+        IF J2MEGDGameStaticInitializer__u_isPlatformGameInitialized_0__h(this) THEN
+            RETURN
+        END
+        J2MEGDGameStaticInitializer__u_setPlatformGameInitialized_1__hZ(this, TRUE)
+        jm_addNormalPortion_2__hIT__cProgressCanvas(ProgressCanvasFactory__s_getInstance_0__h(), 50, jr_str("Game Options"))
+        jm_init_0__h__cGDGameGameFeatures(GDGameGameFeatures__new_0__h())
+END m_init_3__pOOI_rV;
+PROCEDURE (this: J2MEGDGameStaticInitializer) m_setPlatformGameInitialized_1__pZ_rV*(l_platformGameInitialized: BOOLEAN);
+BEGIN
+        this.f_platformGameInitialized := l_platformGameInitialized
+END m_setPlatformGameInitialized_1__pZ_rV;
+PROCEDURE (this: J2MEGDGameStaticInitializer) m_isPlatformGameInitialized_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_platformGameInitialized
+    RETURN FALSE
+END m_isPlatformGameInitialized_0__p_rZ;
+

@@ -57,6 +57,35 @@ pub struct GDGameInputProcessor {
     pub removalKeyEventList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>,
     pub playerGameInput: Option<Rc<RefCell<dyn crate::org::allbinary::game::input::PlayerGameInput::PlayerGameInputDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDGameInputProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for GDGameInputProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameInputStrings, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.currentLetters, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.digitEvents, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.physicalSpace, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.physicalControl, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameKeyEventList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.removalGameKeyEventList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.keyEventList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.removalKeyEventList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.playerGameInput, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameInputStrings);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.currentLetters);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.digitEvents);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.physicalSpace);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.physicalControl);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameKeyEventList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.removalGameKeyEventList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.keyEventList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.removalKeyEventList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.playerGameInput);
+    }
+}
 
 pub static GDGameInputProcessor_LETTER_SCENES: crate::JavaStatic<Option<Rc<RefCell<WeakHashMap<Option<Rc<RefCell<dyn crate::org::allbinary::game::canvas::GDSceneGlobals::GDSceneGlobalsDyn>>>, Option<Rc<RefCell<ConcurrentLinkedQueue<Option<i32>>>>>>>>>> = crate::JavaStatic::new(|| WeakHashMap::new());
 pub static GDGameInputProcessor_NO_LETTERS: crate::JavaStatic<Option<Rc<RefCell<ConcurrentLinkedQueue<Option<i32>>>>>> = crate::JavaStatic::new(|| ConcurrentLinkedQueue::new());
@@ -97,7 +126,7 @@ impl GDGameInputProcessor {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct();
         this
     }
@@ -351,6 +380,15 @@ pub struct PhysicalKey {
     pub bound: bool,
     pub held: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of PhysicalKey
+impl crate::java::lang::JavaCycles::JavaTrace for PhysicalKey {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.edges, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.edges);
+    }
+}
 
 
 impl PhysicalKey {
@@ -373,7 +411,7 @@ impl PhysicalKey {
         }
 
         pub fn new(mut code: i32) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(code))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(code))))
         }
         
 

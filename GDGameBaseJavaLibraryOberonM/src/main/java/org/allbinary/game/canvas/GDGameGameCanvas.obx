@@ -1,0 +1,288 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDGameGameCanvas extends AllBinaryGameCanvas*)
+TYPE
+  GDGameGameCanvas* = POINTER TO RECORD (AllBinaryGameCanvas)
+    f_WAIT*: INT32
+    f_portion*: INT32
+    f_abeClientInformation*: Object
+    f_gamePerformanceInitUpdatePaintable*: Object
+    f_gyroOrientationSensor*: Object
+    f_accelerometerOrientationSensor*: Object
+    f_playerTimeDelayHelper*: Object
+    f_primaryPlayerQueue*: Object
+    f_secondaryPlayerQueue*: Object
+    f_features*: Object
+    f_soundGameFeature*: Object
+  END
+VAR
+  GDGameGameCanvas__sinit: BOOLEAN
+PROCEDURE GDGameGameCanvas__clinit*();
+BEGIN
+    IF GDGameGameCanvas__sinit THEN RETURN END
+    GDGameGameCanvas__sinit := TRUE
+    AllBinaryGameCanvas__clinit()
+END GDGameGameCanvas__clinit;
+PROCEDURE GDGameGameCanvas__initFields*(this: GDGameGameCanvas);
+BEGIN
+    this.f_WAIT := jm_getDelay_0__h__cGameSpeed(GameSpeed__s_getInstance_0__h())
+    this.f_portion := 4
+    this.f_gamePerformanceInitUpdatePaintable := GamePerformanceInitUpdatePaintable__new_0__h()
+    this.f_gyroOrientationSensor := GyroSensorFactory__s_getInstance_0__h()
+    this.f_accelerometerOrientationSensor := AccelerometerSensorFactory__s_getInstance_0__h()
+    this.f_playerTimeDelayHelper := TimeDelayHelper__new_1__hI(2000)
+    this.f_primaryPlayerQueue := PrimaryPlayerQueueFactory__s_getInstance_0__h()
+    this.f_secondaryPlayerQueue := SecondaryPlayerQueueFactory__s_getInstance_0__h()
+    this.f_features := Features__s_getInstance_0__h()
+    this.f_soundGameFeature := jgetf_SOUND__cGameFeatureFactory(GameFeatureFactory__s_getInstance_0__h())
+END GDGameGameCanvas__initFields;
+PROCEDURE GDGameGameCanvas__init_3__pOOO*(this: GDGameGameCanvas; l_abeClientInformation: Object; l_commandListener: Object; l_allBinaryGameLayerManager: Object);
+BEGIN
+        AllBinaryGameCanvas__init_5__hOOOOZ(this, l_commandListener, l_allBinaryGameLayerManager, BasicHighScoresFactory__new_2__hOO(l_abeClientInformation, GDGameSoftwareInfo__s_getInstance_0__h()), GDGameStaticInitializerFactory__new_0__h(), FALSE)
+        GDGameGameCanvas__initFields(this)
+        this.f_abeClientInformation := l_abeClientInformation
+END GDGameGameCanvas__init_3__pOOO;
+PROCEDURE GDGameGameCanvas__new_3__pOOO*(l_abeClientInformation: Object; l_commandListener: Object; l_allBinaryGameLayerManager: Object): Object;
+  VAR this: GDGameGameCanvas
+BEGIN
+    GDGameGameCanvas__clinit()
+    NEW(this)
+    GDGameGameCanvas__init_3__pOOO(this, l_abeClientInformation, l_commandListener, l_allBinaryGameLayerManager)
+    RETURN this
+END GDGameGameCanvas__new_3__pOOO;
+PROCEDURE (this: GDGameGameCanvas) m_initSpecialPaint_0__p_rV*();
+BEGIN
+        GDGameGameCanvas__super_initSpecialPaint_0__h(this)
+        (* local class GDStartIntermissionPaintable *)
+        GDGameGameCanvas__u_setStartIntermissionPaintable_1__hO(this, GDStartIntermissionPaintable__new_1__hO(this))
+END m_initSpecialPaint_0__p_rV;
+PROCEDURE (this: GDGameGameCanvas) m_mediaInit_0__p_rV*();
+BEGIN
+        jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jgetf_START__cCommonStrings(this.f_commonStrings), this, jr_str("mediaInit"))
+        AllBinaryMediaManager__s_init_1__hO(GDGameSoundsFactory__s_getInstance_0__h())
+END m_mediaInit_0__p_rV;
+PROCEDURE (this: GDGameGameCanvas) m_updateTouch_0__p_rV*();
+  VAR
+    l_gameInfo: Object
+    l_nextTouchInputFactory: Object
+BEGIN
+        l_gameInfo := jm_getGameInfo_0__h__cAllBinaryGameLayerManager(this.f_gameLayerManager)
+        IF (jm_getGameType_0__h__cGameInfo(l_gameInfo) # jgetf_BOT__cGameTypeFactory(GameTypeFactory__s_getInstance_0__h())) THEN
+            l_nextTouchInputFactory := GDGameTouchButtonsBuilder__s_getInstance_1__hO(GDGameGameCanvas__u_getSensorGameUpdateProcessor_0__h(this))
+            IF jm_isFeature_1__hO__cFeatures(Features__s_getInstance_0__h(), jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS__cTouchFeatureFactory(TouchFeatureFactory__s_getInstance_0__h())) THEN
+                IF ((jm_getCurrentLevel_0__h__cGameInfo(l_gameInfo) - GDGameGameCanvas__u_getStartLevel_0__h(this)) >= 1) THEN
+                    l_nextTouchInputFactory := GDGameNeededTouchButtonsBuilder__s_getInstance_1__hO(GDGameGameCanvas__u_getSensorGameUpdateProcessor_0__h(this))
+                END
+            END
+            GDGameGameCanvas__u_updateCurrentTouchInputFactory_1__hO(this, l_nextTouchInputFactory)
+        END
+END m_updateTouch_0__p_rV;
+(*jparams GDGameGameCanvas__m_initConfigurable_1__pO_rV AbeClientInformationInterface*)
+PROCEDURE (this: GDGameGameCanvas) m_initConfigurable_1__pO_rV*(l_abeClientInformation: Object);
+  VAR
+    l_progressCanvas: Object
+    l_e: Object
+    jres_N88419: JAny
+    jexc_N88419: Object
+    jtbrk_N88419: BOOLEAN
+    jtcont_N88419: BOOLEAN
+    jret: BOOLEAN
+  PROCEDURE jtry_N88419();
+  BEGIN
+            l_progressCanvas := ProgressCanvasFactory__s_getInstance_0__h()
+            IF jm_isChanged_0__h__cChangedGameFeatureListener(ChangedGameFeatureListener__s_getInstance_0__h()) THEN
+                GDGameGameCanvas__super_initConfigurable_1__hO(this, l_abeClientInformation)
+                jm_addNormalPortion_2__hIT__cProgressCanvas(l_progressCanvas, this.f_portion, jr_str("Group Manager"))
+                jm_init_1__hI__cGroupLayerManagerListener(GroupLayerManagerListener__s_getInstance_0__h(), 3)
+                AllBinaryVibration__s_init_0__h()
+                jm_setChanged_1__hZ__cChangedGameFeatureListener(ChangedGameFeatureListener__s_getInstance_0__h(), FALSE)
+                IF (~GDGameGameCanvas__u_isRunning_0__h(this)) THEN
+                    jret := TRUE; RETURN
+                END
+            ELSE
+                jm_addNormalPortion_2__hIT__cProgressCanvas(l_progressCanvas, 4, jr_str("Skipping Configurable"))
+            END
+  END jtry_N88419;
+BEGIN
+        jtbrk_N88419 := FALSE; jtcont_N88419 := FALSE; jres_N88419 := NIL
+        PCALL(jres_N88419, jtry_N88419)
+        IF jres_N88419 # NIL THEN
+            jexc_N88419 := jr_excObj(jres_N88419)
+            IF jisa_Exception(jexc_N88419) THEN
+                l_e := jexc_N88419
+            jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jgetf_EXCEPTION__cCommonStrings(this.f_commonStrings), this, jr_str("initConfigurable"), l_e)
+            ELSE
+                RAISE(jres_N88419)
+            END
+        END
+        IF jret THEN RETURN END
+END m_initConfigurable_1__pO_rV;
+PROCEDURE (this: GDGameGameCanvas) m_threadInit_0__p_rV*();
+  VAR
+    l_portion: INT32
+    l_progressCanvas: Object
+    l_list: Object
+    l_features: Object
+    l_gameFeatureFactory: Object
+    l_e: Object
+    jres_N88910: JAny
+    jexc_N88910: Object
+    jtbrk_N88910: BOOLEAN
+    jtcont_N88910: BOOLEAN
+    jret: BOOLEAN
+  PROCEDURE jtry_N88910();
+  BEGIN
+            l_portion := 60
+            GDGameGameCanvas__super_initApp_1__hO(this, this.f_abeClientInformation)
+            IF (~GDGameGameCanvas__u_isRunning_0__h(this)) THEN
+                jret := TRUE; RETURN
+            END
+            IF (~GDGameGameCanvas__u_isInitialized_0__h(this)) THEN
+                IF (~GDGameGameCanvas__u_isRunning_0__h(this)) THEN
+                    jret := TRUE; RETURN
+                END
+                l_progressCanvas := ProgressCanvasFactory__s_getInstance_0__h()
+                jm_addNormalPortion_2__hIT__cProgressCanvas(l_progressCanvas, this.f_portion, jr_str("Main Processors"))
+                GDGameGameCanvas__u_setWait_1__hI(this, this.f_WAIT)
+                GDGameGameCanvas__u_loadState_0__h(this)
+                l_list := BasicArrayListD__new_0__h()
+                l_features := Features__s_getInstance_0__h()
+                l_gameFeatureFactory := GameFeatureFactory__s_getInstance_0__h()
+                IF jm_isFeature_1__hO__cFeatures(l_features, jgetf_ARTIFICIAL_INTELLEGENCE_PROCESSOR__cGameFeatureFactory(l_gameFeatureFactory)) THEN
+                    jm_add_1__hO__cBasicArrayList(l_list, OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer__new_0__h())
+                END
+                IF jm_isFeature_1__hO__cFeatures(l_features, jgetf_GAME_INPUT_LAYER_PROCESSOR__cGameFeatureFactory(l_gameFeatureFactory)) THEN
+                    jm_add_1__hO__cBasicArrayList(l_list, OptimizedGameInputLayerProcessorForCollidableLayer__new_0__h())
+                END
+                IF jm_isFeature_1__hO__cFeatures(l_features, jgetf_COLLIDABLE_INTERFACE_LAYER_PROCESSOR__cGameFeatureFactory(l_gameFeatureFactory)) THEN
+                    jm_add_1__hO__cBasicArrayList(l_list, OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__new_0__h())
+                END
+                IF jm_isFeature_1__hO__cFeatures(l_features, jgetf_TICKABLE_LAYER_PROCESSOR__cGameFeatureFactory(l_gameFeatureFactory)) THEN
+                    jm_add_1__hO__cBasicArrayList(l_list, OptimizedTickableLayerProcessor__new_0__h())
+                END
+                jm_setLayerProcessorList_1__hO__cAllBinaryGameLayerManager(this.f_gameLayerManager, l_list)
+                jm_addNormalPortion_2__hIT__cProgressCanvas(l_progressCanvas, this.f_portion, jr_str("Initializing Game"))
+            END
+            GDGameGameCanvas__u_buildGameInit_1__hZ(this, FALSE)
+  END jtry_N88910;
+BEGIN
+        jtbrk_N88910 := FALSE; jtcont_N88910 := FALSE; jres_N88910 := NIL
+        PCALL(jres_N88910, jtry_N88910)
+        IF jres_N88910 # NIL THEN
+            jexc_N88910 := jr_excObj(jres_N88910)
+            IF jisa_Exception(jexc_N88910) THEN
+                l_e := jexc_N88910
+            jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jgetf_EXCEPTION__cCommonStrings(this.f_commonStrings), this, jr_str("_init"), l_e)
+            ELSE
+                RAISE(jres_N88910)
+            END
+        END
+        IF jret THEN RETURN END
+END m_threadInit_0__p_rV;
+PROCEDURE (this: GDGameGameCanvas) m_buildGameInit_1__pZ_rV*(l_isProgress: BOOLEAN);
+  VAR
+    l_progressCanvas: Object
+    l_portion: INT32
+BEGIN
+        GDGameGameCanvas__u_loadResources_1__hI(this, jm_getCurrentLevel_0__h__cGameInfo(jm_getGameInfo_0__h__cAllBinaryGameLayerManager(this.f_gameLayerManager)))
+        l_progressCanvas := ProgressCanvasFactory__s_getInstance_0__h()
+        l_portion := 30
+        IF (l_isProgress & GDGameGameCanvas__u_isMainCanvas_0__h(this)) THEN
+            jm_start_0__h__cProgressCanvas(l_progressCanvas)
+            jm_commandAction_2__hOO__cCommandListener(GDGameGameCanvas__u_getCustomCommandListener_0__h(this), jgetf_SET_DISPLAYABLE__cMyCommandsFactory(MyCommandsFactory__s_getInstance_0__h()), l_progressCanvas)
+            l_portion := 4
+        END
+        jm_clear_0__h__cPlayerQueue(PrimaryPlayerQueueFactory__s_getInstance_0__h())
+        jm_clear_0__h__cPlayerQueue(SecondaryPlayerQueueFactory__s_getInstance_0__h())
+        jm_cleanup_0__h__cAllBinaryGameLayerManager(this.f_gameLayerManager)
+        IF (~GDGameGameCanvas__u_isRunning_0__h(this)) THEN
+            RETURN
+        END
+        jm_addNormalPortion_2__hIT__cProgressCanvas(l_progressCanvas, this.f_portion, jr_str("Building Game Level"))
+        jm_addNormalPortion_2__hIT__cProgressCanvas(l_progressCanvas, this.f_portion, jr_str("Set Background"))
+        IF (~GDGameGameCanvas__u_isRunning_0__h(this)) THEN
+            RETURN
+        END
+        jm_append_1__hO__cAllBinaryGameLayerManager(this.f_gameLayerManager, PlayerGameInputGameLayer__new_1__hI(0))
+        jm_addNormalPortion_2__hIT__cProgressCanvas(l_progressCanvas, this.f_portion, jr_str("Ending Custom Build"))
+        IF (jm_getGameType_0__h__cGameInfo(jm_getGameInfo_0__h__cAllBinaryGameLayerManager(this.f_gameLayerManager)) # jgetf_BOT__cGameTypeFactory(GameTypeFactory__s_getInstance_0__h())) THEN
+        END
+        GDGameGameCanvas__super_buildGame_1__hI(this, this.f_portion)
+        jm_setEnabled_1__hZ__cIntermissionInterface(GDGameGameCanvas__u_getStartIntermissionInterface_0__h(this), TRUE)
+        jm_setEnabled_1__hZ__cIntermissionInterface(GDGameGameCanvas__u_getEndLevelIntermissionInterface_0__h(this), FALSE)
+        GDGameGameCanvas__u_setGameState_1__hO(this, jgetf_PLAYING_GAME_STATE__cGameStateFactory(this.f_gameStateFactory))
+END m_buildGameInit_1__pZ_rV;
+(*jparams GDGameGameCanvas__m_setGameState_1__pO_rV GameState*)
+PROCEDURE (this: GDGameGameCanvas) m_setGameState_1__pO_rV*(l_gameState: Object);
+  VAR
+    l_intermissionFactory: Object
+BEGIN
+        GDGameGameCanvas__super_setGameState_1__hO(this, l_gameState)
+        l_intermissionFactory := IntermissionFactory__s_getInstance_0__h()
+        IF (GDGameGameCanvas__u_getGameState_0__h(this) = jgetf_PLAYING_GAME_STATE__cGameStateFactory(this.f_gameStateFactory)) THEN
+            GDGameGameCanvas__u_setMainStateProcessor_1__hO(this, GDGameGameCanvas__u_getProcessGameProcessor_0__h(this))
+        ELSIF (((GDGameGameCanvas__u_getGameState_0__h(this) = jgetf_WAIT_LEVEL_INTERMISSION_GAME_STATE__cIntermissionFactory(l_intermissionFactory)) OR (GDGameGameCanvas__u_getGameState_0__h(this) = jgetf_SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE__cIntermissionFactory(l_intermissionFactory))) OR (GDGameGameCanvas__u_getGameState_0__h(this) = jgetf_SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE__cIntermissionFactory(l_intermissionFactory))) THEN
+        ELSE
+            GDGameGameCanvas__u_setMainStateProcessor_1__hO(this, GDGameGameCanvas__u_getProcessGameProcessor_0__h(this))
+        END
+END m_setGameState_1__pO_rV;
+(*jparams GDGameGameCanvas__m_draw_1__pO_rV Graphics*)
+PROCEDURE (this: GDGameGameCanvas) m_draw_1__pO_rV*(l_graphics: Object);
+  VAR
+    l_halfHeight: INT32
+BEGIN
+        GDGameGameCanvas__u_clear_1__hO(this, l_graphics)
+        jm_setBasicColorP_2__hOO__cBasicColorSetUtil(this.f_basicSetColorUtil, l_graphics, jm_getForegroundBasicColor_0__h__cAllBinaryGameLayerManager(this.f_gameLayerManager))
+        jm_paint_3__hOII__cAllBinaryGameLayerManager(this.f_gameLayerManager, l_graphics, 0, 0)
+        jm_paint_1__hO__cPaintable(this.f_nonBotPaintable, l_graphics)
+        jm_paint_1__hO__cPaintable(this.f_gameSpecificPaintable, l_graphics)
+        jm_paint_1__hO__cGamePerformanceInitUpdatePaintable(this.f_gamePerformanceInitUpdatePaintable, l_graphics)
+        jm_paint_1__hO__cPaintable(this.f_touchPaintable, l_graphics)
+        jm_saveFrame_0__h__cScreenCapture(this.f_screenCapture)
+        l_halfHeight := jm_getLastHalfHeight_0__h__cGameTickDisplayInfoSingleton(GameTickDisplayInfoSingleton__s_getInstance_0__h())
+        jm_drawString_4__hTIII__cGraphics(l_graphics, jm_toString_0__h__cAllBinaryOrientationSensor(this.f_gyroOrientationSensor), 0, ((l_halfHeight + 30) + 60), 0)
+        jm_drawString_4__hTIII__cGraphics(l_graphics, jm_toString_0__h__cAllBinaryOrientationSensor(this.f_accelerometerOrientationSensor), 0, ((l_halfHeight + 30) + 75), 0)
+        jm_paint_1__hO__cPaintable(GDGameGameCanvas__u_getTouchPaintableP_0__h(this), l_graphics)
+END m_draw_1__pO_rV;
+PROCEDURE (this: GDGameGameCanvas) m_processGame_0__p_rV*();
+BEGIN
+        IF jm_isTimeTNT_0__h__cTimeDelayHelper(this.f_playerTimeDelayHelper) THEN
+            IF jm_isFeature_1__hO__cFeatures(this.f_features, this.f_soundGameFeature) THEN
+            END
+        END
+        GDGameGameCanvas__super_processGame_0__h(this)
+        jm_update_0__h__cGamePerformanceInitUpdatePaintable(this.f_gamePerformanceInitUpdatePaintable)
+END m_processGame_0__p_rV;
+
+(*jclass GDStartIntermissionPaintable extends StartIntermissionPaintable*)
+(*jouter GDStartIntermissionPaintable GDGameGameCanvas static*)
+TYPE
+  GDStartIntermissionPaintable* = POINTER TO RECORD (StartIntermissionPaintable)
+  END
+VAR
+  GDStartIntermissionPaintable__sinit: BOOLEAN
+PROCEDURE GDStartIntermissionPaintable__clinit*();
+BEGIN
+    IF GDStartIntermissionPaintable__sinit THEN RETURN END
+    GDStartIntermissionPaintable__sinit := TRUE
+    StartIntermissionPaintable__clinit()
+END GDStartIntermissionPaintable__clinit;
+PROCEDURE GDStartIntermissionPaintable__initFields*(this: GDStartIntermissionPaintable);
+BEGIN
+END GDStartIntermissionPaintable__initFields;
+PROCEDURE GDStartIntermissionPaintable__init_1__pO*(this: GDStartIntermissionPaintable; l_combatGameCanvas: Object);
+BEGIN
+                StartIntermissionPaintable__init_4__hOATOO(this, l_combatGameCanvas, jr_putObj(jr_newObjArray(1), 0, jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())), jgetf_RED__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h()), Font__s_getDefaultFont_0__h())
+                GDStartIntermissionPaintable__initFields(this)
+                this.f_lineYOffsetArray := jr_putInt(jr_newIntArray(1), 0, 0)
+END GDStartIntermissionPaintable__init_1__pO;
+PROCEDURE GDStartIntermissionPaintable__new_1__pO*(l_combatGameCanvas: Object): Object;
+  VAR this: GDStartIntermissionPaintable
+BEGIN
+    GDStartIntermissionPaintable__clinit()
+    NEW(this)
+    GDStartIntermissionPaintable__init_1__pO(this, l_combatGameCanvas)
+    RETURN this
+END GDStartIntermissionPaintable__new_1__pO;
+

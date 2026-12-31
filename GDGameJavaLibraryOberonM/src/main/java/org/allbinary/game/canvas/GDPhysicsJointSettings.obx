@@ -1,0 +1,379 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDPhysicsJointSettings extends Object*)
+TYPE
+  GDPhysicsJointSettings* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDPhysicsJointSettings__sinit: BOOLEAN
+PROCEDURE GDPhysicsJointSettings__clinit*();
+BEGIN
+    IF GDPhysicsJointSettings__sinit THEN RETURN END
+    GDPhysicsJointSettings__sinit := TRUE
+    Object__clinit()
+END GDPhysicsJointSettings__clinit;
+PROCEDURE GDPhysicsJointSettings__initFields*(this: GDPhysicsJointSettings);
+BEGIN
+END GDPhysicsJointSettings__initFields;
+PROCEDURE GDPhysicsJointSettings__init_0__p*(this: GDPhysicsJointSettings);
+BEGIN
+    Object__init_0__h(this)
+    GDPhysicsJointSettings__initFields(this)
+END GDPhysicsJointSettings__init_0__p;
+PROCEDURE GDPhysicsJointSettings__new_0__p*(): Object;
+  VAR this: GDPhysicsJointSettings
+BEGIN
+    GDPhysicsJointSettings__clinit()
+    NEW(this)
+    GDPhysicsJointSettings__init_0__p(this)
+    RETURN this
+END GDPhysicsJointSettings__new_0__p;
+(*jparams GDPhysicsJointSettings__s_axisAngle_1__pO Vec2*)
+PROCEDURE GDPhysicsJointSettings__s_axisAngle_1__pO*(l_axis: Object): LONGREAL;
+BEGIN
+    GDPhysicsJointSettings__clinit()
+        RETURN Math__s_toDegrees_1__hD(Math__s_atan2_2__hFF(jgetf_y__cVec2(l_axis), jgetf_x__cVec2(l_axis)))
+    RETURN 0.0D0
+END GDPhysicsJointSettings__s_axisAngle_1__pO;
+(*jparams GDPhysicsJointSettings__s_id_2__pOO HashMap,Joint*)
+PROCEDURE GDPhysicsJointSettings__s_id_2__pOO*(l_joints: Object; l_joint: Object): INT32;
+  VAR
+    l_key: Object
+    jfi_N71583: INT32
+    jfit_N71583: Object
+BEGIN
+    GDPhysicsJointSettings__clinit()
+        jfit_N71583 := jm_iterator_0__h(jm_keySet_0__h__cHashMap(l_joints))
+        jfi_N71583 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N71583) THEN EXIT END
+            l_key := jm_next_0__h__cIterator(jfit_N71583)
+            IF (l_joint = jm_get_1__hO__cHashMap(l_joints, l_key)) THEN
+                RETURN jm_intValue_0__h__cInteger(l_key)
+            END
+        END
+        RETURN 0
+    RETURN 0
+END GDPhysicsJointSettings__s_id_2__pOO;
+(*jparams GDPhysicsJointSettings__s_read_5__pOOTFF HashMap,Joint,String,_,_*)
+PROCEDURE GDPhysicsJointSettings__s_read_5__pOOTFF*(l_joints: Object; l_joint: Object; l_property: Object; l_scale: REAL; l_inverseDt: REAL): LONGREAL;
+  VAR
+    l_current: Object
+    l_current_j1: Object
+    l_current_j2: Object
+    l_current_j3: Object
+    l_current_j4: Object
+    l_current_j5: Object
+    l_current_j6: Object
+    l_current_j7: Object
+    l_current_j8: Object
+    l_current_j9: Object
+  PROCEDURE jif_N72752(): LONGREAL;
+  BEGIN
+    IF jm_isMotorEnabled_0__h__cRevoluteJoint(l_current_j1) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N72752;
+  PROCEDURE jif_N72818(): LONGREAL;
+  BEGIN
+    IF jm_isLimitEnabled_0__h__cRevoluteJoint(l_current_j1) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N72818;
+  PROCEDURE jif_N73577(): LONGREAL;
+  BEGIN
+    IF jm_isMotorEnabled_0__h__cPrismaticJoint(l_current_j2) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N73577;
+  PROCEDURE jif_N73643(): LONGREAL;
+  BEGIN
+    IF jm_isLimitEnabled_0__h__cPrismaticJoint(l_current_j2) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N73643;
+  PROCEDURE jif_N75610(): LONGREAL;
+  BEGIN
+    IF jm_isMotorEnabled_0__h__cWheelJoint(l_current_j6) THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N75610;
+BEGIN
+    GDPhysicsJointSettings__clinit()
+        IF jisa_DistanceJoint(l_joint) THEN
+            l_current := jcast_DistanceJoint(l_joint)
+            IF jm_equals_1__hT__cString(jr_str("DistanceJointDampingRatio"), l_property) THEN
+                RETURN jr_d(jm_getDampingRatio_0__h__cDistanceJoint(l_current))
+            END
+            IF jm_equals_1__hT__cString(jr_str("DistanceJointFrequency"), l_property) THEN
+                RETURN jr_d(jm_getFrequency_0__h__cDistanceJoint(l_current))
+            END
+            IF jm_equals_1__hT__cString(jr_str("DistanceJointLength"), l_property) THEN
+                RETURN jr_d((jm_getLength_0__h__cDistanceJoint(l_current) * l_scale))
+            END
+            RETURN 0.0D0
+        END
+        IF jisa_RevoluteJoint(l_joint) THEN
+            l_current_j1 := jcast_RevoluteJoint(l_joint)
+            IF jm_equals_1__hT__cString(jr_str("RevoluteJointReferenceAngle"), l_property) THEN
+                RETURN Math__s_toDegrees_1__hF(jm_getReferenceAngle_0__h__cRevoluteJoint(l_current_j1))
+            END
+            IF jm_equals_1__hT__cString(jr_str("RevoluteJointAngle"), l_property) THEN
+                RETURN Math__s_toDegrees_1__hF(jm_getJointAngle_0__h__cRevoluteJoint(l_current_j1))
+            END
+            IF jm_equals_1__hT__cString(jr_str("RevoluteJointSpeed"), l_property) THEN
+                RETURN Math__s_toDegrees_1__hF(jm_getJointSpeed_0__h__cRevoluteJoint(l_current_j1))
+            END
+            IF jm_equals_1__hT__cString(jr_str("RevoluteJointMinAngle"), l_property) THEN
+                RETURN Math__s_toDegrees_1__hF(jm_getLowerLimit_0__h__cRevoluteJoint(l_current_j1))
+            END
+            IF jm_equals_1__hT__cString(jr_str("RevoluteJointMaxAngle"), l_property) THEN
+                RETURN Math__s_toDegrees_1__hF(jm_getUpperLimit_0__h__cRevoluteJoint(l_current_j1))
+            END
+            IF jm_equals_1__hT__cString(jr_str("RevoluteJointMaxMotorTorque"), l_property) THEN
+                RETURN jr_d(jm_getMaxMotorTorque_0__h__cRevoluteJoint(l_current_j1))
+            END
+            IF jm_equals_1__hT__cString(jr_str("RevoluteJointMotorTorque"), l_property) THEN
+                RETURN jr_d(jm_getMotorTorque_1__hF__cRevoluteJoint(l_current_j1, l_inverseDt))
+            END
+            IF jm_equals_1__hT__cString(jr_str("RevoluteJointMotorSpeed"), l_property) THEN
+                RETURN Math__s_toDegrees_1__hF(jm_getMotorSpeed_0__h__cRevoluteJoint(l_current_j1))
+            END
+            IF jm_equals_1__hT__cString(jr_str("RevoluteJointMotorEnabled"), l_property) THEN
+                RETURN jr_d(jif_N72752())
+            END
+            IF jm_equals_1__hT__cString(jr_str("RevoluteJointLimitsEnabled"), l_property) THEN
+                RETURN jr_d(jif_N72818())
+            END
+            RETURN 0.0D0
+        END
+        IF jisa_PrismaticJoint(l_joint) THEN
+            l_current_j2 := jcast_PrismaticJoint(l_joint)
+            IF jm_equals_1__hT__cString(jr_str("PrismaticJointAxisAngle"), l_property) THEN
+                RETURN GDPhysicsJointSettings__s_axisAngle_1__hO(jm_getLocalAxisA_0__h__cPrismaticJoint(l_current_j2))
+            END
+            IF jm_equals_1__hT__cString(jr_str("PrismaticJointSpeed"), l_property) THEN
+                RETURN jr_d((jm_getJointSpeed_0__h__cPrismaticJoint(l_current_j2) * l_scale))
+            END
+            IF jm_equals_1__hT__cString(jr_str("PrismaticJointTranslation"), l_property) THEN
+                RETURN jr_d((jm_getJointTranslation_0__h__cPrismaticJoint(l_current_j2) * l_scale))
+            END
+            IF jm_equals_1__hT__cString(jr_str("PrismaticJointReferenceAngle"), l_property) THEN
+                RETURN Math__s_toDegrees_1__hF(jm_getReferenceAngle_0__h__cPrismaticJoint(l_current_j2))
+            END
+            IF jm_equals_1__hT__cString(jr_str("PrismaticJointMinTranslation"), l_property) THEN
+                RETURN jr_d((jm_getLowerLimit_0__h__cPrismaticJoint(l_current_j2) * l_scale))
+            END
+            IF jm_equals_1__hT__cString(jr_str("PrismaticJointMaxTranslation"), l_property) THEN
+                RETURN jr_d((jm_getUpperLimit_0__h__cPrismaticJoint(l_current_j2) * l_scale))
+            END
+            IF jm_equals_1__hT__cString(jr_str("PrismaticJointMotorForce"), l_property) THEN
+                RETURN jr_d(jm_getMotorForce_1__hF__cPrismaticJoint(l_current_j2, l_inverseDt))
+            END
+            IF jm_equals_1__hT__cString(jr_str("PrismaticJointMotorSpeed"), l_property) THEN
+                RETURN jr_d((jm_getMotorSpeed_0__h__cPrismaticJoint(l_current_j2) * l_scale))
+            END
+            IF jm_equals_1__hT__cString(jr_str("PrismaticJointMaxMotorForce"), l_property) THEN
+                RETURN jr_d(jm_getMaxMotorForce_0__h__cPrismaticJoint(l_current_j2))
+            END
+            IF jm_equals_1__hT__cString(jr_str("PrismaticJointMotorEnabled"), l_property) THEN
+                RETURN jr_d(jif_N73577())
+            END
+            IF jm_equals_1__hT__cString(jr_str("PrismaticJointLimitsEnabled"), l_property) THEN
+                RETURN jr_d(jif_N73643())
+            END
+            RETURN 0.0D0
+        END
+        IF jisa_PulleyJoint(l_joint) THEN
+            l_current_j3 := jcast_PulleyJoint(l_joint)
+            IF jm_equals_1__hT__cString(jr_str("PulleyJointFirstLength"), l_property) THEN
+                RETURN jr_d((jm_getLengthA_0__h__cPulleyJoint(l_current_j3) * l_scale))
+            END
+            IF jm_equals_1__hT__cString(jr_str("PulleyJointSecondLength"), l_property) THEN
+                RETURN jr_d((jm_getLengthB_0__h__cPulleyJoint(l_current_j3) * l_scale))
+            END
+            IF jm_equals_1__hT__cString(jr_str("PulleyJointFirstGroundAnchorX"), l_property) THEN
+                RETURN (jgetf_x__cVec2(jm_getGroundAnchorA_0__h__cPulleyJoint(l_current_j3)) * l_scale)
+            END
+            IF jm_equals_1__hT__cString(jr_str("PulleyJointFirstGroundAnchorY"), l_property) THEN
+                RETURN (jgetf_y__cVec2(jm_getGroundAnchorA_0__h__cPulleyJoint(l_current_j3)) * l_scale)
+            END
+            IF jm_equals_1__hT__cString(jr_str("PulleyJointSecondGroundAnchorX"), l_property) THEN
+                RETURN (jgetf_x__cVec2(jm_getGroundAnchorB_0__h__cPulleyJoint(l_current_j3)) * l_scale)
+            END
+            IF jm_equals_1__hT__cString(jr_str("PulleyJointSecondGroundAnchorY"), l_property) THEN
+                RETURN (jgetf_y__cVec2(jm_getGroundAnchorB_0__h__cPulleyJoint(l_current_j3)) * l_scale)
+            END
+            IF jm_equals_1__hT__cString(jr_str("PulleyJointRatio"), l_property) THEN
+                RETURN jr_d(jm_getRatio_0__h__cPulleyJoint(l_current_j3))
+            END
+            RETURN 0.0D0
+        END
+        IF jisa_GearJoint(l_joint) THEN
+            l_current_j4 := jcast_GearJoint(l_joint)
+            IF jm_equals_1__hT__cString(jr_str("GearJointRatio"), l_property) THEN
+                RETURN jr_d(jm_getRatio_0__h__cGearJoint(l_current_j4))
+            END
+            IF jm_equals_1__hT__cString(jr_str("GearJointFirstJoint"), l_property) THEN
+                RETURN GDPhysicsJointSettings__s_id_2__hOO(l_joints, jm_getJoint1_0__h__cGearJoint(l_current_j4))
+            END
+            IF jm_equals_1__hT__cString(jr_str("GearJointSecondJoint"), l_property) THEN
+                RETURN GDPhysicsJointSettings__s_id_2__hOO(l_joints, jm_getJoint2_0__h__cGearJoint(l_current_j4))
+            END
+            RETURN 0.0D0
+        END
+        IF jisa_MouseJoint(l_joint) THEN
+            l_current_j5 := jcast_MouseJoint(l_joint)
+            IF jm_equals_1__hT__cString(jr_str("MouseJointTargetX"), l_property) THEN
+                RETURN (jgetf_x__cVec2(jm_getTarget_0__h__cMouseJoint(l_current_j5)) * l_scale)
+            END
+            IF jm_equals_1__hT__cString(jr_str("MouseJointTargetY"), l_property) THEN
+                RETURN (jgetf_y__cVec2(jm_getTarget_0__h__cMouseJoint(l_current_j5)) * l_scale)
+            END
+            IF jm_equals_1__hT__cString(jr_str("MouseJointMaxForce"), l_property) THEN
+                RETURN jr_d(jm_getMaxForce_0__h__cMouseJoint(l_current_j5))
+            END
+            IF jm_equals_1__hT__cString(jr_str("MouseJointFrequency"), l_property) THEN
+                RETURN jr_d(jm_getFrequency_0__h__cMouseJoint(l_current_j5))
+            END
+            IF jm_equals_1__hT__cString(jr_str("MouseJointDampingRatio"), l_property) THEN
+                RETURN jr_d(jm_getDampingRatio_0__h__cMouseJoint(l_current_j5))
+            END
+            RETURN 0.0D0
+        END
+        IF jisa_WheelJoint(l_joint) THEN
+            l_current_j6 := jcast_WheelJoint(l_joint)
+            IF jm_equals_1__hT__cString(jr_str("WheelJointAxisAngle"), l_property) THEN
+                RETURN GDPhysicsJointSettings__s_axisAngle_1__hO(jm_getLocalAxisA_0__h__cWheelJoint(l_current_j6))
+            END
+            IF jm_equals_1__hT__cString(jr_str("WheelJointTranslation"), l_property) THEN
+                RETURN jr_d((jm_getJointTranslation_0__h__cWheelJoint(l_current_j6) * l_scale))
+            END
+            IF jm_equals_1__hT__cString(jr_str("WheelJointSpeed"), l_property) THEN
+                RETURN Math__s_toDegrees_1__hF(jm_getJointSpeed_0__h__cWheelJoint(l_current_j6))
+            END
+            IF jm_equals_1__hT__cString(jr_str("WheelJointMaxMotorTorque"), l_property) THEN
+                RETURN jr_d(jm_getMaxMotorTorque_0__h__cWheelJoint(l_current_j6))
+            END
+            IF jm_equals_1__hT__cString(jr_str("WheelJointMotorTorque"), l_property) THEN
+                RETURN jr_d(jm_getMotorTorque_1__hF__cWheelJoint(l_current_j6, l_inverseDt))
+            END
+            IF jm_equals_1__hT__cString(jr_str("WheelJointMotorSpeed"), l_property) THEN
+                RETURN Math__s_toDegrees_1__hF(jm_getMotorSpeed_0__h__cWheelJoint(l_current_j6))
+            END
+            IF jm_equals_1__hT__cString(jr_str("WheelJointFrequency"), l_property) THEN
+                RETURN jr_d(jm_getSpringFrequencyHz_0__h__cWheelJoint(l_current_j6))
+            END
+            IF jm_equals_1__hT__cString(jr_str("WheelJointDampingRatio"), l_property) THEN
+                RETURN jr_d(jm_getSpringDampingRatio_0__h__cWheelJoint(l_current_j6))
+            END
+            IF jm_equals_1__hT__cString(jr_str("WheelJointMotorEnabled"), l_property) THEN
+                RETURN jr_d(jif_N75610())
+            END
+            RETURN 0.0D0
+        END
+        IF jisa_FrictionJoint(l_joint) THEN
+            l_current_j7 := jcast_FrictionJoint(l_joint)
+            IF jm_equals_1__hT__cString(jr_str("FrictionJointMaxForce"), l_property) THEN
+                RETURN jr_d(jm_getMaxForce_0__h__cFrictionJoint(l_current_j7))
+            END
+            IF jm_equals_1__hT__cString(jr_str("FrictionJointMaxTorque"), l_property) THEN
+                RETURN jr_d(jm_getMaxTorque_0__h__cFrictionJoint(l_current_j7))
+            END
+            RETURN 0.0D0
+        END
+        IF jisa_RopeJoint(l_joint) THEN
+            l_current_j8 := jcast_RopeJoint(l_joint)
+            IF jm_equals_1__hT__cString(jr_str("RopeJointMaxLength"), l_property) THEN
+                RETURN jr_d((jm_getMaxLength_0__h__cRopeJoint(l_current_j8) * l_scale))
+            END
+            RETURN 0.0D0
+        END
+        IF jisa_WeldJoint(l_joint) THEN
+            l_current_j9 := jcast_WeldJoint(l_joint)
+            IF jm_equals_1__hT__cString(jr_str("WeldJointReferenceAngle"), l_property) THEN
+                RETURN Math__s_toDegrees_1__hF(jm_getReferenceAngle_0__h__cWeldJoint(l_current_j9))
+            END
+            IF jm_equals_1__hT__cString(jr_str("WeldJointFrequency"), l_property) THEN
+                RETURN jr_d(jm_getFrequency_0__h__cWeldJoint(l_current_j9))
+            END
+            IF jm_equals_1__hT__cString(jr_str("WeldJointDampingRatio"), l_property) THEN
+                RETURN jr_d(jm_getDampingRatio_0__h__cWeldJoint(l_current_j9))
+            END
+            RETURN 0.0D0
+        END
+        RETURN 0.0D0
+    RETURN 0.0D0
+END GDPhysicsJointSettings__s_read_5__pOOTFF;
+(*jparams GDPhysicsJointSettings__s_update_4__pOTDF Joint,String,_,_*)
+PROCEDURE GDPhysicsJointSettings__s_update_4__pOTDF*(l_joint: Object; l_property: Object; l_value: LONGREAL; l_scale: REAL);
+  VAR
+    l_v: REAL
+    l_target: Object
+    l_target_j1: Object
+    l_target_j2: Object
+    l_target_j3: Object
+    l_target_j4: Object
+    l_target_j5: Object
+    l_target_j6: Object
+BEGIN
+    GDPhysicsJointSettings__clinit()
+        IF (Double__s_isNaN_1__hD(l_value) OR Double__s_isInfinite_1__hD(l_value)) THEN
+            RETURN
+        END
+        l_v := jr_d2f(l_value)
+        IF jisa_DistanceJoint(l_joint) THEN
+            l_target_j6 := jcast_DistanceJoint(l_joint)
+            IF (jm_equals_1__hT__cString(l_property, jr_str("DistanceJointLength")) & (l_v > jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setLength_1__hF__cDistanceJoint(l_target_j6, (l_v / l_scale))
+            ELSIF (jm_equals_1__hT__cString(l_property, jr_str("DistanceJointFrequency")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setFrequency_1__hF__cDistanceJoint(l_target_j6, l_v)
+            ELSIF (jm_equals_1__hT__cString(l_property, jr_str("DistanceJointDampingRatio")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setDampingRatio_1__hF__cDistanceJoint(l_target_j6, l_v)
+            END
+        ELSIF jisa_RevoluteJoint(l_joint) THEN
+            l_target_j5 := jcast_RevoluteJoint(l_joint)
+            IF (jm_equals_1__hT__cString(l_property, jr_str("RevoluteJointMaxMotorTorque")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setMaxMotorTorque_1__hF__cRevoluteJoint(l_target_j5, l_v)
+            ELSIF jm_equals_1__hT__cString(l_property, jr_str("RevoluteJointMotorSpeed")) THEN
+                jm_setMotorSpeed_1__hF__cRevoluteJoint(l_target_j5, jr_d2f(Math__s_toRadians_1__hD(l_value)))
+            END
+        ELSIF jisa_PrismaticJoint(l_joint) THEN
+            l_target_j4 := jcast_PrismaticJoint(l_joint)
+            IF (jm_equals_1__hT__cString(l_property, jr_str("PrismaticJointMaxMotorForce")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setMaxMotorForce_1__hF__cPrismaticJoint(l_target_j4, l_v)
+            ELSIF jm_equals_1__hT__cString(l_property, jr_str("PrismaticJointMotorSpeed")) THEN
+                jm_setMotorSpeed_1__hF__cPrismaticJoint(l_target_j4, (l_v / l_scale))
+            END
+        ELSIF jisa_MouseJoint(l_joint) THEN
+            l_target_j3 := jcast_MouseJoint(l_joint)
+            IF (jm_equals_1__hT__cString(l_property, jr_str("MouseJointFrequency")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setFrequency_1__hF__cMouseJoint(l_target_j3, l_v)
+            ELSIF (jm_equals_1__hT__cString(l_property, jr_str("MouseJointDampingRatio")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setDampingRatio_1__hF__cMouseJoint(l_target_j3, l_v)
+            ELSIF (jm_equals_1__hT__cString(l_property, jr_str("MouseJointMaxForce")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setMaxForce_1__hF__cMouseJoint(l_target_j3, l_v)
+            END
+        ELSIF jisa_WheelJoint(l_joint) THEN
+            l_target_j2 := jcast_WheelJoint(l_joint)
+            IF (jm_equals_1__hT__cString(l_property, jr_str("WheelJointFrequency")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setSpringFrequencyHz_1__hF__cWheelJoint(l_target_j2, l_v)
+            ELSIF (jm_equals_1__hT__cString(l_property, jr_str("WheelJointDampingRatio")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setSpringDampingRatio_1__hF__cWheelJoint(l_target_j2, l_v)
+            ELSIF (jm_equals_1__hT__cString(l_property, jr_str("WheelJointMaxMotorTorque")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setMaxMotorTorque_1__hF__cWheelJoint(l_target_j2, l_v)
+            ELSIF jm_equals_1__hT__cString(l_property, jr_str("WheelJointMotorSpeed")) THEN
+                jm_setMotorSpeed_1__hF__cWheelJoint(l_target_j2, jr_d2f(Math__s_toRadians_1__hD(l_value)))
+            END
+        ELSIF jisa_WeldJoint(l_joint) THEN
+            l_target_j1 := jcast_WeldJoint(l_joint)
+            IF (jm_equals_1__hT__cString(l_property, jr_str("WeldJointFrequency")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setFrequency_1__hF__cWeldJoint(l_target_j1, l_v)
+            ELSIF (jm_equals_1__hT__cString(l_property, jr_str("WeldJointDampingRatio")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setDampingRatio_1__hF__cWeldJoint(l_target_j1, l_v)
+            END
+        ELSIF jisa_FrictionJoint(l_joint) THEN
+            l_target := jcast_FrictionJoint(l_joint)
+            IF (jm_equals_1__hT__cString(l_property, jr_str("FrictionJointMaxTorque")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setMaxTorque_1__hF__cFrictionJoint(l_target, l_v)
+            ELSIF (jm_equals_1__hT__cString(l_property, jr_str("FrictionJointMaxForce")) & (l_v >= jr_d2f(jr_d(0.0S0)))) THEN
+                jm_setMaxForce_1__hF__cFrictionJoint(l_target, l_v)
+            END
+        ELSIF (jisa_GearJoint(l_joint) & jm_equals_1__hT__cString(l_property, jr_str("GearJointRatio"))) THEN
+            jm_setRatio_1__hF__cGearJoint((jcast_GearJoint(l_joint)), l_v)
+        ELSIF ((jisa_RopeJoint(l_joint) & jm_equals_1__hT__cString(l_property, jr_str("RopeJointMaxLength"))) & (l_v > jr_d2f(jr_d(0.0S0)))) THEN
+            jm_setMaxLength_1__hF__cRopeJoint((jcast_RopeJoint(l_joint)), (l_v / l_scale))
+        END
+END GDPhysicsJointSettings__s_update_4__pOTDF;
+

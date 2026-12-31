@@ -925,6 +925,7 @@ impl crate::org::allbinary::layer::event::LayerManagerEventListener::LayerManage
 }
 
 
+
 </xsl:text>
 </xsl:template>
 
@@ -1392,6 +1393,7 @@ impl crate::org::allbinary::layer::event::LayerManagerEventListener::LayerManage
     fn as_LayerManagerEventListener_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::layer::event::LayerManagerEventListener::LayerManagerEventListener { &amp;mut self.base }
     fn onDeleteLayerManagerEvent(&amp;mut self, mut layerManagerEvent: Option&lt;Rc&lt;RefCell&lt;LayerManagerEvent&gt;&gt;&gt;) { Self::onDeleteLayerManagerEvent(self, layerManagerEvent) }
 }
+
 
 
 </xsl:text>

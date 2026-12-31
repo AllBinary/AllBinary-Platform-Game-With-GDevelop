@@ -1,0 +1,65 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.behavior*)
+
+(*jclass PathFindingBehavior extends GDBehavior*)
+TYPE
+  PathFindingBehavior* = POINTER TO RECORD (GDBehavior)
+  END
+VAR
+  PathFindingBehavior__sinit: BOOLEAN
+  PathFindingBehavior__sv_instance*: Object
+PROCEDURE PathFindingBehavior__sget_instance*(): Object; BEGIN PathFindingBehavior__clinit(); RETURN PathFindingBehavior__sv_instance END PathFindingBehavior__sget_instance;
+PROCEDURE PathFindingBehavior__sset_instance*(v: Object): Object; BEGIN PathFindingBehavior__clinit(); PathFindingBehavior__sv_instance := v; RETURN v END PathFindingBehavior__sset_instance;
+PROCEDURE PathFindingBehavior__clinit*();
+BEGIN
+    IF PathFindingBehavior__sinit THEN RETURN END
+    PathFindingBehavior__sinit := TRUE
+    GDBehavior__clinit()
+    PathFindingBehavior__sv_instance := PathFindingBehavior__new_0__h()
+END PathFindingBehavior__clinit;
+PROCEDURE PathFindingBehavior__initFields*(this: PathFindingBehavior);
+BEGIN
+END PathFindingBehavior__initFields;
+PROCEDURE PathFindingBehavior__s_getInstance_0__p*(): Object;
+BEGIN
+    PathFindingBehavior__clinit()
+        RETURN PathFindingBehavior__sget_instance()
+    RETURN NIL
+END PathFindingBehavior__s_getInstance_0__p;
+PROCEDURE PathFindingBehavior__init_0__p*(this: PathFindingBehavior);
+BEGIN
+    GDBehavior__init_0__h(this)
+    PathFindingBehavior__initFields(this)
+END PathFindingBehavior__init_0__p;
+PROCEDURE PathFindingBehavior__new_0__p*(): Object;
+  VAR this: PathFindingBehavior
+BEGIN
+    PathFindingBehavior__clinit()
+    NEW(this)
+    PathFindingBehavior__init_0__p(this)
+    RETURN this
+END PathFindingBehavior__new_0__p;
+(*jparams PathFindingBehavior__m_process_3__pOIO_rZ BasicArrayList,_,Graphics*)
+PROCEDURE (this: PathFindingBehavior) m_process_3__pOIO_rZ*(l_gameLayerList: Object; l_index: INT32; l_graphics: Object): BOOLEAN;
+  VAR
+    l_gameLayer: Object
+    l_gdObject: Object
+BEGIN
+        l_gameLayer := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_gameLayerList, l_index))
+        l_gdObject := jgetf_gdObject__cGDGameLayer(l_gameLayer)
+        IF (l_gdObject = NIL) THEN
+            RETURN FALSE
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_process_3__pOIO_rZ;
+(*jparams PathFindingBehavior__m_setTarget_4__pOOII_rV GDGameLayer,GDGameLayer,_,_*)
+PROCEDURE (this: PathFindingBehavior) m_setTarget_4__pOOII_rV*(l_sourceGameLayer: Object; l_targetGameLayer: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_pathFindingLayerInterface: Object
+BEGIN
+        jm_setAllBinaryGameLayerManager_1__hO__cGDGameLayer(l_targetGameLayer, jgetf_allBinaryGameLayerManagerP__cGDGameLayer(l_sourceGameLayer))
+        l_pathFindingLayerInterface := (jcast_PathFindingLayerInterface(l_sourceGameLayer))
+        jm_setTarget_1__hO__cPathFindingLayerInterface(l_pathFindingLayerInterface, jcast_PathFindingLayerInterface(l_targetGameLayer))
+END m_setTarget_4__pOOII_rV;
+

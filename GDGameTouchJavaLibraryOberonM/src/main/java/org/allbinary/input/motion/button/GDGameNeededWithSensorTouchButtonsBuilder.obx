@@ -1,0 +1,113 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.input.motion.button*)
+
+(*jclass GDGameNeededWithSensorTouchButtonsBuilder extends BaseTouchInput*)
+TYPE
+  GDGameNeededWithSensorTouchButtonsBuilder* = POINTER TO RECORD (BaseTouchInput)
+    f_logUtil*: Object
+  END
+VAR
+  GDGameNeededWithSensorTouchButtonsBuilder__sinit: BOOLEAN
+PROCEDURE GDGameNeededWithSensorTouchButtonsBuilder__clinit*();
+BEGIN
+    IF GDGameNeededWithSensorTouchButtonsBuilder__sinit THEN RETURN END
+    GDGameNeededWithSensorTouchButtonsBuilder__sinit := TRUE
+    BaseTouchInput__clinit()
+END GDGameNeededWithSensorTouchButtonsBuilder__clinit;
+PROCEDURE GDGameNeededWithSensorTouchButtonsBuilder__initFields*(this: GDGameNeededWithSensorTouchButtonsBuilder);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+END GDGameNeededWithSensorTouchButtonsBuilder__initFields;
+PROCEDURE GDGameNeededWithSensorTouchButtonsBuilder__init_0__p*(this: GDGameNeededWithSensorTouchButtonsBuilder);
+BEGIN
+    BaseTouchInput__init_0__h(this)
+    GDGameNeededWithSensorTouchButtonsBuilder__initFields(this)
+END GDGameNeededWithSensorTouchButtonsBuilder__init_0__p;
+PROCEDURE GDGameNeededWithSensorTouchButtonsBuilder__new_0__p*(): Object;
+  VAR this: GDGameNeededWithSensorTouchButtonsBuilder
+BEGIN
+    GDGameNeededWithSensorTouchButtonsBuilder__clinit()
+    NEW(this)
+    GDGameNeededWithSensorTouchButtonsBuilder__init_0__p(this)
+    RETURN this
+END GDGameNeededWithSensorTouchButtonsBuilder__new_0__p;
+PROCEDURE (this: GDGameNeededWithSensorTouchButtonsBuilder) m_getList_0__p_rO*(): Object;
+  VAR
+    l_list: Object
+    l_touchButtonLocationHelper: Object
+    l_basicTouchButtonCellPositionFactory: Object
+    l_commonButtons: Object
+    l_animationInterface: Object
+    l_hintAnimationInterface: Object
+    l_basicTouchInputFactory: Object
+    l_LEFT: Object
+    l_LEFT2: Object
+    l_LEFT3: Object
+    l_LEFT4: Object
+    l_RIGHT: Object
+    l_RIGHT2: Object
+    l_RIGHT3: Object
+    l_RIGHT4: Object
+    l_WEAPON: Object
+    l_SPECIAL3: Object
+    l_SPECIAL4: Object
+    l_e: Object
+    jres_N68654: JAny
+    jexc_N68654: Object
+    jtbrk_N68654: BOOLEAN
+    jtcont_N68654: BOOLEAN
+    jret: BOOLEAN
+    jretv: Object
+  PROCEDURE jtry_N68654();
+  BEGIN
+            jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jgetf_START__cCommonStrings(this.f_commonStrings), this, jgetf_CONSTRUCTOR__cCommonStrings(this.f_commonStrings))
+            l_list := BasicArrayListD__new_0__h()
+            l_touchButtonLocationHelper := TouchButtonLocationHelper__new_0__h()
+            l_basicTouchButtonCellPositionFactory := BasicTouchButtonCellPositionFactory__new_0__h()
+            l_commonButtons := CommonButtons__s_getInstance_0__h()
+            l_animationInterface := jm_getInstance_1__hI__cNullAnimationFactory(NullAnimationFactory__s_getFactoryInstance_0__h(), 0)
+            l_hintAnimationInterface := l_animationInterface
+            l_basicTouchInputFactory := BasicTouchInputFactory__s_getInstance_0__h()
+            l_LEFT := FullTouchButton__new_7__hOOOOOII(jgetf_LEFT__cBasicTouchInputFactory(l_basicTouchInputFactory), l_animationInterface, l_hintAnimationInterface, jgetf_NORMAL_BUTTON__cCommonButtons(l_commonButtons), jgetf_BOTTOM_LEFT__cBasicTouchButtonCellPositionFactory(l_basicTouchButtonCellPositionFactory), jm_getColumnsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper), jm_getRowsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper))
+            l_LEFT2 := FullTouchButton__new_7__hOOOOOII(jgetf_LEFT__cBasicTouchInputFactory(l_basicTouchInputFactory), l_animationInterface, l_hintAnimationInterface, jgetf_NORMAL_BUTTON__cCommonButtons(l_commonButtons), jgetf_BOTTOM_SECOND_FROM_LEFT__cBasicTouchButtonCellPositionFactory(l_basicTouchButtonCellPositionFactory), jm_getColumnsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper), jm_getRowsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper))
+            l_LEFT3 := FullTouchButton__new_7__hOOOOOII(jgetf_LEFT__cBasicTouchInputFactory(l_basicTouchInputFactory), l_animationInterface, l_hintAnimationInterface, jgetf_NORMAL_BUTTON__cCommonButtons(l_commonButtons), jgetf_SECOND_FROM_BOTTOM_LEFT__cBasicTouchButtonCellPositionFactory(l_basicTouchButtonCellPositionFactory), jm_getColumnsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper), jm_getRowsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper))
+            l_LEFT4 := FullTouchButton__new_7__hOOOOOII(jgetf_LEFT__cBasicTouchInputFactory(l_basicTouchInputFactory), l_animationInterface, l_hintAnimationInterface, jgetf_NORMAL_BUTTON__cCommonButtons(l_commonButtons), jgetf_SECOND_FROM_BOTTOM_SECOND_FROM_LEFT__cBasicTouchButtonCellPositionFactory(l_basicTouchButtonCellPositionFactory), jm_getColumnsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper), jm_getRowsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper))
+            l_RIGHT := FullTouchButton__new_7__hOOOOOII(jgetf_RIGHT__cBasicTouchInputFactory(l_basicTouchInputFactory), l_animationInterface, l_hintAnimationInterface, jgetf_NORMAL_BUTTON__cCommonButtons(l_commonButtons), jgetf_BOTTOM_RIGHT__cBasicTouchButtonCellPositionFactory(l_basicTouchButtonCellPositionFactory), jm_getColumnsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper), jm_getRowsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper))
+            l_RIGHT2 := FullTouchButton__new_7__hOOOOOII(jgetf_RIGHT__cBasicTouchInputFactory(l_basicTouchInputFactory), l_animationInterface, l_hintAnimationInterface, jgetf_NORMAL_BUTTON__cCommonButtons(l_commonButtons), jgetf_BOTTOM_SECOND_FROM_RIGHT__cBasicTouchButtonCellPositionFactory(l_basicTouchButtonCellPositionFactory), jm_getColumnsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper), jm_getRowsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper))
+            l_RIGHT3 := FullTouchButton__new_7__hOOOOOII(jgetf_RIGHT__cBasicTouchInputFactory(l_basicTouchInputFactory), l_animationInterface, l_hintAnimationInterface, jgetf_NORMAL_BUTTON__cCommonButtons(l_commonButtons), jgetf_SECOND_FROM_BOTTOM_RIGHT__cBasicTouchButtonCellPositionFactory(l_basicTouchButtonCellPositionFactory), jm_getColumnsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper), jm_getRowsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper))
+            l_RIGHT4 := FullTouchButton__new_7__hOOOOOII(jgetf_RIGHT__cBasicTouchInputFactory(l_basicTouchInputFactory), l_animationInterface, l_hintAnimationInterface, jgetf_NORMAL_BUTTON__cCommonButtons(l_commonButtons), jgetf_SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT__cBasicTouchButtonCellPositionFactory(l_basicTouchButtonCellPositionFactory), jm_getColumnsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper), jm_getRowsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper))
+            jm_add_1__hO__cBasicArrayList(l_list, l_LEFT)
+            jm_add_1__hO__cBasicArrayList(l_list, l_LEFT2)
+            jm_add_1__hO__cBasicArrayList(l_list, l_LEFT3)
+            jm_add_1__hO__cBasicArrayList(l_list, l_LEFT4)
+            jm_add_1__hO__cBasicArrayList(l_list, l_RIGHT)
+            jm_add_1__hO__cBasicArrayList(l_list, l_RIGHT2)
+            jm_add_1__hO__cBasicArrayList(l_list, l_RIGHT3)
+            jm_add_1__hO__cBasicArrayList(l_list, l_RIGHT4)
+            IF (jgetf_THIRD_FROM_BOTTOM_RIGHT__cBasicTouchButtonCellPositionFactory(l_basicTouchButtonCellPositionFactory) # jgetf_NONE__cCellPositionFactory(CellPositionFactory__s_getInstance_0__h())) THEN
+                l_WEAPON := TouchButton__s_createButton_6__hOOOOII(jgetf_SPECIAL_BUTTON_FIVE__cBasicTouchInputFactory(l_basicTouchInputFactory), TouchButtonGenericActionResource__s_getInstance_0__h(), jgetf_NORMAL_BUTTON__cCommonButtons(l_commonButtons), jgetf_THIRD_FROM_BOTTOM_RIGHT__cBasicTouchButtonCellPositionFactory(l_basicTouchButtonCellPositionFactory), jm_getColumnsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper), jm_getRowsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper))
+                jm_add_1__hO__cBasicArrayList(l_list, l_WEAPON)
+            END
+            l_SPECIAL3 := TouchButton__s_createButton_6__hOOOOII(jgetf_SPECIAL_BUTTON_SIX__cBasicTouchInputFactory(l_basicTouchInputFactory), TouchButtonGenericActionResource__s_getInstance_0__h(), jgetf_NORMAL_BUTTON__cCommonButtons(l_commonButtons), jgetf_TOP_LEFT__cBasicTouchButtonCellPositionFactory(l_basicTouchButtonCellPositionFactory), jm_getColumnsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper), jm_getRowsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper))
+            l_SPECIAL4 := TouchButton__s_createButton_6__hOOOOII(jgetf_SPECIAL_BUTTON_SEVEN_TESTING_ONLY__cBasicTouchInputFactory(l_basicTouchInputFactory), TouchButtonGenericActionResource__s_getInstance_0__h(), jgetf_NORMAL_BUTTON__cCommonButtons(l_commonButtons), jgetf_TOP_SECOND_FROM_LEFT__cBasicTouchButtonCellPositionFactory(l_basicTouchButtonCellPositionFactory), jm_getColumnsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper), jm_getRowsRemainderHalf_0__h__cTouchButtonLocationHelper(l_touchButtonLocationHelper))
+            jm_add_1__hO__cBasicArrayList(l_list, l_SPECIAL3)
+            jm_add_1__hO__cBasicArrayList(l_list, l_SPECIAL4)
+            jretv := l_list; jret := TRUE; RETURN
+  END jtry_N68654;
+BEGIN
+        jtbrk_N68654 := FALSE; jtcont_N68654 := FALSE; jres_N68654 := NIL
+        PCALL(jres_N68654, jtry_N68654)
+        IF jres_N68654 # NIL THEN
+            jexc_N68654 := jr_excObj(jres_N68654)
+            IF jisa_Exception(jexc_N68654) THEN
+                l_e := jexc_N68654
+            jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jgetf_EXCEPTION__cCommonStrings(this.f_commonStrings), this, jgetf_GET_LIST__cCommonStrings(this.f_commonStrings), l_e)
+            RETURN jm_getImmutableInstance_0__h__cBasicArrayListUtil(BasicArrayListUtil__s_getInstance_0__h())
+            ELSE
+                RAISE(jres_N68654)
+            END
+        END
+        IF jret THEN RETURN jretv END
+    RETURN NIL
+END m_getList_0__p_rO;
+

@@ -32,6 +32,15 @@ pub struct GDWeaponHud {
     pub remaining: f64,
     pub duration: f64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDWeaponHud
+impl crate::java::lang::JavaCycles::JavaTrace for GDWeaponHud {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.slots, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.slots);
+    }
+}
 
 pub static GDWeaponHud_EMPTY: crate::JavaStatic<Option<Rc<RefCell<GDWeaponHud>>>> = crate::JavaStatic::new(|| GDWeaponHud::new(0, 0, false));
 pub static GDWeaponHud_PANEL: crate::JavaStatic<i32> = crate::JavaStatic::new(|| 0x142231);
@@ -74,7 +83,7 @@ impl GDWeaponHud {
     }
 
     pub fn new(mut width: i32, mut height: i32, mut hotkeys: bool) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct(width, height, hotkeys))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(width, height, hotkeys))))
     }
     
 
@@ -156,8 +165,8 @@ impl GDWeaponHud {
     
 
     pub fn reload(&mut self, mut remaining: f64, mut duration: f64) {
-        self.remaining = { let java_value = ((0).max(remaining)).clone(); java_value };
-        self.duration = { let java_value = ((0).max(duration)).clone(); java_value };
+        self.remaining = { let java_value = (((0) as f64).max((remaining) as f64)).clone(); java_value };
+        self.duration = { let java_value = (((0) as f64).max((duration) as f64)).clone(); java_value };
     }
     
 
@@ -178,7 +187,7 @@ impl GDWeaponHud {
         let mut label: String = (if ({ let java_field = jcall!(slot).magazine.clone(); java_field }) < 0 { String::from("Unlimited") } else { format!("{}{}", format!("{}{}", ({ let java_field = jcall!(slot).magazine.clone(); java_field }), String::from(" / ")), ((if ({ let java_field = jcall!(slot).reserve.clone(); java_field }) < 0 { String::from("Unlimited") } else { ({ let java_field = jcall!(slot).reserve.clone(); java_field }).clone() }))) });
         GDSettingsDialog::GDSettingsDialog::text(graphics.clone(), ({ let java_field = jcall!(slot).name.clone(); java_field }).clone(), x + 8, y + self.height / 6, GDWeaponHud_TEXT.with(Clone::clone).clone());
         GDSettingsDialog::GDSettingsDialog::text(graphics.clone(), label.clone(), x + 8, y + self.height * 2 / 5, accent.clone());
-        let mut fill: f64 = (if self.remaining > 0.0 && self.duration > 0.0 { (0).max(1.0 - self.remaining / self.duration) } else { (if ({ let java_field = jcall!(slot).magazine.clone(); java_field }) < 0 { ((1) as f64) } else { ((({ let java_field = jcall!(slot).magazine.clone(); java_field })) as f64) / ((({ let java_field = jcall!(slot).capacity.clone(); java_field })) as f64) }) });
+        let mut fill: f64 = (if self.remaining > 0.0 && self.duration > 0.0 { ((0) as f64).max((1.0 - self.remaining / self.duration) as f64) } else { (if ({ let java_field = jcall!(slot).magazine.clone(); java_field }) < 0 { ((1) as f64) } else { ((({ let java_field = jcall!(slot).magazine.clone(); java_field })) as f64) / ((({ let java_field = jcall!(slot).capacity.clone(); java_field })) as f64) }) });
         jcall!(graphics).setColor(0xff000000_u32 as i32 | accent);
         jcall!(graphics).fillRect(x + 8, y + self.height * 11 / 20, ((((((self.width - 16)) as f64) * fill)) as i32), 4);
         for i in (0..{ let java_bound = jcall!(self.slots).size(); java_bound }) {
@@ -219,6 +228,13 @@ pub struct Slot {
     pub reserve: i32,
     pub locked: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Slot
+impl crate::java::lang::JavaCycles::JavaTrace for Slot {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Slot {
@@ -240,7 +256,7 @@ impl Slot {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 }
 

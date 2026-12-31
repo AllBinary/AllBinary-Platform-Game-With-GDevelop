@@ -1,0 +1,62 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.metadata*)
+
+(*jclass GDParameterMetadata extends Object*)
+TYPE
+  GDParameterMetadata* = POINTER TO RECORD (Object)
+    f_type*: Object
+    f_supplementaryInformation*: Object
+    f_optional*: BOOLEAN
+    f_description*: Object
+    f_codeOnly*: BOOLEAN
+    f_longDescription*: Object
+    f_defaultValue*: Object
+    f_name*: Object
+  END
+VAR
+  GDParameterMetadata__sinit: BOOLEAN
+PROCEDURE GDParameterMetadata__clinit*();
+BEGIN
+    IF GDParameterMetadata__sinit THEN RETURN END
+    GDParameterMetadata__sinit := TRUE
+    Object__clinit()
+END GDParameterMetadata__clinit;
+PROCEDURE GDParameterMetadata__initFields*(this: GDParameterMetadata);
+BEGIN
+    this.f_longDescription := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_defaultValue := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+    this.f_name := jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+END GDParameterMetadata__initFields;
+PROCEDURE GDParameterMetadata__init_5__pTTZTZ*(this: GDParameterMetadata; l_type: Object; l_supplementaryInformation: Object; l_optional: BOOLEAN; l_description: Object; l_codeOnly: BOOLEAN);
+BEGIN
+    Object__init_0__h(this)
+    GDParameterMetadata__initFields(this)
+        this.f_type := l_type
+        this.f_supplementaryInformation := l_supplementaryInformation
+        this.f_optional := l_optional
+        this.f_description := l_description
+        this.f_codeOnly := l_codeOnly
+END GDParameterMetadata__init_5__pTTZTZ;
+PROCEDURE GDParameterMetadata__new_5__pTTZTZ*(l_type: Object; l_supplementaryInformation: Object; l_optional: BOOLEAN; l_description: Object; l_codeOnly: BOOLEAN): Object;
+  VAR this: GDParameterMetadata
+BEGIN
+    GDParameterMetadata__clinit()
+    NEW(this)
+    GDParameterMetadata__init_5__pTTZTZ(this, l_type, l_supplementaryInformation, l_optional, l_description, l_codeOnly)
+    RETURN this
+END GDParameterMetadata__new_5__pTTZTZ;
+(*jparams GDParameterMetadata__m_setLongDescription_1__pT_rO String*)
+PROCEDURE (this: GDParameterMetadata) m_setLongDescription_1__pT_rO*(l_longDescription: Object): Object;
+BEGIN
+        this.f_longDescription := l_longDescription
+        RETURN this
+    RETURN NIL
+END m_setLongDescription_1__pT_rO;
+(*jparams GDParameterMetadata__m_setDefaultValue_1__pT_rO String*)
+PROCEDURE (this: GDParameterMetadata) m_setDefaultValue_1__pT_rO*(l_defaultValue: Object): Object;
+BEGIN
+        this.f_defaultValue := l_defaultValue
+        RETURN this
+    RETURN NIL
+END m_setDefaultValue_1__pT_rO;
+

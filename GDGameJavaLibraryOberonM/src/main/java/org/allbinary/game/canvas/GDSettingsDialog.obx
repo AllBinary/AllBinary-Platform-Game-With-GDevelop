@@ -1,0 +1,814 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDSettingsDialog extends Object*)
+TYPE
+  GDSettingsDialog* = POINTER TO RECORD (Object)
+    f_pause*: BOOLEAN
+    f_freeze*: BOOLEAN
+    f_save*: BOOLEAN
+    f_closeOnEscape*: BOOLEAN
+    f_title*: Object
+    f_storage*: Object
+    f_resetLabel*: Object
+    f_bounds*: JIntArray
+    f_buttons*: JObjArray
+    f_rows*: Object
+    f_categories*: Object
+    f_page*: INT32
+    f_selection*: INT32
+    f_first*: INT32
+    f_previousScale*: LONGREAL
+    f_lastInput*: INT64
+    f_changed*: INT64
+    f_moved*: INT64
+    f_closed*: INT64
+    f_clicked*: Object
+  END
+VAR
+  GDSettingsDialog__sinit: BOOLEAN
+  GDSettingsDialog__sv_EMPTY*: Object
+  GDSettingsDialog__sv_SLIDER*: INT32
+  GDSettingsDialog__sv_TOGGLE*: INT32
+  GDSettingsDialog__sv_CHOICE*: INT32
+PROCEDURE GDSettingsDialog__sget_EMPTY*(): Object; BEGIN GDSettingsDialog__clinit(); RETURN GDSettingsDialog__sv_EMPTY END GDSettingsDialog__sget_EMPTY;
+PROCEDURE GDSettingsDialog__sset_EMPTY*(v: Object): Object; BEGIN GDSettingsDialog__clinit(); GDSettingsDialog__sv_EMPTY := v; RETURN v END GDSettingsDialog__sset_EMPTY;
+PROCEDURE GDSettingsDialog__sget_SLIDER*(): INT32; BEGIN GDSettingsDialog__clinit(); RETURN GDSettingsDialog__sv_SLIDER END GDSettingsDialog__sget_SLIDER;
+PROCEDURE GDSettingsDialog__sset_SLIDER*(v: INT32): INT32; BEGIN GDSettingsDialog__clinit(); GDSettingsDialog__sv_SLIDER := v; RETURN v END GDSettingsDialog__sset_SLIDER;
+PROCEDURE GDSettingsDialog__sget_TOGGLE*(): INT32; BEGIN GDSettingsDialog__clinit(); RETURN GDSettingsDialog__sv_TOGGLE END GDSettingsDialog__sget_TOGGLE;
+PROCEDURE GDSettingsDialog__sset_TOGGLE*(v: INT32): INT32; BEGIN GDSettingsDialog__clinit(); GDSettingsDialog__sv_TOGGLE := v; RETURN v END GDSettingsDialog__sset_TOGGLE;
+PROCEDURE GDSettingsDialog__sget_CHOICE*(): INT32; BEGIN GDSettingsDialog__clinit(); RETURN GDSettingsDialog__sv_CHOICE END GDSettingsDialog__sget_CHOICE;
+PROCEDURE GDSettingsDialog__sset_CHOICE*(v: INT32): INT32; BEGIN GDSettingsDialog__clinit(); GDSettingsDialog__sv_CHOICE := v; RETURN v END GDSettingsDialog__sset_CHOICE;
+PROCEDURE GDSettingsDialog__clinit*();
+BEGIN
+    IF GDSettingsDialog__sinit THEN RETURN END
+    GDSettingsDialog__sinit := TRUE
+    Object__clinit()
+    GDSettingsDialog__sv_EMPTY := GDSettingsDialog__new_9__hZZZZTTTAIAT(FALSE, FALSE, FALSE, FALSE, jr_str(""), jr_str(""), jr_str(""), jr_newIntArray(0), jr_newObjArray(0))
+    GDSettingsDialog__sv_SLIDER := 0
+    GDSettingsDialog__sv_TOGGLE := 1
+    GDSettingsDialog__sv_CHOICE := 2
+END GDSettingsDialog__clinit;
+PROCEDURE GDSettingsDialog__initFields*(this: GDSettingsDialog);
+BEGIN
+    this.f_rows := ArrayList__new_0__h()
+    this.f_categories := ArrayList__new_0__h()
+    this.f_previousScale := 1.0D0
+    this.f_lastInput := (-1)
+    this.f_changed := (-1)
+    this.f_moved := (-1)
+    this.f_closed := (-1)
+    this.f_clicked := jr_str("")
+END GDSettingsDialog__initFields;
+PROCEDURE GDSettingsDialog__init_9__pZZZZTTTAIAT*(this: GDSettingsDialog; l_pause: BOOLEAN; l_freeze: BOOLEAN; l_save: BOOLEAN; l_closeOnEscape: BOOLEAN; l_title: Object; l_storage: Object; l_resetLabel: Object; l_bounds: JIntArray; l_buttons: JObjArray);
+BEGIN
+    Object__init_0__h(this)
+    GDSettingsDialog__initFields(this)
+        this.f_pause := l_pause
+        this.f_freeze := l_freeze
+        this.f_save := l_save
+        this.f_closeOnEscape := l_closeOnEscape
+        this.f_title := l_title
+        this.f_storage := l_storage
+        this.f_resetLabel := l_resetLabel
+        this.f_bounds := l_bounds
+        this.f_buttons := l_buttons
+END GDSettingsDialog__init_9__pZZZZTTTAIAT;
+PROCEDURE GDSettingsDialog__new_9__pZZZZTTTAIAT*(l_pause: BOOLEAN; l_freeze: BOOLEAN; l_save: BOOLEAN; l_closeOnEscape: BOOLEAN; l_title: Object; l_storage: Object; l_resetLabel: Object; l_bounds: JIntArray; l_buttons: JObjArray): Object;
+  VAR this: GDSettingsDialog
+BEGIN
+    GDSettingsDialog__clinit()
+    NEW(this)
+    GDSettingsDialog__init_9__pZZZZTTTAIAT(this, l_pause, l_freeze, l_save, l_closeOnEscape, l_title, l_storage, l_resetLabel, l_bounds, l_buttons)
+    RETURN this
+END GDSettingsDialog__new_9__pZZZZTTTAIAT;
+(*jparams GDSettingsDialog__m_add_4__pOOTT_rV GDInstructionState,GDSettingsDialog_Item,String,String*)
+PROCEDURE (this: GDSettingsDialog) m_add_4__pOOTT_rV*(l_state: Object; l_item: Object; l_caption: Object; l_category: Object);
+  VAR
+    l_row: Object
+    l_shared: Object
+    jfi_N99952: INT32
+    jfit_N99952: Object
+BEGIN
+        jfit_N99952 := jm_iterator_0__h(this.f_rows)
+        jfi_N99952 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N99952) THEN EXIT END
+            l_row := jm_next_0__h__cIterator(jfit_N99952)
+            IF jm_equals_1__hT__cString(jgetf_id__cGDSettingsDialog_Item(jgetf_item__cRow(l_row)), jgetf_id__cGDSettingsDialog_Item(l_item)) THEN
+                RETURN
+            END
+        END
+        l_shared := jm_register_3__hOOO__cValues(jgetf_dialogs__cGDInstructionState(l_state), l_state, this, l_item)
+        jm_add_1__hO__cArrayList(this.f_rows, Row__new_3__hOTT(l_shared, l_caption, l_category))
+        IF (~jm_contains_1__hT__cArrayList(this.f_categories, l_category)) THEN
+            jm_add_1__hT__cArrayList(this.f_categories, l_category)
+        END
+END m_add_4__pOOTT_rV;
+(*jparams GDSettingsDialog__m_slider_9__pOTTDDDDTT_rV GDInstructionState,String,String,_,_,_,_,String,String*)
+PROCEDURE (this: GDSettingsDialog) m_slider_9__pOTTDDDDTT_rV*(l_state: Object; l_id: Object; l_label: Object; l_low: LONGREAL; l_high: LONGREAL; l_initial: LONGREAL; l_step: LONGREAL; l_suffix: Object; l_group: Object);
+BEGIN
+        GDSettingsDialog__u_add_4__hOOTT(this, l_state, GDSettingsDialog_Item__new_8__hITDDDDATT(GDSettingsDialog__sget_SLIDER(), l_id, l_low, l_high, l_step, l_initial, jr_newObjArray(0), l_suffix), l_label, l_group)
+END m_slider_9__pOTTDDDDTT_rV;
+(*jparams GDSettingsDialog__m_toggle_5__pOTTZT_rV GDInstructionState,String,String,_,String*)
+PROCEDURE (this: GDSettingsDialog) m_toggle_5__pOTTZT_rV*(l_state: Object; l_id: Object; l_label: Object; l_on: BOOLEAN; l_group: Object);
+  PROCEDURE jif_N100877(): INT32;
+  BEGIN
+    IF l_on THEN RETURN 1 ELSE RETURN 0 END
+  END jif_N100877;
+BEGIN
+        GDSettingsDialog__u_add_4__hOOTT(this, l_state, GDSettingsDialog_Item__new_8__hITIIIIATT(GDSettingsDialog__sget_TOGGLE(), l_id, 0, 1, 1, jif_N100877(), jr_newObjArray(0), jr_str("")), l_label, l_group)
+END m_toggle_5__pOTTZT_rV;
+(*jparams GDSettingsDialog__m_choice_6__pOTTTIT_rV GDInstructionState,String,String,String,_,String*)
+PROCEDURE (this: GDSettingsDialog) m_choice_6__pOTTTIT_rV*(l_state: Object; l_id: Object; l_label: Object; l_values: Object; l_initial_j1: INT32; l_group: Object);
+  VAR
+    l_options: JObjArray
+BEGIN
+        l_options := jr_toObjArray(jm_split_1__hT__cString(l_values, jr_str(",")))
+        GDSettingsDialog__u_add_4__hOOTT(this, l_state, GDSettingsDialog_Item__new_8__hITIIIIATT(GDSettingsDialog__sget_CHOICE(), l_id, 0, (jr_alen(l_options) - 1), 1, l_initial_j1, l_options, jr_str("")), l_label, l_group)
+END m_choice_6__pOTTTIT_rV;
+(*jparams GDSettingsDialog__m_describe_2__pTT_rV String,String*)
+PROCEDURE (this: GDSettingsDialog) m_describe_2__pTT_rV*(l_id: Object; l_text: Object);
+  VAR
+    l_row: Object
+    jfi_N101461: INT32
+    jfit_N101461: Object
+BEGIN
+        jfit_N101461 := jm_iterator_0__h(this.f_rows)
+        jfi_N101461 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N101461) THEN EXIT END
+            l_row := jm_next_0__h__cIterator(jfit_N101461)
+            IF jm_equals_1__hT__cString(jgetf_id__cGDSettingsDialog_Item(jgetf_item__cRow(l_row)), l_id) THEN
+                jgetf_description__cRow(l_row) := l_text
+            END
+        END
+END m_describe_2__pTT_rV;
+(*jparams GDSettingsDialog__m_reset_1__pO_rV GDGameLayer*)
+PROCEDURE (this: GDSettingsDialog) m_reset_1__pO_rV*(l_layer: Object);
+BEGIN
+        jm_clear_0__h__cArrayList(this.f_rows)
+        jm_clear_0__h__cArrayList(this.f_categories)
+        this.f_lastInput := (-1)
+        this.f_closed := (-1)
+        this.f_moved := (-1)
+        this.f_changed := (-1)
+        this.f_clicked := jr_str("")
+        jm_setVisible_1__hZ__cGDGameLayer(l_layer, FALSE)
+END m_reset_1__pO_rV;
+(*jparams GDSettingsDialog__m_open_2__pOO_rV GDInstructionState,GDGameLayer*)
+PROCEDURE (this: GDSettingsDialog) m_open_2__pOO_rV*(l_state: Object; l_layer: Object);
+BEGIN
+        IF ((~jm_isVisible_0__h__cGDGameLayer(l_layer)) & this.f_freeze) THEN
+            this.f_previousScale := jgetf_timeScale__cGDInstructionState(l_state)
+            jgetf_timeScale__cGDInstructionState(l_state) := 0.0D0
+        END
+        IF (~this.f_pause) THEN
+            jgetf_active__cValues(jgetf_dialogs__cGDInstructionState(l_state)) := this.f_storage
+        END
+        this.f_page := 0
+        this.f_selection := 0
+        this.f_first := 0
+        this.f_lastInput := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        this.f_closed := (-1)
+        this.f_clicked := jr_str("")
+        jm_setVisible_1__hZ__cGDGameLayer(l_layer, TRUE)
+END m_open_2__pOO_rV;
+(*jparams GDSettingsDialog__m_close_2__pOO_rV GDInstructionState,GDGameLayer*)
+PROCEDURE (this: GDSettingsDialog) m_close_2__pOO_rV*(l_state: Object; l_layer: Object);
+BEGIN
+        IF this.f_freeze THEN
+            jgetf_timeScale__cGDInstructionState(l_state) := this.f_previousScale
+        END
+        this.f_closed := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        jm_setVisible_1__hZ__cGDGameLayer(l_layer, FALSE)
+END m_close_2__pOO_rV;
+PROCEDURE (this: GDSettingsDialog) m_page_0__p_rI*(): INT32;
+BEGIN
+        RETURN this.f_page
+    RETURN 0
+END m_page_0__p_rI;
+PROCEDURE (this: GDSettingsDialog) m_rowCount_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_size_0__h__cArrayList(this.f_rows)
+    RETURN 0
+END m_rowCount_0__p_rI;
+PROCEDURE (this: GDSettingsDialog) m_wasClosed_1__pJ_rZ*(l_frame: INT64): BOOLEAN;
+BEGIN
+        RETURN (this.f_closed = l_frame)
+    RETURN FALSE
+END m_wasClosed_1__pJ_rZ;
+PROCEDURE (this: GDSettingsDialog) m_moved_1__pJ_rZ*(l_frame: INT64): BOOLEAN;
+BEGIN
+        RETURN (this.f_moved = l_frame)
+    RETURN FALSE
+END m_moved_1__pJ_rZ;
+PROCEDURE (this: GDSettingsDialog) m_changed_1__pJ_rZ*(l_frame: INT64): BOOLEAN;
+BEGIN
+        RETURN (this.f_changed = l_frame)
+    RETURN FALSE
+END m_changed_1__pJ_rZ;
+(*jparams GDSettingsDialog__m_clicked_1__pT_rZ String*)
+PROCEDURE (this: GDSettingsDialog) m_clicked_1__pT_rZ*(l_name: Object): BOOLEAN;
+BEGIN
+        RETURN ((~jm_isEmpty_0__h__cString(l_name)) & jm_equalsIgnoreCase_1__hT__cString(this.f_clicked, l_name))
+    RETURN FALSE
+END m_clicked_1__pT_rZ;
+PROCEDURE (this: GDSettingsDialog) m_count_0__p_rI*(): INT32;
+  VAR
+    l_count: INT32
+    l_category: Object
+    l_row: Object
+    jfi_N103183: INT32
+    jfit_N103183: Object
+BEGIN
+        IF this.f_pause THEN
+            RETURN jr_alen(this.f_buttons)
+        END
+        IF jm_isEmpty_0__h__cArrayList(this.f_categories) THEN
+            RETURN 0
+        END
+        l_count := 0
+        l_category := jm_get_1__hI__cArrayList(this.f_categories, this.f_page)
+        jfit_N103183 := jm_iterator_0__h(this.f_rows)
+        jfi_N103183 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N103183) THEN EXIT END
+            l_row := jm_next_0__h__cIterator(jfit_N103183)
+            IF jm_equals_1__hT__cString(jgetf_category__cRow(l_row), l_category) THEN
+                l_count := l_count + 1
+            END
+        END
+        RETURN l_count
+    RETURN 0
+END m_count_0__p_rI;
+PROCEDURE (this: GDSettingsDialog) m_row_1__pI_rO*(l_index: INT32): Object;
+  VAR
+    l_category: Object
+    l_current: INT32
+    l_row: Object
+    jfi_N103430: INT32
+    jfit_N103430: Object
+BEGIN
+        l_category := jm_get_1__hI__cArrayList(this.f_categories, this.f_page)
+        l_current := 0
+        jfit_N103430 := jm_iterator_0__h(this.f_rows)
+        jfi_N103430 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N103430) THEN EXIT END
+            l_row := jm_next_0__h__cIterator(jfit_N103430)
+            IF (jm_equals_1__hT__cString(jgetf_category__cRow(l_row), l_category) & (jr_postincI(l_current) = l_index)) THEN
+                RETURN l_row
+            END
+        END
+        jr_throw(IndexOutOfBoundsException__new_1__hT(jr_concat(jr_str("Settings row "), jr_strI(l_index))))
+    RETURN NIL
+END m_row_1__pI_rO;
+PROCEDURE (this: GDSettingsDialog) m_capacity_0__p_rI*(): INT32;
+BEGIN
+        IF this.f_pause THEN
+            RETURN jr_alen(this.f_buttons)
+        END
+        RETURN Math__s_max_2__hII(1, jr_idiv(((this.f_bounds.a[22] + this.f_bounds.a[2])), ((this.f_bounds.a[6] + this.f_bounds.a[2]))))
+    RETURN 0
+END m_capacity_0__p_rI;
+PROCEDURE (this: GDSettingsDialog) m_top_1__pI_rI*(l_index: INT32): INT32;
+BEGIN
+        RETURN (this.f_bounds.a[4] + (((l_index - this.f_first)) * ((this.f_bounds.a[6] + this.f_bounds.a[2]))))
+    RETURN 0
+END m_top_1__pI_rI;
+PROCEDURE GDSettingsDialog__s_contains_4__pAIIII*(l_bounds: JIntArray; l_offset: INT32; l_x: INT32; l_y: INT32): BOOLEAN;
+BEGIN
+    GDSettingsDialog__clinit()
+        RETURN ((((l_x >= l_bounds.a[l_offset]) & (l_y >= l_bounds.a[(l_offset + 1)])) & (l_x < (l_bounds.a[l_offset] + l_bounds.a[(l_offset + 2)]))) & (l_y < (l_bounds.a[(l_offset + 1)] + l_bounds.a[(l_offset + 3)])))
+    RETURN FALSE
+END GDSettingsDialog__s_contains_4__pAIIII;
+(*jparams GDSettingsDialog__m_adjust_3__pOOD_rV GDInstructionState,GDSettingsDialog_Item,_*)
+PROCEDURE (this: GDSettingsDialog) m_adjust_3__pOOD_rV*(l_state: Object; l_item: Object; l_desired: LONGREAL);
+  VAR
+    l_previous: LONGREAL
+BEGIN
+        l_previous := jgetf_value__cGDSettingsDialog_Item(l_item)
+        jm_assign_1__hD__cGDSettingsDialog_Item(l_item, l_desired)
+        IF (l_previous # jgetf_value__cGDSettingsDialog_Item(l_item)) THEN
+            this.f_changed := jm_frameIndex_0__h__cGDInstructionState(l_state)
+            jm_write_3__hOOO__cValues(jgetf_dialogs__cGDInstructionState(l_state), l_state, this, l_item)
+        END
+END m_adjust_3__pOOD_rV;
+(*jparams GDSettingsDialog__m_select_2__pOI_rV GDInstructionState,_*)
+PROCEDURE (this: GDSettingsDialog) m_select_2__pOI_rV*(l_state: Object; l_index: INT32);
+BEGIN
+        IF (this.f_selection # l_index) THEN
+            this.f_moved := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        END
+        this.f_selection := l_index
+        this.f_first := Math__s_max_2__hII(0, Math__s_min_2__hII(this.f_first, l_index))
+        IF (l_index >= (this.f_first + GDSettingsDialog__u_capacity_0__h(this))) THEN
+            this.f_first := ((l_index - GDSettingsDialog__u_capacity_0__h(this)) + 1)
+        END
+END m_select_2__pOI_rV;
+(*jparams GDSettingsDialog__m_input_2__pOO_rV GDInstructionState,GDGameLayer*)
+PROCEDURE (this: GDSettingsDialog) m_input_2__pOO_rV*(l_state: Object; l_layer: Object);
+  VAR
+    l_frame: INT64
+    l_px: INT32
+    l_py: INT32
+    l_row: Object
+    l_requested_j1: INT32
+    l_count: INT32
+    l_left: INT32
+    l_width: INT32
+    l_hit: BOOLEAN
+    l_i: INT32
+    l_confirm: BOOLEAN
+    l_previous_j1: BOOLEAN
+    l_next: BOOLEAN
+    l_item: Object
+    l_sliderLeft: INT32
+    l_fraction: LONGREAL
+    l_step_j1: INT32
+    l_size: INT32
+    jfi_N105581: INT32
+    jfit_N105581: Object
+  PROCEDURE jif_N107699(): LONGREAL;
+  BEGIN
+    IF l_previous_j1 THEN RETURN (-jgetf_step__cGDSettingsDialog_Item(l_item)) ELSE RETURN jgetf_step__cGDSettingsDialog_Item(l_item) END
+  END jif_N107699;
+  PROCEDURE jif_N108119(): INT32;
+  BEGIN
+    IF (l_previous_j1 OR (l_hit & (l_px < (l_left + jr_idiv((l_width * 3), 5))))) THEN RETURN (-1) ELSE RETURN 1 END
+  END jif_N108119;
+  PROCEDURE jif_N108448(): INT32;
+  BEGIN
+    IF (jgetf_value__cGDSettingsDialog_Item(l_item) >= 0.5D0) THEN RETURN 0 ELSE RETURN 1 END
+  END jif_N108448;
+BEGIN
+        l_frame := jm_frameIndex_0__h__cGDInstructionState(l_state)
+        IF (this.f_lastInput = l_frame) THEN
+            RETURN
+        END
+        this.f_lastInput := l_frame
+        this.f_clicked := jr_str("")
+        IF (~jm_isVisible_0__h__cGDGameLayer(l_layer)) THEN
+            RETURN
+        END
+        l_px := jm_dialogCoordinate_2__hOZ__cGDInstructionState(l_state, l_layer, TRUE)
+        l_py := jm_dialogCoordinate_2__hOZ__cGDInstructionState(l_state, l_layer, FALSE)
+        IF (((this.f_closeOnEscape & jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Escape")))) OR (((~this.f_pause) & GDSettingsDialog__s_contains_4__hAIIII(this.f_bounds, 11, l_px, l_py)))) THEN
+            GDSettingsDialog__u_close_2__hOO(this, l_state, l_layer)
+            RETURN
+        END
+        IF (~this.f_pause) THEN
+            IF GDSettingsDialog__s_contains_4__hAIIII(this.f_bounds, 15, l_px, l_py) THEN
+                jfit_N105581 := jm_iterator_0__h(this.f_rows)
+                jfi_N105581 := 0
+                LOOP
+                    IF ~jm_hasNext_0__h__cIterator(jfit_N105581) THEN EXIT END
+                    l_row := jm_next_0__h__cIterator(jfit_N105581)
+                    GDSettingsDialog__u_adjust_3__hOOD(this, l_state, jgetf_item__cRow(l_row), jgetf_initial__cGDSettingsDialog_Item(jgetf_item__cRow(l_row)))
+                END
+                RETURN
+            END
+            IF ((((jm_size_0__h__cArrayList(this.f_categories) > 1) & (l_py >= this.f_bounds.a[8])) & (l_py < (this.f_bounds.a[8] + this.f_bounds.a[10]))) & (l_px >= this.f_bounds.a[7])) THEN
+                l_requested_j1 := jr_idiv(((l_px - this.f_bounds.a[7])), ((this.f_bounds.a[9] + this.f_bounds.a[2])))
+                IF ((l_requested_j1 < jm_size_0__h__cArrayList(this.f_categories)) & (l_requested_j1 # this.f_page)) THEN
+                    this.f_page := l_requested_j1
+                    this.f_first := 0
+                    this.f_selection := 0
+                    this.f_moved := l_frame
+                END
+                RETURN
+            END
+        END
+        l_count := GDSettingsDialog__u_count_0__h(this)
+        IF (l_count = 0) THEN
+            RETURN
+        END
+        IF (jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Up")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("w"))) THEN
+            GDSettingsDialog__u_select_2__hOI(this, l_state, jr_irem((((this.f_selection + l_count) - 1)), l_count))
+        END
+        IF (jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Down")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("s"))) THEN
+            GDSettingsDialog__u_select_2__hOI(this, l_state, jr_irem(((this.f_selection + 1)), l_count))
+        END
+        l_left := this.f_bounds.a[3]
+        l_width := this.f_bounds.a[5]
+        l_hit := FALSE
+        IF ((l_px >= l_left) & (l_px < (l_left + l_width))) THEN
+            l_i := this.f_first
+            LOOP
+                IF ~((l_i < Math__s_min_2__hII(l_count, (this.f_first + GDSettingsDialog__u_capacity_0__h(this))))) THEN EXIT END
+                IF ((l_py >= GDSettingsDialog__u_top_1__hI(this, l_i)) & (l_py < (GDSettingsDialog__u_top_1__hI(this, l_i) + this.f_bounds.a[6]))) THEN
+                    GDSettingsDialog__u_select_2__hOI(this, l_state, l_i)
+                    l_hit := TRUE
+                    EXIT
+                END
+                l_i := l_i + 1
+            END
+        END
+        l_confirm := (jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Return")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Space")))
+        IF this.f_pause THEN
+            IF (l_hit OR l_confirm) THEN
+                this.f_clicked := this.f_buttons.a[this.f_selection]
+                GDSettingsDialog__u_close_2__hOO(this, l_state, l_layer)
+            END
+            RETURN
+        END
+        l_previous_j1 := (jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Left")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("a")))
+        l_next := (jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("Right")) OR jm_justPressed_1__hT__cGDInstructionState(l_state, jr_str("d")))
+        IF ((((~l_hit) & (~l_previous_j1)) & (~l_next)) & (~l_confirm)) THEN
+            RETURN
+        END
+        l_item := jgetf_item__cRow(GDSettingsDialog__u_row_1__hI(this, this.f_selection))
+        IF (jgetf_kind__cGDSettingsDialog_Item(l_item) = GDSettingsDialog__sget_TOGGLE()) THEN
+            GDSettingsDialog__u_adjust_3__hOOI(this, l_state, l_item, jif_N108448())
+        ELSIF (jgetf_kind__cGDSettingsDialog_Item(l_item) = GDSettingsDialog__sget_CHOICE()) THEN
+            l_step_j1 := jif_N108119()
+            l_size := jr_alen(jgetf_choices__cGDSettingsDialog_Item(l_item))
+            IF (l_size > 0) THEN
+                GDSettingsDialog__u_adjust_3__hOOI(this, l_state, l_item, jr_irem((((jr_d2i(jgetf_value__cGDSettingsDialog_Item(l_item)) + l_size) + l_step_j1)), l_size))
+            END
+        ELSIF l_hit THEN
+            l_sliderLeft := (l_left + jr_idiv(l_width, 2))
+            l_fraction := (jr_d(jr_d(((l_px - l_sliderLeft)))) / jr_d(Math__s_max_2__hII(1, (jr_idiv(l_width, 2) - 100))))
+            GDSettingsDialog__u_adjust_3__hOOD(this, l_state, l_item, (jgetf_low__cGDSettingsDialog_Item(l_item) + (((jgetf_high__cGDSettingsDialog_Item(l_item) - jgetf_low__cGDSettingsDialog_Item(l_item))) * Math__s_max_2__hID(0, Math__s_min_2__hID(1, l_fraction)))))
+        ELSIF (~l_confirm) THEN
+            GDSettingsDialog__u_adjust_3__hOOD(this, l_state, l_item, (jgetf_value__cGDSettingsDialog_Item(l_item) + (jif_N107699())))
+        END
+END m_input_2__pOO_rV;
+(*jparams GDSettingsDialog__s_box_6__pOIIIII Graphics,_,_,_,_,_*)
+PROCEDURE GDSettingsDialog__s_box_6__pOIIIII*(l_g: Object; l_left: INT32; l_top: INT32; l_w: INT32; l_h: INT32; l_color: INT32);
+BEGIN
+    GDSettingsDialog__clinit()
+        IF ((l_w <= 0) OR (l_h <= 0)) THEN
+            RETURN
+        END
+        jm_setColor_1__hI__cGraphics(l_g, BITOR((-16777216), l_color))
+        IF ((l_w < 12) OR (l_h < 12)) THEN
+            jm_fillRect_4__hIIII__cGraphics(l_g, l_left, l_top, l_w, l_h)
+            RETURN
+        END
+        jm_fillRect_4__hIIII__cGraphics(l_g, l_left, (l_top + 4), l_w, (l_h - 8))
+        jm_fillRect_4__hIIII__cGraphics(l_g, (l_left + 1), (l_top + 2), (l_w - 2), 2)
+        jm_fillRect_4__hIIII__cGraphics(l_g, (l_left + 1), ((l_top + l_h) - 4), (l_w - 2), 2)
+        jm_fillRect_4__hIIII__cGraphics(l_g, (l_left + 2), (l_top + 1), (l_w - 4), 1)
+        jm_fillRect_4__hIIII__cGraphics(l_g, (l_left + 2), ((l_top + l_h) - 2), (l_w - 4), 1)
+        jm_fillRect_4__hIIII__cGraphics(l_g, (l_left + 4), l_top, (l_w - 8), 1)
+        jm_fillRect_4__hIIII__cGraphics(l_g, (l_left + 4), ((l_top + l_h) - 1), (l_w - 8), 1)
+END GDSettingsDialog__s_box_6__pOIIIII;
+(*jparams GDSettingsDialog__s_text_5__pOTIII Graphics,String,_,_,_*)
+PROCEDURE GDSettingsDialog__s_text_5__pOTIII*(l_g: Object; l_label: Object; l_left: INT32; l_middle: INT32; l_color: INT32);
+BEGIN
+    GDSettingsDialog__clinit()
+        jm_setColor_1__hI__cGraphics(l_g, BITOR((-16777216), l_color))
+        jm_drawString_4__hTIII__cGraphics(l_g, l_label, l_left, (l_middle - jr_idiv(jm_getHeight_0__h__cFont(jm_getFont_0__h__cGraphics(l_g)), 2)), BITOR(Graphics__sget_TOP(), Graphics__sget_LEFT()))
+END GDSettingsDialog__s_text_5__pOTIII;
+(*jparams GDSettingsDialog__s_center_4__pOTII Graphics,String,_,_*)
+PROCEDURE GDSettingsDialog__s_center_4__pOTII*(l_g: Object; l_label: Object; l_x: INT32; l_middle: INT32);
+BEGIN
+    GDSettingsDialog__clinit()
+        GDSettingsDialog__s_text_5__hOTIII(l_g, l_label, (l_x - jr_idiv(jm_stringWidth_1__hT__cFont(jm_getFont_0__h__cGraphics(l_g), l_label), 2)), l_middle, 16777215)
+END GDSettingsDialog__s_center_4__pOTII;
+(*jparams GDSettingsDialog__m_paint_3__pOII_rV Graphics,_,_*)
+PROCEDURE (this: GDSettingsDialog) m_paint_3__pOII_rV*(l_graphics: Object; l_x: INT32; l_y: INT32);
+  VAR
+    l_original: Object
+    l_color: INT32
+    l_width: INT32
+    l_height: INT32
+    l_accent: INT32
+    l_left: INT32
+    l_i: INT32
+    l_w: INT32
+    l_h: INT32
+    l_top: INT32
+    l_middle: INT32
+    l_row: Object
+    l_item: Object
+    l_track: INT32
+    l_range: INT32
+    l_fill: INT32
+    jres_N110275: JAny
+    jexc_N110275: Object
+    jtbrk_N110275: BOOLEAN
+    jtcont_N110275: BOOLEAN
+  PROCEDURE jif_N110240(): INT32;
+  BEGIN
+    IF this.f_pause THEN RETURN 10049978 ELSE RETURN 3239599 END
+  END jif_N110240;
+  PROCEDURE jif_N111303(): INT32;
+  BEGIN
+    IF (l_i = this.f_page) THEN RETURN l_accent ELSE RETURN 3295075 END
+  END jif_N111303;
+  PROCEDURE jif_N112716(): INT32;
+  BEGIN
+    IF (l_i = this.f_selection) THEN RETURN l_accent ELSE RETURN 2769246 END
+  END jif_N112716;
+  PROCEDURE jif_N113260(): INT32;
+  BEGIN
+    IF (jgetf_value__cGDSettingsDialog_Item(l_item) >= 0.5D0) THEN RETURN 2521432 ELSE RETURN 5464185 END
+  END jif_N113260;
+  PROCEDURE jtry_N110275();
+  BEGIN
+            GDSettingsDialog__s_box_6__hOIIIII(l_graphics, (l_x + 16), (l_y + 16), (l_width - 32), (l_height - 32), 1517120)
+            jm_setFont_1__hO__cGraphics(l_graphics, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), 30))
+            GDSettingsDialog__s_center_4__hOTII(l_graphics, this.f_title, (l_x + jr_idiv(l_width, 2)), (l_y + 58))
+            jm_setFont_1__hO__cGraphics(l_graphics, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), 22))
+            IF (~this.f_pause) THEN
+                GDSettingsDialog__s_box_6__hOIIIII(l_graphics, (l_x + this.f_bounds.a[11]), (l_y + this.f_bounds.a[12]), this.f_bounds.a[13], this.f_bounds.a[14], 9779812)
+                GDSettingsDialog__s_center_4__hOTII(l_graphics, jr_str("X"), ((l_x + this.f_bounds.a[11]) + jr_idiv(this.f_bounds.a[13], 2)), ((l_y + this.f_bounds.a[12]) + jr_idiv(this.f_bounds.a[14], 2)))
+                IF (jm_size_0__h__cArrayList(this.f_categories) > 1) THEN
+                    l_i := 0
+                    WHILE (l_i < jm_size_0__h__cArrayList(this.f_categories)) DO
+                        l_left := ((l_x + this.f_bounds.a[7]) + (l_i * ((this.f_bounds.a[9] + this.f_bounds.a[2]))))
+                        GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_left, (l_y + this.f_bounds.a[8]), this.f_bounds.a[9], this.f_bounds.a[10], jif_N111303())
+                        GDSettingsDialog__s_center_4__hOOII(l_graphics, jm_get_1__hI__cArrayList(this.f_categories, l_i), (l_left + jr_idiv(this.f_bounds.a[9], 2)), ((l_y + this.f_bounds.a[8]) + jr_idiv(this.f_bounds.a[10], 2)))
+                        l_i := l_i + 1
+                    END
+                END
+                GDSettingsDialog__s_box_6__hOIIIII(l_graphics, (l_x + this.f_bounds.a[15]), (l_y + this.f_bounds.a[16]), this.f_bounds.a[17], this.f_bounds.a[18], 8406630)
+                GDSettingsDialog__s_center_4__hOTII(l_graphics, this.f_resetLabel, ((l_x + this.f_bounds.a[15]) + jr_idiv(this.f_bounds.a[17], 2)), ((l_y + this.f_bounds.a[16]) + jr_idiv(this.f_bounds.a[18], 2)))
+                IF (((GDSettingsDialog__u_count_0__h(this) > 0) & (~jm_isEmpty_0__h__cString(jgetf_description__cRow(GDSettingsDialog__u_row_1__hI(this, this.f_selection))))) & (l_width > 700)) THEN
+                    jm_setFont_1__hO__cGraphics(l_graphics, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_PLAIN(), 18))
+                    GDSettingsDialog__s_text_5__hOTIII(l_graphics, jgetf_description__cRow(GDSettingsDialog__u_row_1__hI(this, this.f_selection)), (((l_x + this.f_bounds.a[15]) + this.f_bounds.a[17]) + 14), ((l_y + this.f_bounds.a[16]) + jr_idiv(this.f_bounds.a[18], 2)), 12307940)
+                    jm_setFont_1__hO__cGraphics(l_graphics, Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM(), Font__sget_STYLE_BOLD(), 22))
+                END
+            END
+            l_left := (l_x + this.f_bounds.a[3])
+            l_w := this.f_bounds.a[5]
+            l_h := this.f_bounds.a[6]
+            l_i := this.f_first
+            WHILE (l_i < Math__s_min_2__hII(GDSettingsDialog__u_count_0__h(this), (this.f_first + GDSettingsDialog__u_capacity_0__h(this)))) DO
+                l_top := (l_y + GDSettingsDialog__u_top_1__hI(this, l_i))
+                l_middle := (l_top + jr_idiv(l_h, 2))
+                GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_left, l_top, l_w, l_h, jif_N112716())
+                IF this.f_pause THEN
+                    GDSettingsDialog__s_center_4__hOTII(l_graphics, this.f_buttons.a[l_i], (l_left + jr_idiv(l_w, 2)), l_middle)
+                ELSE
+                    l_row := GDSettingsDialog__u_row_1__hI(this, l_i)
+                    l_item := jgetf_item__cRow(l_row)
+                    GDSettingsDialog__s_text_5__hOTIII(l_graphics, jgetf_caption__cRow(l_row), (l_left + 16), l_middle, 16777215)
+                    IF (jgetf_kind__cGDSettingsDialog_Item(l_item) = GDSettingsDialog__sget_SLIDER()) THEN
+                        l_track := (l_left + jr_idiv(l_w, 2))
+                        l_range := (jr_idiv(l_w, 2) - 100)
+                        l_fill := jr_l2i(Math__s_round_1__hD(((jr_d(l_range) * ((jgetf_value__cGDSettingsDialog_Item(l_item) - jgetf_low__cGDSettingsDialog_Item(l_item)))) / Math__s_max_2__hDD(0.000001D0, (jgetf_high__cGDSettingsDialog_Item(l_item) - jgetf_low__cGDSettingsDialog_Item(l_item))))))
+                        GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_track, (l_middle - 4), l_range, 8, 1055787)
+                        IF (l_fill > 0) THEN
+                            GDSettingsDialog__s_box_6__hOIIIII(l_graphics, l_track, (l_middle - 4), l_fill, 8, 8968685)
+                        END
+                        jm_setColor_1__hI__cGraphics(l_graphics, (-1))
+                        jm_fillArc_6__hIIIIII__cGraphics(l_graphics, ((l_track + l_fill) - 8), (l_middle - 8), 16, 16, 0, 360)
+                        GDSettingsDialog__s_center_4__hOOII(l_graphics, jm_label_0__h__cGDSettingsDialog_Item(l_item), ((l_left + l_w) - 51), l_middle)
+                    ELSIF (jgetf_kind__cGDSettingsDialog_Item(l_item) = GDSettingsDialog__sget_TOGGLE()) THEN
+                        GDSettingsDialog__s_box_6__hOIIIII(l_graphics, ((l_left + l_w) - 108), (l_top + 14), 90, (l_h - 28), jif_N113260())
+                        GDSettingsDialog__s_center_4__hOOII(l_graphics, jm_label_0__h__cGDSettingsDialog_Item(l_item), ((l_left + l_w) - 63), l_middle)
+                    ELSE
+                        GDSettingsDialog__s_center_4__hOTII(l_graphics, jr_concat(jr_concat(jr_str("<  "), jm_label_0__h__cGDSettingsDialog_Item(l_item)), jr_str("  >")), (l_left + jr_idiv((3 * l_w), 4)), l_middle)
+                    END
+                END
+                l_i := l_i + 1
+            END
+  END jtry_N110275;
+BEGIN
+        l_original := jm_getFont_0__h__cGraphics(l_graphics)
+        l_color := jm_getColor_0__h__cGraphics(l_graphics)
+        l_width := this.f_bounds.a[0]
+        l_height := this.f_bounds.a[1]
+        l_accent := jif_N110240()
+        jtbrk_N110275 := FALSE; jtcont_N110275 := FALSE; jres_N110275 := NIL
+        PCALL(jres_N110275, jtry_N110275)
+        IF jres_N110275 # NIL THEN
+            jexc_N110275 := jr_excObj(jres_N110275)
+            IF TRUE THEN
+            jm_setFont_1__hO__cGraphics(l_graphics, l_original)
+            jm_setColor_1__hI__cGraphics(l_graphics, l_color)
+                RAISE(jres_N110275)
+            END
+        END
+            jm_setFont_1__hO__cGraphics(l_graphics, l_original)
+            jm_setColor_1__hI__cGraphics(l_graphics, l_color)
+END m_paint_3__pOII_rV;
+
+(*jclass Values extends Object*)
+(*jouter Values GDSettingsDialog static*)
+TYPE
+  Values* = POINTER TO RECORD (Object)
+    f_settings*: Object
+    f_active*: Object
+    f_client*: Object
+  END
+VAR
+  Values__sinit: BOOLEAN
+PROCEDURE Values__clinit*();
+BEGIN
+    IF Values__sinit THEN RETURN END
+    Values__sinit := TRUE
+    Object__clinit()
+END Values__clinit;
+PROCEDURE Values__initFields*(this: Values);
+BEGIN
+    this.f_settings := HashMap__new_0__h()
+    this.f_active := jr_str("")
+END Values__initFields;
+PROCEDURE Values__init_0__p*(this: Values);
+BEGIN
+    Object__init_0__h(this)
+    Values__initFields(this)
+END Values__init_0__p;
+PROCEDURE Values__new_0__p*(): Object;
+  VAR this: Values
+BEGIN
+    Values__clinit()
+    NEW(this)
+    Values__init_0__p(this)
+    RETURN this
+END Values__new_0__p;
+(*jparams Values__m_bind_1__pO_rV AbeClientInformationInterface*)
+PROCEDURE (this: Values) m_bind_1__pO_rV*(l_client: Object);
+BEGIN
+            this.f_client := l_client
+END m_bind_1__pO_rV;
+PROCEDURE (this: Values) m_clear_0__p_rV*();
+BEGIN
+            jm_clear_0__h__cHashMap(this.f_settings)
+            this.f_active := jr_str("")
+END m_clear_0__p_rV;
+(*jparams Values__m_register_3__pOOO_rO GDInstructionState,GDSettingsDialog,GDSettingsDialog_Item*)
+PROCEDURE (this: Values) m_register_3__pOOO_rO*(l_state: Object; l_dialog: Object; l_item: Object): Object;
+  VAR
+    l_key: Object
+    l_record: Object
+    l_entry: Object
+    l_number: Object
+  PROCEDURE jif_N95974(): Object;
+  BEGIN
+    IF jisa_JSONObject(l_entry) THEN RETURN jm_get_1__hT__cJSONObject((jcast_JSONObject(l_entry)), jr_str("value")) ELSE RETURN l_entry END
+  END jif_N95974;
+BEGIN
+            this.f_active := jgetf_storage__cGDSettingsDialog(l_dialog)
+            l_key := jr_concat(jr_concat(this.f_active, jr_str("/")), jgetf_id__cGDSettingsDialog_Item(l_item))
+            IF jm_containsKey_1__hT__cHashMap(this.f_settings, l_key) THEN
+                RETURN jm_get_1__hT__cHashMap(this.f_settings, l_key)
+            END
+            IF (jgetf_save__cGDSettingsDialog(l_dialog) & (~jm_isEmpty_0__h__cString(this.f_active))) THEN
+                l_record := jm_load_3__hTOZ__cGDInstructionState(l_state, this.f_active, this.f_client, TRUE)
+                IF jm_has_1__hT__cJSONObject(l_record, jgetf_id__cGDSettingsDialog_Item(l_item)) THEN
+                    l_entry := jm_get_1__hT__cJSONObject(l_record, jgetf_id__cGDSettingsDialog_Item(l_item))
+                    l_number := jif_N95974()
+                    jm_assign_1__hD__cGDSettingsDialog_Item(l_item, Double__s_parseDouble_1__hT(jm_toString_0__h__cObject(l_number)))
+                END
+            END
+            jm_put_2__hTO__cHashMap(this.f_settings, l_key, l_item)
+            RETURN l_item
+    RETURN NIL
+END m_register_3__pOOO_rO;
+(*jparams Values__m_write_3__pOOO_rV GDInstructionState,GDSettingsDialog,GDSettingsDialog_Item*)
+PROCEDURE (this: Values) m_write_3__pOOO_rV*(l_state: Object; l_dialog: Object; l_item: Object);
+BEGIN
+            this.f_active := jgetf_storage__cGDSettingsDialog(l_dialog)
+            IF (jgetf_save__cGDSettingsDialog(l_dialog) & (~jm_isEmpty_0__h__cString(this.f_active))) THEN
+                jm_storeValue_5__hTOTDO__cGDInstructionState(l_state, this.f_active, jm_load_3__hTOZ__cGDInstructionState(l_state, this.f_active, this.f_client, FALSE), jgetf_id__cGDSettingsDialog_Item(l_item), jgetf_value__cGDSettingsDialog_Item(l_item), this.f_client)
+            END
+END m_write_3__pOOO_rV;
+(*jparams Values__m_number_1__pT_rD String*)
+PROCEDURE (this: Values) m_number_1__pT_rD*(l_id: Object): LONGREAL;
+  VAR
+    l_key: Object
+  PROCEDURE jif_N96690(): LONGREAL;
+  BEGIN
+    IF jm_containsKey_1__hT__cHashMap(this.f_settings, l_key) THEN RETURN jgetf_value__cGDSettingsDialog_Item(jm_get_1__hT__cHashMap(this.f_settings, l_key)) ELSE RETURN 0 END
+  END jif_N96690;
+BEGIN
+            l_key := jr_concat(jr_concat(this.f_active, jr_str("/")), l_id)
+            RETURN jif_N96690()
+    RETURN 0.0D0
+END m_number_1__pT_rD;
+(*jparams Values__m_label_1__pT_rT String*)
+PROCEDURE (this: Values) m_label_1__pT_rT*(l_id: Object): Object;
+  VAR
+    l_key: Object
+  PROCEDURE jif_N96890(): Object;
+  BEGIN
+    IF jm_containsKey_1__hT__cHashMap(this.f_settings, l_key) THEN RETURN jm_label_0__h__cGDSettingsDialog_Item(jm_get_1__hT__cHashMap(this.f_settings, l_key)) ELSE RETURN jr_str("") END
+  END jif_N96890;
+BEGIN
+            l_key := jr_concat(jr_concat(this.f_active, jr_str("/")), l_id)
+            RETURN jif_N96890()
+    RETURN NIL
+END m_label_1__pT_rT;
+
+(*jclass GDSettingsDialog_Item extends Object*)
+(*jouter GDSettingsDialog_Item GDSettingsDialog static*)
+TYPE
+  GDSettingsDialog_Item* = POINTER TO RECORD (Object)
+    f_kind*: INT32
+    f_id*: Object
+    f_low*: LONGREAL
+    f_high*: LONGREAL
+    f_step*: LONGREAL
+    f_initial*: LONGREAL
+    f_choices*: JObjArray
+    f_suffix*: Object
+    f_value*: LONGREAL
+  END
+VAR
+  GDSettingsDialog_Item__sinit: BOOLEAN
+PROCEDURE GDSettingsDialog_Item__clinit*();
+BEGIN
+    IF GDSettingsDialog_Item__sinit THEN RETURN END
+    GDSettingsDialog_Item__sinit := TRUE
+    Object__clinit()
+END GDSettingsDialog_Item__clinit;
+PROCEDURE GDSettingsDialog_Item__initFields*(this: GDSettingsDialog_Item);
+BEGIN
+END GDSettingsDialog_Item__initFields;
+PROCEDURE GDSettingsDialog_Item__init_8__pITDDDDATT*(this: GDSettingsDialog_Item; l_kind: INT32; l_id: Object; l_low: LONGREAL; l_high: LONGREAL; l_step: LONGREAL; l_initial: LONGREAL; l_choices: JObjArray; l_suffix: Object);
+  PROCEDURE jif_N97452(): LONGREAL;
+  BEGIN
+    IF (l_step > jr_d(0.0D0)) THEN RETURN l_step ELSE RETURN 1 END
+  END jif_N97452;
+BEGIN
+    Object__init_0__h(this)
+    GDSettingsDialog_Item__initFields(this)
+            this.f_kind := l_kind
+            this.f_id := l_id
+            this.f_low := l_low
+            this.f_high := Math__s_max_2__hDD(l_low, l_high)
+            this.f_step := jif_N97452()
+            this.f_initial := l_initial
+            this.f_choices := l_choices
+            this.f_suffix := l_suffix
+            GDSettingsDialog_Item__u_assign_1__hD(this, l_initial)
+END GDSettingsDialog_Item__init_8__pITDDDDATT;
+PROCEDURE GDSettingsDialog_Item__new_8__pITDDDDATT*(l_kind: INT32; l_id: Object; l_low: LONGREAL; l_high: LONGREAL; l_step: LONGREAL; l_initial: LONGREAL; l_choices: JObjArray; l_suffix: Object): Object;
+  VAR this: GDSettingsDialog_Item
+BEGIN
+    GDSettingsDialog_Item__clinit()
+    NEW(this)
+    GDSettingsDialog_Item__init_8__pITDDDDATT(this, l_kind, l_id, l_low, l_high, l_step, l_initial, l_choices, l_suffix)
+    RETURN this
+END GDSettingsDialog_Item__new_8__pITDDDDATT;
+PROCEDURE (this: GDSettingsDialog_Item) m_assign_1__pD_rV*(l_requested: LONGREAL);
+  VAR
+    l_snapped: LONGREAL
+BEGIN
+            l_snapped := (this.f_low + (Math__s_round_1__hD((((l_requested - this.f_low)) / this.f_step)) * this.f_step))
+            this.f_value := Math__s_max_2__hDU(this.f_low, Math__s_min_2__hDU(this.f_high, (Math__s_round_1__hD((l_snapped * 1000000.0D0)) / 1000000.0D0)))
+END m_assign_1__pD_rV;
+PROCEDURE (this: GDSettingsDialog_Item) m_label_0__p_rT*(): Object;
+  PROCEDURE jif_N98126(): Object;
+  BEGIN
+    IF (this.f_value >= 0.5D0) THEN RETURN jr_str("On") ELSE RETURN jr_str("Off") END
+  END jif_N98126;
+  PROCEDURE jif_N98294(): Object;
+  BEGIN
+    IF (this.f_value = jr_d(jr_d(jr_d2l(this.f_value)))) THEN RETURN Long__s_toString_1__hJ(jr_d2l(this.f_value)) ELSE RETURN Double__s_toString_1__hD(this.f_value) END
+  END jif_N98294;
+BEGIN
+            IF (this.f_kind = GDSettingsDialog__sget_TOGGLE()) THEN
+                RETURN jif_N98126()
+            END
+            IF ((this.f_kind = GDSettingsDialog__sget_CHOICE()) & (jr_alen(this.f_choices) > 0)) THEN
+                RETURN jm_trim_0__h__cString(this.f_choices.a[jr_d2i(this.f_value)])
+            END
+            RETURN jr_concat((jif_N98294()), this.f_suffix)
+    RETURN NIL
+END m_label_0__p_rT;
+
+(*jclass Row extends Object*)
+(*jouter Row GDSettingsDialog static*)
+TYPE
+  Row* = POINTER TO RECORD (Object)
+    f_item*: Object
+    f_caption*: Object
+    f_category*: Object
+    f_description*: Object
+  END
+VAR
+  Row__sinit: BOOLEAN
+PROCEDURE Row__clinit*();
+BEGIN
+    IF Row__sinit THEN RETURN END
+    Row__sinit := TRUE
+    Object__clinit()
+END Row__clinit;
+PROCEDURE Row__initFields*(this: Row);
+BEGIN
+    this.f_description := jr_str("")
+END Row__initFields;
+PROCEDURE Row__init_3__pOTT*(this: Row; l_item: Object; l_caption: Object; l_category: Object);
+BEGIN
+    Object__init_0__h(this)
+    Row__initFields(this)
+            this.f_item := l_item
+            this.f_caption := l_caption
+            this.f_category := l_category
+END Row__init_3__pOTT;
+PROCEDURE Row__new_3__pOTT*(l_item: Object; l_caption: Object; l_category: Object): Object;
+  VAR this: Row
+BEGIN
+    Row__clinit()
+    NEW(this)
+    Row__init_3__pOTT(this, l_item, l_caption, l_category)
+    RETURN this
+END Row__new_3__pOTT;
+

@@ -492,3 +492,33 @@ non_gwt_javascript.js
 !/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryRacketM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.rkt
 !/**/src/main/java/**/*Rkt.xsl
 !/platform/native/GDGameNativeSWTApplicationRacketM/desktop-sources.txt
+
+# Oberon-2 support classes parallel to the tracked Java providers.
+!/GDGameBaseJavaLibraryOberon2M/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.Mod
+!/GDGameBaseJavaLibraryOberon2M/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.Mod
+!/GDGameJavaLibraryOberon2M/src/main/java/org/allbinary/game/canvas/GDExtensionSound.Mod
+!/GDGameJavaLibraryOberon2M/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.Mod
+!/platform/j2*/GDGameJ2*JavaLibraryOberon2M/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.Mod
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryOberon2M/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.Mod
+!/**/src/main/java/**/*Oberon2.xsl
+!/platform/native/GDGameNativeSWTApplicationOberon2M/desktop-sources.txt
+
+# Common Lisp providers and templates shared by generated games.
+!/GDGameBaseJavaLibraryLispM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.lisp
+!/GDGameBaseJavaLibraryLispM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.lisp
+!/GDGameJavaLibraryLispM/src/main/java/org/allbinary/game/canvas/GDExtensionSound.lisp
+!/GDGameJavaLibraryLispM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.lisp
+!/platform/j2*/GDGameJ2*JavaLibraryLispM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.lisp
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryLispM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.lisp
+!/**/src/main/java/**/*Lisp.xsl
+!/platform/native/GDGameNativeSWTApplicationLispM/desktop-sources.txt
+
+# Oberon+ shared providers and GDTool templates.
+!/GDGameBaseJavaLibraryOberonM/src/main/java/org/allbinary/game/canvas/GDGameGameCanvas.obx
+!/GDGameBaseJavaLibraryOberonM/src/main/java/org/allbinary/game/canvas/GDGameStartCanvas.obx
+!/GDGameJavaLibraryOberonM/src/main/java/org/allbinary/game/canvas/GDExtensionSound.obx
+!/GDGameJavaLibraryOberonM/src/main/java/org/allbinary/game/canvas/GDSpecialAnimation.obx
+!/platform/j2*/GDGameJ2*JavaLibraryOberonM/src/main/java/org/allbinary/media/audio/GDGameSoundsFactory.obx
+!/resource/GDGame*ImageAnimationInterfaceResourceFactoryJavaLibraryOberonM/src/main/java/org/allbinary/animation/image/GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFactory.obx
+!/**/src/main/java/**/*Obx.xsl
+!/platform/native/GDGameNativeSWTApplicationOberonM/desktop-sources.txt

@@ -1,0 +1,216 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDPhysicsPool extends Object implements IWorldPool*)
+TYPE
+  GDPhysicsPool* = POINTER TO RECORD (Object)
+    f_pool*: Object
+    f_rotationStack*: Object
+    f_vectorStack*: Object
+    f_rotations*: INT32
+    f_vectors*: INT32
+  END
+VAR
+  GDPhysicsPool__sinit: BOOLEAN
+PROCEDURE GDPhysicsPool__clinit*();
+BEGIN
+    IF GDPhysicsPool__sinit THEN RETURN END
+    GDPhysicsPool__sinit := TRUE
+    Object__clinit()
+END GDPhysicsPool__clinit;
+PROCEDURE GDPhysicsPool__initFields*(this: GDPhysicsPool);
+BEGIN
+    this.f_pool := DefaultWorldPool__new_2__hII(World__sget_WORLD_POOL_SIZE(), World__sget_WORLD_POOL_CONTAINER_SIZE())
+    this.f_rotationStack := ArrayList__new_0__h()
+    this.f_vectorStack := ArrayList__new_0__h()
+END GDPhysicsPool__initFields;
+PROCEDURE GDPhysicsPool__init_0__p*(this: GDPhysicsPool);
+BEGIN
+    Object__init_0__h(this)
+    GDPhysicsPool__initFields(this)
+END GDPhysicsPool__init_0__p;
+PROCEDURE GDPhysicsPool__new_0__p*(): Object;
+  VAR this: GDPhysicsPool
+BEGIN
+    GDPhysicsPool__clinit()
+    NEW(this)
+    GDPhysicsPool__init_0__p(this)
+    RETURN this
+END GDPhysicsPool__new_0__p;
+(*jparams GDPhysicsPool__m_step_4__pOFII_rV World,_,_,_*)
+PROCEDURE (this: GDPhysicsPool) m_step_4__pOFII_rV*(l_world: Object; l_seconds: REAL; l_velocityIterations: INT32; l_positionIterations: INT32);
+  VAR
+    l_startRotations: INT32
+    l_startVectors: INT32
+BEGIN
+        l_startRotations := this.f_rotations
+        l_startVectors := this.f_vectors
+        jm_step_3__hFII__cWorld(l_world, l_seconds, l_velocityIterations, l_positionIterations)
+        IF (this.f_rotations > l_startRotations) THEN
+            GDPhysicsPool__u_pushRot_1__hI(this, (this.f_rotations - l_startRotations))
+        END
+        IF (this.f_vectors > l_startVectors) THEN
+            GDPhysicsPool__u_pushVec2_1__hI(this, (this.f_vectors - l_startVectors))
+        END
+END m_step_4__pOFII_rV;
+PROCEDURE (this: GDPhysicsPool) m_popRot_0__p_rO*(): Object;
+BEGIN
+        IF (this.f_rotations = jm_size_0__h__cArrayList(this.f_rotationStack)) THEN
+            jm_add_1__hO__cArrayList(this.f_rotationStack, Rot__new_0__h())
+        END
+        RETURN jm_get_1__hI__cArrayList(this.f_rotationStack, jr_postincI(this.f_rotations))
+    RETURN NIL
+END m_popRot_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_pushRot_1__pI_rV*(l_count: INT32);
+BEGIN
+        IF ((l_count < 0) OR (l_count > this.f_rotations)) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Rotation pool underflow")))
+        END
+        this.f_rotations := (this.f_rotations - l_count)
+END m_pushRot_1__pI_rV;
+PROCEDURE (this: GDPhysicsPool) m_popVec2_0__p_rO*(): Object;
+BEGIN
+        IF (this.f_vectors = jm_size_0__h__cArrayList(this.f_vectorStack)) THEN
+            jm_add_1__hO__cArrayList(this.f_vectorStack, Vec2__new_0__h())
+        END
+        RETURN jm_get_1__hI__cArrayList(this.f_vectorStack, jr_postincI(this.f_vectors))
+    RETURN NIL
+END m_popVec2_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_popVec2Array_1__pI_rAO*(l_count: INT32): JObjArray;
+  VAR
+    l_values: JObjArray
+    l_index: INT32
+BEGIN
+        l_values := jr_newObjArray(l_count)
+        l_index := 0
+        WHILE (l_index < l_count) DO
+            l_values.a[l_index] := GDPhysicsPool__u_popVec2_0__h(this)
+            l_index := l_index + 1
+        END
+        RETURN l_values
+    RETURN NIL
+END m_popVec2Array_1__pI_rAO;
+PROCEDURE (this: GDPhysicsPool) m_pushVec2_1__pI_rV*(l_count: INT32);
+BEGIN
+        IF ((l_count < 0) OR (l_count > this.f_vectors)) THEN
+            jr_throw(IllegalArgumentException__new_1__hT(jr_str("Vector pool underflow")))
+        END
+        this.f_vectors := (this.f_vectors - l_count)
+END m_pushVec2_1__pI_rV;
+PROCEDURE (this: GDPhysicsPool) m_getPolyContactStack_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_getPolyContactStack_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_getPolyContactStack_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_getCircleContactStack_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_getCircleContactStack_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_getCircleContactStack_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_getPolyCircleContactStack_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_getPolyCircleContactStack_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_getPolyCircleContactStack_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_getEdgeCircleContactStack_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_getEdgeCircleContactStack_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_getEdgeCircleContactStack_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_getEdgePolyContactStack_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_getEdgePolyContactStack_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_getEdgePolyContactStack_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_getChainCircleContactStack_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_getChainCircleContactStack_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_getChainCircleContactStack_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_getChainPolyContactStack_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_getChainPolyContactStack_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_getChainPolyContactStack_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_popVec3_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_popVec3_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_popVec3_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_popVec3Array_1__pI_rAO*(l_count: INT32): JObjArray;
+BEGIN
+        RETURN jm_popVec3Array_1__hI__cDefaultWorldPool(this.f_pool, l_count)
+    RETURN NIL
+END m_popVec3Array_1__pI_rAO;
+PROCEDURE (this: GDPhysicsPool) m_pushVec3_1__pI_rV*(l_count: INT32);
+BEGIN
+        jm_pushVec3_1__hI__cDefaultWorldPool(this.f_pool, l_count)
+END m_pushVec3_1__pI_rV;
+PROCEDURE (this: GDPhysicsPool) m_popMat22_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_popMat22_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_popMat22_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_popMat22Array_1__pI_rAO*(l_count: INT32): JObjArray;
+BEGIN
+        RETURN jm_popMat22Array_1__hI__cDefaultWorldPool(this.f_pool, l_count)
+    RETURN NIL
+END m_popMat22Array_1__pI_rAO;
+PROCEDURE (this: GDPhysicsPool) m_pushMat22_1__pI_rV*(l_count: INT32);
+BEGIN
+        jm_pushMat22_1__hI__cDefaultWorldPool(this.f_pool, l_count)
+END m_pushMat22_1__pI_rV;
+PROCEDURE (this: GDPhysicsPool) m_popMat33_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_popMat33_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_popMat33_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_pushMat33_1__pI_rV*(l_count: INT32);
+BEGIN
+        jm_pushMat33_1__hI__cDefaultWorldPool(this.f_pool, l_count)
+END m_pushMat33_1__pI_rV;
+PROCEDURE (this: GDPhysicsPool) m_popAABB_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_popAABB_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_popAABB_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_popAABBArray_1__pI_rAO*(l_count: INT32): JObjArray;
+BEGIN
+        RETURN jm_popAABBArray_1__hI__cDefaultWorldPool(this.f_pool, l_count)
+    RETURN NIL
+END m_popAABBArray_1__pI_rAO;
+PROCEDURE (this: GDPhysicsPool) m_pushAABB_1__pI_rV*(l_count: INT32);
+BEGIN
+        jm_pushAABB_1__hI__cDefaultWorldPool(this.f_pool, l_count)
+END m_pushAABB_1__pI_rV;
+PROCEDURE (this: GDPhysicsPool) m_getCollision_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_getCollision_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_getCollision_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_getTimeOfImpact_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_getTimeOfImpact_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_getTimeOfImpact_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_getDistance_0__p_rO*(): Object;
+BEGIN
+        RETURN jm_getDistance_0__h__cDefaultWorldPool(this.f_pool)
+    RETURN NIL
+END m_getDistance_0__p_rO;
+PROCEDURE (this: GDPhysicsPool) m_getFloatArray_1__pI_rAF*(l_count: INT32): JFloatArray;
+BEGIN
+        RETURN jm_getFloatArray_1__hI__cDefaultWorldPool(this.f_pool, l_count)
+    RETURN NIL
+END m_getFloatArray_1__pI_rAF;
+PROCEDURE (this: GDPhysicsPool) m_getIntArray_1__pI_rAI*(l_count: INT32): JIntArray;
+BEGIN
+        RETURN jm_getIntArray_1__hI__cDefaultWorldPool(this.f_pool, l_count)
+    RETURN NIL
+END m_getIntArray_1__pI_rAI;
+PROCEDURE (this: GDPhysicsPool) m_getVec2Array_1__pI_rAO*(l_count: INT32): JObjArray;
+BEGIN
+        RETURN jm_getVec2Array_1__hI__cDefaultWorldPool(this.f_pool, l_count)
+    RETURN NIL
+END m_getVec2Array_1__pI_rAO;
+

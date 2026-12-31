@@ -1,0 +1,173 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.metadata*)
+
+(*jclass GDParameterFactory extends Object*)
+TYPE
+  GDParameterFactory* = POINTER TO RECORD (Object)
+    f_OBJECT*: Object
+    f_OBJECT_PTR*: Object
+    f_OBJECT_LIST*: Object
+    f_OBJECT_LIST_WITHOUT_PICKING*: Object
+    f_BEHAVIOR*: Object
+    f_NUMBER*: Object
+    f_EXPRESSION*: Object
+    f_CAMERA*: Object
+    f_FORCE_MULTIPLIER*: Object
+    f_STRING*: Object
+    f_LAYER*: Object
+    f_COLOR*: Object
+    f_FILE*: Object
+    f_JOY_AXIS*: Object
+    f_STRING_WITH_SELECTOR*: Object
+    f_SCENE_NAME*: Object
+    f_OBJECT_POINT_NAME*: Object
+    f_OBJECT_ANIMATION_NAME*: Object
+    f_VARIABLE*: Object
+    f_OBJECT_VAR*: Object
+    f_GLOBAL_VAR*: Object
+    f_SCENE_VAR*: Object
+    f_RELATIONAL_OPERATOR*: Object
+    f_OPERATOR*: Object
+    f_TRUE_OR_FALSE*: Object
+    f_YES_OR_NO*: Object
+  END
+VAR
+  GDParameterFactory__sinit: BOOLEAN
+  GDParameterFactory__sv_instance*: Object
+PROCEDURE GDParameterFactory__sget_instance*(): Object; BEGIN GDParameterFactory__clinit(); RETURN GDParameterFactory__sv_instance END GDParameterFactory__sget_instance;
+PROCEDURE GDParameterFactory__sset_instance*(v: Object): Object; BEGIN GDParameterFactory__clinit(); GDParameterFactory__sv_instance := v; RETURN v END GDParameterFactory__sset_instance;
+PROCEDURE GDParameterFactory__clinit*();
+BEGIN
+    IF GDParameterFactory__sinit THEN RETURN END
+    GDParameterFactory__sinit := TRUE
+    Object__clinit()
+    GDParameterFactory__sv_instance := GDParameterFactory__new_0__h()
+END GDParameterFactory__clinit;
+PROCEDURE GDParameterFactory__initFields*(this: GDParameterFactory);
+BEGIN
+    this.f_OBJECT := jr_str("anyType")
+    this.f_OBJECT_PTR := jr_str("objectPtr")
+    this.f_OBJECT_LIST := jr_str("objectList")
+    this.f_OBJECT_LIST_WITHOUT_PICKING := jr_str("objectListWithoutPicking")
+    this.f_BEHAVIOR := jr_str("behavior")
+    this.f_NUMBER := jr_str("number")
+    this.f_EXPRESSION := jr_str("expression")
+    this.f_CAMERA := jr_str("camera")
+    this.f_FORCE_MULTIPLIER := jr_str("forceMultiplier")
+    this.f_STRING := jr_str("string")
+    this.f_LAYER := jr_str("layer")
+    this.f_COLOR := jr_str("color")
+    this.f_FILE := jr_str("file")
+    this.f_JOY_AXIS := jr_str("joyaxis")
+    this.f_STRING_WITH_SELECTOR := jr_str("stringWithSelector")
+    this.f_SCENE_NAME := jr_str("sceneName")
+    this.f_OBJECT_POINT_NAME := jr_str("objectPointName")
+    this.f_OBJECT_ANIMATION_NAME := jr_str("objectAnimationName")
+    this.f_VARIABLE := jr_str("variable")
+    this.f_OBJECT_VAR := jr_str("objectvar")
+    this.f_GLOBAL_VAR := jr_str("globalvar")
+    this.f_SCENE_VAR := jr_str("scenevar")
+    this.f_RELATIONAL_OPERATOR := jr_str("relationalOperator")
+    this.f_OPERATOR := jr_str("operator")
+    this.f_TRUE_OR_FALSE := jr_str("trueorfale")
+    this.f_YES_OR_NO := jr_str("yesorno")
+END GDParameterFactory__initFields;
+PROCEDURE GDParameterFactory__init_0__p*(this: GDParameterFactory);
+BEGIN
+    Object__init_0__h(this)
+    GDParameterFactory__initFields(this)
+END GDParameterFactory__init_0__p;
+PROCEDURE GDParameterFactory__new_0__p*(): Object;
+  VAR this: GDParameterFactory
+BEGIN
+    GDParameterFactory__clinit()
+    NEW(this)
+    GDParameterFactory__init_0__p(this)
+    RETURN this
+END GDParameterFactory__new_0__p;
+PROCEDURE GDParameterFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDParameterFactory__clinit()
+        RETURN GDParameterFactory__sget_instance()
+    RETURN NIL
+END GDParameterFactory__s_getInstance_0__p;
+(*jparams GDParameterFactory__m_get_1__pT_rT String*)
+PROCEDURE (this: GDParameterFactory) m_get_1__pT_rT*(l_parameterType: Object): Object;
+BEGIN
+        IF (jm_compareTo_1__hT__cString(l_parameterType, this.f_OBJECT) = 0) THEN
+            RETURN this.f_OBJECT
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_OBJECT_PTR) = 0) THEN
+            RETURN this.f_OBJECT_PTR
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_OBJECT_LIST) = 0) THEN
+            RETURN this.f_OBJECT_LIST
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_OBJECT_LIST_WITHOUT_PICKING) = 0) THEN
+            RETURN this.f_OBJECT_LIST_WITHOUT_PICKING
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_BEHAVIOR) = 0) THEN
+            RETURN this.f_BEHAVIOR
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_NUMBER) = 0) THEN
+            RETURN this.f_NUMBER
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_EXPRESSION) = 0) THEN
+            RETURN this.f_EXPRESSION
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_CAMERA) = 0) THEN
+            RETURN this.f_CAMERA
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_FORCE_MULTIPLIER) = 0) THEN
+            RETURN this.f_FORCE_MULTIPLIER
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_STRING) = 0) THEN
+            RETURN this.f_STRING
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_LAYER) = 0) THEN
+            RETURN this.f_LAYER
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_COLOR) = 0) THEN
+            RETURN this.f_COLOR
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_FILE) = 0) THEN
+            RETURN this.f_FILE
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_JOY_AXIS) = 0) THEN
+            RETURN this.f_JOY_AXIS
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_STRING_WITH_SELECTOR) = 0) THEN
+            RETURN this.f_STRING_WITH_SELECTOR
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_SCENE_NAME) = 0) THEN
+            RETURN this.f_SCENE_NAME
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_OBJECT_POINT_NAME) = 0) THEN
+            RETURN this.f_OBJECT_POINT_NAME
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_OBJECT_ANIMATION_NAME) = 0) THEN
+            RETURN this.f_OBJECT_ANIMATION_NAME
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_VARIABLE) = 0) THEN
+            RETURN this.f_VARIABLE
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_OBJECT_VAR) = 0) THEN
+            RETURN this.f_OBJECT_VAR
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_GLOBAL_VAR) = 0) THEN
+            RETURN this.f_GLOBAL_VAR
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_SCENE_VAR) = 0) THEN
+            RETURN this.f_SCENE_VAR
+        ELSIF (jm_compareTo_1__hT__cString(l_parameterType, this.f_RELATIONAL_OPERATOR) = 0) THEN
+            RETURN this.f_RELATIONAL_OPERATOR
+        ELSE
+            jr_throw(RuntimeException__new_0__h())
+        END
+    RETURN NIL
+END m_get_1__pT_rT;
+(*jparams GDParameterFactory__m_isObject_1__pT_rZ String*)
+PROCEDURE (this: GDParameterFactory) m_isObject_1__pT_rZ*(l_parameterType: Object): BOOLEAN;
+BEGIN
+        RETURN ((((l_parameterType = this.f_OBJECT) OR (l_parameterType = this.f_OBJECT_PTR)) OR (l_parameterType = this.f_OBJECT_LIST)) OR (l_parameterType = this.f_OBJECT_LIST_WITHOUT_PICKING))
+    RETURN FALSE
+END m_isObject_1__pT_rZ;
+(*jparams GDParameterFactory__m_isBehavior_1__pT_rZ String*)
+PROCEDURE (this: GDParameterFactory) m_isBehavior_1__pT_rZ*(l_parameterType: Object): BOOLEAN;
+BEGIN
+        RETURN (l_parameterType = this.f_BEHAVIOR)
+    RETURN FALSE
+END m_isBehavior_1__pT_rZ;
+(*jparams GDParameterFactory__m_isExpression_2__pTT_rZ String,String*)
+PROCEDURE (this: GDParameterFactory) m_isExpression_2__pTT_rZ*(l_type: Object; l_parameterType: Object): BOOLEAN;
+BEGIN
+        IF (l_type = this.f_NUMBER) THEN
+            RETURN (((l_parameterType = this.f_EXPRESSION) OR (l_parameterType = this.f_CAMERA)) OR (l_parameterType = this.f_FORCE_MULTIPLIER))
+        ELSIF (l_type = jr_str("string")) THEN
+            RETURN (((((((((l_parameterType = this.f_STRING) OR (l_parameterType = this.f_LAYER)) OR (l_parameterType = this.f_COLOR)) OR (l_parameterType = this.f_FILE)) OR (l_parameterType = this.f_JOY_AXIS)) OR (l_parameterType = this.f_STRING_WITH_SELECTOR)) OR (l_parameterType = this.f_SCENE_NAME)) OR (l_parameterType = this.f_OBJECT_POINT_NAME)) OR (l_parameterType = this.f_OBJECT_ANIMATION_NAME))
+        ELSIF (l_type = this.f_VARIABLE) THEN
+            RETURN (((l_parameterType = this.f_OBJECT_VAR) OR (l_parameterType = this.f_GLOBAL_VAR)) OR (l_parameterType = this.f_SCENE_VAR))
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_isExpression_2__pTT_rZ;
+

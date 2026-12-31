@@ -1,0 +1,35 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.android.input.motion.button*)
+
+(*jclass TouchButtonAndroidResources extends Init*)
+TYPE
+  TouchButtonAndroidResources* = POINTER TO RECORD (Init)
+  END
+VAR
+  TouchButtonAndroidResources__sinit: BOOLEAN
+PROCEDURE TouchButtonAndroidResources__clinit*();
+BEGIN
+    IF TouchButtonAndroidResources__sinit THEN RETURN END
+    TouchButtonAndroidResources__sinit := TRUE
+    Init__clinit()
+END TouchButtonAndroidResources__clinit;
+PROCEDURE TouchButtonAndroidResources__initFields*(this: TouchButtonAndroidResources);
+BEGIN
+END TouchButtonAndroidResources__initFields;
+PROCEDURE TouchButtonAndroidResources__init_0__p*(this: TouchButtonAndroidResources);
+BEGIN
+    Init__init_0__h(this)
+    TouchButtonAndroidResources__initFields(this)
+END TouchButtonAndroidResources__init_0__p;
+PROCEDURE TouchButtonAndroidResources__new_0__p*(): Object;
+  VAR this: TouchButtonAndroidResources
+BEGIN
+    TouchButtonAndroidResources__clinit()
+    NEW(this)
+    TouchButtonAndroidResources__init_0__p(this)
+    RETURN this
+END TouchButtonAndroidResources__new_0__p;
+PROCEDURE (this: TouchButtonAndroidResources) m_init_0__p_rV*();
+BEGIN
+END m_init_0__p_rV;
+

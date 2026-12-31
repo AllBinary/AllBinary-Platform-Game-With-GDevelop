@@ -1,0 +1,960 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDUtil extends Object*)
+TYPE
+  GDUtil* = POINTER TO RECORD (Object)
+    f_commonSeps*: Object
+    f_smallIntegerSingletonFactory*: Object
+    f_randomFactory*: Object
+    f_gameGlobalsFactory*: Object
+    f_gameTickDisplayInfoSingleton*: Object
+    f_globalsGameTickTimeDelayHelper*: Object
+    f_adaptResolution*: BOOLEAN
+    f_resizeMode*: Object
+    f_resolutionWidth*: INT32
+    f_resolutionHeight*: INT32
+    f_currentSceneName*: Object
+    f_fStringMaker*: Object
+  END
+VAR
+  GDUtil__sinit: BOOLEAN
+  GDUtil__sv_instance*: Object
+PROCEDURE GDUtil__sget_instance*(): Object; BEGIN GDUtil__clinit(); RETURN GDUtil__sv_instance END GDUtil__sget_instance;
+PROCEDURE GDUtil__sset_instance*(v: Object): Object; BEGIN GDUtil__clinit(); GDUtil__sv_instance := v; RETURN v END GDUtil__sset_instance;
+PROCEDURE GDUtil__clinit*();
+BEGIN
+    IF GDUtil__sinit THEN RETURN END
+    GDUtil__sinit := TRUE
+    Object__clinit()
+    GDUtil__sv_instance := GDUtil__new_0__h()
+END GDUtil__clinit;
+PROCEDURE GDUtil__initFields*(this: GDUtil);
+BEGIN
+    this.f_commonSeps := CommonSeps__s_getInstance_0__h()
+    this.f_smallIntegerSingletonFactory := SmallIntegerSingletonFactory__s_getInstance_0__h()
+    this.f_randomFactory := MyRandomFactory__s_getInstance_0__h()
+    this.f_gameGlobalsFactory := GameGlobalsFactory__s_getInstance_0__h()
+    this.f_gameTickDisplayInfoSingleton := GameTickDisplayInfoSingleton__s_getInstance_0__h()
+    this.f_globalsGameTickTimeDelayHelper := GameTickTimeDelayHelper__new_1__hJ(System__s_currentTimeMillis_0__h())
+    this.f_resizeMode := jr_str("")
+    this.f_currentSceneName := jr_str("")
+    this.f_fStringMaker := StringMaker__new_0__h()
+END GDUtil__initFields;
+PROCEDURE GDUtil__init_0__p*(this: GDUtil);
+BEGIN
+    Object__init_0__h(this)
+    GDUtil__initFields(this)
+END GDUtil__init_0__p;
+PROCEDURE GDUtil__new_0__p*(): Object;
+  VAR this: GDUtil
+BEGIN
+    GDUtil__clinit()
+    NEW(this)
+    GDUtil__init_0__p(this)
+    RETURN this
+END GDUtil__new_0__p;
+PROCEDURE GDUtil__s_getInstance_0__p*(): Object;
+BEGIN
+    GDUtil__clinit()
+        RETURN GDUtil__sget_instance()
+    RETURN NIL
+END GDUtil__s_getInstance_0__p;
+PROCEDURE (this: GDUtil) m_TimeDelta_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN (jr_d(jr_d(jgetf_timeDelta__cGameTickTimeDelayHelper(this.f_globalsGameTickTimeDelayHelper))) * 0.001D0)
+    RETURN 0.0D0
+END m_TimeDelta_0__p_rD;
+PROCEDURE (this: GDUtil) m_setAdaptResolution_3__pZII_rV*(l_enabled: BOOLEAN; l_projectWidth: INT32; l_projectHeight: INT32);
+BEGIN
+        IF (l_enabled & (this.f_resolutionWidth = 0)) THEN
+            GDUtil__u_setResolution_2__hII(this, l_projectWidth, l_projectHeight)
+        END
+        this.f_adaptResolution := l_enabled
+END m_setAdaptResolution_3__pZII_rV;
+(*jparams GDUtil__m_setResizeMode_1__pT_rV String*)
+PROCEDURE (this: GDUtil) m_setResizeMode_1__pT_rV*(l_mode: Object);
+BEGIN
+        this.f_resizeMode := l_mode
+END m_setResizeMode_1__pT_rV;
+PROCEDURE (this: GDUtil) m_mouseInsideCanvas_0__p_rZ*(): BOOLEAN;
+  VAR
+    l_x: INT32
+    l_y: INT32
+BEGIN
+        l_x := GDUtil__u_MouseX_0__h(this)
+        l_y := GDUtil__u_MouseY_0__h(this)
+        RETURN ((((l_x >= 0) & (l_y >= 0)) & (l_x < GDUtil__u_ScreenWidth_0__h(this))) & (l_y < jm_getLastHeight_0__h__cGameTickDisplayInfoSingleton(this.f_gameTickDisplayInfoSingleton)))
+    RETURN FALSE
+END m_mouseInsideCanvas_0__p_rZ;
+PROCEDURE (this: GDUtil) m_setResolution_2__pII_rV*(l_width: INT32; l_height: INT32);
+BEGIN
+        IF ((l_width > 0) & (l_height > 0)) THEN
+            this.f_resolutionWidth := l_width
+            this.f_resolutionHeight := l_height
+        END
+END m_setResolution_2__pII_rV;
+PROCEDURE (this: GDUtil) m_resetResolution_0__p_rV*();
+BEGIN
+        this.f_adaptResolution := FALSE
+        this.f_resizeMode := jr_str("")
+        this.f_resolutionWidth := 0
+        this.f_resolutionHeight := 0
+END m_resetResolution_0__p_rV;
+PROCEDURE (this: GDUtil) m_ScreenWidth_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_getLastWidth_0__h__cGameTickDisplayInfoSingleton(this.f_gameTickDisplayInfoSingleton)
+    RETURN 0
+END m_ScreenWidth_0__p_rI;
+(*jparams GDUtil__m_setCurrentSceneName_1__pT_rV String*)
+PROCEDURE (this: GDUtil) m_setCurrentSceneName_1__pT_rV*(l_name: Object);
+BEGIN
+        this.f_currentSceneName := l_name
+END m_setCurrentSceneName_1__pT_rV;
+PROCEDURE (this: GDUtil) m_CurrentSceneName_0__p_rT*(): Object;
+BEGIN
+        RETURN this.f_currentSceneName
+    RETURN NIL
+END m_CurrentSceneName_0__p_rT;
+PROCEDURE (this: GDUtil) m_SceneWindowWidth_0__p_rI*(): INT32;
+  VAR
+    l_physical: INT32
+    l_other: INT32
+  PROCEDURE jif_N74708(): INT32;
+  BEGIN
+    IF (this.f_resolutionWidth > 0) THEN RETURN this.f_resolutionWidth ELSE RETURN l_physical END
+  END jif_N74708;
+BEGIN
+        l_physical := jm_getLastWidth_0__h__cGameTickDisplayInfoSingleton(this.f_gameTickDisplayInfoSingleton)
+        l_other := jm_getLastHeight_0__h__cGameTickDisplayInfoSingleton(this.f_gameTickDisplayInfoSingleton)
+        IF ((((this.f_adaptResolution & (this.f_resolutionHeight > 0)) & (l_physical > 0)) & (l_other > 0)) & ((jm_equals_1__hT__cString(jr_str("adaptWidth"), this.f_resizeMode) OR ((jm_equals_1__hT__cString(jr_str("scaleOuter"), this.f_resizeMode) & ((l_physical * this.f_resolutionHeight) > (l_other * this.f_resolutionWidth))))))) THEN
+            RETURN jr_l2i((jr_ldiv((this.f_resolutionHeight * l_physical), l_other)))
+        END
+        RETURN jif_N74708()
+    RETURN 0
+END m_SceneWindowWidth_0__p_rI;
+PROCEDURE (this: GDUtil) m_getWindowHeightScale_1__pI_rF*(l_designHeight: INT32): REAL;
+  VAR
+    l_height: INT32
+  PROCEDURE jif_N74830(): REAL;
+  BEGIN
+    IF (l_height > 0) THEN RETURN ((jr_d2f(l_height)) / jr_d2f(jr_d(jr_d2f(l_designHeight)))) ELSE RETURN 1.0S0 END
+  END jif_N74830;
+BEGIN
+        l_height := jm_getLastHeight_0__h__cGameTickDisplayInfoSingleton(this.f_gameTickDisplayInfoSingleton)
+        RETURN jif_N74830()
+    RETURN 0.0S0
+END m_getWindowHeightScale_1__pI_rF;
+PROCEDURE (this: GDUtil) m_SceneWindowHeight_0__p_rI*(): INT32;
+  VAR
+    l_physical: INT32
+    l_other: INT32
+  PROCEDURE jif_N75339(): INT32;
+  BEGIN
+    IF (this.f_resolutionHeight > 0) THEN RETURN this.f_resolutionHeight ELSE RETURN l_physical END
+  END jif_N75339;
+BEGIN
+        l_physical := jm_getLastHeight_0__h__cGameTickDisplayInfoSingleton(this.f_gameTickDisplayInfoSingleton)
+        l_other := jm_getLastWidth_0__h__cGameTickDisplayInfoSingleton(this.f_gameTickDisplayInfoSingleton)
+        IF ((((this.f_adaptResolution & (this.f_resolutionWidth > 0)) & (l_physical > 0)) & (l_other > 0)) & ((jm_equals_1__hT__cString(jr_str("adaptHeight"), this.f_resizeMode) OR ((jm_equals_1__hT__cString(jr_str("scaleOuter"), this.f_resizeMode) & ((l_physical * this.f_resolutionWidth) > (l_other * this.f_resolutionHeight))))))) THEN
+            RETURN jr_l2i((jr_ldiv((this.f_resolutionWidth * l_physical), l_other)))
+        END
+        RETURN jif_N75339()
+    RETURN 0
+END m_SceneWindowHeight_0__p_rI;
+PROCEDURE (this: GDUtil) m_createTint_1__pI_rO*(l_argb: INT32): Object;
+BEGIN
+        RETURN jm_createInstanceA_2__hII__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h(), BITAND(l_argb, (-16777216)), BITAND(l_argb, 16777215))
+    RETURN NIL
+END m_createTint_1__pI_rO;
+PROCEDURE (this: GDUtil) m_RandomInRange_2__pII_rI*(l_a: INT32; l_b: INT32): INT32;
+BEGIN
+        RETURN (Math__s_min_2__hII(l_a, l_b) + GDUtil__u_Random_1__hI(this, Math__s_abs_1__hI((l_b - l_a))))
+    RETURN 0
+END m_RandomInRange_2__pII_rI;
+PROCEDURE (this: GDUtil) m_CameraBorderLeft_0__p_rI*(): INT32;
+BEGIN
+        RETURN (GDUtil__u_CameraX_2__hTI(this, jr_str(""), 0) - jr_idiv(GDUtil__u_SceneWindowWidth_0__h(this), 2))
+    RETURN 0
+END m_CameraBorderLeft_0__p_rI;
+(*jparams GDUtil__m_CameraBorderLeft_1__pT_rI String*)
+PROCEDURE (this: GDUtil) m_CameraBorderLeft_1__pT_rI*(l_layer: Object): INT32;
+BEGIN
+        RETURN GDUtil__u_CameraBorderLeft_2__hTI(this, l_layer, 0)
+    RETURN 0
+END m_CameraBorderLeft_1__pT_rI;
+(*jparams GDUtil__m_CameraBorderTop_1__pT_rI String*)
+PROCEDURE (this: GDUtil) m_CameraBorderTop_1__pT_rI*(l_layer: Object): INT32;
+BEGIN
+        RETURN GDUtil__u_CameraBorderTop_2__hTI(this, l_layer, 0)
+    RETURN 0
+END m_CameraBorderTop_1__pT_rI;
+(*jparams GDUtil__m_CameraBorderBottom_1__pT_rI String*)
+PROCEDURE (this: GDUtil) m_CameraBorderBottom_1__pT_rI*(l_layer: Object): INT32;
+BEGIN
+        RETURN GDUtil__u_CameraBorderBottom_2__hTI(this, l_layer, 0)
+    RETURN 0
+END m_CameraBorderBottom_1__pT_rI;
+(*jparams GDUtil__m_CameraZoom_2__pTI_rD String,_*)
+PROCEDURE (this: GDUtil) m_CameraZoom_2__pTI_rD*(l_layer: Object; l_camera: INT32): LONGREAL;
+  PROCEDURE jif_N76027(): LONGREAL;
+  BEGIN
+    IF GDSceneGlobals__s_hasCurrent_0__h() THEN RETURN jm_cameraZoom_1__hT__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(GDSceneGlobals__s_current_0__h()), l_layer) ELSE RETURN 1.0D0 END
+  END jif_N76027;
+BEGIN
+        RETURN jif_N76027()
+    RETURN 0.0D0
+END m_CameraZoom_2__pTI_rD;
+(*jparams GDUtil__m_CameraBorderLeft_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_CameraBorderLeft_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+BEGIN
+        RETURN (GDUtil__u_CameraX_2__hTI(this, l_layer, l_camera) - jr_idiv(GDUtil__u_SceneWindowWidth_0__h(this), 2))
+    RETURN 0
+END m_CameraBorderLeft_2__pTI_rI;
+(*jparams GDUtil__m_CameraBorderTop_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_CameraBorderTop_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+BEGIN
+        RETURN (GDUtil__u_CameraY_2__hTI(this, l_layer, l_camera) - jr_idiv(GDUtil__u_SceneWindowHeight_0__h(this), 2))
+    RETURN 0
+END m_CameraBorderTop_2__pTI_rI;
+(*jparams GDUtil__m_CameraBorderRight_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_CameraBorderRight_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+BEGIN
+        RETURN (GDUtil__u_CameraBorderLeft_2__hTI(this, l_layer, l_camera) + GDUtil__u_SceneWindowWidth_0__h(this))
+    RETURN 0
+END m_CameraBorderRight_2__pTI_rI;
+(*jparams GDUtil__m_CameraBorderBottom_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_CameraBorderBottom_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+BEGIN
+        RETURN (GDUtil__u_CameraBorderTop_2__hTI(this, l_layer, l_camera) + GDUtil__u_SceneWindowHeight_0__h(this))
+    RETURN 0
+END m_CameraBorderBottom_2__pTI_rI;
+PROCEDURE (this: GDUtil) m_CameraBorderTop_0__p_rI*(): INT32;
+BEGIN
+        RETURN (GDUtil__u_CameraY_2__hTI(this, jr_str(""), 0) - jr_idiv(GDUtil__u_SceneWindowHeight_0__h(this), 2))
+    RETURN 0
+END m_CameraBorderTop_0__p_rI;
+PROCEDURE (this: GDUtil) m_CameraBorderRight_0__p_rI*(): INT32;
+BEGIN
+        RETURN (GDUtil__u_CameraBorderLeft_0__h(this) + GDUtil__u_SceneWindowWidth_0__h(this))
+    RETURN 0
+END m_CameraBorderRight_0__p_rI;
+(*jparams GDUtil__m_CameraBorderRight_1__pT_rI String*)
+PROCEDURE (this: GDUtil) m_CameraBorderRight_1__pT_rI*(l_layer: Object): INT32;
+  VAR
+    l_width: INT32
+BEGIN
+        l_width := GDUtil__u_SceneWindowWidth_0__h(this)
+        RETURN ((GDUtil__u_CameraX_2__hTI(this, l_layer, 0) - jr_idiv(l_width, 2)) + l_width)
+    RETURN 0
+END m_CameraBorderRight_1__pT_rI;
+PROCEDURE (this: GDUtil) m_CameraBorderBottom_0__p_rI*(): INT32;
+BEGIN
+        RETURN (GDUtil__u_CameraBorderTop_0__h(this) + GDUtil__u_SceneWindowHeight_0__h(this))
+    RETURN 0
+END m_CameraBorderBottom_0__p_rI;
+PROCEDURE (this: GDUtil) m_CursorX_0__p_rI*(): INT32;
+BEGIN
+        RETURN (GDUtil__u_MouseX_0__h(this) + GDUtil__u_CameraBorderLeft_0__h(this))
+    RETURN 0
+END m_CursorX_0__p_rI;
+PROCEDURE (this: GDUtil) m_CursorY_0__p_rI*(): INT32;
+BEGIN
+        RETURN (GDUtil__u_MouseY_0__h(this) + GDUtil__u_CameraBorderTop_0__h(this))
+    RETURN 0
+END m_CursorY_0__p_rI;
+(*jparams GDUtil__m_CursorX_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_CursorX_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+BEGIN
+        RETURN (GDUtil__u_MouseX_0__h(this) + GDUtil__u_CameraBorderLeft_2__hTI(this, l_layer, l_camera))
+    RETURN 0
+END m_CursorX_2__pTI_rI;
+(*jparams GDUtil__m_CursorY_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_CursorY_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+BEGIN
+        RETURN (GDUtil__u_MouseY_0__h(this) + GDUtil__u_CameraBorderTop_2__hTI(this, l_layer, l_camera))
+    RETURN 0
+END m_CursorY_2__pTI_rI;
+PROCEDURE (this: GDUtil) m_Random_1__pI_rI*(l_range: INT32): INT32;
+BEGIN
+        RETURN jm_getAbsoluteNextInt_1__hI__cMyRandomFactory(this.f_randomFactory, (l_range + 1))
+    RETURN 0
+END m_Random_1__pI_rI;
+PROCEDURE (this: GDUtil) m_DistanceBetweenPositions_4__pDDDD_rD*(l_x_j1: LONGREAL; l_y_j1: LONGREAL; l_otherX: LONGREAL; l_otherY: LONGREAL): LONGREAL;
+  VAR
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+BEGIN
+        l_dx := (l_otherX - l_x_j1)
+        l_dy := (l_otherY - l_y_j1)
+        RETURN Math__s_sqrt_1__hD(((l_dx * l_dx) + (l_dy * l_dy)))
+    RETURN 0.0D0
+END m_DistanceBetweenPositions_4__pDDDD_rD;
+PROCEDURE (this: GDUtil) m_lerp_3__pIID_rI*(l_start: INT32; l_end: INT32; l_fraction: LONGREAL): INT32;
+BEGIN
+        RETURN jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_start)) + (((jr_d(l_end) - jr_d(jr_d(l_start)))) * l_fraction))))
+    RETURN 0
+END m_lerp_3__pIID_rI;
+PROCEDURE (this: GDUtil) m_RandomWithStep_3__pDDD_rD*(l_min: LONGREAL; l_max: LONGREAL; l_step: LONGREAL): LONGREAL;
+  VAR
+    l_intervals: LONGREAL
+    l_choices: LONGREAL
+BEGIN
+        IF ((l_max <= l_min) OR (l_step <= jr_d(0.0D0))) THEN
+            RETURN l_min
+        END
+        l_intervals := (((l_max - l_min)) / l_step)
+        l_choices := (Math__s_floor_1__hU((l_intervals + Math__s_ulp_1__hD(l_intervals))) + jr_d(1.0D0))
+        RETURN Math__s_min_2__hDD(l_max, (l_min + (Math__s_floor_1__hD((Math__s_random_0__h() * l_choices)) * l_step)))
+    RETURN 0.0D0
+END m_RandomWithStep_3__pDDD_rD;
+PROCEDURE (this: GDUtil) m_RandomWithStep_3__pIII_rI*(l_min_j1: INT32; l_max_j1: INT32; l_step_j1: INT32): INT32;
+  VAR
+    l_stride: INT64
+    l_choices_j1: INT64
+BEGIN
+        IF (l_max_j1 <= l_min_j1) THEN
+            RETURN l_min_j1
+        END
+        l_stride := Math__s_max_2__hII(1, l_step_j1)
+        l_choices_j1 := (jr_ldiv(((l_max_j1 - l_min_j1)), l_stride) + 1)
+        IF (l_choices_j1 <= Integer__sget_MAX_VALUE()) THEN
+            RETURN jr_l2i(((l_min_j1 + (GDUtil__u_Random_1__hI(this, (jr_l2i(l_choices_j1) - 1)) * l_stride))))
+        END
+        RETURN jr_l2i(((l_min_j1 + (jr_d2l(((Math__s_random_0__h() * jr_d(jr_d(l_choices_j1))))) * l_stride))))
+    RETURN 0
+END m_RandomWithStep_3__pIII_rI;
+PROCEDURE (this: GDUtil) m_RandomFloat_1__pD_rF*(l_range_j1: LONGREAL): REAL;
+BEGIN
+        IF (l_range_j1 <= jr_d(0.0D0)) THEN
+            RETURN 0.0S0
+        END
+        RETURN GDUtil__u_Random_1__hD(this, l_range_j1)
+    RETURN 0.0S0
+END m_RandomFloat_1__pD_rF;
+PROCEDURE (this: GDUtil) m_Random_1__pD_rF*(l_range_j1: LONGREAL): REAL;
+BEGIN
+        RETURN ((jr_d2f(jm_getAbsoluteNextInt_1__hI__cMyRandomFactory(this.f_randomFactory, jr_d2i(((l_range_j1 * jr_d(1000.0D0))))))) / jr_d2f(jr_d(1000.0S0)))
+    RETURN 0.0S0
+END m_Random_1__pD_rF;
+PROCEDURE (this: GDUtil) m_RandomFloatInRange_2__pDD_rF*(l_min: LONGREAL; l_max: LONGREAL): REAL;
+  VAR
+    l_next: LONGREAL
+    l_nextF: REAL
+    l_nextI: INT32
+    l_random: INT32
+    l_randomF: REAL
+    l_result: REAL
+BEGIN
+        l_next := ((l_max - l_min))
+        l_nextF := (jr_d2f(l_next) * jr_d2f(jr_d(1000.0S0)))
+        l_nextI := Math__s_round_1__hF(l_nextF)
+        l_random := jm_getAbsoluteNextInt_1__hI__cMyRandomFactory(this.f_randomFactory, l_nextI)
+        l_randomF := jr_d2f(l_random)
+        l_result := (jr_d2f(l_min) + ((l_randomF / jr_d2f(jr_d(1000.0S0)))))
+        RETURN l_result
+    RETURN 0.0S0
+END m_RandomFloatInRange_2__pDD_rF;
+PROCEDURE (this: GDUtil) m_RandomFloatInRange_2__pFF_rF*(l_min_j2: REAL; l_max_j2: REAL): REAL;
+  VAR
+    l_nextF: REAL
+    l_nextI: INT32
+    l_random: INT32
+    l_randomF: REAL
+    l_result: REAL
+BEGIN
+        l_nextF := (((l_max_j2 - l_min_j2)) * jr_d2f(jr_d(1000.0S0)))
+        l_nextI := Math__s_round_1__hF(l_nextF)
+        l_random := jm_getAbsoluteNextInt_1__hI__cMyRandomFactory(this.f_randomFactory, l_nextI)
+        l_randomF := jr_d2f(l_random)
+        l_result := (l_min_j2 + ((l_randomF / jr_d2f(jr_d(1000.0S0)))))
+        RETURN l_result
+    RETURN 0.0S0
+END m_RandomFloatInRange_2__pFF_rF;
+PROCEDURE (this: GDUtil) m_Variable_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN l_value
+    RETURN 0
+END m_Variable_1__pI_rI;
+PROCEDURE (this: GDUtil) m_Variable_1__pF_rF*(l_value_j1: REAL): REAL;
+BEGIN
+        RETURN l_value_j1
+    RETURN 0.0S0
+END m_Variable_1__pF_rF;
+PROCEDURE (this: GDUtil) m_Variable_1__pD_rD*(l_value_j2: LONGREAL): LONGREAL;
+BEGIN
+        RETURN l_value_j2
+    RETURN 0.0D0
+END m_Variable_1__pD_rD;
+(*jparams GDUtil__m_Variable_1__pT_rT String*)
+PROCEDURE (this: GDUtil) m_Variable_1__pT_rT*(l_value_j3: Object): Object;
+BEGIN
+        RETURN l_value_j3
+    RETURN NIL
+END m_Variable_1__pT_rT;
+(*jparams GDUtil__m_VariableString_1__pT_rT String*)
+PROCEDURE (this: GDUtil) m_VariableString_1__pT_rT*(l_string: Object): Object;
+BEGIN
+        RETURN l_string
+    RETURN NIL
+END m_VariableString_1__pT_rT;
+(*jparams GDUtil__m_VariableString_1__pO_rT Object*)
+PROCEDURE (this: GDUtil) m_VariableString_1__pO_rT*(l_anyType: Object): Object;
+BEGIN
+        RETURN jm_toString_0__h__cObject(l_anyType)
+    RETURN NIL
+END m_VariableString_1__pO_rT;
+PROCEDURE (this: GDUtil) m_VariableString_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN l_value
+    RETURN 0
+END m_VariableString_1__pI_rI;
+PROCEDURE (this: GDUtil) m_VariableChildCount_1__pAT_rI*(l_array: JObjArray): INT32;
+BEGIN
+        RETURN jr_alen(l_array)
+    RETURN 0
+END m_VariableChildCount_1__pAT_rI;
+PROCEDURE (this: GDUtil) m_VariableChildCount_1__pAI_rI*(l_array_j1: JIntArray): INT32;
+BEGIN
+        RETURN jr_alen(l_array_j1)
+    RETURN 0
+END m_VariableChildCount_1__pAI_rI;
+(*jparams GDUtil__m_GlobalVariable_1__pT_rT String*)
+PROCEDURE (this: GDUtil) m_GlobalVariable_1__pT_rT*(l_value_j3: Object): Object;
+BEGIN
+        RETURN l_value_j3
+    RETURN NIL
+END m_GlobalVariable_1__pT_rT;
+PROCEDURE (this: GDUtil) m_GlobalVariable_1__pF_rF*(l_value_j1: REAL): REAL;
+BEGIN
+        RETURN l_value_j1
+    RETURN 0.0S0
+END m_GlobalVariable_1__pF_rF;
+PROCEDURE (this: GDUtil) m_GlobalVariable_1__pJ_rJ*(l_value_j4: INT64): INT64;
+BEGIN
+        RETURN l_value_j4
+    RETURN 0
+END m_GlobalVariable_1__pJ_rJ;
+PROCEDURE (this: GDUtil) m_GlobalVariable_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN l_value
+    RETURN 0
+END m_GlobalVariable_1__pI_rI;
+PROCEDURE (this: GDUtil) m_GlobalVariableString_1__pI_rT*(l_value: INT32): Object;
+BEGIN
+        RETURN Integer__s_toString_1__hI(l_value)
+    RETURN NIL
+END m_GlobalVariableString_1__pI_rT;
+PROCEDURE (this: GDUtil) m_GlobalVariableString_1__pJ_rT*(l_value_j4: INT64): Object;
+BEGIN
+        RETURN Long__s_toString_1__hJ(l_value_j4)
+    RETURN NIL
+END m_GlobalVariableString_1__pJ_rT;
+(*jparams GDUtil__m_GlobalVariableString_1__pT_rT String*)
+PROCEDURE (this: GDUtil) m_GlobalVariableString_1__pT_rT*(l_value_j3: Object): Object;
+BEGIN
+        RETURN l_value_j3
+    RETURN NIL
+END m_GlobalVariableString_1__pT_rT;
+PROCEDURE (this: GDUtil) m_GlobalVariableChildCount_1__pAT_rI*(l_array: JObjArray): INT32;
+BEGIN
+        RETURN jr_alen(l_array)
+    RETURN 0
+END m_GlobalVariableChildCount_1__pAT_rI;
+PROCEDURE (this: GDUtil) m_GlobalVariableChildCount_1__pAI_rI*(l_array_j1: JIntArray): INT32;
+BEGIN
+        RETURN jr_alen(l_array_j1)
+    RETURN 0
+END m_GlobalVariableChildCount_1__pAI_rI;
+PROCEDURE (this: GDUtil) m_GlobalVariableChildCount_1__pAJ_rI*(l_array_j2: JLongArray): INT32;
+BEGIN
+        RETURN jr_alen(l_array_j2)
+    RETURN 0
+END m_GlobalVariableChildCount_1__pAJ_rI;
+(*jparams GDUtil__m_GlobalVarToJSON_1__pT_rT String*)
+PROCEDURE (this: GDUtil) m_GlobalVarToJSON_1__pT_rT*(l_value_j3: Object): Object;
+BEGIN
+        RETURN l_value_j3
+    RETURN NIL
+END m_GlobalVarToJSON_1__pT_rT;
+PROCEDURE (this: GDUtil) m_GlobalVarToJSON_1__pI_rT*(l_value: INT32): Object;
+BEGIN
+        RETURN Integer__s_toString_1__hI(l_value)
+    RETURN NIL
+END m_GlobalVarToJSON_1__pI_rT;
+PROCEDURE (this: GDUtil) m_GlobalVarToJSON_1__pJ_rT*(l_value_j4: INT64): Object;
+BEGIN
+        RETURN Long__s_toString_1__hJ(l_value_j4)
+    RETURN NIL
+END m_GlobalVarToJSON_1__pJ_rT;
+(*jparams GDUtil__m_ToJSONType_1__pO_rI GDStructure*)
+PROCEDURE (this: GDUtil) m_ToJSONType_1__pO_rI*(l_value_j5: Object): INT32;
+BEGIN
+        RETURN jm_getJSONType_0__h__cGDStructure(l_value_j5)
+    RETURN 0
+END m_ToJSONType_1__pO_rI;
+(*jparams GDUtil__m_ToJSON_1__pO_rT GDStructure*)
+PROCEDURE (this: GDUtil) m_ToJSON_1__pO_rT*(l_value_j5: Object): Object;
+BEGIN
+        RETURN jm_toJSONAsString_0__h__cGDStructure(l_value_j5)
+    RETURN NIL
+END m_ToJSON_1__pO_rT;
+(*jparams GDUtil__m_ToJSON_1__pT_rT String*)
+PROCEDURE (this: GDUtil) m_ToJSON_1__pT_rT*(l_value_j3: Object): Object;
+BEGIN
+        RETURN l_value_j3
+    RETURN NIL
+END m_ToJSON_1__pT_rT;
+PROCEDURE (this: GDUtil) m_ToJSON_1__pI_rT*(l_value: INT32): Object;
+BEGIN
+        RETURN Integer__s_toString_1__hI(l_value)
+    RETURN NIL
+END m_ToJSON_1__pI_rT;
+PROCEDURE (this: GDUtil) m_ToJSON_1__pJ_rT*(l_value_j4: INT64): Object;
+BEGIN
+        RETURN Long__s_toString_1__hJ(l_value_j4)
+    RETURN NIL
+END m_ToJSON_1__pJ_rT;
+PROCEDURE (this: GDUtil) m_SceneInstancesCount_1__pI_rI*(l_size: INT32): INT32;
+BEGIN
+        RETURN l_size
+    RETURN 0
+END m_SceneInstancesCount_1__pI_rI;
+PROCEDURE (this: GDUtil) m_MouseX_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_getX_0__h__cGPoint(jgetf_point__cGameGlobalsFactory(this.f_gameGlobalsFactory))
+    RETURN 0
+END m_MouseX_0__p_rI;
+PROCEDURE (this: GDUtil) m_MouseY_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_getY_0__h__cGPoint(jgetf_point__cGameGlobalsFactory(this.f_gameGlobalsFactory))
+    RETURN 0
+END m_MouseY_0__p_rI;
+(*jparams GDUtil__m_MouseX_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_MouseX_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+  VAR
+    l_zoom: LONGREAL
+    l_offset: INT32
+  PROCEDURE jif_N82086(): LONGREAL;
+  BEGIN
+    IF GDSceneGlobals__s_hasCurrent_0__h() THEN RETURN jm_cameraZoom_1__hT__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(GDSceneGlobals__s_current_0__h()), l_layer) ELSE RETURN 1.0D0 END
+  END jif_N82086;
+BEGIN
+        l_zoom := jif_N82086()
+        l_offset := (GDUtil__u_MouseX_0__h(this) - jr_idiv(GDUtil__u_SceneWindowWidth_0__h(this), 2))
+        RETURN (GDUtil__u_CameraX_2__hTI(this, l_layer, l_camera) + jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_offset)) / l_zoom))))
+    RETURN 0
+END m_MouseX_2__pTI_rI;
+(*jparams GDUtil__m_MouseY_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_MouseY_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+  VAR
+    l_zoom: LONGREAL
+    l_offset: INT32
+  PROCEDURE jif_N82409(): LONGREAL;
+  BEGIN
+    IF GDSceneGlobals__s_hasCurrent_0__h() THEN RETURN jm_cameraZoom_1__hT__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(GDSceneGlobals__s_current_0__h()), l_layer) ELSE RETURN 1.0D0 END
+  END jif_N82409;
+BEGIN
+        l_zoom := jif_N82409()
+        l_offset := (GDUtil__u_MouseY_0__h(this) - jr_idiv(GDUtil__u_SceneWindowHeight_0__h(this), 2))
+        RETURN (GDUtil__u_CameraY_2__hTI(this, l_layer, l_camera) + jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_offset)) / l_zoom))))
+    RETURN 0
+END m_MouseY_2__pTI_rI;
+PROCEDURE (this: GDUtil) m_CameraCenterX_0__p_rI*(): INT32;
+BEGIN
+        RETURN GDUtil__u_CameraX_2__hTI(this, jr_str(""), 0)
+    RETURN 0
+END m_CameraCenterX_0__p_rI;
+PROCEDURE (this: GDUtil) m_CameraCenterY_0__p_rI*(): INT32;
+BEGIN
+        RETURN GDUtil__u_CameraY_2__hTI(this, jr_str(""), 0)
+    RETURN 0
+END m_CameraCenterY_0__p_rI;
+(*jparams GDUtil__m_CameraCenterX_1__pT_rI String*)
+PROCEDURE (this: GDUtil) m_CameraCenterX_1__pT_rI*(l_layer: Object): INT32;
+BEGIN
+        RETURN GDUtil__u_CameraX_2__hTI(this, l_layer, 0)
+    RETURN 0
+END m_CameraCenterX_1__pT_rI;
+(*jparams GDUtil__m_CameraCenterY_1__pT_rI String*)
+PROCEDURE (this: GDUtil) m_CameraCenterY_1__pT_rI*(l_layer: Object): INT32;
+BEGIN
+        RETURN GDUtil__u_CameraY_2__hTI(this, l_layer, 0)
+    RETURN 0
+END m_CameraCenterY_1__pT_rI;
+(*jparams GDUtil__m_CameraCenterX_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_CameraCenterX_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+BEGIN
+        RETURN GDUtil__u_CameraX_2__hTI(this, l_layer, l_camera)
+    RETURN 0
+END m_CameraCenterX_2__pTI_rI;
+(*jparams GDUtil__m_CameraCenterY_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_CameraCenterY_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+BEGIN
+        RETURN GDUtil__u_CameraY_2__hTI(this, l_layer, l_camera)
+    RETURN 0
+END m_CameraCenterY_2__pTI_rI;
+PROCEDURE (this: GDUtil) m_CameraX_0__p_rI*(): INT32;
+BEGIN
+        RETURN GDUtil__u_CameraX_2__hTI(this, jr_str(""), 0)
+    RETURN 0
+END m_CameraX_0__p_rI;
+(*jparams GDUtil__m_CameraX_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_CameraX_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+  PROCEDURE jif_N83260(): INT32;
+  BEGIN
+    IF GDSceneGlobals__s_hasCurrent_0__h() THEN RETURN jm_cameraLeft_1__hT__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(GDSceneGlobals__s_current_0__h()), l_layer) ELSE RETURN 0 END
+  END jif_N83260;
+BEGIN
+        RETURN ((jif_N83260()) + jr_idiv(GDUtil__u_SceneWindowWidth_0__h(this), 2))
+    RETURN 0
+END m_CameraX_2__pTI_rI;
+(*jparams GDUtil__m_CameraY_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_CameraY_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+  PROCEDURE jif_N83433(): INT32;
+  BEGIN
+    IF GDSceneGlobals__s_hasCurrent_0__h() THEN RETURN jm_cameraTop_1__hT__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(GDSceneGlobals__s_current_0__h()), l_layer) ELSE RETURN 0 END
+  END jif_N83433;
+BEGIN
+        RETURN ((jif_N83433()) + jr_idiv(GDUtil__u_SceneWindowHeight_0__h(this), 2))
+    RETURN 0
+END m_CameraY_2__pTI_rI;
+PROCEDURE (this: GDUtil) m_CameraWidth_0__p_rI*(): INT32;
+BEGIN
+        RETURN GDUtil__u_CameraWidth_2__hTI(this, jr_str(""), 0)
+    RETURN 0
+END m_CameraWidth_0__p_rI;
+PROCEDURE (this: GDUtil) m_CameraHeight_0__p_rI*(): INT32;
+BEGIN
+        RETURN GDUtil__u_CameraHeight_2__hTI(this, jr_str(""), 0)
+    RETURN 0
+END m_CameraHeight_0__p_rI;
+(*jparams GDUtil__m_CameraWidth_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_CameraWidth_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+BEGIN
+        RETURN GDUtil__u_SceneWindowWidth_0__h(this)
+    RETURN 0
+END m_CameraWidth_2__pTI_rI;
+(*jparams GDUtil__m_CameraHeight_2__pTI_rI String,_*)
+PROCEDURE (this: GDUtil) m_CameraHeight_2__pTI_rI*(l_layer: Object; l_camera: INT32): INT32;
+BEGIN
+        RETURN GDUtil__u_SceneWindowHeight_0__h(this)
+    RETURN 0
+END m_CameraHeight_2__pTI_rI;
+(*jparams GDUtil__m_TimerElapsedTime_1__pO_rJ TimeDelayHelper*)
+PROCEDURE (this: GDUtil) m_TimerElapsedTime_1__pO_rJ*(l_timeDelayHelper: Object): INT64;
+BEGIN
+        RETURN jr_ldiv(jm_getElapsed_1__hJ__cTimeDelayHelper(l_timeDelayHelper, jgetf_lastStartTime__cGameTickTimeDelayHelper(this.f_globalsGameTickTimeDelayHelper)), 1000)
+    RETURN 0
+END m_TimerElapsedTime_1__pO_rJ;
+PROCEDURE (this: GDUtil) m_GetArgumentAsNumber_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN l_value
+    RETURN 0
+END m_GetArgumentAsNumber_1__pI_rI;
+PROCEDURE (this: GDUtil) m_trunc_1__pD_rI*(l_value_j2: LONGREAL): INT32;
+BEGIN
+        RETURN jr_d2i(l_value_j2)
+    RETURN 0
+END m_trunc_1__pD_rI;
+PROCEDURE (this: GDUtil) m_floor_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN l_value
+    RETURN 0
+END m_floor_1__pI_rI;
+PROCEDURE (this: GDUtil) m_floor_1__pJ_rF*(l_value_j4: INT64): REAL;
+BEGIN
+        RETURN jr_d2f(l_value_j4)
+    RETURN 0.0S0
+END m_floor_1__pJ_rF;
+PROCEDURE (this: GDUtil) m_floor_1__pF_rF*(l_value_j1: REAL): REAL;
+BEGIN
+        RETURN jr_d2f(Math__s_floor_1__hD(jr_d(l_value_j1)))
+    RETURN 0.0S0
+END m_floor_1__pF_rF;
+PROCEDURE (this: GDUtil) m_floor_1__pD_rI*(l_value_j2: LONGREAL): INT32;
+BEGIN
+        RETURN jr_d2i(Math__s_floor_1__hD(l_value_j2))
+    RETURN 0
+END m_floor_1__pD_rI;
+PROCEDURE (this: GDUtil) m_mod_2__pDD_rF*(l_value_j2: LONGREAL; l_mod: LONGREAL): REAL;
+BEGIN
+        RETURN jr_d2f((jr_drem(l_value_j2, l_mod)))
+    RETURN 0.0S0
+END m_mod_2__pDD_rF;
+PROCEDURE (this: GDUtil) m_mod_2__pII_rI*(l_value: INT32; l_mod_j1: INT32): INT32;
+BEGIN
+        RETURN jr_irem(l_value, l_mod_j1)
+    RETURN 0
+END m_mod_2__pII_rI;
+PROCEDURE (this: GDUtil) m_XFromAngleAndDistance_2__pDD_rD*(l_degrees: LONGREAL; l_distance: LONGREAL): LONGREAL;
+BEGIN
+        RETURN (l_distance * Math__s_cos_1__hD(Math__s_toRadians_1__hD(l_degrees)))
+    RETURN 0.0D0
+END m_XFromAngleAndDistance_2__pDD_rD;
+PROCEDURE (this: GDUtil) m_YFromAngleAndDistance_2__pDD_rD*(l_degrees: LONGREAL; l_distance: LONGREAL): LONGREAL;
+BEGIN
+        RETURN (l_distance * Math__s_sin_1__hD(Math__s_toRadians_1__hD(l_degrees)))
+    RETURN 0.0D0
+END m_YFromAngleAndDistance_2__pDD_rD;
+PROCEDURE (this: GDUtil) m_AngleDifference_2__pDD_rD*(l_first: LONGREAL; l_second: LONGREAL): LONGREAL;
+BEGIN
+        RETURN Math__s_IEEEremainder_2__hDD((l_first - l_second), 360.0D0)
+    RETURN 0.0D0
+END m_AngleDifference_2__pDD_rD;
+PROCEDURE (this: GDUtil) m_AngleBetweenPositions_4__pDDDD_rD*(l_x1: LONGREAL; l_y1: LONGREAL; l_x2: LONGREAL; l_y2: LONGREAL): LONGREAL;
+BEGIN
+        RETURN Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD((l_y2 - l_y1), (l_x2 - l_x1)))
+    RETURN 0.0D0
+END m_AngleBetweenPositions_4__pDDDD_rD;
+PROCEDURE (this: GDUtil) m_clamp_3__pIII_rI*(l_value: INT32; l_minimum: INT32; l_maximum: INT32): INT32;
+BEGIN
+        RETURN Math__s_min_2__hII(l_maximum, Math__s_max_2__hII(l_minimum, l_value))
+    RETURN 0
+END m_clamp_3__pIII_rI;
+PROCEDURE (this: GDUtil) m_round_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN l_value
+    RETURN 0
+END m_round_1__pI_rI;
+PROCEDURE (this: GDUtil) m_round_1__pJ_rJ*(l_value_j4: INT64): INT64;
+BEGIN
+        RETURN l_value_j4
+    RETURN 0
+END m_round_1__pJ_rJ;
+PROCEDURE (this: GDUtil) m_round_1__pD_rJ*(l_value_j2: LONGREAL): INT64;
+BEGIN
+        RETURN Math__s_round_1__hD(l_value_j2)
+    RETURN 0
+END m_round_1__pD_rJ;
+PROCEDURE (this: GDUtil) m_round_1__pF_rF*(l_value_j1: REAL): REAL;
+BEGIN
+        RETURN jr_d2f(Math__s_round_1__hF(l_value_j1))
+    RETURN 0.0S0
+END m_round_1__pF_rF;
+PROCEDURE (this: GDUtil) m_abs_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN Math__s_abs_1__hI(l_value)
+    RETURN 0
+END m_abs_1__pI_rI;
+PROCEDURE (this: GDUtil) m_abs_1__pD_rD*(l_value_j2: LONGREAL): LONGREAL;
+BEGIN
+        RETURN Math__s_abs_1__hD(l_value_j2)
+    RETURN 0.0D0
+END m_abs_1__pD_rD;
+PROCEDURE (this: GDUtil) m_abs_1__pF_rF*(l_value_j1: REAL): REAL;
+BEGIN
+        RETURN Math__s_abs_1__hF(l_value_j1)
+    RETURN 0.0S0
+END m_abs_1__pF_rF;
+PROCEDURE (this: GDUtil) m_log2_1__pI_rD*(l_value: INT32): LONGREAL;
+BEGIN
+        RETURN Math__s_log_1__hD(jr_d(l_value))
+    RETURN 0.0D0
+END m_log2_1__pI_rD;
+PROCEDURE (this: GDUtil) m_sqrt_1__pD_rD*(l_value_j2: LONGREAL): LONGREAL;
+BEGIN
+        RETURN Math__s_sqrt_1__hD(l_value_j2)
+    RETURN 0.0D0
+END m_sqrt_1__pD_rD;
+PROCEDURE (this: GDUtil) m_sin_1__pD_rD*(l_angle: LONGREAL): LONGREAL;
+BEGIN
+        RETURN Math__s_sin_1__hD(l_angle)
+    RETURN 0.0D0
+END m_sin_1__pD_rD;
+PROCEDURE (this: GDUtil) m_cos_1__pD_rD*(l_angle: LONGREAL): LONGREAL;
+BEGIN
+        RETURN Math__s_cos_1__hD(l_angle)
+    RETURN 0.0D0
+END m_cos_1__pD_rD;
+PROCEDURE (this: GDUtil) m_min_2__pDD_rD*(l_first: LONGREAL; l_second: LONGREAL): LONGREAL;
+BEGIN
+        RETURN Math__s_min_2__hDD(l_first, l_second)
+    RETURN 0.0D0
+END m_min_2__pDD_rD;
+PROCEDURE (this: GDUtil) m_max_2__pDD_rD*(l_first: LONGREAL; l_second: LONGREAL): LONGREAL;
+BEGIN
+        RETURN Math__s_max_2__hDD(l_first, l_second)
+    RETURN 0.0D0
+END m_max_2__pDD_rD;
+PROCEDURE (this: GDUtil) m_min_2__pII_rI*(l_min_j1: INT32; l_max_j1: INT32): INT32;
+BEGIN
+        RETURN Math__s_min_2__hII(l_min_j1, l_max_j1)
+    RETURN 0
+END m_min_2__pII_rI;
+PROCEDURE (this: GDUtil) m_max_2__pII_rI*(l_min_j1: INT32; l_max_j1: INT32): INT32;
+BEGIN
+        RETURN Math__s_max_2__hII(l_min_j1, l_max_j1)
+    RETURN 0
+END m_max_2__pII_rI;
+PROCEDURE (this: GDUtil) m_ceil_1__pD_rI*(l_value_j2: LONGREAL): INT32;
+BEGIN
+        RETURN jr_d2i(Math__s_ceil_1__hD(l_value_j2))
+    RETURN 0
+END m_ceil_1__pD_rI;
+PROCEDURE (this: GDUtil) m_ToRad_1__pD_rD*(l_angdeg: LONGREAL): LONGREAL;
+BEGIN
+        RETURN l_angdeg
+    RETURN 0.0D0
+END m_ToRad_1__pD_rD;
+(*jparams GDUtil__m_Time_1__pT_rJ String*)
+PROCEDURE (this: GDUtil) m_Time_1__pT_rJ*(l_field: Object): INT64;
+  VAR
+    l_now: Object
+    jsw_N86850: Object
+    jswcont_N86850: BOOLEAN
+BEGIN
+        l_now := Date__new_0__h()
+        jswcont_N86850 := FALSE
+        jsw_N86850 := l_field
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N86850 = jr_str("timestamp")) THEN
+                RETURN jm_getTime_0__h__cDate(l_now)
+            ELSIF (jsw_N86850 = jr_str("hour")) THEN
+                RETURN jm_getHours_0__h__cDate(l_now)
+            ELSIF (jsw_N86850 = jr_str("min")) THEN
+                RETURN jm_getMinutes_0__h__cDate(l_now)
+            ELSIF (jsw_N86850 = jr_str("sec")) THEN
+                RETURN jm_getSeconds_0__h__cDate(l_now)
+            ELSIF (jsw_N86850 = jr_str("mday")) THEN
+                RETURN jm_getDate_0__h__cDate(l_now)
+            ELSIF (jsw_N86850 = jr_str("mon")) THEN
+                RETURN jm_getMonth_0__h__cDate(l_now)
+            ELSIF (jsw_N86850 = jr_str("year")) THEN
+                RETURN jm_getYear_0__h__cDate(l_now)
+            ELSIF (jsw_N86850 = jr_str("wday")) THEN
+                RETURN jm_getDay_0__h__cDate(l_now)
+            ELSIF (jsw_N86850 = jr_str("yday")) THEN
+                RETURN jr_ldiv(((jm_getTime_0__h__cDate(l_now) - jm_getTime_0__h__cDate(Date__new_3__hUII(jm_getYear_0__h__cDate(l_now), 0, 0)))), 86400000L)
+            ELSE
+                RETURN 0
+            END
+            EXIT
+        END
+    RETURN 0
+END m_Time_1__pT_rJ;
+PROCEDURE (this: GDUtil) m_TimeFromStart_0__p_rJ*(): INT64;
+BEGIN
+        RETURN jr_ldiv(jm_getTimeFromStart_0__h__cGameTickTimeDelayHelper(this.f_globalsGameTickTimeDelayHelper), 100)
+    RETURN 0
+END m_TimeFromStart_0__p_rJ;
+PROCEDURE (this: GDUtil) m_NewLine_0__p_rT*(): Object;
+BEGIN
+        RETURN jgetf_NEW_LINE__cCommonSeps(this.f_commonSeps)
+    RETURN NIL
+END m_NewLine_0__p_rT;
+PROCEDURE (this: GDUtil) m_LastTouchId_0__p_rI*(): INT32;
+BEGIN
+        RETURN 0
+    RETURN 0
+END m_LastTouchId_0__p_rI;
+PROCEDURE (this: GDUtil) m_LastEndedTouchId_0__p_rI*(): INT32;
+BEGIN
+        RETURN 0
+    RETURN 0
+END m_LastEndedTouchId_0__p_rI;
+PROCEDURE (this: GDUtil) m_StartedTouchCount_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_startedTouches_0__h__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(GDSceneGlobals__s_current_0__h()))
+    RETURN 0
+END m_StartedTouchCount_0__p_rI;
+PROCEDURE (this: GDUtil) m_StartedTouchId_1__pI_rI*(l_index: INT32): INT32;
+BEGIN
+        RETURN jm_startedId_1__hI__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(GDSceneGlobals__s_current_0__h()), l_index)
+    RETURN 0
+END m_StartedTouchId_1__pI_rI;
+PROCEDURE (this: GDUtil) m_TouchX_1__pI_rI*(l_touchId: INT32): INT32;
+BEGIN
+        RETURN jm_touchCoordinate_2__hIZ__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(GDSceneGlobals__s_current_0__h()), l_touchId, TRUE)
+    RETURN 0
+END m_TouchX_1__pI_rI;
+PROCEDURE (this: GDUtil) m_TouchY_1__pI_rI*(l_touchId: INT32): INT32;
+BEGIN
+        RETURN jm_touchCoordinate_2__hIZ__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(GDSceneGlobals__s_current_0__h()), l_touchId, FALSE)
+    RETURN 0
+END m_TouchY_1__pI_rI;
+(*jparams GDUtil__m_TouchX_3__pITI_rI _,String,_*)
+PROCEDURE (this: GDUtil) m_TouchX_3__pITI_rI*(l_touchId: INT32; l_name: Object; l_unknown: INT32): INT32;
+BEGIN
+        RETURN (GDUtil__u_TouchX_1__hI(this, l_touchId) + jm_cameraLeft_1__hT__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(GDSceneGlobals__s_current_0__h()), l_name))
+    RETURN 0
+END m_TouchX_3__pITI_rI;
+(*jparams GDUtil__m_TouchY_3__pITI_rI _,String,_*)
+PROCEDURE (this: GDUtil) m_TouchY_3__pITI_rI*(l_touchId: INT32; l_name: Object; l_unknown: INT32): INT32;
+BEGIN
+        RETURN (GDUtil__u_TouchY_1__hI(this, l_touchId) + jm_cameraTop_1__hT__cGDInstructionState(jgetf_instructions__cGDSceneGlobals(GDSceneGlobals__s_current_0__h()), l_name))
+    RETURN 0
+END m_TouchY_3__pITI_rI;
+(*jparams GDUtil__m_ToNumber_1__pT_rF String*)
+PROCEDURE (this: GDUtil) m_ToNumber_1__pT_rF*(l_string: Object): REAL;
+BEGIN
+        RETURN Float__s_parseFloat_1__hT(l_string)
+    RETURN 0.0S0
+END m_ToNumber_1__pT_rF;
+(*jparams GDUtil__m_StrLength_1__pT_rI String*)
+PROCEDURE (this: GDUtil) m_StrLength_1__pT_rI*(l_string: Object): INT32;
+BEGIN
+        RETURN jm_length_0__h__cString(l_string)
+    RETURN 0
+END m_StrLength_1__pT_rI;
+(*jparams GDUtil__m_StrFind_2__pTT_rI String,String*)
+PROCEDURE (this: GDUtil) m_StrFind_2__pTT_rI*(l_string: Object; l_key: Object): INT32;
+BEGIN
+        RETURN jm_indexOf_1__hT__cString(l_string, l_key)
+    RETURN 0
+END m_StrFind_2__pTT_rI;
+(*jparams GDUtil__m_StrReplaceAll_3__pTTT_rT String,String,String*)
+PROCEDURE (this: GDUtil) m_StrReplaceAll_3__pTTT_rT*(l_string: Object; l_find: Object; l_replace: Object): Object;
+BEGIN
+        RETURN jm_replace_2__hTT__cString(l_string, l_find, l_replace)
+    RETURN NIL
+END m_StrReplaceAll_3__pTTT_rT;
+(*jparams GDUtil__m_SubStr_3__pTII_rT String,_,_*)
+PROCEDURE (this: GDUtil) m_SubStr_3__pTII_rT*(l_string: Object; l_startIndex: INT32; l_endIndex: INT32): Object;
+BEGIN
+        RETURN jm_substring_2__hII__cString(l_string, l_startIndex, l_endIndex)
+    RETURN NIL
+END m_SubStr_3__pTII_rT;
+(*jparams GDUtil__m_ToString_1__pT_rT String*)
+PROCEDURE (this: GDUtil) m_ToString_1__pT_rT*(l_value_j3: Object): Object;
+BEGIN
+        RETURN l_value_j3
+    RETURN NIL
+END m_ToString_1__pT_rT;
+PROCEDURE (this: GDUtil) m_ToString_1__pI_rT*(l_value: INT32): Object;
+BEGIN
+        IF (GDUtil__u_abs_1__hI(this, l_value) > 499) THEN
+            RETURN Integer__s_toString_1__hI(l_value)
+        ELSE
+            RETURN jm_getString_1__hI__cSmallIntegerSingletonFactory(this.f_smallIntegerSingletonFactory, l_value)
+        END
+    RETURN NIL
+END m_ToString_1__pI_rT;
+PROCEDURE (this: GDUtil) m_ToString_1__pJ_rT*(l_value_j4: INT64): Object;
+BEGIN
+        RETURN Long__s_toString_1__hJ(l_value_j4)
+    RETURN NIL
+END m_ToString_1__pJ_rT;
+PROCEDURE (this: GDUtil) m_LargeNumberToString_1__pJ_rT*(l_value_j4: INT64): Object;
+BEGIN
+        RETURN Long__s_toString_1__hJ(l_value_j4)
+    RETURN NIL
+END m_LargeNumberToString_1__pJ_rT;
+PROCEDURE (this: GDUtil) m_LargeNumberToString_1__pF_rT*(l_value_j1: REAL): Object;
+BEGIN
+        RETURN Long__s_toString_1__hJ(jr_d2l(l_value_j1))
+    RETURN NIL
+END m_LargeNumberToString_1__pF_rT;
+PROCEDURE (this: GDUtil) m_ToString_1__pF_rT*(l_value_j1: REAL): Object;
+BEGIN
+        jm_delete_2__hII__cStringMaker(this.f_fStringMaker, 0, jm_length_0__h__cStringMaker(this.f_fStringMaker))
+        RETURN jm_toString_0__h__cStringMaker(jm_appendfloat_1__hF__cStringMaker(this.f_fStringMaker, l_value_j1))
+    RETURN NIL
+END m_ToString_1__pF_rT;
+PROCEDURE (this: GDUtil) m_ToNotString_1__pI_rI*(l_value: INT32): INT32;
+BEGIN
+        RETURN l_value
+    RETURN 0
+END m_ToNotString_1__pI_rI;
+

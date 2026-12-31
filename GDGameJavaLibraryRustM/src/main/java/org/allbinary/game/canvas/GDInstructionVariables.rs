@@ -32,6 +32,19 @@ pub struct GDInstructionVariables {
     pub fields: Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>,
     pub removed: Option<Rc<RefCell<Box<dyn std::any::Any>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDInstructionVariables
+impl crate::java::lang::JavaCycles::JavaTrace for GDInstructionVariables {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.dynamic, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.fields, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.removed, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.dynamic);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.fields);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.removed);
+    }
+}
 
 
 impl GDInstructionVariables {
@@ -53,7 +66,7 @@ impl GDInstructionVariables {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -82,9 +95,9 @@ impl GDInstructionVariables {
             jcall!(self.fields).put(crate::java_into_object(r#type.clone()), crate::java::lang::JavaSelf::java_box_reference(names.clone()));
         }
         if ({ let java_value = !key.is_empty(); java_value }) && (key.chars().nth((0) as usize).unwrap()).is_ascii_digit() {
-            return jcall!({ let receiver = jcall!(self.fields).get(crate::java_into_object(r#type.clone())); receiver }).get(format!("{}{}", String::from("_"), key));
+            return jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>>(jcall!(self.fields).get(crate::java_into_object(r#type.clone())))).get(crate::java_into_object(format!("{}{}", String::from("_"), key)));
         }
-        return jcall!({ let receiver = jcall!(self.fields).get(crate::java_into_object(r#type.clone())); receiver }).get(key.clone());
+        return jcall!(crate::java::lang::JavaSelf::java_for_each_value::<Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>>(jcall!(self.fields).get(crate::java_into_object(r#type.clone())))).get(crate::java_into_object(key.clone()));
     }
     
 
@@ -144,24 +157,24 @@ impl GDInstructionVariables {
     
 
     pub fn convert(mut r#type: &'static str, mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>>) -> Option<Rc<RefCell<Box<dyn std::any::Any>>>> {
-        if match (&r#type, &"java.lang.String") { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+        if (r#type == "java.lang.String") {
             return crate::java_into_object({ let java_object = (value).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } });
         }
         if crate::java::lang::Number::java_is_number(&(value)) {
             let mut number: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = (value).clone() /* as Number */;
-            if match (&r#type, &"int") { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if (r#type == "int") {
                 return crate::java_into_object(crate::java::lang::Number::java_number_int(&(number)));
             }
-            if match (&r#type, &"long") { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if (r#type == "long") {
                 return crate::java_into_object(crate::java::lang::Number::java_number_long(&(number)));
             }
-            if match (&r#type, &"float") { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if (r#type == "float") {
                 return crate::java_into_object(crate::java::lang::Number::java_number_float(&(number)));
             }
-            if match (&r#type, &"double") { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if (r#type == "double") {
                 return crate::java_into_object(crate::java::lang::Number::java_number_double(&(number)));
             }
-            if match (&r#type, &"short") { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+            if (r#type == "short") {
                 return crate::java_into_object(crate::java::lang::Number::java_number_short(&(number)));
             }
         }
@@ -233,7 +246,7 @@ impl GDInstructionVariables {
             
                 { let java_copy_source = previous[(0) as usize..(0 + (previous.len() as i32)) as usize].to_vec(); let java_copy_start = (0) as usize; let java_copy_end = java_copy_start + java_copy_source.len(); joined[java_copy_start..java_copy_end].clone_from_slice(&java_copy_source); };
             for index in (0..(rows.len() as i32)) {
-                joined[((previous.len() as i32) + index) as usize] = Arrays::copyOf(rows[(index) as usize].clone(), (rows[(index) as usize].len() as i32).clone());
+                joined[((previous.len() as i32) + index) as usize] = { let mut copied = (rows[(index) as usize]).clone(); let count = (rows[(index) as usize].len() as i32); assert!(count >= 0, "NegativeArraySizeException"); copied.resize_with(count as usize, Default::default); copied };
             }
             self.set(owner.clone(), name.clone(), crate::java_into_object(joined.clone()));
             return;
@@ -246,7 +259,7 @@ impl GDInstructionVariables {
         for i in (0..size) {
             let mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java_into_object(Array::get(array.clone(), i.clone()));
             if (value).is_some() /* instanceof  */ {
-                Array::set(result.clone(), start + i, Arrays::copyOf({ let java_object = (value).clone(); java_object.map(|object| object.borrow().downcast_ref::<Vec<String>>().cloned().expect("ClassCastException")).unwrap_or_default() }, (({ let java_object = (value).clone(); java_object.map(|object| object.borrow().downcast_ref::<Vec<String>>().cloned().expect("ClassCastException")).unwrap_or_default() }).len() as i32).clone()));
+                Array::set(result.clone(), start + i, { let mut copied = ({ let java_object = (value).clone(); java_object.map(|object| object.borrow().downcast_ref::<Vec<String>>().cloned().expect("ClassCastException")).unwrap_or_default() }).clone(); let count = (({ let java_object = (value).clone(); java_object.map(|object| object.borrow().downcast_ref::<Vec<String>>().cloned().expect("ClassCastException")).unwrap_or_default() }).len() as i32); assert!(count >= 0, "NegativeArraySizeException"); copied.resize_with(count as usize, Default::default); copied });
             } else {
                 Array::set(result.clone(), start + i, value.clone());
             }
@@ -316,7 +329,7 @@ impl GDInstructionVariables {
                 { let java_receiver = names.clone(); let java_arguments = (crate::java_into_object(crate::java::lang::Object::java_object_string(&(key))),); jcall!(java_receiver).add(java_arguments.0); };
                 }
             }
-            return jcall!(names).toArray(vec![String::new(); (0) as usize]);
+            return { let java_list = (names).clone(); let java_size = jcall!(java_list).size(); (0..java_size).map(|i| crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(java_list).get(i))).collect::<Vec<String>>() };
         }
         if crate::java::lang::Object::java_object_is_array(&(value)) || (value).is_some() /* instanceof ArrayList */ || (value).as_ref().is_some_and(|object| crate::java::lang::JavaSelf::java_unbox_reference::<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>(object).is_some() || object.borrow().downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>>().is_some_and(Option::is_some)) {
             let mut indices: Vec<String> = vec![String::new(); (self.count(owner.clone(), path.clone())) as usize];
@@ -339,7 +352,7 @@ impl GDInstructionVariables {
             }
             }
         }
-        return { let java_arguments = (value.clone(), jcall!(names).toArray(vec![String::new(); (0) as usize]),); self.structureKeys(java_arguments.0, java_arguments.1) };
+        return { let java_arguments = (value.clone(), { let java_list = (names).clone(); let java_size = jcall!(java_list).size(); (0..java_size).map(|i| crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(java_list).get(i))).collect::<Vec<String>>() },); self.structureKeys(java_arguments.0, java_arguments.1) };
     }
     
 
@@ -363,7 +376,7 @@ impl GDInstructionVariables {
                 }
             }
         }
-        return jcall!(names).toArray(vec![String::new(); (0) as usize]);
+        return { let java_list = (names).clone(); let java_size = jcall!(java_list).size(); (0..java_size).map(|i| crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(java_list).get(i))).collect::<Vec<String>>() };
     }
     
 
@@ -413,7 +426,7 @@ impl GDInstructionVariables {
             return;
         }
         let mut size: i32 = self.count(owner.clone(), path.clone());
-        let mut position: i32 = (if index < 0 { (0).max(size + index) } else { index.clone() });
+        let mut position: i32 = (if index < 0 { ((0) as i32).max((size + index) as i32) } else { index.clone() });
         if position >= size {
             return;
         }

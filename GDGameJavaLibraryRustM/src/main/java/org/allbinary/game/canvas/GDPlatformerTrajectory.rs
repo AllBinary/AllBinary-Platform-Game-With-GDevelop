@@ -16,6 +16,13 @@ macro_rules! jcall {
 // PlatformerTrajectory uses independent falling and jumping velocities. Positive Y points down. 
 pub struct GDPlatformerTrajectory {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDPlatformerTrajectory
+impl crate::java::lang::JavaCycles::JavaTrace for GDPlatformerTrajectory {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl GDPlatformerTrajectory {
@@ -77,7 +84,7 @@ impl GDPlatformerTrajectory {
         if common <= 2.0 * maxFall {
             return common - change;
         }
-        return maxFall - change + (((0).max(change * change + energy - maxFall * maxFall)) as f64).sqrt();
+        return maxFall - change + ((((0) as f64).max((change * change + energy - maxFall * maxFall) as f64)) as f64).sqrt();
     }
     
 

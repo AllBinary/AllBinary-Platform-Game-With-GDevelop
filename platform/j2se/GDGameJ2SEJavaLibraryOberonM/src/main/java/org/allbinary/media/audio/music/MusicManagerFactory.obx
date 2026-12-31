@@ -1,0 +1,39 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.media.audio.music*)
+
+(*jclass MusicManagerFactory extends Object*)
+TYPE
+  MusicManagerFactory* = POINTER TO RECORD (Object)
+  END
+VAR
+  MusicManagerFactory__sinit: BOOLEAN
+PROCEDURE MusicManagerFactory__clinit*();
+BEGIN
+    IF MusicManagerFactory__sinit THEN RETURN END
+    MusicManagerFactory__sinit := TRUE
+    Object__clinit()
+END MusicManagerFactory__clinit;
+PROCEDURE MusicManagerFactory__initFields*(this: MusicManagerFactory);
+BEGIN
+END MusicManagerFactory__initFields;
+PROCEDURE MusicManagerFactory__init_0__p*(this: MusicManagerFactory);
+BEGIN
+    Object__init_0__h(this)
+    MusicManagerFactory__initFields(this)
+END MusicManagerFactory__init_0__p;
+PROCEDURE MusicManagerFactory__new_0__p*(): Object;
+  VAR this: MusicManagerFactory
+BEGIN
+    MusicManagerFactory__clinit()
+    NEW(this)
+    MusicManagerFactory__init_0__p(this)
+    RETURN this
+END MusicManagerFactory__new_0__p;
+(*jparams MusicManagerFactory__s_createMusicManager_1__pO BasicArrayList*)
+PROCEDURE MusicManagerFactory__s_createMusicManager_1__pO*(l_list: Object): Object;
+BEGIN
+    MusicManagerFactory__clinit()
+        RETURN MusicManager__new_2__hOO(jr_classNamed(jr_str("MusicService")), l_list)
+    RETURN NIL
+END MusicManagerFactory__s_createMusicManager_1__pO;
+

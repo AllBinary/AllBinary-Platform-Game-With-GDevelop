@@ -1,0 +1,130 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDRotationBehavior extends GDAnimationBehaviorBase*)
+TYPE
+  GDRotationBehavior* = POINTER TO RECORD (GDAnimationBehaviorBase)
+    f_frameUtil*: Object
+    f_rotationAnimationInterfaceArrayP*: JObjArray
+  END
+VAR
+  GDRotationBehavior__sinit: BOOLEAN
+PROCEDURE GDRotationBehavior__clinit*();
+BEGIN
+    IF GDRotationBehavior__sinit THEN RETURN END
+    GDRotationBehavior__sinit := TRUE
+    GDAnimationBehaviorBase__clinit()
+END GDRotationBehavior__clinit;
+PROCEDURE GDRotationBehavior__initFields*(this: GDRotationBehavior);
+BEGIN
+    this.f_frameUtil := FrameUtil__s_getInstance_0__h()
+    this.f_rotationAnimationInterfaceArrayP := jgetf_NULL_ROTATION_ANIMATION_ARRAY__cNullRotationAnimationFactory(NullRotationAnimationFactory__s_getFactoryInstance_0__h())
+END GDRotationBehavior__initFields;
+PROCEDURE GDRotationBehavior__init_0__p*(this: GDRotationBehavior);
+BEGIN
+    GDAnimationBehaviorBase__init_0__h(this)
+    GDRotationBehavior__initFields(this)
+END GDRotationBehavior__init_0__p;
+PROCEDURE GDRotationBehavior__new_0__p*(): Object;
+  VAR this: GDRotationBehavior
+BEGIN
+    GDRotationBehavior__clinit()
+    NEW(this)
+    GDRotationBehavior__init_0__p(this)
+    RETURN this
+END GDRotationBehavior__new_0__p;
+(*jparams GDRotationBehavior__m_init_2__pOAO_rAO GDObject,_*)
+PROCEDURE (this: GDRotationBehavior) m_init_2__pOAO_rAO*(l_gdObject: Object; l_animationInterfaceFactoryInterfaceArray: JObjArray): JObjArray;
+  VAR
+    l_size: INT32
+    l_initIndexedAnimationInterfaceArray: JObjArray
+    l_commonStrings: Object
+    l_e: Object
+    l_index: INT32
+    jres_N79990: JAny
+    jexc_N79990: Object
+    jtbrk_N79990: BOOLEAN
+    jtcont_N79990: BOOLEAN
+  PROCEDURE jtry_N79990();
+  BEGIN
+                l_initIndexedAnimationInterfaceArray.a[l_index] := jcast_RotationAnimation(jm_getInstance_1__hI__cAnimationInterfaceFactoryInterface(l_animationInterfaceFactoryInterfaceArray.a[l_index], 0))
+  END jtry_N79990;
+BEGIN
+        l_size := jr_alen(l_animationInterfaceFactoryInterfaceArray)
+        l_initIndexedAnimationInterfaceArray := jr_newObjArray(l_size)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jtbrk_N79990 := FALSE; jtcont_N79990 := FALSE; jres_N79990 := NIL
+            PCALL(jres_N79990, jtry_N79990)
+            IF jres_N79990 # NIL THEN
+                jexc_N79990 := jr_excObj(jres_N79990)
+                IF jisa_Exception(jexc_N79990) THEN
+                    l_e := jexc_N79990
+                l_commonStrings := CommonStrings__s_getInstance_0__h()
+                jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jm_toString_0__h__cStringMaker(jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(jm_append_1__hT__cStringMaker(StringMaker__new_0__h(), jm_toString_0__h__cAnimationInterfaceFactoryInterface(l_animationInterfaceFactoryInterfaceArray.a[l_index])), jr_str(" index: ")), l_index)), this, jgetf_CONSTRUCTOR__cCommonStrings(l_commonStrings), l_e)
+                jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jm_toString_0__h__cGDObject(l_gdObject), this, jgetf_CONSTRUCTOR__cCommonStrings(l_commonStrings), l_e)
+                ELSE
+                    RAISE(jres_N79990)
+                END
+            END
+            l_index := l_index + 1
+        END
+        this.f_rotationAnimationInterfaceArrayP := l_initIndexedAnimationInterfaceArray
+        RETURN l_initIndexedAnimationInterfaceArray
+    RETURN NIL
+END m_init_2__pOAO_rAO;
+PROCEDURE (this: GDRotationBehavior) m_setAnimationArray_1__pAO_rV*(l_rotationAnimationInterfaceArray: JObjArray);
+BEGIN
+        this.f_rotationAnimationInterfaceArrayP := jr_toObjArray(l_rotationAnimationInterfaceArray)
+END m_setAnimationArray_1__pAO_rV;
+PROCEDURE (this: GDRotationBehavior) m_getRotationAnimationInterfaceArray_0__p_rAO*(): JObjArray;
+BEGIN
+        RETURN this.f_rotationAnimationInterfaceArrayP
+    RETURN NIL
+END m_getRotationAnimationInterfaceArray_0__p_rAO;
+(*jparams GDRotationBehavior__m_set_2__pOO_rV GDGameLayer,GDObject*)
+PROCEDURE (this: GDRotationBehavior) m_set_2__pOO_rV*(l_gameLayer: Object; l_gdObject: Object);
+  VAR
+    l_size: INT32
+    l_index: INT32
+BEGIN
+        l_size := jr_alen(this.f_rotationAnimationInterfaceArrayP)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_setFrame_1__hI__cRotationAnimation(this.f_rotationAnimationInterfaceArrayP.a[l_index], jm_getFrameForAngle_2__hII__cFrameUtil(this.f_frameUtil, jr_i16(0), 1))
+            l_index := l_index + 1
+        END
+END m_set_2__pOO_rV;
+(*jparams GDRotationBehavior__m_setRotation_2__pOI_rV GDGameLayer,_*)
+PROCEDURE (this: GDRotationBehavior) m_setRotation_2__pOI_rV*(l_gameLayer: Object; l_angleAdjustment: INT32);
+  VAR
+    l_gdObject: Object
+    l_rotationAnimation: Object
+    l_value: INT32
+BEGIN
+        l_gdObject := jgetf_gdObject__cGDGameLayer(l_gameLayer)
+        
+        l_rotationAnimation := this.f_rotationAnimationInterfaceArrayP.a[jgetf_animation__cGDObject(l_gdObject)]
+        IF (l_angleAdjustment > 0) THEN
+            l_value := l_angleAdjustment
+            WHILE (l_value > 0) DO
+                jm_nextRotation_0__h__cRotationAnimation(l_rotationAnimation)
+                l_value := jr_i16(l_value - 1)
+            END
+        ELSE
+            l_value := l_angleAdjustment
+            WHILE (l_value < 0) DO
+                jm_previousRotation_0__h__cRotationAnimation(l_rotationAnimation)
+                l_value := jr_i16(l_value + 1)
+            END
+        END
+END m_setRotation_2__pOI_rV;
+(*jparams GDRotationBehavior__m_toString_2__pOO_rV GDObject,StringMaker*)
+PROCEDURE (this: GDRotationBehavior) m_toString_2__pOO_rV*(l_gdObject: Object; l_stringBuffer: Object);
+  VAR
+    l_rotationAnimation: Object
+BEGIN
+        l_rotationAnimation := this.f_rotationAnimationInterfaceArrayP.a[jgetf_animation__cGDObject(l_gdObject)]
+        jm_appendint_1__hI__cStringMaker(jm_append_1__hT__cStringMaker(l_stringBuffer, jgetf_ANGLE__cGraphicsStrings(GraphicsStrings__s_getInstance_0__h())), jm_getAngle_0__h__cAngleInfo(jm_getAngleInfoP_0__h__cRotationAnimation(l_rotationAnimation)))
+END m_toString_2__pOO_rV;
+

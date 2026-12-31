@@ -37,6 +37,19 @@ pub struct GDWorldImage {
     pub repeated: Vec<Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>>,
     pub lastTint: i32,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDWorldImage
+impl crate::java::lang::JavaCycles::JavaTrace for GDWorldImage {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.source, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.translucent, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.repeated, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.source);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.translucent);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.repeated);
+    }
+}
 
 pub static mut GDWorldImage_loader: std::cell::LazyCell<Option<Rc<RefCell<Source>>>> = std::cell::LazyCell::new(|| Source::new());
 
@@ -110,7 +123,7 @@ impl GDWorldImage {
     }
 
     pub fn new1(mut resource: String) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct1(resource))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct1(resource))))
     }
     
 
@@ -156,7 +169,7 @@ impl GDWorldImage {
     }
 
     pub fn new1_Image(mut image: Option<Rc<RefCell<dyn crate::javax::microedition::lcdui::Image::ImageDyn>>>) -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct1_Image(image))))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct1_Image(image))))
     }
     
 
@@ -293,12 +306,12 @@ impl GDWorldImage {
         {
             let mut row: i32 = top.clone();
             while row < bottom {
-            let mut sy: i32 = ((row - y + offsetY, tileHeight.clone()) as f64).floorMod();
+            let mut sy: i32 = { let x = (row - y + offsetY) as i32; let y = (tileHeight) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; (if adjust { r + y } else { r }) };
             let mut rows: i32 = (tileHeight - sy).min(bottom - row);
             {
                 let mut col: i32 = left.clone();
                 while col < right {
-                let mut sx: i32 = ((col - x + offsetX, tileWidth.clone()) as f64).floorMod();
+                let mut sx: i32 = { let x = (col - x + offsetX) as i32; let y = (tileWidth) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; (if adjust { r + y } else { r }) };
                 let mut columns: i32 = (tileWidth - sx).min(right - col);
                 if self.suppliedFrame {
                     jcall!(graphics).drawRGB(self.original.clone(), sy * tileWidth + sx, tileWidth.clone(), col.clone(), row.clone(), columns.clone(), rows.clone(), true);
@@ -348,7 +361,7 @@ impl GDWorldImage {
         if w <= 0 || h <= 0 {
             return;
         }
-        let mut heading: i32 = ((angle.clone(), 360) as f64).floorMod();
+        let mut heading: i32 = { let x = (angle) as i32; let y = (360) as i32; let r = x.wrapping_rem(y); let adjust = r != 0 && (x ^ y) < 0; (if adjust { r + y } else { r }) };
         if self.suppliedFrame && heading == 0 && w == self.width && h == self.height && tint == 0xffffffff_u32 as i32 {
             jcall!(graphics).drawRGB(self.original.clone(), 0, w.clone(), x.clone(), y.clone(), w.clone(), h.clone(), true);
             return;
@@ -363,7 +376,7 @@ impl GDWorldImage {
             }
             return;
         }
-        let mut columns: i32 = (if heading == 0 { w.clone() } else { ((((((w.clone(), h.clone()) as f64).hypot()) as f64).ceil()) as i32) });
+        let mut columns: i32 = (if heading == 0 { w.clone() } else { ((((((w) as f64).hypot((h) as f64)) as f64).ceil()) as i32) });
         let mut rows: i32 = (if heading == 0 { h.clone() } else { columns.clone() });
         let mut drawX: i32 = x + (w - columns) / 2;
         let mut drawY: i32 = y + (h - rows) / 2;
@@ -424,6 +437,13 @@ impl GDWorldImage {
 
 pub struct Source {
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Source
+impl crate::java::lang::JavaCycles::JavaTrace for Source {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Source {
@@ -439,7 +459,7 @@ impl Source {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
         
 

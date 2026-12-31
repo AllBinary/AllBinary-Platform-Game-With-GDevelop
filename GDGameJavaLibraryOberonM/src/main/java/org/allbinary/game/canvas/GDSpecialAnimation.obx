@@ -1,0 +1,37 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDSpecialAnimation extends SpecialAnimation*)
+TYPE
+  GDSpecialAnimation* = POINTER TO RECORD (SpecialAnimation)
+  END
+VAR
+  GDSpecialAnimation__sinit: BOOLEAN
+PROCEDURE GDSpecialAnimation__clinit*();
+BEGIN
+    IF GDSpecialAnimation__sinit THEN RETURN END
+    GDSpecialAnimation__sinit := TRUE
+    SpecialAnimation__clinit()
+END GDSpecialAnimation__clinit;
+PROCEDURE GDSpecialAnimation__initFields*(this: GDSpecialAnimation);
+BEGIN
+END GDSpecialAnimation__initFields;
+PROCEDURE GDSpecialAnimation__init_0__p*(this: GDSpecialAnimation);
+BEGIN
+        SpecialAnimation__init_1__hO(this, AnimationBehavior__s_getInstance_0__h())
+        GDSpecialAnimation__initFields(this)
+END GDSpecialAnimation__init_0__p;
+PROCEDURE GDSpecialAnimation__new_0__p*(): Object;
+  VAR this: GDSpecialAnimation
+BEGIN
+    GDSpecialAnimation__clinit()
+    NEW(this)
+    GDSpecialAnimation__init_0__p(this)
+    RETURN this
+END GDSpecialAnimation__new_0__p;
+PROCEDURE (this: GDSpecialAnimation) m_getGlobals_0__p_rO*(): Object;
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+    RETURN NIL
+END m_getGlobals_0__p_rO;
+

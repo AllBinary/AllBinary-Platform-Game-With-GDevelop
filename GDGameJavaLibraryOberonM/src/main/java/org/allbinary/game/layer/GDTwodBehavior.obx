@@ -1,0 +1,77 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDTwodBehavior extends Object*)
+TYPE
+  GDTwodBehavior* = POINTER TO RECORD (Object)
+    f_animationBehavior*: Object
+    f_rotationRemainder*: REAL
+  END
+VAR
+  GDTwodBehavior__sinit: BOOLEAN
+PROCEDURE GDTwodBehavior__clinit*();
+BEGIN
+    IF GDTwodBehavior__sinit THEN RETURN END
+    GDTwodBehavior__sinit := TRUE
+    Object__clinit()
+END GDTwodBehavior__clinit;
+PROCEDURE GDTwodBehavior__initFields*(this: GDTwodBehavior);
+BEGIN
+END GDTwodBehavior__initFields;
+PROCEDURE GDTwodBehavior__init_1__pO*(this: GDTwodBehavior; l_animationBehavior: Object);
+BEGIN
+    Object__init_0__h(this)
+    GDTwodBehavior__initFields(this)
+        this.f_animationBehavior := l_animationBehavior
+END GDTwodBehavior__init_1__pO;
+PROCEDURE GDTwodBehavior__new_1__pO*(l_animationBehavior: Object): Object;
+  VAR this: GDTwodBehavior
+BEGIN
+    GDTwodBehavior__clinit()
+    NEW(this)
+    GDTwodBehavior__init_1__pO(this, l_animationBehavior)
+    RETURN this
+END GDTwodBehavior__new_1__pO;
+(*jparams GDTwodBehavior__m_process_2__pOO_rV GDObject,RotationAnimation*)
+PROCEDURE (this: GDTwodBehavior) m_process_2__pOO_rV*(l_gdObject: Object; l_rotationAnimation: Object);
+BEGIN
+END m_process_2__pOO_rV;
+(*jparams GDTwodBehavior__m_reset_2__pOO_rV GDGameLayer,GDObject*)
+PROCEDURE (this: GDTwodBehavior) m_reset_2__pOO_rV*(l_gameLayer: Object; l_gdObject: Object);
+BEGIN
+        this.f_rotationRemainder := 0.0S0
+        jm_set_2__hOO__cGDAnimationBehaviorBase(this.f_animationBehavior, l_gameLayer, l_gdObject)
+END m_reset_2__pOO_rV;
+(*jparams GDTwodBehavior__m_updateRotation_2__pOJ_rV GDGameLayer,_*)
+PROCEDURE (this: GDTwodBehavior) m_updateRotation_2__pOJ_rV*(l_gameLayer: Object; l_timeDelta: INT64);
+  VAR
+    l_gdObject: Object
+    l_newPortion: REAL
+    l_angleAdjustment: INT32
+    l_adjustedAngle2: INT32
+BEGIN
+        l_gdObject := jgetf_gdObject__cGDGameLayer(l_gameLayer)
+        l_newPortion := (((jgetf_rotationP__cGDObject(l_gdObject) * jr_d2f(jr_d(jr_d2f(l_timeDelta)))) / 1000.0S0))
+        this.f_rotationRemainder := (this.f_rotationRemainder + l_newPortion)
+        l_angleAdjustment := jr_i16(jr_d2i(this.f_rotationRemainder))
+        IF (l_angleAdjustment # 0) THEN
+            l_adjustedAngle2 := (jgetf_angleP__cGDObject(l_gdObject) + l_angleAdjustment)
+            WHILE (l_adjustedAngle2 > 359) DO
+                l_adjustedAngle2 := (l_adjustedAngle2 - 360)
+            END
+            WHILE (l_adjustedAngle2 < 0) DO
+                l_adjustedAngle2 := (l_adjustedAngle2 + 360)
+            END
+            jm_setAngle_1__hI__cGDObject(l_gdObject, jr_i16(l_adjustedAngle2))
+            jgetf_angleP__cGDObject(l_gdObject) := jr_i16(l_adjustedAngle2)
+            jm_setRotation_2__hOI__cGDAnimationBehaviorBase(GDTwodBehavior__u_getAnimationBehavior_0__h(this), l_gameLayer, l_angleAdjustment)
+            this.f_rotationRemainder := (this.f_rotationRemainder - jr_d2f(jr_d(jr_d2f(l_angleAdjustment))))
+        ELSE
+        END
+END m_updateRotation_2__pOJ_rV;
+PROCEDURE (this: GDTwodBehavior) m_getAnimationBehavior_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_animationBehavior
+    RETURN NIL
+END m_getAnimationBehavior_0__p_rO;
+

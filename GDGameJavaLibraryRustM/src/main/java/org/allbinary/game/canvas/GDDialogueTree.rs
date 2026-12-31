@@ -45,6 +45,33 @@ pub struct GDDialogueTree {
     pub called: i64,
     pub waitUntil: i64,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDDialogueTree
+impl crate::java::lang::JavaCycles::JavaTrace for GDDialogueTree {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.branches, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.visited, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.flags, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.lines, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.choices, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.destinations, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.enabled, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.offsets, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.directives, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.commands, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.branches);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.visited);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.flags);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.lines);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.choices);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.destinations);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.enabled);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.offsets);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.directives);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.commands);
+    }
+}
 
 pub static GDDialogueTree_RESOURCES: crate::JavaStatic<Option<Rc<RefCell<HashMap<crate::JavaObject, crate::JavaObject>>>>> = crate::JavaStatic::new(|| HashMap::new());
 pub static GDDialogueTree_HEX: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("0123456789abcdef"));
@@ -99,7 +126,7 @@ impl GDDialogueTree {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -124,7 +151,7 @@ impl GDDialogueTree {
                 bytes[({ let value = index; index += 1; value }) as usize] = ((((high << 4) | low)) as i8);
             }
         }
-        jcall!(GDDialogueTree_RESOURCES.with(Clone::clone)).put(crate::java_into_object(name.clone()), crate::java_into_object(String::new(bytes.clone(), String::from("UTF-8"))));
+        jcall!(GDDialogueTree_RESOURCES.with(Clone::clone)).put(crate::java_into_object(name.clone()), crate::java_into_object(String::from_utf8_lossy(&(bytes).iter().map(|value| *value as u8).collect::<Vec<u8>>()).into_owned()));
     }
     
 
@@ -136,18 +163,18 @@ impl GDDialogueTree {
         if !jcall!(GDDialogueTree_RESOURCES.with(Clone::clone)).containsKey(crate::java_into_object(file.clone())) {
             panic!("{:?}", format!("{}: {:?}", "IOException", (format!("{}{}", String::from("Missing dialogue file "), file))));
         }
-        { let java_arguments = ({ let java_argument = jcall!(GDDialogueTree_RESOURCES.with(Clone::clone)).get(crate::java_into_object(file.clone())); java_argument },); self.read(java_arguments.0) };
+        { let java_arguments = (crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(GDDialogueTree_RESOURCES.with(Clone::clone)).get(crate::java_into_object(file.clone()))),); self.read(java_arguments.0) };
     }
     
 
     // throws Exception
     pub fn read(&mut self, mut data: String) {
-        let mut tree: Option<Rc<RefCell<JSONArray>>> = JSONArray::new(data.clone());
+        let mut tree: Option<Rc<RefCell<JSONArray>>> = JSONArray::new1_String(data.clone());
         jcall!(self.branches).clear();
         self.kind = String::from("");
         for i in (0..{ let java_bound = jcall!(tree).length(); java_bound }) {
             let mut node: Option<Rc<RefCell<JSONObject>>> = jcall!(tree).getJSONObject(i.clone());
-            { let java_receiver = self.branches.clone(); let java_arguments = ({ let java_argument = crate::java_into_object(jcall!({ let receiver = jcall!(node).getString(String::from("title")); receiver }).trim()); java_argument }, { let java_argument = crate::java_into_object(jcall!(node).getString(String::from("body"))); java_argument },); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.branches.clone(); let java_arguments = ({ let java_argument = crate::java_into_object({ let receiver = jcall!(node).getString(String::from("title")); receiver }.trim().to_string()); java_argument }, { let java_argument = crate::java_into_object(jcall!(node).getString(String::from("body"))); java_argument },); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
         }
     }
     
@@ -165,7 +192,7 @@ impl GDDialogueTree {
     
 
     pub fn active(&mut self) -> bool {
-        return jcall!(self.enabled).isEmpty() || { let java_receiver = self.enabled.clone(); let java_arguments = (jcall!(self.enabled).size() - 1,); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result };
+        return jcall!(self.enabled).isEmpty() || crate::java::lang::JavaSelf::java_for_each_value::<bool>({ let java_receiver = self.enabled.clone(); let java_arguments = (jcall!(self.enabled).size() - 1,); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result });
     }
     
 
@@ -183,7 +210,7 @@ impl GDDialogueTree {
         self.waitUntil = 0_i64;
         self.line = String::from("");
         self.visible = 0;
-        let mut body: String = jcall!(self.branches).get(crate::java_into_object(title.clone()));
+        let mut body: String = crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.branches).get(crate::java_into_object(title.clone())));
         {
             let mut at: i32 = 0;
             while at < (body.chars().count() as i32) {
@@ -206,7 +233,7 @@ impl GDDialogueTree {
         if (String::from("if") == name.clone()) {
             { let java_receiver = self.enabled.clone(); let java_arguments = (crate::java_into_object(({ let java_value = self.active(); java_value }) && self.condition(arguments.clone())),); jcall!(java_receiver).add(java_arguments.0); };
         } else if (String::from("else") == name.clone()) && !jcall!(self.enabled).isEmpty() {
-            let mut prior: bool = jcall!(self.enabled).removeIndex(jcall!(self.enabled).size() - 1);
+            let mut prior: bool = { let java_list = (self.enabled).clone(); let java_index = jcall!(self.enabled).size() - 1; crate::java::lang::JavaSelf::java_for_each_value::<bool>(jcall!(java_list).removeIndex(java_index as i32)) };
             { let java_receiver = self.enabled.clone(); let java_arguments = (crate::java_into_object(self.active() && !prior),); jcall!(java_receiver).add(java_arguments.0); };
         } else if (String::from("endif") == name.clone()) && !jcall!(self.enabled).isEmpty() {
             jcall!(self.enabled).removeIndex(jcall!(self.enabled).size() - 1);
@@ -215,7 +242,7 @@ impl GDDialogueTree {
             if (String::from("set") == name.clone()) && separator > 0 {
                 { let java_receiver = self.flags.clone(); let java_arguments = ({ let java_argument = crate::java_into_object(arguments[(0) as usize..(separator) as usize].to_string().replace(&(String::from("$")).to_string(), &(String::from("")).to_string()).trim().to_string()); java_argument }, crate::java_into_object(Some(({ let java_argument = arguments[(separator + 4) as usize..].to_string().trim().to_string(); java_argument }).eq_ignore_ascii_case("true"))),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
             } else if (String::from("wait") == name.clone()) {
-                self.waitUntil = { let java_value = ((std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as i64) + arguments.clone().parse::<i32>().unwrap()).clone(); java_value };
+                self.waitUntil = { let java_value = (({ let java_value = (std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as i64); java_value }) + ((arguments.clone().parse::<i32>().unwrap()) as i64)).clone(); java_value };
             } else {
                 if self.called != frame {
                     jcall!(self.commands).clear();
@@ -234,7 +261,7 @@ impl GDDialogueTree {
         jcall!(self.choices).clear();
         jcall!(self.destinations).clear();
         while self.cursor < jcall!(self.lines).size() {
-            let mut value: String = jcall!(self.lines).get({ let value = self.cursor; self.cursor += 1; value });
+            let mut value: String = crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.lines).get({ let value = self.cursor; self.cursor += 1; value }));
             while value.starts_with(&String::from("<<")) && value.contains(&String::from(">>")) {
                 let mut end: i32 = value.find(&String::from(">>")).map(|index| index as i32).unwrap_or(-1);
                 { let java_arguments = ({ let java_argument = value[(2) as usize..(end) as usize].to_string().trim().to_string(); java_argument }, frame.clone(),); self.command(java_arguments.0, java_arguments.1) };
@@ -245,7 +272,7 @@ impl GDDialogueTree {
             }
             let mut option: i32 = value.find(&String::from("[[")).map(|index| index as i32).unwrap_or(-1);
             if option > 0 {
-                { let java_receiver = self.lines.clone(); let java_arguments = (crate::java_into_object(self.cursor.clone()), value[(option.clone()) as usize..].to_string(),); jcall!(java_receiver).add(java_arguments.0, java_arguments.1); };
+                { let java_list = (self.lines).clone(); let java_index = self.cursor; let java_item = (value[(option.clone()) as usize..].to_string()).clone(); jcall!(java_list).insertElementAt(crate::java_into_object(java_item), java_index); };
                 value = { let java_value = (value[(0) as usize..(option) as usize].to_string().trim().to_string()).clone(); java_value };
             }
             if value.starts_with(&String::from("[[")) && value.contains(&String::from("]]")) {
@@ -257,7 +284,7 @@ impl GDDialogueTree {
                     { let java_receiver = self.destinations.clone(); let java_arguments = ({ let java_argument = crate::java_into_object(item[(bar + 1) as usize..].to_string().trim().to_string()); java_argument },); jcall!(java_receiver).add(java_arguments.0); };
                     value = { let java_value = (value[(close + 2) as usize..].to_string().trim().to_string()).clone(); java_value };
                 }
-                if ({ let java_value = self.cursor < jcall!(self.lines).size(); java_value }) && jcall!({ let receiver = jcall!(self.lines).get(self.cursor.clone()); receiver }).startsWith(String::from("[[")) {
+                if ({ let java_value = self.cursor < jcall!(self.lines).size(); java_value }) && crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.lines).get(self.cursor.clone())).starts_with(&String::from("[[")) {
                     continue;
                 }
                 self.kind = String::from("options");
@@ -296,7 +323,7 @@ impl GDDialogueTree {
     
 
     pub fn option(&mut self, mut index: i32) -> String {
-        return (if index >= 0 && index < jcall!(self.choices).size() { jcall!(self.choices).get(index.clone()) } else { crate::java_into_object(String::from("")) });
+        return (if index >= 0 && index < jcall!(self.choices).size() { crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.choices).get(index.clone())) } else { String::from("") });
     }
     
 
@@ -322,7 +349,7 @@ impl GDDialogueTree {
                     if i > 0 {
                         { let java_builder = &mut text; java_builder.push_str(&format!("{}", '\n')); };
                     }
-                    { let java_builder = &mut text; java_builder.push_str(&format!("{}", (if i == self.selected { argument.clone() } else { String::from(" ") }))); java_builder.push_str(&format!("{}", jcall!(self.choices).get(i.clone()))); };
+                    { let java_builder = &mut text; java_builder.push_str(&format!("{}", (if i == self.selected { argument.clone() } else { String::from(" ") }))); java_builder.push_str(&format!("{}", crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.choices).get(i.clone())))); };
                 }
                 return (text).clone();
             }
@@ -347,8 +374,8 @@ impl GDDialogueTree {
     
 
     pub fn runDirectives(&mut self, mut frame: i64) {
-        while ({ let java_value = self.nextDirective < jcall!(self.offsets).size(); java_value }) && jcall!(self.offsets).get(self.nextDirective.clone()) <= self.visible {
-            { let java_arguments = ({ let java_argument = jcall!(self.directives).get({ let value = self.nextDirective; self.nextDirective += 1; value }); java_argument }, frame.clone(),); self.command(java_arguments.0, java_arguments.1) };
+        while ({ let java_value = self.nextDirective < jcall!(self.offsets).size(); java_value }) && crate::java::lang::JavaSelf::java_for_each_value::<i32>(jcall!(self.offsets).get(self.nextDirective.clone())) <= self.visible {
+            { let java_arguments = (crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.directives).get({ let value = self.nextDirective; self.nextDirective += 1; value })), frame.clone(),); self.command(java_arguments.0, java_arguments.1) };
         }
     }
     
@@ -363,7 +390,7 @@ impl GDDialogueTree {
             let java_iterator = jcall!(java_iterable).iterator();
             while jcall!(java_iterator).hasNext() {
                 let mut name: String = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-            { let java_receiver = variables.clone(); let java_arguments = (name.clone(), { let java_argument = jcall!(self.flags).get(crate::java_into_object(name.clone())); java_argument },); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+            { let java_receiver = variables.clone(); let java_arguments = (name.clone(), crate::java_into_object(crate::java::lang::JavaSelf::java_for_each_value::<bool>(jcall!(self.flags).get(crate::java_into_object(name.clone())))),); jcall!(java_receiver).put_String_Any(java_arguments.0, java_arguments.1); };
             }
         }
         {
@@ -371,11 +398,11 @@ impl GDDialogueTree {
             let java_iterator = jcall!(java_iterable).iterator();
             while jcall!(java_iterator).hasNext() {
                 let mut name: String = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-            jcall!(seen).put(name.clone(), true);
+            jcall!(seen).put_String_boolean(name.clone(), true);
             }
         }
-        jcall!(data).put(String::from("variables"), variables.clone());
-        jcall!(data).put(String::from("visited"), seen.clone());
+        jcall!(data).put_String_Any(String::from("variables"), crate::java::lang::JavaSelf::java_box_reference(variables.clone()));
+        jcall!(data).put_String_Any(String::from("visited"), crate::java::lang::JavaSelf::java_box_reference(seen.clone()));
         return jcall!(data).toString();
     }
     
@@ -385,7 +412,7 @@ impl GDDialogueTree {
         if value.is_empty() {
             return;
         }
-        let mut data: Option<Rc<RefCell<JSONObject>>> = JSONObject::new(value.clone());
+        let mut data: Option<Rc<RefCell<JSONObject>>> = JSONObject::new1_String(value.clone());
         let mut variables: Option<Rc<RefCell<JSONObject>>> = jcall!(data).getJSONObject(String::from("variables"));
         let mut seen: Option<Rc<RefCell<JSONObject>>> = jcall!(data).getJSONObject(String::from("visited"));
         jcall!(self.flags).clear();
@@ -395,7 +422,7 @@ impl GDDialogueTree {
             let java_iterator = jcall!(java_iterable).iterator();
             while jcall!(java_iterator).hasNext() {
                 let mut key: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-            { let java_receiver = self.flags.clone(); let java_arguments = ({ let java_argument = crate::java_into_object({ let java_object = (key).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }); java_argument }, crate::java_into_object(Some(({ let java_argument = jcall!({ let java_receiver = variables.clone(); let java_arguments = ({ let java_object = (key).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } },); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).toString(); java_argument }).eq_ignore_ascii_case("true"))),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.flags.clone(); let java_arguments = ({ let java_argument = crate::java_into_object({ let java_object = (key).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }); java_argument }, crate::java_into_object(Some(({ let java_argument = { let java_object = ({ let java_receiver = variables.clone(); let java_arguments = ({ let java_object = (key).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } },); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }; java_argument }).eq_ignore_ascii_case("true"))),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
             }
         }
         {
@@ -403,7 +430,7 @@ impl GDDialogueTree {
             let java_iterator = jcall!(java_iterable).iterator();
             while jcall!(java_iterator).hasNext() {
                 let mut key: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = crate::java::lang::JavaSelf::java_for_each_value(jcall!(java_iterator).next());
-            if { let java_argument = jcall!({ let java_receiver = seen.clone(); let java_arguments = ({ let java_object = (key).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } },); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).toString(); java_argument }.eq_ignore_ascii_case("true") {
+            if { let java_argument = { let java_object = ({ let java_receiver = seen.clone(); let java_arguments = ({ let java_object = (key).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } },); let java_result = jcall!(java_receiver).get(java_arguments.0); java_result }).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }; java_argument }.eq_ignore_ascii_case("true") {
                 { let java_receiver = self.visited.clone(); let java_arguments = (crate::java_into_object({ let java_object = (key).clone(); let value = jcall!(java_object); let value = value.as_ref(); if let Some(text) = value.downcast_ref::<String>() { text.clone() } else if let Some(number) = value.downcast_ref::<i32>() { number.to_string() } else if let Some(number) = value.downcast_ref::<i64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f64>() { number.to_string() } else if let Some(number) = value.downcast_ref::<f32>() { number.to_string() } else { format!("{:?}", value.type_id()) } }),); jcall!(java_receiver).add(java_arguments.0); };
             }
             }
@@ -440,7 +467,7 @@ impl GDDialogueTree {
                     return false;
                 }
                 self.command = requested.clone();
-                self.parameters = { let java_value = (jcall!(self.commands).get(crate::java_into_object(requested.clone()))).clone(); java_value };
+                self.parameters = { let java_value = (crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.commands).get(crate::java_into_object(requested.clone())))).clone(); java_value };
                 return true;
             }
             switch_value if switch_value == String::from("GoToNextLine") => {
@@ -479,7 +506,7 @@ impl GDDialogueTree {
             }
             switch_value if switch_value == String::from("ConfirmSelectOption") => {
                 if !jcall!(self.destinations).isEmpty() {
-                    { let java_arguments = ({ let java_argument = jcall!(self.destinations).get(self.selected.clone()); java_argument }, frame.clone(),); self.start(java_arguments.0, java_arguments.1) };
+                    { let java_arguments = (crate::java::lang::JavaSelf::java_for_each_value::<String>(jcall!(self.destinations).get(self.selected.clone())), frame.clone(),); self.start(java_arguments.0, java_arguments.1) };
                 }
                 
             }
@@ -494,7 +521,7 @@ impl GDDialogueTree {
                 
             }
             switch_value if switch_value == String::from("CompareDialogueStateBooleanVariable") => {
-                return match (&{ let java_receiver = self.flags.clone(); let java_arguments = ({ let java_receiver = instruction.clone(); let java_arguments = (jcall!(instruction).p(0),); let java_result = jcall!(java_receiver).text(java_arguments.0); java_result }, false,); let java_result = jcall!(java_receiver).getOrDefault(java_arguments.0, java_arguments.1); java_result }, &jcall!(instruction).p(1).eq_ignore_ascii_case("true")) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false };
+                return ({ let java_receiver = self.flags.clone(); let java_arguments = ({ let java_receiver = instruction.clone(); let java_arguments = (jcall!(instruction).p(0),); let java_result = jcall!(java_receiver).text(java_arguments.0); java_result }, false,); let java_result = jcall!(java_receiver).getOrDefault(java_arguments.0, java_arguments.1); java_result }) == jcall!(instruction).p(1).eq_ignore_ascii_case("true");
             }
             switch_value if switch_value == String::from("SaveState") => {
                 { let java_receiver = ({ let java_field = jcall!(instruction).variables.clone(); java_field }).clone(); let java_arguments = ({ let java_argument = crate::java_into_object({ let java_receiver = instruction.clone(); let java_arguments = (jcall!(instruction).p(0),); let java_result = jcall!(java_receiver).owner(java_arguments.0); java_result }); java_argument }, { let java_argument = jcall!(instruction).p(0); java_argument }, crate::java_into_object(self.saveState()),); jcall!(java_receiver).set(java_arguments.0, java_arguments.1, java_arguments.2); };

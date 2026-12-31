@@ -1,0 +1,138 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDExtensionObjectList extends Object*)
+TYPE
+  GDExtensionObjectList* = POINTER TO RECORD (Object)
+    f_layout*: INT32
+    f_name*: Object
+    f_objects*: Object
+    f_layers*: Object
+    f_width*: INT32
+    f_height*: INT32
+    f_scale*: REAL
+    f_instances*: Object
+    f_sequence*: INT32
+  END
+VAR
+  GDExtensionObjectList__sinit: BOOLEAN
+PROCEDURE GDExtensionObjectList__clinit*();
+BEGIN
+    IF GDExtensionObjectList__sinit THEN RETURN END
+    GDExtensionObjectList__sinit := TRUE
+    Object__clinit()
+END GDExtensionObjectList__clinit;
+PROCEDURE GDExtensionObjectList__initFields*(this: GDExtensionObjectList);
+BEGIN
+END GDExtensionObjectList__initFields;
+PROCEDURE GDExtensionObjectList__init_8__pITOOOIIF*(this: GDExtensionObjectList; l_layout: INT32; l_name: Object; l_objects: Object; l_layers: Object; l_instances: Object; l_width: INT32; l_height: INT32; l_scale: REAL);
+BEGIN
+    Object__init_0__h(this)
+    GDExtensionObjectList__initFields(this)
+        this.f_layout := l_layout
+        this.f_name := l_name
+        this.f_objects := l_objects
+        this.f_layers := l_layers
+        this.f_instances := l_instances
+        this.f_width := l_width
+        this.f_height := l_height
+        this.f_scale := l_scale
+        this.f_sequence := jm_size_0__h__cBasicArrayList(l_instances)
+END GDExtensionObjectList__init_8__pITOOOIIF;
+PROCEDURE GDExtensionObjectList__new_8__pITOOOIIF*(l_layout: INT32; l_name: Object; l_objects: Object; l_layers: Object; l_instances: Object; l_width: INT32; l_height: INT32; l_scale: REAL): Object;
+  VAR this: GDExtensionObjectList
+BEGIN
+    GDExtensionObjectList__clinit()
+    NEW(this)
+    GDExtensionObjectList__init_8__pITOOOIIF(this, l_layout, l_name, l_objects, l_layers, l_instances, l_width, l_height, l_scale)
+    RETURN this
+END GDExtensionObjectList__new_8__pITOOOIIF;
+(*jparams GDExtensionObjectList__m_createGrid_10__pOIIDDDDTTI_rV GDInstructionState,_,_,_,_,_,_,String,String,_*)
+PROCEDURE (this: GDExtensionObjectList) m_createGrid_10__pOIIDDDDTTI_rV*(l_state: Object; l_rows: INT32; l_columns: INT32; l_x: LONGREAL; l_y: LONGREAL; l_rowSpacing: LONGREAL; l_columnSpacing: LONGREAL; l_batch: Object; l_layer: Object; l_depth: INT32);
+  VAR
+    l_stepX: LONGREAL
+    l_stepY: LONGREAL
+    l_creation: INT32
+    l_item: Object
+    l_column: INT32
+    l_row: INT32
+BEGIN
+        l_stepX := (jr_d(jr_d(this.f_width)) + l_columnSpacing)
+        l_stepY := (jr_d(jr_d(this.f_height)) + l_rowSpacing)
+        l_creation := 0
+        l_row := 0
+        WHILE (l_row < l_rows) DO
+            l_column := 0
+        WHILE (l_column < l_columns) DO
+                l_item := GDExtensionObjectList__u_create_4__hOIIT(this, l_state, jr_d2i(((l_x + (jr_d(jr_d(l_column)) * l_stepX)))), jr_d2i(((l_y + (jr_d(jr_d(l_row)) * l_stepY)))), l_layer)
+                jm_set_3__hOTI__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), jgetf_gdObject__cGDGameLayer(l_item), jr_str("RowID"), (l_row + 1))
+                jm_set_3__hOTI__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), jgetf_gdObject__cGDGameLayer(l_item), jr_str("ColumnID"), (l_column + 1))
+                jm_set_3__hOTI__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), jgetf_gdObject__cGDGameLayer(l_item), jr_str("CreationID"), jr_preincI(l_creation))
+                jm_set_3__hOTT__cGDInstructionVariables(jgetf_variables__cGDInstructionState(l_state), jgetf_gdObject__cGDGameLayer(l_item), jr_str("BatchID"), l_batch)
+                IF (l_depth # 0) THEN
+                    jgetf_zOrder__cGDObject(jgetf_gdObject__cGDGameLayer(l_item)) := (jgetf_placementDepthBase__cGDObject(jgetf_gdObject__cGDGameLayer(l_item)) + l_depth)
+                    jm_moveDXYZ_3__hIII__cGDGameLayer(l_item, 0, 0, (jgetf_zOrder__cGDObject(jgetf_gdObject__cGDGameLayer(l_item)) - jm_getZP_0__h__cGDGameLayer(l_item)))
+                    jm_updateDepth_1__hO__cGDInstructionState(l_state, l_item)
+                END
+            l_column := l_column + 1
+            END
+            l_row := l_row + 1
+        END
+END m_createGrid_10__pOIIDDDDTTI_rV;
+(*jparams GDExtensionObjectList__m_fill_6__pOODDTI_rV GDInstructionState,GDObject,_,_,String,_*)
+PROCEDURE (this: GDExtensionObjectList) m_fill_6__pOODDTI_rV*(l_state: Object; l_target: Object; l_rowSpacing: LONGREAL; l_columnSpacing: LONGREAL; l_layer: Object; l_depth: INT32);
+  VAR
+    l_stepX: LONGREAL
+    l_stepY: LONGREAL
+    l_columns: INT32
+    l_rows: INT32
+    l_item: Object
+    l_column: INT32
+    l_row: INT32
+BEGIN
+        l_stepX := (jr_d(jr_d(this.f_width)) + l_columnSpacing)
+        l_stepY := (jr_d(jr_d(this.f_height)) + l_rowSpacing)
+        IF ((l_stepX <= jr_d(0.0D0)) OR (l_stepY <= jr_d(0.0D0))) THEN
+            RETURN
+        END
+        l_columns := jr_d2i(Math__s_floor_1__hD((jr_d(jr_d(jgetf_width__cGDObject(l_target))) / l_stepX)))
+        l_rows := jr_d2i(Math__s_floor_1__hD((jr_d(jr_d(jgetf_height__cGDObject(l_target))) / l_stepY)))
+        l_row := 0
+        WHILE (l_row < l_rows) DO
+            l_column := 0
+        WHILE (l_column < l_columns) DO
+                l_item := GDExtensionObjectList__u_create_4__hOIIT(this, l_state, (jm_X_0__h__cGDObject(l_target) + jr_d2i(((jr_d(jr_d(l_column)) * l_stepX)))), (jm_Y_0__h__cGDObject(l_target) + jr_d2i(((jr_d(jr_d(l_row)) * l_stepY)))), l_layer)
+                jgetf_zOrder__cGDObject(jgetf_gdObject__cGDGameLayer(l_item)) := (jgetf_placementDepthBase__cGDObject(jgetf_gdObject__cGDGameLayer(l_item)) + l_depth)
+                jm_moveDXYZ_3__hIII__cGDGameLayer(l_item, 0, 0, (jgetf_zOrder__cGDObject(jgetf_gdObject__cGDGameLayer(l_item)) - jm_getZP_0__h__cGDGameLayer(l_item)))
+                jm_updateDepth_1__hO__cGDInstructionState(l_state, l_item)
+            l_column := l_column + 1
+            END
+            l_row := l_row + 1
+        END
+END m_fill_6__pOODDTI_rV;
+(*jparams GDExtensionObjectList__m_create_4__pOIIT_rO GDInstructionState,_,_,String*)
+PROCEDURE (this: GDExtensionObjectList) m_create_4__pOIIT_rO*(l_state: Object; l_x_j1: INT32; l_y_j1: INT32; l_layer: Object): Object;
+BEGIN
+        RETURN GDExtensionObjectList__u_createSized_7__hOIITIIAO(this, l_state, l_x_j1, l_y_j1, l_layer, this.f_width, this.f_height, GDObject__sget_NO_SHARED_FRAME())
+    RETURN NIL
+END m_create_4__pOIIT_rO;
+(*jparams GDExtensionObjectList__m_createSized_7__pOIITIIAO_rO GDInstructionState,_,_,String,_,_,_*)
+PROCEDURE (this: GDExtensionObjectList) m_createSized_7__pOIITIIAO_rO*(l_state: Object; l_x_j1: INT32; l_y_j1: INT32; l_layer: Object; l_width: INT32; l_height: INT32; l_frame: JObjArray): Object;
+  VAR
+    l_anyType: Object
+    l_instance: Object
+BEGIN
+        l_anyType := jm_get_3__hIIT__cGDObjectFactory(this.f_objects, l_width, l_height, this.f_name)
+        jgetf_sharedFrame__cGDObject(l_anyType) := l_frame
+        jm_set_4__hTIII__cGDObject(l_anyType, jr_str(""), l_x_j1, l_y_j1, jm_creationDepth_1__hT__cGDInstructionState(l_state, l_layer))
+        jgetf_gdLayerName__cGDObject(l_anyType) := l_layer
+        jgetf_placementDepthBase__cGDObject(l_anyType) := jm_layerDepthOffset_1__hT__cGDInstructionState(l_state, l_layer)
+        l_instance := jm_create_6__hITOFFO__cGDGameLayerFactory(this.f_layers, this.f_layout, jr_concat(jr_concat(this.f_name, jr_str("_extension_")), jr_strI(jr_postincI(this.f_sequence))), l_anyType, this.f_scale, this.f_scale, GDConditionWithGroupActions__sget_NULL_GD_CONDITION_WITH_GROUP_ACTIONS())
+        jm_setAllBinaryGameLayerManager_1__hO__cGDGameLayer(l_instance, jgetf_layerManager__cGDInstructionState(l_state))
+        jm_updateGDObject_1__hI__cGDGameLayer(l_instance, 0)
+        jm_add_1__hO__cBasicArrayList(this.f_instances, l_instance)
+        jm_insert_1__hO__cAllBinaryGameLayerManager(jgetf_layerManager__cGDInstructionState(l_state), l_instance)
+        RETURN l_instance
+    RETURN NIL
+END m_createSized_7__pOIITIIAO_rO;
+

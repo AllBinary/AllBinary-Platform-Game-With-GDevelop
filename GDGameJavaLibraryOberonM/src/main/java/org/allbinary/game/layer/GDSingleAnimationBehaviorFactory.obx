@@ -1,0 +1,47 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDSingleAnimationBehaviorFactory extends GDAnimationBehaviorBaseFactory*)
+TYPE
+  GDSingleAnimationBehaviorFactory* = POINTER TO RECORD (GDAnimationBehaviorBaseFactory)
+  END
+VAR
+  GDSingleAnimationBehaviorFactory__sinit: BOOLEAN
+  GDSingleAnimationBehaviorFactory__sv_instance*: Object
+PROCEDURE GDSingleAnimationBehaviorFactory__sget_instance*(): Object; BEGIN GDSingleAnimationBehaviorFactory__clinit(); RETURN GDSingleAnimationBehaviorFactory__sv_instance END GDSingleAnimationBehaviorFactory__sget_instance;
+PROCEDURE GDSingleAnimationBehaviorFactory__sset_instance*(v: Object): Object; BEGIN GDSingleAnimationBehaviorFactory__clinit(); GDSingleAnimationBehaviorFactory__sv_instance := v; RETURN v END GDSingleAnimationBehaviorFactory__sset_instance;
+PROCEDURE GDSingleAnimationBehaviorFactory__clinit*();
+BEGIN
+    IF GDSingleAnimationBehaviorFactory__sinit THEN RETURN END
+    GDSingleAnimationBehaviorFactory__sinit := TRUE
+    GDAnimationBehaviorBaseFactory__clinit()
+    GDSingleAnimationBehaviorFactory__sv_instance := GDSingleAnimationBehaviorFactory__new_0__h()
+END GDSingleAnimationBehaviorFactory__clinit;
+PROCEDURE GDSingleAnimationBehaviorFactory__initFields*(this: GDSingleAnimationBehaviorFactory);
+BEGIN
+END GDSingleAnimationBehaviorFactory__initFields;
+PROCEDURE GDSingleAnimationBehaviorFactory__init_0__p*(this: GDSingleAnimationBehaviorFactory);
+BEGIN
+    GDAnimationBehaviorBaseFactory__init_0__h(this)
+    GDSingleAnimationBehaviorFactory__initFields(this)
+END GDSingleAnimationBehaviorFactory__init_0__p;
+PROCEDURE GDSingleAnimationBehaviorFactory__new_0__p*(): Object;
+  VAR this: GDSingleAnimationBehaviorFactory
+BEGIN
+    GDSingleAnimationBehaviorFactory__clinit()
+    NEW(this)
+    GDSingleAnimationBehaviorFactory__init_0__p(this)
+    RETURN this
+END GDSingleAnimationBehaviorFactory__new_0__p;
+PROCEDURE GDSingleAnimationBehaviorFactory__s_getInstance_0__p*(): Object;
+BEGIN
+    GDSingleAnimationBehaviorFactory__clinit()
+        RETURN GDSingleAnimationBehaviorFactory__sget_instance()
+    RETURN NIL
+END GDSingleAnimationBehaviorFactory__s_getInstance_0__p;
+PROCEDURE (this: GDSingleAnimationBehaviorFactory) m_create_0__p_rO*(): Object;
+BEGIN
+        RETURN GDSingleAnimationBehavior__new_0__h()
+    RETURN NIL
+END m_create_0__p_rO;
+

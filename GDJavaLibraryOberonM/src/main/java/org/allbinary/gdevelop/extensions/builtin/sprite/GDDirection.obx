@@ -1,0 +1,53 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.sprite*)
+
+(*jclass GDDirection extends Object*)
+TYPE
+  GDDirection* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_looping*: BOOLEAN
+    f_timeBetweenFrames*: INT32
+    f_spriteList*: Object
+  END
+VAR
+  GDDirection__sinit: BOOLEAN
+PROCEDURE GDDirection__clinit*();
+BEGIN
+    IF GDDirection__sinit THEN RETURN END
+    GDDirection__sinit := TRUE
+    Object__clinit()
+END GDDirection__clinit;
+PROCEDURE GDDirection__initFields*(this: GDDirection);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_spriteList := BasicArrayListD__new_0__h()
+END GDDirection__initFields;
+PROCEDURE GDDirection__init_1__pO*(this: GDDirection; l_jsonObject: Object);
+  VAR
+    l_projectStrings: Object
+    l_jsonArray: Object
+    l_size: INT32
+    l_index: INT32
+BEGIN
+    Object__init_0__h(this)
+    GDDirection__initFields(this)
+        l_projectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_looping := jm_getBoolean_1__hT__cJSONObject(l_jsonObject, jgetf_LOOPING__cGDProjectStrings(l_projectStrings))
+        this.f_timeBetweenFrames := jm_getInt_1__hT__cJSONObject(l_jsonObject, jgetf_TIME_BETWEEN_FRAMES__cGDProjectStrings(l_projectStrings))
+        l_jsonArray := jm_getJSONArray_1__hT__cJSONObject(l_jsonObject, jgetf_SPRITES__cGDProjectStrings(l_projectStrings))
+        l_size := jm_length_0__h__cJSONArray(l_jsonArray)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_add_1__hO__cBasicArrayList(this.f_spriteList, GDSprite__new_1__hO(jm_getJSONObject_1__hI__cJSONArray(l_jsonArray, l_index)))
+            l_index := l_index + 1
+        END
+END GDDirection__init_1__pO;
+PROCEDURE GDDirection__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDDirection
+BEGIN
+    GDDirection__clinit()
+    NEW(this)
+    GDDirection__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDDirection__new_1__pO;
+

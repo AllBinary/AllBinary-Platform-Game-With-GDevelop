@@ -16,8 +16,8 @@
 <xsl:param name="GD_DURATION"/>
 <xsl:param name="GD_FILE_NAME"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/></xsl:when>
-<xsl:when test="$index=1"><xsl:call-template name="fragment10"/><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/></xsl:when>
+<xsl:when test="$index=0"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/><xsl:call-template name="fragment2"/><xsl:call-template name="fragment3"/><xsl:call-template name="fragment4"/><xsl:call-template name="fragment5"/><xsl:call-template name="fragment6"/><xsl:call-template name="fragment7"/><xsl:call-template name="fragment8"/><xsl:call-template name="fragment9"/><xsl:call-template name="fragment10"/></xsl:when>
+<xsl:when test="$index=1"><xsl:call-template name="fragment11"/><xsl:call-template name="fragment12"/><xsl:call-template name="fragment13"/><xsl:call-template name="fragment14"/><xsl:call-template name="fragment15"/><xsl:call-template name="fragment16"/><xsl:call-template name="fragment17"/><xsl:call-template name="fragment18"/><xsl:call-template name="fragment19"/><xsl:call-template name="fragment20"/><xsl:call-template name="fragment21"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDGameGDLayoutCanvas</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -175,9 +175,64 @@ pub struct GDGamePhase1Canvas {
     pub features: Option&lt;Rc&lt;RefCell&lt;Features&gt;&gt;&gt;,
     pub soundGameFeature: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::configuration::feature::GameFeature::GameFeatureDyn&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDGamePhase1Canvas
+impl crate::java::lang::JavaCycles::JavaTrace for GDGamePhase1Canvas {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.basicColorUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.smallBasicColorCacheFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.imageCache, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdResources, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdNodeStatsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringBuilder, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.specialAnimation, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.tileLayerPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdGameInputProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.downKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.upKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.smallIntegerSingletonFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.musicManager, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.abeClientInformation, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.initGameProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gamePerformanceInitUpdatePaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gyroOrientationSensor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.accelerometerOrientationSensor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.playerTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.primaryPlayerQueue, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.secondaryPlayerQueue, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.features, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.soundGameFeature, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.basicColorUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.smallBasicColorCacheFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.imageCache);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdResources);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdNodeStatsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringBuilder);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.specialAnimation);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.tileLayerPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdGameInputProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.downKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.upKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.smallIntegerSingletonFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.musicManager);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.abeClientInformation);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.initGameProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gamePerformanceInitUpdatePaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gyroOrientationSensor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.accelerometerOrientationSensor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.playerTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.primaryPlayerQueue);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.secondaryPlayerQueue);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.features);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.soundGameFeature);
+    }
+}
 
 impl crate::javax::microedition::lcdui::ItemStateListener::ItemStateListener for GDGamePhase1Canvas {
-    fn itemStateChanged(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn&gt;&gt;&gt;) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::itemStateChanged(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1) }
+    fn itemStateChanged(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Item::ItemDyn&gt;&gt;&gt;) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::itemStateChanged(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1) }
 }
 impl crate::org::allbinary::game::state::GameStateCompositeInterface::GameStateCompositeInterface for GDGamePhase1Canvas {
     fn setGameState(&amp;mut self, mut gameState: Option&lt;Rc&lt;RefCell&lt;GameState&gt;&gt;&gt;) { Self::setGameState(self, gameState) }
@@ -198,7 +253,11 @@ impl crate::org::allbinary::game::displayable::canvas::GameCanvasRunnableInterfa
     fn isGameOver(&amp;mut self) -&gt; bool { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::isGameOver(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
     fn initCommands(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::CommandListener::CommandListener&gt;&gt;&gt;) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::initCommands(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1) }
     fn getCurrentStateHashtable(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::ABHashtable::ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt; { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::getCurrentStateHashtable(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
-    fn getLoadStateHashtable(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::ABHashtable::ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt; { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::getLoadStateHashtable(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment2">
+<xsl:text>    fn getLoadStateHashtable(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::ABHashtable::ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt; { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::getLoadStateHashtable(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
     fn setLoadStateHashtable(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::ABHashtable::ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt;) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::setLoadStateHashtable(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1) }
     fn getType(&amp;mut self) -&gt; i32 { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::getType(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
 }
@@ -228,11 +287,7 @@ impl crate::org::allbinary::thread::RunnableInterface::RunnableInterface for GDG
     fn isRunning(&amp;mut self) -&gt; bool { crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvas::isRunning(crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn::as_RunnableCanvas_mut(self)) }
     fn setRunning(&amp;mut self, mut running: bool) { Self::setRunning(self, running) }
     fn setThread(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;crate::java::lang::Thread::Thread&gt;&gt;&gt;) { crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvas::setThread(crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn::as_RunnableCanvas_mut(self), p1) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment2">
-<xsl:text>}
+}
 impl crate::org::allbinary::graphics::displayable::event::DisplayChangeEventListener::DisplayChangeEventListener for GDGamePhase1Canvas {
     fn onDisplayChangeEvent(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::graphics::displayable::event::DisplayChangeEvent::DisplayChangeEvent&gt;&gt;&gt;) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::onDisplayChangeEvent(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1) }
 }
@@ -283,7 +338,11 @@ impl GDGamePhase1Canvas {
         // super(...) is in the struct literal above
         jcall!(this.gdResources).currentLayoutRequiredTotal = 0;
         this.abeClientInformation = abeClientInformation.clone();
-        this.musicManager = { let java_value = (MusicManagerFactory::createMusicManager(({ let java_field = jcall!(GD0GameMusicFactory::getInstance()).soundList.clone(); java_field }).clone())).clone(); java_value };
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment3">
+<xsl:text>        this.musicManager = { let java_value = (MusicManagerFactory::createMusicManager(({ let java_field = jcall!(GD0GameMusicFactory::getInstance()).soundList.clone(); java_field }).clone())).clone(); java_value };
         this.cleanupGame();
         jcall!(LayerManagerEventHandler::getInstance()).addListener({ let java_argument = GroupLayerManagerListener::getInstance().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::layer::event::LayerManagerEventListener::LayerManagerEventListenerDyn&gt;&gt;); java_argument });
         let mut backgroundBasicColor: Option&lt;Rc&lt;RefCell&lt;BasicColor&gt;&gt;&gt; = { let java_receiver = this.smallBasicColorCacheFactory.clone(); let java_arguments = ({ let java_argument = jcall!(this.basicColorUtil).getARGB(255, 99, 99, 99); java_argument },); let java_result = jcall!(java_receiver).getAndOrCreate(java_arguments.0); java_result };
@@ -293,7 +352,7 @@ impl GDGamePhase1Canvas {
     }
 
     pub fn new(mut abeClientInformation: Option&lt;Rc&lt;RefCell&lt;dyn AbeClientInformationInterface&gt;&gt;&gt;, mut commandListener: Option&lt;Rc&lt;RefCell&lt;dyn CommandListener&gt;&gt;&gt;, mut allBinaryGameLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(abeClientInformation, commandListener, allBinaryGameLayerManager);
         this
     }
@@ -340,11 +399,7 @@ impl GDGamePhase1Canvas {
         self.base.initSpecialPaint();
         jcall!(GameNotificationEventHandler::getInstance()).enabled = false;
         { let java_arguments = ({ let java_argument = NullInitUpdatePaintable::getInstance(); java_argument },); self.setStartIntermissionPaintable(java_arguments.0) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment3">
-<xsl:text>    }
+    }
     
 
     // throws Exception
@@ -414,7 +469,11 @@ impl GDGamePhase1Canvas {
                 }
                 if jcall!(features).isFeature(({ let java_field = jcall!(gameFeatureFactory).TICKABLE_LAYER_PROCESSOR.clone(); java_field }).clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn&gt;&gt;)) {
                     { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(OptimizedTickableLayerProcessor::new()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(list), java_arguments.0) };
-                }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment4">
+<xsl:text>                }
                 jcall!(self.gameLayerManager).setLayerProcessorList(list.clone());
                 jcall!(progressCanvas).addNormalPortion(self.portion.clone(), String::from("Initializing Game"));
             }
@@ -473,11 +532,7 @@ impl GDGamePhase1Canvas {
         if match (&amp;self.getGameState(), &amp;({ let java_field = jcall!(self.gameStateFactory).PLAYING_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
             { let java_arguments = ({ let java_argument = self.getProcessGameProcessor(); java_argument },); self.setMainStateProcessor(java_arguments.0) };
         } else if ({ let java_value = ({ let java_value = match (&amp;self.getGameState(), &amp;({ let java_field = jcall!(intermissionFactory).WAIT_LEVEL_INTERMISSION_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false }; java_value }) || match (&amp;self.getGameState(), &amp;({ let java_field = jcall!(intermissionFactory).SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false }; java_value }) || match (&amp;self.getGameState(), &amp;({ let java_field = jcall!(intermissionFactory).SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment4">
-<xsl:text>        } else {
+        } else {
             { let java_arguments = ({ let java_argument = self.getProcessGameProcessor(); java_argument },); self.setMainStateProcessor(java_arguments.0) };
         }
     }
@@ -536,7 +591,11 @@ impl GDGamePhase1Canvas {
         let mut myCommandsFactory: Option&lt;Rc&lt;RefCell&lt;MyCommandsFactory&gt;&gt;&gt; = MyCommandsFactory::getInstance();
         if !match (&amp;DebugFactory::getInstance(), &amp;NoDebug::getInstance()) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
             { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).START_TRACE.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
-        }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment5">
+<xsl:text>        }
         { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).RESTART_COMMAND.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
         { let java_arguments = (({ let java_field = jcall!(myCommandsFactory).PAUSE_COMMAND.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
         { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).QUIT_COMMAND.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
@@ -598,11 +657,7 @@ impl GDGamePhase1Canvas {
             { let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::reset(jcall!(self.specialAnimation)) };
             jcall!(GDGameGlobals::GDGameGlobals::getInstance()).reset();
             jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }).clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment5">
-<xsl:text>        })) {
+        })) {
             Ok(_) =&gt; {}
             Err(e) =&gt; {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
@@ -642,7 +697,11 @@ impl GDGamePhase1Canvas {
                     { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(OptimizedTickableLayerProcessor::new()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(list), java_arguments.0) };
                 }
                 jcall!(({ let java_field = jcall!(sharedReceiver).gameLayerManager.clone(); java_field })).setLayerProcessorList(list.clone());
-                jcall!(progressCanvas).addNormalPortion(({ let java_field = jcall!(sharedReceiver).portion.clone(); java_field }).clone(), String::from("Initializing Game"));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment6">
+<xsl:text>                jcall!(progressCanvas).addNormalPortion(({ let java_field = jcall!(sharedReceiver).portion.clone(); java_field }).clone(), String::from("Initializing Game"));
             }
             { let java_receiver = sharedReceiver.clone(); let java_arguments = ({ let java_argument = jcall!(({ let java_field = jcall!(sharedReceiver).gdGameInputProcessor.clone(); java_field })).getPlayerGameInput(); java_argument },); jcall!(java_receiver).addPlayerGameInput(java_arguments.0); };
             jcall!(sharedReceiver).buildGame(false);
@@ -681,11 +740,7 @@ impl GDGamePhase1Canvas {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::input::GameKeyEventSourceInterface::GameKeyEventSourceInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::displayable::DisplayableInterface::DisplayableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::displayable::DisplayableInterface::DisplayableInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface&gt;&gt;));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment6">
-<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn PaintableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn PaintableInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn PaintableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn PaintableInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::displayable::event::DisplayChangeEventListener::DisplayChangeEventListener&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::displayable::event::DisplayChangeEventListener::DisplayChangeEventListener&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface&gt;&gt;));
@@ -700,7 +755,11 @@ impl GDGamePhase1Canvas {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn&gt;&gt;));
-            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;&gt;));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment7">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDGamePhase1Canvas CombatGameCanvas AllBinaryGameCanvas RunnableCanvas MyCanvas Canvas Displayable ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn&gt;&gt;));
@@ -719,11 +778,7 @@ impl GDGamePhase1Canvas {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;&gt;));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment7">
-<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " GDGamePhase1Canvas CombatGameCanvas AllBinaryGameCanvas RunnableCanvas MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " GDGamePhase1Canvas CombatGameCanvas AllBinaryGameCanvas RunnableCanvas MyCanvas Canvas Displayable ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;&gt;));
@@ -779,7 +834,11 @@ impl std::ops::DerefMut for GDGamePhase1Canvas {
 
 impl crate::javax::microedition::lcdui::Canvas::CanvasDyn for GDGamePhase1Canvas {
     fn as_Canvas(&amp;self) -&gt; &amp;crate::javax::microedition::lcdui::Canvas::Canvas { &amp;self.base.base.base.base.base }
-    fn as_Canvas_mut(&amp;mut self) -&gt; &amp;mut crate::javax::microedition::lcdui::Canvas::Canvas { &amp;mut self.base.base.base.base.base }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment8">
+<xsl:text>    fn as_Canvas_mut(&amp;mut self) -&gt; &amp;mut crate::javax::microedition::lcdui::Canvas::Canvas { &amp;mut self.base.base.base.base.base }
 }
 impl crate::javax::microedition::lcdui::Displayable::DisplayableDyn for GDGamePhase1Canvas {
     fn as_Displayable(&amp;self) -&gt; &amp;crate::javax::microedition::lcdui::Displayable::Displayable { &amp;self.base.base.base.base.base.base }
@@ -809,11 +868,7 @@ impl crate::javax::microedition::lcdui::Displayable::DisplayableDyn for GDGamePh
 impl crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvasDyn for GDGamePhase1Canvas {
     fn as_CombatGameCanvas(&amp;self) -&gt; &amp;crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvas { &amp;self.base }
     fn as_CombatGameCanvas_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvas { &amp;mut self.base }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment8">
-<xsl:text>}
+}
 impl crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn for GDGamePhase1Canvas {
     fn as_AllBinaryGameCanvas(&amp;self) -&gt; &amp;crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas { &amp;self.base.base }
     fn as_AllBinaryGameCanvas_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas { &amp;mut self.base.base }
@@ -845,7 +900,11 @@ impl crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllB
 impl crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn for GDGamePhase1Canvas {
     fn as_MyCanvas(&amp;self) -&gt; &amp;crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas { &amp;self.base.base.base.base }
     fn as_MyCanvas_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas { &amp;mut self.base.base.base.base }
-    fn isPaused(&amp;mut self) -&gt; bool { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::isPaused(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment9">
+<xsl:text>    fn isPaused(&amp;mut self) -&gt; bool { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::isPaused(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
     fn pause(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::pause(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
     fn unPause(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::unPause(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
     fn draw(&amp;mut self, mut graphics: Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn&gt;&gt;&gt;) { Self::draw(self, graphics) }
@@ -875,11 +934,7 @@ impl crate::org::allbinary::game::IntermissionEnableListenerInterface::Intermiss
     fn notifyIntermission(&amp;mut self, p1: bool) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::notifyIntermission(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1) }
 }
 impl crate::org::allbinary::game::displayable::canvas::PopupMenuInterface::PopupMenuInterface for GDGamePhase1Canvas {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment9">
-<xsl:text>    fn popupMenu(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::popupMenu(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
+    fn popupMenu(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::popupMenu(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
     fn closeMenu(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::closeMenu(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
     fn toggleMenu(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::toggleMenu(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
 }
@@ -893,6 +948,19 @@ pub struct GDGamePhase1CanvasAnonymous1 {
     pub specialAnimation: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::special::SpecialAnimation::SpecialAnimationDyn&gt;&gt;&gt;,
     pub jouter: *mut GDGamePhase1Canvas,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GDGamePhase1Canvas&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDGamePhase1CanvasAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for GDGamePhase1CanvasAnonymous1 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.specialAnimation, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.specialAnimation);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -910,7 +978,7 @@ impl GDGamePhase1CanvasAnonymous1 {
     }
 
     pub fn new(jouter: *mut GDGamePhase1Canvas, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GDGamePhase1Canvas&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
@@ -928,7 +996,11 @@ impl GDGamePhase1CanvasAnonymous1 {
         if let Some(reference) = &amp;this {
             let value: &amp;Self = unsafe { &amp;*reference.as_ptr() };
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
-            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface&gt;&gt;));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment10">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDGamePhase1CanvasAnonymous1 Paintable ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDGamePhase1CanvasAnonymous1 Paintable ");
@@ -958,7 +1030,7 @@ impl crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterf
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment10">
+<xsl:template name="fragment11">
 <xsl:text>//
 // AllBinary Open License Version 1
 // Copyright (c) 2011 AllBinary
@@ -1106,16 +1178,71 @@ pub struct GDGameTitleCanvas {
 </xsl:text>
 </xsl:template>
 
-<xsl:template name="fragment11">
+<xsl:template name="fragment12">
 <xsl:text>    pub playerTimeDelayHelper: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::time::TimeDelayHelper::TimeDelayHelperDyn&gt;&gt;&gt;,
     pub primaryPlayerQueue: Option&lt;Rc&lt;RefCell&lt;PlayerQueue&gt;&gt;&gt;,
     pub secondaryPlayerQueue: Option&lt;Rc&lt;RefCell&lt;PlayerQueue&gt;&gt;&gt;,
     pub features: Option&lt;Rc&lt;RefCell&lt;Features&gt;&gt;&gt;,
     pub soundGameFeature: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::configuration::feature::GameFeature::GameFeatureDyn&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDGameTitleCanvas
+impl crate::java::lang::JavaCycles::JavaTrace for GDGameTitleCanvas {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.basicColorUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.smallBasicColorCacheFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.imageCache, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdResources, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdNodeStatsFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringBuilder, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.specialAnimation, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.tileLayerPaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdGameInputProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.downKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.upKeyEventHandler, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.smallIntegerSingletonFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.musicManager, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.abeClientInformation, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.initGameProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gamePerformanceInitUpdatePaintable, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gyroOrientationSensor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.accelerometerOrientationSensor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.playerTimeDelayHelper, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.primaryPlayerQueue, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.secondaryPlayerQueue, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.features, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.soundGameFeature, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.basicColorUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.smallBasicColorCacheFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.imageCache);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdResources);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdNodeStatsFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringBuilder);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.specialAnimation);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.tileLayerPaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdGameInputProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.downKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.upKeyEventHandler);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.smallIntegerSingletonFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.musicManager);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.abeClientInformation);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.initGameProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gamePerformanceInitUpdatePaintable);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gyroOrientationSensor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.accelerometerOrientationSensor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.playerTimeDelayHelper);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.primaryPlayerQueue);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.secondaryPlayerQueue);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.features);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.soundGameFeature);
+    }
+}
 
 impl crate::javax::microedition::lcdui::ItemStateListener::ItemStateListener for GDGameTitleCanvas {
-    fn itemStateChanged(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::canvas::GDQuestUI::ItemDyn&gt;&gt;&gt;) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::itemStateChanged(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1) }
+    fn itemStateChanged(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Item::ItemDyn&gt;&gt;&gt;) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::itemStateChanged(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1) }
 }
 impl crate::org::allbinary::game::state::GameStateCompositeInterface::GameStateCompositeInterface for GDGameTitleCanvas {
     fn setGameState(&amp;mut self, mut gameState: Option&lt;Rc&lt;RefCell&lt;GameState&gt;&gt;&gt;) { Self::setGameState(self, gameState) }
@@ -1136,7 +1263,11 @@ impl crate::org::allbinary::game::displayable::canvas::GameCanvasRunnableInterfa
     fn isGameOver(&amp;mut self) -&gt; bool { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::isGameOver(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
     fn initCommands(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::CommandListener::CommandListener&gt;&gt;&gt;) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::initCommands(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1) }
     fn getCurrentStateHashtable(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::ABHashtable::ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt; { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::getCurrentStateHashtable(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
-    fn getLoadStateHashtable(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::ABHashtable::ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt; { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::getLoadStateHashtable(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment13">
+<xsl:text>    fn getLoadStateHashtable(&amp;mut self) -&gt; Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::ABHashtable::ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt; { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::getLoadStateHashtable(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
     fn setLoadStateHashtable(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::util::ABHashtable::ABHashtable&lt;crate::JavaObject, crate::JavaObject&gt;&gt;&gt;&gt;) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::setLoadStateHashtable(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1) }
     fn getType(&amp;mut self) -&gt; i32 { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::getType(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
 }
@@ -1166,11 +1297,7 @@ impl crate::org::allbinary::thread::RunnableInterface::RunnableInterface for GDG
     fn isRunning(&amp;mut self) -&gt; bool { crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvas::isRunning(crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn::as_RunnableCanvas_mut(self)) }
     fn setRunning(&amp;mut self, mut running: bool) { Self::setRunning(self, running) }
     fn setThread(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;crate::java::lang::Thread::Thread&gt;&gt;&gt;) { crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvas::setThread(crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn::as_RunnableCanvas_mut(self), p1) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment12">
-<xsl:text>}
+}
 impl crate::org::allbinary::graphics::displayable::event::DisplayChangeEventListener::DisplayChangeEventListener for GDGameTitleCanvas {
     fn onDisplayChangeEvent(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;crate::org::allbinary::graphics::displayable::event::DisplayChangeEvent::DisplayChangeEvent&gt;&gt;&gt;) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::onDisplayChangeEvent(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1) }
 }
@@ -1221,7 +1348,11 @@ impl GDGameTitleCanvas {
         // super(...) is in the struct literal above
         jcall!(this.imageCache).initProgress();
         let mut resourceStringArray: Vec&lt;String&gt; = ({ let java_field = jcall!(this.gdResources).resourceStringArray.clone(); java_field }).clone();
-        jcall!(this.gdResources).currentLayoutRequiredTotal = (resourceStringArray.len() as i32).clone();
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment14">
+<xsl:text>        jcall!(this.gdResources).currentLayoutRequiredTotal = (resourceStringArray.len() as i32).clone();
         this.abeClientInformation = abeClientInformation.clone();
         this.musicManager = { let java_value = (MusicManagerFactory::createMusicManager(({ let java_field = jcall!(GD1GameMusicFactory::getInstance()).soundList.clone(); java_field }).clone())).clone(); java_value };
         this.cleanupGame();
@@ -1233,7 +1364,7 @@ impl GDGameTitleCanvas {
     }
 
     pub fn new(mut abeClientInformation: Option&lt;Rc&lt;RefCell&lt;dyn AbeClientInformationInterface&gt;&gt;&gt;, mut commandListener: Option&lt;Rc&lt;RefCell&lt;dyn CommandListener&gt;&gt;&gt;, mut allBinaryGameLayerManager: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::layer::AllBinaryGameLayerManager::AllBinaryGameLayerManagerDyn&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(abeClientInformation, commandListener, allBinaryGameLayerManager);
         this
     }
@@ -1273,11 +1404,7 @@ impl GDGameTitleCanvas {
     pub fn close(&amp;mut self) {
         self.base.close();
         { let java_arguments = (); crate::org::allbinary::animation::special::SpecialAnimation::SpecialAnimationDyn::close(jcall!(self.specialAnimation)) };
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment13">
-<xsl:text>    }
+    }
     
 
     pub fn initSpecialPaint(&amp;mut self) {
@@ -1354,7 +1481,11 @@ impl GDGameTitleCanvas {
                 }
                 if jcall!(features).isFeature(({ let java_field = jcall!(gameFeatureFactory).TICKABLE_LAYER_PROCESSOR.clone(); java_field }).clone().map(|reference| reference as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::configuration::feature::Feature::FeatureDyn&gt;&gt;)) {
                     { let java_arguments = (crate::java::lang::JavaSelf::java_box_reference(OptimizedTickableLayerProcessor::new()),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::add(jcall!(list), java_arguments.0) };
-                }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment15">
+<xsl:text>                }
                 jcall!(self.gameLayerManager).setLayerProcessorList(list.clone());
                 jcall!(progressCanvas).addNormalPortion(self.portion.clone(), String::from("Initializing Game"));
             }
@@ -1412,11 +1543,7 @@ impl GDGameTitleCanvas {
         if match (&amp;self.getGameState(), &amp;({ let java_field = jcall!(self.gameStateFactory).PLAYING_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
             { let java_arguments = ({ let java_argument = self.getProcessGameProcessor(); java_argument },); self.setMainStateProcessor(java_arguments.0) };
         } else if ({ let java_value = ({ let java_value = match (&amp;self.getGameState(), &amp;({ let java_field = jcall!(intermissionFactory).WAIT_LEVEL_INTERMISSION_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false }; java_value }) || match (&amp;self.getGameState(), &amp;({ let java_field = jcall!(intermissionFactory).SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false }; java_value }) || match (&amp;self.getGameState(), &amp;({ let java_field = jcall!(intermissionFactory).SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE.clone(); java_field })) { (Some(left), Some(right)) =&gt; std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) =&gt; true, _ =&gt; false } {
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment14">
-<xsl:text>        } else {
+        } else {
             { let java_arguments = ({ let java_argument = self.getProcessGameProcessor(); java_argument },); self.setMainStateProcessor(java_arguments.0) };
         }
     }
@@ -1477,7 +1604,11 @@ impl GDGameTitleCanvas {
             { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).START_TRACE.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
         }
         { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).RESTART_COMMAND.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
-        { let java_arguments = (({ let java_field = jcall!(myCommandsFactory).PAUSE_COMMAND.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment16">
+<xsl:text>        { let java_arguments = (({ let java_field = jcall!(myCommandsFactory).PAUSE_COMMAND.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
         { let java_arguments = (({ let java_field = jcall!(gameCommandsFactory).QUIT_COMMAND.clone(); java_field }).clone(),); self.addCommand(java_arguments.0) };
     }
     
@@ -1533,11 +1664,7 @@ impl GDGameTitleCanvas {
             { let java_arguments = (); crate::org::allbinary::animation::IndexedAnimation::IndexedAnimationDyn::reset(jcall!(self.specialAnimation)) };
             jcall!(GDGameGlobals::GDGameGlobals::getInstance()).reset();
             jcall!(self.logUtil).putF(({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }).clone(), crate::java_into_object(String::from(std::any::type_name::&lt;Self&gt;())), ({ let java_field = jcall!(self.commonStrings).END.clone(); java_field }).clone());
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment15">
-<xsl:text>        })) {
+        })) {
             Ok(_) =&gt; {}
             Err(e) =&gt; {
             let e: String = crate::java::lang::Exception::java_panic_message(&amp;e);
@@ -1578,7 +1705,11 @@ impl GDGameTitleCanvas {
                 }
                 jcall!(({ let java_field = jcall!(sharedReceiver).gameLayerManager.clone(); java_field })).setLayerProcessorList(list.clone());
                 jcall!(progressCanvas).addNormalPortion(({ let java_field = jcall!(sharedReceiver).portion.clone(); java_field }).clone(), String::from("Initializing Game"));
-            }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment17">
+<xsl:text>            }
             { let java_receiver = sharedReceiver.clone(); let java_arguments = ({ let java_argument = jcall!(({ let java_field = jcall!(sharedReceiver).gdGameInputProcessor.clone(); java_field })).getPlayerGameInput(); java_argument },); jcall!(java_receiver).addPlayerGameInput(java_arguments.0); };
             jcall!(sharedReceiver).buildGame(false);
         })) {
@@ -1616,11 +1747,7 @@ impl GDGameTitleCanvas {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::displayable::DisplayableInterface::DisplayableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::displayable::DisplayableInterface::DisplayableInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::displayable::command::MyCommandInterface::MyCommandInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn PaintableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn PaintableInterface&gt;&gt;));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment16">
-<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface&gt;&gt;));
+            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::thread::RunnableInterface::RunnableInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::displayable::event::DisplayChangeEventListener::DisplayChangeEventListener&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::displayable::event::DisplayChangeEventListener::DisplayChangeEventListener&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::logic::util::event::EventListenerInterface::EventListenerInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::Runnable&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::Runnable&gt;&gt;));
@@ -1635,7 +1762,11 @@ impl GDGameTitleCanvas {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;&gt;));
-            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDGameTitleCanvas CombatGameCanvas AllBinaryGameCanvas RunnableCanvas MyCanvas Canvas Displayable ");
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment18">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDGameTitleCanvas CombatGameCanvas AllBinaryGameCanvas RunnableCanvas MyCanvas Canvas Displayable ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::canvas::RunnableCanvas::RunnableCanvasDyn&gt;&gt;));
@@ -1653,11 +1784,7 @@ impl GDGameTitleCanvas {
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;&gt;));
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment17">
-<xsl:text>            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " GDGameTitleCanvas CombatGameCanvas AllBinaryGameCanvas RunnableCanvas MyCanvas Canvas Displayable ");
+            crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base.base), crate::java::lang::JavaSelf::java_self_address(value), " GDGameTitleCanvas CombatGameCanvas AllBinaryGameCanvas RunnableCanvas MyCanvas Canvas Displayable ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Canvas::CanvasDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base.base.base.base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Displayable::DisplayableDyn&gt;&gt;));
@@ -1717,7 +1844,11 @@ impl crate::javax::microedition::lcdui::Canvas::CanvasDyn for GDGameTitleCanvas 
 }
 impl crate::javax::microedition::lcdui::Displayable::DisplayableDyn for GDGameTitleCanvas {
     fn as_Displayable(&amp;self) -&gt; &amp;crate::javax::microedition::lcdui::Displayable::Displayable { &amp;self.base.base.base.base.base.base }
-    fn as_Displayable_mut(&amp;mut self) -&gt; &amp;mut crate::javax::microedition::lcdui::Displayable::Displayable { &amp;mut self.base.base.base.base.base.base }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment19">
+<xsl:text>    fn as_Displayable_mut(&amp;mut self) -&gt; &amp;mut crate::javax::microedition::lcdui::Displayable::Displayable { &amp;mut self.base.base.base.base.base.base }
     fn addCommand(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Command::CommandDyn&gt;&gt;&gt;) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::addCommand(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
     fn removeCommand(&amp;mut self, p1: Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Command::CommandDyn&gt;&gt;&gt;) { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::removeCommand(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self), p1) }
     fn getWidth(&amp;mut self) -&gt; i32 { crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas::getWidth(crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn::as_MyCanvas_mut(self)) }
@@ -1743,11 +1874,7 @@ impl crate::javax::microedition::lcdui::Displayable::DisplayableDyn for GDGameTi
 impl crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvasDyn for GDGameTitleCanvas {
     fn as_CombatGameCanvas(&amp;self) -&gt; &amp;crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvas { &amp;self.base }
     fn as_CombatGameCanvas_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::combat::canvas::CombatGameCanvas::CombatGameCanvas { &amp;mut self.base }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment18">
-<xsl:text>}
+}
 impl crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn for GDGameTitleCanvas {
     fn as_AllBinaryGameCanvas(&amp;self) -&gt; &amp;crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas { &amp;self.base.base }
     fn as_AllBinaryGameCanvas_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas { &amp;mut self.base.base }
@@ -1780,7 +1907,11 @@ impl crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvasDyn for GDG
     fn as_MyCanvas_mut(&amp;mut self) -&gt; &amp;mut crate::org::allbinary::graphics::displayable::MyCanvas::MyCanvas { &amp;mut self.base.base.base.base }
     fn isPaused(&amp;mut self) -&gt; bool { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::isPaused(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
     fn pause(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::pause(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
-    fn unPause(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::unPause(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment20">
+<xsl:text>    fn unPause(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::unPause(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
     fn draw(&amp;mut self, mut graphics: Option&lt;Rc&lt;RefCell&lt;dyn crate::javax::microedition::lcdui::Graphics::GraphicsDyn&gt;&gt;&gt;) { Self::draw(self, graphics) }
     fn keyPressedByDevice(&amp;mut self, p1: i32, p2: i32) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::keyPressedByDevice(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1, p2) }
     fn keyRepeatedByDevice(&amp;mut self, p1: i32, p2: i32) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::keyRepeatedByDevice(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self), p1, p2) }
@@ -1809,11 +1940,7 @@ impl crate::org::allbinary::game::IntermissionEnableListenerInterface::Intermiss
 }
 impl crate::org::allbinary::game::displayable::canvas::PopupMenuInterface::PopupMenuInterface for GDGameTitleCanvas {
     fn popupMenu(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::popupMenu(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
-</xsl:text>
-</xsl:template>
-
-<xsl:template name="fragment19">
-<xsl:text>    fn closeMenu(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::closeMenu(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
+    fn closeMenu(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::closeMenu(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
     fn toggleMenu(&amp;mut self) { crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvas::toggleMenu(crate::org::allbinary::game::displayable::canvas::AllBinaryGameCanvas::AllBinaryGameCanvasDyn::as_AllBinaryGameCanvas_mut(self)) }
 }
 impl crate::org::allbinary::graphics::font::UpdateMyFontInterface::UpdateMyFontInterface for GDGameTitleCanvas {
@@ -1826,6 +1953,19 @@ pub struct GDGameTitleCanvasAnonymous1 {
     pub specialAnimation: Option&lt;Rc&lt;RefCell&lt;dyn crate::org::allbinary::animation::special::SpecialAnimation::SpecialAnimationDyn&gt;&gt;&gt;,
     pub jouter: *mut GDGameTitleCanvas,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GDGameTitleCanvas&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDGameTitleCanvasAnonymous1
+impl crate::java::lang::JavaCycles::JavaTrace for GDGameTitleCanvasAnonymous1 {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.specialAnimation, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.specialAnimation);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -1843,7 +1983,7 @@ impl GDGameTitleCanvasAnonymous1 {
     }
 
     pub fn new(jouter: *mut GDGameTitleCanvas, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GDGameTitleCanvas&gt;&gt;&gt;) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
+        Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone())))))
     }
         
 
@@ -1863,7 +2003,11 @@ impl GDGameTitleCanvasAnonymous1 {
             crate::java::lang::JavaSelf::java_self_register::&lt;Self&gt;(crate::java::lang::JavaSelf::java_self_address(value), reference);
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface&gt;(crate::java::lang::JavaSelf::java_self_address(value), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::paint::PaintableInterface::PaintableInterface&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), crate::java::lang::JavaSelf::java_self_address(value), " GDGameTitleCanvasAnonymous1 Paintable ");
-            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn&gt;&gt;));
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment21">
+<xsl:text>            crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value)), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn&gt;&gt;));
             crate::java::lang::JavaSelf::java_self_chain_register(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), crate::java::lang::JavaSelf::java_self_address(value), " GDGameTitleCanvasAnonymous1 Paintable ");
             crate::java::lang::JavaSelf::java_self_register::&lt;dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn&gt;(crate::java::lang::JavaSelf::java_self_address(&amp;(*value).base), &amp;(reference.clone() as Rc&lt;RefCell&lt;dyn crate::org::allbinary::graphics::paint::Paintable::PaintableDyn&gt;&gt;));
         }

@@ -1,0 +1,71 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game*)
+
+(*jclass StartRunnable extends Object implements Runnable*)
+TYPE
+  StartRunnable* = POINTER TO RECORD (Object)
+    f_logUtil*: Object
+    f_commonStrings*: Object
+    f_demoGameMidlet*: Object
+    f_startDemoGameMidletEvent*: Object
+  END
+VAR
+  StartRunnable__sinit: BOOLEAN
+PROCEDURE StartRunnable__clinit*();
+BEGIN
+    IF StartRunnable__sinit THEN RETURN END
+    StartRunnable__sinit := TRUE
+    Object__clinit()
+END StartRunnable__clinit;
+PROCEDURE StartRunnable__initFields*(this: StartRunnable);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+    this.f_commonStrings := CommonStrings__s_getInstance_0__h()
+END StartRunnable__initFields;
+PROCEDURE StartRunnable__init_1__pO*(this: StartRunnable; l_demoGameMidlet: Object);
+BEGIN
+    Object__init_0__h(this)
+    StartRunnable__initFields(this)
+        this.f_demoGameMidlet := l_demoGameMidlet
+        this.f_startDemoGameMidletEvent := DemoGameMidletEvent__new_2__hOO(this.f_demoGameMidlet, jgetf_START_DEMO__cDemoGameMidletStateFactory(DemoGameMidletStateFactory__s_getInstance_0__h()))
+END StartRunnable__init_1__pO;
+PROCEDURE StartRunnable__new_1__pO*(l_demoGameMidlet: Object): Object;
+  VAR this: StartRunnable
+BEGIN
+    StartRunnable__clinit()
+    NEW(this)
+    StartRunnable__init_1__pO(this, l_demoGameMidlet)
+    RETURN this
+END StartRunnable__new_1__pO;
+PROCEDURE (this: StartRunnable) m_run_0__p_rV*();
+  VAR
+    l_e: Object
+    jres_N75341: JAny
+    jexc_N75341: Object
+    jtbrk_N75341: BOOLEAN
+    jtcont_N75341: BOOLEAN
+  PROCEDURE jtry_N75341();
+  BEGIN
+            jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jr_concat(jgetf_START_LABEL__cCommonLabels(CommonLabels__s_getInstance_0__h()), jr_str("GameCanvasRunnableInterface")), this, jgetf_RUN__cCommonStrings(this.f_commonStrings))
+            jm_commandAction_2__hOO__cDemoGameMidlet(this.f_demoGameMidlet, jgetf_SET_DISPLAYABLE__cMyCommandsFactory(MyCommandsFactory__s_getInstance_0__h()), ProgressCanvasFactory__s_getInstance_0__h())
+            jm_setGameCanvasRunnableInterface_1__hO__cDemoGameMidlet(this.f_demoGameMidlet, jm_createDemoGameCanvasRunnableInterface_0__h__cDemoGameMidlet(this.f_demoGameMidlet))
+            jm_demoSetup_0__h__cDemoGameMidlet(this.f_demoGameMidlet)
+            jm_fireEvent_1__hO__cDemoGameMidletEventHandler(DemoGameMidletEventHandler__s_getInstance_0__h(), this.f_startDemoGameMidletEvent)
+            jm_startGameCanvasRunnableInterface_0__h__cDemoGameMidlet(this.f_demoGameMidlet)
+            jm_postDemoSetup_0__h__cDemoGameMidlet(this.f_demoGameMidlet)
+            jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jgetf_END_RUNNABLE__cCommonStrings(this.f_commonStrings), this, jgetf_RUN__cCommonStrings(this.f_commonStrings))
+  END jtry_N75341;
+BEGIN
+        jtbrk_N75341 := FALSE; jtcont_N75341 := FALSE; jres_N75341 := NIL
+        PCALL(jres_N75341, jtry_N75341)
+        IF jres_N75341 # NIL THEN
+            jexc_N75341 := jr_excObj(jres_N75341)
+            IF jisa_Exception(jexc_N75341) THEN
+                l_e := jexc_N75341
+            jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jgetf_EXCEPTION__cCommonStrings(this.f_commonStrings), this, jgetf_RUN__cCommonStrings(this.f_commonStrings), l_e)
+            ELSE
+                RAISE(jres_N75341)
+            END
+        END
+END m_run_0__p_rV;
+

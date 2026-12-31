@@ -17,6 +17,25 @@ impl Random {
         self.seed = self.seed.wrapping_mul(0x5DEECE66D).wrapping_add(11) & ((1u64 << 48) - 1);
         (self.seed >> 16) as u32 as i32
     }
+    pub fn nextIntBounded(&mut self, bound: i32) -> i32 {
+        assert!(bound > 0, "IllegalArgumentException: bound must be positive");
+        let mask = bound - 1;
+        loop {
+            let bits = (self.nextInt() as u32 >> 1) as i32;
+            if bound & mask == 0 {
+                return ((bits as i64 * bound as i64) >> 31) as i32;
+            }
+            let value = bits % bound;
+            if (bits - value).checked_add(mask).is_some() {
+                return value;
+            }
+        }
+    }
+    pub fn nextDouble(&mut self) -> f64 {
+        let high = (self.nextInt() as u32 >> 6) as u64;
+        let low = (self.nextInt() as u32 >> 5) as u64;
+        ((high << 27) | low) as f64 / 9007199254740992.0
+    }
     // Java nextBytes(bytes) fills the array: the converted code assigns the array these count random bytes
     pub fn java_next_bytes(&mut self, count: usize) -> Vec<i8> {
         let mut bytes: Vec<i8> = Vec::with_capacity(count);
@@ -39,6 +58,13 @@ macro_rules! jcall {
 pub struct GDNoise2D {
     pub permutation: Vec<i32>,
     pub seed: i32,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDNoise2D
+impl crate::java::lang::JavaCycles::JavaTrace for GDNoise2D {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
 }
 
 pub static GDNoise2D_SKEW: crate::JavaStatic<f64> = crate::JavaStatic::new(|| (((3) as f64).sqrt() - 1.0) / 2.0);
@@ -82,7 +108,7 @@ impl GDNoise2D {
         self.seed = seed.clone();
         let mut random: Option<Rc<RefCell<Random>>> = Random::new(seed.clone());
         for i in (0..(self.permutation.len() as i32)) {
-            let mut j: i32 = jcall!(random).nextInt(i + 1);
+            let mut j: i32 = { let java_random = (random).clone(); let java_bound = i + 1; jcall!(java_random).nextIntBounded(java_bound) };
             { let java_index = (i) as usize; self.permutation[java_index] = { let java_value = (self.permutation[(j) as usize]).clone(); java_value }.clone(); };
             { let java_index = (j) as usize; self.permutation[java_index] = i.clone(); };
         }
@@ -111,7 +137,7 @@ impl GDNoise2D {
         let mut stepY: i32 = 1 - stepX;
         let mut far: f64 = 2.0 * GDNoise2D_UNSKEW.with(Clone::clone) - 1.0;
         let mut total: f64 = ({ let java_value = ({ let java_value = self.contribution(i.clone(), j.clone(), a.clone(), b.clone()); java_value }) + { let java_arguments = (i + stepX, j + stepY, a - ((stepX) as f64) + GDNoise2D_UNSKEW.with(Clone::clone), b - ((stepY) as f64) + GDNoise2D_UNSKEW.with(Clone::clone),); self.contribution(java_arguments.0, java_arguments.1, java_arguments.2, java_arguments.3) }; java_value }) + self.contribution(i + 1, j + 1, a + far, b + far);
-        return (-1.0).max((1.0).min(70.0 * total));
+        return ((-1.0) as f64).max((((1.0) as f64).min((70.0 * total) as f64)) as f64);
     }
 
     // Java this of the methods of a new object (java/lang/JavaSelf.rs)

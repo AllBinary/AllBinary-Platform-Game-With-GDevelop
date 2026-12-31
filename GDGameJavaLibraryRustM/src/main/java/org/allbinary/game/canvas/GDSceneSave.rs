@@ -36,6 +36,15 @@ pub struct GDSceneSave {
     pub saved: bool,
     pub loaded: bool,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDSceneSave
+impl crate::java::lang::JavaCycles::JavaTrace for GDSceneSave {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.settings, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.settings);
+    }
+}
 
 pub static GDSceneSave_DEFAULT: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("default"));
 
@@ -64,7 +73,7 @@ impl GDSceneSave {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
     
 
@@ -113,7 +122,7 @@ impl GDSceneSave {
             if save {
                 let mut value: Option<Rc<RefCell<Box<dyn std::any::Any>>>> = jcall!(vars).get(scope.clone(), name.clone());
                 if crate::java::lang::Number::java_is_number(&(value)) || (value).as_ref().is_some_and(|value| value.borrow().as_ref().is::<String>()) || (value).is_some() /* instanceof Boolean */ {
-                    jcall!(data).put(name.clone(), value.clone());
+                    jcall!(data).put_String_Any(name.clone(), value.clone());
                 }
             } else if jcall!(data).has(name.clone()) {
                 { let java_receiver = vars.clone(); let java_arguments = (scope.clone(), name.clone(), { let java_argument = crate::java_into_object(jcall!(data).get(name.clone())); java_argument },); jcall!(java_receiver).set(java_arguments.0, java_arguments.1, java_arguments.2); };
@@ -133,14 +142,14 @@ impl GDSceneSave {
             }
             let mut anyType: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>> = ({ let java_field = jcall!(layer).as_GDGameLayer_mut().gdObject.clone(); java_field }).clone();
             let mut row: Option<Rc<RefCell<JSONObject>>> = JSONObject::new();
-            { let java_receiver = row.clone(); let java_arguments = (String::from("x"), jcall!(anyType).X(),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
-            { let java_receiver = row.clone(); let java_arguments = (String::from("y"), jcall!(anyType).Y(),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
-            { let java_receiver = row.clone(); let java_arguments = (String::from("angle"), ((jcall!(anyType).Angle()) as i32),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
-            jcall!(row).put(String::from("animation"), ({ let java_field = jcall!(anyType).as_GDObject_mut().animation.clone(); java_field }).clone());
-            jcall!(row).put(String::from("z"), ({ let java_field = jcall!(anyType).as_GDObject_mut().zOrder.clone(); java_field }).clone());
-            jcall!(row).put(String::from("layer"), ({ let java_field = jcall!(anyType).as_GDObject_mut().gdLayerName.clone(); java_field }).clone());
-            { let java_receiver = row.clone(); let java_arguments = (String::from("visible"), { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::isVisible(jcall!(layer)) },); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
-            jcall!(records).put(row.clone());
+            { let java_receiver = row.clone(); let java_arguments = (String::from("x"), jcall!(anyType).X(),); jcall!(java_receiver).put_String_int(java_arguments.0, java_arguments.1); };
+            { let java_receiver = row.clone(); let java_arguments = (String::from("y"), jcall!(anyType).Y(),); jcall!(java_receiver).put_String_int(java_arguments.0, java_arguments.1); };
+            { let java_receiver = row.clone(); let java_arguments = (String::from("angle"), ((jcall!(anyType).Angle()) as i32),); jcall!(java_receiver).put_String_int(java_arguments.0, java_arguments.1); };
+            jcall!(row).put_String_int(String::from("animation"), ({ let java_field = jcall!(anyType).as_GDObject_mut().animation.clone(); java_field }).clone());
+            jcall!(row).put_String_int(String::from("z"), ({ let java_field = jcall!(anyType).as_GDObject_mut().zOrder.clone(); java_field }).clone());
+            jcall!(row).put_String_Any(String::from("layer"), crate::java_into_object(({ let java_field = jcall!(anyType).as_GDObject_mut().gdLayerName.clone(); java_field }).clone()));
+            { let java_receiver = row.clone(); let java_arguments = (String::from("visible"), { let java_arguments = (); crate::org::allbinary::layer::Layer::LayerDyn::isVisible(jcall!(layer)) },); jcall!(java_receiver).put_String_boolean(java_arguments.0, java_arguments.1); };
+            jcall!(records).put_Any(crate::java::lang::JavaSelf::java_box_reference(row.clone()));
         }
         return records.clone();
     }
@@ -148,7 +157,7 @@ impl GDSceneSave {
 
     // throws Exception
     pub fn restore(mut state: Option<Rc<RefCell<GDInstructionState>>>, mut factory: Option<Rc<RefCell<GDExtensionObjectList>>>, mut records: Option<Rc<RefCell<JSONArray>>>) {
-        for i in ({ let java_bound = jcall!(records).length(); java_bound }..={ let java_bound = { let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(factory).instances.clone(); java_field }))) } - 1; java_bound }).rev() {
+        for i in ({ let java_bound = jcall!(records).length(); java_bound }..={ let java_bound = ({ let java_arguments = (); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::size(jcall!(({ let java_field = jcall!(factory).instances.clone(); java_field }))) }) - 1; java_bound }).rev() {
             jcall!(({ let erased = ({ let java_arguments = (i.clone(),); crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn::get(jcall!(({ let java_field = jcall!(factory).instances.clone(); java_field })), java_arguments.0) }).clone(); erased.as_ref().and_then(|object| { if let Some(view) = crate::java::lang::JavaSelf::java_unbox_reference(object) { return Some(view); } let boxed = object.borrow(); if let Some(view) = boxed.downcast_ref::<Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>>>() { return view.clone(); } boxed.downcast_ref::<Option<Rc<RefCell<crate::org::allbinary::game::layer::GDGameLayer::GDGameLayer>>>>().expect("ClassCastException").clone().map(|reference| reference as Rc<RefCell<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>>) }) })).setDestroyed(true);
         }
         for i in (0..{ let java_bound = jcall!(records).length(); java_bound }) {
@@ -180,9 +189,9 @@ impl GDSceneSave {
             let mut data: Option<Rc<RefCell<JSONObject>>> = None;
             if save {
                 data = JSONObject::new();
-                jcall!(data).put(String::from("globals"), JSONObject::new());
-                jcall!(data).put(String::from("scene"), JSONObject::new());
-                jcall!(data).put(String::from("sprites"), JSONObject::new());
+                jcall!(data).put_String_Any(String::from("globals"), crate::java::lang::JavaSelf::java_box_reference(JSONObject::new()));
+                jcall!(data).put_String_Any(String::from("scene"), crate::java::lang::JavaSelf::java_box_reference(JSONObject::new()));
+                jcall!(data).put_String_Any(String::from("sprites"), crate::java::lang::JavaSelf::java_box_reference(JSONObject::new()));
             } else {
                 data = { let java_value = (jcall!({ let receiver = jcall!(jcall!(state).load(name.clone(), client.clone(), false)).getJSONObject(String::from("snapshot")); receiver }).getJSONObject(String::from("value"))).clone(); java_value };
             }
@@ -199,14 +208,14 @@ impl GDSceneSave {
                 }
                 let mut factory: Option<Rc<RefCell<GDExtensionObjectList>>> = { let java_object = (jcall!(({ let java_field = jcall!(definition).types.clone(); java_field })).get(crate::java_into_object(r#type.clone()))).clone(); java_object.as_ref().and_then(|object| object.borrow().downcast_ref::<Option<Rc<RefCell<GDExtensionObjectList>>>>().cloned().expect("ClassCastException")) };
                 if save {
-                    { let java_receiver = sprites.clone(); let java_arguments = (r#type.clone(), GDSceneSave::capture(factory.clone()),); jcall!(java_receiver).put(java_arguments.0, java_arguments.1); };
+                    { let java_receiver = sprites.clone(); let java_arguments = (r#type.clone(), crate::java::lang::JavaSelf::java_box_reference(GDSceneSave::capture(factory.clone())),); jcall!(java_receiver).put_String_Any(java_arguments.0, java_arguments.1); };
                 } else if jcall!(sprites).has(r#type.clone()) {
                     GDSceneSave::restore(state.clone(), factory.clone(), { let java_argument = jcall!(sprites).getJSONArray(r#type.clone()); java_argument });
                 }
                 }
             }
             if save {
-                jcall!(state).storeValue(name.clone(), JSONObject::new(), String::from("snapshot"), crate::java_into_object(data.clone()), client.clone());
+                jcall!(state).storeValue(name.clone(), JSONObject::new(), String::from("snapshot"), crate::java::lang::JavaSelf::java_box_reference(data.clone()), client.clone());
                 self.lastSave = { let java_value = (jcall!(state).sceneTime()).clone(); java_value };
                 self.saved = true;
             } else {
@@ -251,6 +260,13 @@ pub struct Profiles {
     pub standard: bool,
     pub names: Vec<String>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Profiles
+impl crate::java::lang::JavaCycles::JavaTrace for Profiles {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+    }
+    fn java_clear(&mut self) {
+    }
+}
 
 
 impl Profiles {
@@ -271,7 +287,7 @@ impl Profiles {
         }
 
         pub fn new(mut standard: bool, mut names: String) -> Option<Rc<RefCell<Self>>> {
-            Some(Rc::new(RefCell::new(Self::new_struct(standard, names))))
+            Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(standard, names))))
         }
         
 
@@ -300,6 +316,21 @@ pub struct Definition {
     pub globals: Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>,
     pub locals: Option<Rc<RefCell<ArrayList<crate::JavaObject>>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Definition
+impl crate::java::lang::JavaCycles::JavaTrace for Definition {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.profiles, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.types, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.globals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.locals, visit);
+    }
+    fn java_clear(&mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.profiles);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.types);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.globals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.locals);
+    }
+}
 
 
 impl Definition {
@@ -323,7 +354,7 @@ impl Definition {
     }
 
     pub fn new() -> Option<Rc<RefCell<Self>>> {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
         
 

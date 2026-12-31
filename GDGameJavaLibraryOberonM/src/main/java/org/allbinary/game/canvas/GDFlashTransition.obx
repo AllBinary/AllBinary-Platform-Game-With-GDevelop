@@ -1,0 +1,188 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDFlashTransition extends Object*)
+TYPE
+  GDFlashTransition* = POINTER TO RECORD (Object)
+    f_clock*: Object
+    f_start*: INT64
+    f_duration*: INT64
+    f_color*: INT32
+    f_opacity*: INT32
+    f_type*: Object
+    f_direction*: Object
+    f_row*: JIntArray
+  END
+VAR
+  GDFlashTransition__sinit: BOOLEAN
+  GDFlashTransition__sv_NONE*: JObjArray
+PROCEDURE GDFlashTransition__sget_NONE*(): JObjArray; BEGIN GDFlashTransition__clinit(); RETURN GDFlashTransition__sv_NONE END GDFlashTransition__sget_NONE;
+PROCEDURE GDFlashTransition__sset_NONE*(v: JObjArray): JObjArray; BEGIN GDFlashTransition__clinit(); GDFlashTransition__sv_NONE := v; RETURN v END GDFlashTransition__sset_NONE;
+PROCEDURE GDFlashTransition__clinit*();
+BEGIN
+    IF GDFlashTransition__sinit THEN RETURN END
+    GDFlashTransition__sinit := TRUE
+    Object__clinit()
+    GDFlashTransition__sv_NONE := jr_newObjArray(0)
+END GDFlashTransition__clinit;
+PROCEDURE GDFlashTransition__initFields*(this: GDFlashTransition);
+BEGIN
+    this.f_row := jr_newIntArray(0)
+END GDFlashTransition__initFields;
+PROCEDURE GDFlashTransition__init_6__pOIDTTI*(this: GDFlashTransition; l_clock: Object; l_color: INT32; l_seconds: LONGREAL; l_type: Object; l_direction: Object; l_opacity: INT32);
+  PROCEDURE jif_N78254(): INT32;
+  BEGIN
+    IF (l_opacity <= 0) THEN RETURN 255 ELSE RETURN Math__s_min_2__hII(255, l_opacity) END
+  END jif_N78254;
+  PROCEDURE jif_N78330(): Object;
+  BEGIN
+    IF jm_isEmpty_0__h__cString(l_type) THEN RETURN jr_str("Flash") ELSE RETURN l_type END
+  END jif_N78330;
+BEGIN
+    Object__init_0__h(this)
+    GDFlashTransition__initFields(this)
+        this.f_clock := l_clock
+        this.f_start := jm_sceneTime_0__h__cGDInstructionState(l_clock)
+        this.f_duration := Math__s_max_2__hJU(0L, Math__s_round_1__hD((l_seconds * jr_d(1000.0D0))))
+        this.f_color := BITAND(l_color, 16777215)
+        this.f_opacity := jif_N78254()
+        this.f_type := jif_N78330()
+        this.f_direction := l_direction
+END GDFlashTransition__init_6__pOIDTTI;
+PROCEDURE GDFlashTransition__new_6__pOIDTTI*(l_clock: Object; l_color: INT32; l_seconds: LONGREAL; l_type: Object; l_direction: Object; l_opacity: INT32): Object;
+  VAR this: GDFlashTransition
+BEGIN
+    GDFlashTransition__clinit()
+    NEW(this)
+    GDFlashTransition__init_6__pOIDTTI(this, l_clock, l_color, l_seconds, l_type, l_direction, l_opacity)
+    RETURN this
+END GDFlashTransition__new_6__pOIDTTI;
+PROCEDURE (this: GDFlashTransition) m_ended_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN ((jm_sceneTime_0__h__cGDInstructionState(this.f_clock) - this.f_start) >= this.f_duration)
+    RETURN FALSE
+END m_ended_0__p_rZ;
+PROCEDURE (this: GDFlashTransition) m_progress_0__p_rD*(): LONGREAL;
+  VAR
+    l_elapsed: INT64
+    l_t: LONGREAL
+  PROCEDURE jif_N78722(): LONGREAL;
+  BEGIN
+    IF (this.f_duration = 0) THEN RETURN 1 ELSE RETURN Math__s_min_2__hDD(1.0D0, (jr_d(l_elapsed) / jr_d(jr_d(this.f_duration)))) END
+  END jif_N78722;
+BEGIN
+        l_elapsed := Math__s_max_2__hJJ(0L, (jm_sceneTime_0__h__cGDInstructionState(this.f_clock) - this.f_start))
+        l_t := jif_N78722()
+        IF jm_equals_1__hT__cString(this.f_direction, jr_str("Backward")) THEN
+            RETURN (jr_d(1.0D0) - l_t)
+        END
+        IF jm_equals_1__hT__cString(this.f_direction, jr_str("Both")) THEN
+            RETURN Math__s_min_2__hDD((jr_d(2.0D0) * l_t), (jr_d(2.0D0) * ((jr_d(1.0D0) - l_t))))
+        END
+        RETURN l_t
+    RETURN 0.0D0
+END m_progress_0__p_rD;
+(*jparams GDFlashTransition__m_paint_1__pO_rV Graphics*)
+PROCEDURE (this: GDFlashTransition) m_paint_1__pO_rV*(l_graphics: Object);
+  VAR
+    l_progress: LONGREAL
+    l_left: INT32
+    l_top: INT32
+    l_width: INT32
+    l_height: INT32
+    l_alpha: INT32
+    l_w: INT32
+    l_h: INT32
+    l_circle: BOOLEAN
+    l_radius: INT32
+    l_original: INT32
+    l_inset: INT32
+    l_dy: INT32
+    l_half: INT32
+    l_y: INT32
+    jres_N80036: JAny
+    jexc_N80036: Object
+    jtbrk_N80036: BOOLEAN
+    jtcont_N80036: BOOLEAN
+  PROCEDURE jif_N79340(): INT32;
+  BEGIN
+    IF jm_equals_1__hT__cString(this.f_type, jr_str("Flash")) THEN RETURN jr_l2i(Math__s_round_1__hD((l_progress * jr_d(jr_d(this.f_opacity))))) ELSE RETURN this.f_opacity END
+  END jif_N79340;
+  PROCEDURE jif_N79493(): INT32;
+  BEGIN
+    IF jm_equals_1__hT__cString(this.f_type, jr_str("Horizontal")) THEN RETURN jr_l2i(Math__s_round_1__hD((l_progress * jr_d(jr_d(l_width))))) ELSE RETURN l_width END
+  END jif_N79493;
+  PROCEDURE jif_N79609(): INT32;
+  BEGIN
+    IF jm_equals_1__hT__cString(this.f_type, jr_str("Vertical")) THEN RETURN jr_l2i(Math__s_round_1__hD((l_progress * jr_d(jr_d(l_height))))) ELSE RETURN l_height END
+  END jif_N79609;
+  PROCEDURE jtry_N80036();
+  BEGIN
+                jm_setColor_1__hI__cGraphics(l_graphics, BITOR((-16777216), this.f_color))
+                IF l_circle THEN
+                    jm_fillArc_6__hIIIIII__cGraphics(l_graphics, ((l_left + jr_idiv(l_width, 2)) - l_radius), ((l_top + jr_idiv(l_height, 2)) - l_radius), (l_radius * 2), (l_radius * 2), 0, 360)
+                ELSE
+                    jm_fillRect_4__hIIII__cGraphics(l_graphics, l_left, l_top, l_w, l_h)
+                END
+  END jtry_N80036;
+BEGIN
+        l_progress := GDFlashTransition__u_progress_0__h(this)
+        IF (l_progress <= jr_d(0.0D0)) THEN
+            RETURN
+        END
+        l_left := jm_getClipX_0__h__cGraphics(l_graphics)
+        l_top := jm_getClipY_0__h__cGraphics(l_graphics)
+        l_width := jm_getClipWidth_0__h__cGraphics(l_graphics)
+        l_height := jm_getClipHeight_0__h__cGraphics(l_graphics)
+        IF ((l_width <= 0) OR (l_height <= 0)) THEN
+            RETURN
+        END
+        l_alpha := jif_N79340()
+        IF (l_alpha = 0) THEN
+            RETURN
+        END
+        l_w := jif_N79493()
+        l_h := jif_N79609()
+        IF ((l_w = 0) OR (l_h = 0)) THEN
+            RETURN
+        END
+        l_circle := (jm_equals_1__hT__cString(this.f_type, jr_str("Circular")) & (l_progress < jr_d(1.0D0)))
+        l_radius := jr_d2i(Math__s_ceil_1__hD(((((Math__s_hypot_2__hII(l_width, l_height) * 0.5D0) + jr_d(1.0D0))) * l_progress)))
+        IF (l_alpha = 255) THEN
+            l_original := jm_getColor_0__h__cGraphics(l_graphics)
+            jtbrk_N80036 := FALSE; jtcont_N80036 := FALSE; jres_N80036 := NIL
+            PCALL(jres_N80036, jtry_N80036)
+            IF jres_N80036 # NIL THEN
+                jexc_N80036 := jr_excObj(jres_N80036)
+                IF TRUE THEN
+                jm_setColor_1__hI__cGraphics(l_graphics, l_original)
+                    RAISE(jres_N80036)
+                END
+            END
+                jm_setColor_1__hI__cGraphics(l_graphics, l_original)
+            RETURN
+        END
+        IF (jr_alen(this.f_row) < l_w) THEN
+            this.f_row := jr_newIntArray(l_w)
+        END
+        Arrays__s_fill_2__hAII(this.f_row, BITOR((jr_ishl(l_alpha, 24)), this.f_color))
+        l_y := 0
+        LOOP
+            IF ~((l_y < l_h)) THEN EXIT END
+            LOOP
+            l_inset := 0
+            IF l_circle THEN
+                l_dy := (l_y - jr_idiv(l_height, 2))
+                IF (Math__s_abs_1__hI(l_dy) >= l_radius) THEN
+                    EXIT
+                END
+                l_half := jr_d2i(Math__s_sqrt_1__hD(((jr_d(l_radius) * jr_d(jr_d(l_radius))) - (jr_d(l_dy) * jr_d(jr_d(l_dy))))))
+                l_inset := Math__s_max_2__hII(0, (jr_idiv(l_width, 2) - l_half))
+            END
+            jm_drawRGB_8__hAIIIIIIIZ__cGraphics(l_graphics, this.f_row, 0, l_w, (l_left + l_inset), (l_top + l_y), (l_w - (2 * l_inset)), 1, TRUE)
+                EXIT
+            END
+            l_y := l_y + 1
+        END
+END m_paint_1__pO_rV;
+

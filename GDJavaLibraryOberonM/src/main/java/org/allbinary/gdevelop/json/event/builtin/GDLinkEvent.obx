@@ -1,0 +1,62 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event.builtin*)
+
+(*jclass GDLinkEvent extends GDEvent*)
+TYPE
+  GDLinkEvent* = POINTER TO RECORD (GDEvent)
+    f_logUtil*: Object
+    f_target*: Object
+    f_includeConfig*: INT32
+    f_eventsGroupName*: Object
+    f_includeStart*: INT32
+    f_includeEnd*: INT32
+    f_linkWasInvalid*: BOOLEAN
+  END
+VAR
+  GDLinkEvent__sinit: BOOLEAN
+PROCEDURE GDLinkEvent__clinit*();
+BEGIN
+    IF GDLinkEvent__sinit THEN RETURN END
+    GDLinkEvent__sinit := TRUE
+    GDEvent__clinit()
+END GDLinkEvent__clinit;
+PROCEDURE GDLinkEvent__initFields*(this: GDLinkEvent);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+END GDLinkEvent__initFields;
+PROCEDURE GDLinkEvent__init_2__pTO*(this: GDLinkEvent; l_type: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+    l_includeConfigFactory: Object
+    l_includeJSONObject: Object
+    l_commonStrings: Object
+BEGIN
+        GDEvent__init_2__hTO(this, l_type, l_jsonObject)
+        GDLinkEvent__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        l_includeConfigFactory := GDIncludeConfigFactory__s_getInstance_0__h()
+        l_includeJSONObject := jm_getJSONObject_1__hT__cJSONObject(l_jsonObject, jgetf_INCLUDE__cGDProjectStrings(l_gdProjectStrings))
+        this.f_includeConfig := jm_getInt_1__hT__cJSONObject(l_includeJSONObject, jgetf_INCLUDE_CONFIG__cGDProjectStrings(l_gdProjectStrings))
+        this.f_target := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_TARGET__cGDProjectStrings(l_gdProjectStrings))
+        IF (this.f_includeConfig = jgetf_INCLUDE_ALL__cGDIncludeConfigFactory(l_includeConfigFactory)) THEN
+            this.f_eventsGroupName := jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+        ELSIF (this.f_includeConfig = jgetf_INCLUDE_EVENTS_GROUP__cGDIncludeConfigFactory(l_includeConfigFactory)) THEN
+            this.f_eventsGroupName := jm_getString_1__hT__cJSONObject(l_includeJSONObject, jgetf_EVENTS_GROUP__cGDProjectStrings(l_gdProjectStrings))
+        ELSE
+            this.f_eventsGroupName := jgetf_NULL_STRING__cStringUtil(StringUtil__s_getInstance_0__h())
+            l_commonStrings := CommonStrings__s_getInstance_0__h()
+            jm_put_4__hTOTO__cLogUtil(this.f_logUtil, jgetf_EXCEPTION__cCommonStrings(l_commonStrings), this, jgetf_CONSTRUCTOR__cCommonStrings(l_commonStrings), Exception__new_0__h())
+        END
+        this.f_includeStart := 0
+        this.f_includeEnd := 0
+        this.f_linkWasInvalid := FALSE
+END GDLinkEvent__init_2__pTO;
+PROCEDURE GDLinkEvent__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDLinkEvent
+BEGIN
+    GDLinkEvent__clinit()
+    NEW(this)
+    GDLinkEvent__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDLinkEvent__new_2__pTO;
+

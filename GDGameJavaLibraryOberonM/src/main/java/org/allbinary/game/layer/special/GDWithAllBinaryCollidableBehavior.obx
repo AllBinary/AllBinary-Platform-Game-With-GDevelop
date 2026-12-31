@@ -1,0 +1,126 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.special*)
+
+(*jclass GDWithAllBinaryCollidableBehavior extends CollidableBaseBehavior*)
+TYPE
+  GDWithAllBinaryCollidableBehavior* = POINTER TO RECORD (CollidableBaseBehavior)
+    f_conditionWIthGroupActions*: Object
+    f_IS_COLLISION*: Object
+  END
+VAR
+  GDWithAllBinaryCollidableBehavior__sinit: BOOLEAN
+PROCEDURE GDWithAllBinaryCollidableBehavior__clinit*();
+BEGIN
+    IF GDWithAllBinaryCollidableBehavior__sinit THEN RETURN END
+    GDWithAllBinaryCollidableBehavior__sinit := TRUE
+    CollidableBaseBehavior__clinit()
+END GDWithAllBinaryCollidableBehavior__clinit;
+PROCEDURE GDWithAllBinaryCollidableBehavior__initFields*(this: GDWithAllBinaryCollidableBehavior);
+BEGIN
+    this.f_IS_COLLISION := jr_str("isCollision")
+END GDWithAllBinaryCollidableBehavior__initFields;
+PROCEDURE GDWithAllBinaryCollidableBehavior__init_2__pOZ*(this: GDWithAllBinaryCollidableBehavior; l_collidableBehavior: Object; l_collidable: BOOLEAN);
+BEGIN
+        CollidableBaseBehavior__init_1__hZ(this, l_collidable)
+        GDWithAllBinaryCollidableBehavior__initFields(this)
+        this.f_conditionWIthGroupActions := l_collidableBehavior
+END GDWithAllBinaryCollidableBehavior__init_2__pOZ;
+PROCEDURE GDWithAllBinaryCollidableBehavior__new_2__pOZ*(l_collidableBehavior: Object; l_collidable: BOOLEAN): Object;
+  VAR this: GDWithAllBinaryCollidableBehavior
+BEGIN
+    GDWithAllBinaryCollidableBehavior__clinit()
+    NEW(this)
+    GDWithAllBinaryCollidableBehavior__init_2__pOZ(this, l_collidableBehavior, l_collidable)
+    RETURN this
+END GDWithAllBinaryCollidableBehavior__new_2__pOZ;
+(*jparams GDWithAllBinaryCollidableBehavior__m_isCollision_2__pOO_rZ CollidableCompositeLayer,CollidableCompositeLayer*)
+PROCEDURE (this: GDWithAllBinaryCollidableBehavior) m_isCollision_2__pOO_rZ*(l_ownerLayer: Object; l_collisionLayer: Object): BOOLEAN;
+  VAR
+    l_gdWithAllBinaryCollidableBehavior: Object
+BEGIN
+        l_gdWithAllBinaryCollidableBehavior := (jcast_GDWithAllBinaryCollidableBehavior(jm_getCollidableInferface_0__h__cCollidableCompositeLayer(l_collisionLayer)))
+        IF (jm_size_0__h__cBasicArrayList(jgetf_groupWithActionsList__cGDConditionWithGroupActions(jgetf_conditionWIthGroupActions__cGDWithAllBinaryCollidableBehavior(l_gdWithAllBinaryCollidableBehavior))) > 0) THEN
+            IF (jr_elemObjArray(jm_getGroupInterface_0__h__cCollidableCompositeLayer(l_ownerLayer), 0) # jr_elemObjArray(jm_getGroupInterface_0__h__cCollidableCompositeLayer(l_collisionLayer), 0)) THEN
+                IF (l_ownerLayer # l_collisionLayer) THEN
+                    RETURN GDWithAllBinaryCollidableBehavior__super_isCollision_2__hOO(this, l_ownerLayer, l_collisionLayer)
+                END
+            END
+        ELSE
+        END
+        RETURN FALSE
+    RETURN FALSE
+END m_isCollision_2__pOO_rZ;
+(*jparams GDWithAllBinaryCollidableBehavior__m_collide_2__pOO_rV CollidableCompositeLayer,CollidableCompositeLayer*)
+PROCEDURE (this: GDWithAllBinaryCollidableBehavior) m_collide_2__pOO_rV*(l_ownerLayer: Object; l_collisionLayer: Object);
+  VAR
+    l_groupInterfaceArray: JObjArray
+    l_size: INT32
+    l_indexOfGroup: INT32
+    l_node: Object
+    l_tempGameLayerUtil: Object
+    l_index: INT32
+BEGIN
+        IF jm_isDestroyed_0__h__cCollidableDestroyableDamageableLayer((jcast_CollidableDestroyableDamageableLayer(l_collisionLayer))) THEN
+            RETURN
+        END
+        IF jm_isDestroyed_0__h__cCollidableDestroyableDamageableLayer((jcast_CollidableDestroyableDamageableLayer(l_ownerLayer))) THEN
+            RETURN
+        END
+        IF (jm_size_0__h__cBasicArrayList(jgetf_groupWithActionsList__cGDConditionWithGroupActions(this.f_conditionWIthGroupActions)) > 0) THEN
+            l_groupInterfaceArray := jm_getGroupInterface_0__h__cCollidableCompositeLayer(l_collisionLayer)
+            l_size := jr_alen(l_groupInterfaceArray)
+            
+            
+            l_index := 0
+            WHILE (l_index < l_size) DO
+                l_indexOfGroup := jm_indexOf_1__hO__cBasicArrayList(jgetf_groupWithActionsList__cGDConditionWithGroupActions(this.f_conditionWIthGroupActions), l_groupInterfaceArray.a[l_index])
+                IF (l_indexOfGroup >= 0) THEN
+                    l_node := (jcast_GDNode(jm_get_1__hI__cBasicArrayList(jgetf_actionForGroupsList__cGDConditionWithGroupActions(this.f_conditionWIthGroupActions), l_indexOfGroup)))
+                    l_tempGameLayerUtil := TempGameLayerUtil__s_getInstance_0__h()
+                    jm_clear_0__h__cTempGameLayerUtil(l_tempGameLayerUtil)
+                    jr_asetObjArray(jgetf_gameLayerArray__cTempGameLayerUtil(l_tempGameLayerUtil), 0, l_ownerLayer)
+                    jr_asetObjArray(jgetf_gameLayerArray__cTempGameLayerUtil(l_tempGameLayerUtil), 1, l_collisionLayer)
+                    jm_clear2_0__h__cTempGameLayerUtil(l_tempGameLayerUtil)
+                END
+                l_index := l_index + 1
+            END
+        ELSE
+        END
+END m_collide_2__pOO_rV;
+(*jparams GDWithAllBinaryCollidableBehavior__m_isCollisionInterface_2__pOO_rZ CollidableCompositeLayer,CollidableInterfaceCompositeInterface*)
+PROCEDURE (this: GDWithAllBinaryCollidableBehavior) m_isCollisionInterface_2__pOO_rZ*(l_ownerLayer: Object; l_collidableInterfaceCompositeInterface: Object): BOOLEAN;
+BEGIN
+        ForcedLogUtil__s_log_2__hTO(jr_str("No Longer Used"), this)
+        RETURN FALSE
+    RETURN FALSE
+END m_isCollisionInterface_2__pOO_rZ;
+(*jparams GDWithAllBinaryCollidableBehavior__m_collideInterface_2__pOO_rV CollidableCompositeLayer,CollidableInterfaceCompositeInterface*)
+PROCEDURE (this: GDWithAllBinaryCollidableBehavior) m_collideInterface_2__pOO_rV*(l_ownerLayer: Object; l_collidableInterfaceCompositeInterface: Object);
+BEGIN
+        ForcedLogUtil__s_log_2__hTO(jr_str("No Longer Used"), this)
+END m_collideInterface_2__pOO_rV;
+(*jparams GDWithAllBinaryCollidableBehavior__m_toString_3__pOOO_rT CollidableCompositeLayer,CollidableCompositeLayer,StringMaker*)
+PROCEDURE (this: GDWithAllBinaryCollidableBehavior) m_toString_3__pOOO_rT*(l_ownerLayer: Object; l_collisionLayer: Object; l_stringBuilder: Object): Object;
+  VAR
+    l_stringUtil: Object
+    l_size: INT32
+    l_index: INT32
+BEGIN
+        l_stringUtil := StringUtil__s_getInstance_0__h()
+        l_size := jr_alen(jm_getGroupInterface_0__h__cCollidableCompositeLayer(l_ownerLayer))
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_append_1__hT__cStringMaker(l_stringBuilder, jm_toString_1__hO__cStringUtil(l_stringUtil, jr_elemObjArray(jm_getGroupInterface_0__h__cCollidableCompositeLayer(l_ownerLayer), l_index)))
+            l_index := l_index + 1
+        END
+        jm_append_1__hT__cStringMaker(l_stringBuilder, jr_str(" != "))
+        l_size := jr_alen(jm_getGroupInterface_0__h__cCollidableCompositeLayer(l_collisionLayer))
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_append_1__hT__cStringMaker(l_stringBuilder, jm_toString_1__hO__cStringUtil(l_stringUtil, jr_elemObjArray(jm_getGroupInterface_0__h__cCollidableCompositeLayer(l_collisionLayer), l_index)))
+            l_index := l_index + 1
+        END
+        RETURN jm_toString_0__h__cStringMaker(l_stringBuilder)
+    RETURN NIL
+END m_toString_3__pOOO_rT;
+

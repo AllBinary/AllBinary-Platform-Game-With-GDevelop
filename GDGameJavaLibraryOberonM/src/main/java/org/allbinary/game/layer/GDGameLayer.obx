@@ -1,0 +1,1663 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer*)
+
+(*jclass GDGameLayer extends MultiPlayerGameLayer*)
+TYPE
+  GDGameLayer* = POINTER TO RECORD (MultiPlayerGameLayer)
+    f_stringUtil*: Object
+    f_frameUtil*: Object
+    f_scaleFactorFactory*: Object
+    f_SCALE_FACTOR*: INT32
+    f_SCALE_FACTOR2*: INT32
+    f_quarterWidth*: INT32
+    f_quarterHeight*: INT32
+    f_combatBaseBehaviorP*: Object
+    f_initIndexedAnimationInterfaceArrayP*: JObjArray
+    f_indexedAnimationInterfaceArrayP*: JObjArray
+    f_resetAnimationBehavior*: Object
+    f_velocityInterface*: Object
+    f_realX*: INT64
+    f_realY*: INT64
+    f_dimensionalBehavior*: Object
+    f_gameLayerList*: Object
+    f_gameLayerDestroyedList*: Object
+    f_behaviorList*: Object
+    f_rectangleArrayOfArrays*: JObjArray
+    f_linkedGDGameLayerList*: Object
+    f_tileSurfaces*: JIntArray
+    f_spriteMask*: Object
+    f_maskSource*: BOOLEAN
+    f_assignment*: INT32
+    f_maskAssignment*: INT32
+    f_bitmapText*: Object
+    f_rectanglePath*: Object
+    f_strokeSurface*: Object
+    f_abilities*: Object
+    f_score*: LONGREAL
+    f_viewControl*: Object
+    f_field*: Object
+    f_fieldMask*: Object
+    f_barMaximum*: INT32
+    f_barValue*: LONGREAL
+    f_scrollView*: Object
+    f_buttonEffect*: Object
+    f_styledText*: Object
+    f_pathOverlay*: Object
+    f_emitters*: JObjArray
+    f_tiledImage*: BOOLEAN
+    f_mirrored*: BOOLEAN
+    f_unitWidth*: INT32
+    f_fullWidth*: INT32
+    f_panelMargins*: JIntArray
+    f_panelTiled*: BOOLEAN
+    f_textureOffsetX*: LONGREAL
+    f_textureOffsetY*: LONGREAL
+    f_worldImage*: JObjArray
+    f_recolorizer*: Object
+    f_skeleton*: Object
+    f_tiledScene*: Object
+    f_grid*: Object
+    f_pathFrame*: BOOLEAN
+    f_pathOriginX*: LONGREAL
+    f_pathOriginY*: LONGREAL
+    f_hasPathBox*: BOOLEAN
+    f_pathLeft*: LONGREAL
+    f_pathTop*: LONGREAL
+    f_pathRight*: LONGREAL
+    f_pathBottom*: LONGREAL
+    f_sliderAngle*: INT32
+    f_viewOriginX*: INT32
+    f_renderView*: Object
+    f_lightMap*: Object
+    f_selector*: Object
+    f_minimap*: Object
+    f_chatBubble*: Object
+    f_viewOriginY*: INT32
+    f_viewZoom*: LONGREAL
+    f_spriteRasterWidth*: INT32
+    f_spriteRasterHeight*: INT32
+    f_projectWidth*: BOOLEAN
+    f_titleMenu*: Object
+    f_upgradePicker*: Object
+    f_gamepadTester*: JObjArray
+    f_weaponHud*: Object
+    f_characterSelector*: Object
+    f_questPanel*: Object
+    f_gameOverDialog*: Object
+    f_dialogueBox*: Object
+    f_transition*: JObjArray
+    f_dialog*: Object
+    f_shop*: Object
+    f_floatingLabel*: Object
+    f_sceneLayerVisible*: BOOLEAN
+    f_gdObject*: Object
+    f_primitiveDrawing*: Object
+    f_scalableProcessor*: Object
+    f_moveProcessor*: Object
+    f_processor*: Object
+    f_velocityBehavior*: Object
+    f_centeredTextBox*: BOOLEAN
+    f_textChangeListener*: Object
+    f_placementX*: INT32
+    f_placementY*: INT32
+    f_hasPlacement*: BOOLEAN
+    f_timedAnimation*: INT32
+    f_animationPaused*: BOOLEAN
+    f_pausedFrame*: INT32
+    f_singleFrameElapsed*: INT64
+    f_singleFrameDuration*: INT32
+    f_textEntryActive*: BOOLEAN
+    f_textEntryValue*: Object
+  END
+VAR
+  GDGameLayer__sinit: BOOLEAN
+  GDGameLayer__sv_HACK_ANIMATION_NAME*: Object
+  GDGameLayer__sv_NO_TILE_SURFACES*: JIntArray
+  GDGameLayer__sv_NO_WORLD_IMAGE*: JObjArray
+  GDGameLayer__sv_SHARED_FRAME_FACTORY*: JObjArray
+  GDGameLayer__sv_NO_EMITTERS*: JObjArray
+  GDGameLayer__sv_MAX_ANDROID_SPRITE_EDGE*: INT32
+PROCEDURE GDGameLayer__sget_HACK_ANIMATION_NAME*(): Object; BEGIN GDGameLayer__clinit(); RETURN GDGameLayer__sv_HACK_ANIMATION_NAME END GDGameLayer__sget_HACK_ANIMATION_NAME;
+PROCEDURE GDGameLayer__sset_HACK_ANIMATION_NAME*(v: Object): Object; BEGIN GDGameLayer__clinit(); GDGameLayer__sv_HACK_ANIMATION_NAME := v; RETURN v END GDGameLayer__sset_HACK_ANIMATION_NAME;
+PROCEDURE GDGameLayer__sget_NO_TILE_SURFACES*(): JIntArray; BEGIN GDGameLayer__clinit(); RETURN GDGameLayer__sv_NO_TILE_SURFACES END GDGameLayer__sget_NO_TILE_SURFACES;
+PROCEDURE GDGameLayer__sset_NO_TILE_SURFACES*(v: JIntArray): JIntArray; BEGIN GDGameLayer__clinit(); GDGameLayer__sv_NO_TILE_SURFACES := v; RETURN v END GDGameLayer__sset_NO_TILE_SURFACES;
+PROCEDURE GDGameLayer__sget_NO_WORLD_IMAGE*(): JObjArray; BEGIN GDGameLayer__clinit(); RETURN GDGameLayer__sv_NO_WORLD_IMAGE END GDGameLayer__sget_NO_WORLD_IMAGE;
+PROCEDURE GDGameLayer__sset_NO_WORLD_IMAGE*(v: JObjArray): JObjArray; BEGIN GDGameLayer__clinit(); GDGameLayer__sv_NO_WORLD_IMAGE := v; RETURN v END GDGameLayer__sset_NO_WORLD_IMAGE;
+PROCEDURE GDGameLayer__sget_SHARED_FRAME_FACTORY*(): JObjArray; BEGIN GDGameLayer__clinit(); RETURN GDGameLayer__sv_SHARED_FRAME_FACTORY END GDGameLayer__sget_SHARED_FRAME_FACTORY;
+PROCEDURE GDGameLayer__sset_SHARED_FRAME_FACTORY*(v: JObjArray): JObjArray; BEGIN GDGameLayer__clinit(); GDGameLayer__sv_SHARED_FRAME_FACTORY := v; RETURN v END GDGameLayer__sset_SHARED_FRAME_FACTORY;
+PROCEDURE GDGameLayer__sget_NO_EMITTERS*(): JObjArray; BEGIN GDGameLayer__clinit(); RETURN GDGameLayer__sv_NO_EMITTERS END GDGameLayer__sget_NO_EMITTERS;
+PROCEDURE GDGameLayer__sset_NO_EMITTERS*(v: JObjArray): JObjArray; BEGIN GDGameLayer__clinit(); GDGameLayer__sv_NO_EMITTERS := v; RETURN v END GDGameLayer__sset_NO_EMITTERS;
+PROCEDURE GDGameLayer__sget_MAX_ANDROID_SPRITE_EDGE*(): INT32; BEGIN GDGameLayer__clinit(); RETURN GDGameLayer__sv_MAX_ANDROID_SPRITE_EDGE END GDGameLayer__sget_MAX_ANDROID_SPRITE_EDGE;
+PROCEDURE GDGameLayer__sset_MAX_ANDROID_SPRITE_EDGE*(v: INT32): INT32; BEGIN GDGameLayer__clinit(); GDGameLayer__sv_MAX_ANDROID_SPRITE_EDGE := v; RETURN v END GDGameLayer__sset_MAX_ANDROID_SPRITE_EDGE;
+PROCEDURE GDGameLayer__clinit*();
+BEGIN
+    IF GDGameLayer__sinit THEN RETURN END
+    GDGameLayer__sinit := TRUE
+    MultiPlayerGameLayer__clinit()
+    GDGameLayer__sv_HACK_ANIMATION_NAME := jr_str("ttack")
+    GDGameLayer__sv_NO_TILE_SURFACES := jr_newIntArray(0)
+    GDGameLayer__sv_NO_WORLD_IMAGE := jr_newObjArray(0)
+    GDGameLayer__sv_SHARED_FRAME_FACTORY := jr_putObj(jr_newObjArray(1), 0, NullRotationAnimationFactory__s_getFactoryInstance_0__h())
+    GDGameLayer__sv_NO_EMITTERS := jr_newObjArray(0)
+    GDGameLayer__sv_MAX_ANDROID_SPRITE_EDGE := 2048
+END GDGameLayer__clinit;
+PROCEDURE GDGameLayer__initFields*(this: GDGameLayer);
+BEGIN
+    this.f_stringUtil := StringUtil__s_getInstance_0__h()
+    this.f_frameUtil := FrameUtil__s_getInstance_0__h()
+    this.f_scaleFactorFactory := ScaleFactorFactory__s_getInstance_0__h()
+    this.f_SCALE_FACTOR := jgetf_DEFAULT_SCALE_FACTOR__cScaleFactorFactory(this.f_scaleFactorFactory)
+    this.f_SCALE_FACTOR2 := (this.f_SCALE_FACTOR * 2)
+    this.f_quarterWidth := ((jr_ishr(GDGameLayer__u_getHalfWidth_0__h(this), 1)) - 1)
+    this.f_quarterHeight := ((jr_ishr(GDGameLayer__u_getHalfHeight_0__h(this), 1)) - 1)
+    this.f_indexedAnimationInterfaceArrayP := NullIndexedAnimationFactory__sget_NULL_INDEXED_ANIMATION_ARRAY()
+    this.f_linkedGDGameLayerList := BasicArrayListD__new_0__h()
+    this.f_tileSurfaces := GDGameLayer__sget_NO_TILE_SURFACES()
+    this.f_spriteMask := this
+    this.f_bitmapText := GDBitmapText__sget_EMPTY()
+    this.f_rectanglePath := GDRectanglePath__sget_EMPTY()
+    this.f_strokeSurface := GDStrokeSurface__sget_EMPTY()
+    this.f_abilities := GDAbilityBar__sget_EMPTY()
+    this.f_viewControl := GDViewControl__sget_EMPTY()
+    this.f_field := GDMarchingField__sget_EMPTY()
+    this.f_fieldMask := GDMarchingField__sget_EMPTY()
+    this.f_scrollView := GDScrollView__sget_EMPTY()
+    this.f_buttonEffect := GDButtonEffect__sget_EMPTY()
+    this.f_styledText := GDRichText__sget_NONE()
+    this.f_pathOverlay := GDPathMotion__sget_EMPTY()
+    this.f_emitters := GDGameLayer__sget_NO_EMITTERS()
+    this.f_panelMargins := jr_newIntArray(0)
+    this.f_worldImage := GDGameLayer__sget_NO_WORLD_IMAGE()
+    this.f_recolorizer := GDRecolorizer__sget_EMPTY()
+    this.f_skeleton := GDSkeletalSprite__sget_EMPTY()
+    this.f_tiledScene := GDTiledScene__sget_EMPTY()
+    this.f_grid := GDMutableGrid__sget_EMPTY()
+    this.f_renderView := GDRenderView__sget_EMPTY()
+    this.f_lightMap := GDLightMap__sget_NONE()
+    this.f_selector := GDLevelSelector__sget_NONE()
+    this.f_minimap := GDMinimap__sget_NONE()
+    this.f_chatBubble := GDChatBubble__sget_NONE()
+    this.f_viewZoom := 1.0D0
+    this.f_titleMenu := GDTitleMenu__sget_EMPTY()
+    this.f_upgradePicker := GDUpgradePicker__sget_EMPTY()
+    this.f_gamepadTester := GDGamepadTester__sget_NONE()
+    this.f_weaponHud := GDWeaponHud__sget_EMPTY()
+    this.f_characterSelector := GDCharacterSelector__sget_EMPTY()
+    this.f_questPanel := Panel__sget_EMPTY()
+    this.f_gameOverDialog := GDGameOverDialog__sget_EMPTY()
+    this.f_dialogueBox := GDDialogueBox__sget_EMPTY()
+    this.f_transition := GDFlashTransition__sget_NONE()
+    this.f_dialog := GDSettingsDialog__sget_EMPTY()
+    this.f_shop := GDShopDialog__sget_EMPTY()
+    this.f_floatingLabel := jr_str("")
+    this.f_sceneLayerVisible := TRUE
+    this.f_scalableProcessor := ScalableBaseProcessor__s_getInstance_0__h()
+    this.f_moveProcessor := MoveProcessor__new_2__hOO(this, this)
+    this.f_processor := this.f_moveProcessor
+    this.f_velocityBehavior := DragVelocityBehavior__sget_instance()
+    this.f_textChangeListener := GDTextChangeListener__new_2__hOO(this, this)
+    this.f_timedAnimation := (-1)
+    this.f_textEntryValue := jr_str("")
+END GDGameLayer__initFields;
+(*jparams GDGameLayer__m_clipToSprite_3__pODD_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDGameLayer) m_clipToSprite_3__pODD_rV*(l_source: Object; l_anchorX: LONGREAL; l_anchorY: LONGREAL);
+BEGIN
+        IF (l_source = this) THEN
+            RETURN
+        END
+        this.f_spriteMask := l_source
+        this.f_maskAssignment := jgetf_assignment__cGDGameLayer(l_source)
+        jgetf_maskSource__cGDGameLayer(l_source) := TRUE
+        jgetf_maskAnchorX__cGDObject(jgetf_gdObject__cGDGameLayer(l_source)) := l_anchorX
+        jgetf_maskAnchorY__cGDObject(jgetf_gdObject__cGDGameLayer(l_source)) := l_anchorY
+END m_clipToSprite_3__pODD_rV;
+PROCEDURE (this: GDGameLayer) m_initPathDrawing_4__pZIII_rV*(l_absolute: BOOLEAN; l_fill: INT32; l_outline: INT32; l_thickness: INT32);
+BEGIN
+        GDGameLayer__u_initPathDrawing_5__hZIIIZ(this, l_absolute, l_fill, l_outline, l_thickness, TRUE)
+END m_initPathDrawing_4__pZIII_rV;
+PROCEDURE (this: GDGameLayer) m_initPathDrawing_5__pZIIIZ_rV*(l_absolute: BOOLEAN; l_fill: INT32; l_outline: INT32; l_thickness: INT32; l_clearBetweenFrames: BOOLEAN);
+  VAR
+    l_drawing: Object
+BEGIN
+        l_drawing := GDPrimitiveDrawing__new_0__h()
+        jgetf_clearBetweenFrames__cGDPrimitiveDrawing(l_drawing) := l_clearBetweenFrames
+        jgetf_absolute__cGDPrimitiveDrawing(l_drawing) := l_absolute
+        jm_color_2__hZI__cGDPrimitiveDrawing(l_drawing, TRUE, l_fill)
+        jm_color_2__hZI__cGDPrimitiveDrawing(l_drawing, FALSE, l_outline)
+        jgetf_outlineSize__cGDPrimitiveDrawing(l_drawing) := l_thickness
+        this.f_primitiveDrawing := l_drawing
+END m_initPathDrawing_5__pZIIIZ_rV;
+(*jparams GDGameLayer__m_initRectanglePath_7__pDDDDZTT_rV _,_,_,_,_,String,String*)
+PROCEDURE (this: GDGameLayer) m_initRectanglePath_7__pDDDDZTT_rV*(l_width: LONGREAL; l_height: LONGREAL; l_horizontal: LONGREAL; l_vertical: LONGREAL; l_clockwise: BOOLEAN; l_corner: Object; l_easing: Object);
+BEGIN
+        this.f_rectanglePath := GDRectanglePath__new_8__hODDDDZTT(this, l_width, l_height, l_horizontal, l_vertical, l_clockwise, l_corner, l_easing)
+END m_initRectanglePath_7__pDDDDZTT_rV;
+(*jparams GDGameLayer__s_rectangleCoordinate_2__pOT BasicArrayList,String*)
+PROCEDURE GDGameLayer__s_rectangleCoordinate_2__pOT*(l_owners: Object; l_property: Object): INT32;
+  VAR
+    l_owner: Object
+BEGIN
+    GDGameLayer__clinit()
+        IF (jm_size_0__h__cBasicArrayList(l_owners) = 0) THEN
+            RETURN 0
+        END
+        l_owner := jcast_GDGameLayer(jm_get_1__hI__cBasicArrayList(l_owners, 0))
+        RETURN jr_l2i(Math__s_round_1__hD(jm_value_1__hT__cGDRectanglePath(jgetf_rectanglePath__cGDGameLayer(l_owner), l_property)))
+    RETURN 0
+END GDGameLayer__s_rectangleCoordinate_2__pOT;
+(*jparams GDGameLayer__m_initAbilityBar_10__pTTIIIIIIZZ_rV String,String,_,_,_,_,_,_,_,_*)
+PROCEDURE (this: GDGameLayer) m_initAbilityBar_10__pTTIIIIIIZZ_rV*(l_atlas: Object; l_names: Object; l_width_j1: INT32; l_height_j1: INT32; l_x: INT32; l_y: INT32; l_size: INT32; l_spacing: INT32; l_vertical_j1: BOOLEAN; l_keys: BOOLEAN);
+BEGIN
+        this.f_abilities := GDAbilityBar__new_10__hTTIIIIIIZZ(l_atlas, l_names, l_width_j1, l_height_j1, l_x, l_y, l_size, l_spacing, l_vertical_j1, l_keys)
+        jm_updateSize_2__hII__cGDObject(this.f_gdObject, l_width_j1, l_height_j1)
+        GDGameLayer__u_setWidth_1__hI(this, l_width_j1)
+        GDGameLayer__u_setHeight_1__hI(this, l_height_j1)
+END m_initAbilityBar_10__pTTIIIIIIZZ_rV;
+PROCEDURE (this: GDGameLayer) m_control_0__p_rO*(): Object;
+BEGIN
+        IF (this.f_viewControl = GDViewControl__sget_EMPTY()) THEN
+            this.f_viewControl := GDViewControl__new_0__h()
+        END
+        RETURN this.f_viewControl
+    RETURN NIL
+END m_control_0__p_rO;
+PROCEDURE (this: GDGameLayer) m_initField_4__pIIII_rV*(l_width_j1: INT32; l_height_j1: INT32; l_cellWidth: INT32; l_cellHeight: INT32);
+BEGIN
+        this.f_field := GDMarchingField__new_4__hIIII(l_width_j1, l_height_j1, l_cellWidth, l_cellHeight)
+END m_initField_4__pIIII_rV;
+PROCEDURE (this: GDGameLayer) m_initResourceBar_2__pID_rV*(l_maximum: INT32; l_value: LONGREAL);
+BEGIN
+        this.f_barMaximum := l_maximum
+        GDGameLayer__u_setBarValue_1__hD(this, l_value)
+END m_initResourceBar_2__pID_rV;
+PROCEDURE (this: GDGameLayer) m_barValue_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_barValue
+    RETURN 0.0D0
+END m_barValue_0__p_rD;
+PROCEDURE (this: GDGameLayer) m_setBarValue_1__pD_rV*(l_value: LONGREAL);
+  VAR
+    l_frame: INT32
+BEGIN
+        this.f_barValue := Math__s_max_2__hID(0, Math__s_min_2__hDI(l_value, this.f_barMaximum))
+        l_frame := jr_l2i(Math__s_round_1__hD(this.f_barValue))
+        IF jm_setAnimationByIndex_1__hI__cGDObject(this.f_gdObject, l_frame) THEN
+            GDGameLayer__u_resetAnimation_0__h(this)
+        END
+END m_setBarValue_1__pD_rV;
+PROCEDURE (this: GDGameLayer) m_score_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_score
+    RETURN 0.0D0
+END m_score_0__p_rD;
+PROCEDURE (this: GDGameLayer) m_setScore_1__pD_rV*(l_value: LONGREAL);
+  PROCEDURE jif_N107017(): Object;
+  BEGIN
+    IF (l_value = jr_d(jr_d(jr_d2l(l_value)))) THEN RETURN Long__s_toString_1__hJ(jr_d2l(l_value)) ELSE RETURN Double__s_toString_1__hD(l_value) END
+  END jif_N107017;
+BEGIN
+        this.f_score := l_value
+        jm_setText_1__hT__cGDBitmapText(this.f_bitmapText, jr_concat(jr_str("@"), (jif_N107017())))
+END m_setScore_1__pD_rV;
+(*jparams GDGameLayer__m_initScore_6__pTTIIID_rV String,String,_,_,_,_*)
+PROCEDURE (this: GDGameLayer) m_initScore_6__pTTIIID_rV*(l_asset: Object; l_metrics: Object; l_width_j1: INT32; l_height_j1: INT32; l_rgb: INT32; l_value: LONGREAL);
+BEGIN
+        GDGameLayer__u_initBitmapText_6__hTTDIIT(this, l_asset, l_metrics, 1.0D0, 0, 16777215, jr_str(""))
+        jm_colorGlyphs_2__hTI__cGDBitmapText(this.f_bitmapText, jr_str("0123456789-."), l_rgb)
+        jm_updateSize_2__hII__cGDObject(this.f_gdObject, l_width_j1, l_height_j1)
+        GDGameLayer__u_setWidth_1__hI(this, l_width_j1)
+        GDGameLayer__u_setHeight_1__hI(this, l_height_j1)
+        GDGameLayer__u_setScore_1__hD(this, l_value)
+END m_initScore_6__pTTIIID_rV;
+(*jparams GDGameLayer__m_initScrollView_5__pTIIII_rV String,_,_,_,_*)
+PROCEDURE (this: GDGameLayer) m_initScrollView_5__pTIIII_rV*(l_asset: Object; l_width_j1: INT32; l_height_j1: INT32; l_track: INT32; l_thumb: INT32);
+BEGIN
+        this.f_scrollView := GDScrollView__new_5__hTIIII(l_asset, l_width_j1, l_height_j1, l_track, l_thumb)
+        jm_updateSize_2__hII__cGDObject(this.f_gdObject, l_width_j1, l_height_j1)
+        GDGameLayer__u_setWidth_1__hI(this, l_width_j1)
+        GDGameLayer__u_setHeight_1__hI(this, l_height_j1)
+END m_initScrollView_5__pTIIII_rV;
+PROCEDURE (this: GDGameLayer) m_textStyle_0__p_rO*(): Object;
+BEGIN
+        IF (this.f_styledText = GDRichText__sget_NONE()) THEN
+            this.f_styledText := GDRichText__new_0__h()
+        END
+        RETURN this.f_styledText
+    RETURN NIL
+END m_textStyle_0__p_rO;
+PROCEDURE (this: GDGameLayer) m_setTextGeometry_2__pII_rV*(l_width_j1: INT32; l_height_j1: INT32);
+BEGIN
+        jm_updateSize_2__hII__cGDObject(this.f_gdObject, l_width_j1, l_height_j1)
+        GDGameLayer__u_setWidth_1__hI(this, l_width_j1)
+        GDGameLayer__u_setHeight_1__hI(this, l_height_j1)
+END m_setTextGeometry_2__pII_rV;
+(*jparams GDGameLayer__m_initBitmapText_6__pTTDIIT_rV String,String,_,_,_,String*)
+PROCEDURE (this: GDGameLayer) m_initBitmapText_6__pTTDIIT_rV*(l_image: Object; l_metrics: Object; l_scale: LONGREAL; l_wrap: INT32; l_tint: INT32; l_initial: Object);
+BEGIN
+        IF (this.f_bitmapText = GDBitmapText__sget_EMPTY()) THEN
+            this.f_bitmapText := GDBitmapText__new_6__hTTDIIT(l_image, l_metrics, l_scale, l_wrap, l_tint, l_initial)
+        END
+END m_initBitmapText_6__pTTDIIT_rV;
+(*jparams GDGameLayer__m_reflect_4__pOIII_rV GDGameLayer,_,_,_*)
+PROCEDURE (this: GDGameLayer) m_reflect_4__pOIII_rV*(l_source: Object; l_x: INT32; l_y: INT32; l_opacity: INT32);
+  VAR
+    l_original: Object
+BEGIN
+        this.f_mirrored := TRUE
+        l_original := jgetf_gdObject__cGDGameLayer(l_source)
+        jgetf_zOrder__cGDObject(this.f_gdObject) := (jgetf_zOrder__cGDObject(l_original) - 1)
+        GDGameLayer__u_setPosition_3__hIII(this, l_x, l_y, jgetf_zOrder__cGDObject(this.f_gdObject))
+        jgetf_opacity__cGDObject(this.f_gdObject) := Math__s_max_2__hII(0, Math__s_min_2__hII(255, l_opacity))
+        jgetf_scaleX__cGDObject(this.f_gdObject) := jgetf_scaleX__cGDObject(l_original)
+        IF (jgetf_animation__cGDObject(l_original) < jr_alen(this.f_initIndexedAnimationInterfaceArrayP)) THEN
+            jgetf_animation__cGDObject(this.f_gdObject) := jgetf_animation__cGDObject(l_original)
+            jm_setFrame_1__hI__cIndexedAnimation(this.f_initIndexedAnimationInterfaceArrayP.a[jgetf_animation__cGDObject(l_original)], jm_getFrame_0__h__cIndexedAnimation(jr_elemObjArray(jgetf_initIndexedAnimationInterfaceArrayP__cGDGameLayer(l_source), jgetf_animation__cGDObject(l_original))))
+        END
+        jm_setAngle_2__hIO__cGDObject(this.f_gdObject, jr_i16((-jm_Angle_0__h__cGDObject(l_original))), this)
+        GDGameLayer__u_updateGDObject_1__hI(this, 0)
+END m_reflect_4__pOIII_rV;
+PROCEDURE (this: GDGameLayer) m_configureUnits_3__pIII_rV*(l_unitWidth: INT32; l_width_j1: INT32; l_height_j1: INT32);
+BEGIN
+        IF (this.f_unitWidth = 0) THEN
+            this.f_unitWidth := l_unitWidth
+            this.f_fullWidth := l_width_j1
+            jm_updateSize_2__hII__cGDObject(this.f_gdObject, l_width_j1, l_height_j1)
+        END
+END m_configureUnits_3__pIII_rV;
+PROCEDURE (this: GDGameLayer) m_setUnits_1__pD_rV*(l_value: LONGREAL);
+BEGIN
+        IF (this.f_unitWidth > 0) THEN
+            jm_updateSize_2__hII__cGDObject(this.f_gdObject, jr_d2i(Math__s_max_2__hID(0, Math__s_min_2__hID(this.f_fullWidth, (l_value * jr_d(jr_d(this.f_unitWidth)))))), jgetf_height__cGDObject(this.f_gdObject))
+        END
+END m_setUnits_1__pD_rV;
+PROCEDURE (this: GDGameLayer) m_configurePanel_5__pIIIIZ_rV*(l_left: INT32; l_top: INT32; l_right: INT32; l_bottom: INT32; l_tiled: BOOLEAN);
+BEGIN
+        IF (jr_alen(this.f_panelMargins) = 0) THEN
+            this.f_panelMargins := jr_putInt(jr_putInt(jr_putInt(jr_putInt(jr_newIntArray(4), 0, l_left), 1, l_top), 2, l_right), 3, l_bottom)
+            this.f_panelTiled := l_tiled
+        END
+END m_configurePanel_5__pIIIIZ_rV;
+(*jparams GDGameLayer__m_initGrid_7__pTTIIITT_rV String,String,_,_,_,String,String*)
+PROCEDURE (this: GDGameLayer) m_initGrid_7__pTTIIITT_rV*(l_image: Object; l_atlas: Object; l_columns: INT32; l_rows: INT32; l_size: INT32; l_cells: Object; l_solid: Object);
+BEGIN
+        this.f_worldImage := jr_putObj(jr_newObjArray(1), 0, GDWorldImage__new_1__hT(l_image))
+        this.f_grid := GDMutableGrid__new_7__hOTIIITT(this, l_atlas, l_columns, l_rows, l_size, l_cells, l_solid)
+END m_initGrid_7__pTTIIITT_rV;
+(*jparams GDGameLayer__m_initTiledScene_6__pTTTIDD_rV String,String,String,_,_,_*)
+PROCEDURE (this: GDGameLayer) m_initTiledScene_6__pTTTIDD_rV*(l_image: Object; l_map: Object; l_mode: Object; l_index: INT32; l_fps: LONGREAL; l_speed: LONGREAL);
+BEGIN
+        this.f_worldImage := jr_putObj(jr_newObjArray(1), 0, GDWorldImage__new_1__hT(l_image))
+        this.f_tiledScene := GDTiledScene__new_5__hTTIDD(l_map, l_mode, l_index, l_fps, l_speed)
+END m_initTiledScene_6__pTTTIDD_rV;
+PROCEDURE (this: GDGameLayer) m_pathBox_4__pIIII_rV*(l_x1: INT32; l_y1: INT32; l_x2: INT32; l_y2: INT32);
+  VAR
+    l_sx: LONGREAL
+    l_sy: LONGREAL
+BEGIN
+        l_sx := Math__s_abs_1__hF(jgetf_scaleX__cGDObject(this.f_gdObject))
+        l_sy := Math__s_abs_1__hF(jgetf_scaleY__cGDObject(this.f_gdObject))
+        this.f_pathLeft := (((jr_d(Math__s_min_2__hII(l_x1, l_x2)) - this.f_pathOriginX)) * l_sx)
+        this.f_pathTop := (((jr_d(Math__s_min_2__hII(l_y1, l_y2)) - this.f_pathOriginY)) * l_sy)
+        this.f_pathRight := (((jr_d(Math__s_max_2__hII(l_x1, l_x2)) - this.f_pathOriginX)) * l_sx)
+        this.f_pathBottom := (((jr_d(Math__s_max_2__hII(l_y1, l_y2)) - this.f_pathOriginY)) * l_sy)
+        this.f_hasPathBox := TRUE
+END m_pathBox_4__pIIII_rV;
+PROCEDURE (this: GDGameLayer) m_hasPathBox_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN (this.f_hasPathBox & (jm_Angle_0__h__cGDObject(this.f_gdObject) = 0))
+    RETURN FALSE
+END m_hasPathBox_0__p_rZ;
+(*jparams GDGameLayer__m_pathContact_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDGameLayer) m_pathContact_1__pO_rZ*(l_other: Object): BOOLEAN;
+BEGIN
+        RETURN (((((jr_d(jr_d(GDGameLayer__u_getXP_0__h(this))) + this.f_pathRight) >= (jr_d(jm_getXP_0__h__cGDGameLayer(l_other)) + jgetf_pathLeft__cGDGameLayer(l_other))) & ((jr_d(jm_getXP_0__h__cGDGameLayer(l_other)) + jgetf_pathRight__cGDGameLayer(l_other)) >= (jr_d(jr_d(GDGameLayer__u_getXP_0__h(this))) + this.f_pathLeft))) & ((jr_d(jr_d(GDGameLayer__u_getYP_0__h(this))) + this.f_pathBottom) >= (jr_d(jm_getYP_0__h__cGDGameLayer(l_other)) + jgetf_pathTop__cGDGameLayer(l_other)))) & ((jr_d(jm_getYP_0__h__cGDGameLayer(l_other)) + jgetf_pathBottom__cGDGameLayer(l_other)) >= (jr_d(jr_d(GDGameLayer__u_getYP_0__h(this))) + this.f_pathTop)))
+    RETURN FALSE
+END m_pathContact_1__pO_rZ;
+PROCEDURE (this: GDGameLayer) m_hasPathOrigin_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN (this.f_pathFrame & (((this.f_pathOriginX # jr_d(0.0D0)) OR (this.f_pathOriginY # jr_d(0.0D0)))))
+    RETURN FALSE
+END m_hasPathOrigin_0__p_rZ;
+PROCEDURE (this: GDGameLayer) m_spriteOriginX_0__p_rI*(): INT32;
+BEGIN
+        RETURN jr_l2i(Math__s_round_1__hD((this.f_pathOriginX * Math__s_abs_1__hF(jgetf_scaleX__cGDObject(this.f_gdObject)))))
+    RETURN 0
+END m_spriteOriginX_0__p_rI;
+PROCEDURE (this: GDGameLayer) m_spriteOriginY_0__p_rI*(): INT32;
+BEGIN
+        RETURN jr_l2i(Math__s_round_1__hD((this.f_pathOriginY * Math__s_abs_1__hF(jgetf_scaleY__cGDObject(this.f_gdObject)))))
+    RETURN 0
+END m_spriteOriginY_0__p_rI;
+PROCEDURE (this: GDGameLayer) m_pathContains_2__pII_rZ*(l_x: INT32; l_y: INT32): BOOLEAN;
+  VAR
+    l_sx: LONGREAL
+    l_sy: LONGREAL
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+BEGIN
+        l_sx := Math__s_abs_1__hF(jgetf_scaleX__cGDObject(this.f_gdObject))
+        l_sy := Math__s_abs_1__hF(jgetf_scaleY__cGDObject(this.f_gdObject))
+        l_dx := (jr_d(jr_d((l_x - GDGameLayer__u_getXP_0__h(this)))) + (this.f_pathOriginX * l_sx))
+        l_dy := (jr_d(jr_d((l_y - GDGameLayer__u_getYP_0__h(this)))) + (this.f_pathOriginY * l_sy))
+        RETURN ((((l_dx >= jr_d(0.0D0)) & (l_dx < (jr_d(jgetf_width__cGDObject(this.f_gdObject)) * l_sx))) & (l_dy >= jr_d(0.0D0))) & (l_dy < (jr_d(jgetf_height__cGDObject(this.f_gdObject)) * l_sy)))
+    RETURN FALSE
+END m_pathContains_2__pII_rZ;
+PROCEDURE (this: GDGameLayer) m_pathFrame_3__pAODD_rV*(l_frame_j1: JObjArray; l_originX: LONGREAL; l_originY: LONGREAL);
+BEGIN
+        this.f_hasPathBox := FALSE
+        this.f_worldImage := l_frame_j1
+        this.f_pathFrame := TRUE
+        this.f_pathOriginX := l_originX
+        this.f_pathOriginY := l_originY
+END m_pathFrame_3__pAODD_rV;
+PROCEDURE (this: GDGameLayer) m_setSliderAngle_1__pI_rV*(l_angle: INT32);
+  PROCEDURE jif_N113740(): INT32;
+  BEGIN
+    IF jm_supportsSliderRotation_0__h__cGDCameraProjection(GDCameraProjection__s_getInstance_0__h()) THEN RETURN l_angle ELSE RETURN 0 END
+  END jif_N113740;
+BEGIN
+        this.f_sliderAngle := jif_N113740()
+END m_setSliderAngle_1__pI_rV;
+PROCEDURE (this: GDGameLayer) m_sliderCoordinate_3__pIIZ_rI*(l_x: INT32; l_y: INT32; l_horizontal_j1: BOOLEAN): INT32;
+  VAR
+    l_centerX: LONGREAL
+    l_centerY: LONGREAL
+    l_angle_j1: LONGREAL
+    l_dx: LONGREAL
+    l_dy: LONGREAL
+  PROCEDURE jif_N113861(): INT32;
+  BEGIN
+    IF l_horizontal_j1 THEN RETURN l_x ELSE RETURN l_y END
+  END jif_N113861;
+  PROCEDURE jif_N114218(): LONGREAL;
+  BEGIN
+    IF l_horizontal_j1 THEN RETURN ((l_centerX + (l_dx * Math__s_cos_1__hD(l_angle_j1))) + (l_dy * Math__s_sin_1__hD(l_angle_j1))) ELSE RETURN ((l_centerY - (l_dx * Math__s_sin_1__hD(l_angle_j1))) + (l_dy * Math__s_cos_1__hD(l_angle_j1))) END
+  END jif_N114218;
+BEGIN
+        IF (this.f_sliderAngle = 0) THEN
+            RETURN jif_N113861()
+        END
+        l_centerX := (jr_d(jr_d(((GDGameLayer__u_getXP_0__h(this) + GDGameLayer__u_getX2_0__h(this))))) * 0.5D0)
+        l_centerY := (jr_d(jr_d(((GDGameLayer__u_getYP_0__h(this) + GDGameLayer__u_getY2_0__h(this))))) * 0.5D0)
+        l_angle_j1 := Math__s_toRadians_1__hI(this.f_sliderAngle)
+        l_dx := (jr_d(jr_d(l_x)) - l_centerX)
+        l_dy := (jr_d(jr_d(l_y)) - l_centerY)
+        RETURN jr_l2i(Math__s_round_1__hD(jif_N114218()))
+    RETURN 0
+END m_sliderCoordinate_3__pIIZ_rI;
+(*jparams GDGameLayer__m_initSelector_5__pTIIZAI_rV String,_,_,_,_*)
+PROCEDURE (this: GDGameLayer) m_initSelector_5__pTIIZAI_rV*(l_resource: Object; l_total: INT32; l_unlocked: INT32; l_showStars: BOOLEAN; l_positions: JIntArray);
+BEGIN
+        IF (this.f_selector = GDLevelSelector__sget_NONE()) THEN
+            this.f_selector := GDLevelSelector__new_5__hTIIZAI(l_resource, l_total, l_unlocked, l_showStars, l_positions)
+        END
+END m_initSelector_5__pTIIZAI_rV;
+PROCEDURE (this: GDGameLayer) m_beginMap_13__pZZZDDDDDDDIIJ_rV*(l_follow: BOOLEAN; l_round: BOOLEAN; l_rotate: BOOLEAN; l_padding: LONGREAL; l_range: LONGREAL; l_speed: LONGREAL; l_left_j1: LONGREAL; l_top_j1: LONGREAL; l_areaWidth: LONGREAL; l_areaHeight: LONGREAL; l_shiftX: INT32; l_shiftY: INT32; l_elapsed: INT64);
+BEGIN
+        IF (this.f_minimap = GDMinimap__sget_NONE()) THEN
+            this.f_minimap := GDMinimap__new_0__h()
+        END
+        jm_begin_14__hOZZZDDDDDDDIIJ__cGDMinimap(this.f_minimap, this, l_follow, l_round, l_rotate, l_padding, l_range, l_speed, l_left_j1, l_top_j1, l_areaWidth, l_areaHeight, l_shiftX, l_shiftY, l_elapsed)
+END m_beginMap_13__pZZZDDDDDDDIIJ_rV;
+PROCEDURE (this: GDGameLayer) m_configureCharacterSelector_3__pATAIAT2_rV*(l_labels: JObjArray; l_bounds: JIntArray; l_animations: JObjArray);
+BEGIN
+        jm_updateSize_2__hII__cGDObject(this.f_gdObject, l_bounds.a[0], l_bounds.a[1])
+        GDGameLayer__u_updateSize_0__h(this)
+        this.f_characterSelector := GDCharacterSelector__new_3__hATAIAT2(l_labels, l_bounds, l_animations)
+END m_configureCharacterSelector_3__pATAIAT2_rV;
+PROCEDURE (this: GDGameLayer) m_configureWeaponHud_3__pIIZ_rV*(l_width_j1: INT32; l_height_j1: INT32; l_hotkeys: BOOLEAN);
+BEGIN
+        jgetf_width__cGDObject(this.f_gdObject) := l_width_j1
+        jgetf_height__cGDObject(this.f_gdObject) := l_height_j1
+        this.f_weaponHud := GDWeaponHud__new_3__hIIZ(l_width_j1, l_height_j1, l_hotkeys)
+END m_configureWeaponHud_3__pIIZ_rV;
+(*jparams GDGameLayer__m_configureUpgradePicker_8__pTTTIIZZZ_rV String,String,String,_,_,_,_,_*)
+PROCEDURE (this: GDGameLayer) m_configureUpgradePicker_8__pTTTIIZZZ_rV*(l_title: Object; l_subtitle: Object; l_rerollText: Object; l_rerolls: INT32; l_spacing: INT32; l_pause: BOOLEAN; l_darken: BOOLEAN; l_escape: BOOLEAN);
+BEGIN
+        this.f_upgradePicker := GDUpgradePicker__new_8__hTTTIIZZZ(l_title, l_subtitle, l_rerollText, l_rerolls, l_spacing, l_pause, l_darken, l_escape)
+END m_configureUpgradePicker_8__pTTTIIZZZ_rV;
+PROCEDURE (this: GDGameLayer) m_configureCenteredText_2__pII_rV*(l_width_j1: INT32; l_height_j1: INT32);
+BEGIN
+        this.f_centeredTextBox := TRUE
+        jgetf_width__cGDObject(this.f_gdObject) := l_width_j1
+        jgetf_height__cGDObject(this.f_gdObject) := l_height_j1
+        GDGameLayer__u_updateSize_0__h(this)
+END m_configureCenteredText_2__pII_rV;
+PROCEDURE (this: GDGameLayer) m_hitTop_0__p_rI*(): INT32;
+  PROCEDURE jif_N118040(): INT32;
+  BEGIN
+    IF this.f_centeredTextBox THEN RETURN jr_idiv(jgetf_height__cGDObject(this.f_gdObject), 2) ELSE RETURN 0 END
+  END jif_N118040;
+BEGIN
+        RETURN (GDGameLayer__u_getYP_0__h(this) - (jif_N118040()))
+    RETURN 0
+END m_hitTop_0__p_rI;
+PROCEDURE (this: GDGameLayer) m_hitBottom_0__p_rI*(): INT32;
+  PROCEDURE jif_N118137(): INT32;
+  BEGIN
+    IF this.f_centeredTextBox THEN RETURN jr_idiv(jgetf_height__cGDObject(this.f_gdObject), 2) ELSE RETURN 0 END
+  END jif_N118137;
+BEGIN
+        RETURN (GDGameLayer__u_getY2_0__h(this) - (jif_N118137()))
+    RETURN 0
+END m_hitBottom_0__p_rI;
+(*jparams GDGameLayer__m_configureTextBackdrop_1__pT_rV String*)
+PROCEDURE (this: GDGameLayer) m_configureTextBackdrop_1__pT_rV*(l_resource: Object);
+BEGIN
+        jm_textBackdrop_2__hOT__cGDCameraProjection(GDCameraProjection__s_getInstance_0__h(), this, l_resource)
+END m_configureTextBackdrop_1__pT_rV;
+PROCEDURE GDGameLayer__init_16__pOOOOOOAOTAOAOOAO2OOOZ*(this: GDGameLayer; l_primitiveDrawing: Object; l_gameLayerList: Object; l_gameLayerDestroyedList: Object; l_behaviorList: Object; l_velocityInterface: Object; l_remoteInfo: Object; l_groupInterface: JObjArray; l_gdName: Object; l_animationInterfaceFactoryInterfaceArray: JObjArray; l_proceduralAnimationInterfaceFactoryInterfaceArray: JObjArray; l_layerInfo: Object; l_rectangleArrayOfArrays: JObjArray; l_viewPosition: Object; l_gdObject: Object; l_animationBehavior: Object; l_rotationAdjustment: BOOLEAN);
+  VAR
+    l_factories: JObjArray
+    l_size: INT32
+    l_spriteProjection: Object
+    l_rasterLimit: INT32
+    l_targetWidth: INT32
+    l_targetHeight: INT32
+    l_longestSide: INT32
+    l_animationName: Object
+    l_scaleProperties: Object
+    l_index: INT32
+    l_animation: Object
+    l_dimensionalBehavior: Object
+    jfi_N120560: INT32
+    jfit_N120560: JObjArray
+  PROCEDURE jif_N119011(): JObjArray;
+  BEGIN
+    IF (jr_alen(this.f_worldImage) = 0) THEN RETURN l_animationInterfaceFactoryInterfaceArray ELSE RETURN GDGameLayer__sget_SHARED_FRAME_FACTORY() END
+  END jif_N119011;
+  PROCEDURE jif_N119202(): INT32;
+  BEGIN
+    IF AndroidUtil__s_isAndroid_0__h() THEN RETURN GDGameLayer__sget_MAX_ANDROID_SPRITE_EDGE() ELSE RETURN Integer__sget_MAX_VALUE() END
+  END jif_N119202;
+  PROCEDURE jif_N120073(): INT32;
+  BEGIN
+    IF (this.f_spriteRasterWidth > 0) THEN RETURN this.f_spriteRasterWidth ELSE RETURN l_targetWidth END
+  END jif_N120073;
+  PROCEDURE jif_N120141(): INT32;
+  BEGIN
+    IF (this.f_spriteRasterHeight > 0) THEN RETURN this.f_spriteRasterHeight ELSE RETURN l_targetHeight END
+  END jif_N120141;
+BEGIN
+        MultiPlayerGameLayer__init_5__hOAOTOO(this, l_remoteInfo, l_groupInterface, l_gdName, l_layerInfo, l_viewPosition)
+        GDGameLayer__initFields(this)
+        this.f_primitiveDrawing := l_primitiveDrawing
+        this.f_gameLayerList := l_gameLayerList
+        this.f_gameLayerDestroyedList := l_gameLayerDestroyedList
+        this.f_behaviorList := l_behaviorList
+        this.f_gdObject := l_gdObject
+        this.f_animationPaused := FALSE
+        this.f_projectWidth := FALSE
+        this.f_velocityInterface := l_velocityInterface
+        GDGameLayer__u_initPositionXYZ_3__hIII(this, jgetf_xP__cGDObject(this.f_gdObject), jgetf_yP__cGDObject(this.f_gdObject), jgetf_zOrder__cGDObject(this.f_gdObject))
+        GDGameLayer__u_initPosition_0__h(this)
+        this.f_worldImage := jgetf_sharedFrame__cGDObject(l_gdObject)
+        l_factories := jif_N119011()
+        l_size := jr_alen(l_factories)
+        l_spriteProjection := GDCameraProjection__s_getInstance_0__h()
+        l_rasterLimit := jif_N119202()
+        l_targetWidth := jm_Width_1__hO__cGDObject(this.f_gdObject, NullGraphics__sget_NULL_GRAPHICS())
+        l_targetHeight := jm_Height_1__hO__cGDObject(this.f_gdObject, NullGraphics__sget_NULL_GRAPHICS())
+        l_longestSide := Math__s_max_2__hII(l_targetWidth, l_targetHeight)
+        IF (((l_longestSide > l_rasterLimit) & (l_targetWidth > 0)) & (l_targetHeight > 0)) THEN
+            this.f_spriteRasterWidth := Math__s_max_2__hII(1, jr_l2i((jr_ldiv((l_targetWidth * l_rasterLimit), l_longestSide))))
+            this.f_spriteRasterHeight := Math__s_max_2__hII(1, jr_l2i((jr_ldiv((l_targetHeight * l_rasterLimit), l_longestSide))))
+        ELSE
+            this.f_spriteRasterWidth := 0
+            this.f_spriteRasterHeight := 0
+        END
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_animationName := jm_getAnimationFromIndex_1__hI__cGDObject(this.f_gdObject, l_index)
+            l_scaleProperties := ScaleProperties__new_0__h()
+            jgetf_scaleX__cScaleProperties(l_scaleProperties) := (jgetf_initScaleX__cGDObject(this.f_gdObject) * jgetf_customScale__cGDObject(this.f_gdObject))
+            jgetf_scaleY__cScaleProperties(l_scaleProperties) := (jgetf_initScaleY__cGDObject(this.f_gdObject) * jgetf_customScale__cGDObject(this.f_gdObject))
+            jgetf_scaleWidth__cScaleProperties(l_scaleProperties) := jif_N120073()
+            jgetf_scaleHeight__cScaleProperties(l_scaleProperties) := jif_N120141()
+            IF (((this.f_spriteRasterWidth = 0) & (l_animationName # jgetf_EMPTY_STRING__cStringUtil(StringUtil__s_getInstance_0__h()))) & (jm_indexOf_1__hT__cString(l_animationName, GDGameLayer__sget_HACK_ANIMATION_NAME()) >= 0)) THEN
+                jgetf_shouldScale__cScaleProperties(l_scaleProperties) := TRUE
+            END
+            IF (~(jisa_CustomTextBoxIndexedAnimationFactory(l_factories.a[l_index]))) THEN
+                jm_setInitialScale_1__hO__cAnimationInterfaceFactoryInterface(l_factories.a[l_index], l_scaleProperties)
+            END
+            l_index := l_index + 1
+        END
+        this.f_initIndexedAnimationInterfaceArrayP := jm_init_2__hOAO__cGDAnimationBehaviorBase(l_animationBehavior, this.f_gdObject, l_factories)
+        jfit_N120560 := this.f_initIndexedAnimationInterfaceArrayP
+        jfi_N120560 := 0
+        LOOP
+            IF jfi_N120560 >= jfit_N120560.jlen THEN EXIT END
+            l_animation := jfit_N120560.a[jfi_N120560]; jfi_N120560 := jfi_N120560 + 1
+            jm_prepareSprite_1__hO__cGDCameraProjection(l_spriteProjection, l_animation)
+        END
+        GDGameLayer__u_setIndexedAnimationInterfaceArray_1__hAO(this, this.f_initIndexedAnimationInterfaceArrayP)
+        IF ((jm_getSize_0__h__cIndexedAnimation(this.f_initIndexedAnimationInterfaceArrayP.a[0]) >= 90) & l_rotationAdjustment) THEN
+            this.f_resetAnimationBehavior := ResetRotationAnimationBehavior__s_getInstance_0__h()
+        ELSE
+            this.f_resetAnimationBehavior := ResetAnimationBehavior__s_getInstance_0__h()
+        END
+        jm_add_1__hO__cGDAnimationBehaviorBase(l_animationBehavior, this)
+        
+        IF ((jr_alen(this.f_initIndexedAnimationInterfaceArrayP) > 0) & jm_isThreed_0__h__cIndexedAnimation(this.f_initIndexedAnimationInterfaceArrayP.a[0])) THEN
+            l_dimensionalBehavior := GDThreedBehavior__new_2__hOAO(l_animationBehavior, jr_toObjArray(this.f_initIndexedAnimationInterfaceArrayP))
+        ELSE
+            l_dimensionalBehavior := GDTwodBehavior__new_1__hO(l_animationBehavior)
+        END
+        this.f_dimensionalBehavior := l_dimensionalBehavior
+        this.f_combatBaseBehaviorP := CombatBaseBehavior__new_2__hOO(DamageableBaseBehavior__s_getInstance_0__h(), GDDestroyableSimpleBehavior__new_1__hO(this))
+        jm_reset_2__hOO__cGDTwodBehavior(this.f_dimensionalBehavior, this, l_gdObject)
+        this.f_rectangleArrayOfArrays := l_rectangleArrayOfArrays
+END GDGameLayer__init_16__pOOOOOOAOTAOAOOAO2OOOZ;
+PROCEDURE GDGameLayer__new_16__pOOOOOOAOTAOAOOAO2OOOZ*(l_primitiveDrawing: Object; l_gameLayerList: Object; l_gameLayerDestroyedList: Object; l_behaviorList: Object; l_velocityInterface: Object; l_remoteInfo: Object; l_groupInterface: JObjArray; l_gdName: Object; l_animationInterfaceFactoryInterfaceArray: JObjArray; l_proceduralAnimationInterfaceFactoryInterfaceArray: JObjArray; l_layerInfo: Object; l_rectangleArrayOfArrays: JObjArray; l_viewPosition: Object; l_gdObject: Object; l_animationBehavior: Object; l_rotationAdjustment: BOOLEAN): Object;
+  VAR this: GDGameLayer
+BEGIN
+    GDGameLayer__clinit()
+    NEW(this)
+    GDGameLayer__init_16__pOOOOOOAOTAOAOOAO2OOOZ(this, l_primitiveDrawing, l_gameLayerList, l_gameLayerDestroyedList, l_behaviorList, l_velocityInterface, l_remoteInfo, l_groupInterface, l_gdName, l_animationInterfaceFactoryInterfaceArray, l_proceduralAnimationInterfaceFactoryInterfaceArray, l_layerInfo, l_rectangleArrayOfArrays, l_viewPosition, l_gdObject, l_animationBehavior, l_rotationAdjustment)
+    RETURN this
+END GDGameLayer__new_16__pOOOOOOAOTAOAOOAO2OOOZ;
+PROCEDURE (this: GDGameLayer) m_hasCollisionMask_0__p_rZ*(): BOOLEAN;
+BEGIN
+        IF (((this.f_rectangleArrayOfArrays # NIL) & (jr_alen(this.f_rectangleArrayOfArrays) > 0)) & (jr_alen(jr_toObjArray(this.f_rectangleArrayOfArrays.a[0])) > 0)) THEN
+            RETURN TRUE
+        ELSE
+            RETURN FALSE
+        END
+    RETURN FALSE
+END m_hasCollisionMask_0__p_rZ;
+(*jparams GDGameLayer__m_setGDObject_1__pO_rV GDObject*)
+PROCEDURE (this: GDGameLayer) m_setGDObject_1__pO_rV*(l_gdObject: Object);
+  VAR
+    l_size: INT32
+    l_index: INT32
+BEGIN
+        this.f_assignment := this.f_assignment + 1
+        this.f_gamepadTester := GDGamepadTester__sget_NONE()
+        this.f_strokeSurface := GDStrokeSurface__sget_EMPTY()
+        IF (this.f_skeleton # GDSkeletalSprite__sget_EMPTY()) THEN
+            this.f_skeleton := GDSkeletalSprite__sget_EMPTY()
+            this.f_worldImage := GDGameLayer__sget_NO_WORLD_IMAGE()
+        END
+        this.f_spriteMask := this
+        this.f_maskSource := FALSE
+        l_size := jr_alen(this.f_initIndexedAnimationInterfaceArrayP)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            GDGameLayer__u_resetFrameTime_1__hO(this, this.f_initIndexedAnimationInterfaceArrayP.a[l_index])
+            jm_setFrame_1__hI__cIndexedAnimation(this.f_initIndexedAnimationInterfaceArrayP.a[l_index], jm_getFrameForAngle_2__hII__cFrameUtil(this.f_frameUtil, jr_i16(0), 1))
+            l_index := l_index + 1
+        END
+        jgetf_angleP__cGDObject(l_gdObject) := jgetf_angleP__cGDObject(this.f_gdObject)
+        jm_setAnimationArray_1__hAO__cGDAnimationBehaviorBase(jm_getAnimationBehavior_0__h__cGDTwodBehavior(this.f_dimensionalBehavior), this.f_initIndexedAnimationInterfaceArrayP)
+        GDGameLayer__u_setIndexedAnimationInterfaceArray_1__hAO(this, this.f_initIndexedAnimationInterfaceArrayP)
+        jm_reset_2__hOO__cGDTwodBehavior(this.f_dimensionalBehavior, this, l_gdObject)
+        this.f_gdObject := l_gdObject
+        this.f_animationPaused := FALSE
+        this.f_projectWidth := FALSE
+        this.f_recolorizer := GDRecolorizer__sget_EMPTY()
+        this.f_mirrored := FALSE
+        this.f_emitters := GDGameLayer__sget_NO_EMITTERS()
+        GDGameLayer__u_initPositionXYZ_3__hIII(this, jgetf_xP__cGDObject(this.f_gdObject), jgetf_yP__cGDObject(this.f_gdObject), jgetf_zOrder__cGDObject(this.f_gdObject))
+        GDGameLayer__u_initPosition_0__h(this)
+        GDGameLayer__u_setDestroyed_1__hZ(this, FALSE)
+END m_setGDObject_1__pO_rV;
+(*jparams GDGameLayer__m_set_1__pO_rV GL*)
+PROCEDURE (this: GDGameLayer) m_set_1__pO_rV*(l_gl: Object);
+  VAR
+    l_size: INT32
+    l_openGLSurfaceChangedInterface: Object
+    l_index: INT32
+BEGIN
+        l_size := jr_alen(this.f_initIndexedAnimationInterfaceArrayP)
+        
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            l_openGLSurfaceChangedInterface := jcast_OpenGLSurfaceChangedInterface(this.f_initIndexedAnimationInterfaceArrayP.a[l_index])
+            jm_set_1__hO__cOpenGLSurfaceChangedInterface(l_openGLSurfaceChangedInterface, l_gl)
+            l_index := l_index + 1
+        END
+END m_set_1__pO_rV;
+PROCEDURE (this: GDGameLayer) m_getVelocityProperties_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_velocityInterface
+    RETURN NIL
+END m_getVelocityProperties_0__p_rO;
+PROCEDURE (this: GDGameLayer) m_setRotation_1__pI_rV*(l_angleAdjustment: INT32);
+BEGIN
+        jm_setRotation_2__hOI__cGDAnimationBehaviorBase(jm_getAnimationBehavior_0__h__cGDTwodBehavior(this.f_dimensionalBehavior), this, l_angleAdjustment)
+END m_setRotation_1__pI_rV;
+PROCEDURE (this: GDGameLayer) m_getInitIndexedAnimationInterfaceArray_0__p_rAO*(): JObjArray;
+BEGIN
+        RETURN this.f_initIndexedAnimationInterfaceArrayP
+    RETURN NIL
+END m_getInitIndexedAnimationInterfaceArray_0__p_rAO;
+PROCEDURE (this: GDGameLayer) m_setIndexedAnimationInterfaceArray_1__pAO_rV*(l_animationInterface: JObjArray);
+BEGIN
+        this.f_indexedAnimationInterfaceArrayP := l_animationInterface
+END m_setIndexedAnimationInterfaceArray_1__pAO_rV;
+PROCEDURE (this: GDGameLayer) m_getIndexedAnimationInterfaceArray_0__p_rAO*(): JObjArray;
+BEGIN
+        RETURN this.f_indexedAnimationInterfaceArrayP
+    RETURN NIL
+END m_getIndexedAnimationInterfaceArray_0__p_rAO;
+PROCEDURE (this: GDGameLayer) m_getIndexedAnimationInterface_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_indexedAnimationInterfaceArrayP.a[jgetf_animation__cGDObject(this.f_gdObject)]
+    RETURN NIL
+END m_getIndexedAnimationInterface_0__p_rO;
+PROCEDURE (this: GDGameLayer) m_getCombatBaseBehavior_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_combatBaseBehaviorP
+    RETURN NIL
+END m_getCombatBaseBehavior_0__p_rO;
+PROCEDURE (this: GDGameLayer) m_damage_2__pII_rV*(l_damage: INT32; l_damageType: INT32);
+BEGIN
+        jm_damage_2__hII__cDamageableBaseBehavior(jm_getDamageableBaseBehavior_0__h__cCombatBaseBehavior(this.f_combatBaseBehaviorP), l_damage, l_damageType)
+END m_damage_2__pII_rV;
+PROCEDURE (this: GDGameLayer) m_getDamage_1__pI_rI*(l_damageType: INT32): INT32;
+BEGIN
+        RETURN jm_getDamage_1__hI__cDamageableBaseBehavior(jm_getDamageableBaseBehavior_0__h__cCombatBaseBehavior(this.f_combatBaseBehaviorP), l_damageType)
+    RETURN 0
+END m_getDamage_1__pI_rI;
+PROCEDURE (this: GDGameLayer) m_isDestroyed_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN jm_isDestroyed_0__h__cDestroyableBaseBehavior(jm_getDestroyableBaseBehavior_0__h__cCombatBaseBehavior(this.f_combatBaseBehaviorP))
+    RETURN FALSE
+END m_isDestroyed_0__p_rZ;
+PROCEDURE (this: GDGameLayer) m_setDestroyed_1__pZ_rV*(l_destroyed: BOOLEAN);
+BEGIN
+        jm_remove_1__hO__cBasicArrayList(this.f_gameLayerList, this)
+        jm_add_1__hO__cBasicArrayList(this.f_gameLayerDestroyedList, this)
+        jm_setDestroyed_1__hZ__cDestroyableBaseBehavior(jm_getDestroyableBaseBehavior_0__h__cCombatBaseBehavior(this.f_combatBaseBehaviorP), l_destroyed)
+END m_setDestroyed_1__pZ_rV;
+PROCEDURE (this: GDGameLayer) m_move_0__p_rV*();
+  VAR
+    l_velocityX: INT64
+    l_velocityY: INT64
+    l_scaleFactorValue: INT32
+    l_x: INT32
+    l_y: INT32
+BEGIN
+        l_velocityX := jm_getUnscaled_0__h__cBasicDecimal(jm_getVelocityXBasicDecimalP_0__h__cVelocityProperties(this.f_velocityInterface))
+        l_velocityY := jm_getUnscaled_0__h__cBasicDecimal(jm_getVelocityYBasicDecimalP_0__h__cVelocityProperties(this.f_velocityInterface))
+        this.f_realX := (this.f_realX + l_velocityX)
+        this.f_realY := (this.f_realY + l_velocityY)
+        l_scaleFactorValue := jgetf_DEFAULT_SCALE_VALUE__cScaleFactorFactory(this.f_scaleFactorFactory)
+        l_x := jr_l2i((jr_ldiv(this.f_realX, l_scaleFactorValue)))
+        l_y := jr_l2i((jr_ldiv(this.f_realY, l_scaleFactorValue)))
+        GDGameLayer__super_setPosition_3__hIII(this, l_x, l_y, this.f_z)
+END m_move_0__p_rV;
+PROCEDURE (this: GDGameLayer) m_isMovingX_0__p_rI*(): INT32;
+BEGIN
+        RETURN (jr_idiv(jm_getScaled_0__h__cBasicDecimal(jm_getVelocityXBasicDecimalP_0__h__cVelocityProperties(this.f_velocityInterface)), this.f_SCALE_FACTOR))
+    RETURN 0
+END m_isMovingX_0__p_rI;
+PROCEDURE (this: GDGameLayer) m_isMovingY_0__p_rI*(): INT32;
+BEGIN
+        RETURN (jr_idiv(jm_getScaled_0__h__cBasicDecimal(jm_getVelocityYBasicDecimalP_0__h__cVelocityProperties(this.f_velocityInterface)), this.f_SCALE_FACTOR))
+    RETURN 0
+END m_isMovingY_0__p_rI;
+PROCEDURE (this: GDGameLayer) m_setPosition_3__pIII_rV*(l_x: INT32; l_y: INT32; l_z: INT32);
+  VAR
+    l_scaleFactorValue: INT32
+BEGIN
+        GDGameLayer__super_setPosition_3__hIII(this, l_x, l_y, l_z)
+        l_scaleFactorValue := jgetf_DEFAULT_SCALE_VALUE__cScaleFactorFactory(ScaleFactorFactory__s_getInstance_0__h())
+        this.f_realX := (l_x * l_scaleFactorValue)
+        this.f_realY := (l_y * l_scaleFactorValue)
+END m_setPosition_3__pIII_rV;
+PROCEDURE (this: GDGameLayer) m_AddForceUsingPolarCoordinates_3__pDDD_rV*(l_angle_j1: LONGREAL; l_length: LONGREAL; l_clearing: LONGREAL);
+BEGIN
+        GDGameLayer__u_AddForceUsingPolarCoordinates_3__hFFF(this, jr_d2f(l_angle_j1), jr_d2f(l_length), jr_d2f(l_clearing))
+END m_AddForceUsingPolarCoordinates_3__pDDD_rV;
+PROCEDURE (this: GDGameLayer) m_AddForceUsingPolarCoordinates_3__pFFF_rV*(l_angle_j2: REAL; l_length_j1: REAL; l_clearing_j1: REAL);
+  VAR
+    l_adjustedAngle: INT32
+BEGIN
+        l_adjustedAngle := jr_i16(jr_d2i(l_angle_j2))
+        WHILE (l_adjustedAngle > 359) DO
+            l_adjustedAngle := jr_i16((l_adjustedAngle - 360))
+        END
+        WHILE (l_adjustedAngle < 0) DO
+            l_adjustedAngle := jr_i16((l_adjustedAngle + 360))
+        END
+        jgetf_forceAngle__cGDObject(this.f_gdObject) := l_adjustedAngle
+        jm_setVelocityi_3__hJII__cVelocityProperties(this.f_velocityInterface, (jr_d2l(l_length_j1) * this.f_SCALE_FACTOR2), l_adjustedAngle, 0)
+        IF (l_clearing_j1 = jr_d2f(jr_d(1.0S0))) THEN
+            IF (this.f_processor = this.f_moveProcessor) THEN
+                this.f_processor := MoveAndUpdateProcessor__new_2__hOO(this, this)
+            END
+        END
+END m_AddForceUsingPolarCoordinates_3__pFFF_rV;
+PROCEDURE (this: GDGameLayer) m_linearVelocityAngle_0__p_rI*(): INT32;
+  VAR
+    l_vx: INT64
+    l_vy: INT64
+BEGIN
+        l_vx := jm_getUnscaled_0__h__cBasicDecimal(jm_getVelocityXBasicDecimalP_0__h__cVelocityProperties(GDGameLayer__u_getVelocityProperties_0__h(this)))
+        l_vy := jm_getUnscaled_0__h__cBasicDecimal(jm_getVelocityYBasicDecimalP_0__h__cVelocityProperties(GDGameLayer__u_getVelocityProperties_0__h(this)))
+        RETURN jr_l2i(Math__s_round_1__hD(Math__s_toDegrees_1__hD(Math__s_atan2_2__hJJ(l_vy, l_vx))))
+    RETURN 0
+END m_linearVelocityAngle_0__p_rI;
+PROCEDURE (this: GDGameLayer) m_StopForce_0__p_rV*();
+BEGIN
+        jm_setVelocityi_3__hIII__cVelocityProperties(this.f_velocityInterface, 0, 0, 0)
+END m_StopForce_0__p_rV;
+PROCEDURE (this: GDGameLayer) m_AddForce_2__pDD_rV*(l_x_j1: LONGREAL; l_y_j1: LONGREAL);
+BEGIN
+        GDGameLayer__u_AddForce_2__hII(this, jr_l2i(Math__s_round_1__hD(l_x_j1)), jr_l2i(Math__s_round_1__hD(l_y_j1)))
+END m_AddForce_2__pDD_rV;
+PROCEDURE (this: GDGameLayer) m_AddForce_2__pII_rV*(l_x: INT32; l_y: INT32);
+BEGIN
+        jm_setint_1__hI__cBasicDecimal(jm_getVelocityXBasicDecimalP_0__h__cVelocityProperties(this.f_velocityInterface), (l_x * this.f_SCALE_FACTOR2))
+        jm_setint_1__hI__cBasicDecimal(jm_getVelocityYBasicDecimalP_0__h__cVelocityProperties(this.f_velocityInterface), (l_y * this.f_SCALE_FACTOR2))
+END m_AddForce_2__pII_rV;
+PROCEDURE (this: GDGameLayer) m_rememberPlacement_0__p_rV*();
+BEGIN
+        this.f_placementX := jgetf_xP__cGDObject(this.f_gdObject)
+        this.f_placementY := jgetf_yP__cGDObject(this.f_gdObject)
+        this.f_hasPlacement := TRUE
+END m_rememberPlacement_0__p_rV;
+PROCEDURE (this: GDGameLayer) m_restorePlacement_0__p_rV*();
+BEGIN
+        IF (this.f_titleMenu # GDTitleMenu__sget_EMPTY()) THEN
+            jm_reset_1__hO__cGDTitleMenu(this.f_titleMenu, this)
+        END
+        IF (this.f_upgradePicker # GDUpgradePicker__sget_EMPTY()) THEN
+            jm_reset_0__h__cGDUpgradePicker(this.f_upgradePicker)
+        END
+        IF (this.f_characterSelector # GDCharacterSelector__sget_EMPTY()) THEN
+            jm_reset_0__h__cGDCharacterSelector(this.f_characterSelector)
+        END
+        IF (this.f_gameOverDialog # GDGameOverDialog__sget_EMPTY()) THEN
+            jm_reset_0__h__cGDGameOverDialog(this.f_gameOverDialog)
+        END
+        IF (this.f_dialogueBox # GDDialogueBox__sget_EMPTY()) THEN
+            jm_reset_0__h__cGDDialogueBox(this.f_dialogueBox)
+        END
+        this.f_transition := GDFlashTransition__sget_NONE()
+        this.f_textEntryActive := FALSE
+        this.f_textEntryValue := jr_str("")
+        IF (this.f_dialog # GDSettingsDialog__sget_EMPTY()) THEN
+            jm_reset_1__hO__cGDSettingsDialog(this.f_dialog, this)
+        END
+        IF (this.f_shop # GDShopDialog__sget_EMPTY()) THEN
+            jm_reset_1__hO__cGDShopDialog(this.f_shop, this)
+        END
+        this.f_floatingLabel := jr_str("")
+        IF this.f_hasPlacement THEN
+            jm_setX_1__hI__cGDObject(this.f_gdObject, this.f_placementX)
+            jm_setY_1__hI__cGDObject(this.f_gdObject, this.f_placementY)
+            GDGameLayer__u_updatePosition_0__h(this)
+        END
+END m_restorePlacement_0__p_rV;
+PROCEDURE (this: GDGameLayer) m_updatePosition_0__p_rV*();
+BEGIN
+        GDGameLayer__u_setPosition_3__hIII(this, jgetf_xP__cGDObject(this.f_gdObject), jgetf_yP__cGDObject(this.f_gdObject), jgetf_zOrder__cGDObject(this.f_gdObject))
+END m_updatePosition_0__p_rV;
+PROCEDURE (this: GDGameLayer) m_updateSize_0__p_rV*();
+BEGIN
+        GDGameLayer__u_setWidth_1__hI(this, jgetf_width__cGDObject(this.f_gdObject))
+        GDGameLayer__u_setHeight_1__hI(this, jgetf_height__cGDObject(this.f_gdObject))
+END m_updateSize_0__p_rV;
+PROCEDURE (this: GDGameLayer) m_process_1__pJ_rV*(l_timeDelta: INT64);
+BEGIN
+        jm_processt_1__hJ__cProcessor(this.f_processor, l_timeDelta)
+END m_process_1__pJ_rV;
+PROCEDURE (this: GDGameLayer) m_updateGDObject_1__pJ_rV*(l_timeDelta: INT64);
+  VAR
+    l_opacity: INT32
+    l_size: INT32
+    l_index: INT32
+BEGIN
+        jm_setX_1__hI__cGDObject(this.f_gdObject, this.f_x)
+        jm_setY_1__hI__cGDObject(this.f_gdObject, this.f_y)
+        GDGameLayer__u_updateRotation_1__hJ(this, l_timeDelta)
+        l_opacity := jr_d2i(jgetf_opacity__cGDObject(this.f_gdObject))
+        IF (l_opacity < 0) THEN
+            l_opacity := 0
+        END
+        l_size := jr_alen(this.f_initIndexedAnimationInterfaceArrayP)
+        l_index := 0
+        WHILE (l_index < l_size) DO
+            jm_setAlpha_1__hI__cIndexedAnimation(this.f_initIndexedAnimationInterfaceArrayP.a[l_index], l_opacity)
+            jm_process_2__hOO__cScalableBaseProcessor(this.f_scalableProcessor, this, this.f_initIndexedAnimationInterfaceArrayP.a[l_index])
+            IF (jgetf_basicColor__cGDObject(this.f_gdObject) # jgetf_NULL_COLOR__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h())) THEN
+                jm_changeBasicColor_1__hO__cIndexedAnimation(this.f_initIndexedAnimationInterfaceArrayP.a[l_index], jgetf_basicColor__cGDObject(this.f_gdObject))
+            END
+            l_index := l_index + 1
+        END
+END m_updateGDObject_1__pJ_rV;
+PROCEDURE (this: GDGameLayer) m_hasAnimationEnded_0__p_rZ*(): BOOLEAN;
+  VAR
+    l_current: Object
+BEGIN
+        l_current := this.f_initIndexedAnimationInterfaceArrayP.a[jgetf_animation__cGDObject(this.f_gdObject)]
+        RETURN GDIndividualAnimationBehavior__s_hasAnimationEnded_1__hO(l_current)
+    RETURN FALSE
+END m_hasAnimationEnded_0__p_rZ;
+(*jparams GDGameLayer__m_resetFrameTime_1__pO_rV IndexedAnimation*)
+PROCEDURE (this: GDGameLayer) m_resetFrameTime_1__pO_rV*(l_animation: Object);
+  VAR
+    l_behavior: Object
+BEGIN
+        IF jisa_IndexedAnimationBehavior(jm_getAnimationBehavior_0__h__cIndexedAnimation(l_animation)) THEN
+            l_behavior := jcast_IndexedAnimationBehavior(jm_getAnimationBehavior_0__h__cIndexedAnimation(l_animation))
+            jgetf_elapsedTime__cIndexedAnimationBehavior(l_behavior) := 0
+        END
+END m_resetFrameTime_1__pO_rV;
+PROCEDURE (this: GDGameLayer) m_pauseAnimation_0__p_rV*();
+BEGIN
+        this.f_pausedFrame := jm_getFrame_0__h__cIndexedAnimation(GDGameLayer__u_getIndexedAnimationInterface_0__h(this))
+        this.f_animationPaused := TRUE
+END m_pauseAnimation_0__p_rV;
+PROCEDURE (this: GDGameLayer) m_changeFrame_1__pI_rV*(l_frame: INT32);
+BEGIN
+        jm_setFrame_1__hI__cIndexedAnimation(GDGameLayer__u_getIndexedAnimationInterface_0__h(this), l_frame)
+        this.f_pausedFrame := l_frame
+END m_changeFrame_1__pI_rV;
+PROCEDURE (this: GDGameLayer) m_advanceSingleFrame_2__pJI_rV*(l_delta: INT64; l_duration: INT32);
+BEGIN
+        IF (this.f_timedAnimation # jgetf_animation__cGDObject(this.f_gdObject)) THEN
+            this.f_timedAnimation := jgetf_animation__cGDObject(this.f_gdObject)
+            this.f_singleFrameElapsed := 0
+        END
+        this.f_singleFrameDuration := l_duration
+        IF (((~this.f_animationPaused) & (l_duration >= 0)) & (this.f_singleFrameElapsed < l_duration)) THEN
+            this.f_singleFrameElapsed := (this.f_singleFrameElapsed + Math__s_round_1__hD((jr_d(l_delta) * Math__s_abs_1__hD(jr_d(jgetf_timeScale__cGDObject(this.f_gdObject))))))
+        END
+END m_advanceSingleFrame_2__pJI_rV;
+PROCEDURE (this: GDGameLayer) m_singleFrameEnded_0__p_rZ*(): BOOLEAN;
+BEGIN
+        IF (this.f_timedAnimation # jgetf_animation__cGDObject(this.f_gdObject)) THEN
+            RETURN FALSE
+        END
+        RETURN ((this.f_singleFrameDuration >= 0) & (this.f_singleFrameElapsed >= this.f_singleFrameDuration))
+    RETURN FALSE
+END m_singleFrameEnded_0__p_rZ;
+PROCEDURE (this: GDGameLayer) m_resetAnimation_0__p_rV*();
+BEGIN
+        this.f_pausedFrame := 0
+        this.f_timedAnimation := (-1)
+        GDGameLayer__u_resetFrameTime_1__hO(this, this.f_initIndexedAnimationInterfaceArrayP.a[jgetf_animation__cGDObject(this.f_gdObject)])
+        jm_resetAnimation_2__hAOI__cResetAnimationBehavior(this.f_resetAnimationBehavior, this.f_indexedAnimationInterfaceArrayP, jgetf_animation__cGDObject(this.f_gdObject))
+END m_resetAnimation_0__p_rV;
+PROCEDURE (this: GDGameLayer) m_animate_1__pJ_rV*(l_timeDelta: INT64);
+  VAR
+    l_current: Object
+    l_clip: Object
+BEGIN
+        jm_reduce_3__hOII__cVelocityBehaviorBase(this.f_velocityBehavior, this.f_velocityInterface, 30, 100)
+        IF (jgetf_video__cGDObject(this.f_gdObject) # GDVideoTimeline__sget_EMPTY()) THEN
+            l_clip := jgetf_video__cGDObject(this.f_gdObject)
+            jm_advance_1__hJ__cGDVideoTimeline(l_clip, l_timeDelta)
+            jgetf_animation__cGDObject(this.f_gdObject) := jm_strip_0__h__cGDVideoTimeline(l_clip)
+            GDGameLayer__u_changeFrame_1__hI(this, jm_offset_0__h__cGDVideoTimeline(l_clip))
+        ELSIF this.f_animationPaused THEN
+            l_current := GDGameLayer__u_getIndexedAnimationInterface_0__h(this)
+            IF (((jm_getFrame_0__h__cIndexedAnimation(l_current) # this.f_pausedFrame) & (this.f_pausedFrame >= 0)) & (this.f_pausedFrame < jm_getSize_0__h__cIndexedAnimation(l_current))) THEN
+                jm_setFrame_1__hI__cIndexedAnimation(l_current, this.f_pausedFrame)
+            END
+        ELSE
+            jm_animate_3__hOAOJ__cGDAnimationBehaviorBase(jm_getAnimationBehavior_0__h__cGDTwodBehavior(this.f_dimensionalBehavior), this.f_gdObject, this.f_initIndexedAnimationInterfaceArrayP, l_timeDelta)
+        END
+        jm_nextFrame_0__h__cAnimation(this.f_primitiveDrawing)
+END m_animate_1__pJ_rV;
+PROCEDURE (this: GDGameLayer) m_updateRotation_1__pJ_rV*(l_timeDelta: INT64);
+BEGIN
+        jm_updateRotation_2__hOJ__cGDTwodBehavior(this.f_dimensionalBehavior, this, l_timeDelta)
+END m_updateRotation_1__pJ_rV;
+PROCEDURE (this: GDGameLayer) m_setScaleWidth_1__pF_rV*(l_value_j1: REAL);
+BEGIN
+        jgetf_scaleX__cGDObject(this.f_gdObject) := l_value_j1
+        this.f_projectWidth := (jm_supportsWidthScale_0__h__cGDCameraProjection(GDCameraProjection__s_getInstance_0__h()) & (this.f_scalableProcessor = ScalableBaseProcessor__s_getInstance_0__h()))
+        IF (~this.f_projectWidth) THEN
+            GDGameLayer__u_setScalable_0__h(this)
+            GDGameLayer__u_updateGDObject_1__hI(this, 0)
+        END
+        GDGameLayer__u_updateSize_0__h(this)
+END m_setScaleWidth_1__pF_rV;
+PROCEDURE (this: GDGameLayer) m_setScalable_0__p_rV*();
+  VAR
+    l_size: INT32
+    l_index: INT32
+BEGIN
+        this.f_projectWidth := FALSE
+        IF (this.f_scalableProcessor = ScalableBaseProcessor__s_getInstance_0__h()) THEN
+            l_size := jr_alen(this.f_initIndexedAnimationInterfaceArrayP)
+            l_index := 0
+            WHILE (l_index < l_size) DO
+                jm_setMaxScale_2__hFF__cIndexedAnimation(this.f_initIndexedAnimationInterfaceArrayP.a[l_index], 5.0S0, 5.0S0)
+                l_index := l_index + 1
+            END
+        END
+        this.f_scalableProcessor := ScalableProcessor__s_getInstance_0__h()
+END m_setScalable_0__p_rV;
+(*jparams GDGameLayer__m_isDestination_1__pO_rZ GDGameLayer*)
+PROCEDURE (this: GDGameLayer) m_isDestination_1__pO_rZ*(l_gdGameLayer: Object): BOOLEAN;
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+    RETURN FALSE
+END m_isDestination_1__pO_rZ;
+PROCEDURE (this: GDGameLayer) m_AnimationFrameCount_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_getSize_0__h__cIndexedAnimation(GDGameLayer__u_getIndexedAnimationInterface_0__h(this))
+    RETURN 0
+END m_AnimationFrameCount_0__p_rI;
+(*jparams GDGameLayer__m_paint_1__pO_rV Graphics*)
+PROCEDURE (this: GDGameLayer) m_paint_1__pO_rV*(l_graphics: Object);
+BEGIN
+        GDGameLayer__u_paintView_4__hOIIZ(this, l_graphics, this.f_viewOriginX, this.f_viewOriginY, FALSE)
+END m_paint_1__pO_rV;
+(*jparams GDGameLayer__m_paintView_4__pOIIZ_rV Graphics,_,_,_*)
+PROCEDURE (this: GDGameLayer) m_paintView_4__pOIIZ_rV*(l_graphics: Object; l_originX_j1: INT32; l_originY_j1: INT32; l_captured: BOOLEAN);
+  VAR
+    l_source: Object
+    l_mask: Object
+    l_width_j1: INT32
+    l_height_j1: INT32
+    l_x: INT32
+    l_y: INT32
+    l_clipX: INT32
+    l_clipY: INT32
+    l_clipWidth: INT32
+    l_clipHeight: INT32
+    l_projection: Object
+    l_saved: INT32
+    jres_N132105: JAny
+    jexc_N132105: Object
+    jtbrk_N132105: BOOLEAN
+    jtcont_N132105: BOOLEAN
+  PROCEDURE jif_N131523(): INT32;
+  BEGIN
+    IF l_captured THEN RETURN l_originX_j1 ELSE RETURN jgetf_viewOriginX__cGDGameLayer(l_source) END
+  END jif_N131523;
+  PROCEDURE jif_N131675(): INT32;
+  BEGIN
+    IF l_captured THEN RETURN l_originY_j1 ELSE RETURN jgetf_viewOriginY__cGDGameLayer(l_source) END
+  END jif_N131675;
+  PROCEDURE jtry_N132105();
+  BEGIN
+            GDGameLayer__u_paintContents_4__hOIIZ(this, l_graphics, l_originX_j1, l_originY_j1, l_captured)
+  END jtry_N132105;
+BEGIN
+        IF this.f_maskSource THEN
+            RETURN
+        END
+        l_source := this.f_spriteMask
+        IF (((l_source = this) OR (~jgetf_maskSource__cGDGameLayer(l_source))) OR (jgetf_assignment__cGDGameLayer(l_source) # this.f_maskAssignment)) THEN
+            GDGameLayer__u_paintContents_4__hOIIZ(this, l_graphics, l_originX_j1, l_originY_j1, l_captured)
+            RETURN
+        END
+        l_mask := jgetf_gdObject__cGDGameLayer(l_source)
+        l_width_j1 := Math__s_round_1__hF((jr_d2f(jr_d(jgetf_width__cGDObject(l_mask))) * Math__s_abs_1__hF(jgetf_scaleX__cGDObject(l_mask))))
+        l_height_j1 := Math__s_round_1__hF((jr_d2f(jr_d(jgetf_height__cGDObject(l_mask))) * Math__s_abs_1__hF(jgetf_scaleY__cGDObject(l_mask))))
+        IF ((l_width_j1 <= 0) OR (l_height_j1 <= 0)) THEN
+            RETURN
+        END
+        l_x := ((jm_getXP_0__h__cGDGameLayer(l_source) - (jif_N131523())) - jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_width_j1)) * jgetf_maskAnchorX__cGDObject(l_mask)))))
+        l_y := ((jm_getYP_0__h__cGDGameLayer(l_source) - (jif_N131675())) - jr_l2i(Math__s_round_1__hD((jr_d(jr_d(l_height_j1)) * jgetf_maskAnchorY__cGDObject(l_mask)))))
+        l_clipX := jm_getClipX_0__h__cGraphics(l_graphics)
+        l_clipY := jm_getClipY_0__h__cGraphics(l_graphics)
+        l_clipWidth := jm_getClipWidth_0__h__cGraphics(l_graphics)
+        l_clipHeight := jm_getClipHeight_0__h__cGraphics(l_graphics)
+        l_projection := GDCameraProjection__s_getInstance_0__h()
+        l_saved := jm_clipViewport_5__hOIIII__cGDCameraProjection(l_projection, l_graphics, l_x, l_y, l_width_j1, l_height_j1)
+        jtbrk_N132105 := FALSE; jtcont_N132105 := FALSE; jres_N132105 := NIL
+        PCALL(jres_N132105, jtry_N132105)
+        IF jres_N132105 # NIL THEN
+            jexc_N132105 := jr_excObj(jres_N132105)
+            IF TRUE THEN
+            jm_restoreViewport_6__hOIIIII__cGDCameraProjection(l_projection, l_graphics, l_saved, l_clipX, l_clipY, l_clipWidth, l_clipHeight)
+                RAISE(jres_N132105)
+            END
+        END
+            jm_restoreViewport_6__hOIIIII__cGDCameraProjection(l_projection, l_graphics, l_saved, l_clipX, l_clipY, l_clipWidth, l_clipHeight)
+END m_paintView_4__pOIIZ_rV;
+(*jparams GDGameLayer__m_paintContents_4__pOIIZ_rV Graphics,_,_,_*)
+PROCEDURE (this: GDGameLayer) m_paintContents_4__pOIIZ_rV*(l_graphics: Object; l_originX_j1: INT32; l_originY_j1: INT32; l_captured: BOOLEAN);
+  VAR
+    l_viewPosition_j1: Object
+    l_x: INT32
+    l_y: INT32
+    l_zoom: LONGREAL
+    l_projection: Object
+    l_widthScale: REAL
+    l_spriteGraphics: Object
+    l_palette: Object
+    l_fade: BOOLEAN
+    l_previousAlpha: REAL
+    l_width_j1: INT32
+    l_height_j1: INT32
+    l_left: INT32
+    l_top: INT32
+    l_clipWidth: INT32
+    l_clipHeight: INT32
+    l_saved: INT32
+    l_transformed: BOOLEAN
+    l_text: Object
+    l_textX: INT32
+    l_textY: INT32
+    l_image_j1: Object
+    l_rgb: INT32
+    l_opacity: INT32
+    l_sx_j1: REAL
+    l_sy_j1: REAL
+    l_e: Object
+    jres_N132626: JAny
+    jexc_N132626: Object
+    jtbrk_N132626: BOOLEAN
+    jtcont_N132626: BOOLEAN
+    jres_N134098: JAny
+    jexc_N134098: Object
+    jtbrk_N134098: BOOLEAN
+    jtcont_N134098: BOOLEAN
+    jres_N136674: JAny
+    jexc_N136674: Object
+    jtbrk_N136674: BOOLEAN
+    jtcont_N136674: BOOLEAN
+    jret: BOOLEAN
+  PROCEDURE jif_N133094(): LONGREAL;
+  BEGIN
+    IF l_captured THEN RETURN 1.0D0 ELSE RETURN this.f_viewZoom END
+  END jif_N133094;
+  PROCEDURE jif_N133205(): REAL;
+  BEGIN
+    IF this.f_projectWidth THEN RETURN Math__s_abs_1__hF(jgetf_scaleX__cGDObject(this.f_gdObject)) ELSE RETURN 1.0S0 END
+  END jif_N133205;
+  PROCEDURE jif_N133323(): Object;
+  BEGIN
+    IF (l_widthScale = 1.0S0) THEN RETURN l_graphics ELSE RETURN jm_scaleWidth_3__hOFI__cGDCameraProjection(l_projection, l_graphics, l_widthScale, l_x) END
+  END jif_N133323;
+  PROCEDURE jif_N133855(): BOOLEAN;
+  BEGIN
+    IF (l_palette = GDRecolorizer__sget_EMPTY()) THEN RETURN (jr_alen(this.f_worldImage) = 0) ELSE RETURN (this.f_tiledImage OR (jr_alen(this.f_panelMargins) > 0)) END
+  END jif_N133855;
+  PROCEDURE jif_N133992(): REAL;
+  BEGIN
+    IF l_fade THEN RETURN jm_beginOpacity_2__hOF__cGDCameraProjection(l_projection, l_graphics, Math__s_max_2__hFF(0.0S0, (jgetf_opacity__cGDObject(this.f_gdObject) / 255.0S0))) ELSE RETURN 1.0S0 END
+  END jif_N133992;
+  PROCEDURE jif_N136951(): INT32;
+  BEGIN
+    IF l_transformed THEN RETURN 0 ELSE RETURN l_x END
+  END jif_N136951;
+  PROCEDURE jif_N136975(): INT32;
+  BEGIN
+    IF l_transformed THEN RETURN 0 ELSE RETURN l_y END
+  END jif_N136975;
+  PROCEDURE jif_N137394(): Object;
+  BEGIN
+    IF (l_palette = GDRecolorizer__sget_EMPTY()) THEN RETURN this.f_worldImage.a[0] ELSE RETURN jm_frame_2__hII__cGDRecolorizer(l_palette, jgetf_animation__cGDObject(this.f_gdObject), jm_getFrame_0__h__cIndexedAnimation(GDGameLayer__u_getIndexedAnimationInterface_0__h(this))) END
+  END jif_N137394;
+  PROCEDURE jif_N137601(): INT32;
+  BEGIN
+    IF (jgetf_basicColor__cGDObject(this.f_gdObject) = jgetf_NULL_COLOR__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h())) THEN RETURN 16777215 ELSE RETURN BITAND(jm_intValue_0__h__cBasicColor(jgetf_basicColor__cGDObject(this.f_gdObject)), 16777215) END
+  END jif_N137601;
+  PROCEDURE jtry_N132626();
+  BEGIN
+            GDGameLayer__super_paintFirst_1__hO(this, l_graphics)
+            l_viewPosition_j1 := GDGameLayer__u_getViewPosition_0__h(this)
+            l_x := (jm_getX_0__h__cViewPositionBase(l_viewPosition_j1) - l_originX_j1)
+            l_y := (jm_getY_0__h__cViewPositionBase(l_viewPosition_j1) - l_originY_j1)
+            IF (this.f_strokeSurface # GDStrokeSurface__sget_EMPTY()) THEN
+                jm_paint_3__hOII__cGDStrokeSurface(this.f_strokeSurface, l_graphics, l_x, l_y)
+                jret := TRUE; RETURN
+            END
+            IF (((~l_captured) & (this.f_renderView # GDRenderView__sget_EMPTY())) & jm_paint_5__hOIIII__cGDRenderView(this.f_renderView, l_graphics, l_x, l_y, jgetf_width__cGDObject(this.f_gdObject), jgetf_height__cGDObject(this.f_gdObject))) THEN
+                jret := TRUE; RETURN
+            END
+            l_zoom := jif_N133094()
+            l_projection := GDCameraProjection__s_getInstance_0__h()
+            l_widthScale := jif_N133205()
+            IF (l_widthScale = jr_d2f(jr_d(0.0S0))) THEN
+                jret := TRUE; RETURN
+            END
+            l_spriteGraphics := jif_N133323()
+            IF this.f_mirrored THEN
+                jm_reflect_4__hODII__cGDCameraProjection(l_projection, l_graphics, l_zoom, l_y, jgetf_height__cGDObject(this.f_gdObject))
+            ELSIF (l_zoom # 1.0D0) THEN
+                jm_transform_2__hOD__cGDCameraProjection(l_projection, l_graphics, l_zoom)
+            END
+            IF (this.f_sliderAngle # 0) THEN
+                jm_rotateSlider_5__hODIII__cGDCameraProjection(l_projection, l_graphics, l_zoom, this.f_sliderAngle, (l_x + jr_idiv(((GDGameLayer__u_getX2_0__h(this) - GDGameLayer__u_getXP_0__h(this))), 2)), (l_y + jr_idiv(((GDGameLayer__u_getY2_0__h(this) - GDGameLayer__u_getYP_0__h(this))), 2)))
+            END
+            l_palette := this.f_recolorizer
+            l_fade := ((jgetf_opacity__cGDObject(this.f_gdObject) < jr_d2f(jr_d(255))) & (jif_N133855()))
+            l_previousAlpha := jif_N133992()
+            jtbrk_N134098 := FALSE; jtcont_N134098 := FALSE; jres_N134098 := NIL
+            PCALL(jres_N134098, jtry_N134098)
+            IF jres_N134098 # NIL THEN
+                jexc_N134098 := jr_excObj(jres_N134098)
+            IF TRUE THEN
+                IF l_fade THEN
+                    jm_endOpacity_2__hOF__cGDCameraProjection(l_projection, l_graphics, l_previousAlpha)
+                END
+                IF (((this.f_sliderAngle # 0) OR this.f_mirrored) OR (l_zoom # 1.0D0)) THEN
+                    jm_transform_2__hOD__cGDCameraProjection(l_projection, l_graphics, 1.0D0)
+                END
+                    RAISE(jres_N134098)
+                END
+            END
+                IF l_fade THEN
+                    jm_endOpacity_2__hOF__cGDCameraProjection(l_projection, l_graphics, l_previousAlpha)
+                END
+                IF (((this.f_sliderAngle # 0) OR this.f_mirrored) OR (l_zoom # 1.0D0)) THEN
+                    jm_transform_2__hOD__cGDCameraProjection(l_projection, l_graphics, 1.0D0)
+                END
+            IF jret THEN RETURN END
+            IF (this.f_titleMenu # GDTitleMenu__sget_EMPTY()) THEN
+                jm_paint_3__hOII__cGDTitleMenu(this.f_titleMenu, l_graphics, l_x, l_y)
+            END
+            IF (this.f_dialog # GDSettingsDialog__sget_EMPTY()) THEN
+                jm_paint_3__hOII__cGDSettingsDialog(this.f_dialog, l_graphics, l_x, l_y)
+            END
+            IF (this.f_shop # GDShopDialog__sget_EMPTY()) THEN
+                jm_paint_3__hOII__cGDShopDialog(this.f_shop, l_graphics, l_x, l_y)
+            END
+            IF (~jm_isEmpty_0__h__cString(this.f_floatingLabel)) THEN
+                GDShopDialog__s_paintNotice_4__hOIIT(l_graphics, l_x, l_y, this.f_floatingLabel)
+            END
+            IF (this.f_selector # GDLevelSelector__sget_NONE()) THEN
+                jm_paint_3__hOII__cGDLevelSelector(this.f_selector, l_graphics, l_x, l_y)
+            END
+            IF (this.f_minimap # GDMinimap__sget_NONE()) THEN
+                jm_paint_3__hOII__cGDMinimap(this.f_minimap, l_graphics, l_x, l_y)
+            END
+            IF ((((~l_captured) & (~AndroidUtil__s_isAndroid_0__h())) & (this.f_bitmapText = GDBitmapText__sget_EMPTY())) & (jr_alen(this.f_worldImage) = 0)) THEN
+                GDGameLayer__u_paintDebug_1__hO(this, l_graphics)
+            END
+  END jtry_N132626;
+  PROCEDURE jtry_N134098();
+  BEGIN
+                IF (this.f_field # GDMarchingField__sget_EMPTY()) THEN
+                    jm_paintFill_1__hO__cGDMarchingField(this.f_field, l_graphics)
+                END
+                IF ((this.f_fieldMask # GDMarchingField__sget_EMPTY()) & (jr_alen(this.f_worldImage) > 0)) THEN
+                    jm_paint_4__hOOII__cGDMarchingField(this.f_fieldMask, l_spriteGraphics, this.f_worldImage.a[0], l_x, l_y)
+                    jret := TRUE; RETURN
+                END
+                IF (jr_alen(this.f_emitters) # 0) THEN
+                    jm_paint_3__hOII__cGDParticleEmitter(this.f_emitters.a[0], l_graphics, l_x, l_y)
+                    jret := TRUE; RETURN
+                END
+                IF (this.f_pathOverlay # GDPathMotion__sget_EMPTY()) THEN
+                    jm_paint_4__hOOII__cGDPathMotion(this.f_pathOverlay, this, l_graphics, l_x, l_y)
+                END
+                IF (this.f_viewControl # GDViewControl__sget_EMPTY()) THEN
+                    jm_paint_3__hOII__cGDViewControl(this.f_viewControl, l_graphics, l_x, l_y)
+                    jret := TRUE; RETURN
+                END
+                IF (this.f_dialogueBox # GDDialogueBox__sget_EMPTY()) THEN
+                    jm_paint_5__hOIIII__cGDDialogueBox(this.f_dialogueBox, l_graphics, l_x, l_y, jgetf_width__cGDObject(this.f_gdObject), jgetf_height__cGDObject(this.f_gdObject))
+                    jret := TRUE; RETURN
+                END
+                IF (this.f_gameOverDialog # GDGameOverDialog__sget_EMPTY()) THEN
+                    jm_paint_5__hOIIII__cGDGameOverDialog(this.f_gameOverDialog, l_graphics, l_x, l_y, jgetf_width__cGDObject(this.f_gdObject), jgetf_height__cGDObject(this.f_gdObject))
+                    jret := TRUE; RETURN
+                END
+                IF (this.f_questPanel # Panel__sget_EMPTY()) THEN
+                    jm_paint_3__hOII__cPanel(this.f_questPanel, l_graphics, l_x, l_y)
+                    jret := TRUE; RETURN
+                END
+                IF (this.f_characterSelector # GDCharacterSelector__sget_EMPTY()) THEN
+                    jm_paint_3__hOII__cGDCharacterSelector(this.f_characterSelector, l_graphics, l_x, l_y)
+                    jret := TRUE; RETURN
+                END
+                IF (this.f_weaponHud # GDWeaponHud__sget_EMPTY()) THEN
+                    jm_paint_4__hOIIJ__cGDWeaponHud(this.f_weaponHud, l_graphics, l_x, l_y, System__s_currentTimeMillis_0__h())
+                    jret := TRUE; RETURN
+                END
+                IF (jr_alen(this.f_gamepadTester) > 0) THEN
+                    jm_paint_4__hOOII__cGDGamepadTester(this.f_gamepadTester.a[0], l_graphics, this, l_x, l_y)
+                    jret := TRUE; RETURN
+                END
+                IF (this.f_upgradePicker # GDUpgradePicker__sget_EMPTY()) THEN
+                    jm_paint_5__hOIIII__cGDUpgradePicker(this.f_upgradePicker, l_graphics, l_x, l_y, jgetf_width__cGDObject(this.f_gdObject), jgetf_height__cGDObject(this.f_gdObject))
+                    jret := TRUE; RETURN
+                END
+                IF (this.f_abilities # GDAbilityBar__sget_EMPTY()) THEN
+                    jm_paint_3__hOII__cGDAbilityBar(this.f_abilities, l_graphics, l_x, l_y)
+                    jret := TRUE; RETURN
+                END
+                IF ((this.f_buttonEffect # GDButtonEffect__sget_EMPTY()) & jm_paint_3__hOII__cGDButtonEffect(this.f_buttonEffect, l_graphics, l_x, l_y)) THEN
+                    jret := TRUE; RETURN
+                END
+                IF (this.f_scrollView # GDScrollView__sget_EMPTY()) THEN
+                    jm_paint_3__hOII__cGDScrollView(this.f_scrollView, l_graphics, l_x, l_y)
+                    jret := TRUE; RETURN
+                END
+                IF ((this.f_styledText # GDRichText__sget_NONE()) & jm_paint_4__hOOII__cGDRichText(this.f_styledText, l_graphics, this, l_x, l_y)) THEN
+                    jm_paintXY_3__hOII__cAnimation(this.f_primitiveDrawing, l_graphics, l_x, l_y)
+                ELSIF ((jr_alen(this.f_worldImage) > 0) OR (l_palette # GDRecolorizer__sget_EMPTY())) THEN
+                    l_image_j1 := jif_N137394()
+                    IF this.f_pathFrame THEN
+                        l_sx_j1 := Math__s_abs_1__hF(jgetf_scaleX__cGDObject(this.f_gdObject))
+                        l_sy_j1 := Math__s_abs_1__hF(jgetf_scaleY__cGDObject(this.f_gdObject))
+                        jm_draw_6__hOIIIUU__cGDWorldImage(l_image_j1, l_graphics, (l_x - jr_l2i(Math__s_round_1__hD((this.f_pathOriginX * jr_d(l_sx_j1))))), (l_y - jr_l2i(Math__s_round_1__hD((this.f_pathOriginY * jr_d(l_sy_j1))))), jm_Angle_0__h__cGDObject(this.f_gdObject), Math__s_round_1__hF((jr_d2f(jr_d(jgetf_width__cGDObject(this.f_gdObject))) * l_sx_j1)), Math__s_round_1__hF((jr_d2f(jr_d(jgetf_height__cGDObject(this.f_gdObject))) * l_sy_j1)))
+                    ELSIF (jr_alen(this.f_panelMargins) > 0) THEN
+                        jm_panel_7__hOIIIIAIZ__cGDWorldImage(l_image_j1, l_graphics, l_x, l_y, jgetf_width__cGDObject(this.f_gdObject), jgetf_height__cGDObject(this.f_gdObject), this.f_panelMargins, this.f_panelTiled)
+                    ELSIF this.f_tiledImage THEN
+                        jm_tile_8__hOIIIIIII__cGDWorldImage(l_image_j1, l_graphics, l_x, l_y, jgetf_width__cGDObject(this.f_gdObject), jgetf_height__cGDObject(this.f_gdObject), jr_d2i(Math__s_floor_1__hD(this.f_textureOffsetX)), jr_d2i(Math__s_floor_1__hD(this.f_textureOffsetY)), jr_d2i(jgetf_opacity__cGDObject(this.f_gdObject)))
+                    ELSE
+                        l_rgb := jif_N137601()
+                        l_opacity := Math__s_max_2__hII(0, Math__s_min_2__hII(255, jr_d2i(jgetf_opacity__cGDObject(this.f_gdObject))))
+                        IF ((((((((this.f_worldImage = jgetf_sharedFrame__cGDObject(this.f_gdObject)) & (jr_alen(this.f_worldImage) > 0)) & (l_palette = GDRecolorizer__sget_EMPTY())) & (l_rgb = 16777215)) & (l_opacity = 255)) & (jm_Angle_0__h__cGDObject(this.f_gdObject) = 0)) & (jgetf_width__cGDObject(this.f_gdObject) = jm_getWidth_0__h__cImage(jm_getSource_0__h__cGDWorldImage(l_image_j1)))) & (jgetf_height__cGDObject(this.f_gdObject) = jm_getHeight_0__h__cImage(jm_getSource_0__h__cGDWorldImage(l_image_j1)))) THEN
+                            jm_drawImage_4__hOIII__cGraphics(l_graphics, jm_getSource_0__h__cGDWorldImage(l_image_j1), l_x, l_y, BITOR(Graphics__sget_LEFT(), Graphics__sget_TOP()))
+                        ELSE
+                            jm_draw_7__hOIIIIII__cGDWorldImage(l_image_j1, l_graphics, (l_x - jm_offsetX_1__hI__cGDSkeletalSprite(this.f_skeleton, jgetf_width__cGDObject(this.f_gdObject))), (l_y - jm_offsetY_1__hI__cGDSkeletalSprite(this.f_skeleton, jgetf_height__cGDObject(this.f_gdObject))), jm_Angle_0__h__cGDObject(this.f_gdObject), jgetf_width__cGDObject(this.f_gdObject), jgetf_height__cGDObject(this.f_gdObject), BITOR(jr_ishl(l_opacity, 24), l_rgb))
+                        END
+                    END
+                ELSIF (this.f_bitmapText = GDBitmapText__sget_EMPTY()) THEN
+                    IF this.f_centeredTextBox THEN
+                        l_text := jcast_TextInterface(this.f_initIndexedAnimationInterfaceArrayP.a[0])
+                        l_textX := (l_x + jr_idiv(((jgetf_width__cGDObject(this.f_gdObject) - jm_getWidth_0__h__cTextInterface(l_text))), 2))
+                        l_textY := (l_y - jr_idiv(jm_getFontHeight_0__h__cTextInterface(l_text), 2))
+                        jm_paintXY_3__hOII__cIndexedAnimation(this.f_indexedAnimationInterfaceArrayP.a[jgetf_animation__cGDObject(this.f_gdObject)], l_spriteGraphics, l_textX, l_textY)
+                    ELSIF (this.f_spriteRasterWidth > 0) THEN
+                        l_width_j1 := jgetf_width__cGDObject(this.f_gdObject)
+                        l_height_j1 := jgetf_height__cGDObject(this.f_gdObject)
+                        l_left := jm_getClipX_0__h__cGraphics(l_spriteGraphics)
+                        l_top := jm_getClipY_0__h__cGraphics(l_spriteGraphics)
+                        l_clipWidth := jm_getClipWidth_0__h__cGraphics(l_spriteGraphics)
+                        l_clipHeight := jm_getClipHeight_0__h__cGraphics(l_spriteGraphics)
+                        l_saved := jm_clipViewport_5__hOIIII__cGDCameraProjection(l_projection, l_spriteGraphics, l_x, l_y, l_width_j1, l_height_j1)
+                        jtbrk_N136674 := FALSE; jtcont_N136674 := FALSE; jres_N136674 := NIL
+                        PCALL(jres_N136674, jtry_N136674)
+                        IF jres_N136674 # NIL THEN
+                            jexc_N136674 := jr_excObj(jres_N136674)
+            IF TRUE THEN
+                            jm_restoreViewport_6__hOIIIII__cGDCameraProjection(l_projection, l_spriteGraphics, l_saved, l_left, l_top, l_clipWidth, l_clipHeight)
+                                RAISE(jres_N136674)
+                            END
+                        END
+                            jm_restoreViewport_6__hOIIIII__cGDCameraProjection(l_projection, l_spriteGraphics, l_saved, l_left, l_top, l_clipWidth, l_clipHeight)
+                    ELSE
+                        jm_paintXY_3__hOII__cIndexedAnimation(this.f_indexedAnimationInterfaceArrayP.a[jgetf_animation__cGDObject(this.f_gdObject)], l_spriteGraphics, l_x, l_y)
+                    END
+                    jm_paintXY_3__hOII__cAnimation(this.f_primitiveDrawing, l_graphics, l_x, l_y)
+                ELSIF (jgetf_opacity__cGDObject(this.f_gdObject) > jr_d2f(jr_d(0))) THEN
+                    jm_paint_3__hOII__cGDBitmapText(this.f_bitmapText, l_graphics, l_x, l_y)
+                END
+  END jtry_N134098;
+  PROCEDURE jtry_N136674();
+  BEGIN
+                            l_transformed := jm_viewport_5__hOIIFF__cGDCameraProjection(l_projection, l_spriteGraphics, l_x, l_y, (jr_d2f(l_width_j1) / jr_d2f(jr_d(jr_d2f(this.f_spriteRasterWidth)))), (jr_d2f(l_height_j1) / jr_d2f(jr_d(jr_d2f(this.f_spriteRasterHeight)))))
+                            jm_paintXY_3__hOII__cIndexedAnimation(this.f_indexedAnimationInterfaceArrayP.a[jgetf_animation__cGDObject(this.f_gdObject)], l_spriteGraphics, jif_N136951(), jif_N136975())
+  END jtry_N136674;
+BEGIN
+        IF (~this.f_sceneLayerVisible) THEN
+            RETURN
+        END
+        IF (jr_alen(this.f_transition) # 0) THEN
+            jm_paint_1__hO__cGDFlashTransition(this.f_transition.a[0], l_graphics)
+            RETURN
+        END
+        IF (this.f_lightMap # GDLightMap__sget_NONE()) THEN
+            jm_paint_1__hO__cGDLightMap(this.f_lightMap, l_graphics)
+            RETURN
+        END
+        IF (this.f_chatBubble # GDChatBubble__sget_NONE()) THEN
+            jm_paint_2__hOO__cGDChatBubble(this.f_chatBubble, l_graphics, this)
+            RETURN
+        END
+        jtbrk_N132626 := FALSE; jtcont_N132626 := FALSE; jres_N132626 := NIL
+        PCALL(jres_N132626, jtry_N132626)
+        IF jres_N132626 # NIL THEN
+            jexc_N132626 := jr_excObj(jres_N132626)
+            IF jisa_Exception(jexc_N132626) THEN
+                l_e := jexc_N132626
+            jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jgetf_EXCEPTION__cCommonStrings(this.f_commonStrings), this, jr_str("paint"), l_e)
+            ELSE
+                RAISE(jres_N132626)
+            END
+        END
+        IF jret THEN RETURN END
+END m_paintContents_4__pOIIZ_rV;
+(*jparams GDGameLayer__m_paintThreed_1__pO_rV Graphics*)
+PROCEDURE (this: GDGameLayer) m_paintThreed_1__pO_rV*(l_graphics: Object);
+  VAR
+    l_viewPosition_j1: Object
+    l_x: INT32
+    l_y: INT32
+    l_z: INT32
+    l_e: Object
+    jres_N140182: JAny
+    jexc_N140182: Object
+    jtbrk_N140182: BOOLEAN
+    jtcont_N140182: BOOLEAN
+  PROCEDURE jtry_N140182();
+  BEGIN
+            l_viewPosition_j1 := GDGameLayer__u_getViewPosition_0__h(this)
+            l_x := (jm_getX_0__h__cViewPositionBase(l_viewPosition_j1) - this.f_viewOriginX)
+            l_y := (jm_getY_0__h__cViewPositionBase(l_viewPosition_j1) - this.f_viewOriginY)
+            l_z := jm_getZ_0__h__cViewPositionBase(l_viewPosition_j1)
+            jm_paintThreedXYZ_4__hOIII__cIndexedAnimation(this.f_indexedAnimationInterfaceArrayP.a[jgetf_animation__cGDObject(this.f_gdObject)], l_graphics, l_x, l_y, l_z)
+            jm_paintThreedXYZ_4__hOIII__cAnimation(this.f_primitiveDrawing, l_graphics, l_x, l_y, l_z)
+  END jtry_N140182;
+BEGIN
+        IF (~this.f_sceneLayerVisible) THEN
+            RETURN
+        END
+        jtbrk_N140182 := FALSE; jtcont_N140182 := FALSE; jres_N140182 := NIL
+        PCALL(jres_N140182, jtry_N140182)
+        IF jres_N140182 # NIL THEN
+            jexc_N140182 := jr_excObj(jres_N140182)
+            IF jisa_Exception(jexc_N140182) THEN
+                l_e := jexc_N140182
+            jm_put_4__hTOTU__cLogUtil(this.f_logUtil, jgetf_EXCEPTION__cCommonStrings(this.f_commonStrings), this, jr_str("paintThreed"), l_e)
+            ELSE
+                RAISE(jres_N140182)
+            END
+        END
+END m_paintThreed_1__pO_rV;
+(*jparams GDGameLayer__m_paintPoints_1__pO_rV Graphics*)
+PROCEDURE (this: GDGameLayer) m_paintPoints_1__pO_rV*(l_graphics: Object);
+BEGIN
+END m_paintPoints_1__pO_rV;
+(*jparams GDGameLayer__m_paintAngle_2__pIO_rV _,Graphics*)
+PROCEDURE (this: GDGameLayer) m_paintAngle_2__pIO_rV*(l_angle_j3: INT32; l_graphics: Object);
+  VAR
+    l_adjustedAngle_j1: INT32
+BEGIN
+        l_adjustedAngle_j1 := l_angle_j3
+END m_paintAngle_2__pIO_rV;
+(*jparams GDGameLayer__m_paintDebug_1__pO_rV Graphics*)
+PROCEDURE (this: GDGameLayer) m_paintDebug_1__pO_rV*(l_graphics: Object);
+BEGIN
+        IF (~this.f_sceneLayerVisible) THEN
+            RETURN
+        END
+        GDGameLayer__super_paintDebug_1__hO(this, l_graphics)
+        jm_paint_2__hOO__cCollidableBaseBehavior(GDGameLayer__u_getCollidableInferface_0__h(this), this, l_graphics)
+END m_paintDebug_1__pO_rV;
+(*jparams GDGameLayer__m_setBasicColor_1__pO_rV BasicColor*)
+PROCEDURE (this: GDGameLayer) m_setBasicColor_1__pO_rV*(l_basicColor: Object);
+BEGIN
+        jm_setBasicColorP_1__hO__cIndexedAnimation(this.f_initIndexedAnimationInterfaceArrayP.a[0], l_basicColor)
+END m_setBasicColor_1__pO_rV;
+(*jparams GDGameLayer__m_setBackgroundBasicColor_1__pO_rV BasicColor*)
+PROCEDURE (this: GDGameLayer) m_setBackgroundBasicColor_1__pO_rV*(l_basicColor: Object);
+BEGIN
+        jm_setBackgroundBasicColorP_1__hO__cIndexedAnimation(this.f_initIndexedAnimationInterfaceArrayP.a[0], l_basicColor)
+END m_setBackgroundBasicColor_1__pO_rV;
+PROCEDURE (this: GDGameLayer) m_setText_1__pI_rV*(l_value_j2: INT32);
+BEGIN
+        GDGameLayer__u_setText_1__hT(this, Integer__s_toString_1__hI(l_value_j2))
+END m_setText_1__pI_rV;
+(*jparams GDGameLayer__m_setText_1__pT_rV String*)
+PROCEDURE (this: GDGameLayer) m_setText_1__pT_rV*(l_text_j1: Object);
+  VAR
+    l_textInterface: Object
+BEGIN
+        l_textInterface := (jcast_TextInterface(this.f_initIndexedAnimationInterfaceArrayP.a[0]))
+        IF (l_text_j1 = NIL) THEN
+            jm_setTextWithOnMeasure_2__hTO__cTextInterface(l_textInterface, jgetf_EMPTY_STRING__cStringUtil(this.f_stringUtil), this.f_textChangeListener)
+        ELSE
+            jm_setTextWithOnMeasure_2__hTO__cTextInterface(l_textInterface, l_text_j1, this.f_textChangeListener)
+        END
+END m_setText_1__pT_rV;
+PROCEDURE (this: GDGameLayer) m_onMeasure_0__p_rV*();
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+END m_onMeasure_0__p_rV;
+PROCEDURE (this: GDGameLayer) m_Text_0__p_rT*(): Object;
+  VAR
+    l_textInterface: Object
+BEGIN
+        IF this.f_textEntryActive THEN
+            RETURN this.f_textEntryValue
+        END
+        l_textInterface := (jcast_TextInterface(this.f_initIndexedAnimationInterfaceArrayP.a[0]))
+        RETURN jm_getText_0__h__cTextInterface(l_textInterface)
+    RETURN NIL
+END m_Text_0__p_rT;
+PROCEDURE (this: GDGameLayer) m_getDimensionalBehavior_0__p_rO*(): Object;
+BEGIN
+        RETURN this.f_dimensionalBehavior
+    RETURN NIL
+END m_getDimensionalBehavior_0__p_rO;
+PROCEDURE (this: GDGameLayer) m_setValue_1__pI_rV*(l_value_j2: INT32);
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+END m_setValue_1__pI_rV;
+PROCEDURE (this: GDGameLayer) m_Value_0__p_rI*(): INT32;
+BEGIN
+        jr_throw(RuntimeException__new_0__h())
+    RETURN 0
+END m_Value_0__p_rI;
+(*jparams GDGameLayer__m_toStringAppend_1__pO_rV StringMaker*)
+PROCEDURE (this: GDGameLayer) m_toStringAppend_1__pO_rV*(l_stringBuffer: Object);
+BEGIN
+        GDGameLayer__super_toStringAppend_1__hO(this, l_stringBuffer)
+        IF (this.f_dimensionalBehavior # NIL) THEN
+            jm_toString_2__hOO__cGDAnimationBehaviorBase(jm_getAnimationBehavior_0__h__cGDTwodBehavior(this.f_dimensionalBehavior), this.f_gdObject, l_stringBuffer)
+        END
+        jm_append_1__hT__cStringMaker(l_stringBuffer, jm_toString_0__h__cGDObject(this.f_gdObject))
+END m_toStringAppend_1__pO_rV;
+PROCEDURE (this: GDGameLayer) m_toString_0__p_rT*(): Object;
+  VAR
+    l_stringBuffer: Object
+BEGIN
+        l_stringBuffer := StringMaker__new_0__h()
+        GDGameLayer__u_toStringAppend_1__hO(this, l_stringBuffer)
+        RETURN jm_toString_0__h__cStringMaker(l_stringBuffer)
+    RETURN NIL
+END m_toString_0__p_rT;
+
+(*jclass MoveProcessor extends Processor*)
+(*jouter MoveProcessor GDGameLayer inner*)
+TYPE
+  MoveProcessor* = POINTER TO RECORD (Processor)
+    f_jouter_MoveProcessor*: Object
+    f_gameLayer*: Object
+  END
+VAR
+  MoveProcessor__sinit: BOOLEAN
+PROCEDURE MoveProcessor__clinit*();
+BEGIN
+    IF MoveProcessor__sinit THEN RETURN END
+    MoveProcessor__sinit := TRUE
+    Processor__clinit()
+END MoveProcessor__clinit;
+PROCEDURE MoveProcessor__initFields*(this: MoveProcessor);
+BEGIN
+END MoveProcessor__initFields;
+PROCEDURE MoveProcessor__init_2__pOO*(this: MoveProcessor; l_jouter: Object; l_gameLayer: Object);
+BEGIN
+    this.f_jouter_MoveProcessor := l_jouter
+    Processor__init_0__h(this)
+    MoveProcessor__initFields(this)
+            this.f_gameLayer := l_gameLayer
+END MoveProcessor__init_2__pOO;
+PROCEDURE MoveProcessor__new_2__pOO*(l_jouter: Object; l_gameLayer: Object): Object;
+  VAR this: MoveProcessor
+BEGIN
+    MoveProcessor__clinit()
+    NEW(this)
+    MoveProcessor__init_2__pOO(this, l_jouter, l_gameLayer)
+    RETURN this
+END MoveProcessor__new_2__pOO;
+PROCEDURE (this: MoveProcessor) m_processt_1__pJ_rV*(l_timeDelta: INT64);
+BEGIN
+            jm_move_0__h__cGDGameLayer(this.f_gameLayer)
+END m_processt_1__pJ_rV;
+
+(*jclass MoveAndUpdateProcessor extends Processor*)
+(*jouter MoveAndUpdateProcessor GDGameLayer inner*)
+TYPE
+  MoveAndUpdateProcessor* = POINTER TO RECORD (Processor)
+    f_jouter_MoveAndUpdateProcessor*: Object
+    f_gameLayer*: Object
+  END
+VAR
+  MoveAndUpdateProcessor__sinit: BOOLEAN
+PROCEDURE MoveAndUpdateProcessor__clinit*();
+BEGIN
+    IF MoveAndUpdateProcessor__sinit THEN RETURN END
+    MoveAndUpdateProcessor__sinit := TRUE
+    Processor__clinit()
+END MoveAndUpdateProcessor__clinit;
+PROCEDURE MoveAndUpdateProcessor__initFields*(this: MoveAndUpdateProcessor);
+BEGIN
+END MoveAndUpdateProcessor__initFields;
+PROCEDURE MoveAndUpdateProcessor__init_2__pOO*(this: MoveAndUpdateProcessor; l_jouter: Object; l_gameLayer: Object);
+BEGIN
+    this.f_jouter_MoveAndUpdateProcessor := l_jouter
+    Processor__init_0__h(this)
+    MoveAndUpdateProcessor__initFields(this)
+            this.f_gameLayer := l_gameLayer
+END MoveAndUpdateProcessor__init_2__pOO;
+PROCEDURE MoveAndUpdateProcessor__new_2__pOO*(l_jouter: Object; l_gameLayer: Object): Object;
+  VAR this: MoveAndUpdateProcessor
+BEGIN
+    MoveAndUpdateProcessor__clinit()
+    NEW(this)
+    MoveAndUpdateProcessor__init_2__pOO(this, l_jouter, l_gameLayer)
+    RETURN this
+END MoveAndUpdateProcessor__new_2__pOO;
+PROCEDURE (this: MoveAndUpdateProcessor) m_processt_1__pJ_rV*(l_timeDelta: INT64);
+BEGIN
+            jm_move_0__h__cGDGameLayer(this.f_gameLayer)
+            jm_updateGDObject_1__hJ__cGDGameLayer(this.f_gameLayer, l_timeDelta)
+END m_processt_1__pJ_rV;
+
+(*jclass GDTextChangeListener extends TextChangeListener*)
+(*jouter GDTextChangeListener GDGameLayer inner*)
+TYPE
+  GDTextChangeListener* = POINTER TO RECORD (TextChangeListener)
+    f_jouter_GDTextChangeListener*: Object
+    f_gameLayer*: Object
+  END
+VAR
+  GDTextChangeListener__sinit: BOOLEAN
+PROCEDURE GDTextChangeListener__clinit*();
+BEGIN
+    IF GDTextChangeListener__sinit THEN RETURN END
+    GDTextChangeListener__sinit := TRUE
+    TextChangeListener__clinit()
+END GDTextChangeListener__clinit;
+PROCEDURE GDTextChangeListener__initFields*(this: GDTextChangeListener);
+BEGIN
+END GDTextChangeListener__initFields;
+PROCEDURE GDTextChangeListener__init_2__pOO*(this: GDTextChangeListener; l_jouter: Object; l_gameLayer: Object);
+BEGIN
+    this.f_jouter_GDTextChangeListener := l_jouter
+    TextChangeListener__init_0__h(this)
+    GDTextChangeListener__initFields(this)
+            this.f_gameLayer := l_gameLayer
+END GDTextChangeListener__init_2__pOO;
+PROCEDURE GDTextChangeListener__new_2__pOO*(l_jouter: Object; l_gameLayer: Object): Object;
+  VAR this: GDTextChangeListener
+BEGIN
+    GDTextChangeListener__clinit()
+    NEW(this)
+    GDTextChangeListener__init_2__pOO(this, l_jouter, l_gameLayer)
+    RETURN this
+END GDTextChangeListener__new_2__pOO;
+PROCEDURE (this: GDTextChangeListener) m_onMeasure_0__p_rV*();
+BEGIN
+            IF (~jgetf_centeredTextBox__cGDGameLayer(this.f_gameLayer)) THEN
+                jm_onMeasure_0__h__cGDGameLayer(this.f_gameLayer)
+            END
+END m_onMeasure_0__p_rV;
+

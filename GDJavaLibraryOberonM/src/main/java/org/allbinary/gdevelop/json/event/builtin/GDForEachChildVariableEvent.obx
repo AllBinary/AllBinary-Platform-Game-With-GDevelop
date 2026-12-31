@@ -1,0 +1,41 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json.event.builtin*)
+
+(*jclass GDForEachChildVariableEvent extends GDStandardEvent*)
+TYPE
+  GDForEachChildVariableEvent* = POINTER TO RECORD (GDStandardEvent)
+    f_valueIteratorVariableName*: Object
+    f_keyIteratorVariableName*: Object
+    f_iterableVariableName*: Object
+  END
+VAR
+  GDForEachChildVariableEvent__sinit: BOOLEAN
+PROCEDURE GDForEachChildVariableEvent__clinit*();
+BEGIN
+    IF GDForEachChildVariableEvent__sinit THEN RETURN END
+    GDForEachChildVariableEvent__sinit := TRUE
+    GDStandardEvent__clinit()
+END GDForEachChildVariableEvent__clinit;
+PROCEDURE GDForEachChildVariableEvent__initFields*(this: GDForEachChildVariableEvent);
+BEGIN
+END GDForEachChildVariableEvent__initFields;
+PROCEDURE GDForEachChildVariableEvent__init_2__pTO*(this: GDForEachChildVariableEvent; l_type: Object; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+BEGIN
+        GDStandardEvent__init_2__hTO(this, l_type, l_jsonObject)
+        GDForEachChildVariableEvent__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_valueIteratorVariableName := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_VALUE_ITERATOR_VARIABLE_NAME__cGDProjectStrings(l_gdProjectStrings))
+        this.f_keyIteratorVariableName := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_KEY_ITERATOR_VARIABLE_NAME__cGDProjectStrings(l_gdProjectStrings))
+        this.f_iterableVariableName := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_ITERABLE_VARIABLE_NAME__cGDProjectStrings(l_gdProjectStrings))
+END GDForEachChildVariableEvent__init_2__pTO;
+PROCEDURE GDForEachChildVariableEvent__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDForEachChildVariableEvent
+BEGIN
+    GDForEachChildVariableEvent__clinit()
+    NEW(this)
+    GDForEachChildVariableEvent__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDForEachChildVariableEvent__new_2__pTO;
+

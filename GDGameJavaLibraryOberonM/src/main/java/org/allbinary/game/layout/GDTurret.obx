@@ -1,0 +1,158 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layout*)
+
+(*jclass GDTurret extends Object*)
+TYPE
+  GDTurret* = POINTER TO RECORD (Object)
+    f_name*: Object
+    f_minimum*: LONGREAL
+    f_maximum*: LONGREAL
+    f_speedMax*: LONGREAL
+    f_acceleration*: LONGREAL
+    f_deceleration*: LONGREAL
+    f_rotate*: BOOLEAN
+    f_origin*: LONGREAL
+    f_angle*: LONGREAL
+    f_speed*: LONGREAL
+    f_clockwise*: BOOLEAN
+    f_counterClockwise*: BOOLEAN
+    f_moved*: BOOLEAN
+  END
+VAR
+  GDTurret__sinit: BOOLEAN
+PROCEDURE GDTurret__clinit*();
+BEGIN
+    IF GDTurret__sinit THEN RETURN END
+    GDTurret__sinit := TRUE
+    Object__clinit()
+END GDTurret__clinit;
+PROCEDURE GDTurret__initFields*(this: GDTurret);
+BEGIN
+END GDTurret__initFields;
+PROCEDURE GDTurret__init_7__pTDDDDDZ*(this: GDTurret; l_name: Object; l_minimum: LONGREAL; l_maximum: LONGREAL; l_speedMax: LONGREAL; l_acceleration: LONGREAL; l_deceleration: LONGREAL; l_rotate: BOOLEAN);
+BEGIN
+    Object__init_0__h(this)
+    GDTurret__initFields(this)
+        this.f_name := l_name
+        this.f_minimum := l_minimum
+        this.f_maximum := l_maximum
+        this.f_speedMax := l_speedMax
+        this.f_acceleration := l_acceleration
+        this.f_deceleration := l_deceleration
+        this.f_rotate := l_rotate
+        this.f_angle := GDTurret__u_limit_1__hD(this, (((l_minimum + l_maximum)) / jr_d(2.0D0)))
+        this.f_origin := ((((l_minimum + l_maximum)) / jr_d(2.0D0)) - jr_d(180.0D0))
+END GDTurret__init_7__pTDDDDDZ;
+PROCEDURE GDTurret__new_7__pTDDDDDZ*(l_name: Object; l_minimum: LONGREAL; l_maximum: LONGREAL; l_speedMax: LONGREAL; l_acceleration: LONGREAL; l_deceleration: LONGREAL; l_rotate: BOOLEAN): Object;
+  VAR this: GDTurret
+BEGIN
+    GDTurret__clinit()
+    NEW(this)
+    GDTurret__init_7__pTDDDDDZ(this, l_name, l_minimum, l_maximum, l_speedMax, l_acceleration, l_deceleration, l_rotate)
+    RETURN this
+END GDTurret__new_7__pTDDDDDZ;
+PROCEDURE GDTurret__s_degrees_1__pD*(l_value: LONGREAL): LONGREAL;
+BEGIN
+    GDTurret__clinit()
+        RETURN (l_value - (jr_d(360.0D0) * Math__s_floor_1__hD((l_value / jr_d(360.0D0)))))
+    RETURN 0.0D0
+END GDTurret__s_degrees_1__pD;
+PROCEDURE (this: GDTurret) m_limit_1__pD_rD*(l_value: LONGREAL): LONGREAL;
+BEGIN
+        IF (this.f_minimum = this.f_maximum) THEN
+            RETURN GDTurret__s_degrees_1__hD(l_value)
+        END
+        IF (this.f_minimum < this.f_maximum) THEN
+            RETURN Math__s_max_2__hDD(this.f_minimum, Math__s_min_2__hDD(this.f_maximum, l_value))
+        END
+        RETURN l_value
+    RETURN 0.0D0
+END m_limit_1__pD_rD;
+(*jparams GDTurret__m_target_3__pODD_rD GDObject,_,_*)
+PROCEDURE (this: GDTurret) m_target_3__pODD_rD*(l_anyType: Object; l_x: LONGREAL; l_y: LONGREAL): LONGREAL;
+  VAR
+    l_direction: LONGREAL
+BEGIN
+        l_direction := Math__s_toDegrees_1__hD(Math__s_atan2_2__hDD((l_y - jr_d(jr_d(jm_Y_0__h__cGDObject(l_anyType)))), (l_x - jr_d(jr_d(jm_X_0__h__cGDObject(l_anyType))))))
+        RETURN (this.f_origin + GDTurret__s_degrees_1__hD((l_direction - this.f_origin)))
+    RETURN 0.0D0
+END m_target_3__pODD_rD;
+PROCEDURE (this: GDTurret) m_angle_0__p_rD*(): LONGREAL;
+BEGIN
+        RETURN this.f_angle
+    RETURN 0.0D0
+END m_angle_0__p_rD;
+PROCEDURE (this: GDTurret) m_moving_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN this.f_moved
+    RETURN FALSE
+END m_moving_0__p_rZ;
+PROCEDURE (this: GDTurret) m_moveClockwise_0__p_rV*();
+BEGIN
+        this.f_clockwise := TRUE
+END m_moveClockwise_0__p_rV;
+PROCEDURE (this: GDTurret) m_moveCounterClockwise_0__p_rV*();
+BEGIN
+        this.f_counterClockwise := TRUE
+END m_moveCounterClockwise_0__p_rV;
+(*jparams GDTurret__m_moveToward_4__pODDD_rV GDObject,_,_,_*)
+PROCEDURE (this: GDTurret) m_moveToward_4__pODDD_rV*(l_anyType: Object; l_x: LONGREAL; l_y: LONGREAL; l_margin: LONGREAL);
+  VAR
+    l_target: LONGREAL
+BEGIN
+        l_target := GDTurret__u_target_3__hODD(this, l_anyType, l_x, l_y)
+        IF (this.f_minimum < this.f_maximum) THEN
+            IF (this.f_angle > (l_target + l_margin)) THEN
+                GDTurret__u_moveCounterClockwise_0__h(this)
+            END
+            IF (this.f_angle < (l_target - l_margin)) THEN
+                GDTurret__u_moveClockwise_0__h(this)
+            END
+        ELSIF (this.f_minimum = this.f_maximum) THEN
+            IF (GDTurret__s_degrees_1__hD(((jr_d(180.0D0) + l_target) - this.f_angle)) < (jr_d(180.0D0) - l_margin)) THEN
+                GDTurret__u_moveCounterClockwise_0__h(this)
+            END
+            IF (GDTurret__s_degrees_1__hD(((jr_d(180.0D0) + this.f_angle) - l_target)) < (jr_d(180.0D0) - l_margin)) THEN
+                GDTurret__u_moveClockwise_0__h(this)
+            END
+        END
+END m_moveToward_4__pODDD_rV;
+(*jparams GDTurret__m_aimToward_3__pODD_rV GDGameLayer,_,_*)
+PROCEDURE (this: GDTurret) m_aimToward_3__pODD_rV*(l_layer: Object; l_x: LONGREAL; l_y: LONGREAL);
+BEGIN
+        GDTurret__u_aim_2__hOD(this, l_layer, GDTurret__u_target_3__hODD(this, jgetf_gdObject__cGDGameLayer(l_layer), l_x, l_y))
+END m_aimToward_3__pODD_rV;
+(*jparams GDTurret__m_aim_2__pOD_rV GDGameLayer,_*)
+PROCEDURE (this: GDTurret) m_aim_2__pOD_rV*(l_layer: Object; l_value: LONGREAL);
+BEGIN
+        this.f_angle := GDTurret__u_limit_1__hD(this, l_value)
+        IF this.f_rotate THEN
+            jm_setAngle_2__hIO__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer), jr_i16(jr_d2i(this.f_angle)), l_layer)
+        END
+END m_aim_2__pOD_rV;
+(*jparams GDTurret__m_step_2__pOJ_rV GDGameLayer,_*)
+PROCEDURE (this: GDTurret) m_step_2__pOJ_rV*(l_layer: Object; l_elapsedMillis: INT64);
+  VAR
+    l_seconds: LONGREAL
+  PROCEDURE jif_N81673(): LONGREAL;
+  BEGIN
+    IF this.f_clockwise THEN RETURN this.f_acceleration ELSE RETURN (-this.f_acceleration) END
+  END jif_N81673;
+BEGIN
+        l_seconds := (jr_d(jr_d(l_elapsedMillis)) / 1000.0D0)
+        IF (this.f_clockwise = this.f_counterClockwise) THEN
+            IF (this.f_speed > jr_d(0.0D0)) THEN
+                this.f_speed := Math__s_max_2__hID(0, (this.f_speed - (this.f_deceleration * l_seconds)))
+            ELSIF (this.f_speed < jr_d(0.0D0)) THEN
+                this.f_speed := Math__s_min_2__hID(0, (this.f_speed + (this.f_deceleration * l_seconds)))
+            END
+        ELSE
+            this.f_speed := (this.f_speed + ((jif_N81673()) * l_seconds))
+            this.f_speed := Math__s_max_2__hDD((-this.f_speedMax), Math__s_min_2__hDD(this.f_speedMax, this.f_speed))
+        END
+        GDTurret__u_aim_2__hOD(this, l_layer, (this.f_angle + (this.f_speed * l_seconds)))
+        this.f_moved := (this.f_speed # jr_d(0.0D0))
+        this.f_clockwise := FALSE
+        this.f_counterClockwise := FALSE
+END m_step_2__pOJ_rV;
+

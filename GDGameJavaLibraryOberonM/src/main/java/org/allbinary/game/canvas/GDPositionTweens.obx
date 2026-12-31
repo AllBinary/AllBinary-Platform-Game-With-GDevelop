@@ -1,0 +1,720 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDPositionTweens extends Object*)
+TYPE
+  GDPositionTweens* = POINTER TO RECORD (Object)
+    f_lockObject*: Object
+    f_active*: Object
+    f_sceneTransitions*: Object
+    f_cameraTransitions*: Object
+    f_completed*: Object
+  END
+VAR
+  GDPositionTweens__sinit: BOOLEAN
+PROCEDURE GDPositionTweens__clinit*();
+BEGIN
+    IF GDPositionTweens__sinit THEN RETURN END
+    GDPositionTweens__sinit := TRUE
+    Object__clinit()
+END GDPositionTweens__clinit;
+PROCEDURE GDPositionTweens__initFields*(this: GDPositionTweens);
+BEGIN
+    this.f_lockObject := Object__new_0__h()
+    this.f_active := ArrayList__new_0__h()
+    this.f_sceneTransitions := ArrayList__new_0__h()
+    this.f_cameraTransitions := ArrayList__new_0__h()
+    this.f_completed := WeakHashMap__new_0__h()
+END GDPositionTweens__initFields;
+PROCEDURE GDPositionTweens__init_0__p*(this: GDPositionTweens);
+BEGIN
+    Object__init_0__h(this)
+    GDPositionTweens__initFields(this)
+END GDPositionTweens__init_0__p;
+PROCEDURE GDPositionTweens__new_0__p*(): Object;
+  VAR this: GDPositionTweens
+BEGIN
+    GDPositionTweens__clinit()
+    NEW(this)
+    GDPositionTweens__init_0__p(this)
+    RETURN this
+END GDPositionTweens__new_0__p;
+(*jparams GDPositionTweens__s_eased_2__pDT _,String*)
+PROCEDURE GDPositionTweens__s_eased_2__pDT*(l_t: LONGREAL; l_easing: Object): LONGREAL;
+  VAR
+    l_progress: LONGREAL
+    l_inverse: LONGREAL
+    l_center: LONGREAL
+    l_distance: LONGREAL
+    l_u: LONGREAL
+  PROCEDURE jif_N91423(): LONGREAL;
+  BEGIN
+    IF (l_t >= jr_d(1.0D0)) THEN RETURN 1 ELSE RETURN (jr_d(1.0D0) - Math__s_pow_2__hID(2, (jr_d(jr_d((-10))) * l_t))) END
+  END jif_N91423;
+  PROCEDURE jif_N91704(): LONGREAL;
+  BEGIN
+    IF (l_t < 0.5D0) THEN RETURN (((jr_d(4.0D0) * l_t) * l_t) * l_t) ELSE RETURN (jr_d(1.0D0) - (((jr_d(4.0D0) * ((jr_d(1.0D0) - l_t))) * ((jr_d(1.0D0) - l_t))) * ((jr_d(1.0D0) - l_t)))) END
+  END jif_N91704;
+  PROCEDURE jif_N91884(): LONGREAL;
+  BEGIN
+    IF (l_t < 0.5D0) THEN RETURN ((jr_d(2.0D0) * l_t) * l_t) ELSE RETURN (jr_d(1.0D0) - ((jr_d(2.0D0) * ((jr_d(1.0D0) - l_t))) * ((jr_d(1.0D0) - l_t)))) END
+  END jif_N91884;
+  PROCEDURE jif_N92087(): LONGREAL;
+  BEGIN
+    IF (l_t < (jr_d(1.0D0) / 2.75D0)) THEN RETURN 0 ELSE RETURN jif_N92116() END
+  END jif_N92087;
+  PROCEDURE jif_N92116(): LONGREAL;
+  BEGIN
+    IF (l_t < (jr_d(2.0D0) / 2.75D0)) THEN RETURN 1.5D0 ELSE RETURN jif_N92145() END
+  END jif_N92116;
+  PROCEDURE jif_N92145(): LONGREAL;
+  BEGIN
+    IF (l_t < (2.5D0 / 2.75D0)) THEN RETURN 2.25D0 ELSE RETURN 2.625D0 END
+  END jif_N92145;
+  PROCEDURE jif_N92280(): LONGREAL;
+  BEGIN
+    IF (l_center = jr_d(0.0D0)) THEN RETURN (l_distance * l_distance) ELSE RETURN ((jif_N92307()) - (l_distance * l_distance)) END
+  END jif_N92280;
+  PROCEDURE jif_N92307(): LONGREAL;
+  BEGIN
+    IF (l_center = 1.5D0) THEN RETURN 1.25D0 ELSE RETURN jif_N92327() END
+  END jif_N92307;
+  PROCEDURE jif_N92327(): LONGREAL;
+  BEGIN
+    IF (l_center = 2.25D0) THEN RETURN 1.0625D0 ELSE RETURN 1.015625D0 END
+  END jif_N92327;
+BEGIN
+    GDPositionTweens__clinit()
+        
+        IF (jm_equals_1__hT__cString(jr_str("swingFrom"), l_easing) OR jm_equals_1__hT__cString(jr_str("easeInBack"), l_easing)) THEN
+            l_progress := ((l_t * l_t) * (((2.70158D0 * l_t) - 1.70158D0)))
+        ELSIF (jm_equals_1__hT__cString(jr_str("swingTo"), l_easing) OR jm_equals_1__hT__cString(jr_str("easeOutBack"), l_easing)) THEN
+            l_u := (l_t - jr_d(1.0D0))
+            l_progress := (((l_u * l_u) * (((2.70158D0 * l_u) + 1.70158D0))) + jr_d(1.0D0))
+        ELSIF jm_equals_1__hT__cString(jr_str("bouncePast"), l_easing) THEN
+            l_center := jif_N92087()
+            l_distance := ((2.75D0 * l_t) - l_center)
+            l_progress := jif_N92280()
+        ELSIF jm_equals_1__hT__cString(jr_str("easeOutQuad"), l_easing) THEN
+            l_progress := (l_t * ((jr_d(2.0D0) - l_t)))
+        ELSIF jm_equals_1__hT__cString(jr_str("easeInOutQuad"), l_easing) THEN
+            l_progress := jif_N91884()
+        ELSIF jm_equals_1__hT__cString(jr_str("easeInOutCubic"), l_easing) THEN
+            l_progress := jif_N91704()
+        ELSIF jm_equals_1__hT__cString(jr_str("easeInOutSine"), l_easing) THEN
+            l_progress := (((jr_d(1.0D0) - Math__s_cos_1__hD((l_t * Math__sget_PI())))) / jr_d(2.0D0))
+        ELSIF jm_equals_1__hT__cString(jr_str("easeOutSine"), l_easing) THEN
+            l_progress := Math__s_sin_1__hD(((l_t * Math__sget_PI()) / jr_d(2.0D0)))
+        ELSIF jm_equals_1__hT__cString(jr_str("easeOutExpo"), l_easing) THEN
+            l_progress := jif_N91423()
+        ELSIF jm_equals_1__hT__cString(jr_str("easeOutCubic"), l_easing) THEN
+            l_inverse := (jr_d(1.0D0) - l_t)
+            l_progress := (jr_d(1.0D0) - ((l_inverse * l_inverse) * l_inverse))
+        ELSIF jm_equals_1__hT__cString(jr_str("easeInCirc"), l_easing) THEN
+            l_progress := (jr_d(1.0D0) - Math__s_sqrt_1__hD(Math__s_max_2__hID(0, (jr_d(1.0D0) - (l_t * l_t)))))
+        ELSIF jm_equals_1__hT__cString(jr_str("easeInCubic"), l_easing) THEN
+            l_progress := ((l_t * l_t) * l_t)
+        ELSE
+            l_progress := l_t
+        END
+        RETURN l_progress
+    RETURN 0.0D0
+END GDPositionTweens__s_eased_2__pDT;
+(*jparams GDPositionTweens__m_startCamera_7__pOTTDDTJ_rV GDInstructionState,String,String,_,_,String,_*)
+PROCEDURE (this: GDPositionTweens) m_startCamera_7__pOTTDDTJ_rV*(l_state: Object; l_name: Object; l_layer_j1: Object; l_x: LONGREAL; l_y: LONGREAL; l_easing: Object; l_duration: INT64);
+  VAR
+    l_prior: Object
+    l_i: INT32
+    l_camera: Object
+BEGIN
+        IF TRUE THEN
+            l_i := (jm_size_0__h__cArrayList(this.f_cameraTransitions) - 1)
+            WHILE (l_i >= 0) DO
+                l_prior := jm_get_1__hI__cArrayList(this.f_cameraTransitions, l_i)
+                IF (jm_equals_1__hT__cString(jgetf_name__cCameraTransition(l_prior), l_name) OR jm_equals_1__hT__cString(jgetf_layer__cCameraTransition(l_prior), l_layer_j1)) THEN
+                    jm_remove_1__hI__cArrayList(this.f_cameraTransitions, l_i)
+                END
+                l_i := l_i - 1
+            END
+            l_camera := CameraTransition__new_7__hOTTDDTJ(l_state, l_name, l_layer_j1, l_x, l_y, l_easing, l_duration)
+            IF (~jm_update_1__hJ__cCameraTransition(l_camera, jgetf_start__cCameraTransition(l_camera))) THEN
+                jm_add_1__hO__cArrayList(this.f_cameraTransitions, l_camera)
+            END
+        END
+END m_startCamera_7__pOTTDDTJ_rV;
+(*jparams GDPositionTweens__m_startSceneVariable_8__pOOTTDTJJ_rV GDSceneGlobals,GDInstructionVariables,String,String,_,String,_,_*)
+PROCEDURE (this: GDPositionTweens) m_startSceneVariable_8__pOOTTDTJJ_rV*(l_scene: Object; l_variables: Object; l_name: Object; l_path: Object; l_target: LONGREAL; l_easing: Object; l_start: INT64; l_duration: INT64);
+  VAR
+    l_index: INT32
+    l_transition: Object
+BEGIN
+        IF TRUE THEN
+            l_index := (jm_size_0__h__cArrayList(this.f_sceneTransitions) - 1)
+            WHILE (l_index >= 0) DO
+                IF jm_equals_1__hT(jgetf_name__cSceneTransition(jm_get_1__hI__cArrayList(this.f_sceneTransitions, l_index)), l_name) THEN
+                    jm_remove_1__hI__cArrayList(this.f_sceneTransitions, l_index)
+                END
+                l_index := l_index - 1
+            END
+            l_transition := SceneTransition__new_8__hOOTTDTJJ(l_scene, l_variables, l_name, l_path, l_target, l_easing, l_start, l_duration)
+            IF (~jm_update_1__hJ__cSceneTransition(l_transition, l_start)) THEN
+                jm_add_1__hO__cArrayList(this.f_sceneTransitions, l_transition)
+            END
+        END
+END m_startSceneVariable_8__pOOTTDTJJ_rV;
+(*jparams GDPositionTweens__m_startVariable_9__pOTTODTJJZ_rV GDGameLayer,String,String,GDInstructionVariables,_,String,_,_,_*)
+PROCEDURE (this: GDPositionTweens) m_startVariable_9__pOTTODTJJZ_rV*(l_layer_j2: Object; l_name: Object; l_path: Object; l_variables: Object; l_target: LONGREAL; l_easing: Object; l_start: INT64; l_duration: INT64; l_destroy: BOOLEAN);
+BEGIN
+        GDPositionTweens__u_schedule_1__hO(this, VariableTransition__new_9__hOTTODTJJZ(l_layer_j2, l_name, l_path, l_variables, l_target, l_easing, l_start, l_duration, l_destroy))
+END m_startVariable_9__pOTTODTJJZ_rV;
+(*jparams GDPositionTweens__m_stop_3__pOTZ_rV GDGameLayer,String,_*)
+PROCEDURE (this: GDPositionTweens) m_stop_3__pOTZ_rV*(l_layer_j2: Object; l_name: Object; l_finish: BOOLEAN);
+  VAR
+    l_item: Object
+    l_index: INT32
+BEGIN
+        IF TRUE THEN
+            l_index := (jm_size_0__h__cArrayList(this.f_active) - 1)
+            WHILE (l_index >= 0) DO
+                l_item := jm_get_1__hI__cArrayList(this.f_active, l_index)
+                IF ((jgetf_layer__cTransition(l_item) = l_layer_j2) & jm_equals_1__hT__cString(jgetf_name__cTransition(l_item), l_name)) THEN
+                    jm_remove_1__hI__cArrayList(this.f_active, l_index)
+                    IF (l_finish & jm_update_1__hJ__cTransition(l_item, (jgetf_start__cTransition(l_item) + jgetf_duration__cTransition(l_item)))) THEN
+                        GDPositionTweens__u_complete_1__hO(this, l_item)
+                    END
+                END
+                l_index := l_index - 1
+            END
+        END
+END m_stop_3__pOTZ_rV;
+PROCEDURE (this: GDPositionTweens) m_clear_0__p_rV*();
+BEGIN
+        IF TRUE THEN
+            jm_clear_0__h__cArrayList(this.f_active)
+            jm_clear_0__h__cArrayList(this.f_sceneTransitions)
+            jm_clear_0__h__cArrayList(this.f_cameraTransitions)
+            jm_clear_0__h__cWeakHashMap(this.f_completed)
+        END
+END m_clear_0__p_rV;
+(*jparams GDPositionTweens__m_finished_2__pOT_rZ GDGameLayer,String*)
+PROCEDURE (this: GDPositionTweens) m_finished_2__pOT_rZ*(l_layer_j2: Object; l_name: Object): BOOLEAN;
+BEGIN
+        IF TRUE THEN
+            RETURN (jm_containsKey_1__hO__cWeakHashMap(this.f_completed, jgetf_gdObject__cGDGameLayer(l_layer_j2)) & jm_contains_1__hT__cHashSet(jm_get_1__hO__cWeakHashMap(this.f_completed, jgetf_gdObject__cGDGameLayer(l_layer_j2)), l_name))
+        END
+    RETURN FALSE
+END m_finished_2__pOT_rZ;
+(*jparams GDPositionTweens__m_complete_1__pO_rV Transition*)
+PROCEDURE (this: GDPositionTweens) m_complete_1__pO_rV*(l_transition_j1: Object);
+BEGIN
+        IF ((jgetf_gdObject__cGDGameLayer(jgetf_layer__cTransition(l_transition_j1)) # jgetf_owner__cTransition(l_transition_j1)) OR jm_isDestroyed_0__h__cGDGameLayer(jgetf_layer__cTransition(l_transition_j1))) THEN
+            jm_remove_1__hO__cWeakHashMap(this.f_completed, jgetf_owner__cTransition(l_transition_j1))
+            RETURN
+        END
+        IF (~jm_containsKey_1__hO__cWeakHashMap(this.f_completed, jgetf_gdObject__cGDGameLayer(jgetf_layer__cTransition(l_transition_j1)))) THEN
+            jm_put_2__hOO__cWeakHashMap(this.f_completed, jgetf_gdObject__cGDGameLayer(jgetf_layer__cTransition(l_transition_j1)), HashSet__new_0__h())
+        END
+        jm_add_1__hT__cHashSet(jm_get_1__hO__cWeakHashMap(this.f_completed, jgetf_gdObject__cGDGameLayer(jgetf_layer__cTransition(l_transition_j1))), jgetf_name__cTransition(l_transition_j1))
+END m_complete_1__pO_rV;
+(*jparams GDPositionTweens__m_progress_3__pOTJ_rD GDGameLayer,String,_*)
+PROCEDURE (this: GDPositionTweens) m_progress_3__pOTJ_rD*(l_layer_j2: Object; l_name: Object; l_now: INT64): LONGREAL;
+  VAR
+    l_item: Object
+    jfi_N102088: INT32
+    jfit_N102088: Object
+  PROCEDURE jif_N102296(): LONGREAL;
+  BEGIN
+    IF GDPositionTweens__u_finished_2__hOT(this, l_layer_j2, l_name) THEN RETURN 1.0D0 ELSE RETURN 0.0D0 END
+  END jif_N102296;
+BEGIN
+        IF TRUE THEN
+            jfit_N102088 := jm_iterator_0__h(this.f_active)
+            jfi_N102088 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N102088) THEN EXIT END
+                l_item := jm_next_0__h__cIterator(jfit_N102088)
+                IF (((jgetf_layer__cTransition(l_item) = l_layer_j2) & (jgetf_owner__cTransition(l_item) = jgetf_gdObject__cGDGameLayer(l_layer_j2))) & jm_equals_1__hT__cString(jgetf_name__cTransition(l_item), l_name)) THEN
+                    RETURN jm_progress_1__hJ__cTransition(l_item, l_now)
+                END
+            END
+            RETURN jif_N102296()
+        END
+    RETURN 0.0D0
+END m_progress_3__pOTJ_rD;
+(*jparams GDPositionTweens__m_playing_2__pOT_rZ GDGameLayer,String*)
+PROCEDURE (this: GDPositionTweens) m_playing_2__pOT_rZ*(l_layer_j2: Object; l_name: Object): BOOLEAN;
+  VAR
+    l_item: Object
+    jfi_N102451: INT32
+    jfit_N102451: Object
+BEGIN
+        IF TRUE THEN
+            jfit_N102451 := jm_iterator_0__h(this.f_active)
+            jfi_N102451 := 0
+            LOOP
+                IF ~jm_hasNext_0__h__cIterator(jfit_N102451) THEN EXIT END
+                l_item := jm_next_0__h__cIterator(jfit_N102451)
+                IF (((jgetf_layer__cTransition(l_item) = l_layer_j2) & (jgetf_owner__cTransition(l_item) = jgetf_gdObject__cGDGameLayer(l_layer_j2))) & jm_equals_1__hT__cString(jgetf_name__cTransition(l_item), l_name)) THEN
+                    RETURN TRUE
+                END
+            END
+            RETURN FALSE
+        END
+    RETURN FALSE
+END m_playing_2__pOT_rZ;
+(*jparams GDPositionTweens__m_start_8__pOTZDTJJZ_rV GDGameLayer,String,_,_,String,_,_,_*)
+PROCEDURE (this: GDPositionTweens) m_start_8__pOTZDTJJZ_rV*(l_layer_j2: Object; l_name: Object; l_horizontal: BOOLEAN; l_target: LONGREAL; l_easing: Object; l_now: INT64; l_duration: INT64; l_destroy: BOOLEAN);
+BEGIN
+        GDPositionTweens__u_schedule_1__hO(this, Transition__new_8__hOTZDTJJZ(l_layer_j2, l_name, l_horizontal, l_target, l_easing, l_now, l_duration, l_destroy))
+END m_start_8__pOTZDTJJZ_rV;
+(*jparams GDPositionTweens__m_startSize_8__pOTZDTJJZ_rV GDGameLayer,String,_,_,String,_,_,_*)
+PROCEDURE (this: GDPositionTweens) m_startSize_8__pOTZDTJJZ_rV*(l_layer_j2: Object; l_name: Object; l_width: BOOLEAN; l_target: LONGREAL; l_easing: Object; l_now: INT64; l_duration: INT64; l_destroy: BOOLEAN);
+  VAR
+    l_item: Object
+  PROCEDURE jif_N103191(): INT32;
+  BEGIN
+    IF l_width THEN RETURN jgetf_width__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer_j2)) ELSE RETURN jgetf_height__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer_j2)) END
+  END jif_N103191;
+BEGIN
+        l_item := Transition__new_8__hOTZDTJJZ(l_layer_j2, l_name, l_width, l_target, l_easing, l_now, l_duration, l_destroy)
+        jgetf_resizing__cTransition(l_item) := TRUE
+        jgetf_initialSize__cTransition(l_item) := jif_N103191()
+        jgetf_distance__cTransition(l_item) := (l_target - jr_d(jgetf_initialSize__cTransition(l_item)))
+        GDPositionTweens__u_schedule_1__hO(this, l_item)
+END m_startSize_8__pOTZDTJJZ_rV;
+(*jparams GDPositionTweens__m_startOpacity_7__pOTDTJJZ_rV GDGameLayer,String,_,String,_,_,_*)
+PROCEDURE (this: GDPositionTweens) m_startOpacity_7__pOTDTJJZ_rV*(l_layer_j2: Object; l_name: Object; l_target: LONGREAL; l_easing: Object; l_now: INT64; l_duration: INT64; l_destroy: BOOLEAN);
+  VAR
+    l_transition_j1: Object
+BEGIN
+        l_transition_j1 := Transition__new_8__hOTZITJJZ(l_layer_j2, l_name, TRUE, jm_getXP_0__h__cGDGameLayer(l_layer_j2), l_easing, l_now, l_duration, l_destroy)
+        jgetf_alpha__cTransition(l_transition_j1) := TRUE
+        jgetf_initialOpacity__cTransition(l_transition_j1) := jgetf_opacity__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer_j2))
+        jgetf_distance__cTransition(l_transition_j1) := (Math__s_max_2__hID(0, Math__s_min_2__hID(255, l_target)) - jgetf_initialOpacity__cTransition(l_transition_j1))
+        GDPositionTweens__u_schedule_1__hO(this, l_transition_j1)
+END m_startOpacity_7__pOTDTJJZ_rV;
+(*jparams GDPositionTweens__m_startScale_8__pOTDDTJJZ_rV GDGameLayer,String,_,_,String,_,_,_*)
+PROCEDURE (this: GDPositionTweens) m_startScale_8__pOTDDTJJZ_rV*(l_layer_j2: Object; l_name: Object; l_x: LONGREAL; l_y: LONGREAL; l_easing: Object; l_now: INT64; l_duration: INT64; l_destroy: BOOLEAN);
+  VAR
+    l_transition_j1: Object
+BEGIN
+        l_transition_j1 := Transition__new_8__hOTZITJJZ(l_layer_j2, l_name, TRUE, jm_getXP_0__h__cGDGameLayer(l_layer_j2), l_easing, l_now, l_duration, l_destroy)
+        jgetf_scaling__cTransition(l_transition_j1) := TRUE
+        jgetf_initialScaleX__cTransition(l_transition_j1) := jgetf_scaleX__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer_j2))
+        jgetf_initialScaleY__cTransition(l_transition_j1) := jgetf_scaleY__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer_j2))
+        jgetf_distance__cTransition(l_transition_j1) := (l_x - jgetf_initialScaleX__cTransition(l_transition_j1))
+        jgetf_otherDistance__cTransition(l_transition_j1) := (l_y - jgetf_initialScaleY__cTransition(l_transition_j1))
+        jm_setScalable_0__h__cGDGameLayer(l_layer_j2)
+        GDPositionTweens__u_schedule_1__hO(this, l_transition_j1)
+END m_startScale_8__pOTDDTJJZ_rV;
+(*jparams GDPositionTweens__m_startAngle_7__pOTDTJJZ_rV GDGameLayer,String,_,String,_,_,_*)
+PROCEDURE (this: GDPositionTweens) m_startAngle_7__pOTDTJJZ_rV*(l_layer_j2: Object; l_name: Object; l_target: LONGREAL; l_easing: Object; l_now: INT64; l_duration: INT64; l_destroy: BOOLEAN);
+  VAR
+    l_transition_j1: Object
+BEGIN
+        l_transition_j1 := Transition__new_8__hOTZITJJZ(l_layer_j2, l_name, TRUE, jm_getXP_0__h__cGDGameLayer(l_layer_j2), l_easing, l_now, l_duration, l_destroy)
+        jgetf_angular__cTransition(l_transition_j1) := TRUE
+        jgetf_initialAngle__cTransition(l_transition_j1) := jm_Angle_0__h__cGDObject(jgetf_gdObject__cGDGameLayer(l_layer_j2))
+        jgetf_distance__cTransition(l_transition_j1) := (l_target - jr_d(jgetf_initialAngle__cTransition(l_transition_j1)))
+        GDPositionTweens__u_schedule_1__hO(this, l_transition_j1)
+END m_startAngle_7__pOTDTJJZ_rV;
+(*jparams GDPositionTweens__m_startPosition_8__pOTDDTJJZ_rV GDGameLayer,String,_,_,String,_,_,_*)
+PROCEDURE (this: GDPositionTweens) m_startPosition_8__pOTDDTJJZ_rV*(l_layer_j2: Object; l_name: Object; l_x: LONGREAL; l_y: LONGREAL; l_easing: Object; l_now: INT64; l_duration: INT64; l_destroy: BOOLEAN);
+  VAR
+    l_transition_j1: Object
+BEGIN
+        l_transition_j1 := Transition__new_8__hOTZDTJJZ(l_layer_j2, l_name, TRUE, l_x, l_easing, l_now, l_duration, l_destroy)
+        jgetf_otherDistance__cTransition(l_transition_j1) := (l_y - jr_d(jr_d(jm_getYP_0__h__cGDGameLayer(l_layer_j2))))
+        GDPositionTweens__u_schedule_1__hO(this, l_transition_j1)
+END m_startPosition_8__pOTDDTJJZ_rV;
+(*jparams GDPositionTweens__m_schedule_1__pO_rV Transition*)
+PROCEDURE (this: GDPositionTweens) m_schedule_1__pO_rV*(l_next: Object);
+  VAR
+    l_item: Object
+    l_index: INT32
+BEGIN
+        IF TRUE THEN
+            l_index := (jm_size_0__h__cArrayList(this.f_active) - 1)
+            WHILE (l_index >= 0) DO
+                l_item := jm_get_1__hI__cArrayList(this.f_active, l_index)
+                IF ((jgetf_layer__cTransition(l_item) = jgetf_layer__cTransition(l_next)) & jm_equals_1__hT__cString(jgetf_name__cTransition(l_item), jgetf_name__cTransition(l_next))) THEN
+                    jm_remove_1__hI__cArrayList(this.f_active, l_index)
+                END
+                l_index := l_index - 1
+            END
+            IF jm_containsKey_1__hO__cWeakHashMap(this.f_completed, jgetf_gdObject__cGDGameLayer(jgetf_layer__cTransition(l_next))) THEN
+                jm_remove_1__hT__cHashSet(jm_get_1__hO__cWeakHashMap(this.f_completed, jgetf_gdObject__cGDGameLayer(jgetf_layer__cTransition(l_next))), jgetf_name__cTransition(l_next))
+            END
+            IF jm_update_1__hJ__cTransition(l_next, jgetf_start__cTransition(l_next)) THEN
+                GDPositionTweens__u_complete_1__hO(this, l_next)
+            ELSE
+                jm_add_1__hO__cArrayList(this.f_active, l_next)
+            END
+        END
+END m_schedule_1__pO_rV;
+PROCEDURE (this: GDPositionTweens) m_update_1__pJ_rV*(l_now: INT64);
+  VAR
+    l_index: INT32
+    l_transition_j1: Object
+BEGIN
+        IF TRUE THEN
+            l_index := (jm_size_0__h__cArrayList(this.f_cameraTransitions) - 1)
+            WHILE (l_index >= 0) DO
+                IF jm_update_1__hJ__cCameraTransition(jm_get_1__hI__cArrayList(this.f_cameraTransitions, l_index), l_now) THEN
+                    jm_remove_1__hI__cArrayList(this.f_cameraTransitions, l_index)
+                END
+                l_index := l_index - 1
+            END
+            l_index := (jm_size_0__h__cArrayList(this.f_sceneTransitions) - 1)
+            WHILE (l_index >= 0) DO
+                IF jm_update_1__hJ__cSceneTransition(jm_get_1__hI__cArrayList(this.f_sceneTransitions, l_index), l_now) THEN
+                    jm_remove_1__hI__cArrayList(this.f_sceneTransitions, l_index)
+                END
+                l_index := l_index - 1
+            END
+            l_index := (jm_size_0__h__cArrayList(this.f_active) - 1)
+            WHILE (l_index >= 0) DO
+                l_transition_j1 := jm_get_1__hI__cArrayList(this.f_active, l_index)
+                IF jm_update_1__hJ__cTransition(l_transition_j1, l_now) THEN
+                    jm_remove_1__hI__cArrayList(this.f_active, l_index)
+                    GDPositionTweens__u_complete_1__hO(this, l_transition_j1)
+                END
+                l_index := l_index - 1
+            END
+        END
+END m_update_1__pJ_rV;
+
+(*jclass CameraTransition extends Object*)
+(*jouter CameraTransition GDPositionTweens static*)
+TYPE
+  CameraTransition* = POINTER TO RECORD (Object)
+    f_state*: Object
+    f_name*: Object
+    f_layer*: Object
+    f_easing*: Object
+    f_fromX*: INT32
+    f_fromY*: INT32
+    f_toX*: LONGREAL
+    f_toY*: LONGREAL
+    f_start*: INT64
+    f_duration*: INT64
+  END
+VAR
+  CameraTransition__sinit: BOOLEAN
+PROCEDURE CameraTransition__clinit*();
+BEGIN
+    IF CameraTransition__sinit THEN RETURN END
+    CameraTransition__sinit := TRUE
+    Object__clinit()
+END CameraTransition__clinit;
+PROCEDURE CameraTransition__initFields*(this: CameraTransition);
+BEGIN
+END CameraTransition__initFields;
+PROCEDURE CameraTransition__init_7__pOTTDDTJ*(this: CameraTransition; l_state: Object; l_name: Object; l_layer_j1: Object; l_x: LONGREAL; l_y: LONGREAL; l_easing: Object; l_duration: INT64);
+BEGIN
+    Object__init_0__h(this)
+    CameraTransition__initFields(this)
+            this.f_state := l_state
+            this.f_name := l_name
+            this.f_layer := l_layer_j1
+            this.f_easing := l_easing
+            this.f_fromX := jm_cameraLeft_1__hT__cGDInstructionState(l_state, l_layer_j1)
+            this.f_fromY := jm_cameraTop_1__hT__cGDInstructionState(l_state, l_layer_j1)
+            this.f_toX := l_x
+            this.f_toY := l_y
+            this.f_start := jm_sceneTime_0__h__cGDInstructionState(l_state)
+            this.f_duration := l_duration
+END CameraTransition__init_7__pOTTDDTJ;
+PROCEDURE CameraTransition__new_7__pOTTDDTJ*(l_state: Object; l_name: Object; l_layer_j1: Object; l_x: LONGREAL; l_y: LONGREAL; l_easing: Object; l_duration: INT64): Object;
+  VAR this: CameraTransition
+BEGIN
+    CameraTransition__clinit()
+    NEW(this)
+    CameraTransition__init_7__pOTTDDTJ(this, l_state, l_name, l_layer_j1, l_x, l_y, l_easing, l_duration)
+    RETURN this
+END CameraTransition__new_7__pOTTDDTJ;
+PROCEDURE (this: CameraTransition) m_update_1__pJ_rZ*(l_now: INT64): BOOLEAN;
+  VAR
+    l_t: LONGREAL
+    l_progress: LONGREAL
+  PROCEDURE jif_N93522(): LONGREAL;
+  BEGIN
+    IF (this.f_duration <= 0) THEN RETURN 1 ELSE RETURN Math__s_max_2__hID(0, Math__s_min_2__hID(1, (jr_d(jr_d(((l_now - this.f_start)))) / jr_d(this.f_duration)))) END
+  END jif_N93522;
+  PROCEDURE jif_N93678(): LONGREAL;
+  BEGIN
+    IF (l_t >= jr_d(1.0D0)) THEN RETURN 1 ELSE RETURN GDPositionTweens__s_eased_2__hDT(l_t, this.f_easing) END
+  END jif_N93678;
+BEGIN
+            l_t := jif_N93522()
+            l_progress := jif_N93678()
+            jm_centerWorldView_3__hTII__cGDInstructionState(this.f_state, this.f_layer, jr_l2i(Math__s_round_1__hD((jr_d(jr_d(this.f_fromX)) + (((this.f_toX - jr_d(jr_d(this.f_fromX)))) * l_progress)))), jr_l2i(Math__s_round_1__hD((jr_d(jr_d(this.f_fromY)) + (((this.f_toY - jr_d(jr_d(this.f_fromY)))) * l_progress)))))
+            RETURN (l_t >= jr_d(1.0D0))
+    RETURN FALSE
+END m_update_1__pJ_rZ;
+
+(*jclass SceneTransition extends Object*)
+(*jouter SceneTransition GDPositionTweens static*)
+TYPE
+  SceneTransition* = POINTER TO RECORD (Object)
+    f_scene*: Object
+    f_variables*: Object
+    f_name*: Object
+    f_path*: Object
+    f_easing*: Object
+    f_initial*: LONGREAL
+    f_target*: LONGREAL
+    f_start*: INT64
+    f_duration*: INT64
+  END
+VAR
+  SceneTransition__sinit: BOOLEAN
+PROCEDURE SceneTransition__clinit*();
+BEGIN
+    IF SceneTransition__sinit THEN RETURN END
+    SceneTransition__sinit := TRUE
+    Object__clinit()
+END SceneTransition__clinit;
+PROCEDURE SceneTransition__initFields*(this: SceneTransition);
+BEGIN
+END SceneTransition__initFields;
+PROCEDURE SceneTransition__init_8__pOOTTDTJJ*(this: SceneTransition; l_scene: Object; l_variables: Object; l_name: Object; l_path: Object; l_target: LONGREAL; l_easing: Object; l_start: INT64; l_duration: INT64);
+  VAR
+    l_value: Object
+  PROCEDURE jif_N95322(): LONGREAL;
+  BEGIN
+    IF jisa_Number(l_value) THEN RETURN jm_doubleValue_0__h__cNumber((jcast_Number(l_value))) ELSE RETURN 0 END
+  END jif_N95322;
+BEGIN
+    Object__init_0__h(this)
+    SceneTransition__initFields(this)
+            this.f_scene := l_scene
+            this.f_variables := l_variables
+            this.f_name := l_name
+            this.f_path := l_path
+            this.f_target := l_target
+            this.f_easing := l_easing
+            this.f_start := l_start
+            this.f_duration := l_duration
+            l_value := jm_get_2__hOT__cGDInstructionVariables(l_variables, l_scene, l_path)
+            this.f_initial := jif_N95322()
+END SceneTransition__init_8__pOOTTDTJJ;
+PROCEDURE SceneTransition__new_8__pOOTTDTJJ*(l_scene: Object; l_variables: Object; l_name: Object; l_path: Object; l_target: LONGREAL; l_easing: Object; l_start: INT64; l_duration: INT64): Object;
+  VAR this: SceneTransition
+BEGIN
+    SceneTransition__clinit()
+    NEW(this)
+    SceneTransition__init_8__pOOTTDTJJ(this, l_scene, l_variables, l_name, l_path, l_target, l_easing, l_start, l_duration)
+    RETURN this
+END SceneTransition__new_8__pOOTTDTJJ;
+PROCEDURE (this: SceneTransition) m_update_1__pJ_rZ*(l_now: INT64): BOOLEAN;
+  VAR
+    l_t: LONGREAL
+    l_value_j1: LONGREAL
+  PROCEDURE jif_N95611(): LONGREAL;
+  BEGIN
+    IF (this.f_duration <= 0) THEN RETURN 1 ELSE RETURN Math__s_min_2__hID(1, Math__s_max_2__hID(0, (jr_d(jr_d(((l_now - this.f_start)))) / jr_d(this.f_duration)))) END
+  END jif_N95611;
+  PROCEDURE jif_N95767(): LONGREAL;
+  BEGIN
+    IF (l_t >= jr_d(1.0D0)) THEN RETURN this.f_target ELSE RETURN (this.f_initial + (((this.f_target - this.f_initial)) * GDPositionTweens__s_eased_2__hDT(l_t, this.f_easing))) END
+  END jif_N95767;
+BEGIN
+            l_t := jif_N95611()
+            l_value_j1 := jif_N95767()
+            jm_set_3__hOTD__cGDInstructionVariables(this.f_variables, this.f_scene, this.f_path, l_value_j1)
+            RETURN (l_t >= jr_d(1.0D0))
+    RETURN FALSE
+END m_update_1__pJ_rZ;
+
+(*jclass Transition extends Object*)
+(*jouter Transition GDPositionTweens static*)
+TYPE
+  Transition* = POINTER TO RECORD (Object)
+    f_layer*: Object
+    f_owner*: Object
+    f_name*: Object
+    f_horizontal*: BOOLEAN
+    f_distance*: LONGREAL
+    f_angular*: BOOLEAN
+    f_resizing*: BOOLEAN
+    f_scaling*: BOOLEAN
+    f_initialScaleX*: REAL
+    f_initialScaleY*: REAL
+    f_initialSize*: INT32
+    f_alpha*: BOOLEAN
+    f_initialOpacity*: REAL
+    f_initialAngle*: INT32
+    f_easing*: Object
+    f_start*: INT64
+    f_duration*: INT64
+    f_destroy*: BOOLEAN
+    f_advanced*: INT32
+    f_otherDistance*: LONGREAL
+    f_otherAdvanced*: INT32
+  END
+VAR
+  Transition__sinit: BOOLEAN
+PROCEDURE Transition__clinit*();
+BEGIN
+    IF Transition__sinit THEN RETURN END
+    Transition__sinit := TRUE
+    Object__clinit()
+END Transition__clinit;
+PROCEDURE Transition__initFields*(this: Transition);
+BEGIN
+END Transition__initFields;
+PROCEDURE Transition__init_8__pOTZDTJJZ*(this: Transition; l_layer_j2: Object; l_name: Object; l_horizontal: BOOLEAN; l_target: LONGREAL; l_easing: Object; l_start: INT64; l_duration: INT64; l_destroy: BOOLEAN);
+  PROCEDURE jif_N97302(): INT32;
+  BEGIN
+    IF l_horizontal THEN RETURN jm_getXP_0__h__cGDGameLayer(l_layer_j2) ELSE RETURN jm_getYP_0__h__cGDGameLayer(l_layer_j2) END
+  END jif_N97302;
+BEGIN
+    Object__init_0__h(this)
+    Transition__initFields(this)
+            this.f_layer := l_layer_j2
+            this.f_owner := jgetf_gdObject__cGDGameLayer(l_layer_j2)
+            this.f_name := l_name
+            this.f_horizontal := l_horizontal
+            this.f_distance := (l_target - jr_d(jr_d((jif_N97302()))))
+            this.f_easing := l_easing
+            this.f_start := l_start
+            this.f_duration := l_duration
+            this.f_destroy := l_destroy
+END Transition__init_8__pOTZDTJJZ;
+PROCEDURE Transition__new_8__pOTZDTJJZ*(l_layer_j2: Object; l_name: Object; l_horizontal: BOOLEAN; l_target: LONGREAL; l_easing: Object; l_start: INT64; l_duration: INT64; l_destroy: BOOLEAN): Object;
+  VAR this: Transition
+BEGIN
+    Transition__clinit()
+    NEW(this)
+    Transition__init_8__pOTZDTJJZ(this, l_layer_j2, l_name, l_horizontal, l_target, l_easing, l_start, l_duration, l_destroy)
+    RETURN this
+END Transition__new_8__pOTZDTJJZ;
+PROCEDURE (this: Transition) m_progress_1__pJ_rD*(l_now: INT64): LONGREAL;
+  PROCEDURE jif_N97655(): LONGREAL;
+  BEGIN
+    IF (this.f_duration <= 0) THEN RETURN 1.0D0 ELSE RETURN Math__s_max_2__hID(0, Math__s_min_2__hID(1, (jr_d(jr_d(((l_now - this.f_start)))) / jr_d(this.f_duration)))) END
+  END jif_N97655;
+BEGIN
+            RETURN jif_N97655()
+    RETURN 0.0D0
+END m_progress_1__pJ_rD;
+PROCEDURE (this: Transition) m_update_1__pJ_rZ*(l_now: INT64): BOOLEAN;
+  VAR
+    l_t: LONGREAL
+BEGIN
+            IF ((jgetf_gdObject__cString(this.f_layer) # this.f_owner) OR jm_isDestroyed_0__h__cString(this.f_layer)) THEN
+                RETURN TRUE
+            END
+            l_t := Transition__u_progress_1__hJ(this, l_now)
+            Transition__u_apply_1__hD(this, GDPositionTweens__s_eased_2__hDT(l_t, this.f_easing))
+            IF ((l_t >= jr_d(1.0D0)) & this.f_destroy) THEN
+                jm_setDestroyed_1__hZ__cString(this.f_layer, TRUE)
+            END
+            RETURN (l_t >= jr_d(1.0D0))
+    RETURN FALSE
+END m_update_1__pJ_rZ;
+PROCEDURE (this: Transition) m_apply_1__pD_rV*(l_progress: LONGREAL);
+  VAR
+    l_amount: INT32
+    l_delta: INT32
+    l_otherAmount: INT32
+    l_otherDelta: INT32
+    l_dimension: INT32
+  PROCEDURE jif_N98636(): INT32;
+  BEGIN
+    IF this.f_horizontal THEN RETURN l_delta ELSE RETURN l_otherDelta END
+  END jif_N98636;
+  PROCEDURE jif_N98695(): INT32;
+  BEGIN
+    IF this.f_horizontal THEN RETURN l_otherDelta ELSE RETURN l_delta END
+  END jif_N98695;
+  PROCEDURE jif_N99139(): INT32;
+  BEGIN
+    IF this.f_horizontal THEN RETURN l_dimension ELSE RETURN jgetf_width(jgetf_gdObject__cString(this.f_layer)) END
+  END jif_N99139;
+  PROCEDURE jif_N99189(): INT32;
+  BEGIN
+    IF this.f_horizontal THEN RETURN jgetf_height(jgetf_gdObject__cString(this.f_layer)) ELSE RETURN l_dimension END
+  END jif_N99189;
+BEGIN
+            l_amount := jr_l2i(Math__s_round_1__hD((this.f_distance * l_progress)))
+            l_delta := (l_amount - this.f_advanced)
+            this.f_advanced := l_amount
+            l_otherAmount := jr_l2i(Math__s_round_1__hD((this.f_otherDistance * l_progress)))
+            l_otherDelta := (l_otherAmount - this.f_otherAdvanced)
+            this.f_otherAdvanced := l_otherAmount
+            IF this.f_scaling THEN
+                jgetf_scaleX__cGDObject(this.f_owner) := jr_d2f(((jr_d(this.f_initialScaleX) + (this.f_distance * l_progress))))
+                jgetf_scaleY__cGDObject(this.f_owner) := jr_d2f(((jr_d(this.f_initialScaleY) + (this.f_otherDistance * l_progress))))
+                jm_updateGDObject_1__hI__cString(this.f_layer, 0)
+            ELSIF this.f_resizing THEN
+                l_dimension := Math__s_max_2__hII(0, (this.f_initialSize + l_amount))
+                jm_updateSize_2__hII(jgetf_gdObject__cString(this.f_layer), jif_N99139(), jif_N99189())
+                jm_updateSize_0__h__cString(this.f_layer)
+            ELSIF this.f_alpha THEN
+                jgetf_opacity(jgetf_gdObject__cString(this.f_layer)) := jr_d2f(((jr_d(this.f_initialOpacity) + (this.f_distance * l_progress))))
+                jm_updateGDObject_1__hI__cString(this.f_layer, 0)
+            ELSIF this.f_angular THEN
+                IF (l_delta # 0) THEN
+                    jm_setAngle_2__hIT(jgetf_gdObject__cString(this.f_layer), jr_i16(((this.f_initialAngle + l_amount))), this.f_layer)
+                END
+            ELSIF ((l_delta # 0) OR (l_otherDelta # 0)) THEN
+                jm_setPosition_3__hIII__cString(this.f_layer, (jm_getXP_0__h__cString(this.f_layer) + (jif_N98636())), (jm_getYP_0__h__cString(this.f_layer) + (jif_N98695())), jm_getZP_0__h__cString(this.f_layer))
+                jm_updateGDObject_1__hI__cString(this.f_layer, 0)
+            END
+END m_apply_1__pD_rV;
+
+(*jclass VariableTransition extends Transition*)
+(*jouter VariableTransition GDPositionTweens static*)
+TYPE
+  VariableTransition* = POINTER TO RECORD (Transition)
+    f_variables*: Object
+    f_path*: Object
+    f_initial*: LONGREAL
+    f_target*: LONGREAL
+  END
+VAR
+  VariableTransition__sinit: BOOLEAN
+PROCEDURE VariableTransition__clinit*();
+BEGIN
+    IF VariableTransition__sinit THEN RETURN END
+    VariableTransition__sinit := TRUE
+    Transition__clinit()
+END VariableTransition__clinit;
+PROCEDURE VariableTransition__initFields*(this: VariableTransition);
+BEGIN
+END VariableTransition__initFields;
+PROCEDURE VariableTransition__init_9__pOTTODTJJZ*(this: VariableTransition; l_layer_j2: Object; l_name: Object; l_path: Object; l_variables: Object; l_target: LONGREAL; l_easing: Object; l_start: INT64; l_duration: INT64; l_destroy: BOOLEAN);
+  VAR
+    l_value: Object
+  PROCEDURE jif_N99930(): LONGREAL;
+  BEGIN
+    IF jisa_Number(l_value) THEN RETURN jm_doubleValue_0__h__cNumber((jcast_Number(l_value))) ELSE RETURN 0.0D0 END
+  END jif_N99930;
+BEGIN
+            Transition__init_8__hOTZITJJZ(this, l_layer_j2, l_name, TRUE, jm_getXP_0__h__cGDGameLayer(l_layer_j2), l_easing, l_start, l_duration, l_destroy)
+            VariableTransition__initFields(this)
+            this.f_variables := l_variables
+            this.f_path := l_path
+            this.f_target := l_target
+            l_value := jm_get_2__hOT__cGDInstructionVariables(l_variables, this.f_owner, l_path)
+            this.f_initial := jif_N99930()
+END VariableTransition__init_9__pOTTODTJJZ;
+PROCEDURE VariableTransition__new_9__pOTTODTJJZ*(l_layer_j2: Object; l_name: Object; l_path: Object; l_variables: Object; l_target: LONGREAL; l_easing: Object; l_start: INT64; l_duration: INT64; l_destroy: BOOLEAN): Object;
+  VAR this: VariableTransition
+BEGIN
+    VariableTransition__clinit()
+    NEW(this)
+    VariableTransition__init_9__pOTTODTJJZ(this, l_layer_j2, l_name, l_path, l_variables, l_target, l_easing, l_start, l_duration, l_destroy)
+    RETURN this
+END VariableTransition__new_9__pOTTODTJJZ;
+PROCEDURE (this: VariableTransition) m_apply_1__pD_rV*(l_progress: LONGREAL);
+  PROCEDURE jif_N100266(): LONGREAL;
+  BEGIN
+    IF (l_progress = 1.0D0) THEN RETURN this.f_target ELSE RETURN (this.f_initial + (((this.f_target - this.f_initial)) * l_progress)) END
+  END jif_N100266;
+BEGIN
+            jm_set_3__hOTD__cGDInstructionVariables(this.f_variables, this.f_owner, this.f_path, jif_N100266())
+END m_apply_1__pD_rV;
+

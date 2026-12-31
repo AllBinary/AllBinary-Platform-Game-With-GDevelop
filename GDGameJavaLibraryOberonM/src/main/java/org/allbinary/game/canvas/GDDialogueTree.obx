@@ -1,0 +1,602 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDDialogueTree extends Object*)
+TYPE
+  GDDialogueTree* = POINTER TO RECORD (Object)
+    f_branches*: Object
+    f_visited*: Object
+    f_flags*: Object
+    f_lines*: Object
+    f_choices*: Object
+    f_destinations*: Object
+    f_enabled*: Object
+    f_offsets*: Object
+    f_directives*: Object
+    f_commands*: Object
+    f_nextDirective*: INT32
+    f_kind*: Object
+    f_line*: Object
+    f_command*: Object
+    f_parameters*: Object
+    f_cursor*: INT32
+    f_visible*: INT32
+    f_selected*: INT32
+    f_changed*: INT64
+    f_called*: INT64
+    f_waitUntil*: INT64
+  END
+VAR
+  GDDialogueTree__sinit: BOOLEAN
+  GDDialogueTree__sv_RESOURCES*: Object
+  GDDialogueTree__sv_HEX*: Object
+PROCEDURE GDDialogueTree__sget_RESOURCES*(): Object; BEGIN GDDialogueTree__clinit(); RETURN GDDialogueTree__sv_RESOURCES END GDDialogueTree__sget_RESOURCES;
+PROCEDURE GDDialogueTree__sset_RESOURCES*(v: Object): Object; BEGIN GDDialogueTree__clinit(); GDDialogueTree__sv_RESOURCES := v; RETURN v END GDDialogueTree__sset_RESOURCES;
+PROCEDURE GDDialogueTree__sget_HEX*(): Object; BEGIN GDDialogueTree__clinit(); RETURN GDDialogueTree__sv_HEX END GDDialogueTree__sget_HEX;
+PROCEDURE GDDialogueTree__sset_HEX*(v: Object): Object; BEGIN GDDialogueTree__clinit(); GDDialogueTree__sv_HEX := v; RETURN v END GDDialogueTree__sset_HEX;
+PROCEDURE GDDialogueTree__clinit*();
+BEGIN
+    IF GDDialogueTree__sinit THEN RETURN END
+    GDDialogueTree__sinit := TRUE
+    Object__clinit()
+    GDDialogueTree__sv_RESOURCES := HashMap__new_0__h()
+    GDDialogueTree__sv_HEX := jr_str("0123456789abcdef")
+END GDDialogueTree__clinit;
+PROCEDURE GDDialogueTree__initFields*(this: GDDialogueTree);
+BEGIN
+    this.f_branches := HashMap__new_0__h()
+    this.f_visited := HashSet__new_0__h()
+    this.f_flags := HashMap__new_0__h()
+    this.f_lines := ArrayList__new_0__h()
+    this.f_choices := ArrayList__new_0__h()
+    this.f_destinations := ArrayList__new_0__h()
+    this.f_enabled := ArrayList__new_0__h()
+    this.f_offsets := ArrayList__new_0__h()
+    this.f_directives := ArrayList__new_0__h()
+    this.f_commands := HashMap__new_0__h()
+    this.f_kind := jr_str("")
+    this.f_line := jr_str("")
+    this.f_command := jr_str("")
+    this.f_parameters := jr_str("")
+    this.f_changed := (-1)
+    this.f_called := (-1)
+END GDDialogueTree__initFields;
+PROCEDURE GDDialogueTree__init_0__p*(this: GDDialogueTree);
+BEGIN
+    Object__init_0__h(this)
+    GDDialogueTree__initFields(this)
+END GDDialogueTree__init_0__p;
+PROCEDURE GDDialogueTree__new_0__p*(): Object;
+  VAR this: GDDialogueTree
+BEGIN
+    GDDialogueTree__clinit()
+    NEW(this)
+    GDDialogueTree__init_0__p(this)
+    RETURN this
+END GDDialogueTree__new_0__p;
+(*jparams GDDialogueTree__s_register_2__pTAT String,_*)
+PROCEDURE GDDialogueTree__s_register_2__pTAT*(l_name: Object; l_chunks: JObjArray);
+  VAR
+    l_count: INT32
+    l_chunk: Object
+    l_bytes: JIntArray
+    l_index: INT32
+    l_high: INT32
+    l_low: INT32
+    l_i: INT32
+    jfi_N82555: INT32
+    jfit_N82555: JObjArray
+    jfi_N82803: INT32
+    jfit_N82803: JObjArray
+BEGIN
+    GDDialogueTree__clinit()
+        l_count := 0
+        jfit_N82555 := l_chunks
+        jfi_N82555 := 0
+        LOOP
+            IF jfi_N82555 >= jfit_N82555.jlen THEN EXIT END
+            l_chunk := jfit_N82555.a[jfi_N82555]; jfi_N82555 := jfi_N82555 + 1
+            IF ((BITAND(jm_length_0__h__cString(l_chunk), 1)) # 0) THEN
+                jr_throw(IOException__new_1__hT(jr_str("Incomplete dialogue data")))
+            END
+            l_count := (l_count + jr_idiv(jm_length_0__h__cString(l_chunk), 2))
+        END
+        l_bytes := jr_newIntArray(l_count)
+        l_index := 0
+        jfit_N82803 := l_chunks
+        jfi_N82803 := 0
+        LOOP
+            IF jfi_N82803 >= jfit_N82803.jlen THEN EXIT END
+            l_chunk := jfit_N82803.a[jfi_N82803]; jfi_N82803 := jfi_N82803 + 1
+            l_i := 0
+            WHILE (l_i < jm_length_0__h__cString(l_chunk)) DO
+                l_high := jm_indexOf_1__hC__cString(GDDialogueTree__sget_HEX(), jm_charAt_1__hI__cString(l_chunk, l_i))
+                l_low := jm_indexOf_1__hC__cString(GDDialogueTree__sget_HEX(), jm_charAt_1__hI__cString(l_chunk, (l_i + 1)))
+                IF ((l_high < 0) OR (l_low < 0)) THEN
+                    jr_throw(IOException__new_1__hT(jr_str("Invalid dialogue data")))
+                END
+                l_bytes.a[jr_postincI(l_index)] := jr_i8((BITOR((jr_ishl(l_high, 4)), l_low)))
+                l_i := (l_i + 2)
+            END
+        END
+        jm_put_2__hTT__cHashMap(GDDialogueTree__sget_RESOURCES(), l_name, String__new_2__hABT(l_bytes, jr_str("UTF-8")))
+END GDDialogueTree__s_register_2__pTAT;
+(*jparams GDDialogueTree__m_load_1__pT_rV String*)
+PROCEDURE (this: GDDialogueTree) m_load_1__pT_rV*(l_file: Object);
+BEGIN
+        IF ((((jm_isEmpty_0__h__cString(l_file) OR jm_contains_1__hT__cString(l_file, jr_str(".."))) OR jm_contains_1__hT__cString(l_file, jr_str(":"))) OR jm_contains_1__hT__cString(l_file, jr_str("/"))) OR jm_contains_1__hT__cString(l_file, jr_strx("\\"))) THEN
+            jr_throw(IOException__new_1__hT(jr_str("Expected a local dialogue resource")))
+        END
+        IF (~jm_containsKey_1__hT__cHashMap(GDDialogueTree__sget_RESOURCES(), l_file)) THEN
+            jr_throw(IOException__new_1__hT(jr_concat(jr_str("Missing dialogue file "), l_file)))
+        END
+        GDDialogueTree__u_read_1__hO(this, jm_get_1__hT__cHashMap(GDDialogueTree__sget_RESOURCES(), l_file))
+END m_load_1__pT_rV;
+(*jparams GDDialogueTree__m_read_1__pT_rV String*)
+PROCEDURE (this: GDDialogueTree) m_read_1__pT_rV*(l_data: Object);
+  VAR
+    l_tree: Object
+    l_node: Object
+    l_i: INT32
+BEGIN
+        l_tree := JSONArray__new_1__hT(l_data)
+        jm_clear_0__h__cHashMap(this.f_branches)
+        this.f_kind := jr_str("")
+        l_i := 0
+        WHILE (l_i < jm_length_0__h__cJSONArray(l_tree)) DO
+            l_node := jm_getJSONObject_1__hI__cJSONArray(l_tree, l_i)
+            jm_put_2__hTT__cHashMap(this.f_branches, jm_trim_0__h__cString(jm_getString_1__hT__cJSONObject(l_node, jr_str("title"))), jm_getString_1__hT__cJSONObject(l_node, jr_str("body")))
+            l_i := l_i + 1
+        END
+END m_read_1__pT_rV;
+(*jparams GDDialogueTree__m_condition_1__pT_rZ String*)
+PROCEDURE (this: GDDialogueTree) m_condition_1__pT_rZ*(l_text: Object): BOOLEAN;
+  VAR
+    l_and: INT32
+    l_eq: INT32
+    l_key: Object
+    l_expected: BOOLEAN
+  PROCEDURE jif_N85508(): Object;
+  BEGIN
+    IF (l_eq < 0) THEN RETURN l_text ELSE RETURN jm_substring_2__hII__cString(l_text, 0, l_eq) END
+  END jif_N85508;
+BEGIN
+        l_and := jm_indexOf_1__hT__cString(l_text, jr_str(" and "))
+        IF (l_and >= 0) THEN
+            RETURN (GDDialogueTree__u_condition_1__hT(this, jm_substring_2__hII__cString(l_text, 0, l_and)) & GDDialogueTree__u_condition_1__hT(this, jm_substring_1__hI__cString(l_text, (l_and + 5))))
+        END
+        l_eq := jm_indexOf_1__hT__cString(l_text, jr_str("=="))
+        l_key := jm_trim_0__h__cString(jm_replace_2__hTT((jif_N85508()), jr_str("$"), jr_str("")))
+        l_expected := ((l_eq < 0) OR jm_equalsIgnoreCase_1__hT__cString(jr_str("true"), jm_trim_0__h__cString(jm_substring_1__hI__cString(l_text, (l_eq + 2)))))
+        RETURN (jm_booleanValue_0__h__cBoolean(jm_getOrDefault_2__hTZ__cHashMap(this.f_flags, l_key, FALSE)) = l_expected)
+    RETURN FALSE
+END m_condition_1__pT_rZ;
+PROCEDURE (this: GDDialogueTree) m_active_0__p_rZ*(): BOOLEAN;
+BEGIN
+        RETURN (jm_isEmpty_0__h__cArrayList(this.f_enabled) OR jm_booleanValue_0__h__cBoolean(jm_get_1__hI__cArrayList(this.f_enabled, (jm_size_0__h__cArrayList(this.f_enabled) - 1))))
+    RETURN FALSE
+END m_active_0__p_rZ;
+(*jparams GDDialogueTree__m_start_2__pTJ_rV String,_*)
+PROCEDURE (this: GDDialogueTree) m_start_2__pTJ_rV*(l_title: Object; l_frame: INT64);
+  VAR
+    l_body: Object
+    l_end: INT32
+    l_line: Object
+    l_at: INT32
+  PROCEDURE jif_N86395(): INT32;
+  BEGIN
+    IF (l_end < 0) THEN RETURN jm_length_0__h__cString(l_body) ELSE RETURN l_end END
+  END jif_N86395;
+  PROCEDURE jif_N86540(): INT32;
+  BEGIN
+    IF (l_end < 0) THEN RETURN jm_length_0__h__cString(l_body) ELSE RETURN (l_end + 1) END
+  END jif_N86540;
+BEGIN
+        this.f_kind := jr_str("")
+        IF (~jm_containsKey_1__hT__cHashMap(this.f_branches, l_title)) THEN
+            RETURN
+        END
+        jm_add_1__hT__cHashSet(this.f_visited, l_title)
+        jm_clear_0__h__cArrayList(this.f_lines)
+        jm_clear_0__h__cArrayList(this.f_enabled)
+        jm_clear_0__h__cArrayList(this.f_choices)
+        jm_clear_0__h__cArrayList(this.f_destinations)
+        this.f_cursor := 0
+        this.f_waitUntil := 0
+        this.f_line := jr_str("")
+        this.f_visible := 0
+        l_body := jm_get_1__hT__cHashMap(this.f_branches, l_title)
+        l_at := 0
+        WHILE (l_at < jm_length_0__h__cString(l_body)) DO
+            l_end := jm_indexOf_2__hCI__cString(l_body, 10, l_at)
+            l_line := jm_trim_0__h__cString(jm_substring_2__hII__cString(l_body, l_at, jif_N86395()))
+            IF (~jm_isEmpty_0__h__cString(l_line)) THEN
+                jm_add_1__hT__cArrayList(this.f_lines, l_line)
+            END
+            l_at := jif_N86540()
+        END
+        GDDialogueTree__u_next_1__hJ(this, l_frame)
+END m_start_2__pTJ_rV;
+(*jparams GDDialogueTree__m_command_2__pTJ_rV String,_*)
+PROCEDURE (this: GDDialogueTree) m_command_2__pTJ_rV*(l_token: Object; l_frame: INT64);
+  VAR
+    l_space: INT32
+    l_name: Object
+    l_arguments: Object
+    l_separator: INT32
+    l_prior: BOOLEAN
+  PROCEDURE jif_N86816(): Object;
+  BEGIN
+    IF (l_space < 0) THEN RETURN l_token ELSE RETURN jm_substring_2__hII__cString(l_token, 0, l_space) END
+  END jif_N86816;
+  PROCEDURE jif_N86910(): Object;
+  BEGIN
+    IF (l_space < 0) THEN RETURN jr_str("") ELSE RETURN jm_trim_0__h__cString(jm_substring_1__hI__cString(l_token, (l_space + 1))) END
+  END jif_N86910;
+BEGIN
+        l_space := jm_indexOf_1__hC__cString(l_token, 32)
+        l_name := jif_N86816()
+        l_arguments := jif_N86910()
+        IF jm_equals_1__hT__cString(jr_str("if"), l_name) THEN
+            jm_add_1__hZ__cArrayList(this.f_enabled, (GDDialogueTree__u_active_0__h(this) & GDDialogueTree__u_condition_1__hT(this, l_arguments)))
+        ELSIF (jm_equals_1__hT__cString(jr_str("else"), l_name) & (~jm_isEmpty_0__h__cArrayList(this.f_enabled))) THEN
+            l_prior := jm_booleanValue_0__h__cBoolean(jm_remove_1__hI__cArrayList(this.f_enabled, (jm_size_0__h__cArrayList(this.f_enabled) - 1)))
+            jm_add_1__hZ__cArrayList(this.f_enabled, (GDDialogueTree__u_active_0__h(this) & (~l_prior)))
+        ELSIF (jm_equals_1__hT__cString(jr_str("endif"), l_name) & (~jm_isEmpty_0__h__cArrayList(this.f_enabled))) THEN
+            jm_remove_1__hI__cArrayList(this.f_enabled, (jm_size_0__h__cArrayList(this.f_enabled) - 1))
+        ELSIF GDDialogueTree__u_active_0__h(this) THEN
+            l_separator := jm_indexOf_1__hT__cString(l_arguments, jr_str(" to "))
+            IF (jm_equals_1__hT__cString(jr_str("set"), l_name) & (l_separator > 0)) THEN
+                jm_put_2__hTO__cHashMap(this.f_flags, jm_trim_0__h__cString(jm_replace_2__hTT__cString(jm_substring_2__hII__cString(l_arguments, 0, l_separator), jr_str("$"), jr_str(""))), Boolean__s_valueOf_1__hT(jm_trim_0__h__cString(jm_substring_1__hI__cString(l_arguments, (l_separator + 4)))))
+            ELSIF jm_equals_1__hT__cString(jr_str("wait"), l_name) THEN
+                this.f_waitUntil := (System__s_currentTimeMillis_0__h() + Integer__s_parseInt_1__hT(l_arguments))
+            ELSE
+                IF (this.f_called # l_frame) THEN
+                    jm_clear_0__h__cHashMap(this.f_commands)
+                END
+                jm_put_2__hTT__cHashMap(this.f_commands, l_name, l_arguments)
+                this.f_command := l_name
+                this.f_parameters := l_arguments
+                this.f_called := l_frame
+            END
+        END
+END m_command_2__pTJ_rV;
+PROCEDURE (this: GDDialogueTree) m_next_1__pJ_rV*(l_frame: INT64);
+  VAR
+    l_value: Object
+    l_end: INT32
+    l_option: INT32
+    l_close: INT32
+    l_item: Object
+    l_bar: INT32
+    l_content: Object
+    l_start: INT32
+    l_open: INT32
+  PROCEDURE jif_N88956(): Object;
+  BEGIN
+    IF (l_bar < 0) THEN RETURN l_item ELSE RETURN jm_trim_0__h__cString(jm_substring_2__hII__cString(l_item, 0, l_bar)) END
+  END jif_N88956;
+  PROCEDURE jif_N89654(): INT32;
+  BEGIN
+    IF (l_open < 0) THEN RETURN (-1) ELSE RETURN jm_indexOf_2__hTI__cString(l_value, jr_str(">>"), (l_open + 2)) END
+  END jif_N89654;
+BEGIN
+        this.f_kind := jr_str("")
+        jm_clear_0__h__cArrayList(this.f_choices)
+        jm_clear_0__h__cArrayList(this.f_destinations)
+        LOOP
+            IF ~((this.f_cursor < jm_size_0__h__cArrayList(this.f_lines))) THEN EXIT END
+            LOOP
+            l_value := jm_get_1__hI__cArrayList(this.f_lines, jr_postincI(this.f_cursor))
+            WHILE (jm_startsWith_1__hT__cString(l_value, jr_str("<<")) & jm_contains_1__hT__cString(l_value, jr_str(">>"))) DO
+                l_end := jm_indexOf_1__hT__cString(l_value, jr_str(">>"))
+                GDDialogueTree__u_command_2__hTJ(this, jm_trim_0__h__cString(jm_substring_2__hII__cString(l_value, 2, l_end)), l_frame)
+                l_value := jm_trim_0__h__cString(jm_substring_1__hI__cString(l_value, (l_end + 2)))
+            END
+            IF ((~GDDialogueTree__u_active_0__h(this)) OR jm_isEmpty_0__h__cString(l_value)) THEN
+                EXIT
+            END
+            l_option := jm_indexOf_1__hT__cString(l_value, jr_str("[["))
+            IF (l_option > 0) THEN
+                jm_add_2__hIT__cArrayList(this.f_lines, this.f_cursor, jm_substring_1__hI__cString(l_value, l_option))
+                l_value := jm_trim_0__h__cString(jm_substring_2__hII__cString(l_value, 0, l_option))
+            END
+            IF (jm_startsWith_1__hT__cString(l_value, jr_str("[[")) & jm_contains_1__hT__cString(l_value, jr_str("]]"))) THEN
+                WHILE (jm_startsWith_1__hT__cString(l_value, jr_str("[[")) & jm_contains_1__hT__cString(l_value, jr_str("]]"))) DO
+                    l_close := jm_indexOf_1__hT__cString(l_value, jr_str("]]"))
+                    l_item := jm_trim_0__h__cString(jm_substring_2__hII__cString(l_value, 2, l_close))
+                    l_bar := jm_indexOf_1__hC__cString(l_item, 124)
+                    jm_add_1__hT__cArrayList(this.f_choices, jif_N88956())
+                    jm_add_1__hT__cArrayList(this.f_destinations, jm_trim_0__h__cString(jm_substring_1__hI__cString(l_item, (l_bar + 1))))
+                    l_value := jm_trim_0__h__cString(jm_substring_1__hI__cString(l_value, (l_close + 2)))
+                END
+                IF ((this.f_cursor < jm_size_0__h__cArrayList(this.f_lines)) & jm_startsWith_1__hT__cObject(jm_get_1__hI__cArrayList(this.f_lines, this.f_cursor), jr_str("[["))) THEN
+                    EXIT
+                END
+                this.f_kind := jr_str("options")
+                this.f_selected := 0
+                this.f_changed := l_frame
+                RETURN
+            END
+            this.f_kind := jr_str("text")
+            jm_clear_0__h__cArrayList(this.f_offsets)
+            jm_clear_0__h__cArrayList(this.f_directives)
+            this.f_nextDirective := 0
+            l_content := StringBuilder__new_0__h()
+            l_start := 0
+            LOOP
+                IF ~((l_start < jm_length_0__h__cString(l_value))) THEN EXIT END
+                l_open := jm_indexOf_2__hTI__cString(l_value, jr_str("<<"), l_start)
+                l_close := jif_N89654()
+                IF (l_close < 0) THEN
+                    jm_append_1__hT__cStringBuilder(l_content, jm_substring_1__hI__cString(l_value, l_start))
+                    EXIT
+                END
+                jm_append_1__hT__cStringBuilder(l_content, jm_substring_2__hII__cString(l_value, l_start, l_open))
+                jm_add_1__hI__cArrayList(this.f_offsets, jm_length_0__h__cStringBuilder(l_content))
+                jm_add_1__hT__cArrayList(this.f_directives, jm_trim_0__h__cString(jm_substring_2__hII__cString(l_value, (l_open + 2), l_close)))
+                l_start := (l_close + 2)
+            END
+            this.f_line := jm_toString_0__h__cStringBuilder(l_content)
+            this.f_visible := 0
+            RETURN
+                EXIT
+            END
+        END
+END m_next_1__pJ_rV;
+PROCEDURE (this: GDDialogueTree) m_optionCount_0__p_rI*(): INT32;
+BEGIN
+        RETURN jm_size_0__h__cArrayList(this.f_choices)
+    RETURN 0
+END m_optionCount_0__p_rI;
+PROCEDURE (this: GDDialogueTree) m_option_1__pI_rT*(l_index: INT32): Object;
+  PROCEDURE jif_N90248(): Object;
+  BEGIN
+    IF ((l_index >= 0) & (l_index < jm_size_0__h__cArrayList(this.f_choices))) THEN RETURN jm_get_1__hI__cArrayList(this.f_choices, l_index) ELSE RETURN jr_str("") END
+  END jif_N90248;
+BEGIN
+        RETURN jif_N90248()
+    RETURN NIL
+END m_option_1__pI_rT;
+(*jparams GDDialogueTree__m_expression_2__pTT_rT String,String*)
+PROCEDURE (this: GDDialogueTree) m_expression_2__pTT_rT*(l_function: Object; l_argument: Object): Object;
+  VAR
+    l_parts: JObjArray
+    l_index: INT32
+    l_text_j1: Object
+    l_i: INT32
+    jsw_N90387: Object
+    jswcont_N90387: BOOLEAN
+  PROCEDURE jif_N90676(): Object;
+  BEGIN
+    IF ((l_index >= 0) & (l_index < jr_alen(l_parts))) THEN RETURN l_parts.a[l_index] ELSE RETURN jr_str("") END
+  END jif_N90676;
+  PROCEDURE jif_N90908(): Object;
+  BEGIN
+    IF (l_i = this.f_selected) THEN RETURN l_argument ELSE RETURN jr_str(" ") END
+  END jif_N90908;
+BEGIN
+        jswcont_N90387 := FALSE
+        jsw_N90387 := l_function
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N90387 = jr_str("LineText")) THEN
+                RETURN this.f_line
+            ELSIF (jsw_N90387 = jr_str("ClippedLineText")) THEN
+                RETURN jm_substring_2__hII__cString(this.f_line, 0, this.f_visible)
+            ELSIF (jsw_N90387 = jr_str("CommandParameter")) THEN
+                IF jm_equals_1__hT__cString(jr_str("-1"), l_argument) THEN
+                    RETURN this.f_command
+                END
+                l_parts := jr_toObjArray(jm_split_1__hT__cString(this.f_parameters, jr_str(" ")))
+                l_index := Integer__s_parseInt_1__hT(l_argument)
+                RETURN jif_N90676()
+            ELSIF (jsw_N90387 = jr_str("VerticalOptionsList")) THEN
+                l_text_j1 := StringBuilder__new_0__h()
+                l_i := 0
+                WHILE (l_i < jm_size_0__h__cArrayList(this.f_choices)) DO
+                    IF (l_i > 0) THEN
+                        jm_append_1__hC__cStringBuilder(l_text_j1, 10)
+                    END
+                    jm_append_1__hO__cStringBuilder(jm_append_1__hT__cStringBuilder(l_text_j1, jif_N90908()), jm_get_1__hI__cArrayList(this.f_choices, l_i))
+                    l_i := l_i + 1
+                END
+                RETURN jm_toString_0__h__cStringBuilder(l_text_j1)
+            ELSE
+                RETURN jr_str("")
+            END
+            EXIT
+        END
+    RETURN NIL
+END m_expression_2__pTT_rT;
+PROCEDURE (this: GDDialogueTree) m_select_2__pIJ_rV*(l_index: INT32; l_frame: INT64);
+  VAR
+    l_count: INT32
+    l_next: INT32
+BEGIN
+        l_count := jm_size_0__h__cArrayList(this.f_choices)
+        IF (l_count = 0) THEN
+            RETURN
+        END
+        l_next := jr_irem((((jr_irem(l_index, l_count)) + l_count)), l_count)
+        IF (this.f_selected # l_next) THEN
+            this.f_selected := l_next
+            this.f_changed := l_frame
+        END
+END m_select_2__pIJ_rV;
+PROCEDURE (this: GDDialogueTree) m_runDirectives_1__pJ_rV*(l_frame: INT64);
+BEGIN
+        WHILE ((this.f_nextDirective < jm_size_0__h__cArrayList(this.f_offsets)) & (jm_intValue_0__h__cNumber(jm_get_1__hI__cArrayList(this.f_offsets, this.f_nextDirective)) <= this.f_visible)) DO
+            GDDialogueTree__u_command_2__hOJ(this, jm_get_1__hI__cArrayList(this.f_directives, jr_postincI(this.f_nextDirective)), l_frame)
+        END
+END m_runDirectives_1__pJ_rV;
+PROCEDURE (this: GDDialogueTree) m_saveState_0__p_rT*(): Object;
+  VAR
+    l_data_j1: Object
+    l_variables: Object
+    l_seen: Object
+    l_name: Object
+    jfi_N91851: INT32
+    jfit_N91851: Object
+    jfi_N91972: INT32
+    jfit_N91972: Object
+BEGIN
+        l_data_j1 := JSONObject__new_0__h()
+        l_variables := JSONObject__new_0__h()
+        l_seen := JSONObject__new_0__h()
+        jfit_N91851 := jm_iterator_0__h(jm_keySet_0__h__cHashMap(this.f_flags))
+        jfi_N91851 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N91851) THEN EXIT END
+            l_name := jm_next_0__h__cIterator(jfit_N91851)
+            jm_put_2__hTO__cJSONObject(l_variables, l_name, jm_get_1__hT__cHashMap(this.f_flags, l_name))
+        END
+        jfit_N91972 := jm_iterator_0__h(this.f_visited)
+        jfi_N91972 := 0
+        LOOP
+            IF ~jm_hasNext_0__h__cIterator(jfit_N91972) THEN EXIT END
+            l_name := jm_next_0__h__cIterator(jfit_N91972)
+            jm_put_2__hTZ__cJSONObject(l_seen, l_name, TRUE)
+        END
+        jm_put_2__hTO__cJSONObject(l_data_j1, jr_str("variables"), l_variables)
+        jm_put_2__hTO__cJSONObject(l_data_j1, jr_str("visited"), l_seen)
+        RETURN jm_toString_0__h__cJSONObject(l_data_j1)
+    RETURN NIL
+END m_saveState_0__p_rT;
+(*jparams GDDialogueTree__m_loadState_1__pT_rV String*)
+PROCEDURE (this: GDDialogueTree) m_loadState_1__pT_rV*(l_value: Object);
+  VAR
+    l_data_j1: Object
+    l_variables: Object
+    l_seen: Object
+    l_key_j1: Object
+    jfi_N92437: INT32
+    jfit_N92437: JObjArray
+    jfi_N92598: INT32
+    jfit_N92598: JObjArray
+BEGIN
+        IF jm_isEmpty_0__h__cString(l_value) THEN
+            RETURN
+        END
+        l_data_j1 := JSONObject__new_1__hT(l_value)
+        l_variables := jm_getJSONObject_1__hT__cJSONObject(l_data_j1, jr_str("variables"))
+        l_seen := jm_getJSONObject_1__hT__cJSONObject(l_data_j1, jr_str("visited"))
+        jm_clear_0__h__cHashMap(this.f_flags)
+        jm_clear_0__h__cHashSet(this.f_visited)
+        jfit_N92437 := jm_keysAsArray_0__h__cJSONObject(l_variables)
+        jfi_N92437 := 0
+        LOOP
+            IF jfi_N92437 >= jfit_N92437.jlen THEN EXIT END
+            l_key_j1 := jfit_N92437.a[jfi_N92437]; jfi_N92437 := jfi_N92437 + 1
+            jm_put_2__hTO__cHashMap(this.f_flags, jm_toString_0__h__cObject(l_key_j1), Boolean__s_valueOf_1__hT(jm_toString_0__h__cObject(jm_get_1__hT__cJSONObject(l_variables, jm_toString_0__h__cObject(l_key_j1)))))
+        END
+        jfit_N92598 := jm_keysAsArray_0__h__cJSONObject(l_seen)
+        jfi_N92598 := 0
+        LOOP
+            IF jfi_N92598 >= jfit_N92598.jlen THEN EXIT END
+            l_key_j1 := jfit_N92598.a[jfi_N92598]; jfi_N92598 := jfi_N92598 + 1
+            IF Boolean__s_parseBoolean_1__hT(jm_toString_0__h__cObject(jm_get_1__hT__cJSONObject(l_seen, jm_toString_0__h__cObject(l_key_j1)))) THEN
+                jm_add_1__hT__cHashSet(this.f_visited, jm_toString_0__h__cObject(l_key_j1))
+            END
+        END
+END m_loadState_1__pT_rV;
+(*jparams GDDialogueTree__m_execute_3__pOTJ_rZ GDInstruction,String,_*)
+PROCEDURE (this: GDDialogueTree) m_execute_3__pOTJ_rZ*(l_instruction: Object; l_type: Object; l_frame: INT64): BOOLEAN;
+  VAR
+    l_requested: Object
+    l_first: INT32
+    l_path: Object
+    l_owner: Object
+    jsw_N92833: Object
+    jswcont_N92833: BOOLEAN
+BEGIN
+        jswcont_N92833 := FALSE
+        jsw_N92833 := l_type
+        LOOP
+            IF FALSE THEN
+            ELSIF (jsw_N92833 = jr_str("KeyPressed")) THEN
+                RETURN jm_held_1__hT__cGDInstructionState(jgetf_state__cGDInstruction(l_instruction), jm_p_1__hI__cGDInstruction(l_instruction, 1))
+            ELSIF (jsw_N92833 = jr_str("KeyReleased")) THEN
+                RETURN jm_justReleased_1__hT__cGDInstructionState(jgetf_state__cGDInstruction(l_instruction), jm_p_1__hI__cGDInstruction(l_instruction, 1))
+            ELSIF (jsw_N92833 = jr_str("LoadDialogueFromJsonFile")) THEN
+                GDDialogueTree__u_load_1__hT(this, jm_p_1__hI__cGDInstruction(l_instruction, 1))
+                EXIT
+            ELSIF (jsw_N92833 = jr_str("StartDialogueFromBranch")) THEN
+                GDDialogueTree__u_start_2__hTJ(this, jm_text_1__hT__cGDInstruction(l_instruction, jm_p_1__hI__cGDInstruction(l_instruction, 0)), l_frame)
+                EXIT
+            ELSIF (jsw_N92833 = jr_str("IsDialogueRunning")) THEN
+                RETURN (~jm_isEmpty_0__h__cString(this.f_kind))
+            ELSIF (jsw_N92833 = jr_str("IsDialogueLineType")) THEN
+                RETURN jm_equals_1__hT__cString(this.f_kind, jm_text_1__hT__cGDInstruction(l_instruction, jm_p_1__hI__cGDInstruction(l_instruction, 0)))
+            ELSIF (jsw_N92833 = jr_str("IsCommandCalled")) THEN
+                l_requested := jm_text_1__hT__cGDInstruction(l_instruction, jm_p_1__hI__cGDInstruction(l_instruction, 0))
+                IF ((this.f_called # l_frame) OR (~jm_containsKey_1__hT__cHashMap(this.f_commands, l_requested))) THEN
+                    RETURN FALSE
+                END
+                this.f_command := l_requested
+                this.f_parameters := jm_get_1__hT__cHashMap(this.f_commands, l_requested)
+                RETURN TRUE
+            ELSIF (jsw_N92833 = jr_str("GoToNextLine")) THEN
+                GDDialogueTree__u_next_1__hJ(this, l_frame)
+                EXIT
+            ELSIF (jsw_N92833 = jr_str("HasClippedTextScrollingCompleted")) THEN
+                RETURN (this.f_visible >= jm_length_0__h__cString(this.f_line))
+            ELSIF (jsw_N92833 = jr_str("CompleteClippedTextScrolling")) THEN
+                this.f_visible := jm_length_0__h__cString(this.f_line)
+                GDDialogueTree__u_runDirectives_1__hJ(this, l_frame)
+                EXIT
+            ELSIF (jsw_N92833 = jr_str("ScrollClippedText")) THEN
+                IF ((this.f_visible < jm_length_0__h__cString(this.f_line)) & (System__s_currentTimeMillis_0__h() >= this.f_waitUntil)) THEN
+                    l_first := jm_charAt_1__hI__cString(this.f_line, jr_postincI(this.f_visible))
+                    IF (((l_first >= 55296) & (l_first <= 56319)) & (this.f_visible < jm_length_0__h__cString(this.f_line))) THEN
+                        this.f_visible := this.f_visible + 1
+                    END
+                    GDDialogueTree__u_runDirectives_1__hJ(this, l_frame)
+                END
+                EXIT
+            ELSIF (jsw_N92833 = jr_str("SelectPreviousOption")) THEN
+                GDDialogueTree__u_select_2__hIJ(this, (this.f_selected - 1), l_frame)
+                EXIT
+            ELSIF (jsw_N92833 = jr_str("SelectNextOption")) THEN
+                GDDialogueTree__u_select_2__hIJ(this, (this.f_selected + 1), l_frame)
+                EXIT
+            ELSIF (jsw_N92833 = jr_str("SelectOption")) THEN
+                GDDialogueTree__u_select_2__hIJ(this, jr_d2i(jm_n_1__hI__cGDInstruction(l_instruction, 0)), l_frame)
+                EXIT
+            ELSIF (jsw_N92833 = jr_str("ConfirmSelectOption")) THEN
+                IF (~jm_isEmpty_0__h__cArrayList(this.f_destinations)) THEN
+                    GDDialogueTree__u_start_2__hOJ(this, jm_get_1__hI__cArrayList(this.f_destinations, this.f_selected), l_frame)
+                END
+                EXIT
+            ELSIF (jsw_N92833 = jr_str("HasSelectedOptionChanged")) THEN
+                RETURN (l_frame = this.f_changed)
+            ELSIF (jsw_N92833 = jr_str("WasBranchVisited")) THEN
+                RETURN jm_contains_1__hT__cHashSet(this.f_visited, jm_text_1__hT__cGDInstruction(l_instruction, jm_p_1__hI__cGDInstruction(l_instruction, 0)))
+            ELSIF (jsw_N92833 = jr_str("SetBooleanVariable")) THEN
+                jm_put_2__hTO__cHashMap(this.f_flags, jm_text_1__hT__cGDInstruction(l_instruction, jm_p_1__hI__cGDInstruction(l_instruction, 0)), Boolean__s_valueOf_1__hT(jm_p_1__hI__cGDInstruction(l_instruction, 1)))
+                EXIT
+            ELSIF (jsw_N92833 = jr_str("CompareDialogueStateBooleanVariable")) THEN
+                RETURN (jm_booleanValue_0__h__cBoolean(jm_getOrDefault_2__hTZ__cHashMap(this.f_flags, jm_text_1__hT__cGDInstruction(l_instruction, jm_p_1__hI__cGDInstruction(l_instruction, 0)), FALSE)) = Boolean__s_parseBoolean_1__hT(jm_p_1__hI__cGDInstruction(l_instruction, 1)))
+            ELSIF (jsw_N92833 = jr_str("SaveState")) THEN
+                jm_set_3__hOTO__cGDInstructionVariables(jgetf_variables__cGDInstruction(l_instruction), jm_owner_1__hT__cGDInstruction(l_instruction, jm_p_1__hI__cGDInstruction(l_instruction, 0)), jm_p_1__hI__cGDInstruction(l_instruction, 0), GDDialogueTree__u_saveState_0__h(this))
+                EXIT
+            ELSIF (jsw_N92833 = jr_str("LoadState")) THEN
+                l_path := jm_p_1__hI__cGDInstruction(l_instruction, 0)
+                l_owner := jm_owner_1__hT__cGDInstruction(l_instruction, l_path)
+                IF jm_has_2__hOT__cGDInstructionVariables(jgetf_variables__cGDInstruction(l_instruction), l_owner, l_path) THEN
+                    GDDialogueTree__u_loadState_1__hT(this, jm_toString_0__h__cObject(jm_get_2__hOT__cGDInstructionVariables(jgetf_variables__cGDInstruction(l_instruction), l_owner, l_path)))
+                END
+                EXIT
+            ELSIF (jsw_N92833 = jr_str("ClearState")) THEN
+                jm_clear_0__h__cHashMap(this.f_flags)
+                jm_clear_0__h__cHashSet(this.f_visited)
+                EXIT
+            ELSE
+                RETURN FALSE
+            END
+            EXIT
+        END
+        RETURN TRUE
+    RETURN FALSE
+END m_execute_3__pOTJ_rZ;
+

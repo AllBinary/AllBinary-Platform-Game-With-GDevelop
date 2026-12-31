@@ -16,7 +16,7 @@
 <xsl:param name="GD_DURATION"/>
 <xsl:param name="GD_FILE_NAME"/>
 <xsl:template match="/"><xsl:choose>
-<xsl:when test="true()"><xsl:call-template name="fragment0"/></xsl:when>
+<xsl:when test="true()"><xsl:call-template name="fragment0"/><xsl:call-template name="fragment1"/></xsl:when>
 <xsl:otherwise><xsl:message terminate="yes">Unsupported scene in GDGlobalsGDObjectsFactory</xsl:message></xsl:otherwise></xsl:choose></xsl:template>
 
 <xsl:template name="fragment0">
@@ -62,6 +62,25 @@ pub struct GDGlobalsGDObjectsFactory {
     pub gameGlobals: Option&lt;Rc&lt;RefCell&lt;GDGameGlobals&gt;&gt;&gt;,
     pub gdExtensionGDNodes: Option&lt;Rc&lt;RefCell&lt;GDExtensionGDNodes&gt;&gt;&gt;,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDGlobalsGDObjectsFactory
+impl crate::java::lang::JavaCycles::JavaTrace for GDGlobalsGDObjectsFactory {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.logUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdBehaviorUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gameGlobals, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.gdExtensionGDNodes, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.logUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdBehaviorUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gameGlobals);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.gdExtensionGDNodes);
+    }
+}
 
 pub static GDGlobalsGDObjectsFactory_instance: crate::JavaStatic&lt;Option&lt;Rc&lt;RefCell&lt;GDGlobalsGDObjectsFactory&gt;&gt;&gt;&gt; = crate::JavaStatic::new(|| GDGlobalsGDObjectsFactory::new());
 
@@ -101,7 +120,7 @@ impl GDGlobalsGDObjectsFactory {
     }
 
     pub fn new() -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-        Some(Rc::new(RefCell::new(Self::new_struct())))
+        Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct())))
     }
 
     // The object before its constructor runs (two-phase construction, see new)
@@ -124,6 +143,21 @@ pub struct Enemy {
     pub tsUtil: Option&lt;Rc&lt;RefCell&lt;TsUtil&gt;&gt;&gt;,
     pub jouter: *mut GDGlobalsGDObjectsFactory,
     pub jouter_rc: Option&lt;Rc&lt;RefCell&lt;GDGlobalsGDObjectsFactory&gt;&gt;&gt;,
+}
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of Enemy
+impl crate::java::lang::JavaCycles::JavaTrace for Enemy {
+    fn java_trace(&amp;self, visit: &amp;mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.tsUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&amp;self.jouter_rc, visit);
+    }
+    fn java_clear(&amp;mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&amp;mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.tsUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&amp;mut self.jouter_rc);
+    }
 }
 
 
@@ -148,7 +182,7 @@ impl Enemy {
         }
 
         pub fn new(jouter: *mut GDGlobalsGDObjectsFactory, jouter_rc: Option&lt;Rc&lt;RefCell&lt;GDGlobalsGDObjectsFactory&gt;&gt;&gt;, mut width: i32, mut height: i32, mut name: String, mut r#type: String) -&gt; Option&lt;Rc&lt;RefCell&lt;Self&gt;&gt;&gt; {
-            let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+            let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
             { let java_object = unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }; java_object.jouter = jouter; java_object.jouter_rc = jouter_rc.clone(); }
             unsafe { &amp;mut *this.as_ref().expect("new object").as_ptr() }.init_struct(width, height, name, r#type);
             this
@@ -179,7 +213,11 @@ impl Enemy {
             base: GDObject::default_struct(),
             jouter: std::ptr::null_mut(),
             jouter_rc: None,
-            stringUtil: None,
+</xsl:text>
+</xsl:template>
+
+<xsl:template name="fragment1">
+<xsl:text>            stringUtil: None,
             tsUtil: None,
         }
     }

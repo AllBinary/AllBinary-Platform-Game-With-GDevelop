@@ -1,0 +1,41 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.json*)
+
+(*jclass GDBehavior extends Object*)
+TYPE
+  GDBehavior* = POINTER TO RECORD (Object)
+    f_name*: Object
+    f_type*: Object
+    f_jsonObject*: Object
+  END
+VAR
+  GDBehavior__sinit: BOOLEAN
+PROCEDURE GDBehavior__clinit*();
+BEGIN
+    IF GDBehavior__sinit THEN RETURN END
+    GDBehavior__sinit := TRUE
+    Object__clinit()
+END GDBehavior__clinit;
+PROCEDURE GDBehavior__initFields*(this: GDBehavior);
+BEGIN
+END GDBehavior__initFields;
+PROCEDURE GDBehavior__init_1__pO*(this: GDBehavior; l_jsonObject: Object);
+  VAR
+    l_gdProjectStrings: Object
+BEGIN
+    Object__init_0__h(this)
+    GDBehavior__initFields(this)
+        l_gdProjectStrings := GDProjectStrings__s_getInstance_0__h()
+        this.f_type := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_TYPE__cGDProjectStrings(l_gdProjectStrings))
+        this.f_name := jm_getString_1__hT__cJSONObject(l_jsonObject, jgetf_NAME__cGDProjectStrings(l_gdProjectStrings))
+        this.f_jsonObject := l_jsonObject
+END GDBehavior__init_1__pO;
+PROCEDURE GDBehavior__new_1__pO*(l_jsonObject: Object): Object;
+  VAR this: GDBehavior
+BEGIN
+    GDBehavior__clinit()
+    NEW(this)
+    GDBehavior__init_1__pO(this, l_jsonObject)
+    RETURN this
+END GDBehavior__new_1__pO;
+

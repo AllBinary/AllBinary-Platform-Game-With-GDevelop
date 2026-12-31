@@ -1,0 +1,35 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.gdevelop.extensions.builtin.sprite*)
+
+(*jclass GDParticleSystemParticleEmitterObject extends GDObject*)
+TYPE
+  GDParticleSystemParticleEmitterObject* = POINTER TO RECORD (GDObject)
+  END
+VAR
+  GDParticleSystemParticleEmitterObject__sinit: BOOLEAN
+PROCEDURE GDParticleSystemParticleEmitterObject__clinit*();
+BEGIN
+    IF GDParticleSystemParticleEmitterObject__sinit THEN RETURN END
+    GDParticleSystemParticleEmitterObject__sinit := TRUE
+    GDObject__clinit()
+END GDParticleSystemParticleEmitterObject__clinit;
+PROCEDURE GDParticleSystemParticleEmitterObject__initFields*(this: GDParticleSystemParticleEmitterObject);
+BEGIN
+END GDParticleSystemParticleEmitterObject__initFields;
+PROCEDURE GDParticleSystemParticleEmitterObject__init_2__pTO*(this: GDParticleSystemParticleEmitterObject; l_type: Object; l_jsonObject: Object);
+  VAR
+    l_projectStrings: Object
+BEGIN
+        GDObject__init_2__hTO(this, l_type, l_jsonObject)
+        GDParticleSystemParticleEmitterObject__initFields(this)
+        l_projectStrings := GDProjectStrings__s_getInstance_0__h()
+END GDParticleSystemParticleEmitterObject__init_2__pTO;
+PROCEDURE GDParticleSystemParticleEmitterObject__new_2__pTO*(l_type: Object; l_jsonObject: Object): Object;
+  VAR this: GDParticleSystemParticleEmitterObject
+BEGIN
+    GDParticleSystemParticleEmitterObject__clinit()
+    NEW(this)
+    GDParticleSystemParticleEmitterObject__init_2__pTO(this, l_type, l_jsonObject)
+    RETURN this
+END GDParticleSystemParticleEmitterObject__new_2__pTO;
+

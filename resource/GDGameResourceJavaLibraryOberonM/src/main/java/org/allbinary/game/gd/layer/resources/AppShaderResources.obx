@@ -1,0 +1,60 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.gd.layer.resources*)
+
+(*jclass AppShaderResources extends Object*)
+TYPE
+  AppShaderResources* = POINTER TO RECORD (Object)
+    f_LIKE2_FIXED_PIPLINE_LIGHTING_VERTEX_SHADER*: Object
+    f_LIKE2_FIXED_PIPLINE_LIGHTING_FRAGMENT_SHADER*: Object
+    f_VERTEX_ARRAY*: JObjArray
+    f_FRAGMENT_ARRAY*: JObjArray
+  END
+VAR
+  AppShaderResources__sinit: BOOLEAN
+  AppShaderResources__sv_instance*: Object
+PROCEDURE AppShaderResources__sget_instance*(): Object; BEGIN AppShaderResources__clinit(); RETURN AppShaderResources__sv_instance END AppShaderResources__sget_instance;
+PROCEDURE AppShaderResources__sset_instance*(v: Object): Object; BEGIN AppShaderResources__clinit(); AppShaderResources__sv_instance := v; RETURN v END AppShaderResources__sset_instance;
+PROCEDURE AppShaderResources__clinit*();
+BEGIN
+    IF AppShaderResources__sinit THEN RETURN END
+    AppShaderResources__sinit := TRUE
+    Object__clinit()
+    AppShaderResources__sv_instance := AppShaderResources__new_0__h()
+END AppShaderResources__clinit;
+PROCEDURE AppShaderResources__initFields*(this: AppShaderResources);
+BEGIN
+    this.f_LIKE2_FIXED_PIPLINE_LIGHTING_VERTEX_SHADER := jr_str("like2_fixed_pipeline_lighting_vertex_shader_glsl")
+    this.f_LIKE2_FIXED_PIPLINE_LIGHTING_FRAGMENT_SHADER := jr_str("like2_fixed_pipeline_lighting_fragment_shader_glsl")
+    this.f_VERTEX_ARRAY := jr_putObj(jr_newObjArray(1), 0, this.f_LIKE2_FIXED_PIPLINE_LIGHTING_VERTEX_SHADER)
+    this.f_FRAGMENT_ARRAY := jr_putObj(jr_newObjArray(1), 0, this.f_LIKE2_FIXED_PIPLINE_LIGHTING_FRAGMENT_SHADER)
+END AppShaderResources__initFields;
+PROCEDURE AppShaderResources__init_0__p*(this: AppShaderResources);
+BEGIN
+    Object__init_0__h(this)
+    AppShaderResources__initFields(this)
+END AppShaderResources__init_0__p;
+PROCEDURE AppShaderResources__new_0__p*(): Object;
+  VAR this: AppShaderResources
+BEGIN
+    AppShaderResources__clinit()
+    NEW(this)
+    AppShaderResources__init_0__p(this)
+    RETURN this
+END AppShaderResources__new_0__p;
+PROCEDURE AppShaderResources__s_getInstance_0__p*(): Object;
+BEGIN
+    AppShaderResources__clinit()
+        RETURN AppShaderResources__sget_instance()
+    RETURN NIL
+END AppShaderResources__s_getInstance_0__p;
+PROCEDURE (this: AppShaderResources) m_getVertexShader_1__pI_rT*(l_shaderIndex: INT32): Object;
+BEGIN
+        RETURN this.f_VERTEX_ARRAY.a[l_shaderIndex]
+    RETURN NIL
+END m_getVertexShader_1__pI_rT;
+PROCEDURE (this: AppShaderResources) m_getFragmentShader_1__pI_rT*(l_shaderIndex: INT32): Object;
+BEGIN
+        RETURN this.f_FRAGMENT_ARRAY.a[l_shaderIndex]
+    RETURN NIL
+END m_getFragmentShader_1__pI_rT;
+

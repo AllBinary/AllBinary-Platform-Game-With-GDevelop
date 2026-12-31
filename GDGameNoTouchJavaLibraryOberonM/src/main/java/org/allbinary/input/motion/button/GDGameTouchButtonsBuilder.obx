@@ -1,0 +1,49 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.input.motion.button*)
+
+(*jclass GDGameTouchButtonsBuilder extends BaseTouchInput*)
+TYPE
+  GDGameTouchButtonsBuilder* = POINTER TO RECORD (BaseTouchInput)
+    f_logUtil*: Object
+  END
+VAR
+  GDGameTouchButtonsBuilder__sinit: BOOLEAN
+  GDGameTouchButtonsBuilder__sv_instance*: Object
+PROCEDURE GDGameTouchButtonsBuilder__sget_instance*(): Object; BEGIN GDGameTouchButtonsBuilder__clinit(); RETURN GDGameTouchButtonsBuilder__sv_instance END GDGameTouchButtonsBuilder__sget_instance;
+PROCEDURE GDGameTouchButtonsBuilder__sset_instance*(v: Object): Object; BEGIN GDGameTouchButtonsBuilder__clinit(); GDGameTouchButtonsBuilder__sv_instance := v; RETURN v END GDGameTouchButtonsBuilder__sset_instance;
+PROCEDURE GDGameTouchButtonsBuilder__clinit*();
+BEGIN
+    IF GDGameTouchButtonsBuilder__sinit THEN RETURN END
+    GDGameTouchButtonsBuilder__sinit := TRUE
+    BaseTouchInput__clinit()
+    GDGameTouchButtonsBuilder__sv_instance := GDGameTouchButtonsBuilder__new_0__h()
+END GDGameTouchButtonsBuilder__clinit;
+PROCEDURE GDGameTouchButtonsBuilder__initFields*(this: GDGameTouchButtonsBuilder);
+BEGIN
+    this.f_logUtil := LogUtil__s_getInstance_0__h()
+END GDGameTouchButtonsBuilder__initFields;
+PROCEDURE GDGameTouchButtonsBuilder__init_0__p*(this: GDGameTouchButtonsBuilder);
+BEGIN
+    BaseTouchInput__init_0__h(this)
+    GDGameTouchButtonsBuilder__initFields(this)
+END GDGameTouchButtonsBuilder__init_0__p;
+PROCEDURE GDGameTouchButtonsBuilder__new_0__p*(): Object;
+  VAR this: GDGameTouchButtonsBuilder
+BEGIN
+    GDGameTouchButtonsBuilder__clinit()
+    NEW(this)
+    GDGameTouchButtonsBuilder__init_0__p(this)
+    RETURN this
+END GDGameTouchButtonsBuilder__new_0__p;
+(*jparams GDGameTouchButtonsBuilder__s_getInstance_1__pO SensorGameUpdateProcessor*)
+PROCEDURE GDGameTouchButtonsBuilder__s_getInstance_1__pO*(l_sensorGameUpdateProcessor: Object): Object;
+BEGIN
+    GDGameTouchButtonsBuilder__clinit()
+        RETURN GDGameTouchButtonsBuilder__sget_instance()
+    RETURN NIL
+END GDGameTouchButtonsBuilder__s_getInstance_1__pO;
+PROCEDURE (this: GDGameTouchButtonsBuilder) m_build_0__p_rV*();
+BEGIN
+        jm_putF_3__hTOT__cLogUtil(this.f_logUtil, jgetf_START__cCommonStrings(this.f_commonStrings), this, jr_str("build"))
+END m_build_0__p_rV;
+

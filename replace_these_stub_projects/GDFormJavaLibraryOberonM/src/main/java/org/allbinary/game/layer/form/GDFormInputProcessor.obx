@@ -1,0 +1,55 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.layer.form*)
+
+(*jclass GDFormInputProcessor extends Object*)
+TYPE
+  GDFormInputProcessor* = POINTER TO RECORD (Object)
+  END
+VAR
+  GDFormInputProcessor__sinit: BOOLEAN
+  GDFormInputProcessor__sv_instance*: Object
+PROCEDURE GDFormInputProcessor__sget_instance*(): Object; BEGIN GDFormInputProcessor__clinit(); RETURN GDFormInputProcessor__sv_instance END GDFormInputProcessor__sget_instance;
+PROCEDURE GDFormInputProcessor__sset_instance*(v: Object): Object; BEGIN GDFormInputProcessor__clinit(); GDFormInputProcessor__sv_instance := v; RETURN v END GDFormInputProcessor__sset_instance;
+PROCEDURE GDFormInputProcessor__clinit*();
+BEGIN
+    IF GDFormInputProcessor__sinit THEN RETURN END
+    GDFormInputProcessor__sinit := TRUE
+    Object__clinit()
+    GDFormInputProcessor__sv_instance := GDFormInputProcessor__new_0__h()
+END GDFormInputProcessor__clinit;
+PROCEDURE GDFormInputProcessor__initFields*(this: GDFormInputProcessor);
+BEGIN
+END GDFormInputProcessor__initFields;
+PROCEDURE GDFormInputProcessor__init_0__p*(this: GDFormInputProcessor);
+BEGIN
+    Object__init_0__h(this)
+    GDFormInputProcessor__initFields(this)
+END GDFormInputProcessor__init_0__p;
+PROCEDURE GDFormInputProcessor__new_0__p*(): Object;
+  VAR this: GDFormInputProcessor
+BEGIN
+    GDFormInputProcessor__clinit()
+    NEW(this)
+    GDFormInputProcessor__init_0__p(this)
+    RETURN this
+END GDFormInputProcessor__new_0__p;
+PROCEDURE GDFormInputProcessor__s_getInstance_0__p*(): Object;
+BEGIN
+    GDFormInputProcessor__clinit()
+        RETURN GDFormInputProcessor__sget_instance()
+    RETURN NIL
+END GDFormInputProcessor__s_getInstance_0__p;
+(*jparams GDFormInputProcessor__m_append_1__pO_rV GDFormInput*)
+PROCEDURE (this: GDFormInputProcessor) m_append_1__pO_rV*(l_gdFormInput: Object);
+BEGIN
+END m_append_1__pO_rV;
+PROCEDURE (this: GDFormInputProcessor) m_open_0__p_rV*();
+BEGIN
+END m_open_0__p_rV;
+PROCEDURE (this: GDFormInputProcessor) m_close_0__p_rV*();
+BEGIN
+END m_close_0__p_rV;
+PROCEDURE (this: GDFormInputProcessor) m_reset_0__p_rV*();
+BEGIN
+END m_reset_0__p_rV;
+

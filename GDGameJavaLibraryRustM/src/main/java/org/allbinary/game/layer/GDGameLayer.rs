@@ -214,6 +214,125 @@ pub struct GDGameLayer {
     pub textEntryActive: bool,
     pub textEntryValue: String,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDGameLayer
+impl crate::java::lang::JavaCycles::JavaTrace for GDGameLayer {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.stringUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.frameUtil, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.scaleFactorFactory, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.combatBaseBehaviorP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.initIndexedAnimationInterfaceArrayP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.indexedAnimationInterfaceArrayP, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.resetAnimationBehavior, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.velocityInterface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.dimensionalBehavior, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameLayerList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameLayerDestroyedList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.behaviorList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rectangleArrayOfArrays, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.linkedGDGameLayerList, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.spriteMask, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.bitmapText, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.rectanglePath, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.strokeSurface, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.abilities, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.viewControl, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.field, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.fieldMask, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.scrollView, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.buttonEffect, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.styledText, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.pathOverlay, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.emitters, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.worldImage, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.recolorizer, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.skeleton, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.tiledScene, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.grid, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.renderView, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.lightMap, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.selector, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.minimap, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.chatBubble, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.titleMenu, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.upgradePicker, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gamepadTester, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.weaponHud, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.characterSelector, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.questPanel, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameOverDialog, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.dialogueBox, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.transition, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.dialog, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.shop, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gdObject, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.primitiveDrawing, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.scalableProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.moveProcessor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.processor, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.velocityBehavior, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.textChangeListener, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.stringUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.frameUtil);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.scaleFactorFactory);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.combatBaseBehaviorP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.initIndexedAnimationInterfaceArrayP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.indexedAnimationInterfaceArrayP);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.resetAnimationBehavior);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.velocityInterface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.dimensionalBehavior);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameLayerList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameLayerDestroyedList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.behaviorList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rectangleArrayOfArrays);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.linkedGDGameLayerList);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.spriteMask);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.bitmapText);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.rectanglePath);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.strokeSurface);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.abilities);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.viewControl);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.field);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.fieldMask);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.scrollView);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.buttonEffect);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.styledText);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.pathOverlay);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.emitters);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.worldImage);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.recolorizer);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.skeleton);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.tiledScene);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.grid);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.renderView);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.lightMap);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.selector);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.minimap);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.chatBubble);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.titleMenu);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.upgradePicker);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gamepadTester);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.weaponHud);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.characterSelector);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.questPanel);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameOverDialog);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.dialogueBox);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.transition);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.dialog);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.shop);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gdObject);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.primitiveDrawing);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.scalableProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.moveProcessor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.processor);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.velocityBehavior);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.textChangeListener);
+    }
+}
 
 pub static GDGameLayer_HACK_ANIMATION_NAME: crate::JavaStatic<String> = crate::JavaStatic::new(|| String::from("ttack"));
 pub static GDGameLayer_NO_TILE_SURFACES: crate::JavaStatic<Vec<i32>> = crate::JavaStatic::new(|| vec![0; (0) as usize]);
@@ -365,7 +484,7 @@ impl GDGameLayer {
 
     // throws Exception
     pub fn setBarValue(&mut self, mut value: f64) {
-        self.barValue = { let java_value = ((0).max((value).min(self.barMaximum))).clone(); java_value };
+        self.barValue = { let java_value = (((0) as f64).max((((value) as f64).min((self.barMaximum) as f64)) as f64)).clone(); java_value };
         let mut frame: i32 = ((((self.barValue.clone()) as f64).round() as i64) as i32);
         if jcall!(self.gdObject).setAnimationByIndex(frame.clone()) {
             { let java_arguments = (); crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn::resetAnimation(crate::java::lang::JavaSelf::java_self_dyn::<dyn crate::org::allbinary::game::layer::GDGameLayer::GDGameLayerDyn>(crate::java::lang::JavaSelf::java_self_address(&*self), self)) };
@@ -455,7 +574,7 @@ impl GDGameLayer {
 
     pub fn setUnits(&mut self, mut value: f64) {
         if self.unitWidth > 0 {
-            { let java_receiver = self.gdObject.clone(); let java_arguments = ((((0).max((self.fullWidth).min(value * ((self.unitWidth) as f64)))) as i32), ({ let java_field = jcall!(self.gdObject).as_GDObject_mut().height.clone(); java_field }).clone(),); jcall!(java_receiver).updateSize(java_arguments.0, java_arguments.1); };
+            { let java_receiver = self.gdObject.clone(); let java_arguments = (((((0) as f64).max((((self.fullWidth) as f64).min((value * ((self.unitWidth) as f64)) as f64)) as f64)) as i32), ({ let java_field = jcall!(self.gdObject).as_GDObject_mut().height.clone(); java_field }).clone(),); jcall!(java_receiver).updateSize(java_arguments.0, java_arguments.1); };
         }
     }
     
@@ -663,7 +782,7 @@ impl GDGameLayer {
         this.gamepadTester = crate::org::allbinary::game::canvas::GDGamepadTester::GDGamepadTester_NONE.with(Clone::clone).clone();
         this.weaponHud = crate::org::allbinary::game::canvas::GDWeaponHud::GDWeaponHud_EMPTY.with(Clone::clone).clone();
         this.characterSelector = crate::org::allbinary::game::canvas::GDCharacterSelector::GDCharacterSelector_EMPTY.with(Clone::clone).clone();
-        this.questPanel = ({ let java_field = jcall!(unsafe { crate::org::allbinary::game::canvas::GDQuestUI::GDQuestUI_Panel.clone() }).EMPTY.clone(); java_field }).clone();
+        this.questPanel = crate::org::allbinary::game::canvas::GDQuestUI::Panel_EMPTY.with(Clone::clone).clone();
         this.gameOverDialog = crate::org::allbinary::game::canvas::GDGameOverDialog::GDGameOverDialog_EMPTY.with(Clone::clone).clone();
         this.dialogueBox = crate::org::allbinary::game::canvas::GDDialogueBox::GDDialogueBox_EMPTY.with(Clone::clone).clone();
         this.transition = crate::org::allbinary::game::canvas::GDFlashTransition::GDFlashTransition_NONE.with(Clone::clone).clone();
@@ -742,7 +861,7 @@ impl GDGameLayer {
     }
 
     pub fn new(mut primitiveDrawing: Option<Rc<RefCell<dyn crate::org::allbinary::animation::Animation::AnimationDyn>>>, mut gameLayerList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut gameLayerDestroyedList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut behaviorList: Option<Rc<RefCell<dyn crate::org::allbinary::util::BasicArrayList::BasicArrayListDyn>>>, mut velocityInterface: Option<Rc<RefCell<VelocityProperties>>>, mut remoteInfo: Option<Rc<RefCell<RemoteInfo>>>, mut groupInterface: Vec<Option<Rc<RefCell<Group>>>>, mut gdName: String, mut animationInterfaceFactoryInterfaceArray: Vec<Option<Rc<RefCell<dyn AnimationInterfaceFactoryInterface>>>>, mut proceduralAnimationInterfaceFactoryInterfaceArray: Vec<Option<Rc<RefCell<dyn BasicAnimationInterfaceFactoryInterface>>>>, mut layerInfo: Option<Rc<RefCell<Rectangle>>>, mut rectangleArrayOfArrays: Vec<Vec<Option<Rc<RefCell<Rectangle>>>>>, mut viewPosition: Option<Rc<RefCell<dyn crate::org::allbinary::view::ViewPosition::ViewPositionDyn>>>, mut gdObject: Option<Rc<RefCell<dyn crate::org::allbinary::game::layout::GDObject::GDObjectDyn>>>, mut animationBehavior: Option<Rc<RefCell<dyn crate::org::allbinary::game::layer::GDAnimationBehaviorBase::GDAnimationBehaviorBaseDyn>>>, mut rotationAdjustment: bool) -> Option<Rc<RefCell<Self>>> {
-        let this = Self::java_self_new(Some(Rc::new(RefCell::new(Self::default_struct()))));
+        let this = Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::default_struct()))));
         unsafe { &mut *this.as_ref().expect("new object").as_ptr() }.init_struct(primitiveDrawing, gameLayerList, gameLayerDestroyedList, behaviorList, velocityInterface, remoteInfo, groupInterface, gdName, animationInterfaceFactoryInterfaceArray, proceduralAnimationInterfaceFactoryInterfaceArray, layerInfo, rectangleArrayOfArrays, viewPosition, gdObject, animationBehavior, rotationAdjustment);
         this
     }
@@ -1245,7 +1364,7 @@ impl GDGameLayer {
                     jcall!(self.gameOverDialog).paint(graphics.clone(), x.clone(), y.clone(), ({ let java_field = jcall!(self.gdObject).as_GDObject_mut().width.clone(); java_field }).clone(), ({ let java_field = jcall!(self.gdObject).as_GDObject_mut().height.clone(); java_field }).clone());
                     return;
                 }
-                if !match (&self.questPanel, &({ let java_field = jcall!(unsafe { crate::org::allbinary::game::canvas::GDQuestUI::GDQuestUI_Panel.clone() }).EMPTY.clone(); java_field })) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
+                if !match (&self.questPanel, &crate::org::allbinary::game::canvas::GDQuestUI::Panel_EMPTY.with(Clone::clone)) { (Some(left), Some(right)) => std::ptr::addr_eq(Rc::as_ptr(left), Rc::as_ptr(right)), (None, None) => true, _ => false } {
                     { let java_arguments = (graphics.clone(), x.clone(), y.clone(),); crate::org::allbinary::game::canvas::GDQuestUI::PanelDyn::paint(jcall!(self.questPanel), java_arguments.0, java_arguments.1, java_arguments.2) };
                     return;
                 }
@@ -1820,6 +1939,19 @@ pub struct MoveProcessor {
     pub jouter: *mut GDGameLayer,
     pub jouter_rc: Option<Rc<RefCell<dyn GDGameLayerDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MoveProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for MoveProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameLayer, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameLayer);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl MoveProcessor {
@@ -1837,7 +1969,7 @@ impl MoveProcessor {
         }
 
         pub fn new(jouter: *mut GDGameLayer, jouter_rc: Option<Rc<RefCell<dyn GDGameLayerDyn>>>, mut gameLayer: Option<Rc<RefCell<dyn GDGameLayerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-            Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), gameLayer)))))
+            Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), gameLayer)))))
         }
         
 
@@ -1880,6 +2012,19 @@ pub struct MoveAndUpdateProcessor {
     pub jouter: *mut GDGameLayer,
     pub jouter_rc: Option<Rc<RefCell<dyn GDGameLayerDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of MoveAndUpdateProcessor
+impl crate::java::lang::JavaCycles::JavaTrace for MoveAndUpdateProcessor {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameLayer, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameLayer);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl MoveAndUpdateProcessor {
@@ -1897,7 +2042,7 @@ impl MoveAndUpdateProcessor {
         }
 
         pub fn new(jouter: *mut GDGameLayer, jouter_rc: Option<Rc<RefCell<dyn GDGameLayerDyn>>>, mut gameLayer: Option<Rc<RefCell<dyn GDGameLayerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-            Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), gameLayer)))))
+            Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), gameLayer)))))
         }
         
 
@@ -1941,6 +2086,19 @@ pub struct GDTextChangeListener {
     pub jouter: *mut GDGameLayer,
     pub jouter_rc: Option<Rc<RefCell<dyn GDGameLayerDyn>>>,
 }
+// Java garbage collection of cycles (java/lang/JavaCycles.rs): the references of GDTextChangeListener
+impl crate::java::lang::JavaCycles::JavaTrace for GDTextChangeListener {
+    fn java_trace(&self, visit: &mut dyn FnMut(usize)) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&self.base).java_trace_part(visit); }
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.gameLayer, visit);
+        crate::java::lang::JavaCycles::JavaField::java_trace_field(&self.jouter_rc, visit);
+    }
+    fn java_clear(&mut self) {
+        { use crate::java::lang::JavaCycles::JavaUntracedPart; crate::java::lang::JavaCycles::JavaBasePart(&mut self.base).java_clear_part(); }
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.gameLayer);
+        crate::java::lang::JavaCycles::JavaField::java_clear_field(&mut self.jouter_rc);
+    }
+}
 
 
 impl GDTextChangeListener {
@@ -1958,7 +2116,7 @@ impl GDTextChangeListener {
         }
 
         pub fn new(jouter: *mut GDGameLayer, jouter_rc: Option<Rc<RefCell<dyn GDGameLayerDyn>>>, mut gameLayer: Option<Rc<RefCell<dyn GDGameLayerDyn>>>) -> Option<Rc<RefCell<Self>>> {
-            Self::java_self_new(Some(Rc::new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), gameLayer)))))
+            Self::java_self_new(Some(crate::java::lang::JavaCycles::java_new(RefCell::new(Self::new_struct(jouter, jouter_rc.clone(), gameLayer)))))
         }
         
 

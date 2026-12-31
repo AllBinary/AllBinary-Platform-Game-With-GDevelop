@@ -1,0 +1,43 @@
+(* Generated Code Do Not Modify *)
+(*jpackage org.allbinary.game.canvas*)
+
+(*jclass GDGameHelpPaintable extends HelpPaintable*)
+TYPE
+  GDGameHelpPaintable* = POINTER TO RECORD (HelpPaintable)
+  END
+VAR
+  GDGameHelpPaintable__sinit: BOOLEAN
+  GDGameHelpPaintable__sv_SINGLETON*: Object
+PROCEDURE GDGameHelpPaintable__sget_SINGLETON*(): Object; BEGIN GDGameHelpPaintable__clinit(); RETURN GDGameHelpPaintable__sv_SINGLETON END GDGameHelpPaintable__sget_SINGLETON;
+PROCEDURE GDGameHelpPaintable__sset_SINGLETON*(v: Object): Object; BEGIN GDGameHelpPaintable__clinit(); GDGameHelpPaintable__sv_SINGLETON := v; RETURN v END GDGameHelpPaintable__sset_SINGLETON;
+PROCEDURE GDGameHelpPaintable__clinit*();
+BEGIN
+    IF GDGameHelpPaintable__sinit THEN RETURN END
+    GDGameHelpPaintable__sinit := TRUE
+    HelpPaintable__clinit()
+    GDGameHelpPaintable__sv_SINGLETON := GDGameHelpPaintable__new_0__h()
+END GDGameHelpPaintable__clinit;
+PROCEDURE GDGameHelpPaintable__initFields*(this: GDGameHelpPaintable);
+BEGIN
+END GDGameHelpPaintable__initFields;
+PROCEDURE GDGameHelpPaintable__s_getInstance_0__p*(): Object;
+BEGIN
+    GDGameHelpPaintable__clinit()
+        RETURN GDGameHelpPaintable__sget_SINGLETON()
+    RETURN NIL
+END GDGameHelpPaintable__s_getInstance_0__p;
+PROCEDURE GDGameHelpPaintable__init_0__p*(this: GDGameHelpPaintable);
+BEGIN
+        HelpPaintable__init_3__hTOO(this, jr_str("Help Screen"), jgetf_BLACK__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h()), jgetf_RED__cBasicColorFactory(BasicColorFactory__s_getInstance_0__h()))
+        GDGameHelpPaintable__initFields(this)
+        GDGameHelpPaintable__u_setInputInfoP_1__hAT(this, jr_putObj(jr_putObj(jr_newObjArray(2), 0, jr_str("Line 1")), 1, jr_str("Line 2")))
+END GDGameHelpPaintable__init_0__p;
+PROCEDURE GDGameHelpPaintable__new_0__p*(): Object;
+  VAR this: GDGameHelpPaintable
+BEGIN
+    GDGameHelpPaintable__clinit()
+    NEW(this)
+    GDGameHelpPaintable__init_0__p(this)
+    RETURN this
+END GDGameHelpPaintable__new_0__p;
+
