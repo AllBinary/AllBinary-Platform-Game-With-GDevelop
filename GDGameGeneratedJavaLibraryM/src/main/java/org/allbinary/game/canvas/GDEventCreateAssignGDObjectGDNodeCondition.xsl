@@ -558,6 +558,7 @@ Created By: Travis Berthelot
                                 $typeValue = 'ButtonStates::ButtonFSM::IsPressed' or $typeValue = 'CollisionPoint' or
                                 $typeValue = 'AnimationName' or starts-with($typeValue,'RectangleMovement::RectangleMovement::Is') or $typeValue='CurvedMovement::SpeedPathMovement::Speed' or $typeValue = 'TextObject::String' or $typeValue = 'CompareTimer' or $typeValue='RepeatEveryXSeconds::Repeat' or
                                 $typeValue = 'TextInput::TextInputObject::Focused' or
+                                $typeValue = 'TextInput::TextInputObject::IsInputSubmitted' or
                                 $typeValue = 'TextInput::TextInputObject::Text' or
                                 $typeValue = 'VarObjetTxt' or $typeValue = 'StringObjectVariable' or
                                 $typeValue = 'VariableChildExists2' or

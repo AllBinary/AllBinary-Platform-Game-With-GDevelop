@@ -21,6 +21,8 @@ public class GDFormInputProcessor
 {
 
     private static final GDFormInputProcessor instance = new GDFormInputProcessor();
+
+    public static final GDForm gdForm = new GDForm();
     
     /**
      * @return the instance

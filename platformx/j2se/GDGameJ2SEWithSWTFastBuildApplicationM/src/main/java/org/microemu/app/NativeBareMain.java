@@ -18,6 +18,8 @@ import org.allbinary.game.canvas.GDNativePreview;
 import org.allbinary.game.init.GDSwtPointer;
 import org.allbinary.game.init.GDSwtScreenshot;
 import org.allbinary.game.init.GDSwtRichText;
+import org.allbinary.game.project.GDFormTextInputFocus;
+import org.allbinary.game.project.GDNativeProjectEditor;
 import org.allbinary.game.layer.GDRichText;
 import org.allbinary.game.layout.GDScreenshot;
 import org.allbinary.game.init.GDSwtCameraProjection;
@@ -34,6 +36,8 @@ public class NativeBareMain {
         //BareMain.main2(args, "GDGameMIDlet", "/gd_icon.ico", 1366, 768, false, false);
         GDNativeDirectories.installConfigured();
         GDNativePreview.installConfigured();
+        GDNativeProjectEditor.installConfigured();
+        GDFormTextInputFocus.install();
         GDPointer.install(new GDSwtPointer());
         GDScreenshot.install(new GDSwtScreenshot());
         GDRichText.install(new GDSwtRichText());

@@ -56,6 +56,16 @@ public final class GDInstruction extends GDInstructionOperands {
         this.parameters = parameters;
     }
 
+    private int seenSubmissions;
+
+    /** True once for each time Enter was pressed in the text input. */
+    private boolean isSubmitted(final GDGameLayer layer) {
+        final int submissions = GDTextInputFocus.getInstance().submissions(layer);
+        final boolean submitted = submissions > this.seenSubmissions;
+        this.seenSubmissions = submissions;
+        return submitted;
+    }
+
     private final ArrayList<GDExtensionObjectList> creationBindings = new ArrayList<>();
 
     private static final GDInstructionState.Orbit NO_ORBIT = new GDInstructionState.Orbit();
@@ -2241,6 +2251,14 @@ public final class GDInstruction extends GDInstructionOperands {
                 final GDGameLayer target = this.createdOrbitTarget ? sprites.get(sprites.size() - 1) : this.sourceLayer(sprites);
                 return this.state.renderStroke(this.sourceLayer(this.selection), target);
             }
+            case "AllBinaryProject::ShowScene": {
+                this.collect(this.p(1),this.selection);
+                if (this.selection.isEmpty()) { return true; }
+                final GDGameLayer canvas=this.pickedViewLayer();
+                if (canvas.renderView==GDRenderView.EMPTY) { canvas.renderView=new GDRenderView(); }
+                canvas.renderView.showProject((int)this.n(2),(int)this.n(3));
+                return true;
+            }
             case "RenderToSprite::RenderScene": {
                 this.collect(this.p(1),this.selection);
                 if (this.selection.isEmpty()) { return true; }
@@ -3300,7 +3318,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 || this.type.equals("PlatformBehavior::SimulateLeftKey")
                 || this.type.equals("PlatformBehavior::SimulateRightKey") || this.type.equals("PlatformBehavior::SimulateJumpKey")
                 || this.type.equals("PlatformBehavior::SimulateUpKey") || this.type.equals("PlatformBehavior::SimulateDownKey")
-                || this.type.equals("PlatformBehavior::SimulateLadderKey") || this.type.equals("TextContainerCapability::TextContainerBehavior::SetValue") || this.type.equals("TextInput::TextInputObject::SetText") || this.type.equals("TextObject::String") || this.type.equals("EnableEffect") || this.type.equals("SetEffectStringParameter") || this.type.equals("SetEffectDoubleParameter")
+                || this.type.equals("PlatformBehavior::SimulateLadderKey") || this.type.equals("TextContainerCapability::TextContainerBehavior::SetValue") || this.type.equals("TextInput::TextInputObject::SetText") || this.type.equals("TextInput::TextInputObject::Focus") || this.type.equals("TextObject::String") || this.type.equals("EnableEffect") || this.type.equals("SetEffectStringParameter") || this.type.equals("SetEffectDoubleParameter")
                 || this.type.equals("SnapToGrid::SnapObjectToVirtualGrid")
                 || this.type.equals("SetStringObjectVariable") || this.type.equals("SetBooleanObjectVariable") || this.type.equals("SetObjectVariableAsBoolean") || this.type.equals("Sticker::Sticker::Stick")
                 || this.type.equals("ToggleObjectVariableAsBoolean") || this.type.equals("PushStringToObjectVariable") || this.type.equals("PushNumberToObjectVariable") || this.type.equals("ObjectVariableRemoveAt")
@@ -3632,6 +3650,7 @@ public final class GDInstruction extends GDInstructionOperands {
                 return (this.variables.has(object, booleanPath) && Boolean.TRUE.equals(this.variables.get(object, booleanPath))) == Boolean.parseBoolean(this.p(2));
             case "ObjectVariableAsBoolean":
                 return Boolean.TRUE.equals(this.variables.get(object, this.p(1))) == Boolean.parseBoolean(this.p(2));
+            case "TextInput::TextInputObject::IsInputSubmitted": return this.isSubmitted(layer);
             case "TextInput::TextInputObject::Focused":
                 return layer.getDimensionalBehavior().getAnimationBehavior().hasFocus();
             case "CompareObjectText":
@@ -4398,6 +4417,9 @@ public final class GDInstruction extends GDInstructionOperands {
                 break;
             case "TextContainerCapability::TextContainerBehavior::SetValue":
                 layer.setText(this.s(3));
+                break;
+            case "TextInput::TextInputObject::Focus":
+                GDTextInputFocus.getInstance().focus(layer);
                 break;
             case "TextInput::TextInputObject::SetText":
             case "TextObject::String":

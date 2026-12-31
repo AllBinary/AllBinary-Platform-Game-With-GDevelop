@@ -2636,7 +2636,9 @@ Created By: Travis Berthelot
 
                     public boolean processScrolling(final MotionGestureEvent motionGestureEvent, final MotionGestureInput lastMotionGestureInput) throws Exception {
 
-                        return this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processMotion(motionGestureEvent, lastMotionGestureInput);
+                        //The node of the condition runs its event only for the wheel, as its other calls are false
+                        if(motionGestureEvent.getMotionGesture() != TouchMotionGestureFactory.getInstance().SCROLL_<xsl:if test="type/value = 'IsMouseWheelScrollingUp'" >UP</xsl:if><xsl:if test="type/value = 'IsMouseWheelScrollingDown'" >DOWN</xsl:if>) { return false; }
+                        return this.gameGlobals.nodeArray[this.gameGlobals.NODE_<xsl:value-of select="number(substring(generate-id(), 2) - 65536)" />].processScrolling(motionGestureEvent, lastMotionGestureInput);
 
                     }
                 };

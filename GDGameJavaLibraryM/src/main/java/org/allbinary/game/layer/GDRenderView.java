@@ -2,6 +2,8 @@ package org.allbinary.game.layer;
 
 import javax.microedition.lcdui.Graphics;
 
+import org.allbinary.game.canvas.GDProjectEditor;
+
 /** Render a camera snapshot into the bounds of an existing sprite at its own draw order. */
 public final class GDRenderView {
     public static final GDRenderView EMPTY=new GDRenderView();
@@ -11,6 +13,14 @@ public final class GDRenderView {
     private int width;
     private int height;
     private String excluded="";
+    private boolean showsProject;
+
+    /** Shows the scene of the project editor in this size instead of a camera snapshot. */
+    public void showProject(final int width,final int height) {
+        this.width=width;
+        this.height=height;
+        this.showsProject=true;
+    }
 
     public void capture(final AllBinaryGameLayerManager layers,final int left,final int top,final int width,
             final int height,final String excluded) {
@@ -23,6 +33,12 @@ public final class GDRenderView {
     }
 
     public boolean paint(final Graphics graphics,final int x,final int y,final int width,final int height) throws Exception {
+        if (this.showsProject) {
+            final int color=graphics.getColor();
+            GDProjectEditor.getInstance().paint(graphics,x,y,this.width,this.height);
+            graphics.setColor(color);
+            return true;
+        }
         if (this.width<=0 || this.height<=0 || width<=0 || height<=0) { return false; }
         final int clipX=graphics.getClipX();
         final int clipY=graphics.getClipY();

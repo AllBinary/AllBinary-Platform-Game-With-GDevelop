@@ -24,7 +24,25 @@ Created By: Travis Berthelot
                         <xsl:if test="type/value = 'AllBinaryPreview::StartGraalJSPreview'" >
                         GDPreview.getInstance().show();
                         </xsl:if>
+                        <xsl:call-template name="projectEditorAction" />
     </xsl:template>
+
+    <xsl:template name="projectEditorAction" >
+                        <!-- The project editor keeps the loaded project. The scene sends commands and reads the rows of the view. -->
+                        <xsl:if test="type/value = 'AllBinaryProject::Run'" >
+                        GDProjectEditor.getInstance().run(
+                            <xsl:call-template name="projectEditorText" ><xsl:with-param name="text" select="parameters[2]" /></xsl:call-template>,
+                            <xsl:call-template name="projectEditorText" ><xsl:with-param name="text" select="parameters[3]" /></xsl:call-template>);
+                        </xsl:if>
+                        <xsl:if test="type/value = 'AllBinaryProject::ReadText' or type/value = 'AllBinaryProject::ReadNumber'" >
+                        <xsl:call-template name="globals" ><xsl:with-param name="name" ><xsl:value-of select="parameters[5]" /></xsl:with-param></xsl:call-template>.<xsl:value-of select="parameters[5]" /> = GDProjectEditor.getInstance().<xsl:if test="type/value = 'AllBinaryProject::ReadText'" >text</xsl:if><xsl:if test="type/value = 'AllBinaryProject::ReadNumber'" >number</xsl:if>(
+                            <xsl:call-template name="projectEditorText" ><xsl:with-param name="text" select="parameters[2]" /></xsl:call-template>,
+                            this.globals.instructions.readNumber(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral" ><xsl:with-param name="text" select="parameters[3]" /></xsl:call-template>"),
+                            <xsl:call-template name="projectEditorText" ><xsl:with-param name="text" select="parameters[4]" /></xsl:call-template>);
+                        </xsl:if>
+    </xsl:template>
+
+    <xsl:template name="projectEditorText" ><xsl:param name="text" />this.globals.instructions.readText(this.globals, this.gameGlobals, "<xsl:call-template name="instructionLiteral" ><xsl:with-param name="text" select="$text" /></xsl:call-template>")</xsl:template>
 
     <xsl:template name="extensionActionProcess" >
         <xsl:param name="forExtension" />
@@ -222,6 +240,7 @@ Created By: Travis Berthelot
                     public boolean processGD(final GDGameLayer[] gameLayerArray) throws Exception {
                         super.processGDStats(gameLayerArray);
                         try {
+                        <xsl:call-template name="projectEditorAction" />
                      
                         <xsl:variable name="params" ><xsl:for-each select="parameters" >//<xsl:value-of select="translate(translate(text(), '&#10;', ''), '\&#34;', '')" />,</xsl:for-each></xsl:variable>
                         <xsl:call-template name="siblingOrParentOrList" ><xsl:with-param name="totalRecursions" >0</xsl:with-param><xsl:with-param name="layoutIndex" ><xsl:value-of select="$layoutIndex" /></xsl:with-param><xsl:with-param name="params" ><xsl:value-of select="$params" /></xsl:with-param><xsl:with-param name="nodeId" ><xsl:value-of select="$nodeId" /></xsl:with-param></xsl:call-template>

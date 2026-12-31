@@ -156,6 +156,9 @@ Created By: Travis Berthelot
                 <xsl:if test="contains($hasAllBinaryGenerateGenerateAsJavaScript, 'found')" >
                 import org.allbinary.game.canvas.GDPreview;
                 </xsl:if>
+                <xsl:if test="//actions/type/value[starts-with(., 'AllBinaryProject::')]" >
+                import org.allbinary.game.canvas.GDProjectEditor;
+                </xsl:if>
                 import org.allbinary.time.TimeDelayHelper;
 
                 <xsl:for-each select="../externalEvents[associatedLayout = $layoutName]">
