@@ -15,6 +15,7 @@ package org.microemu.app;
 
 import org.allbinary.game.canvas.GDNativeDirectories;
 import org.allbinary.game.canvas.GDNativePreview;
+import org.allbinary.game.init.GDSwtClipboard;
 import org.allbinary.game.init.GDSwtPointer;
 import org.allbinary.game.init.GDSwtScreenshot;
 import org.allbinary.game.init.GDSwtRichText;
@@ -22,6 +23,7 @@ import org.allbinary.game.layer.GDRichText;
 import org.allbinary.game.layout.GDScreenshot;
 import org.allbinary.game.init.GDSwtCameraProjection;
 import org.allbinary.game.layer.GDCameraProjection;
+import org.allbinary.game.layout.GDClipboard;
 import org.allbinary.game.layout.GDPointer;
 
 /**
@@ -36,6 +38,7 @@ public class NativeBareMain {
         GDNativePreview.installConfigured();
         NativeBareMain.installProjectEditor();
         GDPointer.install(new GDSwtPointer());
+        GDClipboard.install(new GDSwtClipboard());
         GDScreenshot.install(new GDSwtScreenshot());
         GDRichText.install(new GDSwtRichText());
         GDCameraProjection.install(new GDSwtCameraProjection());

@@ -27,4 +27,9 @@ public class GDTextInputFocus {
     public int submissions(final GDGameLayer layer) {
         return 0;
     }
+
+    /** Puts text of the clipboard into the text input that has the keys. False when there is none. */
+    public boolean paste(final String text) {
+        return false;
+    }
 }
