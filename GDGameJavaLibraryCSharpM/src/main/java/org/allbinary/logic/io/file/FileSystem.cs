@@ -16,6 +16,7 @@
 
 using System;
 using System.Linq;
+using GDScreenshot = org.allbinary.game.layout.GDScreenshot;
 using LogUtil = org.allbinary.logic.communication.log.LogUtil;
 using AbPathData = org.allbinary.logic.io.path.AbPathData;
 using StringMaker = org.allbinary.logic.@string.StringMaker;
@@ -78,6 +79,11 @@ public class FileSystem
             return JavaText.of(path) + JavaText.of(FilePathData.getInstance().SEPARATORCHAR);
         }
         return path;
+    }
+
+    public static string DesktopPath()
+    {
+        return GDScreenshot.getInstance().desktopPath();
     }
 
     public static string UserHomePath()

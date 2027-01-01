@@ -80,6 +80,8 @@ public class GDOptionalLibrarySelection
         }
         //The project editor of abgdeditor/apps/editor. Its folder is next to the root folder of the project
         this.adapters.put("ProjectEditor", new GDOptionalLibrary(this.GROUP_ID, "GDProjectEditorJavaLibrary", this.VERSION, "../abgdeditor/GDProjectEditorJavaLibraryM"));
+        //An OpenGL build of a game with the font file gd_font_ttf selects it with -Dgd.libraries=FreeTypeFont. It is not in game.json, since a build without OpenGL can not use it
+        this.adapters.put("FreeTypeFont", this.FREE_TYPE_LIBRARY);
         this.worldHashtable.put("forest", new GDOptionalLibrary(this.GROUP_ID, "GDGameForestWorldJavaLibrary", this.VERSION, "GDGameForestWorldJavaLibraryM"));
     }
 
@@ -101,7 +103,7 @@ public class GDOptionalLibrarySelection
                 if (!list.contains(adapter)) { list.add(adapter); }
             }
         }
-        if (propertiesJSONObject.optJSONObject(this.FREE_TYPE) != null) {
+        if (propertiesJSONObject.optJSONObject(this.FREE_TYPE) != null && !list.contains(this.FREE_TYPE_LIBRARY)) {
             list.add(this.FREE_TYPE_LIBRARY);
         }
         return list;

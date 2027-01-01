@@ -126,5 +126,37 @@
     <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'NoSystemJavaLibraryCSharp'))" />
     <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\allbinary_src\hardware\PersonalComputerSystemJavaLibraryCSharpM\PersonalComputerSystemJavaLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
   </ItemGroup>
+  <!-- The physics of the engine and the media classes of the desktop MIDP -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'GDGameJavaLibraryCSharp' Or '$(MSBuildProjectName)' == 'GDGameGeneratedJavaLibraryCSharp' Or '$(MSBuildProjectName)' == 'GDGameJ2SEWithSWTCSharp'">
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)working_thirdpartycsharp\physics\jbox2d\jbox2d-libraryCSharp\jbox2d-libraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)working_thirdpartycsharp\embedded\j2me\microemulator\2_0_4\microemu-extensions\microemu-jsr-135CSharp\microemu-jsr-135CSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <!-- TsUtil, J2MEUtil and AndroidUtil of the desktop -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'GDGameGeneratedJavaLibraryCSharp'">
+    <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'J2MEForJ2MEJavaLibraryCSharp'))" />
+    <ProjectReference Remove="@(ProjectReference->WithMetadataValue('Filename', 'TempBaseJavaLibraryCSharp'))" />
+  </ItemGroup>
+  <!-- The SWT hooks of the game: pointer, screenshot, camera projection and styled text -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'GDGameJ2SEJavaLibraryCSharp'">
+    <ProjectReference Include="$(MicroEmulatorDesktopRoot)microemulator\microemu-javase-swtCSharp\microemu-javase-swtCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(MicroEmulatorDesktopRoot)microemulator\microemu-midpCSharp\microemu-midpCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(MicroEmulatorDesktopRoot)microemulator\microemu-avian-javaseCSharp\microemu-avian-javaseCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\j2me\games\multiplayer\AllBinaryGameClientBaseNullJavaLibraryCSharpM\AllBinaryGameClientBaseNullJavaLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)AllBinary-Platform-Integrationcsharp\graphics\swt\org.eclipse.swt.win32.win32.x86_64-4.4.2_allbinaryCSharp\org.eclipse.swt.win32.win32.x86_64CSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <!-- The desktop program has one operating system factory, the one of the PC library, as on the Java class path.
+       BaseSystemJavaLibrary uses the HardwareFactory of NoHardware, whose getInstance is not static. -->
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'BaseSystemJavaLibraryCSharp'">
+    <_NoSystem Include="@(ProjectReference->WithMetadataValue('Filename', 'NoSystemJavaLibraryCSharp'))" />
+    <!-- HardwareFactory is also in the PC library, which is the one the program uses -->
+    <ProjectReference Update="@(ProjectReference->WithMetadataValue('Filename', 'NoHardwareJavaLibraryCSharp'))" Aliases="NoHardware" Condition="'@(_NoSystem)' != ''" />
+    <ProjectReference Remove="@(_NoSystem)" />
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)workingcsharp\allbinary_src\hardware\PersonalComputerSystemJavaLibraryCSharpM\PersonalComputerSystemJavaLibraryCSharp.csproj" Condition="'@(_NoSystem)' != ''" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
+  <!-- The project editor (optional library ProjectEditor): build with -p:GDProjectEditor=true. The program finds it by class
+       name, so only its output needs it. -->
+  <ItemGroup Condition="'$(GDProjectEditor)' == 'true' And '$(MSBuildProjectName)' == 'GDGameNativeSWTApplicationCSharp'">
+    <ProjectReference Include="$(AllBinaryDesktopCheckoutRoot)abgdeditor\GDProjectEditorJavaLibraryCSharpM\GDProjectEditorJavaLibraryCSharp.csproj" GlobalPropertiesToRemove="OutputPath" />
+  </ItemGroup>
   <Import Project="$(AllBinaryDesktopCheckoutRoot)workcsharp\j2me\GDGameDesktopCompatibilityCSharpM\DesktopCompatibility.targets" />
 </Project>

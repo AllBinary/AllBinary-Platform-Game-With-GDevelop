@@ -27,6 +27,9 @@ public class GDResourceFactory
     public readonly string KIND = "kind";
     public readonly string IMAGE = "image";
     public readonly string AUDIO = "audio";
+    public readonly string ATLAS = "atlas";
+    public readonly string SPINE = "spine";
+    public readonly string MODEL_3D = "model3D";
     public readonly string FONT = "font";
     public readonly string VIDEO = "video";
     public readonly string JSON = "json";
@@ -35,6 +38,15 @@ public class GDResourceFactory
     public readonly string TILE_SET = "tileset";
     public virtual string get(string kind)
     {
+        if (this.ATLAS.Equals(kind)) {
+            return this.ATLAS;
+        }
+        if (this.SPINE.Equals(kind)) {
+            return this.SPINE;
+        }
+        if (this.MODEL_3D.Equals(kind)) {
+            return this.MODEL_3D;
+        }
         if (kind.compareTo(this.IMAGE) == 0) {
             return this.IMAGE;
         } else if (kind.compareTo(this.AUDIO) == 0) {
@@ -61,6 +73,9 @@ public class GDResourceFactory
     public virtual GDResource create(JSONObject jsonObject)
     {
         string kind = this.get(jsonObject.getString(this.KIND));
+        if ((object) kind == (object) this.ATLAS || (object) kind == (object) this.SPINE || (object) kind == (object) this.MODEL_3D) {
+            return new GDResource(kind, jsonObject);
+        }
         if ((object) kind == (object) this.IMAGE) {
             return new GDImageResource(kind, jsonObject);
         } else if ((object) kind == (object) this.AUDIO) {

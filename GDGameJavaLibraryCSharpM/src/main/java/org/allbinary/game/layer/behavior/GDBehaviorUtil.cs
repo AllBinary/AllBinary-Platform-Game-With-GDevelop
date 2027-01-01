@@ -29,6 +29,9 @@ public class GDBehaviorUtil
 
     public readonly int PATHFINDING_BEHAVIOR_INDEX = 0;
     public readonly int DRAGGABLE_BEHAVIOR_INDEX = 1;
+    public readonly int PHYSICS2_BEHAVIOR_INDEX = 2;
+    public readonly int TOPDOWNMOVEMENT_BEHAVIOR_INDEX;
+    public readonly int SPRITEPROJECTION_BEHAVIOR_INDEX;
     public readonly int MAX;
     public virtual GDBehavior getInstance(int index)
     {
@@ -43,7 +46,9 @@ public class GDBehaviorUtil
 
     public GDBehaviorUtil()
     {
-        this.MAX = this.DRAGGABLE_BEHAVIOR_INDEX + 1;
+        this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX = this.PHYSICS2_BEHAVIOR_INDEX + 1;
+        this.SPRITEPROJECTION_BEHAVIOR_INDEX = this.TOPDOWNMOVEMENT_BEHAVIOR_INDEX + 1;
+        this.MAX = this.SPRITEPROJECTION_BEHAVIOR_INDEX + 1;
     }
 
 }

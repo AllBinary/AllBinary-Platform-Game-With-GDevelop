@@ -20,6 +20,7 @@ using Animation = org.allbinary.animation.Animation;
 using AnimationInterfaceFactoryInterface = org.allbinary.animation.AnimationInterfaceFactoryInterface;
 using IndexedAnimation = org.allbinary.animation.IndexedAnimation;
 using SimultaneousCompoundIndexedAnimation = org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation;
+using GDConfig = org.allbinary.game.layout.GDConfig;
 using GDObject = org.allbinary.game.layout.GDObject;
 using GPoint = org.allbinary.graphics.GPoint;
 using PointFactory = org.allbinary.graphics.PointFactory;
@@ -37,6 +38,10 @@ public class GDSoftJoystickAnimationBehavior : GDAnimationBehaviorBase
         IndexedAnimation[] indexedAnimationArray = base.init(gdObject, animationInterfaceFactoryInterfaceArray);
         SimultaneousCompoundIndexedAnimation simultaneousCompoundIndexedAnimation = ((SimultaneousCompoundIndexedAnimation) indexedAnimationArray[0]);
         Animation animation = simultaneousCompoundIndexedAnimation.getAnimationInterfaceArray()[1];
+        if (GDConfig.getInstance().isFingerControls()) {
+            animation.setDx(gdObject.width >> 2);
+            animation.setDy(gdObject.height >> 2);
+        }
         this.initialX = animation.getDx();
         this.initialY = animation.getDy();
         return indexedAnimationArray;

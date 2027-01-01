@@ -508,7 +508,7 @@ public class GDWaypointBehavior2 : GDWaypointBehavior
         this.clearTarget();
     }
 
-    private class BuildingSteeringVisitor : SteeringVisitor
+    public class BuildingSteeringVisitor : SteeringVisitor
     {
         private readonly GDWaypointBehavior2 outer;
 

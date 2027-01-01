@@ -27,6 +27,9 @@ public class GDEventFactory
         GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
         GDEventTypeFactory eventTypeFactory = GDEventTypeFactory.getInstance();
         string type = jsonObject.getString(gdProjectStrings.TYPE);
+        if ("BuiltinCommonInstructions::JsCode".Equals(type)) {
+            return new GDEvent(type, jsonObject);
+        }
         type = eventTypeFactory.get(type);
         if (type == eventTypeFactory.COMMENT) {
             return new GDCommentEvent(type, jsonObject);

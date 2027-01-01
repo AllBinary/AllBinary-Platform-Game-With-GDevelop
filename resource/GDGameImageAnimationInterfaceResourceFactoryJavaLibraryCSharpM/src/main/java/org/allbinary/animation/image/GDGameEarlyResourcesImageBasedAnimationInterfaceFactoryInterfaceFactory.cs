@@ -42,7 +42,7 @@ public class GDGameEarlyResourcesImageBasedAnimationInterfaceFactoryInterfaceFac
     }
 
     // throws Exception
-    public override void initImageCache(ImageCache imageCache, int level)
+    public virtual void initImageCache(ImageCache imageCache, int level)
     {
         if (this.isInitialized()) {
             return;

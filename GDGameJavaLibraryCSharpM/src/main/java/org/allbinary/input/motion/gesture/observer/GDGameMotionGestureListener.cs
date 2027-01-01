@@ -102,6 +102,9 @@ public class GDGameMotionGestureListener : MotionGestureEventListener
         int size = allBinaryGameLayerManager.getSize();
         CollidableDestroyableDamageableLayer draggableGameLayer = null;
         for (int index = 0; index < size; index++) {
+            if (!(allBinaryGameLayerManager.getLayerAt(index) is CollidableDestroyableDamageableLayer)) {
+                continue;
+            }
             draggableGameLayer = ((CollidableDestroyableDamageableLayer) allBinaryGameLayerManager.getLayerAt(index));
             if (this.gameLayerDraggedList.size() == 0) {
                 if (draggableGameLayer.isDraggable) {

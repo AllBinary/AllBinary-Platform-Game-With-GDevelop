@@ -25,16 +25,54 @@ namespace org.allbinary.game.layer;
 
 public class GDPrimitiveDrawingAnimationFactory : AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface
 {
+    private readonly bool clearBetweenFrames;
+    private readonly bool absolute;
+    private readonly bool filled;
+    private readonly int outlineSize;
+    private readonly int outlineColor;
+    private readonly int fillColor;
+    public GDPrimitiveDrawingAnimationFactory() : this(false, true, 1, 0, 0xffffff)
+    {
+        // Constructor invocation emitted in the initializer.
+    }
+
+    public GDPrimitiveDrawingAnimationFactory(bool absolute, bool filled, int outlineSize, int outlineColor, int fillColor) : this(absolute, filled, outlineSize, outlineColor, fillColor, true)
+    {
+        // Constructor invocation emitted in the initializer.
+    }
+
+    public GDPrimitiveDrawingAnimationFactory(bool absolute, bool filled, int outlineSize, int outlineColor, int fillColor, bool clearBetweenFrames)
+    {
+        this.clearBetweenFrames = clearBetweenFrames;
+        this.absolute = absolute;
+        this.filled = filled;
+        this.outlineSize = Math.Max(0, outlineSize);
+        this.outlineColor = outlineColor;
+        this.fillColor = fillColor;
+    }
+
+    private GDPrimitiveDrawing drawing()
+    {
+        GDPrimitiveDrawing drawing = new GDPrimitiveDrawing();
+        drawing.clearBetweenFrames = this.clearBetweenFrames;
+        drawing.absolute = this.absolute;
+        drawing.filled = this.filled;
+        drawing.outlineSize = this.outlineSize;
+        drawing.color(false, this.outlineColor);
+        drawing.color(true, this.fillColor);
+        return drawing;
+    }
+
     // throws Exception
     public virtual Animation getInstance(int instanceId)
     {
-        return new GDPrimitiveDrawing();
+        return this.drawing();
     }
 
     // throws Exception
     public virtual Animation getInstanceAnimation(Animation animationInterface)
     {
-        return new GDPrimitiveDrawing();
+        return this.drawing();
     }
 
     public virtual void setInitialScale(ScaleProperties scaleProperties)

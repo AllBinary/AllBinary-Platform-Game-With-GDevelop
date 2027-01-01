@@ -90,6 +90,28 @@ public class GDConfig
         }
     }
 
+    private bool fingerControls = false;
+    public virtual void setFingerControls(bool fingerControls)
+    {
+        this.fingerControls = fingerControls;
+    }
+
+    public virtual bool isFingerControls()
+    {
+        return this.fingerControls;
+    }
+
+    private bool exactText = false;
+    public virtual void setExactText(bool exactText)
+    {
+        this.exactText = exactText;
+    }
+
+    public virtual float getTextScale(float layoutScale)
+    {
+        return (this.exactText ? 1.0f : this.getScaleThreed(layoutScale));
+    }
+
     public virtual float getScaleThreed(float layoutScale)
     {
         Features features = Features.getInstance();

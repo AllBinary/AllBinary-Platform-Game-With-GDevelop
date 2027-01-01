@@ -34,6 +34,7 @@ import org.allbinary.string.CommonStrings;
  * XSLTC only compiles one xsl at a time for the whole JVM so compiling is most of the generation time.
  * The compiled xsl (Templates) is saved to the cache directory and loaded by the next run instead of compiling again.
  * The cache file name is a hash of the Java version, the xsl and every xsl it imports so any change compiles again.
+ * Imports are named relative to the current directory so a cache still works after its whole folder is moved or copied.
  *
  * The cache directory is java.io.tmpdir\gdxslcache or the gd.xsl.cache.dir system property. An empty gd.xsl.cache.dir does not use a cache.
  * Loading a saved Templates needs jdk.xml.enableTemplatesImplDeserialization=true which is set when a cached xsl is loaded.
@@ -167,7 +168,7 @@ public class GDXslTemplatesCache
         for (int index = 0; index < size; index++) {
             final File importFile = (File) importList.get(index);
             messageDigest.update((byte) 0);
-            messageDigest.update(importFile.getPath().getBytes(this.BYTE_CHARSET));
+            messageDigest.update(this.getRelativePath(currentDirectory, importFile).getBytes(this.BYTE_CHARSET));
             messageDigest.update((byte) 0);
             messageDigest.update(Files.readAllBytes(importFile.toPath()));
         }
@@ -179,6 +180,17 @@ public class GDXslTemplatesCache
             hexCharArray[index * 2 + 1] = this.HEX_ARRAY[hashArray[index] & 0xF];
         }
         return new File(this.cacheDirectory, new StringMaker().append(new String(hexCharArray)).append(this.EXTENSION).toString());
+    }
+
+    /**
+     * @return the full path when the file is on another drive
+     */
+    private String getRelativePath(final File currentDirectory, final File file) {
+        try {
+            return currentDirectory.toPath().relativize(file.toPath()).toString();
+        } catch (IllegalArgumentException e) {
+            return file.getPath();
+        }
     }
 
     /**

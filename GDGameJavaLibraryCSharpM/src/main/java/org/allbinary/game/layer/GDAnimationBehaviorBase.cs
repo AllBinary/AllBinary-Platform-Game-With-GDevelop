@@ -54,6 +54,15 @@ public class GDAnimationBehaviorBase
     {
     }
 
+    public virtual bool hasFocus()
+    {
+        return false;
+    }
+
+    public virtual void setFocus(bool focused)
+    {
+    }
+
     public virtual void add(GDGameLayer gameLayer)
     {
     }

@@ -31,12 +31,12 @@ public class GDItemAnimationBehavior : GDAnimationBehaviorBase
         return true;
     }
 
-    public virtual void setFocus(bool hasFocus)
+    public override void setFocus(bool hasFocus)
     {
         this.hasFocusField = hasFocus;
     }
 
-    public virtual bool hasFocus()
+    public override bool hasFocus()
     {
         return this.hasFocusField;
     }

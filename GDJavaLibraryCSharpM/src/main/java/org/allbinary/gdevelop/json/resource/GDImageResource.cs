@@ -20,7 +20,7 @@ public class GDImageResource : GDResource
     {
         // Constructor invocation emitted in the initializer.
         GDProjectStrings gdProjectStrings = GDProjectStrings.getInstance();
-        this.smooth = jsonObject.getBoolean(gdProjectStrings.SMOOTHED);
+        this.smooth = jsonObject.optBoolean(gdProjectStrings.SMOOTHED, false);
     }
 
 }

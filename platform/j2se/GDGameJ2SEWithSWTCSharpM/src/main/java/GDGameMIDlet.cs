@@ -27,13 +27,17 @@ using MidletJOGLInterface = org.microemu.app.MidletJOGLInterface;
 
 public class GDGameMIDlet : org.allbinary.game.GDGameMIDlet, MidletJOGLInterface
 {
+    public readonly LogUtil logUtil;
     private readonly int DEVICE_ID = 0;
-    private readonly AllMotionRecognizer motionRecognizer = new AllMotionRecognizer();
+    private AllMotionRecognizer motionRecognizer;
     public GDGameMIDlet() : base(GDGameClientInformationInterfaceFactory.getFactoryInstance())
     {
+        this.logUtil = LogUtil.getInstance();
+        this.motionRecognizer = new AllMotionRecognizer();
+        this.dragged = false;
         // Constructor invocation emitted in the initializer.
-        GDGameSoftwareInfo.setTempClientInformation(GDGameClientInformationInterfaceFactory.getFactoryInstance().getInstance());
-        BasicMotionGesturesHandler motionGesturesHandler = this.motionRecognizer.getMotionGestureRecognizer().getMotionGesturesHandler();
+        GDGameSoftwareInfo.TEMP_HACK_CLIENT_INFORMATION = GDGameClientInformationInterfaceFactory.getFactoryInstance().getInstance();
+        BasicMotionGesturesHandler motionGesturesHandler = motionRecognizer.getMotionGestureRecognizer().getMotionGesturesHandler();
         motionGesturesHandler.addListenerInterface(new GameMotionGestureListener(MotionGestureReceiveInterfaceFactory.getInstance()));
         motionGesturesHandler.addListenerInterface(new GDGameMotionGestureListener());
         new DefaultGameInitializationListener();
@@ -42,8 +46,8 @@ public class GDGameMIDlet : org.allbinary.game.GDGameMIDlet, MidletJOGLInterface
     public override void init()
     {
         try {
-            LogUtil logUtil = LogUtil.getInstance();
-            logUtil.putF(this.commonStrings.START, this, this.commonStrings.INIT);
+            LogUtil logUtil_swtLocal0 = LogUtil.getInstance();
+            logUtil_swtLocal0.putF(commonStrings.START, this, commonStrings.INIT);
             ResourceUtil.getInstance().setClassLoader(global::java.lang.ClassLoader.getSystemClassLoader());
             Features features = Features.getInstance();
             GameFeatureFactory gameFeatureFactory = GameFeatureFactory.getInstance();
@@ -72,8 +76,8 @@ public class GDGameMIDlet : org.allbinary.game.GDGameMIDlet, MidletJOGLInterface
             gameConfigurationCentral.PLAYER_INPUT_WAIT.setDefault();
             gameConfigurationCentral.SCALE.setDefaultValue(smallIntegerSingletonFactory.getAt(3));
             gameConfigurationCentral.SCALE.setDefault();
-        } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, this.commonStrings.CONSTRUCTOR, e);
+        } catch (Exception e) when (e.isException()) {
+            logUtil.put(commonStrings.EXCEPTION, this, commonStrings.CONSTRUCTOR, e);
         }
     }
 
@@ -82,64 +86,94 @@ public class GDGameMIDlet : org.allbinary.game.GDGameMIDlet, MidletJOGLInterface
         try {
             new Sounds(EarlySoundsFactory.getInstance()).stopAll();
             new Sounds(GDGameSoundsFactory.getInstance()).stopAll();
-        } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "stopAll", e);
+        } catch (Exception e) when (e.isException()) {
+            logUtil.put(commonStrings.EXCEPTION, this, "stopAll", e);
         }
     }
 
-    public override void mouseClicked(int x, int y, int button)
+    #if ALLBINARY_DESKTOP_MIDP
+    public override
+#else
+    public virtual
+#endif
+    void mouseClicked(int x, int y, int button)
     {
     }
 
-    public override void mousePressed(int x, int y, int button)
+    #if ALLBINARY_DESKTOP_MIDP
+    public override
+#else
+    public virtual
+#endif
+    void mousePressed(int x, int y, int button)
     {
         try {
             this.motionRecognizer.processStartMotionEvent(x, y, this.DEVICE_ID, button);
-        } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "mousePressed", e);
+        } catch (Exception e) when (e.isException()) {
+            logUtil.put(commonStrings.EXCEPTION, this, "mousePressed", e);
         }
     }
 
-    public override void mouseReleased(int x, int y, int button)
+    #if ALLBINARY_DESKTOP_MIDP
+    public override
+#else
+    public virtual
+#endif
+    void mouseReleased(int x, int y, int button)
     {
         try {
             this.dragged = false;
             this.motionRecognizer.processEndMotionEvent(x, y, this.DEVICE_ID, button);
-        } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "mouseReleased", e);
+        } catch (Exception e) when (e.isException()) {
+            logUtil.put(commonStrings.EXCEPTION, this, "mouseReleased", e);
         }
     }
 
-    public override void mouseMoved(int x, int y, int button)
+    #if ALLBINARY_DESKTOP_MIDP
+    public override
+#else
+    public virtual
+#endif
+    void mouseMoved(int x, int y, int button)
     {
         try {
             if (this.dragged) {
                 this.motionRecognizer.processDraggedMotionEvent(x, y, this.DEVICE_ID, button);
             } else {
-                this.motionRecognizer.processMovedMotionEvent(x, y, this.DEVICE_ID, button);
+                this.motionRecognizer.processMovedMotionEvent(x, y, DEVICE_ID, button);
             }
-        } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "mouseMoved", e);
+        } catch (Exception e) when (e.isException()) {
+            logUtil.put(commonStrings.EXCEPTION, this, "mouseMoved", e);
         }
     }
 
-    private bool dragged = false;
-    public override void mouseDragged(int x, int y, int button)
+    private bool dragged;
+    #if ALLBINARY_DESKTOP_MIDP
+    public override
+#else
+    public virtual
+#endif
+    void mouseDragged(int x, int y, int button)
     {
         try {
             this.dragged = true;
             this.motionRecognizer.processDraggedMotionEvent(x, y, this.DEVICE_ID, button);
-        } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "mouseDragged", e);
+        } catch (Exception e) when (e.isException()) {
+            logUtil.put(commonStrings.EXCEPTION, this, "mouseDragged", e);
         }
     }
 
-    public override void mouseWheelMoved(int x, int y, int button)
+    #if ALLBINARY_DESKTOP_MIDP
+    public override
+#else
+    public virtual
+#endif
+    void mouseWheelMoved(int x, int y, int button)
     {
         try {
             this.motionRecognizer.processScrolledMotionEvent(x, y, this.DEVICE_ID, button);
-        } catch (Exception e) {
-            this.logUtil.put(this.commonStrings.EXCEPTION, this, "mouseWheelMoved", e);
+        } catch (Exception e) when (e.isException()) {
+            logUtil.put(commonStrings.EXCEPTION, this, "mouseWheelMoved", e);
         }
     }
 

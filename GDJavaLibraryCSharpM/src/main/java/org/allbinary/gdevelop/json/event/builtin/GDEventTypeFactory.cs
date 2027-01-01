@@ -34,7 +34,7 @@ public class GDEventTypeFactory
             return this.COMMENT;
         } else if (type.compareTo(this.FOR_EACH) == 0) {
             return this.FOR_EACH;
-        } else if (type.compareTo(this.FOR_EACH_CHILD) == 0) {
+        } else if (this.FOR_EACH_CHILD.Equals(type) || "BuiltinCommonInstructions::ForEachChildVariable".Equals(type)) {
             return this.FOR_EACH_CHILD;
         } else if (type.compareTo(this.GROUP) == 0) {
             return this.GROUP;

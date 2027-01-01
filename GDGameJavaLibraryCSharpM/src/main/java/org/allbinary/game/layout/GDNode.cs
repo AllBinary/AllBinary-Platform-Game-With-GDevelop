@@ -33,6 +33,7 @@ public class GDNode
     public readonly CommonStrings commonStrings = CommonStrings.getInstance();
     private readonly BaseGDNodeStats nodeStatsFactory = GDNodeStatsFactory.getInstance();
     public global::java.lang.Runnable currentRunnable = NullRunnable.getInstance();
+    public bool matchedForElse = false;
     private readonly int name;
     public GDNode(int name)
     {

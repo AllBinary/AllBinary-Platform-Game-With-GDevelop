@@ -22,6 +22,7 @@ namespace org.allbinary.game.layer.form;
 public class GDFormInputProcessor
 {
     private static readonly GDFormInputProcessor instance = new GDFormInputProcessor();
+    public static readonly GDForm gdForm = new GDForm();
     public static GDFormInputProcessor getInstance()
     {
         return GDFormInputProcessor.instance;

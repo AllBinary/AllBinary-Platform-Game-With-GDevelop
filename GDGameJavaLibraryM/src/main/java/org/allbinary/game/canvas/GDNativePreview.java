@@ -18,7 +18,7 @@ public final class GDNativePreview extends GDPreview implements Runnable {
     private static final String EDITED = "&game=";
     private static final String STOP = "stop";
     //A server of an older editor that still runs cannot do what this one needs
-    private static final String PROTOCOL = "\"protocol\":2";
+    private static final String PROTOCOL = "\"protocol\":3";
     private static final String ENCODING = "UTF-8";
     private static final String STATUS = "status";
     private static final String SHOW = "show";
@@ -41,6 +41,10 @@ public final class GDNativePreview extends GDPreview implements Runnable {
     private boolean isShown;
     private long lastShow;
     private boolean isRunning;
+    //The server ends with the input it has from this process
+    private Process process;
+    //A server that has to start again needs the project again
+    private String lastProject = "";
 
     public static void installConfigured() {
         final String home = System.getProperty("allbinary.gd.preview", "");
@@ -127,9 +131,11 @@ public final class GDNativePreview extends GDPreview implements Runnable {
                 }
             }
             try {
-                this.connect();
-                if (nextProject != null && nextProject.length() > 0) {
-                    final File file = new File(nextProject);
+                final boolean isNew = this.connect();
+                final String path = nextProject == null && isNew ? this.lastProject : nextProject;
+                if (path != null && path.length() > 0) {
+                    this.lastProject = path;
+                    final File file = new File(path);
                     String command = GDNativePreview.LOAD + URLEncoder.encode(file.getAbsoluteFile().getParent(), GDNativePreview.ENCODING);
                     if (nextEdited != null) { command = command + GDNativePreview.EDITED + URLEncoder.encode(this.write(nextEdited).getPath(), GDNativePreview.ENCODING); }
                     this.request(command);
@@ -157,27 +163,28 @@ public final class GDNativePreview extends GDPreview implements Runnable {
         return file;
     }
 
-    private void connect() throws Exception {
+    /** Returns whether the server is a new one. */
+    private boolean connect() throws Exception {
         if (this.isAnswering()) {
-            if (this.request(GDNativePreview.STATUS).indexOf(GDNativePreview.PROTOCOL) >= 0) { return; }
+            if (this.request(GDNativePreview.STATUS).indexOf(GDNativePreview.PROTOCOL) >= 0) { return false; }
             this.request(GDNativePreview.STOP);
             for (int index = 0; index < GDNativePreview.TRIES && this.isAnswering(); index++) { Thread.sleep(GDNativePreview.TRY_MILLIS); }
         }
         final String java = System.getProperty("allbinary.gd.preview.java", new File(new File(System.getProperty("java.home"), "bin"), "java").getPath());
-        final ProcessBuilder builder = new ProcessBuilder(new String[] {java, "-Xmx2500m", "-Djava.io.tmpdir=" + new File(this.home, "work").getPath(),
+        final ProcessBuilder builder = new ProcessBuilder(new String[] {java, "-Xmx2500m", "-Dallbinary.preview.parent=true", "-Djava.io.tmpdir=" + new File(this.home, "work").getPath(),
             "-jar", GDNativePreview.library(this.home).getPath(), new URL(this.address).getPort() + "", this.home.getPath()});
         //The templates have paths from here
         builder.directory(new File(new File(this.home, "templates"), "GDToolJavaLibraryM"));
         builder.redirectErrorStream(true);
-        final Process process = builder.start();
-        final Thread output = new Thread(new Output(process.getInputStream()), "GDPreviewOutput");
+        this.process = builder.start();
+        final Thread output = new Thread(new Output(this.process.getInputStream()), "GDPreviewOutput");
         output.setDaemon(true);
         output.start();
         for (int index = 0; index < GDNativePreview.TRIES; index++) {
             Thread.sleep(GDNativePreview.TRY_MILLIS);
-            if (this.isAnswering()) { return; }
+            if (this.isAnswering()) { return true; }
         }
-        process.destroy();
+        this.process.destroy();
         throw new IOException(this.address);
     }
 

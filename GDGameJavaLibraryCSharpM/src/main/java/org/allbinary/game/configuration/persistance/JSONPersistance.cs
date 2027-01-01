@@ -39,6 +39,20 @@ public class JSONPersistance : BasicPersitance
         // Constructor invocation emitted in the initializer.
     }
 
+    public override string getRecordId(AbeClientInformationInterface client)
+    {
+        return JSONPersistance.recordName(base.getRecordId(client));
+    }
+
+    public static string recordName(string fullName)
+    {
+        if (fullName.Length <= 32) {
+            return fullName;
+        }
+        string suffix = Convert.ToString((int) (JavaText.hashCode(fullName)), 16);
+        return fullName.Substring(0, (31 - suffix.Length) - (0)) + "_" + JavaText.of(suffix);
+    }
+
     // throws Exception
     public virtual void loadAll(AbeClientInformationInterface abeClientInformation)
     {
@@ -82,8 +96,20 @@ public class JSONPersistance : BasicPersitance
         DataOutputStream outputStream = new DataOutputStream(byteArrayOutputStream);
         outputStream.writeUTF(((string) stringAsJSON));
         sbyte[] savedGameBytes = byteArrayOutputStream.toByteArray();
-        recordStore.addRecord(savedGameBytes, 0, savedGameBytes.Length);
-        recordStore.closeRecordStore();
+        try {
+            RecordEnumeration records = recordStore.enumerateRecords(NullRecordFilter.NULL_RECORD_FILTER, NullRecordComparator.NULL_RECORD_COMPARATOR, false);
+            try {
+                if (records.hasNextElement()) {
+                    recordStore.setRecord(records.nextRecordId(), savedGameBytes, 0, savedGameBytes.Length);
+                } else {
+                    recordStore.addRecord(savedGameBytes, 0, savedGameBytes.Length);
+                }
+            } finally {
+                records.destroy();
+            }
+        } finally {
+            recordStore.closeRecordStore();
+        }
     }
 
     public virtual string getJSONAsString()
